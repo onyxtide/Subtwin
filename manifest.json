@@ -70,6 +70,33 @@
       ],
       "run_at": "document_idle",
       "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "sites/netflix/inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "fonts.js",
+        "sites/netflix/site.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css",
+        "sites/netflix/site.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
     }
   ],
   "commands": {

@@ -1,0 +1,10 @@
+/* Netflix: hide the native subtitle layer while the overlay is active. Kept in
+   the DOM (opacity, not display) so the fallback can still read its text. */
+html.ytds-active .player-timedtext {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* The drag handle shows while the pointer is over the player, as on YouTube. */
+.watch-video--player-view:hover #ytds-overlay .ytds-handle {
+  opacity: .9;
+}
