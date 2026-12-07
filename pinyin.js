@@ -122,6 +122,9 @@
       const span = document.createElement("span");
       span.className = "ytds-w" + (isKnown ? " ytds-known" : "");
       span.dataset.w = w;
+      // The reading in THIS sentence, syllables spaced (the word card uses it).
+      const ctxPy = perChar.slice(ci - len, ci).filter(Boolean).join(" ");
+      if (ctxPy) span.dataset.py = ctxPy;
       if ((mode === "all" || !isKnown) && wordPy) {
         const ruby = document.createElement("ruby");
         ruby.appendChild(document.createTextNode(w));

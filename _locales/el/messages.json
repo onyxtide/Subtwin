@@ -1421,5 +1421,17 @@
   },
   "wordCardMark": {
     "message": "Κλικ για «την ξέρω»"
+  },
+  "wordCardMW": {
+    "message": "μετρητικό",
+    "description": "Word card: label before a Chinese measure word (classifier)."
+  },
+  "wordCardMeaning": {
+    "message": "σημασία",
+    "description": "Word card: marks the component of a character that gives its meaning."
+  },
+  "wordCardSound": {
+    "message": "ήχος",
+    "description": "Word card: marks the component of a character that gives its sound."
   }
 }

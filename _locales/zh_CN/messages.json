@@ -1412,5 +1412,17 @@
   },
   "wordCardMark": {
     "message": "点击标为认识"
+  },
+  "wordCardMW": {
+    "message": "量词",
+    "description": "Word card: label before a Chinese measure word (classifier)."
+  },
+  "wordCardMeaning": {
+    "message": "表意",
+    "description": "Word card: marks the component of a character that gives its meaning."
+  },
+  "wordCardSound": {
+    "message": "表音",
+    "description": "Word card: marks the component of a character that gives its sound."
   }
 }
