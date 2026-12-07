@@ -439,3 +439,102 @@ button.ytds-toggle:focus-visible {
   letter-spacing: 0.02em;
 }
 .ytds-line:has(ruby) { line-height: 1.6; }
+
+/* ---- resize grips ------------------------------------------------------- */
+/* Left/right edges and the bottom-right corner of the subtitle box: drag to
+   scale both lines' font size. Shown and hidden together with the drag grip. */
+.ytds-resize {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+  z-index: 1;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.ytds-resize-l, .ytds-resize-r {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60%;
+  min-height: 22px;
+  cursor: ew-resize;
+}
+.ytds-resize-l { left: -10px; }
+.ytds-resize-r { right: -10px; }
+.ytds-resize-br {
+  right: -12px;
+  bottom: -12px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  background: transparent;
+  box-shadow: none;
+  border-right: 3px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 3px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0 0 4px 0;
+}
+.ytds-resize:hover, .ytds-resize.ytds-dragging { opacity: 1 !important; }
+#movie_player:not(.ytp-autohide):hover #ytds-overlay .ytds-resize,
+.html5-video-player:not(.ytp-autohide):hover #ytds-overlay .ytds-resize,
+#ytds-overlay.ytds-drag .ytds-resize {
+  opacity: .85;
+}
+
+/* ---- word card (hover a Chinese word) ----------------------------------- */
+.ytds-wordcard {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  min-width: 96px;
+  max-width: 320px;
+  padding: 8px 14px 7px;
+  border-radius: 10px;
+  background: rgba(14, 12, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  line-height: 1.3;
+  white-space: normal;
+}
+.ytds-wc-hz { font-size: 30px; font-weight: 600; letter-spacing: .04em; }
+.ytds-wc-py { font-size: 16px; color: #ffd166; margin-top: 2px; }
+.ytds-wc-tr { font-size: 15px; margin-top: 4px; }
+.ytds-wc-hint { font-size: 11px; opacity: .6; margin-top: 6px; }
+
+/* ---- floating player button (Netflix, Crunchyroll) ----------------------- */
+/* The YouTube button borrows .ytp-button from YouTube's own bar; these sites
+   get a small bar of ours in the player's top-right corner instead, shown
+   while the pointer is over the player (or while its menu is open). */
+.ytds-floatbar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2147483001;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: auto;
+}
+.ytds-host:hover > .ytds-floatbar,
+.ytds-floatbar:focus-within,
+.ytds-floatbar:has(.ytds-toggle[aria-expanded="true"]) { opacity: 1; }
+.ytds-floatbar .ytds-toggle {
+  width: 52px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(10, 10, 18, 0.72);
+  cursor: pointer;
+}
+.ytds-floatbar .ytds-toggle:hover { background: rgba(30, 30, 44, 0.9); }
+.ytds-host > .ytds-menu { z-index: 2147483002; }
+/* Nothing to resize while no line is showing. */
+#ytds-overlay.ytds-empty .ytds-resize { display: none; }

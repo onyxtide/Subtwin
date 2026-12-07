@@ -70,6 +70,11 @@
       <h2 class="card-title" data-i18n="secTranslation">翻译</h2>
 
       <div class="row">
+        <label for="learnLang" data-i18n="learnLangShort">我在学</label>
+        <select id="learnLang"></select>
+      </div>
+
+      <div class="row">
         <label for="targetLang" data-i18n="targetLang">译文语言</label>
         <!-- Filled from languages.js at boot: only the languages this user
              keeps, plus a last entry that opens the manager. The full list is
@@ -172,6 +177,16 @@
           <input type="checkbox" id="ttsEnabledChk" />
           <span data-i18n="ttsEnableLabel">在视频里朗读译文</span>
         </label>
+      </div>
+      <!-- Which line is read: the one in the language being learned, or the
+           one in the reader's own language. Only meaningful once a learning
+           language is set (paintLearn hides it otherwise). -->
+      <div class="row" id="ttsReadRow" hidden>
+        <label for="ttsRead" data-i18n="ttsReadLabel">朗读</label>
+        <select id="ttsRead">
+          <option value="learn" data-i18n="ttsReadLearn">我在学的语言</option>
+          <option value="native" data-i18n="ttsReadNative">我的语言</option>
+        </select>
       </div>
 
       <!-- The mid-watch adjustments, most-touched first: both volumes (the HCI

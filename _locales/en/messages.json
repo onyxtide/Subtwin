@@ -71,7 +71,7 @@
     "message": "Translation"
   },
   "targetLang": {
-    "message": "Translation language"
+    "message": "My language"
   },
   "backendLabel": {
     "message": "Engine"
@@ -624,7 +624,7 @@
     "message": "Chrome would not open that page from here — paste chrome://extensions/shortcuts into the address bar."
   },
   "startTargetLabel": {
-    "message": "Translation language"
+    "message": "My language"
   },
   "startTargetHint": {
     "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong — the popup can change it any time."
@@ -885,7 +885,7 @@
     "message": "Most of your browser's own voices are installed on this computer and speak the line here. A few are not: Chrome also offers online voices — the ones whose names begin with \"Google\" — and for those the browser sends the line to its maker. With a cloud provider, the text to be spoken goes only to the provider you chose, and the key stays on this machine."
   },
   "ttsEnableLabel": {
-    "message": "Read the translation aloud in the video"
+    "message": "Read subtitles aloud in the video"
   },
   "ttsEnableHint": {
     "message": "When on, each subtitle's translation is spoken as it appears; a line whose translation isn't ready in time is skipped rather than caught up on later. While a line speaks, the video's own audio drops to the level set below. A line that runs long slows the picture a little and borrows the gap after it — with cloud voices and with the browser's own; the switch below keeps slowing so more of them finish."
@@ -1190,7 +1190,7 @@
     "message": "Off"
   },
   "pinyinKnownHint": {
-    "message": "Click a word in the subtitles to mark it as known and its pinyin goes away; click again to undo."
+    "message": "Hover a word in a Chinese subtitle to see its pinyin and meaning in your language. Click it to mark it as known: its pinyin disappears. Click again to undo."
   },
   "pinyinKnownClear": {
     "message": "Forget known words"
@@ -1207,19 +1207,19 @@
     "message": "Forget every word marked as known?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning (Netflix, Crunchyroll subtitles)"
+    "message": "Language I'm learning"
   },
   "learnLangHint": {
-    "message": "On Netflix and Crunchyroll the original line uses the site's own subtitles in this language. \"Same as the audio\" follows the video's spoken language."
+    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
   },
   "learnLangAudio": {
     "message": "Same as the audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice follows the video speed"
+    "message": "Voice speed = video speed, exactly"
   },
   "ttsFollowSpeedHint": {
-    "message": "Slow the video to 0.75x and the voice slows to 0.75x too, with the same pitch. It only goes faster when a line would not fit otherwise. Off: the voice always starts at normal speed."
+    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
   },
   "ttsCompleteLabel": {
     "message": "Try to finish every line (the picture slows in dense parts)"
@@ -1370,5 +1370,56 @@
         "content": "$1"
       }
     }
+  },
+  "learnLangShort": {
+    "message": "I'm learning"
+  },
+  "learnLangNone": {
+    "message": "Not set"
+  },
+  "nativeLangLabel": {
+    "message": "My language"
+  },
+  "ttsReadLabel": {
+    "message": "Read aloud"
+  },
+  "ttsReadLearn": {
+    "message": "The language I'm learning"
+  },
+  "ttsReadNative": {
+    "message": "My language"
+  },
+  "resizeTitle": {
+    "message": "Drag to make the subtitles bigger or smaller"
+  },
+  "knownAddPh": {
+    "message": "Add words: 你好 谢谢"
+  },
+  "knownAddBtn": {
+    "message": "Add"
+  },
+  "knownFilterPh": {
+    "message": "Search"
+  },
+  "knownExportCsv": {
+    "message": "Export CSV"
+  },
+  "knownExportAnki": {
+    "message": "Export for Anki"
+  },
+  "knownAnkiHint": {
+    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+  },
+  "knownDelete": {
+    "message": "Remove"
+  },
+  "knownEmpty": {
+    "message": "No words yet. Click a word in a Chinese subtitle, or add some above."
+  },
+  "wordCardKnown": {
+    "message": "Known. Click to unmark"
+  },
+  "wordCardMark": {
+    "message": "Click to mark as known"
   }
 }

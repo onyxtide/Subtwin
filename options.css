@@ -712,3 +712,29 @@ input[hidden] { display: none; }
 .oft[data-sec="about"] .oft-fb { display: none; }
 .odim { color: var(--muted-2); font-size: 11.5px; text-wrap: pretty; }
 .oft a { color: var(--accent); }
+
+/* ---- known words list --------------------------------------------------- */
+.oknown { margin: 10px 0 14px; }
+.oknown-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.oknown-bar input[type="text"] { flex: 1 1 160px; min-width: 0; }
+.oknown-list {
+  list-style: none; margin: 0; padding: 0;
+  max-height: 320px; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface);
+}
+.oknown-list > li {
+  display: grid; grid-template-columns: minmax(3em, auto) minmax(5em, auto) 1fr auto;
+  gap: 12px; align-items: center;
+  padding: 6px 10px; border-bottom: 1px solid var(--line);
+}
+.oknown-list > li:last-child { border-bottom: 0; }
+.oknown-list .kw-hz { font-size: 20px; font-weight: 600; }
+.oknown-list .kw-py { color: var(--accent); }
+.oknown-list .kw-tr { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.oknown-list .kw-del {
+  border: 0; background: transparent; color: var(--muted); font-size: 18px;
+  cursor: pointer; padding: 0 6px; border-radius: 6px;
+}
+.oknown-list .kw-del:hover { color: var(--txt); background: var(--surface-2); }
+.oknown-list .kw-empty { display: block; color: var(--muted-2); }
