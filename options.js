@@ -2487,6 +2487,15 @@ function initReadaloud() {
       chrome.storage.sync.set({ ttsComplete: complete.checked });
     });
   }
+  const follow = $("ttsFollowSpeed");
+  if (follow) {
+    chrome.storage.sync.get({ ttsFollowSpeed: true }, (got) => {
+      follow.checked = !(got && got.ttsFollowSpeed === false);
+    });
+    follow.addEventListener("change", () => {
+      chrome.storage.sync.set({ ttsFollowSpeed: follow.checked });
+    });
+  }
   for (const [id, defV] of [["ttsVolume", 100], ["ttsDuckPct", 25]]) {
     const r = $(id);
     if (!r) continue;

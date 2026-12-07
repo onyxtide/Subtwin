@@ -1177,6 +1177,12 @@
   "statusTrackRetry": {
     "message": "The subtitle track hasn't arrived — retrying automatically. In a hurry? Refresh the page to try again now."
   },
+  "ttsFollowSpeedLabel": {
+    "message": "Voice follows the video speed"
+  },
+  "ttsFollowSpeedHint": {
+    "message": "Slow the video to 0.75x and the voice slows to 0.75x too, with the same pitch. It only goes faster when a line would not fit otherwise. Off: the voice always starts at normal speed."
+  },
   "ttsCompleteLabel": {
     "message": "Try to finish every line (the picture slows in dense parts)"
   },
