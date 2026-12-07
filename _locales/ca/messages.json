@@ -630,7 +630,7 @@
     "message": "Es va endevinar a partir de les preferències de llengua del teu navegador quan es va instal·lar l'extensió. Canvia-la aquí si l'endevinalla no és correcta — el popup la pot canviar en qualsevol moment."
   },
   "aboutBlurb": {
-    "message": "Una segona línia de subtítols per a YouTube: l'original en una línia, la traducció en l'altra, amb la lletra, el color i la posició al teu gust. Codi obert, de franc, sense anuncis."
+    "message": "Subtwin mostra junts la línia original i la teva traducció a YouTube, Netflix i Crunchyroll, amb pinyin, una llista de paraules que ja coneixes i lectura en veu alta, perquè aprenguis mentre mires. Codi obert, gratuït i sense anuncis."
   },
   "aboutPrivacy": {
     "message": "L'extensió no té cap servidor nostre i no recull estadístiques. El text dels subtítols només va als serveis que has triat: el servei de traducció que triïs i, si els actives, el proveïdor de veu per a la lectura en veu alta i el que has configurat per als resums. Amb la teva clau, la clau es desa només en aquest ordinador."

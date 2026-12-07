@@ -630,7 +630,7 @@
     "message": "Gjettet ut fra nettleserens språkinnstillinger da utvidelsen ble installert. Endre det her hvis gjetningen er feil — popupen kan endre det når som helst."
   },
   "aboutBlurb": {
-    "message": "En andre undertekstlinje for YouTube: originalen på én linje, oversettelsen på den andre, med skrift, farge og plassering som du vil. Åpen kildekode, gratis, uten reklame."
+    "message": "Subtwin viser originallinjen og oversettelsen din sammen på YouTube, Netflix og Crunchyroll, med pinyin, en liste over ord du kan og opplesning, så du lærer mens du ser. Åpen kildekode, gratis, uten reklame."
   },
   "aboutPrivacy": {
     "message": "Utvidelsen har ingen server hos oss og samler ingen statistikk. Undertekst går bare til tjenester du har valgt: oversettelsestjenesten du plukker og, hvis du slår dem på, taletjenesten for opplesing og leverandøren du har satt opp for sammendrag. Med din egen nøkkel lagres nøkkelen bare på denne datamaskinen."
