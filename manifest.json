@@ -127,7 +127,8 @@
         "content.js"
       ],
       "css": [
-        "content.css"
+        "content.css",
+        "sites/crunchyroll/site.css"
       ],
       "run_at": "document_idle",
       "all_frames": false

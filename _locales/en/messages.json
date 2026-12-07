@@ -1388,5 +1388,8 @@
   },
   "ttsReadNative": {
     "message": "My language"
+  },
+  "resizeTitle": {
+    "message": "Drag to make the subtitles bigger or smaller"
   }
 }

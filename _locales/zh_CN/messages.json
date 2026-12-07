@@ -1379,5 +1379,8 @@
   },
   "ttsReadNative": {
     "message": "我的语言"
+  },
+  "resizeTitle": {
+    "message": "拖动可放大或缩小字幕"
   }
 }

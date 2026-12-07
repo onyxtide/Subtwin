@@ -1,0 +1,10 @@
+/* Crunchyroll: the overlay mounts on the outermost video-sized element (see
+   site.js getPlayer), next to the player's own controls and click layers, so
+   it has to sit above them to be grabbed. The box itself stays
+   pointer-events:none; only the grips and words take the pointer. */
+#ytds-overlay { z-index: 2147483000; }
+/* Grips show while the pointer is over the player, as on Netflix. */
+.ytds-host:hover #ytds-overlay .ytds-handle,
+.ytds-host:hover #ytds-overlay .ytds-resize {
+  opacity: .9;
+}
