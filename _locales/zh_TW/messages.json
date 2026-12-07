@@ -1172,6 +1172,12 @@
   "statusTrackRetry": {
     "message": "字幕軌沒拿到，正在自動重試；急的話重新整理頁面立即重來。"
   },
+  "ttsFollowSpeedLabel": {
+    "message": "朗讀速度跟隨影片倍速"
+  },
+  "ttsFollowSpeedHint": {
+    "message": "把影片放慢到 0.75 倍時，朗讀也放慢到 0.75 倍（音調不變）；只有句子來不及讀完時才會更快。關閉後朗讀始終以正常速度開始。"
+  },
   "ttsCompleteLabel": {
     "message": "盡量每句讀完（密集處畫面會更慢）"
   },
