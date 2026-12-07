@@ -1129,6 +1129,44 @@
   "statusTrackRetry": {
     "message": "La pista de subtítulos no ha llegado; se reintenta automáticamente. ¿Prisa? Recarga la página para intentarlo ya."
   },
+  "pinyinModeLabel": {
+    "message": "Pinyin en los subtítulos chinos"
+  },
+  "pinyinModeUnknown": {
+    "message": "Solo palabras nuevas"
+  },
+  "pinyinModeAll": {
+    "message": "Todas las palabras"
+  },
+  "pinyinModeOff": {
+    "message": "Desactivado"
+  },
+  "pinyinKnownHint": {
+    "message": "Haz clic en una palabra de los subtítulos para marcarla como conocida y su pinyin desaparece; otro clic lo deshace."
+  },
+  "pinyinKnownClear": {
+    "message": "Olvidar palabras conocidas"
+  },
+  "pinyinKnownCount": {
+    "message": "$N$ palabras conocidas",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinyinKnownClearConfirm": {
+    "message": "¿Olvidar todas las palabras marcadas como conocidas?"
+  },
+  "learnLangLabel": {
+    "message": "Idioma que estoy aprendiendo (subtítulos de Netflix y Crunchyroll)"
+  },
+  "learnLangHint": {
+    "message": "En Netflix y Crunchyroll, la línea original usa los subtítulos oficiales en este idioma. «Igual que el audio» sigue el idioma hablado del vídeo."
+  },
+  "learnLangAudio": {
+    "message": "Igual que el audio"
+  },
   "ttsFollowSpeedLabel": {
     "message": "La voz sigue la velocidad del vídeo"
   },

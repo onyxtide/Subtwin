@@ -1177,6 +1177,44 @@
   "statusTrackRetry": {
     "message": "Οι υπότιτλοι δεν έχουν φτάσει — ξαναδοκιμάζει μόνη της. Βιάζεσαι; Ανανέωσε τη σελίδα για να δοκιμάσεις τώρα."
   },
+  "pinyinModeLabel": {
+    "message": "Pinyin στους κινεζικούς υπότιτλους"
+  },
+  "pinyinModeUnknown": {
+    "message": "Μόνο στις νέες λέξεις"
+  },
+  "pinyinModeAll": {
+    "message": "Σε όλες τις λέξεις"
+  },
+  "pinyinModeOff": {
+    "message": "Ανενεργό"
+  },
+  "pinyinKnownHint": {
+    "message": "Πάτα μια λέξη στους υπότιτλους για να τη σημειώσεις ως γνωστή, και το pinyin της φεύγει. Πάτα ξανά για αναίρεση."
+  },
+  "pinyinKnownClear": {
+    "message": "Διαγραφή γνωστών λέξεων"
+  },
+  "pinyinKnownCount": {
+    "message": "$N$ γνωστές λέξεις",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinyinKnownClearConfirm": {
+    "message": "Να διαγραφούν όλες οι λέξεις που έχεις σημειώσει ως γνωστές;"
+  },
+  "learnLangLabel": {
+    "message": "Γλώσσα που μαθαίνω (υπότιτλοι Netflix, Crunchyroll)"
+  },
+  "learnLangHint": {
+    "message": "Στο Netflix και στο Crunchyroll η πρωτότυπη γραμμή παίρνει τους επίσημους υπότιτλους σε αυτή τη γλώσσα. Το «Ίδια με τον ήχο» ακολουθεί τη γλώσσα που μιλιέται στο βίντεο."
+  },
+  "learnLangAudio": {
+    "message": "Ίδια με τον ήχο"
+  },
   "ttsFollowSpeedLabel": {
     "message": "Η φωνή ακολουθεί την ταχύτητα του βίντεο"
   },
