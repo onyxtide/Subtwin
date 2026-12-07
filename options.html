@@ -391,8 +391,26 @@
         </select>
       </div>
       <p class="ohint"><span data-i18n="pinyinKnownHint">点字幕里的词，把它标为「认识」，拼音就不再显示；再点一次取消。</span>
-        <b id="knownCount"></b>
-        <button type="button" class="obtn ghost" id="knownClear" data-i18n="pinyinKnownClear">清空认识的词</button></p>
+        <b id="knownCount"></b></p>
+      <!-- The known-word list: every word marked in the player (or added here),
+           with its pinyin and its meaning in "My language". Local to this
+           computer (storage.local). -->
+      <div class="oknown" id="knownBox">
+        <div class="oknown-bar">
+          <input type="text" id="knownAdd" spellcheck="false" autocomplete="off"
+                 data-i18n-ph="knownAddPh" placeholder="加词：你好 谢谢" aria-labelledby="knownAddBtn" />
+          <button type="button" class="obtn" id="knownAddBtn" data-i18n="knownAddBtn">添加</button>
+          <input type="text" id="knownFilter" spellcheck="false" autocomplete="off"
+                 data-i18n-ph="knownFilterPh" placeholder="搜索" aria-label="Search" />
+        </div>
+        <ul class="oknown-list" id="knownList"></ul>
+        <div class="oknown-bar">
+          <button type="button" class="obtn ghost" id="knownCsv" data-i18n="knownExportCsv">导出 CSV</button>
+          <button type="button" class="obtn ghost" id="knownAnki" data-i18n="knownExportAnki">导出 Anki</button>
+          <button type="button" class="obtn ghost" id="knownClear" data-i18n="pinyinKnownClear">清空认识的词</button>
+        </div>
+        <p class="ohint" data-i18n="knownAnkiHint">Anki：文件 › 导入，选这个 .txt 文件。</p>
+      </div>
       <p class="ohint" data-i18n="learnLangHint">在 Netflix 和 Crunchyroll 上，原文那一行用这个语言的官方字幕。选「与音频相同」时跟随视频的原声语言。</p>
       <p class="omsg" id="langMsg" role="status" aria-live="polite" hidden></p>
       <button type="button" class="obtn ghost" id="langReset" data-i18n="langsReset">恢复默认</button>
@@ -743,6 +761,7 @@
   </footer>
 
   <script src="languages.js"></script>
+  <script src="vendor/pinyin-pro.js"></script>
   <script src="fonts.js"></script>
   <script src="providers.js"></script>
   <script src="provider-icons.js"></script>
