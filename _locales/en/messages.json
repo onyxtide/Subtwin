@@ -71,7 +71,7 @@
     "message": "Translation"
   },
   "targetLang": {
-    "message": "Translation language"
+    "message": "My language"
   },
   "backendLabel": {
     "message": "Engine"
@@ -624,7 +624,7 @@
     "message": "Chrome would not open that page from here — paste chrome://extensions/shortcuts into the address bar."
   },
   "startTargetLabel": {
-    "message": "Translation language"
+    "message": "My language"
   },
   "startTargetHint": {
     "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong — the popup can change it any time."
@@ -885,7 +885,7 @@
     "message": "Most of your browser's own voices are installed on this computer and speak the line here. A few are not: Chrome also offers online voices — the ones whose names begin with \"Google\" — and for those the browser sends the line to its maker. With a cloud provider, the text to be spoken goes only to the provider you chose, and the key stays on this machine."
   },
   "ttsEnableLabel": {
-    "message": "Read the translation aloud in the video"
+    "message": "Read subtitles aloud in the video"
   },
   "ttsEnableHint": {
     "message": "When on, each subtitle's translation is spoken as it appears; a line whose translation isn't ready in time is skipped rather than caught up on later. While a line speaks, the video's own audio drops to the level set below. A line that runs long slows the picture a little and borrows the gap after it — with cloud voices and with the browser's own; the switch below keeps slowing so more of them finish."
@@ -1207,10 +1207,10 @@
     "message": "Forget every word marked as known?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning (Netflix, Crunchyroll subtitles)"
+    "message": "Language I'm learning"
   },
   "learnLangHint": {
-    "message": "On Netflix and Crunchyroll the original line uses the site's own subtitles in this language. \"Same as the audio\" follows the video's spoken language."
+    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
   },
   "learnLangAudio": {
     "message": "Same as the audio"
@@ -1370,5 +1370,23 @@
         "content": "$1"
       }
     }
+  },
+  "learnLangShort": {
+    "message": "I'm learning"
+  },
+  "learnLangNone": {
+    "message": "Not set"
+  },
+  "nativeLangLabel": {
+    "message": "My language"
+  },
+  "ttsReadLabel": {
+    "message": "Read aloud"
+  },
+  "ttsReadLearn": {
+    "message": "The language I'm learning"
+  },
+  "ttsReadNative": {
+    "message": "My language"
   }
 }

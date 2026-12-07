@@ -47,7 +47,14 @@ function uiLang() {
 }
 
 let state = { byoProvider: "", byoModel: "", byoBaseUrl: "", targetLang: "zh-CN",
+              learnLang: "", ttsRead: "learn",
               ttsProvider: "local-speech", ttsVoice: "", origFont: "system", transFont: "system" };
+// The language read-aloud speaks, which is what the voice pickers list voices
+// for: the learning language by default, the reader's own (targetLang) when
+// "Read aloud" says so or no learning language is set.
+function voiceLang() {
+  return (state.ttsRead !== "native" && state.learnLang) ? state.learnLang : state.targetLang;
+}
 // Which provider's panel is on screen. Deliberately NOT state.byoProvider:
 // clicking a name in the list means "let me set this one up", and it used to
 // switch the whole extension over to it on the spot — even with no key saved,
@@ -2088,7 +2095,7 @@ function paintTtsVoices(p) {
     return;
   }
   const choices = p.localVoices
-    ? localVoicesFor(state.targetLang) : ttsVoiceChoices(p);
+    ? localVoicesFor(voiceLang()) : ttsVoiceChoices(p);
   // An empty list for the browser's own voices is almost never the truth. It
   // means Chrome has not built its voice table YET: getVoices() answers with
   // an empty array until it has, and announces it with voiceschanged — but
@@ -2137,12 +2144,12 @@ function paintTtsVoices(p) {
       // surface.
       let sameLang = true;
       try {
-        const sp = P.tts.localVoiceSplit(window.speechSynthesis, state.targetLang);
+        const sp = P.tts.localVoiceSplit(window.speechSynthesis, voiceLang());
         sameLang = !sp || sp.matched !== false;
       } catch (_e) { /* keep quiet rather than warn on a broken read */ }
-      const info = LANGS.get(state.targetLang);
+      const info = LANGS.get(voiceLang());
       showTtsVoiceMsg(sameLang ? "" : tsub("ttsNoVoiceForLang",
-        [(info && info.native) || state.targetLang],
+        [(info && info.native) || voiceLang()],
         "这台电脑没有能读$1$的音色。下面列的是别的语言的音色——选中它，念出来就是那个语言的口音。"),
         sameLang ? null : "warn");
     }
@@ -2183,7 +2190,7 @@ function paintTtsVoices(p) {
     // Ordinary voices in the open, the machine packs at the bottom under
     // their own heading — the maintainer's call; single source in providers.js so the
     // popup renders the identical shape.
-    const split = P.tts.localVoiceSplit(window.speechSynthesis, state.targetLang);
+    const split = P.tts.localVoiceSplit(window.speechSynthesis, voiceLang());
     split.normal.forEach((v) => add(sel, v));
     if (split.machine.length) {
       const g = document.createElement("optgroup");
@@ -2211,7 +2218,7 @@ function paintTtsVoices(p) {
   // them — does not belong in that list.
   if (want && !inLanguage && !p.localVoices && !choices.includes(want) &&
       P.tts.voiceOwned(p, want) &&
-      P.tts.voiceAppliesTo(p, want, state.targetLang)) {
+      P.tts.voiceAppliesTo(p, want, voiceLang())) {
     add(sel, want);
     choices.push(want);
   }
@@ -2285,7 +2292,7 @@ function voiceToSave(p) {
   // it back anyway, so the page disagreed with itself and the engine replaced
   // the voice on every line.
   if (!offered && stored && P.tts.voiceOwned(p, stored) &&
-      P.tts.voiceAppliesTo(p, stored, state.targetLang)) {
+      P.tts.voiceAppliesTo(p, stored, voiceLang())) {
     return stored;
   }
   return sel.value || p.defaultVoice || "";
@@ -2491,7 +2498,7 @@ function initReadaloud() {
   if (learn && LANGS) {
     const same = document.createElement("option");
     same.value = "";
-    same.textContent = t("learnLangAudio", "Same as the audio");
+    same.textContent = t("learnLangNone", "Not set");
     learn.appendChild(same);
     for (const l of LANGS.all()) {
       const o = document.createElement("option");
@@ -2501,6 +2508,32 @@ function initReadaloud() {
     }
     chrome.storage.sync.get({ learnLang: "" }, (got) => { learn.value = (got && got.learnLang) || ""; });
     learn.addEventListener("change", () => { chrome.storage.sync.set({ learnLang: learn.value }); });
+  }
+  // "My language" is the existing translation-language setting (targetLang),
+  // offered here beside the learning language so the pair reads as one.
+  const nat = $("nativeLang");
+  if (nat && LANGS) {
+    for (const l of LANGS.all()) {
+      const o = document.createElement("option");
+      o.value = l.code;
+      o.textContent = l.native + " · " + l.en;
+      nat.appendChild(o);
+    }
+    chrome.storage.sync.get({ targetLang: "zh-CN" }, (got) => { nat.value = (got && got.targetLang) || "zh-CN"; });
+    nat.addEventListener("change", () => {
+      state.targetLang = nat.value;
+      chrome.storage.sync.set({ targetLang: nat.value });
+    });
+    chrome.storage.onChanged.addListener((c, area) => {
+      if (area === "sync" && c.targetLang && c.targetLang.newValue && nat.value !== c.targetLang.newValue) {
+        nat.value = c.targetLang.newValue;
+      }
+    });
+  }
+  const rd = $("ttsRead");
+  if (rd) {
+    chrome.storage.sync.get({ ttsRead: "learn" }, (got) => { rd.value = (got && got.ttsRead) || "learn"; });
+    rd.addEventListener("change", () => { chrome.storage.sync.set({ ttsRead: rd.value }); });
   }
   const pm = $("pinyinMode");
   if (pm) {
@@ -2564,7 +2597,7 @@ function initReadaloud() {
     // The one voice family Chinese listeners rate above the global engines
     // says so — but only when Chinese is what is being READ (the target
     // language, never the UI locale: an English UI reading zh still wants it).
-    o.textContent = (p.id === "qwen-tts" && /^zh\b/i.test(state.targetLang || ""))
+    o.textContent = (p.id === "qwen-tts" && /^zh\b/i.test(voiceLang() || ""))
       ? p.name + " · " + t("provTtsZhReco", "中文推荐")
       : p.name;
     sel.appendChild(o);
@@ -2585,7 +2618,7 @@ function initReadaloud() {
   // and are asked for fresh every time, being both free to read and liable to
   // change under us.)
   if (!cur.localVoices) {
-    catalogRestore("v " + (state.targetLang || ""), cur.id, (items, names) => {
+    catalogRestore("v " + (voiceLang() || ""), cur.id, (items, names) => {
       const now = P.tts.get(state.ttsProvider) || P.tts.list[0];
       if (!now || now.id !== cur.id) return;      // moved on while we asked
       for (const k in (names || {})) fetchedVoiceNames[k] = names[k];
@@ -2698,7 +2731,7 @@ function initReadaloud() {
     // is the usual way). Without this the Preview button is silent, and
     // nothing on this page can explain why.
     try { synth.resume(); } catch (_e) { /* ignore */ }
-    const lang = state.targetLang || "zh-CN";
+    const lang = voiceLang() || "zh-CN";
     const u = new SpeechSynthesisUtterance(
       (LANGS && LANGS.sample ? LANGS.sample(lang) : "") || "Hello.");
     u.lang = lang;
@@ -2794,7 +2827,7 @@ function initReadaloud() {
     // Which provider and which language, same as the two probe buttons: this
     // button had the same two races and got neither fix at the time.
     keyReady.then(() =>
-      sendToBackground({ type: "ttsVoices", provider: p.id, targetLang: state.targetLang }))
+      sendToBackground({ type: "ttsVoices", provider: p.id, targetLang: voiceLang() }))
       .then((resp) => {
         if (!resp || !resp.ok) {
           // Falling back to the built-in family is the honest failure: a voice
@@ -2810,7 +2843,7 @@ function initReadaloud() {
         fetchedVoices[p.id] = extra;
         // Pinned to the LANGUAGE it was fetched for, so that rides in the key
         // too — a Chinese catalogue must not be handed back for Japanese.
-        catalogSave("v " + (state.targetLang || ""), p.id, resp, extra, resp.names);
+        catalogSave("v " + (voiceLang() || ""), p.id, resp, extra, resp.names);
         if (extra.length) voiceCatalogue = "language";
         paintTtsVoices(p);
         // Say what changed and what it costs, not "more". These voices work for
@@ -2899,7 +2932,7 @@ function initReadaloud() {
     // was painted "connection failed", for a request that never left the
     // machine. Reproduced 2026-08-24 with the storage row to prove it.
     sendToBackground({ type: "ttsTest", voice: $("ttsVoiceSel").value,
-      provider: p.id, targetLang: state.targetLang })
+      provider: p.id, targetLang: voiceLang() })
       .then((resp) => {
         if (!resp || !resp.ok) {
           showTtsMsg(testErrText(resp && resp.code, p), "err", resp && resp.detail);
@@ -2978,7 +3011,7 @@ function initReadaloud() {
           // voiceOwned then fails and the probe quietly plays the new
           // family's default instead of the one on the menu.
           .then(() => sendToBackground({ type: "ttsTest", provider: p.id,
-            targetLang: state.targetLang,
+            targetLang: voiceLang(),
             voice: p.custom ? voiceToSave(p) : $("ttsVoiceSel").value }))
           .then((resp) => {
             if (!resp || !resp.ok) {
@@ -3123,6 +3156,9 @@ function initCrossPageSync() {
         if (r && document.activeElement !== r && r.value !== v) r.value = v;
         paintTtsUse();          // a region is what unlocks Azure's playback half
       }
+      const voiceWas = voiceLang();
+      if (c.learnLang) state.learnLang = String(c.learnLang.newValue || "");
+      if (c.ttsRead) state.ttsRead = String(c.ttsRead.newValue || "learn");
       if (c.targetLang) {
         const sel = $("startTargetSel");
         const v = String(c.targetLang.newValue || "");
@@ -3135,6 +3171,8 @@ function initCrossPageSync() {
         // engine had already stopped using.
         if (v) state.targetLang = v;
         fontsTargetChanged();
+      }
+      if (voiceLang() !== voiceWas) {
         // The fetched catalogue is pinned to the language it was fetched FOR
         // — the message under the menu says so. Keeping it on screen across a
         // language change made the menu lie: long ids the engine would now
@@ -3514,6 +3552,7 @@ wire();
 
 chrome.storage.sync.get(
   { byoProvider: "", byoModel: "", byoBaseUrl: "", targetLang: "zh-CN", langShown: null,
+    learnLang: "", ttsRead: "learn",
     byoModelBy: {}, byoSiteBy: {},
     ttsProvider: "local-speech", ttsVoice: "", engine: "auto",
     origFont: "system", transFont: "system" },

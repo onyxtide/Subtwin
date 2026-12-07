@@ -149,6 +149,15 @@
   // track-level and renders single-line (see the echo check in onCues).
   // For everything else a base-language match (en-US vs en, pt-BR vs pt) is a
   // no-op; YouTube offers no regional conversion there.
+  // Which language the second line is translated INTO, for a track in
+  // trackL. The learning language is always on screen: subtitles already in
+  // it get the reader's own language underneath; any other track gets the
+  // learning language. With no learning language set, the old single target.
+  function forLangFor(trackL) {
+    const learn = cfg && cfg.learnLang;
+    if (learn && trackL && !isSameLang(trackL, learn)) return learn;
+    return cfg.targetLang;
+  }
   function isSameLang(track, target) {
     const norm = (c) => {
       c = String(c || "").toLowerCase();
@@ -435,7 +444,7 @@
     // again further down (it is live, and the reader can change it while two
     // fetches are in flight) is how a verdict computed for the old target came
     // back labelled with the new one, and was believed.
-    const forLang = cfg.targetLang;
+    const forLang = forLangFor(trackLangOf(sourceUrl));
     const sameLang = isSameLang(trackLangOf(sourceUrl), forLang);
     const wantTlang = !sameLang && cfg.mode !== "gtx";
     // Pin ONE pot-bearing URL for both legs: sourceUrl is refreshed on every
@@ -1185,6 +1194,7 @@
         currentVideoId = videoIdFromLocation();
         cfg = {
           targetLang: d.targetLang,
+          learnLang: d.learnLang || "",
           // "auto" | "tlang" | "gtx" — anything unrecognized lands on auto.
           mode: (d.mode === "tlang" || d.mode === "gtx") ? d.mode : "auto"
         };

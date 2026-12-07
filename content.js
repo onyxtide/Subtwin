@@ -89,6 +89,9 @@
     // Netflix / Crunchyroll: which of the site's own subtitle tracks to show
     // as the original line ("" = the audio language). Language code.
     learnLang: "",
+    // Which line read-aloud speaks once a learning language is set: "learn"
+    // (the line in the learning language) or "native" (the reader's own).
+    ttsRead: "learn",
     // Pinyin over Chinese lines: "unknown" = only words not marked as known
     // (click a word to mark it), "all", or "off".
     pinyinMode: "unknown",
@@ -294,6 +297,49 @@
   let cueTrackKind = "";        // "asr" | "manual" | "" — from inject's captured URL
   let cueSameLang = false;      // track already speaks the target language —
                                 // nothing to translate, render single-line
+  // The language the second line is translated INTO for the cues on screen,
+  // as the page side decided it (forLang). With a learning language set it is
+  // the learning language for a track in any other language, and the reader's
+  // own language (targetLang) for a track already in the learning language,
+  // so the language being learned is always one of the two lines.
+  let cueTransLang = "";
+  function effTransLang(trackL) {
+    const learn = settings.learnLang;
+    if (learn && trackL && !sameLangCode(trackL, learn)) return learn;
+    return settings.targetLang;
+  }
+  function transLang() { return cueTransLang || effTransLang(trackLang()); }
+  function sameLangCode(a, b) {
+    const norm = (c) => {
+      c = String(c || "").toLowerCase().replace(/_/g, "-");
+      if (/^zh-(cn|sg|my|hans)/.test(c)) return "zh-hans";
+      if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-hant";
+      if (c === "in") return "id";
+      if (c === "iw") return "he";
+      return c;
+    };
+    const x = norm(a), y = norm(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    // zh-hans vs zh-hant are different scripts, but both are Chinese for the
+    // question "is this the language being learned".
+    return x.split("-")[0] === y.split("-")[0];
+  }
+  // Read-aloud speaks the line in the chosen language: the learning language
+  // (default) or the reader's own. When that line is the ORIGINAL subtitle
+  // (the track is already in it) the original is what gets read.
+  function ttsReadsOriginal() {
+    if (!settings.learnLang) return false;     // as before: the translation
+    if (cueSameLang) return true;              // one line, the original
+    const transIsLearn = sameLangCode(transLang(), settings.learnLang);
+    return settings.ttsRead === "native" ? transIsLearn : !transIsLearn;
+  }
+  function ttsLang() {
+    if (!ttsReadsOriginal()) return transLang();
+    const tl = trackLang();
+    if (settings.learnLang && sameLangCode(tl, settings.learnLang)) return settings.learnLang;
+    return tl || settings.targetLang;
+  }
   let cueTrackId = "";          // normKey of the track the caches were filled
                                 // for — a switch invalidates them
   let gtxNetFails = 0;          // consecutive network-dead gtx failures (group mode)
@@ -448,7 +494,10 @@
   // The BYO keys belong here too: a different provider/model/endpoint is a
   // different translator, so cached lines from the previous one must go.
   const RECUE_KEYS = new Set([
-    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl"
+    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl",
+    // The learning language decides which language the second line is in
+    // (see transLang), so it re-captures exactly like the target does.
+    "learnLang"
   ]);
 
   // Held so teardown can take it back. An orphaned script kept answering
@@ -501,8 +550,11 @@
     // this list that is also in RECUE_KEYS, where a no-op write is already
     // known to happen, and cutting off the line being spoken for a write that
     // changed nothing is a worse answer than doing nothing.
-    const langMoved = "targetLang" in changes &&
-      changes.targetLang && changes.targetLang.oldValue !== changes.targetLang.newValue;
+    const moved = (k) => k in changes && changes[k] &&
+      changes[k].oldValue !== changes[k].newValue;
+    // The learning language and the read-aloud choice move the spoken line to
+    // another language as surely as the target does.
+    const langMoved = moved("targetLang") || moved("learnLang") || moved("ttsRead");
     if (("ttsEnabled" in changes && !settings.ttsEnabled) ||
         "ttsProvider" in changes || "ttsVoice" in changes || langMoved) {
       ttsStop();
@@ -568,6 +620,7 @@
       tcueList = null;
       cueAligned = null;
       cueSameLang = false;          // the new target may need translating again
+      cueTransLang = "";
       cueEpoch++;
       activeGroupIdx = -1;
       if (cueTimer) {
@@ -577,11 +630,6 @@
       sendConfig();
     }
     if (area === "sync" && "pinyinMode" in changes) rewriteLines();
-    if (area === "sync" && "learnLang" in changes && settings.enabled && !needRecue) {
-      // A different subtitle track on Netflix / Crunchyroll: the page side
-      // re-picks and posts fresh cues.
-      sendConfig();
-    }
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
 
@@ -1079,7 +1127,7 @@
     // is already in that language the overlay shows one line carrying the
     // original text — and that line is still in the target language, which is
     // what makes it the same-language case, so there is nothing special here.
-    const t = langTag(settings.targetLang);
+    const t = langTag(transLang());
     if (transEl.getAttribute("lang") !== t) {
       if (t) transEl.setAttribute("lang", t); else transEl.removeAttribute("lang");
     }
@@ -2762,6 +2810,11 @@
   function cueSpeechText(idx) {
     const cue = cueList && cueList[idx];
     if (!cue) return "";
+    if (ttsReadsOriginal()) {
+      const o = String(cue.text || "").replace(/\s*\n\s*/g, " ").trim();
+      if (!o || TTS_STAGE_NOTE.test(o) || o.charAt(0) === "♪") return null;
+      return o;
+    }
     if (cueSameLang) return null;
     const origText = cue.text;
     let text;
@@ -3138,7 +3191,7 @@
       // ask again when it arrives. That is the contract the worker's shedding
       // was written to, and it is what keeps a rate limit from being made
       // worse by the look-ahead.
-      { type: "ttsSpeak", text, targetLang: settings.targetLang, urgent: false },
+      { type: "ttsSpeak", text, targetLang: ttsLang(), urgent: false },
       (resp) => {
         // Freeing the slot comes first and happens on every path. A service
         // worker Chrome killed answers by setting lastError and nothing else;
@@ -3842,7 +3895,7 @@
       // what it is allowed to shed while it waits out a rate limit, and an
       // unflagged request is a shedable one — so without this, the one line
       // that has no second chance is the one it throws away.
-      { type: "ttsSpeak", text, targetLang: settings.targetLang, urgent: true }, (resp) => {
+      { type: "ttsSpeak", text, targetLang: ttsLang(), urgent: true }, (resp) => {
       // The lane is free again whatever the answer was, so the look-ahead goes
       // out now — on every path, including the ones that give up on this line.
       const fillNow = () => {
@@ -4148,7 +4201,7 @@
     const reqVid = cueVideoId;
     const reqEpoch = cueEpoch;
     const sent = extCall(() => chrome.runtime.sendMessage(
-      { type: "translate", text: cue.text, targetLang: settings.targetLang },
+      { type: "translate", text: cue.text, targetLang: transLang() },
       (resp) => {
         transInflight.delete(idx);
         if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
@@ -4361,10 +4414,10 @@
       ? {
           type: "translateAligned",
           texts: cueList.slice(g.startIdx, g.endIdx + 1).map((c) => c.text),
-          targetLang: settings.targetLang,
+          targetLang: transLang(),
           urgent: !!urgent
         }
-      : { type: "translate", text: g.text, targetLang: settings.targetLang, urgent: !!urgent };
+      : { type: "translate", text: g.text, targetLang: transLang(), urgent: !!urgent };
     const sent = extCall(() => chrome.runtime.sendMessage(
       request,
       (resp) => {
@@ -4480,8 +4533,10 @@
     // switching target away and back). The cues themselves are still the source
     // track, so keep them and drop only what was decided for the wrong target —
     // the fresh capture the language change already asked for will replace it.
-    const forOurTarget = !data.forLang || data.forLang === settings.targetLang;
+    const forOurTarget = !data.forLang || data.forLang === settings.targetLang ||
+      (!!settings.learnLang && data.forLang === settings.learnLang);
     cueSameLang = !!data.sameLang && forOurTarget;
+    cueTransLang = forOurTarget && data.forLang ? data.forLang : "";
     if (!forOurTarget) {
       cueAligned = null;                       // its trans are in the old language
       tcueList = null;
@@ -4553,7 +4608,7 @@
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
       extCall(() => chrome.runtime.sendMessage(
-        { type: "translate", text, targetLang: settings.targetLang },
+        { type: "translate", text, targetLang: transLang() },
         (resp) => {
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
@@ -4659,6 +4714,7 @@
     activeGroupIdx = -1;
     cueTrackKind = "";
     cueSameLang = false;
+    cueTransLang = "";
     clearPendingTimer();
     if (settings.enabled) startFallback();
   }
@@ -5454,6 +5510,7 @@
     activeGroupIdx = -1;
     cueTrackKind = "";
     cueSameLang = false;
+    cueTransLang = "";
     clearPendingTimer();
     nocuesFallback = false;
     transInflight.clear();
