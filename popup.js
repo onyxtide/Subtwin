@@ -12,7 +12,9 @@
 // than trust set(DEFAULTS) to cover them.
 const DEFAULTS = {
   enabled: true,
-  targetLang: "zh-CN",
+  targetLang: "zh-CN",         // the reader's own language
+  learnLang: "",               // the language being learned ("" = none set)
+  ttsRead: "learn",            // read aloud the "learn" line or the "native" one
   uiLocale: "auto",            // interface language; "auto" = follow the browser
   uiSkin: "default",           // optional skin; "default" = the stylesheets as written
   ttsEnabled: false,           // read the translation line aloud (own key)
@@ -342,7 +344,29 @@ function paintSegs() {
 // the options page — so add/remove lives there too.
 const MANAGE = "__manage__";
 
+function paintLearn() {
+  const sel = $("learnLang");
+  if (!sel || !self.YTDS_LANGS) return;
+  sel.textContent = "";
+  const none = document.createElement("option");
+  none.value = "";
+  none.textContent = t("learnLangNone", "—");
+  sel.appendChild(none);
+  for (const l of self.YTDS_LANGS.all()) {
+    const o = document.createElement("option");
+    o.value = l.code;
+    o.textContent = l.native;
+    sel.appendChild(o);
+  }
+  sel.value = state.learnLang || "";
+  const rd = $("ttsRead");
+  if (rd) rd.value = state.ttsRead === "native" ? "native" : "learn";
+  const row = $("ttsReadRow");
+  if (row) row.hidden = !state.learnLang;
+}
+
 function paintLangs() {
+  paintLearn();
   const sel = $("targetLang");
   if (!sel || !self.YTDS_LANGS) return;
   const L = self.YTDS_LANGS;
@@ -779,17 +803,22 @@ function initCompleteHint() {
 // has no voice table), while ttsVoice rides storage.sync between machines, so
 // the name may be one that only the other machine has. content.js looks it up
 // for real and falls back to the system default when it is not there.
+// The language read-aloud speaks (see content.js ttsLang): the learning
+// language unless "Read aloud" says the reader's own, or none is set.
+function voiceLang() {
+  return (state.ttsRead !== "native" && state.learnLang) ? state.learnLang : state.targetLang;
+}
 function ttsVoiceUsableHere(p, name) {
   const P2 = self.YTDS_PROVIDERS;
   if (!p || !name || !P2) return false;
   if (p.localVoices) {
     try {
-      return P2.tts.localVoiceNames(window.speechSynthesis, state.targetLang)
+      return P2.tts.localVoiceNames(window.speechSynthesis, voiceLang())
         .indexOf(name) >= 0;
     } catch (_e) { return false; }
   }
   return P2.tts.voiceOwned(p, name) &&
-    P2.tts.voiceAppliesTo(p, name, state.targetLang);
+    P2.tts.voiceAppliesTo(p, name, voiceLang());
 }
 
 // The button carries a static aria-label ("read-aloud settings"), and an
@@ -1055,7 +1084,7 @@ function familyVoices(p) {
   if (p.localVoices) {
     try {
       return self.YTDS_PROVIDERS.tts.localVoiceNames(
-        window.speechSynthesis, state.targetLang) || [];
+        window.speechSynthesis, voiceLang()) || [];
     } catch (_e) { return []; }
   }
   return (p.voices || []).filter((v) => ttsVoiceUsableHere(p, v));
@@ -1159,7 +1188,7 @@ function initTtsWatch() {
       // whether the card can offer the switch at all is decided from it. Left
       // off, the popup went on answering from the address it read when it
       // opened.
-      for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl"]) {
+      for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl", "learnLang", "ttsRead"]) {
         if (!changes[k]) continue;
         state[k] = changes[k].newValue == null ? "" : String(changes[k].newValue);
         touched = true;
@@ -1950,7 +1979,7 @@ async function voiceMenuItems(p) {
   // What this key fetched on the settings page. The machine's own voices are
   // never cached — they are asked for fresh, and they belong to this machine.
   if (!p.localVoices) {
-    const hit = await cachedCatalog("v " + (state.targetLang || ""), p.id);
+    const hit = await cachedCatalog("v " + (voiceLang() || ""), p.id);
     if (hit) {
       (hit.items || []).forEach((v) => {
         add(v);
@@ -2447,6 +2476,16 @@ function wire() {
     probeFonts().then(paintFontOptions);   // the translation line's language just changed
   });
   guardArrows($("targetLang"));
+  $("learnLang").addEventListener("change", (e) => {
+    setKey("learnLang", e.target.value);
+    paintLearn();
+    paintTtsCard();
+  });
+  guardArrows($("learnLang"));
+  $("ttsRead").addEventListener("change", (e) => {
+    setKey("ttsRead", e.target.value);
+    paintTtsCard();
+  });
 
   // backend info tooltip
   $("sumOpen").addEventListener("click", async () => {

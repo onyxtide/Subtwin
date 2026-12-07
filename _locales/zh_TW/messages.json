@@ -71,7 +71,7 @@
     "message": "翻譯"
   },
   "targetLang": {
-    "message": "譯文語言"
+    "message": "我的語言"
   },
   "backendLabel": {
     "message": "翻譯引擎"
@@ -624,7 +624,7 @@
     "message": "這一頁從這裡打不開。把 chrome://extensions/shortcuts 貼到網址列。"
   },
   "startTargetLabel": {
-    "message": "譯文語言"
+    "message": "我的語言"
   },
   "startTargetHint": {
     "message": "安裝時按你瀏覽器的語言偏好猜了一個。不對就在這裡換，之後也隨時能在彈窗裡改。"
@@ -884,7 +884,7 @@
     "message": "瀏覽器內建的音色，多數裝在你這台電腦上，由它自己念。也有幾個不是：Chrome 還提供連網音色——名字以「Google」開頭的那幾個——用它們時，瀏覽器會把這句話發給它的製造商。用雲端服務商時，要朗讀的文字只發給你選擇的那一家，Key 只存在本機。"
   },
   "ttsEnableLabel": {
-    "message": "在影片裡朗讀譯文"
+    "message": "在影片裡朗讀字幕"
   },
   "ttsEnableHint": {
     "message": "開著時，每句字幕出現就朗讀它的譯文；來不及翻譯的句子會被跳過，之後也不會補讀。朗讀期間，原聲會降到下面設定的檔位。句子長到讀不完時，畫面會稍微放慢、借用後面的空隙——雲端音色和瀏覽器自帶的音色都這樣；想讓更多句子讀完，開下面那個開關。"
@@ -1202,10 +1202,10 @@
     "message": "清空所有標為認識的詞？"
   },
   "learnLangLabel": {
-    "message": "我在學的語言（Netflix、Crunchyroll 字幕）"
+    "message": "我在學的語言"
   },
   "learnLangHint": {
-    "message": "在 Netflix 和 Crunchyroll 上，原文那一行用這個語言的官方字幕。選「與音訊相同」時跟隨影片的原聲語言。"
+    "message": "你在學的語言總是兩行之一。字幕本身就是這種語言時，下面顯示你的語言；字幕是別的語言時，會翻譯成這種語言。在 Netflix 和 Crunchyroll 上，有這種語言的字幕時會自動開啟。未設定時：全部翻譯成你的語言。"
   },
   "learnLangAudio": {
     "message": "與音訊相同"
@@ -1360,5 +1360,23 @@
         "content": "$1"
       }
     }
+  },
+  "learnLangShort": {
+    "message": "我在學"
+  },
+  "learnLangNone": {
+    "message": "未設定"
+  },
+  "nativeLangLabel": {
+    "message": "我的語言"
+  },
+  "ttsReadLabel": {
+    "message": "朗讀"
+  },
+  "ttsReadLearn": {
+    "message": "我在學的語言"
+  },
+  "ttsReadNative": {
+    "message": "我的語言"
   }
 }

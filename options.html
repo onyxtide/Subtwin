@@ -368,8 +368,19 @@
       <!-- Netflix / Crunchyroll: the site's own subtitle track to show as the
            original line. -->
       <div class="orow">
-        <label for="learnLang"><span data-i18n="learnLangLabel">我在学的语言（Netflix、Crunchyroll 字幕）</span></label>
+        <label for="learnLang"><span data-i18n="learnLangLabel">我在学的语言</span></label>
         <select id="learnLang"></select>
+      </div>
+      <div class="orow">
+        <label for="nativeLang"><span data-i18n="nativeLangLabel">我的语言</span></label>
+        <select id="nativeLang"></select>
+      </div>
+      <div class="orow">
+        <label for="ttsRead"><span data-i18n="ttsReadLabel">朗读</span></label>
+        <select id="ttsRead">
+          <option value="learn" data-i18n="ttsReadLearn">我在学的语言</option>
+          <option value="native" data-i18n="ttsReadNative">我的语言</option>
+        </select>
       </div>
       <div class="orow">
         <label for="pinyinMode"><span data-i18n="pinyinModeLabel">中文字幕上的拼音</span></label>

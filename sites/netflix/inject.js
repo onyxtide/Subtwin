@@ -68,6 +68,15 @@
 
   // Base-language match, with the two Chinese scripts kept apart (the same
   // rule the YouTube side uses).
+  // Which language the second line is translated INTO, for a track in
+  // trackL. The learning language is always on screen: subtitles already in
+  // it get the reader's own language underneath; any other track gets the
+  // learning language. With no learning language set, the old single target.
+  function forLangFor(trackL) {
+    const learn = cfg && cfg.learnLang;
+    if (learn && trackL && !isSameLang(trackL, learn)) return learn;
+    return cfg.targetLang;
+  }
   function isSameLang(track, target) {
     const norm = (c) => {
       c = String(c || "").toLowerCase();
@@ -261,8 +270,8 @@
     const trackLang = lang || pick.lang || "";
     post("cues", {
       cues, tcues: null, aligned: null, trackKind: "manual",
-      sameLang: isSameLang(trackLang, cfg.targetLang),
-      forLang: cfg.targetLang,
+      sameLang: isSameLang(trackLang, forLangFor(trackLang)),
+      forLang: forLangFor(trackLang),
       tlangStatus: 0,
       // content.js reads the language off this through DS_SITE.trackLang
       trackId: "nf:" + vid + ":" + trackKey(t) + "|" + trackLang,
@@ -299,11 +308,22 @@
         t && !t.isNoneTrack && !t.isForcedNarrative && !t.isImageBased);
       if (!list.length) return;
       autoPickedFor = vid;
-      if (textTrack()) return;                       // already showing one
+      const want = cfg.learnLang;
+      const cur = textTrack();
+      // Netflix remembers the last subtitle language, so a track is usually
+      // on already. Once per episode, a learning-language track wins over it;
+      // a track the viewer picks after that is left alone.
+      const learnT = want && list.find((t) => isSameLang(trackLangOf(t), want));
+      if (cur) {
+        if (learnT && !isSameLang(trackLangOf(cur), want)) p.setTimedTextTrack(learnT);
+        return;
+      }
       const audio = p.getAudioTrack && p.getAudioTrack();
       const al = audio && (audio.bcp47 || audio.language);
-      const want = cfg.learnLang;
-      const pick = (want && list.find((t) => isSameLang(trackLangOf(t), want))) ||
+      // Learning language first, then the reader's own (the learning language
+      // is then the translation line), then the audio's, then English.
+      const pick = learnT ||
+        (want && list.find((t) => isSameLang(trackLangOf(t), cfg.targetLang))) ||
         list.find((t) => isSameLang(trackLangOf(t), al)) ||
         list.find((t) => /^en\b/i.test(trackLangOf(t))) || list[0];
       if (pick) p.setTimedTextTrack(pick);
