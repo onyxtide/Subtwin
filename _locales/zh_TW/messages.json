@@ -1172,6 +1172,35 @@
   "statusTrackRetry": {
     "message": "字幕軌沒拿到，正在自動重試；急的話重新整理頁面立即重來。"
   },
+  "pinyinModeLabel": {
+    "message": "中文字幕上的拼音"
+  },
+  "pinyinModeUnknown": {
+    "message": "只給生詞"
+  },
+  "pinyinModeAll": {
+    "message": "所有詞"
+  },
+  "pinyinModeOff": {
+    "message": "關閉"
+  },
+  "pinyinKnownHint": {
+    "message": "點字幕裡的詞，把它標為「認識」，拼音就不再顯示；再點一次取消。"
+  },
+  "pinyinKnownClear": {
+    "message": "清空認識的詞"
+  },
+  "pinyinKnownCount": {
+    "message": "已認識 $N$ 個詞",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinyinKnownClearConfirm": {
+    "message": "清空所有標為認識的詞？"
+  },
   "learnLangLabel": {
     "message": "我在學的語言（Netflix、Crunchyroll 字幕）"
   },

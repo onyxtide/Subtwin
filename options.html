@@ -371,6 +371,17 @@
         <label for="learnLang"><span data-i18n="learnLangLabel">我在学的语言（Netflix、Crunchyroll 字幕）</span></label>
         <select id="learnLang"></select>
       </div>
+      <div class="orow">
+        <label for="pinyinMode"><span data-i18n="pinyinModeLabel">中文字幕上的拼音</span></label>
+        <select id="pinyinMode">
+          <option value="unknown" data-i18n="pinyinModeUnknown">只给生词</option>
+          <option value="all" data-i18n="pinyinModeAll">所有词</option>
+          <option value="off" data-i18n="pinyinModeOff">关闭</option>
+        </select>
+      </div>
+      <p class="ohint"><span data-i18n="pinyinKnownHint">点字幕里的词，把它标为「认识」，拼音就不再显示；再点一次取消。</span>
+        <b id="knownCount"></b>
+        <button type="button" class="obtn ghost" id="knownClear" data-i18n="pinyinKnownClear">清空认识的词</button></p>
       <p class="ohint" data-i18n="learnLangHint">在 Netflix 和 Crunchyroll 上，原文那一行用这个语言的官方字幕。选「与音频相同」时跟随视频的原声语言。</p>
       <p class="omsg" id="langMsg" role="status" aria-live="polite" hidden></p>
       <button type="button" class="obtn ghost" id="langReset" data-i18n="langsReset">恢复默认</button>

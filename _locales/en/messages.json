@@ -1177,6 +1177,35 @@
   "statusTrackRetry": {
     "message": "The subtitle track hasn't arrived — retrying automatically. In a hurry? Refresh the page to try again now."
   },
+  "pinyinModeLabel": {
+    "message": "Pinyin on Chinese subtitles"
+  },
+  "pinyinModeUnknown": {
+    "message": "Only new words"
+  },
+  "pinyinModeAll": {
+    "message": "Every word"
+  },
+  "pinyinModeOff": {
+    "message": "Off"
+  },
+  "pinyinKnownHint": {
+    "message": "Click a word in the subtitles to mark it as known and its pinyin goes away; click again to undo."
+  },
+  "pinyinKnownClear": {
+    "message": "Forget known words"
+  },
+  "pinyinKnownCount": {
+    "message": "$N$ known words",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinyinKnownClearConfirm": {
+    "message": "Forget every word marked as known?"
+  },
   "learnLangLabel": {
     "message": "Language I'm learning (Netflix, Crunchyroll subtitles)"
   },

@@ -63,6 +63,8 @@
       "js": [
         "fonts.js",
         "sites/youtube/site.js",
+        "vendor/pinyin-pro.js",
+        "pinyin.js",
         "content.js"
       ],
       "css": [
@@ -90,6 +92,8 @@
       "js": [
         "fonts.js",
         "sites/netflix/site.js",
+        "vendor/pinyin-pro.js",
+        "pinyin.js",
         "content.js"
       ],
       "css": [
@@ -118,6 +122,8 @@
       "js": [
         "fonts.js",
         "sites/crunchyroll/site.js",
+        "vendor/pinyin-pro.js",
+        "pinyin.js",
         "content.js"
       ],
       "css": [
