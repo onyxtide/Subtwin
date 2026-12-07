@@ -89,6 +89,9 @@
     // Netflix / Crunchyroll: which of the site's own subtitle tracks to show
     // as the original line ("" = the audio language). Language code.
     learnLang: "",
+    // Pinyin over Chinese lines: "unknown" = only words not marked as known
+    // (click a word to mark it), "all", or "off".
+    pinyinMode: "unknown",
     engine: "auto",              // "auto" | "tlang" | "gtx" | "byo" (source of
                                  // truth since 3.4; "byo" = own key, since 3.6)
     backend: "tlang",            // legacy pre-3.4 key ("tlang" | "gtx"); kept as a
@@ -572,7 +575,9 @@
         setTranslation("", "");
       }
       sendConfig();
-    } else if (area === "sync" && "learnLang" in changes && settings.enabled) {
+    }
+    if (area === "sync" && "pinyinMode" in changes) rewriteLines();
+    if (area === "sync" && "learnLang" in changes && settings.enabled && !needRecue) {
       // A different subtitle track on Netflix / Crunchyroll: the page side
       // re-picks and posts fresh cues.
       sendConfig();
@@ -613,6 +618,7 @@
     for (const el of [transEl, origEl]) {
       el.addEventListener("mousedown", onLineMouseDown);
       el.addEventListener("contextmenu", onLineContextMenu);
+      el.addEventListener("click", onWordClick);
     }
     buildHandle();                  // drag grip (its listeners die with overlay)
     overlay.classList.toggle("ytds-shorts", isShorts());
@@ -1167,12 +1173,29 @@
     return el.contains(s.anchorNode) || el.contains(s.focusNode);
   }
 
+  // Every write of a line's text goes through here: Chinese lines get pinyin
+  // (pinyin.js), everything else is plain text exactly as before.
+  function writeLine(el, text) {
+    if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode);
+    else el.textContent = text;
+  }
+  // The known-word list changed (here or in another tab): redraw both lines
+  // from their raw text so a word just marked loses its pinyin at once.
+  function rewriteLines() {
+    if (!overlay || !origEl || !transEl) return;
+    for (const el of [origEl, transEl]) {
+      if (el.__dsRaw != null && !selectionInside(el)) writeLine(el, el.__dsRaw);
+    }
+    updateEmptyState();
+  }
+  if (globalThis.DS_PINYIN) DS_PINYIN.onChange(rewriteLines);
+
   function setOriginal(text) {
     if (!ensureOverlay()) return;
     const next = text || "";
     if (selectionInside(origEl)) { pendingOrig = next; return; }
     pendingOrig = null;
-    origEl.textContent = next;
+    writeLine(origEl, next);
     updateEmptyState();
   }
 
@@ -1182,7 +1205,7 @@
     if (arguments.length > 1) lastTransSource = forSource || "";
     if (selectionInside(transEl)) { pendingTrans = next; return; }
     pendingTrans = null;
-    transEl.textContent = next;
+    writeLine(transEl, next);
     updateEmptyState();
   }
 
@@ -1194,8 +1217,8 @@
     pendingOrig = null;
     pendingTrans = null;
     if (!overlay) return;
-    origEl.textContent = "";
-    transEl.textContent = "";
+    writeLine(origEl, "");
+    writeLine(transEl, "");
     lastTransSource = "";
     updateEmptyState();
   }
@@ -1204,10 +1227,10 @@
   function flushHeldLines() {
     if (!overlay) return;
     if (pendingOrig !== null && !selectionInside(origEl)) {
-      origEl.textContent = pendingOrig; pendingOrig = null;
+      writeLine(origEl, pendingOrig); pendingOrig = null;
     }
     if (pendingTrans !== null && !selectionInside(transEl)) {
-      transEl.textContent = pendingTrans; pendingTrans = null;
+      writeLine(transEl, pendingTrans); pendingTrans = null;
     }
     updateEmptyState();
   }
@@ -1234,7 +1257,24 @@
   // strayClickArmed for exactly that click.
   let selectGesture = false;
   let strayClickArmed = false;
+  // A Chinese word (pinyin.js wraps each in .ytds-w) is clickable: a click
+  // marks it known (its pinyin goes) or, on a known word, unmarks it. The
+  // click is the word's alone and must not reach the player (play/pause).
+  function wordAt(e) {
+    if (!settings.pinyinMode || settings.pinyinMode === "off") return null;
+    const w = e.target && e.target.closest && e.target.closest(".ytds-w");
+    return w && overlay && overlay.contains(w) ? w : null;
+  }
+  function onWordClick(e) {
+    const w = wordAt(e);
+    if (!w || !globalThis.DS_PINYIN) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const word = w.dataset.w;
+    DS_PINYIN.setKnown(word, !DS_PINYIN.isKnown(word));
+  }
   function onLineMouseDown(e) {
+    if (wordAt(e)) { e.stopPropagation(); return; }
     if (!settings.selectText || e.button !== 0) return;
     selectGesture = true;
     strayClickArmed = false;
