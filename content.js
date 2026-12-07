@@ -767,8 +767,9 @@
     const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, Math.round(v)));
     settings.origSize = clampSize(resizing.orig * f);
     settings.transSize = clampSize(resizing.trans * f);
-    if (origEl) origEl.style.fontSize = settings.origSize + "px";
-    if (transEl) transEl.style.fontSize = settings.transSize + "px";
+    for (const el of [origEl, transEl]) {
+      if (el) el.style.fontSize = settings[stylePrefix(el) + "Size"] + "px";
+    }
     e.preventDefault();
     e.stopPropagation();
   }
@@ -1214,33 +1215,41 @@
     }
   }
 
+  function learnIsTrans() {
+    return !!settings.learnLang && !cueSameLang && !!cueTransLang &&
+      sameLangCode(cueTransLang, settings.learnLang);
+  }
+  // Which line's settings (orig* or trans*) style this element right now.
+  function stylePrefix(el) {
+    return (el === origEl) !== learnIsTrans() ? "orig" : "trans";
+  }
+
   function styleOverlay() {
     if (!overlay) return;
     applySelectText();
 
     // spacing + order
     overlay.style.gap = (Number(settings.rowGap) || 0) + "px";
-    if (settings.order === "trans-top") {
+    // With the learning language as the TRANSLATION (subtitles in another
+    // language), the two lines swap order and looks, so the learning line
+    // always sits where, and looks how, it does over its own subtitles.
+    const swap = learnIsTrans();
+    if ((settings.order === "trans-top") !== swap) {
       overlay.style.flexDirection = "column";         // trans first (on top)
     } else {
       overlay.style.flexDirection = "column-reverse"; // orig first (on top)
     }
 
-    // original line
     ensureImportFont(settings.origFont);
     ensureImportFont(settings.transFont);
-    origEl.style.fontFamily = fontStack(settings.origFont);
-    origEl.style.fontSize = settings.origSize + "px";
-    origEl.style.color = settings.origColor;
-    origEl.style.background = rgba(settings.origBg, settings.origBgOpacity);
-    origEl.style.textShadow = outlineShadow(settings.origStroke, settings.origStrokeOpacity);
-
-    // translation line
-    transEl.style.fontFamily = fontStack(settings.transFont);
-    transEl.style.fontSize = settings.transSize + "px";
-    transEl.style.color = settings.transColor;
-    transEl.style.background = rgba(settings.transBg, settings.transBgOpacity);
-    transEl.style.textShadow = outlineShadow(settings.transStroke, settings.transStrokeOpacity);
+    for (const el of [origEl, transEl]) {
+      const p = stylePrefix(el);
+      el.style.fontFamily = fontStack(settings[p + "Font"]);
+      el.style.fontSize = settings[p + "Size"] + "px";
+      el.style.color = settings[p + "Color"];
+      el.style.background = rgba(settings[p + "Bg"], settings[p + "BgOpacity"]);
+      el.style.textShadow = outlineShadow(settings[p + "Stroke"], settings[p + "StrokeOpacity"]);
+    }
 
     paintLineLangs();
 
@@ -4713,6 +4722,7 @@
       (!!settings.learnLang && data.forLang === settings.learnLang);
     cueSameLang = !!data.sameLang && forOurTarget;
     cueTransLang = forOurTarget && data.forLang ? data.forLang : "";
+    if (overlay) styleOverlay();     // the learning line may have changed sides
     if (!forOurTarget) {
       cueAligned = null;                       // its trans are in the old language
       tcueList = null;
