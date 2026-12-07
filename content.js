@@ -2036,9 +2036,18 @@
     const b0 = parseFloat(menuEl.style.bottom) || 0;
     const over = b0 + mh - (pr.height - 4);
     if (over > 0) menuEl.style.bottom = Math.max(4, b0 - over) + "px";
-    // A button in the TOP half (the floating button on Netflix and
-    // Crunchyroll sits in the top-right corner) drops the menu below itself.
-    if (br.height && br.top - pr.top < pr.height / 2) {
+    // The floating button (Netflix, Crunchyroll) sits on the player's right
+    // edge, halfway down: open the menu beside it, to its left, centred on the
+    // button and kept inside the player.
+    if (br.height && toggleBtn.closest(".ytds-floatbar")) {
+      menuEl.style.bottom = "auto";
+      menuEl.style.right = Math.max(4, Math.round(pr.right - br.left + 8)) + "px";
+      const mh2 = menuEl.getBoundingClientRect().height;
+      const mid = br.top + br.height / 2 - pr.top;
+      const top = Math.min(Math.max(4, mid - mh2 / 2), Math.max(4, pr.height - mh2 - 4));
+      menuEl.style.top = Math.round(top) + "px";
+    } else if (br.height && br.top - pr.top < pr.height / 2) {
+      // A button in the TOP half drops the menu below itself.
       menuEl.style.bottom = "auto";
       menuEl.style.top = Math.round(br.bottom - pr.top + 6) + "px";
       menuEl.style.maxHeight = Math.max(96, Math.round(pr.bottom - br.bottom - 12)) + "px";

@@ -509,12 +509,15 @@ button.ytds-toggle:focus-visible {
 
 /* ---- floating player button (Netflix, Crunchyroll) ----------------------- */
 /* The YouTube button borrows .ytp-button from YouTube's own bar; these sites
-   get a small bar of ours in the player's top-right corner instead, shown
-   while the pointer is over the player (or while its menu is open). */
+   get a small bar of ours on the player's right edge, halfway down, shown
+   while the pointer is over the player (or while its menu is open). Not a
+   corner: Netflix and Crunchyroll keep their own icons there (Netflix's
+   report-a-problem flag sits top-right). */
 .ytds-floatbar {
   position: absolute;
-  top: 14px;
+  top: 50%;
   right: 14px;
+  transform: translateY(-50%);
   z-index: 2147483001;
   display: flex;
   gap: 6px;
