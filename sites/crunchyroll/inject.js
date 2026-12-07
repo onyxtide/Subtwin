@@ -41,6 +41,15 @@
     } catch (_e) { /* never throw */ }
   }
 
+  // Which language the second line is translated INTO, for a track in
+  // trackL. The learning language is always on screen: subtitles already in
+  // it get the reader's own language underneath; any other track gets the
+  // learning language. With no learning language set, the old single target.
+  function forLangFor(trackL) {
+    const learn = cfg && cfg.learnLang;
+    if (learn && trackL && !isSameLang(trackL, learn)) return learn;
+    return cfg.targetLang;
+  }
   function isSameLang(track, target) {
     const norm = (c) => {
       c = String(c || "").toLowerCase();
@@ -172,6 +181,7 @@
     const all = subs.concat(ccs);
     const want = cfg && cfg.learnLang;
     return (want && all.find((t) => isSameLang(t.lang, want))) ||
+      (want && all.find((t) => isSameLang(t.lang, cfg.targetLang))) ||
       (play.audio && all.find((t) => isSameLang(t.lang, play.audio))) ||
       all.find((t) => /^en/i.test(t.lang)) || all[0];
   }
@@ -205,8 +215,8 @@
     currentVideoId = vid;
     post("cues", {
       cues, tcues: null, aligned: null, trackKind: "manual",
-      sameLang: isSameLang(tr.lang, cfg.targetLang),
-      forLang: cfg.targetLang,
+      sameLang: isSameLang(tr.lang, forLangFor(tr.lang)),
+      forLang: forLangFor(tr.lang),
       tlangStatus: 0,
       trackId: "cr:" + vid + ":" + tr.kind + "|" + tr.lang,
       nonce: reqNonce,

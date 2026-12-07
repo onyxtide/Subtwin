@@ -89,6 +89,9 @@
     // Netflix / Crunchyroll: which of the site's own subtitle tracks to show
     // as the original line ("" = the audio language). Language code.
     learnLang: "",
+    // Which line read-aloud speaks once a learning language is set: "learn"
+    // (the line in the learning language) or "native" (the reader's own).
+    ttsRead: "learn",
     // Pinyin over Chinese lines: "unknown" = only words not marked as known
     // (click a word to mark it), "all", or "off".
     pinyinMode: "unknown",
@@ -256,6 +259,12 @@
   let dragStartY = 0;
   let dragSaveTimer = null;
   const DRAG_THRESHOLD = 3;    // px the pointer must move before it counts as a drag
+  // Resize: grips on the box's left/right edges and bottom-right corner scale
+  // BOTH lines' font sizes by how far the edge moved, and save them once at
+  // the end of the gesture (the same keys the popup's size slider writes).
+  let resizing = null;         // { edge, x, y, w, h, orig, trans } while a grip is held
+  const RESIZE_MIN_PX = 10;
+  const RESIZE_MAX_PX = 96;
 
   // cue mode
   let cueList = null;        // [{start,dur,end,text,trans?}]
@@ -294,6 +303,49 @@
   let cueTrackKind = "";        // "asr" | "manual" | "" — from inject's captured URL
   let cueSameLang = false;      // track already speaks the target language —
                                 // nothing to translate, render single-line
+  // The language the second line is translated INTO for the cues on screen,
+  // as the page side decided it (forLang). With a learning language set it is
+  // the learning language for a track in any other language, and the reader's
+  // own language (targetLang) for a track already in the learning language,
+  // so the language being learned is always one of the two lines.
+  let cueTransLang = "";
+  function effTransLang(trackL) {
+    const learn = settings.learnLang;
+    if (learn && trackL && !sameLangCode(trackL, learn)) return learn;
+    return settings.targetLang;
+  }
+  function transLang() { return cueTransLang || effTransLang(trackLang()); }
+  function sameLangCode(a, b) {
+    const norm = (c) => {
+      c = String(c || "").toLowerCase().replace(/_/g, "-");
+      if (/^zh-(cn|sg|my|hans)/.test(c)) return "zh-hans";
+      if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-hant";
+      if (c === "in") return "id";
+      if (c === "iw") return "he";
+      return c;
+    };
+    const x = norm(a), y = norm(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    // zh-hans vs zh-hant are different scripts, but both are Chinese for the
+    // question "is this the language being learned".
+    return x.split("-")[0] === y.split("-")[0];
+  }
+  // Read-aloud speaks the line in the chosen language: the learning language
+  // (default) or the reader's own. When that line is the ORIGINAL subtitle
+  // (the track is already in it) the original is what gets read.
+  function ttsReadsOriginal() {
+    if (!settings.learnLang) return false;     // as before: the translation
+    if (cueSameLang) return true;              // one line, the original
+    const transIsLearn = sameLangCode(transLang(), settings.learnLang);
+    return settings.ttsRead === "native" ? transIsLearn : !transIsLearn;
+  }
+  function ttsLang() {
+    if (!ttsReadsOriginal()) return transLang();
+    const tl = trackLang();
+    if (settings.learnLang && sameLangCode(tl, settings.learnLang)) return settings.learnLang;
+    return tl || settings.targetLang;
+  }
   let cueTrackId = "";          // normKey of the track the caches were filled
                                 // for — a switch invalidates them
   let gtxNetFails = 0;          // consecutive network-dead gtx failures (group mode)
@@ -448,7 +500,10 @@
   // The BYO keys belong here too: a different provider/model/endpoint is a
   // different translator, so cached lines from the previous one must go.
   const RECUE_KEYS = new Set([
-    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl"
+    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl",
+    // The learning language decides which language the second line is in
+    // (see transLang), so it re-captures exactly like the target does.
+    "learnLang"
   ]);
 
   // Held so teardown can take it back. An orphaned script kept answering
@@ -501,8 +556,11 @@
     // this list that is also in RECUE_KEYS, where a no-op write is already
     // known to happen, and cutting off the line being spoken for a write that
     // changed nothing is a worse answer than doing nothing.
-    const langMoved = "targetLang" in changes &&
-      changes.targetLang && changes.targetLang.oldValue !== changes.targetLang.newValue;
+    const moved = (k) => k in changes && changes[k] &&
+      changes[k].oldValue !== changes[k].newValue;
+    // The learning language and the read-aloud choice move the spoken line to
+    // another language as surely as the target does.
+    const langMoved = moved("targetLang") || moved("learnLang") || moved("ttsRead");
     if (("ttsEnabled" in changes && !settings.ttsEnabled) ||
         "ttsProvider" in changes || "ttsVoice" in changes || langMoved) {
       ttsStop();
@@ -568,6 +626,7 @@
       tcueList = null;
       cueAligned = null;
       cueSameLang = false;          // the new target may need translating again
+      cueTransLang = "";
       cueEpoch++;
       activeGroupIdx = -1;
       if (cueTimer) {
@@ -577,11 +636,6 @@
       sendConfig();
     }
     if (area === "sync" && "pinyinMode" in changes) rewriteLines();
-    if (area === "sync" && "learnLang" in changes && settings.enabled && !needRecue) {
-      // A different subtitle track on Netflix / Crunchyroll: the page side
-      // re-picks and posts fresh cues.
-      sendConfig();
-    }
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
 
@@ -602,7 +656,17 @@
   function ensureOverlay() {
     const player = getPlayer();
     if (!player) return null;
-    if (overlay && overlay.isConnected) return overlay;
+    if (overlay && overlay.isConnected) {
+      // The adapter can name a different mount than last time (Crunchyroll:
+      // the fullscreen element, or a wrapper that only now has its size);
+      // the box follows it instead of staying behind, invisible.
+      if (overlay.parentNode !== player) {
+        player.appendChild(overlay);
+        player.classList.add("ytds-host");
+        observePlayerControls(player);
+      }
+      return overlay;
+    }
 
     overlay = document.createElement("div");
     overlay.id = "ytds-overlay";
@@ -619,10 +683,16 @@
       el.addEventListener("mousedown", onLineMouseDown);
       el.addEventListener("contextmenu", onLineContextMenu);
       el.addEventListener("click", onWordClick);
+      el.addEventListener("mouseover", onWordOver);
+      el.addEventListener("mouseout", onWordOut);
     }
     buildHandle();                  // drag grip (its listeners die with overlay)
+    buildResizeGrips();
     overlay.classList.toggle("ytds-shorts", isShorts());
     player.appendChild(overlay);
+    // A site-neutral hook for "the pointer is over the player": the grips'
+    // visibility on sites whose own player classes say nothing usable.
+    player.classList.add("ytds-host");
     observePlayerControls(player);  // lift the overlay off the control bar
     styleOverlay();
     return overlay;
@@ -654,6 +724,65 @@
     handleEl.addEventListener("dblclick", onHandleDblClick);
 
     overlay.appendChild(handleEl);
+  }
+
+  function buildResizeGrips() {
+    for (const edge of ["l", "r", "br"]) {
+      const g = document.createElement("div");
+      g.className = "ytds-resize ytds-resize-" + edge;
+      g.dataset.edge = edge;
+      g.title = t("resizeTitle", "Drag to resize the subtitles");
+      g.addEventListener("pointerdown", onResizeDown);
+      g.addEventListener("pointermove", onResizeMove);
+      g.addEventListener("pointerup", onResizeUp);
+      g.addEventListener("pointercancel", onResizeUp);
+      overlay.appendChild(g);
+    }
+  }
+  function onResizeDown(e) {
+    if (!overlay) return;
+    const r = overlay.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    resizing = { edge: e.currentTarget.dataset.edge, x: e.clientX, y: e.clientY,
+      w: r.width, h: r.height,
+      orig: Number(settings.origSize) || 22, trans: Number(settings.transSize) || 24,
+      moved: false };
+    e.currentTarget.classList.add("ytds-dragging");
+    overlay.classList.add("ytds-drag", "ytds-notrans");
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_e) { /* ignore */ }
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  function onResizeMove(e) {
+    if (!resizing) return;
+    const dx = e.clientX - resizing.x, dy = e.clientY - resizing.y;
+    if (!resizing.moved && Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+    resizing.moved = true;
+    // The box is centred on its anchor, so an edge moving dx changes the
+    // width by 2*dx. The corner averages the width and height ratios.
+    const fw = resizing.edge === "l" ? (resizing.w - 2 * dx) / resizing.w
+      : (resizing.w + 2 * dx) / resizing.w;
+    const fh = (resizing.h + 2 * dy) / resizing.h;
+    const f = Math.max(0.3, resizing.edge === "br" ? (fw + fh) / 2 : fw);
+    const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, Math.round(v)));
+    settings.origSize = clampSize(resizing.orig * f);
+    settings.transSize = clampSize(resizing.trans * f);
+    if (origEl) origEl.style.fontSize = settings.origSize + "px";
+    if (transEl) transEl.style.fontSize = settings.transSize + "px";
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  function onResizeUp(e) {
+    if (!resizing) return;
+    const moved = resizing.moved;
+    resizing = null;
+    try { e.currentTarget.classList.remove("ytds-dragging"); } catch (_e) { /* ignore */ }
+    if (overlay) overlay.classList.remove("ytds-drag", "ytds-notrans");
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_e) { /* ignore */ }
+    if (!moved) return;
+    applyPosition();
+    extCall(() => chrome.storage.sync.set({
+      origSize: settings.origSize, transSize: settings.transSize }));
   }
 
   // ---- first-run discovery -------------------------------------------------
@@ -1079,7 +1208,7 @@
     // is already in that language the overlay shows one line carrying the
     // original text — and that line is still in the target language, which is
     // what makes it the same-language case, so there is nothing special here.
-    const t = langTag(settings.targetLang);
+    const t = langTag(transLang());
     if (transEl.getAttribute("lang") !== t) {
       if (t) transEl.setAttribute("lang", t); else transEl.removeAttribute("lang");
     }
@@ -1175,16 +1304,22 @@
 
   // Every write of a line's text goes through here: Chinese lines get pinyin
   // (pinyin.js), everything else is plain text exactly as before.
-  function writeLine(el, text) {
+  function writeLine(el, text, force) {
+    // The same line written again (the cue loop repaints) must not rebuild
+    // the word spans under the pointer: the hover card and the click on a
+    // word both hold on to them.
+    if (!force && el.__dsRaw === text && el.__dsMode === settings.pinyinMode) return;
+    if (wordCardFor && el.contains(wordCardFor)) hideWordCard();
+    el.__dsMode = settings.pinyinMode;
     if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode);
-    else el.textContent = text;
+    else { el.textContent = text; el.__dsRaw = text; }
   }
   // The known-word list changed (here or in another tab): redraw both lines
   // from their raw text so a word just marked loses its pinyin at once.
   function rewriteLines() {
     if (!overlay || !origEl || !transEl) return;
     for (const el of [origEl, transEl]) {
-      if (el.__dsRaw != null && !selectionInside(el)) writeLine(el, el.__dsRaw);
+      if (el.__dsRaw != null && !selectionInside(el)) writeLine(el, el.__dsRaw, true);
     }
     updateEmptyState();
   }
@@ -1271,7 +1406,89 @@
     e.stopPropagation();
     e.preventDefault();
     const word = w.dataset.w;
-    DS_PINYIN.setKnown(word, !DS_PINYIN.isKnown(word));
+    const nowKnown = !DS_PINYIN.isKnown(word);
+    const tr = wordTrCache.get(word + "|" + settings.targetLang) || "";
+    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang } : null);
+    if (nowKnown && !tr) {
+      // Fill the list's translation in when it arrives, without blocking.
+      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang }); });
+    }
+    hideWordCard();
+  }
+  // ---- word card ------------------------------------------------------------
+  // Hovering a word of a Chinese line shows it large with its pinyin and its
+  // meaning in the reader's OWN language (targetLang, "My language"), through
+  // the same translation engine the subtitles use. Display only: the card
+  // never takes the pointer; a click on the word still marks it known.
+  let wordCardEl = null, wordCardTimer = 0, wordCardFor = null;
+  const wordTrCache = new Map();               // "word|lang" -> translation
+  function wordTranslate(word, cb) {
+    const lang = settings.targetLang;
+    const key = word + "|" + lang;
+    if (wordTrCache.has(key)) { cb(wordTrCache.get(key)); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "translate", text: word, targetLang: lang, urgent: true }, (resp) => {
+        if (chrome.runtime.lastError) { cb(""); return; }
+        const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
+        if (tr) {
+          wordTrCache.set(key, tr);
+          if (wordTrCache.size > 400) wordTrCache.delete(wordTrCache.keys().next().value);
+        }
+        cb(tr);
+      }));
+    if (!sent) cb("");
+  }
+  function onWordOver(e) {
+    const w = wordAt(e);
+    if (!w || w === wordCardFor) return;
+    clearTimeout(wordCardTimer);
+    wordCardTimer = setTimeout(() => showWordCard(w), 220);
+  }
+  function onWordOut(e) {
+    const w = wordAt(e);
+    if (!w) return;
+    if (e.relatedTarget && w.contains(e.relatedTarget)) return;
+    clearTimeout(wordCardTimer);
+    hideWordCard();
+  }
+  function hideWordCard() {
+    clearTimeout(wordCardTimer);
+    wordCardFor = null;
+    if (wordCardEl) wordCardEl.remove();
+  }
+  function showWordCard(w) {
+    if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
+    const word = w.dataset.w;
+    wordCardFor = w;
+    if (!wordCardEl) {
+      wordCardEl = document.createElement("div");
+      wordCardEl.className = "ytds-wordcard";
+    }
+    wordCardEl.textContent = "";
+    const hz = document.createElement("div");
+    hz.className = "ytds-wc-hz";
+    hz.lang = "zh";
+    hz.textContent = word;
+    const py = document.createElement("div");
+    py.className = "ytds-wc-py";
+    py.textContent = (DS_PINYIN.wordPinyin && DS_PINYIN.wordPinyin(word)) || "";
+    const tr = document.createElement("div");
+    tr.className = "ytds-wc-tr";
+    tr.textContent = "…";
+    const hint = document.createElement("div");
+    hint.className = "ytds-wc-hint";
+    hint.textContent = DS_PINYIN.isKnown(word)
+      ? t("wordCardKnown", "Known. Click to unmark")
+      : t("wordCardMark", "Click to mark as known");
+    wordCardEl.append(hz, py, tr, hint);
+    overlay.appendChild(wordCardEl);
+    const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
+    wordCardEl.style.left = Math.round(wr.left + wr.width / 2 - or.left) + "px";
+    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
+    wordTranslate(word, (text) => {
+      if (wordCardFor !== w) return;
+      tr.textContent = text && text !== word ? text : "—";
+    });
   }
   function onLineMouseDown(e) {
     if (wordAt(e)) { e.stopPropagation(); return; }
@@ -1810,6 +2027,13 @@
     const b0 = parseFloat(menuEl.style.bottom) || 0;
     const over = b0 + mh - (pr.height - 4);
     if (over > 0) menuEl.style.bottom = Math.max(4, b0 - over) + "px";
+    // A button in the TOP half (the floating button on Netflix and
+    // Crunchyroll sits in the top-right corner) drops the menu below itself.
+    if (br.height && br.top - pr.top < pr.height / 2) {
+      menuEl.style.bottom = "auto";
+      menuEl.style.top = Math.round(br.bottom - pr.top + 6) + "px";
+      menuEl.style.maxHeight = Math.max(96, Math.round(pr.bottom - br.bottom - 12)) + "px";
+    }
     // …and the same care sideways, which it never had. The menu hangs to the
     // LEFT of a right-aligned anchor, and the anchor is draggable: park the
     // button near the left edge and the menu opened off the side of the
@@ -2331,24 +2555,47 @@
   // matches the tempo the viewer chose). At <=1.4x every number is identical
   // to before (four-way review 2026-09-01, 4/4; the owner's own ask).
   function ttsRateMaxFor(vRate) {
+    // Locked to the video: the voice never goes faster than the viewer's own
+    // rate, so the only ways to fit a long line are the video slowdown, the
+    // borrowed budget and, last, the cut. Speech is never sped up past it.
+    if (settings.ttsFollowSpeed) return ttsLockedRate(vRate);
     return Math.min(2, Math.max(TTS_RATE_MAX, vRate || 1));
   }
-  // Speech's resting speed. With ttsFollowSpeed on, the voice moves with
-  // the viewer's own rate: a learner who slows the picture to 0.75x to catch
-  // every word gets the spoken line at 0.75x as well, instead of a voice that
-  // stays at full speed over a slowed scene. Never below TTS_FOLLOW_MIN
-  // (time-stretch turns mushy past that) and never above the line's ceiling,
-  // so the fit maths above it are untouched: a line that needs MORE speed
-  // than this still gets it.
-  const TTS_FOLLOW_MIN = 0.5;
+  // Speech's resting speed. With ttsFollowSpeed on, the voice is LOCKED to
+  // the viewer's own rate, for every engine (cloud audio and the browser's
+  // own voices): 0.5x video means 0.5x speech, 1.5x means 1.5x. The first
+  // cut only used the rate as a floor, so every line that needed a little
+  // more speed to fit its cue got it, and at 0.75x a typical line still came
+  // out near 1x. The owner's ask (2026-12-07) is exact: the voice speed is
+  // the video speed. Clamped to what both engines accept comfortably.
+  // Cloud audio plays through playbackRate with pitch preserved, so this
+  // works the same for every provider, ElevenLabs included, whatever speed
+  // range the provider's own API offers.
+  const TTS_FOLLOW_MIN = 0.25;
+  const TTS_FOLLOW_MAX = 4;
+  function ttsLockedRate(vRate) {
+    return Math.max(TTS_FOLLOW_MIN, Math.min(TTS_FOLLOW_MAX, vRate || 1));
+  }
   function ttsBaseRateFor(vRate, cap) {
     if (!settings.ttsFollowSpeed) return 1;
-    const r = Math.max(TTS_FOLLOW_MIN, vRate || 1);
-    return Math.min(cap || ttsRateMaxFor(vRate), r);
+    return ttsLockedRate(vRate);
+  }
+  // The viewer's rate changed (inject's report or the tick sampler). With the
+  // voice locked to it, the line already on air moves with it at once rather
+  // than at the next line. A browser voice cannot change speed mid-utterance;
+  // its next line picks the new rate up.
+  function ttsNoteUserBase(r) {
+    if (!(r > 0)) return;
+    const was = ttsUserBase;
+    ttsUserBase = r;
+    if (was && Math.abs(was - r) > 0.001 && settings.ttsFollowSpeed && ttsAudio) {
+      try { ttsAudio.playbackRate = ttsLockedRate(r); } catch (_e) { /* ignore */ }
+    }
   }
   // The urgent gear keeps its exact distance above the ceiling (1.55/1.4, so a
   // 1x viewer still gets precisely today's 1.55), capped in step with it.
   function ttsRateUrgentFor(cap) {
+    if (settings.ttsFollowSpeed) return cap;   // locked: no faster gear
     return Math.min(2.2, cap * (TTS_RATE_URGENT / TTS_RATE_MAX));
   }
   let ttsDebtMs = 0;
@@ -2739,6 +2986,11 @@
   function cueSpeechText(idx) {
     const cue = cueList && cueList[idx];
     if (!cue) return "";
+    if (ttsReadsOriginal()) {
+      const o = String(cue.text || "").replace(/\s*\n\s*/g, " ").trim();
+      if (!o || TTS_STAGE_NOTE.test(o) || o.charAt(0) === "♪") return null;
+      return o;
+    }
     if (cueSameLang) return null;
     const origText = cue.text;
     let text;
@@ -3080,6 +3332,13 @@
     // the cap IN FORCE, never back down through it (the dead-gear bug).
     if (ttsDebtMs > TTS_DEBT_CLEAR_MS)
       audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap, base);
+    // Locked to the video: whatever the tiers above decided, the voice speaks
+    // at the viewer's rate. (They already clamp to it; this is the guarantee.)
+    if (settings.ttsFollowSpeed) audio.playbackRate = base;
+    // Time-stretch, not tape speed: a slowed voice keeps its pitch. And the
+    // default rides along, so nothing that reloads the element resets it.
+    try { audio.preservesPitch = true; } catch (_e) { /* ignore */ }
+    try { audio.defaultPlaybackRate = audio.playbackRate; } catch (_e) { /* ignore */ }
     ttsTraceAdd({ k: "fit", vt: v ? Math.round(v.currentTime * 1000) : -1,
       dur: Math.round(durMs), left: Math.round(leftMs), own: Math.round(ownMs),
       debt: Math.round(ttsDebtMs), bor: Math.round(borrowed),
@@ -3108,7 +3367,7 @@
       // ask again when it arrives. That is the contract the worker's shedding
       // was written to, and it is what keeps a rate limit from being made
       // worse by the look-ahead.
-      { type: "ttsSpeak", text, targetLang: settings.targetLang, urgent: false },
+      { type: "ttsSpeak", text, targetLang: ttsLang(), urgent: false },
       (resp) => {
         // Freeing the slot comes first and happens on every path. A service
         // worker Chrome killed answers by setting lastError and nothing else;
@@ -3575,6 +3834,7 @@
       rate = ttsCruiseSpeech(rate, rateCap, base);
       fit = ttsCruiseFit(fit, vRate);
     }
+    if (settings.ttsFollowSpeed) rate = base;      // locked, as the audio path
     estAtRate = est / rate;
     // The cancel below is this path's takeover: when OUR utterance is still
     // mid-line, note how much of it the estimate says was thrown away.
@@ -3811,7 +4071,7 @@
       // what it is allowed to shed while it waits out a rate limit, and an
       // unflagged request is a shedable one — so without this, the one line
       // that has no second chance is the one it throws away.
-      { type: "ttsSpeak", text, targetLang: settings.targetLang, urgent: true }, (resp) => {
+      { type: "ttsSpeak", text, targetLang: ttsLang(), urgent: true }, (resp) => {
       // The lane is free again whatever the answer was, so the look-ahead goes
       // out now — on every path, including the ones that give up on this line.
       const fillNow = () => {
@@ -3930,7 +4190,7 @@
     // and every line after it was sized against a rate they never picked.
     if (!ttsAsked && !ttsHeld) {
       const live = video.playbackRate || 0;
-      if (live > 0) ttsUserBase = live;
+      if (live > 0) ttsNoteUserBase(live);
     }
     const t = video.currentTime * 1000;
     // Judge the jump BEFORE the cue transition below: the residual of the old
@@ -4117,7 +4377,7 @@
     const reqVid = cueVideoId;
     const reqEpoch = cueEpoch;
     const sent = extCall(() => chrome.runtime.sendMessage(
-      { type: "translate", text: cue.text, targetLang: settings.targetLang },
+      { type: "translate", text: cue.text, targetLang: transLang() },
       (resp) => {
         transInflight.delete(idx);
         if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
@@ -4330,10 +4590,10 @@
       ? {
           type: "translateAligned",
           texts: cueList.slice(g.startIdx, g.endIdx + 1).map((c) => c.text),
-          targetLang: settings.targetLang,
+          targetLang: transLang(),
           urgent: !!urgent
         }
-      : { type: "translate", text: g.text, targetLang: settings.targetLang, urgent: !!urgent };
+      : { type: "translate", text: g.text, targetLang: transLang(), urgent: !!urgent };
     const sent = extCall(() => chrome.runtime.sendMessage(
       request,
       (resp) => {
@@ -4449,8 +4709,10 @@
     // switching target away and back). The cues themselves are still the source
     // track, so keep them and drop only what was decided for the wrong target —
     // the fresh capture the language change already asked for will replace it.
-    const forOurTarget = !data.forLang || data.forLang === settings.targetLang;
+    const forOurTarget = !data.forLang || data.forLang === settings.targetLang ||
+      (!!settings.learnLang && data.forLang === settings.learnLang);
     cueSameLang = !!data.sameLang && forOurTarget;
+    cueTransLang = forOurTarget && data.forLang ? data.forLang : "";
     if (!forOurTarget) {
       cueAligned = null;                       // its trans are in the old language
       tcueList = null;
@@ -4522,7 +4784,7 @@
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
       extCall(() => chrome.runtime.sendMessage(
-        { type: "translate", text, targetLang: settings.targetLang },
+        { type: "translate", text, targetLang: transLang() },
         (resp) => {
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
@@ -4628,6 +4890,7 @@
     activeGroupIdx = -1;
     cueTrackKind = "";
     cueSameLang = false;
+    cueTransLang = "";
     clearPendingTimer();
     if (settings.enabled) startFallback();
   }
@@ -5334,7 +5597,7 @@
       // …unless an advert is playing: its own rate (usually 1.0) is not the
       // reader's chosen speed, and the first line after the ad would be paced
       // from it. cueTick's sampler already skips adverts; this path did not.
-      if (base > 0 && !isAdShowing()) ttsUserBase = base;
+      if (base > 0 && !isAdShowing()) ttsNoteUserBase(base);
       ttsHeld = Number(d.applied) || 0;
       return;
     }
@@ -5423,6 +5686,7 @@
     activeGroupIdx = -1;
     cueTrackKind = "";
     cueSameLang = false;
+    cueTransLang = "";
     clearPendingTimer();
     nocuesFallback = false;
     transInflight.clear();
@@ -5507,6 +5771,11 @@
 
   // single listener instances (added once; never accumulate)
   if (SITE.navEvent) window.addEventListener(SITE.navEvent, onNav, true);
+  // Entering or leaving fullscreen can change which element the adapter
+  // mounts into (Crunchyroll fullscreens a wrapper, not the video's parent).
+  document.addEventListener("fullscreenchange", () => {
+    if (overlay && settings.enabled) setTimeout(() => { if (overlay) ensureOverlay(); }, 50);
+  }, true);
   window.addEventListener("message", onInjectMessage, false);
 
   // Belt-and-braces nav watcher (mirrors inject.js): shorts swipes change the
