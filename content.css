@@ -482,3 +482,27 @@ button.ytds-toggle:focus-visible {
 #ytds-overlay.ytds-drag .ytds-resize {
   opacity: .85;
 }
+
+/* ---- word card (hover a Chinese word) ----------------------------------- */
+.ytds-wordcard {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  min-width: 96px;
+  max-width: 320px;
+  padding: 8px 14px 7px;
+  border-radius: 10px;
+  background: rgba(14, 12, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  line-height: 1.3;
+  white-space: normal;
+}
+.ytds-wc-hz { font-size: 30px; font-weight: 600; letter-spacing: .04em; }
+.ytds-wc-py { font-size: 16px; color: #ffd166; margin-top: 2px; }
+.ytds-wc-tr { font-size: 15px; margin-top: 4px; }
+.ytds-wc-hint { font-size: 11px; opacity: .6; margin-top: 6px; }

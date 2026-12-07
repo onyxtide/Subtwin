@@ -683,6 +683,8 @@
       el.addEventListener("mousedown", onLineMouseDown);
       el.addEventListener("contextmenu", onLineContextMenu);
       el.addEventListener("click", onWordClick);
+      el.addEventListener("mouseover", onWordOver);
+      el.addEventListener("mouseout", onWordOut);
     }
     buildHandle();                  // drag grip (its listeners die with overlay)
     buildResizeGrips();
@@ -1302,16 +1304,22 @@
 
   // Every write of a line's text goes through here: Chinese lines get pinyin
   // (pinyin.js), everything else is plain text exactly as before.
-  function writeLine(el, text) {
+  function writeLine(el, text, force) {
+    // The same line written again (the cue loop repaints) must not rebuild
+    // the word spans under the pointer: the hover card and the click on a
+    // word both hold on to them.
+    if (!force && el.__dsRaw === text && el.__dsMode === settings.pinyinMode) return;
+    if (wordCardFor && el.contains(wordCardFor)) hideWordCard();
+    el.__dsMode = settings.pinyinMode;
     if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode);
-    else el.textContent = text;
+    else { el.textContent = text; el.__dsRaw = text; }
   }
   // The known-word list changed (here or in another tab): redraw both lines
   // from their raw text so a word just marked loses its pinyin at once.
   function rewriteLines() {
     if (!overlay || !origEl || !transEl) return;
     for (const el of [origEl, transEl]) {
-      if (el.__dsRaw != null && !selectionInside(el)) writeLine(el, el.__dsRaw);
+      if (el.__dsRaw != null && !selectionInside(el)) writeLine(el, el.__dsRaw, true);
     }
     updateEmptyState();
   }
@@ -1398,7 +1406,89 @@
     e.stopPropagation();
     e.preventDefault();
     const word = w.dataset.w;
-    DS_PINYIN.setKnown(word, !DS_PINYIN.isKnown(word));
+    const nowKnown = !DS_PINYIN.isKnown(word);
+    const tr = wordTrCache.get(word + "|" + settings.targetLang) || "";
+    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang } : null);
+    if (nowKnown && !tr) {
+      // Fill the list's translation in when it arrives, without blocking.
+      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang }); });
+    }
+    hideWordCard();
+  }
+  // ---- word card ------------------------------------------------------------
+  // Hovering a word of a Chinese line shows it large with its pinyin and its
+  // meaning in the reader's OWN language (targetLang, "My language"), through
+  // the same translation engine the subtitles use. Display only: the card
+  // never takes the pointer; a click on the word still marks it known.
+  let wordCardEl = null, wordCardTimer = 0, wordCardFor = null;
+  const wordTrCache = new Map();               // "word|lang" -> translation
+  function wordTranslate(word, cb) {
+    const lang = settings.targetLang;
+    const key = word + "|" + lang;
+    if (wordTrCache.has(key)) { cb(wordTrCache.get(key)); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "translate", text: word, targetLang: lang, urgent: true }, (resp) => {
+        if (chrome.runtime.lastError) { cb(""); return; }
+        const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
+        if (tr) {
+          wordTrCache.set(key, tr);
+          if (wordTrCache.size > 400) wordTrCache.delete(wordTrCache.keys().next().value);
+        }
+        cb(tr);
+      }));
+    if (!sent) cb("");
+  }
+  function onWordOver(e) {
+    const w = wordAt(e);
+    if (!w || w === wordCardFor) return;
+    clearTimeout(wordCardTimer);
+    wordCardTimer = setTimeout(() => showWordCard(w), 220);
+  }
+  function onWordOut(e) {
+    const w = wordAt(e);
+    if (!w) return;
+    if (e.relatedTarget && w.contains(e.relatedTarget)) return;
+    clearTimeout(wordCardTimer);
+    hideWordCard();
+  }
+  function hideWordCard() {
+    clearTimeout(wordCardTimer);
+    wordCardFor = null;
+    if (wordCardEl) wordCardEl.remove();
+  }
+  function showWordCard(w) {
+    if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
+    const word = w.dataset.w;
+    wordCardFor = w;
+    if (!wordCardEl) {
+      wordCardEl = document.createElement("div");
+      wordCardEl.className = "ytds-wordcard";
+    }
+    wordCardEl.textContent = "";
+    const hz = document.createElement("div");
+    hz.className = "ytds-wc-hz";
+    hz.lang = "zh";
+    hz.textContent = word;
+    const py = document.createElement("div");
+    py.className = "ytds-wc-py";
+    py.textContent = (DS_PINYIN.wordPinyin && DS_PINYIN.wordPinyin(word)) || "";
+    const tr = document.createElement("div");
+    tr.className = "ytds-wc-tr";
+    tr.textContent = "…";
+    const hint = document.createElement("div");
+    hint.className = "ytds-wc-hint";
+    hint.textContent = DS_PINYIN.isKnown(word)
+      ? t("wordCardKnown", "Known. Click to unmark")
+      : t("wordCardMark", "Click to mark as known");
+    wordCardEl.append(hz, py, tr, hint);
+    overlay.appendChild(wordCardEl);
+    const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
+    wordCardEl.style.left = Math.round(wr.left + wr.width / 2 - or.left) + "px";
+    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
+    wordTranslate(word, (text) => {
+      if (wordCardFor !== w) return;
+      tr.textContent = text && text !== word ? text : "—";
+    });
   }
   function onLineMouseDown(e) {
     if (wordAt(e)) { e.stopPropagation(); return; }

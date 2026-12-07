@@ -2552,9 +2552,10 @@ function initReadaloud() {
   }
   if (kclear) kclear.addEventListener("click", () => {
     if (window.confirm(t("pinyinKnownClearConfirm", "Forget every word marked as known?"))) {
-      chrome.storage.local.set({ knownWords: [] });
+      chrome.storage.local.set({ knownWords: [], knownInfo: {} });
     }
   });
+  initKnownList();
   const follow = $("ttsFollowSpeed");
   if (follow) {
     chrome.storage.sync.get({ ttsFollowSpeed: true }, (got) => {
@@ -3602,3 +3603,122 @@ chrome.storage.sync.get(
   }
 );
 });                                // ← self.YTDS_I18N.init() gate around boot
+
+
+// ---- known words: the list, add, delete, export ---------------------------
+// Words marked as known in the player live in storage.local: knownWords (the
+// set the player reads) and knownInfo (pinyin, meaning, when). This list is
+// the reader's view of both: delete one, add some by hand, export them as a
+// spreadsheet or as an Anki deck.
+function knownPinyin(w) {
+  try { return self.pinyinPro ? self.pinyinPro.pinyin(w, { toneType: "symbol" }) : ""; }
+  catch (_e) { return ""; }
+}
+function knownLoad() {
+  return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {} }, (got) => {
+    res({ words: (got && got.knownWords) || [], info: (got && got.knownInfo) || {} });
+  }));
+}
+function knownRows(data) {
+  return data.words.map((w) => {
+    const i = data.info[w] || {};
+    return { w, py: i.py || knownPinyin(w), tr: i.tr || "", t: i.t || 0 };
+  }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w, "zh"));
+}
+async function knownRemove(word) {
+  const d = await knownLoad();
+  delete d.info[word];
+  chrome.storage.local.set({ knownWords: d.words.filter((x) => x !== word), knownInfo: d.info });
+}
+async function knownAddWords(list) {
+  const d = await knownLoad();
+  const have = new Set(d.words);
+  const fresh = [];
+  for (const w of list) {
+    if (!w || have.has(w)) continue;
+    have.add(w);
+    fresh.push(w);
+    d.info[w] = { py: knownPinyin(w), tr: "", lang: state.targetLang, t: Date.now() };
+  }
+  if (!fresh.length) return;
+  chrome.storage.local.set({ knownWords: Array.from(have), knownInfo: d.info });
+  // Meanings in "My language", one request per word, filled in as they come.
+  for (const w of fresh) {
+    const resp = await sendToBackground({ type: "translate", text: w, targetLang: state.targetLang });
+    const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
+    if (!tr || tr === w) continue;
+    const cur = await knownLoad();
+    if (!cur.words.includes(w)) continue;
+    cur.info[w] = Object.assign({}, cur.info[w], { tr, lang: state.targetLang });
+    chrome.storage.local.set({ knownInfo: cur.info });
+  }
+}
+function knownDownload(name, text, mime) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function initKnownList() {
+  const list = $("knownList");
+  if (!list) return;
+  const filter = $("knownFilter"), add = $("knownAdd"), addBtn = $("knownAddBtn");
+  const paint = async () => {
+    const rows = knownRows(await knownLoad());
+    const q = String((filter && filter.value) || "").trim().toLowerCase();
+    list.textContent = "";
+    for (const r of rows) {
+      if (q && !(r.w.includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
+      const li = document.createElement("li");
+      const hz = document.createElement("span"); hz.className = "kw-hz"; hz.lang = "zh"; hz.textContent = r.w;
+      const py = document.createElement("span"); py.className = "kw-py"; py.textContent = r.py;
+      const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr;
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "kw-del"; del.textContent = "×";
+      del.title = t("knownDelete", "Remove"); del.setAttribute("aria-label", t("knownDelete", "Remove") + " " + r.w);
+      del.addEventListener("click", () => knownRemove(r.w));
+      li.append(hz, py, tr, del);
+      list.appendChild(li);
+    }
+    if (!list.children.length) {
+      const li = document.createElement("li");
+      li.className = "kw-empty";
+      li.textContent = t("knownEmpty", "No words yet. Click a word in a Chinese subtitle, or add some above.");
+      list.appendChild(li);
+    }
+  };
+  paint();
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area === "local" && (ch.knownWords || ch.knownInfo)) paint();
+  });
+  if (filter) filter.addEventListener("input", paint);
+  const doAdd = () => {
+    const words = String(add.value || "").split(/[\s,，、;；\/]+/).map((x) => x.trim()).filter(Boolean);
+    add.value = "";
+    knownAddWords(words);
+  };
+  if (addBtn) addBtn.addEventListener("click", doAdd);
+  if (add) add.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doAdd(); } });
+  const csvCell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
+  const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
+  const csv = $("knownCsv"), anki = $("knownAnki");
+  if (csv) csv.addEventListener("click", async () => {
+    const rows = knownRows(await knownLoad());
+    const lines = ["word,pinyin,meaning,added"].concat(rows.map((r) =>
+      [r.w, r.py, r.tr, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",")));
+    // BOM so Excel opens the Chinese as UTF-8.
+    knownDownload("known-words.csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+  });
+  if (anki) anki.addEventListener("click", async () => {
+    const rows = knownRows(await knownLoad());
+    // Anki's text import (File > Import) reads these header lines: tab
+    // separated, HTML allowed, Basic note type, one deck. Front is the word,
+    // back is the pinyin over the meaning.
+    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:Subtwin known words",
+      "#columns:Front\tBack"];
+    const body = rows.map((r) => ankiCell(r.w) + "\t" + ankiCell(r.py) + (r.tr ? "<br>" + ankiCell(r.tr) : ""));
+    knownDownload("known-words-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
+  });
+}

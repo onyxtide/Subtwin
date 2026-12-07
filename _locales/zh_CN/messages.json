@@ -1186,7 +1186,7 @@
     "message": "关闭"
   },
   "pinyinKnownHint": {
-    "message": "点字幕里的词，把它标为「认识」，拼音就不再显示；再点一次取消。"
+    "message": "鼠标停在中文字幕的词上，可以看到拼音和你的语言的释义。点一下标为「认识」，拼音就不再显示；再点一次取消。"
   },
   "pinyinKnownClear": {
     "message": "清空认识的词"
@@ -1382,5 +1382,35 @@
   },
   "resizeTitle": {
     "message": "拖动可放大或缩小字幕"
+  },
+  "knownAddPh": {
+    "message": "加词：你好 谢谢"
+  },
+  "knownAddBtn": {
+    "message": "添加"
+  },
+  "knownFilterPh": {
+    "message": "搜索"
+  },
+  "knownExportCsv": {
+    "message": "导出 CSV"
+  },
+  "knownExportAnki": {
+    "message": "导出到 Anki"
+  },
+  "knownAnkiHint": {
+    "message": "Anki：文件 › 导入，选这个 .txt 文件。正面是词，背面是拼音和释义。"
+  },
+  "knownDelete": {
+    "message": "删除"
+  },
+  "knownEmpty": {
+    "message": "还没有词。点中文字幕里的词，或在上面添加。"
+  },
+  "wordCardKnown": {
+    "message": "已认识，点击取消"
+  },
+  "wordCardMark": {
+    "message": "点击标为认识"
   }
 }

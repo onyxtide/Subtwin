@@ -1142,7 +1142,7 @@
     "message": "Desactivado"
   },
   "pinyinKnownHint": {
-    "message": "Haz clic en una palabra de los subtítulos para marcarla como conocida y su pinyin desaparece; otro clic lo deshace."
+    "message": "Pasa el ratón por una palabra de un subtítulo chino para ver su pinyin y su significado en tu idioma. Haz clic para marcarla como conocida: su pinyin desaparece. Otro clic lo deshace."
   },
   "pinyinKnownClear": {
     "message": "Olvidar palabras conocidas"
@@ -1387,5 +1387,35 @@
   },
   "resizeTitle": {
     "message": "Arrastra para agrandar o achicar los subtítulos"
+  },
+  "knownAddPh": {
+    "message": "Añadir palabras: 你好 谢谢"
+  },
+  "knownAddBtn": {
+    "message": "Añadir"
+  },
+  "knownFilterPh": {
+    "message": "Buscar"
+  },
+  "knownExportCsv": {
+    "message": "Exportar CSV"
+  },
+  "knownExportAnki": {
+    "message": "Exportar para Anki"
+  },
+  "knownAnkiHint": {
+    "message": "Anki: Archivo › Importar y elige el .txt. Anverso: la palabra. Reverso: pinyin y significado."
+  },
+  "knownDelete": {
+    "message": "Quitar"
+  },
+  "knownEmpty": {
+    "message": "Aún no hay palabras. Haz clic en una palabra de un subtítulo chino o añádelas arriba."
+  },
+  "wordCardKnown": {
+    "message": "Conocida. Clic para desmarcar"
+  },
+  "wordCardMark": {
+    "message": "Clic para marcarla como conocida"
   }
 }
