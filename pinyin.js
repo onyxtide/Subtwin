@@ -9,6 +9,8 @@
 //
 // Known words live in chrome.storage.local under "knownWords" (an array of
 // strings): local to this computer, never synced, never sent anywhere.
+// "knownInfo" holds what the word list in the settings shows and exports:
+// { word: { py, tr, lang, t } } (pinyin, translation, its language, added at).
 (() => {
   "use strict";
   if (globalThis.DS_PINYIN) return;
@@ -30,10 +32,31 @@
     });
   } catch (_e) { /* extension context gone */ }
 
-  function setKnown(word, isKnown) {
+  function setKnown(word, isKnown, meta) {
     if (!word) return;
     if (isKnown) known.add(word); else known.delete(word);
-    try { chrome.storage.local.set({ knownWords: Array.from(known) }); } catch (_e) { /* ignore */ }
+    try {
+      chrome.storage.local.set({ knownWords: Array.from(known) });
+      chrome.storage.local.get({ knownInfo: {} }, (got) => {
+        const info = (got && got.knownInfo) || {};
+        if (isKnown) {
+          const prev = info[word] || {};
+          info[word] = Object.assign({ t: Date.now() }, prev, meta || {},
+            { py: (meta && meta.py) || prev.py || wordPinyin(word) });
+        } else {
+          delete info[word];
+        }
+        chrome.storage.local.set({ knownInfo: info });
+      });
+    } catch (_e) { /* ignore */ }
+  }
+
+  // The reading of a word on its own (the list and the hover card use it;
+  // a subtitle line uses the in-context readings below instead).
+  function wordPinyin(word) {
+    try {
+      return globalThis.pinyinPro.pinyin(word, { toneType: "symbol" });
+    } catch (_e) { return ""; }
   }
 
   let segmenter = null;
@@ -120,6 +143,7 @@
     render,
     isKnown: (w) => known.has(w),
     setKnown,
+    wordPinyin,
     count: () => known.size,
     onChange: (f) => listeners.add(f),
   });

@@ -71,7 +71,7 @@
     "message": "翻译"
   },
   "targetLang": {
-    "message": "译文语言"
+    "message": "我的语言"
   },
   "backendLabel": {
     "message": "翻译引擎"
@@ -624,7 +624,7 @@
     "message": "这一页从这里打不开。把 chrome://extensions/shortcuts 粘到地址栏。"
   },
   "startTargetLabel": {
-    "message": "译文语言"
+    "message": "我的语言"
   },
   "startTargetHint": {
     "message": "装好时按你浏览器的语言偏好猜了一个。不对就在这里换，之后也随时能在弹窗里改。"
@@ -885,7 +885,7 @@
     "message": "浏览器自带的音色，多数装在你这台电脑上，由它自己念。也有几个不是：Chrome 还提供联网音色——名字以「Google」开头的那几个——用它们时，浏览器会把这句话发给它的制造商。用云服务商时，要朗读的文本只发给你选择的那一家，Key 只存在本机。"
   },
   "ttsEnableLabel": {
-    "message": "在视频里朗读译文"
+    "message": "在视频里朗读字幕"
   },
   "ttsEnableHint": {
     "message": "开着时，每句字幕出现就朗读它的译文；来不及翻译的句子会被跳过，之后也不会补读。朗读期间，原声会降到下面设定的档位。句子长到读不完时，画面会稍微放慢、借用后面的空隙——云端音色和浏览器自带的音色都这样；想让更多句子读完，开下面那个开关。"
@@ -1186,7 +1186,7 @@
     "message": "关闭"
   },
   "pinyinKnownHint": {
-    "message": "点字幕里的词，把它标为「认识」，拼音就不再显示；再点一次取消。"
+    "message": "鼠标停在中文字幕的词上，可以看到拼音和你的语言的释义。点一下标为「认识」，拼音就不再显示；再点一次取消。"
   },
   "pinyinKnownClear": {
     "message": "清空认识的词"
@@ -1203,19 +1203,19 @@
     "message": "清空所有标为认识的词？"
   },
   "learnLangLabel": {
-    "message": "我在学的语言（Netflix、Crunchyroll 字幕）"
+    "message": "我在学的语言"
   },
   "learnLangHint": {
-    "message": "在 Netflix 和 Crunchyroll 上，原文那一行用这个语言的官方字幕。选「与音频相同」时跟随视频的原声语言。"
+    "message": "你在学的语言总是两行之一。字幕本身就是这种语言时，下面显示你的语言；字幕是别的语言时，会翻译成这种语言。在 Netflix 和 Crunchyroll 上，有这种语言的字幕时会自动打开。未设置时：全部翻译成你的语言。"
   },
   "learnLangAudio": {
     "message": "与音频相同"
   },
   "ttsFollowSpeedLabel": {
-    "message": "朗读速度跟随视频倍速"
+    "message": "朗读速度与视频倍速完全一致"
   },
   "ttsFollowSpeedHint": {
-    "message": "把视频放慢到 0.75 倍时，朗读也放慢到 0.75 倍（音调不变）；只有句子来不及读完时才会更快。关闭后朗读始终以正常速度开始。"
+    "message": "所有语音（浏览器自带或云端，包括 ElevenLabs）都以与视频完全相同的倍速朗读，范围 0.25 倍到 4 倍，音调不变。句子太长时会让视频稍微放慢，而不是加快朗读。关闭后朗读以正常速度进行，长句会加速以便读完。"
   },
   "ttsCompleteLabel": {
     "message": "尽量每句读完（密集处画面会更慢）"
@@ -1361,5 +1361,56 @@
         "content": "$1"
       }
     }
+  },
+  "learnLangShort": {
+    "message": "我在学"
+  },
+  "learnLangNone": {
+    "message": "未设置"
+  },
+  "nativeLangLabel": {
+    "message": "我的语言"
+  },
+  "ttsReadLabel": {
+    "message": "朗读"
+  },
+  "ttsReadLearn": {
+    "message": "我在学的语言"
+  },
+  "ttsReadNative": {
+    "message": "我的语言"
+  },
+  "resizeTitle": {
+    "message": "拖动可放大或缩小字幕"
+  },
+  "knownAddPh": {
+    "message": "加词：你好 谢谢"
+  },
+  "knownAddBtn": {
+    "message": "添加"
+  },
+  "knownFilterPh": {
+    "message": "搜索"
+  },
+  "knownExportCsv": {
+    "message": "导出 CSV"
+  },
+  "knownExportAnki": {
+    "message": "导出到 Anki"
+  },
+  "knownAnkiHint": {
+    "message": "Anki：文件 › 导入，选这个 .txt 文件。正面是词，背面是拼音和释义。"
+  },
+  "knownDelete": {
+    "message": "删除"
+  },
+  "knownEmpty": {
+    "message": "还没有词。点中文字幕里的词，或在上面添加。"
+  },
+  "wordCardKnown": {
+    "message": "已认识，点击取消"
+  },
+  "wordCardMark": {
+    "message": "点击标为认识"
   }
 }

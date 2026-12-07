@@ -12,9 +12,26 @@
   }
   function isVideoPage() { return !!videoId(); }
   function getVideo() { return isVideoPage() ? document.querySelector("video") : null; }
+  // The overlay mounts in the OUTERMOST element that is still the video's own
+  // size: Crunchyroll's controls and click layers are siblings further up than
+  // the video's parent, so a box mounted beside the <video> sat underneath
+  // them and its drag grip could never be grabbed. In fullscreen, the
+  // fullscreen element (else the box would be outside what is shown).
   function getPlayer() {
     const v = getVideo();
-    return v ? v.parentElement : null;
+    if (!v) return null;
+    const fs = document.fullscreenElement;
+    if (fs && fs !== v && fs.contains(v)) return fs;
+    const vr = v.getBoundingClientRect();
+    let best = v.parentElement;
+    if (!best || vr.width < 50 || vr.height < 50) return best;
+    for (let el = best.parentElement; el && el !== document.body && el !== document.documentElement;
+         el = el.parentElement) {
+      const r = el.getBoundingClientRect();
+      if (Math.abs(r.width - vr.width) > 4 || Math.abs(r.height - vr.height) > 4) break;
+      best = el;
+    }
+    return best;
   }
   // Crunchyroll's soft-subtitle layer (hidden by inject.js while active, but
   // still readable for the fallback).
@@ -45,11 +62,32 @@
     try { v.currentTime = sec; } catch (_e) { /* ignore */ }
   }
 
+  // No in-player control bar of ours to borrow (the site's own bar is a React
+  // tree that rebuilds as it hides), so the extension's button lives in a
+  // small bar of its own in the player's top-right corner, shown while the
+  // pointer is over the player. Same button, same menu as on YouTube.
+  function toggleButtonHost(player) {
+    if (!player || !isVideoPage()) return null;
+    let bar = null;
+    for (const c of player.children) if (c.classList && c.classList.contains("ytds-floatbar")) bar = c;
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "ytds-floatbar";
+      // Presses on our bar are ours: the player must not read them as play/pause.
+      for (const ev of ["mousedown", "pointerdown", "click", "dblclick"]) {
+        bar.addEventListener(ev, (e) => e.stopPropagation());
+      }
+      player.appendChild(bar);
+    }
+    player.classList.add("ytds-host");
+    return bar;
+  }
+
   globalThis.DS_SITE = Object.freeze({
     id: "crunchyroll",
     name: "Crunchyroll",
     navEvent: "",
-    toggleButtonClass: "",
+    toggleButtonClass: "ytds-floatbtn",
     videoId,
     isShorts: () => false,
     isVideoPage,
@@ -59,7 +97,7 @@
     readNativeCaption,
     controlsHidden: () => true,     // no lift over the controls yet
     controlsBar: () => null,
-    toggleButtonHost: () => null,
+    toggleButtonHost,
     ccButton: () => null,
     trackLang,
     videoTitle,

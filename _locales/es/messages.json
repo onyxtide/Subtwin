@@ -68,7 +68,7 @@
     "message": "Traducción"
   },
   "targetLang": {
-    "message": "Idioma de traducción"
+    "message": "Mi idioma"
   },
   "backendLabel": {
     "message": "Motor"
@@ -813,7 +813,7 @@
     "message": "Desde aquí no se pudo abrir esa página: pega chrome://extensions/shortcuts en la barra de direcciones."
   },
   "startTargetLabel": {
-    "message": "Idioma de traducción"
+    "message": "Mi idioma"
   },
   "startTargetHint": {
     "message": "Se infirió de las preferencias de idioma del navegador al instalar la extensión. Cámbialo aquí si no es correcto: la ventana emergente puede cambiarlo en cualquier momento."
@@ -851,7 +851,7 @@
     "message": "La mayoría de las voces del propio navegador están instaladas en este ordenador y pronuncian el texto aquí mismo. Unas pocas no lo están: Chrome también ofrece voces en línea — aquellas cuyo nombre empieza por \"Google\" — y, en esos casos, el navegador envía el texto a su fabricante. Con un proveedor en la nube, el texto que se va a pronunciar se envía únicamente al proveedor que hayas elegido, y la clave permanece en esta máquina."
   },
   "ttsEnableLabel": {
-    "message": "Leer la traducción en voz alta en el vídeo"
+    "message": "Leer los subtítulos en voz alta"
   },
   "ttsVolLabel": {
     "message": "Volumen de lectura"
@@ -1142,7 +1142,7 @@
     "message": "Desactivado"
   },
   "pinyinKnownHint": {
-    "message": "Haz clic en una palabra de los subtítulos para marcarla como conocida y su pinyin desaparece; otro clic lo deshace."
+    "message": "Pasa el ratón por una palabra de un subtítulo chino para ver su pinyin y su significado en tu idioma. Haz clic para marcarla como conocida: su pinyin desaparece. Otro clic lo deshace."
   },
   "pinyinKnownClear": {
     "message": "Olvidar palabras conocidas"
@@ -1159,19 +1159,19 @@
     "message": "¿Olvidar todas las palabras marcadas como conocidas?"
   },
   "learnLangLabel": {
-    "message": "Idioma que estoy aprendiendo (subtítulos de Netflix y Crunchyroll)"
+    "message": "Idioma que aprendo"
   },
   "learnLangHint": {
-    "message": "En Netflix y Crunchyroll, la línea original usa los subtítulos oficiales en este idioma. «Igual que el audio» sigue el idioma hablado del vídeo."
+    "message": "El idioma que aprendes siempre es una de las dos líneas. Si los subtítulos ya están en él, debajo aparece tu idioma; si están en otro, se traducen a él. En Netflix y Crunchyroll sus subtítulos se activan solos cuando existen. Sin definir: todo se traduce a tu idioma."
   },
   "learnLangAudio": {
     "message": "Igual que el audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "La voz sigue la velocidad del vídeo"
+    "message": "Velocidad de la voz = velocidad del vídeo, exacta"
   },
   "ttsFollowSpeedHint": {
-    "message": "Si pones el vídeo a 0,75x, la voz también va a 0,75x, con el mismo tono. Solo acelera cuando una frase no cabría de otro modo. Desactivado: la voz siempre empieza a velocidad normal."
+    "message": "Todas las voces (del navegador o en la nube, ElevenLabs incluido) hablan exactamente a la velocidad del vídeo, de 0,25x a 4x, con el mismo tono. Una frase larga frena un momento el vídeo en lugar de acelerar la voz. Desactivado: la voz habla a velocidad normal y acelera para que quepan las frases largas."
   },
   "ttsCompleteLabel": {
     "message": "Intentar terminar cada línea (la imagen se ralentiza en partes densas)"
@@ -1366,5 +1366,56 @@
   "popupSummarize": {
     "message": "Resumir este vídeo",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "learnLangShort": {
+    "message": "Aprendo"
+  },
+  "learnLangNone": {
+    "message": "Sin definir"
+  },
+  "nativeLangLabel": {
+    "message": "Mi idioma"
+  },
+  "ttsReadLabel": {
+    "message": "Leer en voz alta"
+  },
+  "ttsReadLearn": {
+    "message": "El idioma que aprendo"
+  },
+  "ttsReadNative": {
+    "message": "Mi idioma"
+  },
+  "resizeTitle": {
+    "message": "Arrastra para agrandar o achicar los subtítulos"
+  },
+  "knownAddPh": {
+    "message": "Añadir palabras: 你好 谢谢"
+  },
+  "knownAddBtn": {
+    "message": "Añadir"
+  },
+  "knownFilterPh": {
+    "message": "Buscar"
+  },
+  "knownExportCsv": {
+    "message": "Exportar CSV"
+  },
+  "knownExportAnki": {
+    "message": "Exportar para Anki"
+  },
+  "knownAnkiHint": {
+    "message": "Anki: Archivo › Importar y elige el .txt. Anverso: la palabra. Reverso: pinyin y significado."
+  },
+  "knownDelete": {
+    "message": "Quitar"
+  },
+  "knownEmpty": {
+    "message": "Aún no hay palabras. Haz clic en una palabra de un subtítulo chino o añádelas arriba."
+  },
+  "wordCardKnown": {
+    "message": "Conocida. Clic para desmarcar"
+  },
+  "wordCardMark": {
+    "message": "Clic para marcarla como conocida"
   }
 }
