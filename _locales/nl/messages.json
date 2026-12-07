@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Tweetalige ondertitels voor YouTube — origineel en vertaling in één laag, zonder overlap."
+    "message": "Leer talen met dubbele ondertitels: origineel en vertaling samen, met pinyin en voorlezen."
   },
   "headerSub": {
-    "message": "YouTube™ · één laag"
+    "message": "Dubbele ondertitels om talen te leren"
   },
   "disclaimer": {
-    "message": "Niet verbonden met YouTube of Google."
+    "message": "Niet verbonden met YouTube, Netflix, Crunchyroll of Google."
   },
   "enableTitle": {
     "message": "Aan / uit"

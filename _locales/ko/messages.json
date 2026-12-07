@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube용 이중 자막 — 원문과 번역을 겹치지 않는 하나의 레이어에 표시합니다."
+    "message": "이중 자막으로 언어 학습: 원문과 번역을 함께, 병음과 소리 내어 읽기 지원."
   },
   "headerSub": {
-    "message": "YouTube™ · 단일 레이어"
+    "message": "언어 학습용 이중 자막"
   },
   "disclaimer": {
-    "message": "YouTube 또는 Google과 제휴하지 않습니다."
+    "message": "YouTube, Netflix, Crunchyroll 또는 Google과 제휴하지 않습니다."
   },
   "enableTitle": {
     "message": "켜기 / 끄기"

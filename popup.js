@@ -2845,9 +2845,12 @@ function initFooterLinks() {
   const lang = popupLang();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   set("lnkSite", SITE_URL + "?src=popup&lang=" + lang);
-  set("lnkGithub", "https://github.com/Gythiro/yt-dual-subs");
+  set("lnkGithub", "https://github.com/onyxtide/dual-subs");
   set("lnkFeedback", SITE_URL + "feedback.html?src=popup&lang=" + lang);
-  set("lnkReview", STORE_URL + "/reviews");
+  // STORE_URL is still the upstream listing: until Subtwin has its own, the
+  // "rate us" link would send reviews to another product, so it stays hidden.
+  const review = $("lnkReview");
+  if (review) review.hidden = true;
 }
 
 function initWhatsNew() {

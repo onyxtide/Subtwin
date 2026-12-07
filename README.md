@@ -1,25 +1,17 @@
 <div align="center">
 
-<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://gythiro.github.io/yt-dual-subs/img/icon128.png" width="110" alt="Dual Subtitles for YouTube icon"></a>
+<img src="icons/icon128.png" width="110" alt="Subtwin icon: a speech bubble with two subtitle lines">
 
-# Dual Subtitles for YouTube™
+# Subtwin
 
-**Watch in two languages at once — the original and your translation in one clean, non‑overlapping layer that switches sentence by sentence.**
+**Learn languages with dual subtitles: the original line and your translation together, with pinyin and read aloud.**
 
-[![Chrome Web Store version](https://img.shields.io/chrome-web-store/v/ndifcigakimmibkgeabchfaolhjpcmge?style=flat-square&logo=googlechrome&logoColor=white&label=chrome%20web%20store)](https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-
-<a href="https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge"><img src="https://img.shields.io/badge/Install-Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from the Chrome Web Store"></a>&nbsp;&nbsp;<a href="https://gythiro.github.io/yt-dual-subs/"><img src="https://img.shields.io/badge/Official%20Website-gythiro.github.io-2ea44f?style=for-the-badge" alt="Official Website"></a>&nbsp;&nbsp;<a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87%E6%96%87%E6%A1%A3-README.zh--CN-orange?style=for-the-badge" alt="中文文档"></a>
-
-English | [简体中文](README.zh-CN.md)
-
-<br>
-
-<img src="https://gythiro.github.io/yt-dual-subs/img/screenshot-overlay.png" width="800" alt="Dual-language subtitles shown over a YouTube video — original English line above, translated line below, in a single overlay">
-
-<sub>A clean‑room, open‑source <b>Manifest V3</b> extension. It reads the video's real caption track, translates it, and renders both languages in one tidy overlay you can fully style and drag.</sub>
+Works on YouTube, Netflix and Crunchyroll. Bring your own translation and voice providers and switch any time.
 
 </div>
+
+> [!NOTE]
+> Subtwin started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License, kept in [LICENSE](LICENSE)). It is an independent project and is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google. Parts of this README below still describe the upstream project (its website, store page and releases) and will be rewritten before Subtwin is published.
 
 ---
 

@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
+  "short_name": "Subtwin",
   "version": "3.7.0",
   "description": "__MSG_extDesc__",
   "minimum_chrome_version": "111",
@@ -149,12 +150,14 @@
     "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
   },
   "icons": {
     "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   }

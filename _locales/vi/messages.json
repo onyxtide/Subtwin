@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Phụ đề song ngữ cho YouTube — bản gốc và bản dịch trong một lớp không chồng lên nhau."
+    "message": "Học ngoại ngữ với phụ đề kép: bản gốc và bản dịch cùng lúc, có pinyin và đọc to."
   },
   "headerSub": {
-    "message": "YouTube™ · một lớp"
+    "message": "Phụ đề kép để học ngoại ngữ"
   },
   "disclaimer": {
-    "message": "Không liên kết với YouTube hay Google."
+    "message": "Không liên kết với YouTube, Netflix, Crunchyroll hay Google."
   },
   "enableTitle": {
     "message": "Bật / tắt"

@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube-க்கு இருமொழி வசனங்கள் — அசலும் மொழிபெயர்ப்பும் ஒரே அடுக்கில், மேல்மீது விழாமல்."
+    "message": "இரட்டை வசனங்களுடன் மொழிகளைக் கற்கவும்: மூலமும் மொழிபெயர்ப்பும் ஒன்றாக, பின்யின், உரக்க வாசிப்புடன்."
   },
   "headerSub": {
-    "message": "YouTube™ · ஒரே அடுக்கு"
+    "message": "மொழி கற்றலுக்கான இரட்டை வசனங்கள்"
   },
   "disclaimer": {
-    "message": "YouTube அல்லது Google-உடன் தொடர்பு இல்லை."
+    "message": "YouTube, Netflix, Crunchyroll அல்லது Google-உடன் தொடர்பு இல்லை."
   },
   "enableTitle": {
     "message": "இயக்கு / அணை"

@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube కోసం ద్విభాషా ఉపశీర్షికలు — అసలు, అనువాదం ఒకే లేయర్‌లో, ఒకదానిపై ఒకటి పడకుండా."
+    "message": "ద్వంద్వ ఉపశీర్షికలతో భాషలు నేర్చుకోండి: మూలం, అనువాదం కలిసి, పిన్‌యిన్, బిగ్గరగా చదవడంతో."
   },
   "headerSub": {
-    "message": "YouTube™ · ఒక లేయర్"
+    "message": "భాషా అభ్యాసం కోసం ద్వంద్వ ఉపశీర్షికలు"
   },
   "disclaimer": {
-    "message": "YouTube లేదా Google తో సంబంధం లేదు."
+    "message": "YouTube, Netflix, Crunchyroll లేదా Google తో సంబంధం లేదు."
   },
   "enableTitle": {
     "message": "ఆన్ చెయ్యి / ఆఫ్ చెయ్యి"

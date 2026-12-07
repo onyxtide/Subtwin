@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Subtitle dwibahasa untuk YouTube — asli dan terjemahan dalam satu lapisan, tanpa tumpang tindih."
+    "message": "Belajar bahasa dengan subtitel ganda: asli dan terjemahan bersama, dengan pinyin dan bacakan."
   },
   "headerSub": {
-    "message": "YouTube™ · satu lapisan"
+    "message": "Subtitel ganda untuk belajar bahasa"
   },
   "disclaimer": {
-    "message": "Tidak terafiliasi dengan YouTube atau Google."
+    "message": "Tidak terafiliasi dengan YouTube, Netflix, Crunchyroll atau Google."
   },
   "enableTitle": {
     "message": "Nyala / mati"

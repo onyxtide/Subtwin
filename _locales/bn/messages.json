@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube-এ দুই ভাষার সাবটাইটেল — মূল আর অনুবাদ এক স্তরে, একে অপরের উপর না পড়ে।"
+    "message": "দ্বৈত সাবটাইটেলে ভাষা শিখুন: মূল ও অনুবাদ একসাথে, পিনইন ও উচ্চস্বরে পড়া সহ।"
   },
   "headerSub": {
-    "message": "YouTube™ · এক স্তর"
+    "message": "ভাষা শেখার জন্য দ্বৈত সাবটাইটেল"
   },
   "disclaimer": {
-    "message": "YouTube বা Google-এর সাথে যুক্ত না।"
+    "message": "YouTube, Netflix, Crunchyroll বা Google-এর সাথে যুক্ত না।"
   },
   "enableTitle": {
     "message": "চালু / বন্ধ"

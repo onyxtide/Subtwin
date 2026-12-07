@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Kétnyelvű feliratok YouTube-hoz — eredeti és fordítás egyetlen, nem átfedő rétegben."
+    "message": "Tanulj nyelveket kettős felirattal: eredeti és fordítás együtt, pinjinnel és felolvasással."
   },
   "headerSub": {
-    "message": "YouTube™ · egy réteg"
+    "message": "Kettős feliratok nyelvtanuláshoz"
   },
   "disclaimer": {
-    "message": "Nem áll kapcsolatban a YouTube-bal vagy a Google-lel."
+    "message": "Nem áll kapcsolatban a YouTube-bal, a Netflixszel, a Crunchyrollal vagy a Google-lel."
   },
   "enableTitle": {
     "message": "Be / ki"

@@ -148,7 +148,7 @@ function applyI18n() {
     if (s) el.setAttribute("title", s);
   });
   const title = t("optTitle", "翻译服务设置");
-  if (title) document.title = title + " — " + t("extName", "Dual Subtitles for YouTube™");
+  if (title) document.title = title + " — " + t("extName", "Subtwin");
 }
 
 // ---- provider helpers ------------------------------------------------------
@@ -1133,7 +1133,7 @@ function showSection(name) {
   // "Translation service setup" whichever pane you were on. The heading and
   // the title come from the same key, so they cannot disagree.
   const heading = $("pageTitle").textContent;
-  if (heading) document.title = heading + " — " + t("extName", "Dual Subtitles for YouTube™");
+  if (heading) document.title = heading + " — " + t("extName", "Subtwin");
   // The footer's privacy/trademark lines show per pane (options.css keys off
   // this attribute); the feedback link stays on every pane.
   const oft = $("oft");
@@ -1857,7 +1857,7 @@ function initAbout() {
   nameSkipLinks();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   set("aboutSite", SITE_URL + "?src=options&lang=" + lang);
-  set("aboutGithub", "https://github.com/Gythiro/yt-dual-subs");
+  set("aboutGithub", "https://github.com/onyxtide/dual-subs");
   set("aboutChangelog", SITE_URL + "updated.html?lang=" + lang + "&src=options");
   set("aboutRoadmap", SITE_URL + "roadmap.html?lang=" + lang + "&src=options");
   set("troubleFeedback", SITE_URL + "feedback.html?lang=" + lang + "&src=options");

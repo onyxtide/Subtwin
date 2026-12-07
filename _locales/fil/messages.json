@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Mga bilingual na subtitle para sa YouTube — orihinal at pagsasalin sa iisang layer, hindi nagsasapawan."
+    "message": "Matuto ng mga wika gamit ang dobleng subtitle: orihinal at salin nang magkasama, may pinyin at pagbasa nang malakas."
   },
   "headerSub": {
-    "message": "YouTube™ · iisang layer"
+    "message": "Dobleng subtitle para sa pag-aaral ng wika"
   },
   "disclaimer": {
-    "message": "Hindi kaanib ng YouTube o Google."
+    "message": "Hindi kaanib ng YouTube, Netflix, Crunchyroll o Google."
   },
   "enableTitle": {
     "message": "I-on / i-off"
