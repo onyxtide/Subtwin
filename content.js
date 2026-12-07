@@ -1365,9 +1365,8 @@
     return b;
   }
   function sumSeek(sec) {
-    const v = getVideo();
-    if (!v || sec < 0) return;
-    try { v.currentTime = sec; } catch (_e) { /* a rig video has no setter */ }
+    if (sec < 0) return;
+    SITE.seek(sec);                  // Netflix must seek through its player API
   }
   // TLDR: line, "@ stamp title" chapters, "- point" bullets — the contract
   // sumOnceMessages/sumReduceMessages pin on the worker side. Parsed
