@@ -1177,6 +1177,15 @@
   "statusTrackRetry": {
     "message": "The subtitle track hasn't arrived — retrying automatically. In a hurry? Refresh the page to try again now."
   },
+  "learnLangLabel": {
+    "message": "Language I'm learning (Netflix, Crunchyroll subtitles)"
+  },
+  "learnLangHint": {
+    "message": "On Netflix and Crunchyroll the original line uses the site's own subtitles in this language. \"Same as the audio\" follows the video's spoken language."
+  },
+  "learnLangAudio": {
+    "message": "Same as the audio"
+  },
   "ttsFollowSpeedLabel": {
     "message": "Voice follows the video speed"
   },

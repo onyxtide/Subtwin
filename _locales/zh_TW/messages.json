@@ -1172,6 +1172,15 @@
   "statusTrackRetry": {
     "message": "字幕軌沒拿到，正在自動重試；急的話重新整理頁面立即重來。"
   },
+  "learnLangLabel": {
+    "message": "我在學的語言（Netflix、Crunchyroll 字幕）"
+  },
+  "learnLangHint": {
+    "message": "在 Netflix 和 Crunchyroll 上，原文那一行用這個語言的官方字幕。選「與音訊相同」時跟隨影片的原聲語言。"
+  },
+  "learnLangAudio": {
+    "message": "與音訊相同"
+  },
   "ttsFollowSpeedLabel": {
     "message": "朗讀速度跟隨影片倍速"
   },
