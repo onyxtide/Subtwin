@@ -767,8 +767,9 @@
     const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, Math.round(v)));
     settings.origSize = clampSize(resizing.orig * f);
     settings.transSize = clampSize(resizing.trans * f);
-    if (origEl) origEl.style.fontSize = settings.origSize + "px";
-    if (transEl) transEl.style.fontSize = settings.transSize + "px";
+    for (const el of [origEl, transEl]) {
+      if (el) el.style.fontSize = settings[stylePrefix(el) + "Size"] + "px";
+    }
     e.preventDefault();
     e.stopPropagation();
   }
@@ -1214,33 +1215,41 @@
     }
   }
 
+  function learnIsTrans() {
+    return !!settings.learnLang && !cueSameLang && !!cueTransLang &&
+      sameLangCode(cueTransLang, settings.learnLang);
+  }
+  // Which line's settings (orig* or trans*) style this element right now.
+  function stylePrefix(el) {
+    return (el === origEl) !== learnIsTrans() ? "orig" : "trans";
+  }
+
   function styleOverlay() {
     if (!overlay) return;
     applySelectText();
 
     // spacing + order
     overlay.style.gap = (Number(settings.rowGap) || 0) + "px";
-    if (settings.order === "trans-top") {
+    // With the learning language as the TRANSLATION (subtitles in another
+    // language), the two lines swap order and looks, so the learning line
+    // always sits where, and looks how, it does over its own subtitles.
+    const swap = learnIsTrans();
+    if ((settings.order === "trans-top") !== swap) {
       overlay.style.flexDirection = "column";         // trans first (on top)
     } else {
       overlay.style.flexDirection = "column-reverse"; // orig first (on top)
     }
 
-    // original line
     ensureImportFont(settings.origFont);
     ensureImportFont(settings.transFont);
-    origEl.style.fontFamily = fontStack(settings.origFont);
-    origEl.style.fontSize = settings.origSize + "px";
-    origEl.style.color = settings.origColor;
-    origEl.style.background = rgba(settings.origBg, settings.origBgOpacity);
-    origEl.style.textShadow = outlineShadow(settings.origStroke, settings.origStrokeOpacity);
-
-    // translation line
-    transEl.style.fontFamily = fontStack(settings.transFont);
-    transEl.style.fontSize = settings.transSize + "px";
-    transEl.style.color = settings.transColor;
-    transEl.style.background = rgba(settings.transBg, settings.transBgOpacity);
-    transEl.style.textShadow = outlineShadow(settings.transStroke, settings.transStrokeOpacity);
+    for (const el of [origEl, transEl]) {
+      const p = stylePrefix(el);
+      el.style.fontFamily = fontStack(settings[p + "Font"]);
+      el.style.fontSize = settings[p + "Size"] + "px";
+      el.style.color = settings[p + "Color"];
+      el.style.background = rgba(settings[p + "Bg"], settings[p + "BgOpacity"]);
+      el.style.textShadow = outlineShadow(settings[p + "Stroke"], settings[p + "StrokeOpacity"]);
+    }
 
     paintLineLangs();
 
@@ -1456,6 +1465,142 @@
     wordCardFor = null;
     if (wordCardEl) wordCardEl.remove();
   }
+  // Dictionary side of the card (bundled CC-CEDICT + Make Me a Hanzi, looked
+  // up by the service worker): readings and senses for the word, then every
+  // character with its meaning, its components and an etymology hint, for
+  // remembering the character, not only reading it.
+  const wordDictCache = new Map();             // word -> lookup result
+  function wordDict(word, cb) {
+    if (wordDictCache.has(word)) { cb(wordDictCache.get(word)); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage({ type: "dictLookup", word }, (resp) => {
+      if (chrome.runtime.lastError || !resp || !resp.ok) { cb(null); return; }
+      wordDictCache.set(word, resp);
+      if (wordDictCache.size > 300) wordDictCache.delete(wordDictCache.keys().next().value);
+      cb(resp);
+    }));
+    if (!sent) cb(null);
+  }
+  // CC-CEDICT cross-references: 門|门[men2] -> 门, 暗[an4] -> 暗.
+  function cleanDef(d) {
+    return String(d || "").replace(/(?:[^\s|\[\],;]+\|)?([^\s|\[\],;]+)\[[^\]]*\]/g, "$1").trim();
+  }
+  // Senses worth a line: no classifier notes (kept apart as the measure word),
+  // no "surname X" while the character has real senses too.
+  function wcSenses(entries, maxReadings, maxDefs) {
+    const out = [];
+    const common = entries.filter((e) => !e.defs.every((d) => /^surname /i.test(d)));
+    for (const e of (common.length ? common : entries).slice(0, maxReadings)) {
+      const mw = [];
+      const defs = [];
+      for (const d of e.defs) {
+        if (/^CL:/.test(d)) { mw.push(cleanDef(d.slice(3)).replace(/,/g, "、")); continue; }
+        if (/^surname /i.test(d) && e.defs.length > 1) continue;
+        defs.push(cleanDef(d));
+      }
+      if (!defs.length) continue;
+      out.push({ py: e.py, text: defs.slice(0, maxDefs).join("; ") + (defs.length > maxDefs ? "; …" : ""), mw: mw.join("、") });
+    }
+    return out;
+  }
+  function wcEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  // Readings matching the subtitle's own pinyin (pinyin-pro reads in context:
+  // 吗 in a question is "ma", not the dictionary's first "má") come first.
+  function wcByReading(entries, py) {
+    const want = String(py || "").toLowerCase().replace(/\s+/g, " ").trim();
+    if (!want) return entries;
+    const norm = (e) => String(e.py).toLowerCase();
+    return entries.slice().sort((a, b) => (norm(b) === want) - (norm(a) === want));
+  }
+  function wcRenderDict(box, d, word, ctxPy) {
+    box.textContent = "";
+    if (!d) return;
+    const headPy = !d.head || d.head === word ? ctxPy : "";
+    const senses = wcSenses(wcByReading(d.entries || [], headPy), 3, 4);
+    if (senses.length) {
+      if (d.head && d.head !== word) box.appendChild(wcEl("div", "ytds-wc-head", d.head));
+      for (const sn of senses) {
+        const row = wcEl("div", "ytds-wc-sense");
+        row.append(wcEl("span", "ytds-wc-spy", sn.py), wcEl("span", "", sn.text));
+        if (sn.mw) row.appendChild(wcEl("span", "ytds-wc-mw", " · " + t("wordCardMW", "measure word") + " " + sn.mw));
+        box.appendChild(row);
+      }
+    }
+    const chars = d.chars || [];
+    const single = chars.length === 1 && [...word].length === 1;
+    // The reading each character has IN this word: 行 is háng in 银行 and xíng
+    // in 行走. Taken from the word's own pinyin, syllable by syllable.
+    const sylFor = new Map();
+    const headChars = [...(d.head || word)];
+    const e0 = senses[0] || (d.entries || [])[0];
+    let syls = String(ctxPy || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (syls.length !== [...word].length) syls = [];
+    else if (d.head && d.head !== word) syls = syls.slice(0, [...d.head].length);
+    if (syls.length !== headChars.length) syls = e0 ? String(e0.py).toLowerCase().split(/\s+/) : [];
+    if (syls.length === headChars.length) headChars.forEach((ch, i) => { if (!sylFor.has(ch)) sylFor.set(ch, syls[i]); });
+    if (chars.length && (senses.length || !single)) box.appendChild(wcEl("div", "ytds-wc-sep"));
+    for (const c of chars) {
+      if (single && !(c.parts || []).length) continue;
+      const row = wcEl("div", "ytds-wc-char");
+      if (!single) {
+        const top = wcEl("div", "ytds-wc-ctop");
+        const want = sylFor.get(c.c);
+        const rs = (c.readings || []).slice();
+        if (want) rs.sort((a, b) => (String(b.py).toLowerCase() === want) - (String(a.py).toLowerCase() === want));
+        const cs = wcSenses(rs, 1, 3)[0];
+        const glyph = wcEl("span", "ytds-wc-cz", c.c);
+        glyph.lang = "zh";
+        top.append(glyph, wcEl("span", "ytds-wc-spy", cs ? cs.py : ""),
+          wcEl("span", "", cs ? cs.text : (c.info && c.info.def) || ""));
+        row.appendChild(top);
+      }
+      const info = c.info;
+      const parts = c.parts || [];
+      if (parts.length) {
+        const et = info && info.etym;
+        const line = wcEl("div", "ytds-wc-parts");
+        parts.forEach((p, i) => {
+          if (i) line.appendChild(document.createTextNode(" + "));
+          const g = wcEl("span", "ytds-wc-pz", p.c);
+          g.lang = "zh";
+          line.appendChild(g);
+          let role = "";
+          if (et && et.type === "pictophonetic") {
+            if (p.c === et.semantic) role = t("wordCardMeaning", "meaning");
+            else if (p.c === et.phonetic) role = t("wordCardSound", "sound") + (p.py ? " " + p.py : "");
+          }
+          const gloss = [p.def, role && "(" + role + ")"].filter(Boolean).join(" ");
+          if (gloss) line.appendChild(document.createTextNode(" " + gloss));
+        });
+        row.appendChild(line);
+        if (et && et.hint && et.type !== "pictophonetic") row.appendChild(wcEl("div", "ytds-wc-ety", et.hint));
+      }
+      box.appendChild(row);
+    }
+  }
+  function placeWordCard(w) {
+    if (!wordCardEl || !overlay || !w.isConnected) return;
+    const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
+    const player = getPlayer();
+    const pr = player ? player.getBoundingClientRect() : { top: 0, left: 0, right: innerWidth, bottom: innerHeight };
+    wordCardEl.style.top = "auto";
+    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
+    let cr = wordCardEl.getBoundingClientRect();
+    // No room above the word (a line near the top of the picture): below it.
+    if (cr.top < pr.top + 4 && pr.bottom - wr.bottom > wr.top - pr.top) {
+      wordCardEl.style.bottom = "auto";
+      wordCardEl.style.top = Math.round(wr.bottom - or.top + 10) + "px";
+    }
+    // Centred on the word, but kept inside the player sideways.
+    const half = wordCardEl.offsetWidth / 2;
+    let cx = wr.left + wr.width / 2;
+    cx = Math.min(Math.max(cx, pr.left + half + 6), pr.right - half - 6);
+    wordCardEl.style.left = Math.round(cx - or.left) + "px";
+  }
   function showWordCard(w) {
     if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
     const word = w.dataset.w;
@@ -1465,29 +1610,29 @@
       wordCardEl.className = "ytds-wordcard";
     }
     wordCardEl.textContent = "";
-    const hz = document.createElement("div");
-    hz.className = "ytds-wc-hz";
+    const top = wcEl("div", "ytds-wc-top");
+    const hz = wcEl("span", "ytds-wc-hz", word);
     hz.lang = "zh";
-    hz.textContent = word;
-    const py = document.createElement("div");
-    py.className = "ytds-wc-py";
-    py.textContent = (DS_PINYIN.wordPinyin && DS_PINYIN.wordPinyin(word)) || "";
-    const tr = document.createElement("div");
-    tr.className = "ytds-wc-tr";
-    tr.textContent = "…";
-    const hint = document.createElement("div");
-    hint.className = "ytds-wc-hint";
-    hint.textContent = DS_PINYIN.isKnown(word)
+    const py = wcEl("span", "ytds-wc-py",
+      w.dataset.py || (DS_PINYIN.wordPinyin && DS_PINYIN.wordPinyin(word)) || "");
+    top.append(hz, py);
+    const tr = wcEl("div", "ytds-wc-tr", "…");
+    const dict = wcEl("div", "ytds-wc-dict");
+    const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
       ? t("wordCardKnown", "Known. Click to unmark")
-      : t("wordCardMark", "Click to mark as known");
-    wordCardEl.append(hz, py, tr, hint);
+      : t("wordCardMark", "Click to mark as known"));
+    wordCardEl.append(top, tr, dict, hint);
     overlay.appendChild(wordCardEl);
-    const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
-    wordCardEl.style.left = Math.round(wr.left + wr.width / 2 - or.left) + "px";
-    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
+    placeWordCard(w);
     wordTranslate(word, (text) => {
       if (wordCardFor !== w) return;
       tr.textContent = text && text !== word ? text : "—";
+      placeWordCard(w);
+    });
+    wordDict(word, (d) => {
+      if (wordCardFor !== w) return;
+      wcRenderDict(dict, d, word, py.textContent);
+      placeWordCard(w);
     });
   }
   function onLineMouseDown(e) {
@@ -2027,9 +2172,18 @@
     const b0 = parseFloat(menuEl.style.bottom) || 0;
     const over = b0 + mh - (pr.height - 4);
     if (over > 0) menuEl.style.bottom = Math.max(4, b0 - over) + "px";
-    // A button in the TOP half (the floating button on Netflix and
-    // Crunchyroll sits in the top-right corner) drops the menu below itself.
-    if (br.height && br.top - pr.top < pr.height / 2) {
+    // The floating button (Netflix, Crunchyroll) sits on the player's right
+    // edge, halfway down: open the menu beside it, to its left, centred on the
+    // button and kept inside the player.
+    if (br.height && toggleBtn.closest(".ytds-floatbar")) {
+      menuEl.style.bottom = "auto";
+      menuEl.style.right = Math.max(4, Math.round(pr.right - br.left + 8)) + "px";
+      const mh2 = menuEl.getBoundingClientRect().height;
+      const mid = br.top + br.height / 2 - pr.top;
+      const top = Math.min(Math.max(4, mid - mh2 / 2), Math.max(4, pr.height - mh2 - 4));
+      menuEl.style.top = Math.round(top) + "px";
+    } else if (br.height && br.top - pr.top < pr.height / 2) {
+      // A button in the TOP half drops the menu below itself.
       menuEl.style.bottom = "auto";
       menuEl.style.top = Math.round(br.bottom - pr.top + 6) + "px";
       menuEl.style.maxHeight = Math.max(96, Math.round(pr.bottom - br.bottom - 12)) + "px";
@@ -4713,6 +4867,7 @@
       (!!settings.learnLang && data.forLang === settings.learnLang);
     cueSameLang = !!data.sameLang && forOurTarget;
     cueTransLang = forOurTarget && data.forLang ? data.forLang : "";
+    if (overlay) styleOverlay();     // the learning line may have changed sides
     if (!forOurTarget) {
       cueAligned = null;                       // its trans are in the old language
       tcueList = null;
