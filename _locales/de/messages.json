@@ -534,7 +534,7 @@
     "message": "Version"
   },
   "aboutBlurb": {
-    "message": "Eine zweite Untertitelzeile für YouTube: das Original in einer Zeile, die Übersetzung in der anderen, Schrift, Farbe und Position nach Wunsch. Open Source, kostenlos, ohne Werbung."
+    "message": "Subtwin zeigt die Originalzeile und deine Übersetzung gemeinsam auf YouTube, Netflix und Crunchyroll, mit Pinyin, einer Liste bekannter Wörter und Vorlesen, damit du beim Zuschauen lernst. Open Source, kostenlos, ohne Werbung."
   },
   "aboutPrivacy": {
     "message": "Die Erweiterung hat keinen eigenen Server und erfasst keine Statistiken. Untertiteltext wird nur an Dienste gesendet, die du gewählt hast: den Übersetzungsdienst deiner Wahl und, falls aktiviert, den Sprachdienst fürs Vorlesen sowie den für Zusammenfassungen eingerichteten Dienst. Ein eigener Schlüssel wird nur auf diesem Computer gespeichert."

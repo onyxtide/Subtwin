@@ -630,7 +630,7 @@
     "message": "A bővítmény telepítésekor a böngésződ nyelvi beállításaiból tippelte. Itt módosítsd, ha a tipp hibás — a popup bármikor átállíthatja."
   },
   "aboutBlurb": {
-    "message": "Egy második feliratsor YouTube-hoz: az eredeti az egyik soron, a fordítás a másikon, betű, szín és helyzet a te döntésed. Nyílt forrású, ingyenes, reklám nélkül."
+    "message": "A Subtwin együtt mutatja az eredeti sort és a fordításodat a YouTube-on, a Netflixen és a Crunchyrollon, pinjinnel, az ismert szavaid listájával és felolvasással, így nézés közben tanulsz. Nyílt forráskódú, ingyenes, reklámmentes."
   },
   "aboutPrivacy": {
     "message": "A bővítménynek nincs saját szerverünk, és nem gyűjt statisztikát. A felirat szövege csak a választott szolgáltatásokhoz megy: a fordítószolgáltatáshoz, amit kiválasztasz, és ha bekapcsolod őket, a felolvasás hangszolgáltatójához és az összefoglalóhoz beállított szolgáltatóhoz. Saját kulccsal a kulcs csak ezen a számítógépen tárolódik."

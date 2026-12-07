@@ -630,7 +630,7 @@
     "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong — the popup can change it any time."
   },
   "aboutBlurb": {
-    "message": "A second subtitle line for YouTube: the original on one line, the translation on the other, with the font, colour and position up to you. Open source, free, no ads."
+    "message": "Subtwin shows the original line and your translation together on YouTube, Netflix and Crunchyroll, with pinyin, a list of words you know and read aloud, so you learn while you watch. Open source, free, no ads."
   },
   "aboutPrivacy": {
     "message": "The extension has no server of ours and collects no statistics. Subtitle text goes only to services you chose: the translation service you pick and, if you turn them on, the speech provider for read-aloud and the provider you set up for summaries. With your own key, the key is stored on this computer only."

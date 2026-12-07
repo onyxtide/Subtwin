@@ -534,7 +534,7 @@
     "message": "Versão"
   },
   "aboutBlurb": {
-    "message": "Uma segunda linha de legendas no YouTube: o original em uma linha, a tradução na outra, com fonte, cor e posição a seu gosto. Código aberto, gratuito, sem anúncios."
+    "message": "O Subtwin mostra juntas a linha original e a sua tradução no YouTube, Netflix e Crunchyroll, com pinyin, uma lista das palavras que você conhece e leitura em voz alta, para você aprender enquanto assiste. Código aberto, gratuito, sem anúncios."
   },
   "aboutPrivacy": {
     "message": "A extensão não tem servidor nosso e não coleta estatísticas. O texto das legendas vai apenas para os serviços que você escolheu: o serviço de tradução selecionado e, se você ativá-los, o provedor de fala para leitura em voz alta e o provedor configurado para resumos. Com sua própria chave, ela fica armazenada apenas neste computador."

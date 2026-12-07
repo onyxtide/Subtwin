@@ -18,7 +18,10 @@
 const $ = (id) => document.getElementById(id);
 const P = self.YTDS_PROVIDERS;
 const ICONS = self.YTDS_ICONS;
-const SITE_URL = "https://gythiro.github.io/yt-dual-subs/";
+// Subtwin has no website yet: links that used to go to the upstream project's
+// site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
+// repository, or are hidden where GitHub has nothing equivalent.
+const REPO_URL = "https://github.com/onyxtide/dual-subs";
 
 // Switched on for local model servers (issue #4): the manifest now declares
 // the two loopback hosts, so http://localhost / http://127.0.0.1 endpoints are
@@ -594,8 +597,8 @@ function renderDetail() {
   // the local-model walkthrough — which is what a custom endpoint is for in
   // nine cases out of ten, and which is where the CORS line everybody trips
   // over is written down.
-  $("pGuideLink").href = SITE_URL + "guide.html?lang=" + uiLang() +
-    "#" + (p.guideAnchor || (p.custom ? "local" : p.id));
+  // No Subtwin guide yet; the upstream guide belongs to another product.
+  $("pGuideLink").hidden = true;
 
   $("baseRow").hidden = !p.custom;
   $("baseUrl").value = state.byoBaseUrl || "";
@@ -1863,11 +1866,12 @@ function initAbout() {
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
-  set("aboutSite", SITE_URL + "?src=options&lang=" + lang);
-  set("aboutGithub", "https://github.com/onyxtide/dual-subs");
-  set("aboutChangelog", SITE_URL + "updated.html?lang=" + lang + "&src=options");
-  set("aboutRoadmap", SITE_URL + "roadmap.html?lang=" + lang + "&src=options");
-  set("troubleFeedback", SITE_URL + "feedback.html?lang=" + lang + "&src=options");
+  const hide = (id) => { const el = $(id); if (el) el.hidden = true; };
+  hide("aboutSite");
+  set("aboutGithub", REPO_URL);
+  set("aboutChangelog", REPO_URL + "/commits/main");
+  hide("aboutRoadmap");
+  set("troubleFeedback", REPO_URL + "/issues/new");
   const diag = $("aboutDiag");
   if (diag) diag.addEventListener("click", onDiagCopy);
   const keys = $("optShortcuts");
@@ -1944,7 +1948,7 @@ function paintTtsHead(p) {
   }
   // The guide has one read-aloud section, not one per provider.
   const guide = $("ttsGuideLink");
-  if (guide) guide.href = SITE_URL + "guide.html?lang=" + uiLang() + "&src=options#readaloud";
+  if (guide) guide.hidden = true;
 }
 
 function paintTtsKeyField(p) {
@@ -3541,7 +3545,7 @@ function wire() {
 // i18n first: the override (if any) must be loaded before any string paints.
 self.YTDS_I18N.init().then(() => {
 applyI18n();
-$("feedbackLink").href = SITE_URL + "feedback.html?lang=" + uiLang() + "&src=options";
+$("feedbackLink").href = REPO_URL + "/issues/new";
 initAbout();
 showSection(location.hash.slice(1));
 
