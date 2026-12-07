@@ -86,6 +86,9 @@
     // the line needs it to fit. Off = the old rule, speech rests at 1x
     // whatever the video does. Pitch is preserved by the Audio element.
     ttsFollowSpeed: true,
+    // Netflix / Crunchyroll: which of the site's own subtitle tracks to show
+    // as the original line ("" = the audio language). Language code.
+    learnLang: "",
     engine: "auto",              // "auto" | "tlang" | "gtx" | "byo" (source of
                                  // truth since 3.4; "byo" = own key, since 3.6)
     backend: "tlang",            // legacy pre-3.4 key ("tlang" | "gtx"); kept as a
@@ -568,6 +571,10 @@
         activeCueIdx = -1;          // force re-render of translation on next tick
         setTranslation("", "");
       }
+      sendConfig();
+    } else if (area === "sync" && "learnLang" in changes && settings.enabled) {
+      // A different subtitle track on Netflix / Crunchyroll: the page side
+      // re-picks and posts fresh cues.
       sendConfig();
     }
   };
@@ -5348,6 +5355,7 @@
         // YouTube's translation, hand me the original" — exactly what "gtx"
         // asks for, so it maps onto it and inject.js needs no change.
         mode: injectMode(),
+        learnLang: settings.learnLang || "",
         nonce
       }, "*");
     } catch (_e) { /* ignore */ }

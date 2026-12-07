@@ -76,6 +76,7 @@
         "https://www.netflix.com/*"
       ],
       "js": [
+        "sites/common/duck.js",
         "sites/netflix/inject.js"
       ],
       "run_at": "document_start",
@@ -94,6 +95,33 @@
       "css": [
         "content.css",
         "sites/netflix/site.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*"
+      ],
+      "js": [
+        "sites/common/duck.js",
+        "sites/crunchyroll/inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*"
+      ],
+      "js": [
+        "fonts.js",
+        "sites/crunchyroll/site.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
       ],
       "run_at": "document_idle",
       "all_frames": false

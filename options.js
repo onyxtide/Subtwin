@@ -2487,6 +2487,21 @@ function initReadaloud() {
       chrome.storage.sync.set({ ttsComplete: complete.checked });
     });
   }
+  const learn = $("learnLang");
+  if (learn && LANGS) {
+    const same = document.createElement("option");
+    same.value = "";
+    same.textContent = t("learnLangAudio", "Same as the audio");
+    learn.appendChild(same);
+    for (const l of LANGS.all()) {
+      const o = document.createElement("option");
+      o.value = l.code;
+      o.textContent = l.native + " · " + l.en;
+      learn.appendChild(o);
+    }
+    chrome.storage.sync.get({ learnLang: "" }, (got) => { learn.value = (got && got.learnLang) || ""; });
+    learn.addEventListener("change", () => { chrome.storage.sync.set({ learnLang: learn.value }); });
+  }
   const follow = $("ttsFollowSpeed");
   if (follow) {
     chrome.storage.sync.get({ ttsFollowSpeed: true }, (got) => {
