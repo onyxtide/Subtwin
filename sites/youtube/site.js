@@ -142,6 +142,12 @@
     return location.origin + location.pathname + (v ? "?v=" + v : "");
   }
 
+  function seek(sec) {
+    const v = getVideo();
+    if (!v || sec < 0) return;
+    try { v.currentTime = sec; } catch (_e) { /* a rig video has no setter */ }
+  }
+
   globalThis.DS_SITE = Object.freeze({
     id: "youtube",
     name: "YouTube",
@@ -161,5 +167,6 @@
     trackLang,
     videoTitle,
     canonicalHref,
+    seek,
   });
 })();

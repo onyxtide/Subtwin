@@ -2487,6 +2487,41 @@ function initReadaloud() {
       chrome.storage.sync.set({ ttsComplete: complete.checked });
     });
   }
+  const learn = $("learnLang");
+  if (learn && LANGS) {
+    const same = document.createElement("option");
+    same.value = "";
+    same.textContent = t("learnLangAudio", "Same as the audio");
+    learn.appendChild(same);
+    for (const l of LANGS.all()) {
+      const o = document.createElement("option");
+      o.value = l.code;
+      o.textContent = l.native + " · " + l.en;
+      learn.appendChild(o);
+    }
+    chrome.storage.sync.get({ learnLang: "" }, (got) => { learn.value = (got && got.learnLang) || ""; });
+    learn.addEventListener("change", () => { chrome.storage.sync.set({ learnLang: learn.value }); });
+  }
+  const pm = $("pinyinMode");
+  if (pm) {
+    chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });
+    pm.addEventListener("change", () => { chrome.storage.sync.set({ pinyinMode: pm.value }); });
+  }
+  const kc = $("knownCount"), kclear = $("knownClear");
+  const paintKnown = () => chrome.storage.local.get({ knownWords: [] }, (got) => {
+    const n = ((got && got.knownWords) || []).length;
+    if (kc) kc.textContent = tsub("pinyinKnownCount", [String(n)], n + " known words");
+    if (kclear) kclear.disabled = n === 0;
+  });
+  if (kc || kclear) {
+    paintKnown();
+    chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.knownWords) paintKnown(); });
+  }
+  if (kclear) kclear.addEventListener("click", () => {
+    if (window.confirm(t("pinyinKnownClearConfirm", "Forget every word marked as known?"))) {
+      chrome.storage.local.set({ knownWords: [] });
+    }
+  });
   const follow = $("ttsFollowSpeed");
   if (follow) {
     chrome.storage.sync.get({ ttsFollowSpeed: true }, (got) => {

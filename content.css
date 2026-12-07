@@ -420,3 +420,22 @@ button.ytds-toggle:focus-visible {
   height: 24px;
   transition: color .12s ease;
 }
+
+/* ---- pinyin over Chinese words (pinyin.js) -------------------------------
+   Each Chinese word is a .ytds-w; unknown ones carry <ruby> pinyin. A word
+   takes the pointer (click = mark known / unknown); the rest of the line and
+   the overlay stay click-through. */
+#ytds-overlay .ytds-w {
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 3px;
+}
+#ytds-overlay .ytds-w:hover { background: rgba(255, 255, 255, 0.18); }
+#ytds-overlay ruby { ruby-position: over; }
+#ytds-overlay rt {
+  font-size: 0.5em;
+  font-weight: 500;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+}
+.ytds-line:has(ruby) { line-height: 1.6; }

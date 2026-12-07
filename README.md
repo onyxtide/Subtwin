@@ -189,3 +189,9 @@ A clean‑room reimplementation inspired by the (closed‑source, discontinued) 
 <sub>*Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC, used here only to describe compatibility.*</sub>
 
 <p align="right"><a href="#readme">↑ Back to top</a></p>
+
+---
+
+### Third-party code in this fork
+
+- `vendor/pinyin-pro.js`: [pinyin-pro](https://github.com/zh-lx/pinyin-pro) 3.29.5, MIT License (see `vendor/pinyin-pro.LICENSE`). Used for pinyin over Chinese subtitle lines.

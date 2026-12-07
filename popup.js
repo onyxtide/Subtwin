@@ -6,7 +6,7 @@
 // Every key here must agree with content.js DEFAULTS where both carry it. The
 // two lists are NOT identical and the comment used to claim they were: this one
 // also holds the popup-only picker state (ttsProvider / ttsVoice / ttsRegion /
-// ttsBaseUrl / langShown), and content.js holds ttsComplete and ttsFollowSpeed, which only the
+// ttsBaseUrl / langShown), and content.js holds ttsComplete, ttsFollowSpeed and learnLang, which only the
 // player side reads. Anything outside the overlap is written straight to sync
 // by whoever owns it — so a reset here has to name those keys explicitly rather
 // than trust set(DEFAULTS) to cover them.
