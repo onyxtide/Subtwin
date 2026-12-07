@@ -1216,10 +1216,10 @@
     "message": "Same as the audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice follows the video speed"
+    "message": "Voice speed = video speed, exactly"
   },
   "ttsFollowSpeedHint": {
-    "message": "Slow the video to 0.75x and the voice slows to 0.75x too, with the same pitch. It only goes faster when a line would not fit otherwise. Off: the voice always starts at normal speed."
+    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
   },
   "ttsCompleteLabel": {
     "message": "Try to finish every line (the picture slows in dense parts)"
