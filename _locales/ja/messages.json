@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube向けバイリンガル字幕 — 原文と翻訳を重ねずに1つのレイヤーで表示。"
+    "message": "二重字幕で語学学習：原文と翻訳を同時に表示、ピンインと読み上げ付き。"
   },
   "headerSub": {
-    "message": "YouTube™ · 単一レイヤー"
+    "message": "語学学習のための二重字幕"
   },
   "disclaimer": {
-    "message": "YouTube および Google とは関係ありません。"
+    "message": "YouTube, Netflix, Crunchyroll および Google とは関係ありません。"
   },
   "enableTitle": {
     "message": "有効 / 無効"

@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Kaksikieliset tekstitykset YouTubelle — alkuperäinen ja käännös samassa kerroksessa ilman päällekkäisyyttä."
+    "message": "Opi kieliä kaksoistekstityksillä: alkuperäinen ja käännös yhdessä, pinyin ja ääneenluku mukana."
   },
   "headerSub": {
-    "message": "YouTube™ · yksi kerros"
+    "message": "Kaksoistekstitykset kielten oppimiseen"
   },
   "disclaimer": {
-    "message": "Ei sidoksissa YouTubeen tai Googleen."
+    "message": "Ei sidoksissa YouTubeen, Netflixiin, Crunchyrolliin tai Googleen."
   },
   "enableTitle": {
     "message": "Ota käyttöön / poista käytöstä"

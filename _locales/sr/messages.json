@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Двојезични титлови за YouTube — оригинал и превод у једном слоју, без преклапања."
+    "message": "Учите језике уз двоструке титлове: оригинал и превод заједно, уз пинјин и читање наглас."
   },
   "headerSub": {
-    "message": "YouTube™ · један слој"
+    "message": "Двоструки титлови за учење језика"
   },
   "disclaimer": {
-    "message": "Није повезано са YouTube-ом ни Google-ом."
+    "message": "Није повезано са YouTube-ом, Netflix-ом, Crunchyroll-ом ни Google-ом."
   },
   "enableTitle": {
     "message": "Укључи / искључи"

@@ -40,7 +40,7 @@
   // 量真实像素来对第一块和第二块，第三块必须出现在它声明过的 token 里。
   const SKINS = [
     { id: "default", nameKey: "skinDefault", name: "Default",
-      swatch: ["#0e0f11", "#3ea6ff", "#f1f1f1"] },
+      swatch: ["#120e26", "#f2766b", "#f4f2fb"] },
     { id: "neon", nameKey: "skinNeon", name: "Neon Terminal",
       swatch: ["#07080c", "#38e8ff", "#ff4d8d"] },
     { id: "ember", nameKey: "skinEmber", name: "Ember",

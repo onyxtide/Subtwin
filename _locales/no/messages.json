@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Tospråklige undertekster for YouTube — original og oversettelse i ett lag uten overlapping."
+    "message": "Lær språk med doble undertekster: original og oversettelse sammen, med pinyin og opplesning."
   },
   "headerSub": {
-    "message": "YouTube™ · ett lag"
+    "message": "Doble undertekster for språklæring"
   },
   "disclaimer": {
-    "message": "Ikke tilknyttet YouTube eller Google."
+    "message": "Ikke tilknyttet YouTube, Netflix, Crunchyroll eller Google."
   },
   "enableTitle": {
     "message": "Slå på / av"

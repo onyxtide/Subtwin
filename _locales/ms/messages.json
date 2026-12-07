@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Sari kata dwibahasa untuk YouTube — asal dan terjemahan dalam satu lapisan yang tak bertindih."
+    "message": "Belajar bahasa dengan sari kata berganda: asal dan terjemahan bersama, dengan pinyin dan bacaan kuat."
   },
   "headerSub": {
-    "message": "YouTube™ · satu lapisan"
+    "message": "Sari kata berganda untuk belajar bahasa"
   },
   "disclaimer": {
-    "message": "Tidak berkaitan dengan YouTube atau Google."
+    "message": "Tidak berkaitan dengan YouTube, Netflix, Crunchyroll atau Google."
   },
   "enableTitle": {
     "message": "Hidup / mati"

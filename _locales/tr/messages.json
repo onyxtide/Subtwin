@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube için iki dilli altyazı — orijinal ve çeviri, çakışmayan tek katmanda."
+    "message": "Çift altyazıyla dil öğren: orijinal ve çeviri bir arada, pinyin ve sesli okuma ile."
   },
   "headerSub": {
-    "message": "YouTube™ · tek katman"
+    "message": "Dil öğrenmek için çift altyazı"
   },
   "disclaimer": {
-    "message": "YouTube veya Google ile bağlantılı değildir."
+    "message": "YouTube, Netflix, Crunchyroll veya Google ile bağlantılı değildir."
   },
   "enableTitle": {
     "message": "Aç / kapat"

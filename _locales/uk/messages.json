@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Двомовні субтитри для YouTube — оригінал і переклад в одному шарі без перекриття."
+    "message": "Вивчайте мови з подвійними субтитрами: оригінал і переклад разом, з піньїнем і читанням уголос."
   },
   "headerSub": {
-    "message": "YouTube™ · один шар"
+    "message": "Подвійні субтитри для вивчення мов"
   },
   "disclaimer": {
-    "message": "Не пов'язано з YouTube чи Google."
+    "message": "Не пов'язано з YouTube, Netflix, Crunchyroll чи Google."
   },
   "enableTitle": {
     "message": "Увімкнути / вимкнути"

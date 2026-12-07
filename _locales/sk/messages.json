@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Dvojjazyčné titulky pre YouTube — originál a preklad v jednej vrstve, bez prekrývania."
+    "message": "Učte sa jazyky s dvojitými titulkami: originál a preklad spolu, s pinyinom a čítaním nahlas."
   },
   "headerSub": {
-    "message": "YouTube™ · jedna vrstva"
+    "message": "Dvojité titulky na učenie jazykov"
   },
   "disclaimer": {
-    "message": "Nesúvisí s YouTube ani Google."
+    "message": "Nesúvisí s YouTube, Netflix, Crunchyroll ani Google."
   },
   "enableTitle": {
     "message": "Zapnúť / vypnúť"

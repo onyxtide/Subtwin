@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Dvikalbiai subtitrai YouTube — originalas ir vertimas viename sluoksnyje, be persidengimo."
+    "message": "Mokykitės kalbų su dvigubais subtitrais: originalas ir vertimas kartu, su pinjinu ir skaitymu balsu."
   },
   "headerSub": {
-    "message": "YouTube™ · vienas sluoksnis"
+    "message": "Dvigubi subtitrai kalboms mokytis"
   },
   "disclaimer": {
-    "message": "Nesusiję su YouTube ar Google."
+    "message": "Nesusiję su YouTube, Netflix, Crunchyroll ar Google."
   },
   "enableTitle": {
     "message": "Įjungti / išjungti"

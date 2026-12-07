@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Subtítulos bilingües para YouTube: original y traducción en una sola capa, sin solaparse."
+    "message": "Aprende idiomas con subtítulos dobles: original y traducción juntos, con pinyin y lectura en voz alta."
   },
   "headerSub": {
-    "message": "YouTube™ · una capa"
+    "message": "Subtítulos dobles para aprender idiomas"
   },
   "disclaimer": {
-    "message": "No está afiliado a YouTube ni a Google."
+    "message": "No está afiliado a YouTube, Netflix, Crunchyroll ni a Google."
   },
   "enableTitle": {
     "message": "Activar / desactivar"

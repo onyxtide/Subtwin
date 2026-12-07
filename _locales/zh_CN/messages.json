@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube 双语字幕——原文与译文单层显示，互不重叠。"
+    "message": "用双语字幕学外语：原文与译文同屏显示，支持拼音和朗读。"
   },
   "headerSub": {
-    "message": "YouTube™ · 单层字幕"
+    "message": "双语字幕，学外语"
   },
   "disclaimer": {
-    "message": "非 YouTube / Google 官方出品，与其无关联。"
+    "message": "非 YouTube / Netflix / Crunchyroll / Google 官方出品，与其无关联。"
   },
   "enableTitle": {
     "message": "启用 / 禁用"
