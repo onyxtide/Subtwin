@@ -8,3 +8,6 @@ html.ytds-active .player-timedtext {
 .watch-video--player-view:hover #ytds-overlay .ytds-handle {
   opacity: .9;
 }
+.watch-video--player-view:hover #ytds-overlay .ytds-resize {
+  opacity: .85;
+}
