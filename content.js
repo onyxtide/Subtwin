@@ -79,6 +79,11 @@
     // the 0.76 floor and cutting the tail. Off by default: it trades speed
     // for completeness, and that is the listener's call (D114).
     ttsComplete: false,
+    // The voice keeps the tempo of the picture: at 0.75x video a line is
+    // spoken at 0.75x too (and at 1.5x, at 1.5x), and only goes faster when
+    // the line needs it to fit. Off = the old rule, speech rests at 1x
+    // whatever the video does. Pitch is preserved by the Audio element.
+    ttsFollowSpeed: true,
     engine: "auto",              // "auto" | "tlang" | "gtx" | "byo" (source of
                                  // truth since 3.4; "byo" = own key, since 3.6)
     backend: "tlang",            // legacy pre-3.4 key ("tlang" | "gtx"); kept as a
@@ -2358,6 +2363,19 @@
   function ttsRateMaxFor(vRate) {
     return Math.min(2, Math.max(TTS_RATE_MAX, vRate || 1));
   }
+  // Speech's resting speed. With ttsFollowSpeed on, the voice moves with
+  // the viewer's own rate: a learner who slows the picture to 0.75x to catch
+  // every word gets the spoken line at 0.75x as well, instead of a voice that
+  // stays at full speed over a slowed scene. Never below TTS_FOLLOW_MIN
+  // (time-stretch turns mushy past that) and never above the line's ceiling,
+  // so the fit maths above it are untouched: a line that needs MORE speed
+  // than this still gets it.
+  const TTS_FOLLOW_MIN = 0.5;
+  function ttsBaseRateFor(vRate, cap) {
+    if (!settings.ttsFollowSpeed) return 1;
+    const r = Math.max(TTS_FOLLOW_MIN, vRate || 1);
+    return Math.min(cap || ttsRateMaxFor(vRate), r);
+  }
   // The urgent gear keeps its exact distance above the ceiling (1.55/1.4, so a
   // 1x viewer still gets precisely today's 1.55), capped in step with it.
   function ttsRateUrgentFor(cap) {
@@ -2443,10 +2461,14 @@
   // to 1.4 while the fallback fit had been computed FOR 1.55, so the most
   // urgent lines got a video that slowed less AND speech that never sped up.
   // Present since the gear was built; found by the 2026-09-01 four-way QA.
-  function ttsCruiseSpeech(rate, cap) {
+  function ttsCruiseSpeech(rate, cap, base) {
     const top = cap || TTS_RATE_MAX;
-    const r = Math.max(1, Math.min(top, Number(settings.ttsCruiseRate) || 1.25));
-    return Math.min(top, Math.max(rate || 1, r));
+    // A slowed picture scales the cruise floor down with it (base < 1 only
+    // when ttsFollowSpeed is on and the viewer chose a rate under 1x), so a
+    // dense stretch at 0.75x is not read at an absolute 1.25x.
+    const k = base && base < 1 ? base : 1;
+    const r = Math.max(k, Math.min(top, (Number(settings.ttsCruiseRate) || 1.25) * k));
+    return Math.min(top, Math.max(rate || k, r));
   }
   function ttsCruiseFit(fit, vRate) {
     const f = Math.max(0.5, Math.min(1, Number(settings.ttsCruiseVideo) || 0.85));
@@ -3072,12 +3094,14 @@
     // the comfortable ceiling, rather than losing its end.
     const cap = (ttsDebtMs > TTS_DEBT_MAX_MS * 0.6 && needRate > rateCap)
       ? ttsRateUrgentFor(rateCap) : rateCap;
-    if (needRate > 1) {
+    const base = ttsBaseRateFor(vRate, cap);
+    audio.playbackRate = base;
+    if (needRate > base) {
       audio.playbackRate = Math.min(cap, needRate);
       if (needRate > cap && fit == null) fit = (cap * leftMs) / durMs;
     }
     if (ttsCruising) {
-      audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap);
+      audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap, base);
       fit = ttsCruiseFit(fit, vRate);
     }
     // Repayment is made out of speech, never out of the video: slowing the
@@ -3085,7 +3109,7 @@
     // While anything is owed the speech holds at the cruise floor — clamped to
     // the cap IN FORCE, never back down through it (the dead-gear bug).
     if (ttsDebtMs > TTS_DEBT_CLEAR_MS)
-      audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap);
+      audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap, base);
     ttsTraceAdd({ k: "fit", vt: v ? Math.round(v.currentTime * 1000) : -1,
       dur: Math.round(durMs), left: Math.round(leftMs), own: Math.round(ownMs),
       debt: Math.round(ttsDebtMs), bor: Math.round(borrowed),
@@ -3568,15 +3592,17 @@
       leftMs = (wallHave + borrow) * fit;
       needRate = est / (wallHave + borrow);
     }
-    if (needRate > 1) {
+    const base = ttsBaseRateFor(vRate, rateCap);   // same tempo-following
+    rate = base;                                    // rule as the audio path
+    if (needRate > base) {
       rate = Math.min(rateCap, needRate);           // no urgent gear on an
       if (needRate > rateCap && fit == null) {      // estimate (deliberate)
         fit = (rateCap * leftMs) / est;
       }
     }
-    if (ttsDebtMs > TTS_DEBT_CLEAR_MS) rate = ttsCruiseSpeech(rate, rateCap);
+    if (ttsDebtMs > TTS_DEBT_CLEAR_MS) rate = ttsCruiseSpeech(rate, rateCap, base);
     if (ttsCruising) {
-      rate = ttsCruiseSpeech(rate, rateCap);
+      rate = ttsCruiseSpeech(rate, rateCap, base);
       fit = ttsCruiseFit(fit, vRate);
     }
     estAtRate = est / rate;

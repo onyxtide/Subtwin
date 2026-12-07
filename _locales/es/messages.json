@@ -1129,6 +1129,12 @@
   "statusTrackRetry": {
     "message": "La pista de subtítulos no ha llegado; se reintenta automáticamente. ¿Prisa? Recarga la página para intentarlo ya."
   },
+  "ttsFollowSpeedLabel": {
+    "message": "La voz sigue la velocidad del vídeo"
+  },
+  "ttsFollowSpeedHint": {
+    "message": "Si pones el vídeo a 0,75x, la voz también va a 0,75x, con el mismo tono. Solo acelera cuando una frase no cabría de otro modo. Desactivado: la voz siempre empieza a velocidad normal."
+  },
   "ttsCompleteLabel": {
     "message": "Intentar terminar cada línea (la imagen se ralentiza en partes densas)"
   },
