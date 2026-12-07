@@ -10,6 +10,8 @@
 //       poll .ytp-caption-segment every 200ms, debounce gtx translate.
 (() => {
   "use strict";
+  // The site adapter (sites/<site>/site.js), loaded just before this file.
+  const SITE = globalThis.DS_SITE;
 
   // ---- guard against double injection (mirror inject.js) -------------------
   // In normal MV3 operation this runs once per document, but an extension
@@ -572,95 +574,17 @@
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
 
   // ---- generic helpers -----------------------------------------------------
-  function videoIdFromLocation() {
-    try {
-      const u = new URL(location.href);
-      // Shorts URLs carry the id in the path, not in ?v=. So does /embed/, and
-      // this side has to agree with inject.js about that or the two disagree
-      // about what is playing: everything gated on an id here goes quiet on an
-      // embed page, including BOTH blank-overlay recoveries — the 20s watchdog
-      // and the visibilitychange one — which return early when there is no id.
-      // /embed/videoseries and /embed/live_stream are excluded for the same
-      // reason as there: eleven legal id characters that are not an id.
-      // /live/<id> is the third shape that carries the id in the path. It has
-      // been in isVideoPage since it was written, so the button mounted and
-      // nothing else did: no id meant produceCues returned at its second line
-      // forever, every recovery that is gated on an id went quiet, and export
-      // and summary had no complete track to work from. The two files have to
-      // agree about this or they disagree about what is playing.
-      const m = u.pathname.match(
-        /^\/(?:shorts|embed|live)\/(?!videoseries\b|live_stream\b)([A-Za-z0-9_-]{6,})/);
-      if (m) return m[1];
-      return u.searchParams.get("v") || "";
-    } catch (_e) {
-      return "";
-    }
-  }
-
-  function isShorts() {
-    try { return /^\/shorts\//.test(location.pathname); } catch (_e) { return false; }
-  }
-
-  // A shorts page keeps a hidden #movie_player around (preloaded watch player,
-  // complete with its own CC button), so query order must follow the page type
-  // or the overlay/CC clicks land on the invisible player.
-  // Only on a page that IS a video: the home page's hover preview and the
-  // channel page's trailer are .html5-video-player too, and mounting there
-  // put the button in a preview and had ensureCaptionsOn press its CC (D156).
-  function isVideoPage() {
-    try { return /^\/(watch|shorts\/|embed\/|live\/)/.test(location.pathname); }
-    catch (_e) { return false; }
-  }
-  function getPlayer() {
-    // The player's id is the identity: #movie_player on watch / embed / live,
-    // #shorts-player on Shorts. The bare-class fallback is only for a page
-    // that has lost the id mid-navigation — and on the home, search and
-    // channel pages the only .html5-video-player is the hover preview, which
-    // used to get our toggle button and overlay. So the fallback is allowed
-    // on video URLs only; the id lookup needs no such gate.
-    if (isShorts()) {
-      return document.getElementById("shorts-player") ||
-             (isVideoPage() ? document.querySelector(".html5-video-player") : null);
-    }
-    return document.querySelector("#movie_player") ||
-           (isVideoPage() ? document.querySelector(".html5-video-player") : null);
-  }
-
-  // YouTube plays its advertisements through the SAME media element, so while
-  // one runs, currentTime is the AD's clock — a number that lands squarely on
-  // this video's opening cues. Measured: two lines drawn over the ad and
-  // read-aloud speaking them. The player says so on itself while it happens,
-  // which is the only signal there is: the element, the URL and the video id
-  // are all unchanged.
-  function isAdShowing() {
-    const p = getPlayer();
-    if (!p || !p.classList) return false;
-    return p.classList.contains("ad-showing") ||
-           p.classList.contains("ad-interrupting");
-  }
-
-  function getVideo() {
-    const p = getPlayer();
-    return (p && p.querySelector("video")) ||
-           document.querySelector("video.html5-main-video") ||
-           document.querySelector("video");
-  }
-
-  // Read the currently displayed native caption text (fallback path).
-  // Read ONLY .ytp-caption-segment (the combined node would duplicate text),
-  // scoped to the ACTIVE player so a hidden preloaded player can't leak text.
-  function readNativeCaption() {
-    const player = getPlayer();
-    if (!player) return "";
-    const segs = player.querySelectorAll(".ytp-caption-segment");
-    if (!segs.length) return "";
-    let parts = [];
-    segs.forEach((s) => {
-      const t = s.textContent.trim();
-      if (t) parts.push(t);
-    });
-    return parts.join(" ").replace(/\s+/g, " ").trim();
-  }
+  // Site-specific answers come from the adapter (sites/<site>/site.js),
+  // loaded before this file. These names are kept so the core reads the same.
+  // Function declarations, not consts: they are hoisted, and the top of this
+  // file already calls videoIdFromLocation() during setup.
+  function videoIdFromLocation() { return SITE.videoId(); }
+  function isShorts() { return SITE.isShorts(); }
+  function isVideoPage() { return SITE.isVideoPage(); }
+  function getPlayer() { return SITE.getPlayer(); }
+  function isAdShowing() { return SITE.isAdShowing(); }
+  function getVideo() { return SITE.getVideo(); }
+  function readNativeCaption() { return SITE.readNativeCaption(); }
 
   // ---- overlay -------------------------------------------------------------
   function ensureOverlay() {
@@ -950,7 +874,7 @@
       // class churn while the bar is already hidden must not eat the menu
       // (the rig's player is even BORN with ytp-autohide).
       const pl = getPlayer();
-      const hid = !!(pl && pl.classList.contains("ytp-autohide"));
+      const hid = SITE.controlsHidden(pl);
       if (menuEl && hid && liftWasAutohide === false) closeMenu();
       liftWasAutohide = hid;
     });
@@ -1009,8 +933,8 @@
     let lift = 0;
     try {
       const player = getPlayer();
-      if (player && !player.classList.contains("ytp-autohide")) {
-        const bar = player.querySelector(".ytp-chrome-bottom");
+      if (player && !SITE.controlsHidden(player)) {
+        const bar = SITE.controlsBar(player);
         if (bar && bar.offsetParent !== null) {
           const p = player.getBoundingClientRect();
           const o = overlay.getBoundingClientRect();
@@ -1103,7 +1027,7 @@
 
   function trackLang() {
     try {
-      return langTag(new URL(cueTrackId, location.href).searchParams.get("lang"));
+      return langTag(SITE.trackLang(cueTrackId));
     } catch (_e) { return ""; }
   }
 
@@ -1893,14 +1817,14 @@
     // script has already taken over.
     if (orphaned) return;
     const player = getPlayer();
-    const rc = player && player.querySelector(".ytp-right-controls");
+    const rc = SITE.toggleButtonHost(player);
     if (!rc) {                              // controls not ready yet — retry briefly
       if (retries > 0) setTimeout(() => ensureToggleButton(retries - 1), 500);
       return;
     }
     if (toggleBtn && toggleBtn.isConnected) { updateToggleState(); return; }
     toggleBtn = document.createElement("button");
-    toggleBtn.className = "ytp-button ytds-toggle";
+    toggleBtn.className = SITE.toggleButtonClass + " ytds-toggle";
     toggleBtn.type = "button";
     toggleBtn.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -2003,7 +1927,7 @@
     // chromeless shorts player has no CC button at all — retries simply lapse
     // and inject.js nudges the captions module instead.
     const player = getPlayer();
-    const cc = player && player.querySelector(".ytp-subtitles-button");
+    const cc = SITE.ccButton(player);
     if (!cc || cc.getAttribute("aria-pressed") === null) {
       if (retries > 0) setTimeout(() => ensureCaptionsOn(retries - 1), 600);
       return;                                   // button / state not ready yet
@@ -2028,7 +1952,7 @@
     if (!weEnabledCC) return;
     weEnabledCC = false;
     const player = getPlayer();
-    const cc = player && player.querySelector(".ytp-subtitles-button");
+    const cc = SITE.ccButton(player);
     if (cc && cc.getAttribute("aria-pressed") === "true") cc.click();
   }
 
@@ -4762,9 +4686,7 @@
         // (no tabs/host permission — a deliberate non-permission, see the SRT
         // export notes), so the page names itself. Query params beyond v are
         // dropped: the video id is the diagnosis, playlists are not.
-        href: location.origin + location.pathname +
-          (new URLSearchParams(location.search).get("v")
-            ? "?v=" + new URLSearchParams(location.search).get("v") : "")
+        href: SITE.canonicalHref()
       });
       return;                                               // sync reply
     }
@@ -4911,17 +4833,11 @@
     return { text: out.join("\n"), count: n };
   }
 
-  function videoTitle() {
-    const el = document.querySelector(
-      "h1.ytd-watch-metadata yt-formatted-string, h1.title yt-formatted-string"
-    );
-    if (el && el.textContent.trim()) return el.textContent.trim();
-    return (document.title || "").replace(/\s*-\s*YouTube\s*$/i, "").trim();
-  }
+  function videoTitle() { return SITE.videoTitle(); }
 
   function srtFilename(variant) {
     const vid = cueVideoId || currentVideoId || "";
-    let title = videoTitle() || vid || "youtube";
+    let title = videoTitle() || vid || SITE.id;
     title = title.replace(/[\\/:*?"<>|\n\r\t]+/g, "_").replace(/\s+/g, " ").trim().slice(0, 80);
     const tag = variant === "orig" ? "orig"
               : variant === "trans" ? settings.targetLang
@@ -5543,7 +5459,7 @@
   }
 
   // single listener instances (added once; never accumulate)
-  window.addEventListener("yt-navigate-finish", onNav, true);
+  if (SITE.navEvent) window.addEventListener(SITE.navEvent, onNav, true);
   window.addEventListener("message", onInjectMessage, false);
 
   // Belt-and-braces nav watcher (mirrors inject.js): shorts swipes change the
@@ -5581,14 +5497,14 @@
   // weEnabledCC is deliberately left alone.
   function rearmCaptions() {
     const player = getPlayer();
-    const cc = player && player.querySelector(".ytp-subtitles-button");
+    const cc = SITE.ccButton(player);
     if (!cc) return false;
     if (cc.getAttribute("aria-disabled") === "true") return false;
     if (cc.getAttribute("aria-pressed") !== "true") return false;   // not our case
     cc.click();                                                     // off
     setTimeout(() => {
       const p2 = getPlayer();
-      const cc2 = p2 && p2.querySelector(".ytp-subtitles-button");
+      const cc2 = SITE.ccButton(p2);
       if (cc2 && cc2.getAttribute("aria-pressed") !== "true") cc2.click();   // on
     }, 250);
     return true;
