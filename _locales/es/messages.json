@@ -1417,5 +1417,17 @@
   },
   "wordCardMark": {
     "message": "Clic para marcarla como conocida"
+  },
+  "wordCardMW": {
+    "message": "clasificador",
+    "description": "Word card: label before a Chinese measure word (classifier)."
+  },
+  "wordCardMeaning": {
+    "message": "significado",
+    "description": "Word card: marks the component of a character that gives its meaning."
+  },
+  "wordCardSound": {
+    "message": "sonido",
+    "description": "Word card: marks the component of a character that gives its sound."
   }
 }

@@ -195,3 +195,4 @@ A clean‑room reimplementation inspired by the (closed‑source, discontinued) 
 ### Third-party code in this fork
 
 - `vendor/pinyin-pro.js`: [pinyin-pro](https://github.com/zh-lx/pinyin-pro) 3.29.5, MIT License (see `vendor/pinyin-pro.LICENSE`). Used for pinyin over Chinese subtitle lines.
+- `vendor/zhdict/`: Chinese dictionary for the word card, built by `tools/build-zhdict.py` from [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0) and [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL-3.0+, with Unihan data). These files keep their own licenses; see `vendor/zhdict/README.md`.
