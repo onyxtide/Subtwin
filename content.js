@@ -259,6 +259,12 @@
   let dragStartY = 0;
   let dragSaveTimer = null;
   const DRAG_THRESHOLD = 3;    // px the pointer must move before it counts as a drag
+  // Resize: grips on the box's left/right edges and bottom-right corner scale
+  // BOTH lines' font sizes by how far the edge moved, and save them once at
+  // the end of the gesture (the same keys the popup's size slider writes).
+  let resizing = null;         // { edge, x, y, w, h, orig, trans } while a grip is held
+  const RESIZE_MIN_PX = 10;
+  const RESIZE_MAX_PX = 96;
 
   // cue mode
   let cueList = null;        // [{start,dur,end,text,trans?}]
@@ -650,7 +656,17 @@
   function ensureOverlay() {
     const player = getPlayer();
     if (!player) return null;
-    if (overlay && overlay.isConnected) return overlay;
+    if (overlay && overlay.isConnected) {
+      // The adapter can name a different mount than last time (Crunchyroll:
+      // the fullscreen element, or a wrapper that only now has its size);
+      // the box follows it instead of staying behind, invisible.
+      if (overlay.parentNode !== player) {
+        player.appendChild(overlay);
+        player.classList.add("ytds-host");
+        observePlayerControls(player);
+      }
+      return overlay;
+    }
 
     overlay = document.createElement("div");
     overlay.id = "ytds-overlay";
@@ -669,8 +685,12 @@
       el.addEventListener("click", onWordClick);
     }
     buildHandle();                  // drag grip (its listeners die with overlay)
+    buildResizeGrips();
     overlay.classList.toggle("ytds-shorts", isShorts());
     player.appendChild(overlay);
+    // A site-neutral hook for "the pointer is over the player": the grips'
+    // visibility on sites whose own player classes say nothing usable.
+    player.classList.add("ytds-host");
     observePlayerControls(player);  // lift the overlay off the control bar
     styleOverlay();
     return overlay;
@@ -702,6 +722,65 @@
     handleEl.addEventListener("dblclick", onHandleDblClick);
 
     overlay.appendChild(handleEl);
+  }
+
+  function buildResizeGrips() {
+    for (const edge of ["l", "r", "br"]) {
+      const g = document.createElement("div");
+      g.className = "ytds-resize ytds-resize-" + edge;
+      g.dataset.edge = edge;
+      g.title = t("resizeTitle", "Drag to resize the subtitles");
+      g.addEventListener("pointerdown", onResizeDown);
+      g.addEventListener("pointermove", onResizeMove);
+      g.addEventListener("pointerup", onResizeUp);
+      g.addEventListener("pointercancel", onResizeUp);
+      overlay.appendChild(g);
+    }
+  }
+  function onResizeDown(e) {
+    if (!overlay) return;
+    const r = overlay.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    resizing = { edge: e.currentTarget.dataset.edge, x: e.clientX, y: e.clientY,
+      w: r.width, h: r.height,
+      orig: Number(settings.origSize) || 22, trans: Number(settings.transSize) || 24,
+      moved: false };
+    e.currentTarget.classList.add("ytds-dragging");
+    overlay.classList.add("ytds-drag", "ytds-notrans");
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_e) { /* ignore */ }
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  function onResizeMove(e) {
+    if (!resizing) return;
+    const dx = e.clientX - resizing.x, dy = e.clientY - resizing.y;
+    if (!resizing.moved && Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+    resizing.moved = true;
+    // The box is centred on its anchor, so an edge moving dx changes the
+    // width by 2*dx. The corner averages the width and height ratios.
+    const fw = resizing.edge === "l" ? (resizing.w - 2 * dx) / resizing.w
+      : (resizing.w + 2 * dx) / resizing.w;
+    const fh = (resizing.h + 2 * dy) / resizing.h;
+    const f = Math.max(0.3, resizing.edge === "br" ? (fw + fh) / 2 : fw);
+    const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, Math.round(v)));
+    settings.origSize = clampSize(resizing.orig * f);
+    settings.transSize = clampSize(resizing.trans * f);
+    if (origEl) origEl.style.fontSize = settings.origSize + "px";
+    if (transEl) transEl.style.fontSize = settings.transSize + "px";
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  function onResizeUp(e) {
+    if (!resizing) return;
+    const moved = resizing.moved;
+    resizing = null;
+    try { e.currentTarget.classList.remove("ytds-dragging"); } catch (_e) { /* ignore */ }
+    if (overlay) overlay.classList.remove("ytds-drag", "ytds-notrans");
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_e) { /* ignore */ }
+    if (!moved) return;
+    applyPosition();
+    extCall(() => chrome.storage.sync.set({
+      origSize: settings.origSize, transSize: settings.transSize }));
   }
 
   // ---- first-run discovery -------------------------------------------------
@@ -5595,6 +5674,11 @@
 
   // single listener instances (added once; never accumulate)
   if (SITE.navEvent) window.addEventListener(SITE.navEvent, onNav, true);
+  // Entering or leaving fullscreen can change which element the adapter
+  // mounts into (Crunchyroll fullscreens a wrapper, not the video's parent).
+  document.addEventListener("fullscreenchange", () => {
+    if (overlay && settings.enabled) setTimeout(() => { if (overlay) ensureOverlay(); }, 50);
+  }, true);
   window.addEventListener("message", onInjectMessage, false);
 
   // Belt-and-braces nav watcher (mirrors inject.js): shorts swipes change the

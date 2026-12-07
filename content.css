@@ -439,3 +439,46 @@ button.ytds-toggle:focus-visible {
   letter-spacing: 0.02em;
 }
 .ytds-line:has(ruby) { line-height: 1.6; }
+
+/* ---- resize grips ------------------------------------------------------- */
+/* Left/right edges and the bottom-right corner of the subtitle box: drag to
+   scale both lines' font size. Shown and hidden together with the drag grip. */
+.ytds-resize {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+  z-index: 1;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.ytds-resize-l, .ytds-resize-r {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60%;
+  min-height: 22px;
+  cursor: ew-resize;
+}
+.ytds-resize-l { left: -10px; }
+.ytds-resize-r { right: -10px; }
+.ytds-resize-br {
+  right: -12px;
+  bottom: -12px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  background: transparent;
+  box-shadow: none;
+  border-right: 3px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 3px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0 0 4px 0;
+}
+.ytds-resize:hover, .ytds-resize.ytds-dragging { opacity: 1 !important; }
+#movie_player:not(.ytp-autohide):hover #ytds-overlay .ytds-resize,
+.html5-video-player:not(.ytp-autohide):hover #ytds-overlay .ytds-resize,
+#ytds-overlay.ytds-drag .ytds-resize {
+  opacity: .85;
+}

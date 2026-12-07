@@ -1384,5 +1384,8 @@
   },
   "ttsReadNative": {
     "message": "Mi idioma"
+  },
+  "resizeTitle": {
+    "message": "Arrastra para agrandar o achicar los subtítulos"
   }
 }

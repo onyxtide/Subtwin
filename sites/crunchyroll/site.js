@@ -12,9 +12,26 @@
   }
   function isVideoPage() { return !!videoId(); }
   function getVideo() { return isVideoPage() ? document.querySelector("video") : null; }
+  // The overlay mounts in the OUTERMOST element that is still the video's own
+  // size: Crunchyroll's controls and click layers are siblings further up than
+  // the video's parent, so a box mounted beside the <video> sat underneath
+  // them and its drag grip could never be grabbed. In fullscreen, the
+  // fullscreen element (else the box would be outside what is shown).
   function getPlayer() {
     const v = getVideo();
-    return v ? v.parentElement : null;
+    if (!v) return null;
+    const fs = document.fullscreenElement;
+    if (fs && fs !== v && fs.contains(v)) return fs;
+    const vr = v.getBoundingClientRect();
+    let best = v.parentElement;
+    if (!best || vr.width < 50 || vr.height < 50) return best;
+    for (let el = best.parentElement; el && el !== document.body && el !== document.documentElement;
+         el = el.parentElement) {
+      const r = el.getBoundingClientRect();
+      if (Math.abs(r.width - vr.width) > 4 || Math.abs(r.height - vr.height) > 4) break;
+      best = el;
+    }
+    return best;
   }
   // Crunchyroll's soft-subtitle layer (hidden by inject.js while active, but
   // still readable for the fallback).
