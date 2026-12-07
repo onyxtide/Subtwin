@@ -506,3 +506,35 @@ button.ytds-toggle:focus-visible {
 .ytds-wc-py { font-size: 16px; color: #ffd166; margin-top: 2px; }
 .ytds-wc-tr { font-size: 15px; margin-top: 4px; }
 .ytds-wc-hint { font-size: 11px; opacity: .6; margin-top: 6px; }
+
+/* ---- floating player button (Netflix, Crunchyroll) ----------------------- */
+/* The YouTube button borrows .ytp-button from YouTube's own bar; these sites
+   get a small bar of ours in the player's top-right corner instead, shown
+   while the pointer is over the player (or while its menu is open). */
+.ytds-floatbar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2147483001;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: auto;
+}
+.ytds-host:hover > .ytds-floatbar,
+.ytds-floatbar:focus-within,
+.ytds-floatbar:has(.ytds-toggle[aria-expanded="true"]) { opacity: 1; }
+.ytds-floatbar .ytds-toggle {
+  width: 52px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(10, 10, 18, 0.72);
+  cursor: pointer;
+}
+.ytds-floatbar .ytds-toggle:hover { background: rgba(30, 30, 44, 0.9); }
+.ytds-host > .ytds-menu { z-index: 2147483002; }
+/* Nothing to resize while no line is showing. */
+#ytds-overlay.ytds-empty .ytds-resize { display: none; }

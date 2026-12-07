@@ -2027,6 +2027,13 @@
     const b0 = parseFloat(menuEl.style.bottom) || 0;
     const over = b0 + mh - (pr.height - 4);
     if (over > 0) menuEl.style.bottom = Math.max(4, b0 - over) + "px";
+    // A button in the TOP half (the floating button on Netflix and
+    // Crunchyroll sits in the top-right corner) drops the menu below itself.
+    if (br.height && br.top - pr.top < pr.height / 2) {
+      menuEl.style.bottom = "auto";
+      menuEl.style.top = Math.round(br.bottom - pr.top + 6) + "px";
+      menuEl.style.maxHeight = Math.max(96, Math.round(pr.bottom - br.bottom - 12)) + "px";
+    }
     // …and the same care sideways, which it never had. The menu hangs to the
     // LEFT of a right-aligned anchor, and the anchor is draggable: park the
     // button near the left edge and the menu opened off the side of the

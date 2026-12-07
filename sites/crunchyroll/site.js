@@ -62,11 +62,32 @@
     try { v.currentTime = sec; } catch (_e) { /* ignore */ }
   }
 
+  // No in-player control bar of ours to borrow (the site's own bar is a React
+  // tree that rebuilds as it hides), so the extension's button lives in a
+  // small bar of its own in the player's top-right corner, shown while the
+  // pointer is over the player. Same button, same menu as on YouTube.
+  function toggleButtonHost(player) {
+    if (!player || !isVideoPage()) return null;
+    let bar = null;
+    for (const c of player.children) if (c.classList && c.classList.contains("ytds-floatbar")) bar = c;
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "ytds-floatbar";
+      // Presses on our bar are ours: the player must not read them as play/pause.
+      for (const ev of ["mousedown", "pointerdown", "click", "dblclick"]) {
+        bar.addEventListener(ev, (e) => e.stopPropagation());
+      }
+      player.appendChild(bar);
+    }
+    player.classList.add("ytds-host");
+    return bar;
+  }
+
   globalThis.DS_SITE = Object.freeze({
     id: "crunchyroll",
     name: "Crunchyroll",
     navEvent: "",
-    toggleButtonClass: "",
+    toggleButtonClass: "ytds-floatbtn",
     videoId,
     isShorts: () => false,
     isVideoPage,
@@ -76,7 +97,7 @@
     readNativeCaption,
     controlsHidden: () => true,     // no lift over the controls yet
     controlsBar: () => null,
-    toggleButtonHost: () => null,
+    toggleButtonHost,
     ccButton: () => null,
     trackLang,
     videoTitle,
