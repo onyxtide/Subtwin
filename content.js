@@ -2331,24 +2331,47 @@
   // matches the tempo the viewer chose). At <=1.4x every number is identical
   // to before (four-way review 2026-09-01, 4/4; the owner's own ask).
   function ttsRateMaxFor(vRate) {
+    // Locked to the video: the voice never goes faster than the viewer's own
+    // rate, so the only ways to fit a long line are the video slowdown, the
+    // borrowed budget and, last, the cut. Speech is never sped up past it.
+    if (settings.ttsFollowSpeed) return ttsLockedRate(vRate);
     return Math.min(2, Math.max(TTS_RATE_MAX, vRate || 1));
   }
-  // Speech's resting speed. With ttsFollowSpeed on, the voice moves with
-  // the viewer's own rate: a learner who slows the picture to 0.75x to catch
-  // every word gets the spoken line at 0.75x as well, instead of a voice that
-  // stays at full speed over a slowed scene. Never below TTS_FOLLOW_MIN
-  // (time-stretch turns mushy past that) and never above the line's ceiling,
-  // so the fit maths above it are untouched: a line that needs MORE speed
-  // than this still gets it.
-  const TTS_FOLLOW_MIN = 0.5;
+  // Speech's resting speed. With ttsFollowSpeed on, the voice is LOCKED to
+  // the viewer's own rate, for every engine (cloud audio and the browser's
+  // own voices): 0.5x video means 0.5x speech, 1.5x means 1.5x. The first
+  // cut only used the rate as a floor, so every line that needed a little
+  // more speed to fit its cue got it, and at 0.75x a typical line still came
+  // out near 1x. The owner's ask (2026-12-07) is exact: the voice speed is
+  // the video speed. Clamped to what both engines accept comfortably.
+  // Cloud audio plays through playbackRate with pitch preserved, so this
+  // works the same for every provider, ElevenLabs included, whatever speed
+  // range the provider's own API offers.
+  const TTS_FOLLOW_MIN = 0.25;
+  const TTS_FOLLOW_MAX = 4;
+  function ttsLockedRate(vRate) {
+    return Math.max(TTS_FOLLOW_MIN, Math.min(TTS_FOLLOW_MAX, vRate || 1));
+  }
   function ttsBaseRateFor(vRate, cap) {
     if (!settings.ttsFollowSpeed) return 1;
-    const r = Math.max(TTS_FOLLOW_MIN, vRate || 1);
-    return Math.min(cap || ttsRateMaxFor(vRate), r);
+    return ttsLockedRate(vRate);
+  }
+  // The viewer's rate changed (inject's report or the tick sampler). With the
+  // voice locked to it, the line already on air moves with it at once rather
+  // than at the next line. A browser voice cannot change speed mid-utterance;
+  // its next line picks the new rate up.
+  function ttsNoteUserBase(r) {
+    if (!(r > 0)) return;
+    const was = ttsUserBase;
+    ttsUserBase = r;
+    if (was && Math.abs(was - r) > 0.001 && settings.ttsFollowSpeed && ttsAudio) {
+      try { ttsAudio.playbackRate = ttsLockedRate(r); } catch (_e) { /* ignore */ }
+    }
   }
   // The urgent gear keeps its exact distance above the ceiling (1.55/1.4, so a
   // 1x viewer still gets precisely today's 1.55), capped in step with it.
   function ttsRateUrgentFor(cap) {
+    if (settings.ttsFollowSpeed) return cap;   // locked: no faster gear
     return Math.min(2.2, cap * (TTS_RATE_URGENT / TTS_RATE_MAX));
   }
   let ttsDebtMs = 0;
@@ -3080,6 +3103,13 @@
     // the cap IN FORCE, never back down through it (the dead-gear bug).
     if (ttsDebtMs > TTS_DEBT_CLEAR_MS)
       audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap, base);
+    // Locked to the video: whatever the tiers above decided, the voice speaks
+    // at the viewer's rate. (They already clamp to it; this is the guarantee.)
+    if (settings.ttsFollowSpeed) audio.playbackRate = base;
+    // Time-stretch, not tape speed: a slowed voice keeps its pitch. And the
+    // default rides along, so nothing that reloads the element resets it.
+    try { audio.preservesPitch = true; } catch (_e) { /* ignore */ }
+    try { audio.defaultPlaybackRate = audio.playbackRate; } catch (_e) { /* ignore */ }
     ttsTraceAdd({ k: "fit", vt: v ? Math.round(v.currentTime * 1000) : -1,
       dur: Math.round(durMs), left: Math.round(leftMs), own: Math.round(ownMs),
       debt: Math.round(ttsDebtMs), bor: Math.round(borrowed),
@@ -3575,6 +3605,7 @@
       rate = ttsCruiseSpeech(rate, rateCap, base);
       fit = ttsCruiseFit(fit, vRate);
     }
+    if (settings.ttsFollowSpeed) rate = base;      // locked, as the audio path
     estAtRate = est / rate;
     // The cancel below is this path's takeover: when OUR utterance is still
     // mid-line, note how much of it the estimate says was thrown away.
@@ -3930,7 +3961,7 @@
     // and every line after it was sized against a rate they never picked.
     if (!ttsAsked && !ttsHeld) {
       const live = video.playbackRate || 0;
-      if (live > 0) ttsUserBase = live;
+      if (live > 0) ttsNoteUserBase(live);
     }
     const t = video.currentTime * 1000;
     // Judge the jump BEFORE the cue transition below: the residual of the old
@@ -5334,7 +5365,7 @@
       // …unless an advert is playing: its own rate (usually 1.0) is not the
       // reader's chosen speed, and the first line after the ad would be paced
       // from it. cueTick's sampler already skips adverts; this path did not.
-      if (base > 0 && !isAdShowing()) ttsUserBase = base;
+      if (base > 0 && !isAdShowing()) ttsNoteUserBase(base);
       ttsHeld = Number(d.applied) || 0;
       return;
     }

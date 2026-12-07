@@ -1168,10 +1168,10 @@
     "message": "Igual que el audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "La voz sigue la velocidad del vídeo"
+    "message": "Velocidad de la voz = velocidad del vídeo, exacta"
   },
   "ttsFollowSpeedHint": {
-    "message": "Si pones el vídeo a 0,75x, la voz también va a 0,75x, con el mismo tono. Solo acelera cuando una frase no cabría de otro modo. Desactivado: la voz siempre empieza a velocidad normal."
+    "message": "Todas las voces (del navegador o en la nube, ElevenLabs incluido) hablan exactamente a la velocidad del vídeo, de 0,25x a 4x, con el mismo tono. Una frase larga frena un momento el vídeo en lugar de acelerar la voz. Desactivado: la voz habla a velocidad normal y acelera para que quepan las frases largas."
   },
   "ttsCompleteLabel": {
     "message": "Intentar terminar cada línea (la imagen se ralentiza en partes densas)"
