@@ -557,3 +557,43 @@ button.ytds-toggle:focus-visible {
 .ytds-host > .ytds-menu { z-index: 2147483002; }
 /* Nothing to resize while no line is showing. */
 #ytds-overlay.ytds-empty .ytds-resize { display: none; }
+
+/* ---- menu header: where the lines come from ------------------------------ */
+.ytds-msrc {
+  padding: 4px 14px 7px; margin-bottom: 4px;
+  border-bottom: 1px solid #33363a;
+  color: rgba(241, 241, 241, .78);
+  font: 400 12px/1.4 Roboto, Arial, sans-serif;
+  white-space: normal;
+}
+.ytds-msrc-lines { color: rgba(241, 241, 241, .55); }
+
+/* ---- a notice on the player (no subtitles, file prompt, bad file) --------- */
+.ytds-notice {
+  position: absolute;
+  left: 50%; bottom: 18%;
+  transform: translateX(-50%);
+  z-index: 2147483003;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  max-width: min(640px, 90%);
+  padding: 10px 12px 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(14, 12, 30, .94);
+  color: #fff;
+  font: 400 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  pointer-events: auto;
+}
+.ytds-notice > span { flex: 1 1 260px; }
+.ytds-notice-btn {
+  border: 0; border-radius: 8px; padding: 7px 12px;
+  background: #f2766b; color: #120e26; font: 600 13px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ytds-notice-btn:hover { filter: brightness(1.08); }
+.ytds-notice-x {
+  border: 0; background: transparent; color: rgba(255, 255, 255, .7);
+  font-size: 20px; line-height: 1; padding: 2px 6px; cursor: pointer;
+}
+.ytds-notice-x:hover { color: #fff; }
