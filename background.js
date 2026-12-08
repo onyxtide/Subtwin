@@ -15,7 +15,7 @@
 // ahead of prefetch. No internal retries for transport errors: a failed request
 // is simply re-issued by content.js when its cue is next active.
 
-importScripts("providers.js", "languages.js", "fonts.js");
+importScripts("providers.js", "languages.js", "fonts.js", "zhdict.js");
 const PROVIDERS = self.YTDS_PROVIDERS;
 const LANGS = self.YTDS_LANGS;
 
@@ -2776,6 +2776,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     dropPlaybackJobs(ttsLane, "left the video");
     sendResponse({ ok: true });
     return false;
+  }
+  if (msg && msg.type === "dictLookup") {
+    // The word card's dictionary: bundled data only, no network.
+    const D = self.YTDS_ZHDICT;
+    if (!D) { sendResponse({ ok: false }); return; }
+    D.lookup(msg.word)
+      .then((r) => sendResponse(Object.assign({ ok: true }, r)))
+      .catch(() => sendResponse({ ok: false }));
+    return true;                                            // async reply
   }
   if (msg && msg.type === "translate") {
     translate(msg.text, msg.targetLang, msg.urgent)

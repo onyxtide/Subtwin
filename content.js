@@ -92,6 +92,11 @@
     // Which line read-aloud speaks once a learning language is set: "learn"
     // (the line in the learning language) or "native" (the reader's own).
     ttsRead: "learn",
+    // Subtitles in a THIRD language (neither the learning language nor the
+    // reader's own, e.g. only English while learning Chinese): the second
+    // line shows "native" = the reader's language, translated from the same
+    // subtitle, or "original" = the subtitle text itself.
+    thirdLine: "native",
     // Pinyin over Chinese lines: "unknown" = only words not marked as known
     // (click a word to mark it), "all", or "off".
     pinyinMode: "unknown",
@@ -342,6 +347,7 @@
   }
   function ttsLang() {
     if (!ttsReadsOriginal()) return transLang();
+    if (thirdLangMode()) return settings.targetLang;
     const tl = trackLang();
     if (settings.learnLang && sameLangCode(tl, settings.learnLang)) return settings.learnLang;
     return tl || settings.targetLang;
@@ -635,6 +641,14 @@
       }
       sendConfig();
     }
+    // A file of the reader's own stands in for the site's track: inject's
+    // fresh capture is ignored for it, so the file is re-applied under the
+    // new languages instead.
+    if (needRecue && settings.enabled && fileActive()) applyFileSubs();
+    if (("thirdLine" in changes || moved("targetLang")) && activeCueIdx >= 0 &&
+        cueList && cueList[activeCueIdx]) {
+      setOriginal(cueList[activeCueIdx].text);
+    }
     if (area === "sync" && "pinyinMode" in changes) rewriteLines();
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
@@ -767,8 +781,9 @@
     const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, Math.round(v)));
     settings.origSize = clampSize(resizing.orig * f);
     settings.transSize = clampSize(resizing.trans * f);
-    if (origEl) origEl.style.fontSize = settings.origSize + "px";
-    if (transEl) transEl.style.fontSize = settings.transSize + "px";
+    for (const el of [origEl, transEl]) {
+      if (el) el.style.fontSize = settings[stylePrefix(el) + "Size"] + "px";
+    }
     e.preventDefault();
     e.stopPropagation();
   }
@@ -1168,6 +1183,9 @@
   }
 
   function trackLang() {
+    if (cueTrackId.indexOf("file:") === 0) {
+      return langTag(cueTrackId.slice(cueTrackId.lastIndexOf("|") + 1));
+    }
     try {
       return langTag(SITE.trackLang(cueTrackId));
     } catch (_e) { return ""; }
@@ -1195,8 +1213,9 @@
     // Only write when it changes: this runs on every settings change and on
     // every track switch, and an attribute write invalidates style.
     const o = trackLang();
-    if (origEl.getAttribute("lang") !== o) {
-      if (o) origEl.setAttribute("lang", o); else origEl.removeAttribute("lang");
+    const oShown = thirdLangMode() ? langTag(settings.targetLang) : o;
+    if (origEl.getAttribute("lang") !== oShown) {
+      if (oShown) origEl.setAttribute("lang", oShown); else origEl.removeAttribute("lang");
     }
     // Remembered under the probe's key ("zh-Hans" is zh-CN there), so the
     // settings page finds it in its language table.
@@ -1214,33 +1233,41 @@
     }
   }
 
+  function learnIsTrans() {
+    return !!settings.learnLang && !cueSameLang && !!cueTransLang &&
+      sameLangCode(cueTransLang, settings.learnLang);
+  }
+  // Which line's settings (orig* or trans*) style this element right now.
+  function stylePrefix(el) {
+    return (el === origEl) !== learnIsTrans() ? "orig" : "trans";
+  }
+
   function styleOverlay() {
     if (!overlay) return;
     applySelectText();
 
     // spacing + order
     overlay.style.gap = (Number(settings.rowGap) || 0) + "px";
-    if (settings.order === "trans-top") {
+    // With the learning language as the TRANSLATION (subtitles in another
+    // language), the two lines swap order and looks, so the learning line
+    // always sits where, and looks how, it does over its own subtitles.
+    const swap = learnIsTrans();
+    if ((settings.order === "trans-top") !== swap) {
       overlay.style.flexDirection = "column";         // trans first (on top)
     } else {
       overlay.style.flexDirection = "column-reverse"; // orig first (on top)
     }
 
-    // original line
     ensureImportFont(settings.origFont);
     ensureImportFont(settings.transFont);
-    origEl.style.fontFamily = fontStack(settings.origFont);
-    origEl.style.fontSize = settings.origSize + "px";
-    origEl.style.color = settings.origColor;
-    origEl.style.background = rgba(settings.origBg, settings.origBgOpacity);
-    origEl.style.textShadow = outlineShadow(settings.origStroke, settings.origStrokeOpacity);
-
-    // translation line
-    transEl.style.fontFamily = fontStack(settings.transFont);
-    transEl.style.fontSize = settings.transSize + "px";
-    transEl.style.color = settings.transColor;
-    transEl.style.background = rgba(settings.transBg, settings.transBgOpacity);
-    transEl.style.textShadow = outlineShadow(settings.transStroke, settings.transStrokeOpacity);
+    for (const el of [origEl, transEl]) {
+      const p = stylePrefix(el);
+      el.style.fontFamily = fontStack(settings[p + "Font"]);
+      el.style.fontSize = settings[p + "Size"] + "px";
+      el.style.color = settings[p + "Color"];
+      el.style.background = rgba(settings[p + "Bg"], settings[p + "BgOpacity"]);
+      el.style.textShadow = outlineShadow(settings[p + "Stroke"], settings[p + "StrokeOpacity"]);
+    }
 
     paintLineLangs();
 
@@ -1327,11 +1354,76 @@
 
   function setOriginal(text) {
     if (!ensureOverlay()) return;
-    const next = text || "";
+    const src = text || "";
+    origWant = src;
+    let next = src;
+    if (src && thirdLangMode()) {
+      // Third-language subtitles: this line carries the reader's own language,
+      // translated from the same subtitle. Until it lands the source shows.
+      const hit = nativeCache.get(nativeKey(src));
+      if (hit) next = hit;
+      else {
+        nativeTranslate(src, true, (tr) => {
+          if (tr && origWant === src && thirdLangMode() && overlay && origEl) paintOriginal(tr);
+        });
+      }
+    }
+    paintOriginal(next);
+  }
+  function paintOriginal(next) {
     if (selectionInside(origEl)) { pendingOrig = next; return; }
     pendingOrig = null;
     writeLine(origEl, next);
     updateEmptyState();
+  }
+
+  // ---- third-language subtitles ----------------------------------------------
+  // Subtitles in neither the learning language nor the reader's own (only
+  // English, learning Chinese, reading Greek). The learning line is the
+  // translation, as before; the other line shows the reader's own language,
+  // translated from the same subtitle, instead of the English (thirdLine
+  // "native", the default; "original" keeps the subtitle text).
+  const nativeCache = new Map();          // "lang|text" -> translation
+  const nativeWaiting = new Map();        // "lang|text" -> [callbacks]
+  let origWant = "";                      // source text the original line stands for
+  function thirdLangMode() {
+    if (!settings.learnLang || settings.thirdLine === "original") return false;
+    if (cueSameLang || !learnIsTrans()) return false;
+    const tl = trackLang();
+    if (!tl || sameLangCode(tl, settings.targetLang)) return false;
+    return !sameLangCode(settings.learnLang, settings.targetLang);
+  }
+  function nativeKey(text) { return settings.targetLang + "|" + text; }
+  function nativeTranslate(text, urgent, cb) {
+    const key = nativeKey(text);
+    if (nativeCache.has(key)) { if (cb) cb(nativeCache.get(key)); return; }
+    if (nativeWaiting.has(key)) { if (cb) nativeWaiting.get(key).push(cb); return; }
+    nativeWaiting.set(key, cb ? [cb] : []);
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "translate", text, targetLang: settings.targetLang, urgent: !!urgent }, (resp) => {
+        void chrome.runtime.lastError;
+        const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
+        const cbs = nativeWaiting.get(key) || [];
+        nativeWaiting.delete(key);
+        if (tr) {
+          nativeCache.set(key, tr);
+          if (nativeCache.size > 600) nativeCache.delete(nativeCache.keys().next().value);
+        }
+        for (const f of cbs) { try { f(tr); } catch (_e) { /* ignore */ } }
+      }));
+    if (!sent) {
+      const cbs = nativeWaiting.get(key) || [];
+      nativeWaiting.delete(key);
+      for (const f of cbs) { try { f(""); } catch (_e) { /* ignore */ } }
+    }
+  }
+  // The next few lines, so the reader's line is usually ready when it shows.
+  function prefetchNative(idx) {
+    if (!cueList || !thirdLangMode()) return;
+    for (let i = idx + 1; i <= idx + 3 && i < cueList.length; i++) {
+      const c = cueList[i];
+      if (c && c.text) nativeTranslate(c.text, false, null);
+    }
   }
 
   function setTranslation(text, forSource) {
@@ -1456,6 +1548,142 @@
     wordCardFor = null;
     if (wordCardEl) wordCardEl.remove();
   }
+  // Dictionary side of the card (bundled CC-CEDICT + Make Me a Hanzi, looked
+  // up by the service worker): readings and senses for the word, then every
+  // character with its meaning, its components and an etymology hint, for
+  // remembering the character, not only reading it.
+  const wordDictCache = new Map();             // word -> lookup result
+  function wordDict(word, cb) {
+    if (wordDictCache.has(word)) { cb(wordDictCache.get(word)); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage({ type: "dictLookup", word }, (resp) => {
+      if (chrome.runtime.lastError || !resp || !resp.ok) { cb(null); return; }
+      wordDictCache.set(word, resp);
+      if (wordDictCache.size > 300) wordDictCache.delete(wordDictCache.keys().next().value);
+      cb(resp);
+    }));
+    if (!sent) cb(null);
+  }
+  // CC-CEDICT cross-references: 門|门[men2] -> 门, 暗[an4] -> 暗.
+  function cleanDef(d) {
+    return String(d || "").replace(/(?:[^\s|\[\],;]+\|)?([^\s|\[\],;]+)\[[^\]]*\]/g, "$1").trim();
+  }
+  // Senses worth a line: no classifier notes (kept apart as the measure word),
+  // no "surname X" while the character has real senses too.
+  function wcSenses(entries, maxReadings, maxDefs) {
+    const out = [];
+    const common = entries.filter((e) => !e.defs.every((d) => /^surname /i.test(d)));
+    for (const e of (common.length ? common : entries).slice(0, maxReadings)) {
+      const mw = [];
+      const defs = [];
+      for (const d of e.defs) {
+        if (/^CL:/.test(d)) { mw.push(cleanDef(d.slice(3)).replace(/,/g, "、")); continue; }
+        if (/^surname /i.test(d) && e.defs.length > 1) continue;
+        defs.push(cleanDef(d));
+      }
+      if (!defs.length) continue;
+      out.push({ py: e.py, text: defs.slice(0, maxDefs).join("; ") + (defs.length > maxDefs ? "; …" : ""), mw: mw.join("、") });
+    }
+    return out;
+  }
+  function wcEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  // Readings matching the subtitle's own pinyin (pinyin-pro reads in context:
+  // 吗 in a question is "ma", not the dictionary's first "má") come first.
+  function wcByReading(entries, py) {
+    const want = String(py || "").toLowerCase().replace(/\s+/g, " ").trim();
+    if (!want) return entries;
+    const norm = (e) => String(e.py).toLowerCase();
+    return entries.slice().sort((a, b) => (norm(b) === want) - (norm(a) === want));
+  }
+  function wcRenderDict(box, d, word, ctxPy) {
+    box.textContent = "";
+    if (!d) return;
+    const headPy = !d.head || d.head === word ? ctxPy : "";
+    const senses = wcSenses(wcByReading(d.entries || [], headPy), 3, 4);
+    if (senses.length) {
+      if (d.head && d.head !== word) box.appendChild(wcEl("div", "ytds-wc-head", d.head));
+      for (const sn of senses) {
+        const row = wcEl("div", "ytds-wc-sense");
+        row.append(wcEl("span", "ytds-wc-spy", sn.py), wcEl("span", "", sn.text));
+        if (sn.mw) row.appendChild(wcEl("span", "ytds-wc-mw", " · " + t("wordCardMW", "measure word") + " " + sn.mw));
+        box.appendChild(row);
+      }
+    }
+    const chars = d.chars || [];
+    const single = chars.length === 1 && [...word].length === 1;
+    // The reading each character has IN this word: 行 is háng in 银行 and xíng
+    // in 行走. Taken from the word's own pinyin, syllable by syllable.
+    const sylFor = new Map();
+    const headChars = [...(d.head || word)];
+    const e0 = senses[0] || (d.entries || [])[0];
+    let syls = String(ctxPy || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (syls.length !== [...word].length) syls = [];
+    else if (d.head && d.head !== word) syls = syls.slice(0, [...d.head].length);
+    if (syls.length !== headChars.length) syls = e0 ? String(e0.py).toLowerCase().split(/\s+/) : [];
+    if (syls.length === headChars.length) headChars.forEach((ch, i) => { if (!sylFor.has(ch)) sylFor.set(ch, syls[i]); });
+    if (chars.length && (senses.length || !single)) box.appendChild(wcEl("div", "ytds-wc-sep"));
+    for (const c of chars) {
+      if (single && !(c.parts || []).length) continue;
+      const row = wcEl("div", "ytds-wc-char");
+      if (!single) {
+        const top = wcEl("div", "ytds-wc-ctop");
+        const want = sylFor.get(c.c);
+        const rs = (c.readings || []).slice();
+        if (want) rs.sort((a, b) => (String(b.py).toLowerCase() === want) - (String(a.py).toLowerCase() === want));
+        const cs = wcSenses(rs, 1, 3)[0];
+        const glyph = wcEl("span", "ytds-wc-cz", c.c);
+        glyph.lang = "zh";
+        top.append(glyph, wcEl("span", "ytds-wc-spy", cs ? cs.py : ""),
+          wcEl("span", "", cs ? cs.text : (c.info && c.info.def) || ""));
+        row.appendChild(top);
+      }
+      const info = c.info;
+      const parts = c.parts || [];
+      if (parts.length) {
+        const et = info && info.etym;
+        const line = wcEl("div", "ytds-wc-parts");
+        parts.forEach((p, i) => {
+          if (i) line.appendChild(document.createTextNode(" + "));
+          const g = wcEl("span", "ytds-wc-pz", p.c);
+          g.lang = "zh";
+          line.appendChild(g);
+          let role = "";
+          if (et && et.type === "pictophonetic") {
+            if (p.c === et.semantic) role = t("wordCardMeaning", "meaning");
+            else if (p.c === et.phonetic) role = t("wordCardSound", "sound") + (p.py ? " " + p.py : "");
+          }
+          const gloss = [p.def, role && "(" + role + ")"].filter(Boolean).join(" ");
+          if (gloss) line.appendChild(document.createTextNode(" " + gloss));
+        });
+        row.appendChild(line);
+        if (et && et.hint && et.type !== "pictophonetic") row.appendChild(wcEl("div", "ytds-wc-ety", et.hint));
+      }
+      box.appendChild(row);
+    }
+  }
+  function placeWordCard(w) {
+    if (!wordCardEl || !overlay || !w.isConnected) return;
+    const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
+    const player = getPlayer();
+    const pr = player ? player.getBoundingClientRect() : { top: 0, left: 0, right: innerWidth, bottom: innerHeight };
+    wordCardEl.style.top = "auto";
+    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
+    let cr = wordCardEl.getBoundingClientRect();
+    // No room above the word (a line near the top of the picture): below it.
+    if (cr.top < pr.top + 4 && pr.bottom - wr.bottom > wr.top - pr.top) {
+      wordCardEl.style.bottom = "auto";
+      wordCardEl.style.top = Math.round(wr.bottom - or.top + 10) + "px";
+    }
+    // Centred on the word, but kept inside the player sideways.
+    const half = wordCardEl.offsetWidth / 2;
+    let cx = wr.left + wr.width / 2;
+    cx = Math.min(Math.max(cx, pr.left + half + 6), pr.right - half - 6);
+    wordCardEl.style.left = Math.round(cx - or.left) + "px";
+  }
   function showWordCard(w) {
     if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
     const word = w.dataset.w;
@@ -1465,29 +1693,29 @@
       wordCardEl.className = "ytds-wordcard";
     }
     wordCardEl.textContent = "";
-    const hz = document.createElement("div");
-    hz.className = "ytds-wc-hz";
+    const top = wcEl("div", "ytds-wc-top");
+    const hz = wcEl("span", "ytds-wc-hz", word);
     hz.lang = "zh";
-    hz.textContent = word;
-    const py = document.createElement("div");
-    py.className = "ytds-wc-py";
-    py.textContent = (DS_PINYIN.wordPinyin && DS_PINYIN.wordPinyin(word)) || "";
-    const tr = document.createElement("div");
-    tr.className = "ytds-wc-tr";
-    tr.textContent = "…";
-    const hint = document.createElement("div");
-    hint.className = "ytds-wc-hint";
-    hint.textContent = DS_PINYIN.isKnown(word)
+    const py = wcEl("span", "ytds-wc-py",
+      w.dataset.py || (DS_PINYIN.wordPinyin && DS_PINYIN.wordPinyin(word)) || "");
+    top.append(hz, py);
+    const tr = wcEl("div", "ytds-wc-tr", "…");
+    const dict = wcEl("div", "ytds-wc-dict");
+    const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
       ? t("wordCardKnown", "Known. Click to unmark")
-      : t("wordCardMark", "Click to mark as known");
-    wordCardEl.append(hz, py, tr, hint);
+      : t("wordCardMark", "Click to mark as known"));
+    wordCardEl.append(top, tr, dict, hint);
     overlay.appendChild(wordCardEl);
-    const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
-    wordCardEl.style.left = Math.round(wr.left + wr.width / 2 - or.left) + "px";
-    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
+    placeWordCard(w);
     wordTranslate(word, (text) => {
       if (wordCardFor !== w) return;
       tr.textContent = text && text !== word ? text : "—";
+      placeWordCard(w);
+    });
+    wordDict(word, (d) => {
+      if (wordCardFor !== w) return;
+      wcRenderDict(dict, d, word, py.textContent);
+      placeWordCard(w);
     });
   }
   function onLineMouseDown(e) {
@@ -1869,6 +2097,10 @@
     ttsEnabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
+    subFile: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 13h6M9.5 16.5h4"/></svg>',
+    subEarlier: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>',
+    subLater: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></svg>',
+    subRemove: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 7l10 10M17 7L7 17"/></svg>',
     openOptions: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><circle cx="12" cy="12" r="3.1"/><path d="M12 4.6v2.2M12 17.2v2.2M4.6 12h2.2M17.2 12h2.2M6.9 6.9l1.5 1.5M15.6 15.6l1.5 1.5M17.1 6.9l-1.5 1.5M8.4 15.6l-1.5 1.5"/></svg>'
   };
   // The right-hand slot: an empty box that fills with a check — the shape
@@ -1876,6 +2108,203 @@
   // checkmark never managed. The settings row carries the leave arrow.
   const MENU_STATE_SVG = '<svg class="ytds-mi-state" ' + MENU_SVG_ATTRS + '><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.4"/><path class="ytds-check" d="M8 12.3l2.7 2.7 5.4-6"/></svg>';
   const MENU_GO_SVG = '<svg class="ytds-mi-state ytds-mi-go" ' + MENU_SVG_ATTRS + '><path d="M7.5 16.5l9-9M9.5 7.5h7v7"/></svg>';
+
+  // ---- a subtitle file of the reader's own ---------------------------------
+  // For a version the site gives no usable subtitles for (an English dub on
+  // Crunchyroll, a show without the learning language), or for better ones
+  // than the site's. The file stands in for the site's track on this video
+  // only: its cues go down the same path as the adapter's, and the adapter's
+  // own captures are ignored until the file is removed or the video changes.
+  let fileSubs = null;          // { videoId, name, lang, cues, offset }
+  let noSubsSeen = false;       // the site said: this version has no subtitles
+  let subFileInput = null;
+  function fileActive() { return !!fileSubs && fileSubs.videoId === currentVideoId; }
+  function pickSubFile() {
+    if (orphaned) return;
+    if (!subFileInput) {
+      subFileInput = document.createElement("input");
+      subFileInput.type = "file";
+      subFileInput.accept = ".srt,.vtt,.ass,.ssa,.txt";
+      subFileInput.style.display = "none";
+      subFileInput.addEventListener("click", (e) => e.stopPropagation());
+      subFileInput.addEventListener("change", () => {
+        const f = subFileInput.files && subFileInput.files[0];
+        if (!f) return;
+        f.text().then((text) => loadSubText(f.name, text))
+          .catch(() => showNotice(ct("subFileFailed", "Could not read subtitles from this file."), false, 6000));
+      });
+      (document.body || document.documentElement).appendChild(subFileInput);
+    }
+    subFileInput.value = "";
+    try { subFileInput.click(); } catch (_e) { /* ignore */ }
+  }
+  function guessTextLang(text, cb) {
+    const sample = String(text || "").slice(0, 4000);
+    const fallback = /[\u3400-\u9fff]/.test(sample) ? "zh-Hans" : "en";
+    try {
+      chrome.i18n.detectLanguage(sample, (r) => {
+        void chrome.runtime.lastError;
+        const top = r && r.languages && r.languages[0];
+        let code = top && top.language && top.language !== "und" ? top.language : "";
+        if (/^zh/i.test(code) || (!code && fallback === "zh-Hans")) {
+          // Script decides the variant: traditional-only characters are rare
+          // in simplified text and common in traditional.
+          code = /[們這個說來對時會為與國學後見話]/.test(sample) ? "zh-Hant" : "zh-Hans";
+        }
+        cb(code || fallback);
+      });
+    } catch (_e) { cb(fallback); }
+  }
+  function loadSubText(name, text) {
+    const parse = globalThis.DS_SUBPARSE && DS_SUBPARSE.parse;
+    const cues = parse ? parse(text, name) : [];
+    if (!cues.length) {
+      showNotice(ct("subFileFailed", "Could not read subtitles from this file."), false, 6000);
+      return;
+    }
+    guessTextLang(cues.slice(0, 80).map((c) => c.text).join("\n"), (lang) => {
+      fileSubs = { videoId: currentVideoId, name: String(name || "subtitles").slice(0, 80), lang, cues, offset: 0 };
+      hideNotice();
+      if (!settings.enabled) {
+        settings.enabled = true;
+        updateToggleState();
+        applyStateToDom();
+        extCall(() => chrome.storage.sync.set({ enabled: true }));
+      }
+      applyFileSubs();
+    });
+  }
+  function applyFileSubs() {
+    if (!fileActive()) return;
+    const off = fileSubs.offset;
+    const cues = fileSubs.cues.map((c) => ({
+      start: Math.max(0, c.start + off), dur: c.dur, text: c.text,
+      lastOff: Math.max(0, c.lastOff + off)
+    }));
+    const forLang = effTransLang(fileSubs.lang);
+    const id = "file:" + fileSubs.name + "|" + fileSubs.lang;
+    if (cueTrackId === id) activeCueIdx = -1;    // same track, new timing: redraw
+    onCues({
+      cues, tcues: null, aligned: null, trackKind: "manual",
+      sameLang: !settings.learnLang && sameLangCode(fileSubs.lang, forLang),
+      forLang, tlangStatus: 0, trackId: id,
+      nonce: configNonce, videoId: currentVideoId
+    });
+  }
+  function shiftFileSubs(ms) {
+    if (!fileActive()) return;
+    fileSubs.offset = Math.max(-600000, Math.min(600000, fileSubs.offset + ms));
+    applyFileSubs();
+  }
+  function removeFileSubs() {
+    if (!fileSubs) return;
+    fileSubs = null;
+    cueTrackId = "";
+    cueList = null;
+    activeCueIdx = -1;
+    forceBlankLines();
+    if (settings.enabled) sendConfig();          // the site's own track again
+  }
+
+  // ---- a notice on the player ------------------------------------------------
+  // One short line over the picture, for what the reader should know and can
+  // act on: no subtitles in this version, a file that could not be read, or
+  // the popup asking for a file (the file picker needs a press in the page).
+  let noticeEl = null, noticeTimer = 0;
+  function showNotice(text, withPick, ttlMs) {
+    const player = getPlayer();
+    if (!player || orphaned) return;
+    hideNotice();
+    noticeEl = document.createElement("div");
+    noticeEl.className = "ytds-notice";
+    for (const ev of ["mousedown", "pointerdown", "click", "dblclick"]) {
+      noticeEl.addEventListener(ev, (e) => e.stopPropagation());
+    }
+    const span = document.createElement("span");
+    span.textContent = text;
+    noticeEl.appendChild(span);
+    if (withPick) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ytds-notice-btn";
+      b.textContent = ct("menuSubFile", "Load subtitle file (SRT/VTT)");
+      b.addEventListener("click", (e) => { e.preventDefault(); pickSubFile(); });
+      noticeEl.appendChild(b);
+    }
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "ytds-notice-x";
+    x.textContent = "×";
+    x.setAttribute("aria-label", ct("close", "Close"));
+    x.addEventListener("click", (e) => { e.preventDefault(); hideNotice(); });
+    noticeEl.appendChild(x);
+    player.appendChild(noticeEl);
+    if (ttlMs) noticeTimer = setTimeout(hideNotice, ttlMs);
+  }
+  function hideNotice() {
+    clearTimeout(noticeTimer);
+    if (noticeEl) { try { noticeEl.remove(); } catch (_e) { /* ignore */ } noticeEl = null; }
+  }
+
+  // ---- where the lines come from (menu header) --------------------------------
+  const SITE_NAMES = { youtube: "YouTube", netflix: "Netflix", crunchyroll: "Crunchyroll" };
+  function uiLangTag() {
+    const u = settings.uiLocale && settings.uiLocale !== "auto" ? settings.uiLocale : "";
+    try { return (u || chrome.i18n.getUILanguage() || "en").replace(/_/g, "-"); } catch (_e) { return "en"; }
+  }
+  function langName(code) {
+    if (!code) return "?";
+    let n = code;
+    // The language, not the region: "Chinese", not "Chinese (China)".
+    const base = String(code).split(/[-_]/)[0];
+    try { n = new Intl.DisplayNames([uiLangTag()], { type: "language" }).of(base) || code; } catch (_e) { /* keep code */ }
+    return n.charAt(0).toLocaleUpperCase(uiLangTag()) + n.slice(1);
+  }
+  function sourceInfo() {
+    let src = "";
+    if (fileActive()) {
+      let secs = (fileSubs.offset / 1000).toFixed(1);
+      try { secs = (fileSubs.offset / 1000).toLocaleString(uiLangTag(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (_e) { /* keep */ }
+      const off = fileSubs.offset ? " (" + (fileSubs.offset > 0 ? "+" : "") + secs + " s)" : "";
+      src = tsub("menuSrcFile", [fileSubs.name + off], "Source: file $1$");
+    } else if (cueList && cueList.length && cueTrackId) {
+      src = tsub("menuSrcPlatform", [SITE_NAMES[SITE.id] || SITE.id, langName(trackLang())],
+        "Source: $1$ subtitles ($2$)");
+    } else if (nocuesFallback || noSubsSeen) {
+      return { src: ct("menuSrcNone", "Source: no subtitles found"), lines: "" };
+    } else {
+      return null;
+    }
+    const tl = trackLang();
+    let langs;
+    if (cueSameLang) langs = [tl];
+    else if (thirdLangMode()) langs = [settings.learnLang, settings.targetLang];
+    else if (learnIsTrans()) langs = [transLang(), tl];
+    else langs = [tl, transLang()];
+    const lines = tsub("menuSrcLines", [langs.filter(Boolean).map(langName).join(" + ")], "Showing: $1$");
+    return { src, lines };
+  }
+  function paintSourceInfo() {
+    if (!menuEl) return;
+    let box = menuEl.querySelector(".ytds-msrc");
+    const info = sourceInfo();
+    if (!info) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "ytds-msrc";
+      menuEl.insertBefore(box, menuEl.firstChild);
+    }
+    box.textContent = "";
+    const a = document.createElement("div");
+    a.textContent = info.src;
+    box.appendChild(a);
+    if (info.lines) {
+      const b = document.createElement("div");
+      b.className = "ytds-msrc-lines";
+      b.textContent = info.lines;
+      box.appendChild(b);
+    }
+  }
 
   const MENU_ROWS = [
     { key: "enabled", label: () => ct("menuSubtitles", "字幕") },
@@ -1885,6 +2314,14 @@
     { key: "selectText", label: () => ct("menuSelectText", "选中复制") },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
+    { key: "subFile", label: () => ct("menuSubFile", "Load subtitle file (SRT/VTT)"), action: true,
+      run: () => pickSubFile() },
+    { key: "subEarlier", label: () => ct("menuSubEarlier", "Subtitles earlier (−0.5 s)"), action: true,
+      keep: true, show: () => fileActive(), run: () => shiftFileSubs(-500) },
+    { key: "subLater", label: () => ct("menuSubLater", "Subtitles later (+0.5 s)"), action: true,
+      keep: true, show: () => fileActive(), run: () => shiftFileSubs(500) },
+    { key: "subRemove", label: () => ct("menuSubRemove", "Remove subtitle file"), action: true,
+      show: () => fileActive(), run: () => removeFileSubs() },
     { key: "openOptions", label: () => ct("openOptions", "设置"), action: true,
       run: () => extCall(() => chrome.runtime.sendMessage({ type: "openOptions" })) }
   ];
@@ -1902,7 +2339,8 @@
     if (!menuEl) return;
     for (const el of menuEl.querySelectorAll(".ytds-mi[data-key]")) {
       const k = el.getAttribute("data-key");
-      if (k === "openOptions" || k === "summary") continue;   // action rows, not switches
+      const def = MENU_ROWS.find((r) => r.key === k);
+      if (!def || def.action) continue;                    // action rows, not switches
       el.setAttribute("aria-pressed", settings[k] ? "true" : "false");
     }
   }
@@ -1955,6 +2393,7 @@
       try { rows[next].focus(); } catch (_e) { /* ignore */ }
     });
     for (const row of MENU_ROWS) {
+      if (row.show && !row.show()) continue;
       // The switches and the actions live apart: ONE visible seam before the
       // first action row is what tells a row that flips from a row that does.
       if (row.action && !menuEl.querySelector(".ytds-msep")) {
@@ -1968,7 +2407,7 @@
       b.setAttribute("data-key", row.key);
       b.innerHTML = (MENU_ICONS[row.key] || "") +
         '<span class="ytds-mi-label"></span>' +
-        (row.action ? MENU_GO_SVG : MENU_STATE_SVG);
+        (row.action ? (row.keep ? "" : MENU_GO_SVG) : MENU_STATE_SVG);
       b.querySelector(".ytds-mi-label").textContent = row.label();
       if (!row.action) b.setAttribute("aria-pressed", settings[row.key] ? "true" : "false");
       b.addEventListener("click", (e) => {
@@ -1980,6 +2419,7 @@
           // settings page, and the summary panel opens itself — each action
           // row carries its own run().
           if (row.run) row.run();
+          if (row.keep) { paintSourceInfo(); return; }   // timing nudges stay open
           closeMenu();
           return;
         }
@@ -2010,6 +2450,7 @@
       });
       menuEl.appendChild(b);
     }
+    paintSourceInfo();
     // Right-aligned over the button, above the control bar. The menu is a
     // child of the player, so the offsets are player-relative.
     const pr = player.getBoundingClientRect();
@@ -2027,9 +2468,18 @@
     const b0 = parseFloat(menuEl.style.bottom) || 0;
     const over = b0 + mh - (pr.height - 4);
     if (over > 0) menuEl.style.bottom = Math.max(4, b0 - over) + "px";
-    // A button in the TOP half (the floating button on Netflix and
-    // Crunchyroll sits in the top-right corner) drops the menu below itself.
-    if (br.height && br.top - pr.top < pr.height / 2) {
+    // The floating button (Netflix, Crunchyroll) sits on the player's right
+    // edge, halfway down: open the menu beside it, to its left, centred on the
+    // button and kept inside the player.
+    if (br.height && toggleBtn.closest(".ytds-floatbar")) {
+      menuEl.style.bottom = "auto";
+      menuEl.style.right = Math.max(4, Math.round(pr.right - br.left + 8)) + "px";
+      const mh2 = menuEl.getBoundingClientRect().height;
+      const mid = br.top + br.height / 2 - pr.top;
+      const top = Math.min(Math.max(4, mid - mh2 / 2), Math.max(4, pr.height - mh2 - 4));
+      menuEl.style.top = Math.round(top) + "px";
+    } else if (br.height && br.top - pr.top < pr.height / 2) {
+      // A button in the TOP half drops the menu below itself.
       menuEl.style.bottom = "auto";
       menuEl.style.top = Math.round(br.bottom - pr.top + 6) + "px";
       menuEl.style.maxHeight = Math.max(96, Math.round(pr.bottom - br.bottom - 12)) + "px";
@@ -2181,6 +2631,24 @@
       }
     });
     controlsObserver.observe(rc, { childList: true });
+  }
+
+  // Netflix and Crunchyroll rebuild their player in place (Crunchyroll on an
+  // audio switch, which loads the dub as another episode): the floating bar
+  // went with the old player and nothing put it back, since the observer
+  // above watches the bar itself. A slow check puts the button, and the
+  // overlay, back into whatever player is on the page now.
+  if (SITE.id !== "youtube") {
+    setInterval(() => {
+      if (orphaned || document.hidden || !isVideoPage()) return;
+      if (!toggleBtn || !toggleBtn.isConnected) {
+        toggleBtn = null;
+        closeMenu();
+        ensureToggleButton(0);
+      }
+      const p = getPlayer();
+      if (settings.enabled && overlay && p && overlay.parentElement !== p) ensureOverlay();
+    }, 1500);
   }
 
   // ---- auto-enable YouTube's caption track ---------------------------------
@@ -2989,6 +3457,9 @@
     if (ttsReadsOriginal()) {
       const o = String(cue.text || "").replace(/\s*\n\s*/g, " ").trim();
       if (!o || TTS_STAGE_NOTE.test(o) || o.charAt(0) === "♪") return null;
+      // Third language: the line in the reader's own language is a translation
+      // of this one; speak it when it is ready, never the source in its voice.
+      if (thirdLangMode()) return nativeCache.get(nativeKey(cue.text)) || null;
       return o;
     }
     if (cueSameLang) return null;
@@ -4232,6 +4703,7 @@
     setOriginal(cue.text);
     renderTranslationForCue(idx, cue);
     prefetchFrom(idx);                    // warm upcoming translations (gtx mode)
+    prefetchNative(idx);                  // and the reader's own line (third language)
     // How far into this line the playhead already was when the line became the
     // current one. On an ordinary play-through this is one poll interval; after
     // a seek it is however far in the viewer landed. Measured HERE, at the
@@ -4649,6 +5121,7 @@
   function onCues(data) {
     if (data.videoId && data.videoId !== currentVideoId) return; // stale (videoId)
     if (typeof data.nonce === "number" && data.nonce !== configNonce) return; // stale (nonce)
+    if (Array.isArray(data.cues) && data.cues.length) { noSubsSeen = false; hideNotice(); }
     nocuesFallback = false;
     stopFallback();                 // cue mode wins; stop scraping
     blankRecoveries = 0;            // recovery worked (or was never needed):
@@ -4713,6 +5186,7 @@
       (!!settings.learnLang && data.forLang === settings.learnLang);
     cueSameLang = !!data.sameLang && forOurTarget;
     cueTransLang = forOurTarget && data.forLang ? data.forLang : "";
+    if (overlay) styleOverlay();     // the learning line may have changed sides
     if (!forOurTarget) {
       cueAligned = null;                       // its trans are in the old language
       tcueList = null;
@@ -4869,6 +5343,13 @@
   function onNoCues(data) {
     if (data && data.videoId && data.videoId !== currentVideoId) return;
     if (data && typeof data.nonce === "number" && data.nonce !== configNonce) return;
+    // The site's own answer lists no subtitles at all for this version (an
+    // English dub on Crunchyroll): say so, and offer a file, instead of an
+    // overlay that silently never fills.
+    if (data && data.reason === "notracks" && settings.enabled) {
+      noSubsSeen = true;
+      showNotice(ct("noSubsNotice", "This version has no subtitles. Pick another audio or subtitle track, or load your own file."), true, 15000);
+    }
     // inject.js only posts nocues after 6s with NO timedtext URL captured at
     // all. On a healthy player that never happens — it always fetches a track —
     // so this is the precise signature of the restored-tab case, and a much
@@ -4903,6 +5384,14 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg) return;
+    // The popup's "load subtitle file": a file picker needs a press inside
+    // the page, so the popup asks for a notice on the player with the button.
+    if (msg.type === "subFilePrompt") {
+      const ok = !!getPlayer() && isVideoPage();
+      if (ok) showNotice(ct("subFilePromptText", "Choose the subtitle file for this video:"), true, 20000);
+      sendResponse({ ok });
+      return;
+    }
     // popup's "try dragging" button: point at the grip for people who already
     // used up their first-run hints.
     if (msg.type === "flashHandle") {
@@ -5601,6 +6090,8 @@
       ttsHeld = Number(d.applied) || 0;
       return;
     }
+    // A file of the reader's own outranks the site's track on this video.
+    if ((d.type === "cues" || d.type === "nocues") && fileActive()) return;
     if (d.type === "cues") onCues(d);
     else if (d.type === "nocues") onNoCues(d);
     else if (d.type === "trackwarn") {
@@ -5760,6 +6251,9 @@
     cueTlangStatus = 0;         // the status describes the departed track
     refreshTlangGate();         // has the rate-limit window expired? ask, don't knock
     weEnabledCC = false;        // fresh video — re-evaluate caption state
+    fileSubs = null;            // a file belongs to the video it was loaded for
+    noSubsSeen = false;
+    hideNotice();
     teardownAll();
     ensureToggleButton(10);     // control-bar toggle persists across videos
     if (settings.enabled) {

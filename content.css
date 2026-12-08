@@ -489,32 +489,51 @@ button.ytds-toggle:focus-visible {
   transform: translateX(-50%);
   z-index: 3;
   pointer-events: none;
-  min-width: 96px;
-  max-width: 320px;
-  padding: 8px 14px 7px;
+  min-width: 120px;
+  width: max-content;
+  max-width: min(400px, 86vw);
+  padding: 9px 14px 8px;
   border-radius: 10px;
-  background: rgba(14, 12, 30, 0.94);
+  background: rgb(14, 12, 30);
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
   color: #fff;
-  text-align: center;
+  text-align: left;
   font-family: system-ui, sans-serif;
-  line-height: 1.3;
+  font-size: 13px;
+  line-height: 1.35;
   white-space: normal;
 }
+.ytds-wc-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ytds-wc-hz { font-size: 30px; font-weight: 600; letter-spacing: .04em; }
-.ytds-wc-py { font-size: 16px; color: #ffd166; margin-top: 2px; }
-.ytds-wc-tr { font-size: 15px; margin-top: 4px; }
-.ytds-wc-hint { font-size: 11px; opacity: .6; margin-top: 6px; }
+.ytds-wc-py { font-size: 16px; color: #ffd166; }
+.ytds-wc-tr { font-size: 15px; margin-top: 3px; color: #5cc8c8; }
+.ytds-wc-dict:empty { display: none; }
+.ytds-wc-dict { margin-top: 5px; }
+.ytds-wc-head { font-size: 12px; opacity: .7; }
+.ytds-wc-sense { margin-top: 2px; }
+.ytds-wc-spy { color: #ffd166; margin-right: 6px; white-space: nowrap; }
+.ytds-wc-mw { opacity: .6; font-size: 12px; }
+.ytds-wc-sep { height: 1px; background: rgba(255, 255, 255, 0.16); margin: 6px 0 4px; }
+.ytds-wc-char { margin-top: 4px; }
+.ytds-wc-cz { font-size: 19px; font-weight: 600; margin-right: 6px; }
+.ytds-wc-ctop .ytds-wc-spy { font-size: 13px; }
+.ytds-wc-parts { font-size: 12px; opacity: .85; padding-left: 2px; }
+.ytds-wc-pz { font-size: 15px; color: #f2766b; }
+.ytds-wc-ety { font-size: 12px; font-style: italic; opacity: .7; padding-left: 2px; }
+.ytds-wc-hint { font-size: 11px; opacity: .55; margin-top: 6px; text-align: center; }
 
 /* ---- floating player button (Netflix, Crunchyroll) ----------------------- */
 /* The YouTube button borrows .ytp-button from YouTube's own bar; these sites
-   get a small bar of ours in the player's top-right corner instead, shown
-   while the pointer is over the player (or while its menu is open). */
+   get a small bar of ours on the player's right edge, halfway down, shown
+   while the pointer is over the player (or while its menu is open). Not a
+   corner: Netflix and Crunchyroll keep their own icons there (Netflix's
+   report-a-problem flag sits top-right). */
 .ytds-floatbar {
   position: absolute;
-  top: 14px;
+  top: 50%;
   right: 14px;
+  transform: translateY(-50%);
   z-index: 2147483001;
   display: flex;
   gap: 6px;
@@ -538,3 +557,43 @@ button.ytds-toggle:focus-visible {
 .ytds-host > .ytds-menu { z-index: 2147483002; }
 /* Nothing to resize while no line is showing. */
 #ytds-overlay.ytds-empty .ytds-resize { display: none; }
+
+/* ---- menu header: where the lines come from ------------------------------ */
+.ytds-msrc {
+  padding: 4px 14px 7px; margin-bottom: 4px;
+  border-bottom: 1px solid #33363a;
+  color: rgba(241, 241, 241, .78);
+  font: 400 12px/1.4 Roboto, Arial, sans-serif;
+  white-space: normal;
+}
+.ytds-msrc-lines { color: rgba(241, 241, 241, .55); }
+
+/* ---- a notice on the player (no subtitles, file prompt, bad file) --------- */
+.ytds-notice {
+  position: absolute;
+  left: 50%; bottom: 18%;
+  transform: translateX(-50%);
+  z-index: 2147483003;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  max-width: min(640px, 90%);
+  padding: 10px 12px 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(14, 12, 30, .94);
+  color: #fff;
+  font: 400 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  pointer-events: auto;
+}
+.ytds-notice > span { flex: 1 1 260px; }
+.ytds-notice-btn {
+  border: 0; border-radius: 8px; padding: 7px 12px;
+  background: #f2766b; color: #120e26; font: 600 13px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ytds-notice-btn:hover { filter: brightness(1.08); }
+.ytds-notice-x {
+  border: 0; background: transparent; color: rgba(255, 255, 255, .7);
+  font-size: 20px; line-height: 1; padding: 2px 6px; cursor: pointer;
+}
+.ytds-notice-x:hover { color: #fff; }
