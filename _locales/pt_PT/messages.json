@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Legendas bilingues para YouTube — original e tradução numa única camada sem sobreposição."
+    "message": "Aprenda línguas com legendas duplas: original e tradução juntas, com pinyin e leitura em voz alta."
   },
   "headerSub": {
-    "message": "YouTube™ · uma camada"
+    "message": "Legendas duplas para aprender línguas"
   },
   "disclaimer": {
-    "message": "Não afiliado ao YouTube nem à Google."
+    "message": "Não afiliado ao YouTube, Netflix, Crunchyroll nem à Google."
   },
   "enableTitle": {
     "message": "Ativar / desativar"
@@ -534,7 +534,7 @@
     "message": "Versão"
   },
   "aboutBlurb": {
-    "message": "Uma segunda linha de legendas no YouTube: o original numa linha, a tradução na outra, com o tipo de letra, a cor e a posição à sua escolha. Código aberto, gratuito, sem anúncios."
+    "message": "O Subtwin mostra juntas a linha original e a sua tradução no YouTube, Netflix e Crunchyroll, com pinyin, uma lista das palavras que conhece e leitura em voz alta, para aprender enquanto vê. Código aberto, gratuito, sem anúncios."
   },
   "aboutPrivacy": {
     "message": "A extensão não tem nenhum servidor nosso e não recolhe estatísticas. O texto das legendas é enviado apenas para os serviços que escolheu: o serviço de tradução que selecionar e, se os ativar, o fornecedor de voz para a leitura em voz alta e o fornecedor que configurou para os resumos. Com a sua própria chave, a chave fica guardada apenas neste computador."

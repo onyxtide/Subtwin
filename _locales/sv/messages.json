@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Tvåspråkiga undertexter för YouTube — original och översättning i ett lager utan överlappning."
+    "message": "Lär dig språk med dubbla undertexter: original och översättning tillsammans, med pinyin och uppläsning."
   },
   "headerSub": {
-    "message": "YouTube™ · ett lager"
+    "message": "Dubbla undertexter för språkinlärning"
   },
   "disclaimer": {
-    "message": "Inte kopplat till YouTube eller Google."
+    "message": "Inte kopplat till YouTube, Netflix, Crunchyroll eller Google."
   },
   "enableTitle": {
     "message": "Slå på / av"
@@ -630,7 +630,7 @@
     "message": "Gissat från webbläsarens språkinställningar när tillägget installerades. Ändra det här om gissningen är fel — popupen kan ändra det när som helst."
   },
   "aboutBlurb": {
-    "message": "En andra undertextrad för YouTube: originalet på en rad, översättningen på den andra, med typsnitt, färg och läge som du vill. Öppen källkod, gratis, inga annonser."
+    "message": "Subtwin visar originalraden och din översättning tillsammans på YouTube, Netflix och Crunchyroll, med pinyin, en lista över ord du kan och uppläsning, så att du lär dig medan du tittar. Öppen källkod, gratis, inga annonser."
   },
   "aboutPrivacy": {
     "message": "Tillägget har ingen server hos oss och samlar ingen statistik. Undertexten går bara till tjänster du valt: översättningstjänsten du väljer och, om du slår på dem, röstleverantören för uppläsning och den du ställt in för sammanfattningar. Med en egen nyckel lagras nyckeln bara på den här datorn."

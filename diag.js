@@ -84,7 +84,7 @@
     const L = [];
     let ver = "";
     try { ver = chrome.runtime.getManifest().version; } catch (_e) { /* ignore */ }
-    L.push("Dual Subtitles for YouTube — diagnostic");
+    L.push("Subtwin: diagnostic");
     L.push("version: " + (ver || "?"));
     L.push("browser: " + navigator.userAgent);
     let ui = "";

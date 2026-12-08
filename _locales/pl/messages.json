@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Dwujęzyczne napisy do YouTube — oryginał i tłumaczenie w jednej, nienakładającej się warstwie."
+    "message": "Ucz się języków z podwójnymi napisami: oryginał i tłumaczenie razem, z pinyinem i czytaniem na głos."
   },
   "headerSub": {
-    "message": "YouTube™ · jedna warstwa"
+    "message": "Podwójne napisy do nauki języków"
   },
   "disclaimer": {
-    "message": "Niepowiązane z YouTube ani Google."
+    "message": "Niepowiązane z YouTube, Netflix, Crunchyroll ani Google."
   },
   "enableTitle": {
     "message": "Włącz / wyłącz"
@@ -534,7 +534,7 @@
     "message": "Wersja"
   },
   "aboutBlurb": {
-    "message": "Druga linia napisów na YouTube: oryginał w jednej, tłumaczenie w drugiej — czcionka, kolor i pozycja zależą od Ciebie. Otwarty kod, darmowe, bez reklam."
+    "message": "Subtwin pokazuje razem oryginalną linię i Twoje tłumaczenie w YouTube, Netflix i Crunchyroll, z pinyinem, listą znanych słów i czytaniem na głos, więc uczysz się podczas oglądania. Otwarty kod, za darmo, bez reklam."
   },
   "aboutPrivacy": {
     "message": "Rozszerzenie nie ma naszego serwera i nie zbiera statystyk. Tekst napisów trafia wyłącznie do usług, które wybierzesz: usługi tłumaczenia oraz, jeśli je włączysz, dostawcy syntezy mowy do odczytu na głos i dostawcy podsumowań. Własny klucz jest przechowywany wyłącznie na tym komputerze."

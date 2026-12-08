@@ -1,24 +1,24 @@
 /* popup.css — modern dark theme tuned to YouTube */
 :root {
-  --bg: #0e0f11;
-  --surface: #17181b;
-  --surface-2: #1f2124;
-  --line: #27292c;
-  --txt: #f1f1f1;
-  --muted: #b6b9be;
-  --accent: #3ea6ff;
+  --bg: #120e26;
+  --surface: #1c1638;
+  --surface-2: #241d47;
+  --line: #2e2752;
+  --txt: #f4f2fb;
+  --muted: #b9b3d6;
+  --accent: #f2766b;
   /* 三个「小地方」的颜色。它们本来是写死的，于是换皮肤时整页都变了、
      滚动条和这两处小标签还留在默认的冷灰上。值和从前逐字一致 ——
      默认皮肤不该因为这次收拢而动一个像素。 */
-  --muted-2: #8c9095;          /* 比 --muted 再暗一档：小体量的全大写标签 */
-  --scroll: #3a3d41;           /* 滚动条滑块 */
-  --line-hi: #4a4e53;          /* 被指着的时候亮一档：滑块、控件边框 */
+  --muted-2: #8d86ae;          /* 比 --muted 再暗一档：小体量的全大写标签 */
+  --scroll: #3a3266;           /* 滚动条滑块 */
+  --line-hi: #4a4180;          /* 被指着的时候亮一档：滑块、控件边框 */
   /* 字幕预览那块「屏幕」。它比页面更深，像一块关着的屏 —— 这两个值以前是
      写死的，于是换了暖色皮肤，整页暖了、这块还是冷灰。 */
-  --screen-lo: #0a0b0d;        /* 屏幕的底 */
-  --screen-hi: #26282c;        /* 顶上那点光 */
-  --accent-dim: rgba(62, 166, 255, 0.16);
-  --radius: 10px;
+  --screen-lo: #0b0818;        /* 屏幕的底 */
+  --screen-hi: #2a2350;        /* 顶上那点光 */
+  --accent-dim: rgba(242, 118, 107, 0.16);
+  --radius: 14px;
   font-size: 15px;
 }
 
@@ -82,14 +82,17 @@ a:focus-visible,
 }
 .hd-mark svg { display: block; width: 32px; height: 32px; }
 .hd-text { flex: 1; min-width: 0; }
-.hd h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .2px; }
+.hd h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .2px; }
 /* One line, always. `text-wrap: balance` evened the two lines by LENGTH and
    knew nothing about meaning, which is how the separator ended up hanging off
    the end of line one. The line is now two short segments — the trademark and
    the one thing the title does not already say — so the dot sits between them
    where a dot belongs, and no locale needs a second line. */
-.hd-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted);
-  line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Subtwin: the tagline is a short sentence now, not "trademark · one word",
+   so it may take two lines in longer languages instead of being cut off. */
+.hd-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted);
+  line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; overflow: hidden; }
 
 /* switch */
 /* Sits left of the master switch: always present, whatever the engine is. */
@@ -125,7 +128,7 @@ a:focus-visible,
   display: flex; align-items: center; gap: 8px;
   margin: 9px 15px 0; padding: 8px 11px;
   background: var(--accent-dim);
-  border: 1px solid rgba(62, 166, 255, 0.35);
+  border: 1px solid rgba(242, 118, 107, 0.35);
   border-radius: 8px;
   color: var(--accent); font-size: 13px; font-weight: 600;
   text-decoration: none;
@@ -381,7 +384,7 @@ select:focus { border-color: var(--accent); }
   background-repeat: no-repeat;
 }
 .byo-pick:hover { border-color: rgba(255, 255, 255, .3); }
-.byo-pick option { background: #1b1b22; color: #fff; }
+.byo-pick option { background: #1c1638; color: #fff; }
 /* The model opens a menu from the row it is already on. Deliberately NOT the
    twin of .byo-pick beside it — quiet text and a chevron rather than a filled
    field — because "which provider" and "which model" are two questions, and a
@@ -516,7 +519,7 @@ select:focus { border-color: var(--accent); }
   color: var(--accent); background: var(--accent-dim);
   border: 1px solid var(--accent); border-radius: 8px; cursor: pointer;
 }
-.sum-btn:hover { background: rgba(62, 166, 255, 0.24); }
+.sum-btn:hover { background: rgba(242, 118, 107, 0.24); }
 .sum-btn[hidden] { display: none; }
 
 /* ranges */
@@ -661,6 +664,7 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
   color: var(--muted); border: 1px solid transparent;
   transition: color .12s, background .12s, border-color .12s;
 }
+.ficon[hidden] { display: none; }
 .ficon:hover { color: var(--txt); background: var(--surface-2); border-color: var(--line); }
 .ficon svg { width: 16px; height: 16px; display: block; }
 .ficon span { font-size: 12px; line-height: 1; white-space: nowrap; }

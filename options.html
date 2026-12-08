@@ -11,21 +11,19 @@
        而不是半套界面。 -->
   <link rel="stylesheet" href="skins.css" />
   <script src="skins.js"></script>
-  <title>Dual Subtitles for YouTube — setup</title>
+  <title>Subtwin: settings</title>
 </head>
 <body>
   <header class="ohd">
     <span class="ohd-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="ytdsG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4db1ff"/>
-            <stop offset="1" stop-color="#1e7fd6"/>
-          </linearGradient>
-        </defs>
-        <rect width="32" height="32" rx="9" fill="url(#ytdsG)"/>
-        <rect x="7" y="11" width="13" height="3.4" rx="1.7" fill="#fff" opacity=".95"/>
-        <rect x="7" y="17.6" width="18" height="3.4" rx="1.7" fill="#fff" opacity=".7"/>
+      <svg viewBox="0 0 128 128" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+        <rect width="128" height="128" rx="28" fill="#1B1140"/>
+        <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 58V44a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v14" stroke="#F2766B"/>
+          <path d="M47 52h34" stroke="#F2766B"/>
+          <path d="M47 72h34" stroke="#5CC8C8"/>
+          <path d="M30 70v12a12 12 0 0 0 12 12h20l8 12 6-12h10a12 12 0 0 0 12-12V70" stroke="#5CC8C8"/>
+        </g>
       </svg>
     </span>
     <div>
@@ -70,7 +68,7 @@
       <p class="olinks">
         <a id="pKeyLink" target="_blank" rel="noopener" data-i18n="byoGetKey" hidden>去申请 Key</a>
         <a id="pPricingLink" target="_blank" rel="noopener" data-i18n="optPricingLink" hidden>资费与免费额度</a>
-        <a id="pGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide">还不会配？看教程</a>
+        <a id="pGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide" hidden>还不会配？看教程</a>
       </p>
 
       <!-- A few providers run two independent platforms — a China site and a
@@ -494,7 +492,7 @@
       <p class="olinks">
         <a id="ttsKeyLink" target="_blank" rel="noopener" data-i18n="byoGetKey" hidden>去申请 Key</a>
         <a id="ttsPricingLink" target="_blank" rel="noopener" data-i18n="optPricingLink" hidden>资费与免费额度</a>
-        <a id="ttsGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide">还不会配？看教程</a>
+        <a id="ttsGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide" hidden>还不会配？看教程</a>
       </p>
       <!-- Same field language as the translation pane (.ofield: label line on
            top, control full-width below). The first cut used .orow with the
@@ -712,14 +710,14 @@
         <b id="aboutVer">—</b>
       </p>
       <p data-i18n="aboutBlurb">
-        给 YouTube 加一层双语字幕：原文一行、译文一行，字体、颜色、位置都能自己调。开源、免费、无广告。
+        Subtwin 在 YouTube、Netflix 和 Crunchyroll 上同时显示原文和译文，并提供拼音、已掌握词汇表和朗读，边看边学。开源、免费、无广告。
       </p>
       <p class="oabout-privacy" data-i18n="aboutPrivacy">扩展没有我们的服务器，也不做任何统计。字幕文本只发往你选的服务：你选的翻译服务，以及在你开启时，朗读用的语音服务商和你为总结配置的那一家。用自带 Key 时，Key 只保存在这台电脑上。</p>
       <p class="olinks">
-        <a id="aboutSite" target="_blank" rel="noopener" data-i18n="ftSiteLabel">官网</a>
+        <a id="aboutSite" target="_blank" rel="noopener" data-i18n="ftSiteLabel" hidden>官网</a>
         <a id="aboutGithub" target="_blank" rel="noopener">GitHub</a>
         <a id="aboutChangelog" target="_blank" rel="noopener" data-i18n="aboutChangelog">更新日志</a>
-        <a id="aboutRoadmap" target="_blank" rel="noopener" data-i18n="aboutRoadmap">开发计划</a>
+        <a id="aboutRoadmap" target="_blank" rel="noopener" data-i18n="aboutRoadmap" hidden>开发计划</a>
       </p>
       </div>
 

@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Dvojjazyčné titulky pro YouTube — originál a překlad v jedné vrstvě, bez překrývání."
+    "message": "Učte se jazyky s dvojitými titulky: originál a překlad spolu, s pinyinem a předčítáním."
   },
   "headerSub": {
-    "message": "YouTube™ · jedna vrstva"
+    "message": "Dvojité titulky pro výuku jazyků"
   },
   "disclaimer": {
-    "message": "Není přidruženo k YouTube ani Google."
+    "message": "Není přidruženo k YouTube, Netflix, Crunchyroll ani Google."
   },
   "enableTitle": {
     "message": "Zapnout / vypnout"
@@ -534,7 +534,7 @@
     "message": "Verze"
   },
   "aboutBlurb": {
-    "message": "Druhý řádek titulků na YouTube: originál na jednom, překlad na druhém, písmo, barva i pozice podle vás. Open source, zdarma, bez reklam."
+    "message": "Subtwin zobrazuje původní řádek a váš překlad společně na YouTube, Netflixu a Crunchyrollu, s pinyinem, seznamem slov, která znáte, a předčítáním, takže se učíte při sledování. Otevřený kód, zdarma, bez reklam."
   },
   "aboutPrivacy": {
     "message": "Rozšíření nemá žádný náš server a neshromažďuje statistiky. Text titulků se odesílá jen službám, které jste zvolili: překladové službě, kterou vyberete, a pokud je zapnete, poskytovateli hlasu pro čtení nahlas a poskytovateli, kterého nastavíte pro shrnutí. Vlastní klíč se ukládá jen v tomto počítači."

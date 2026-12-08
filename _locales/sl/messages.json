@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Dvojezični podnapisi za YouTube — izvirnik in prevod v eni plasti, brez prekrivanja."
+    "message": "Učite se jezikov z dvojnimi podnapisi: izvirnik in prevod skupaj, s pinjinom in branjem na glas."
   },
   "headerSub": {
-    "message": "YouTube™ · ena plast"
+    "message": "Dvojni podnapisi za učenje jezikov"
   },
   "disclaimer": {
-    "message": "Ni povezano z YouTube ali Google."
+    "message": "Ni povezano z YouTube, Netflix, Crunchyroll ali Google."
   },
   "enableTitle": {
     "message": "Vklopi / izklopi"
@@ -630,7 +630,7 @@
     "message": "Uganjen iz jezikovnih nastavitev brskalnika ob namestitvi razširitve. Spremeni ga tukaj, če ugibanje ni pravo — v pojavnem oknu ga lahko spremeniš kadarkoli."
   },
   "aboutBlurb": {
-    "message": "Druga vrstica podnapisov za YouTube: izvirnik v eni, prevod v drugi, s pisavo, barvo in položajem po tvoji izbiri. Odprta koda, brezplačno, brez oglasov."
+    "message": "Subtwin prikaže izvirno vrstico in vaš prevod skupaj na YouTubu, Netflixu in Crunchyrollu, s pinjinom, seznamom besed, ki jih poznate, in branjem na glas, da se učite med gledanjem. Odprta koda, brezplačno, brez oglasov."
   },
   "aboutPrivacy": {
     "message": "Razširitev nima našega strežnika in ne zbira statistik. Besedilo podnapisov gre samo k storitvam, ki si jih izbral: prevajalski storitvi in, če ju vklopiš, ponudniku govora za branje naglas in ponudniku za povzetke. Z lastnim ključem se ključ shrani samo na tem računalniku."

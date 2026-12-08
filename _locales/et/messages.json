@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Kakskeelsed subtiitrid YouTube'ile — originaal ja tõlge ühes kattumiseta kihis."
+    "message": "Õpi keeli topeltsubtiitritega: originaal ja tõlge koos, pinyini ja ettelugemisega."
   },
   "headerSub": {
-    "message": "YouTube™ · üks kiht"
+    "message": "Topeltsubtiitrid keeleõppeks"
   },
   "disclaimer": {
-    "message": "Ei ole seotud YouTube'i ega Google'iga."
+    "message": "Ei ole seotud YouTube'i, Netflixi, Crunchyrolli ega Google'iga."
   },
   "enableTitle": {
     "message": "Luba / keela"
@@ -534,7 +534,7 @@
     "message": "Versioon"
   },
   "aboutBlurb": {
-    "message": "Teine subtiitririda YouTube'ile: originaal ühel real, tõlge teisel; font, värv ja asukoht on sinu valida. Avatud lähtekood, tasuta, reklaamideta."
+    "message": "Subtwin näitab YouTube'is, Netflixis ja Crunchyrollis algset rida ja sinu tõlget koos, koos pinyini, tuntud sõnade loendi ja ettelugemisega, et saaksid vaadates õppida. Avatud lähtekood, tasuta, reklaamideta."
   },
   "aboutPrivacy": {
     "message": "Laiendil ei ole meie serverit ja see ei kogu statistikat. Subtiitrite tekst saadetakse ainult sinu valitud teenustele: valitud tõlketeenusele ning, kui need sisse lülitad, ettelugemise kõneteenusepakkujale ja kokkuvõtete jaoks seadistatud teenusepakkujale. Oma võtme kasutamisel salvestatakse võti ainult sellele arvutile."

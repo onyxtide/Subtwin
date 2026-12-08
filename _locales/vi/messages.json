@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Phụ đề song ngữ cho YouTube — bản gốc và bản dịch trong một lớp không chồng lên nhau."
+    "message": "Học ngoại ngữ với phụ đề kép: bản gốc và bản dịch cùng lúc, có pinyin và đọc to."
   },
   "headerSub": {
-    "message": "YouTube™ · một lớp"
+    "message": "Phụ đề kép để học ngoại ngữ"
   },
   "disclaimer": {
-    "message": "Không liên kết với YouTube hay Google."
+    "message": "Không liên kết với YouTube, Netflix, Crunchyroll hay Google."
   },
   "enableTitle": {
     "message": "Bật / tắt"
@@ -534,7 +534,7 @@
     "message": "Phiên bản"
   },
   "aboutBlurb": {
-    "message": "Một dòng phụ đề thứ hai cho YouTube: bản gốc một dòng, bản dịch dòng kia, phông chữ, màu và vị trí do bạn chọn. Mã nguồn mở, miễn phí, không quảng cáo."
+    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix và Crunchyroll, kèm pinyin, danh sách từ bạn đã biết và đọc to, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
   },
   "aboutPrivacy": {
     "message": "Tiện ích không có máy chủ của chúng tôi và không thu thập thống kê. Văn bản phụ đề chỉ được gửi tới các dịch vụ bạn chọn: dịch vụ dịch bạn chọn và, nếu bật, nhà cung cấp giọng nói cho đọc to cùng nhà cung cấp bạn thiết lập cho tóm tắt. Khi dùng khóa của riêng bạn, khóa chỉ được lưu trên máy tính này."
