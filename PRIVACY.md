@@ -1,8 +1,10 @@
-# Privacy Policy — Dual Subtitles for YouTube™
+# Privacy Policy: Subtwin
 
-**Effective date:** 12 September 2026
-**Extension:** Dual Subtitles for YouTube™ (Chrome / Chromium browser extension)
-**Developer:** Gythiro · Source code: https://github.com/Gythiro/yt-dual-subs
+**Effective date:** 8 December 2026
+**Extension:** Subtwin (Chrome / Chromium browser extension)
+**Developer:** onyxtide · Source code: https://github.com/onyxtide/Subtwin
+
+Subtwin is based on the MIT-licensed [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro. This policy is adapted from that project's policy and describes Subtwin only.
 
 This extension is built to be private by design. It has **no account system, no analytics, no tracking, no advertising, and no server operated by the developer.** Everything runs locally in your browser.
 
@@ -47,6 +49,12 @@ Only the caption text of the video you are actively watching is transmitted, and
 
 **The video-summary feature works the same way, and is likewise announced first:** choosing "Summary" in the player menu sends the **whole caption track** to the translation provider **you** configured — your own key, or your own custom endpoint; the free engines are never used for this — solely to produce the chapter summary shown back to you. The panel names that provider and the number of parts before anything is sent, nothing at all is sent until you press the button, and the developer never receives the text.
 
+### 2b. The word card and your known words
+When you hover a Chinese word, its reading and dictionary entry come from data bundled with the extension, so nothing is sent for them. The short translation shown on the card is requested from the same translation service as the subtitles. Words you mark as known, with their pinyin and translation, are stored in `chrome.storage.local` on that machine only. They are not synced or sent anywhere, and you can edit, export or clear the list on the settings page.
+
+### 2c. Subtitle files you load
+A subtitle file you open from the player menu or the popup is read in your browser and used only for that video. It is not uploaded or kept after you remove it or leave the page; its lines are translated like any other subtitle line.
+
 ### 3. Read-aloud text (optional, off by default)
 
 The extension can read translated subtitle lines aloud (text-to-speech). This feature is **off by default**. It starts on your browser's own voices, which need no key; a cloud voice needs your own speech API key, entered on the settings page. While it is on, the **translated text of the line currently on screen** is sent to the **one speech provider you selected** — OpenAI, Google Cloud Text-to-Speech, Alibaba Cloud Model Studio (Qwen-TTS), ElevenLabs, or Microsoft Azure Speech — solely to synthesize the audio that is played back to you. If you choose **the browser's own voices** instead, the extension makes no request of its own and no key is involved — it hands the line to the browser and the browser decides how to speak it. Most of those voices are installed on your computer and speak the line there, so it goes nowhere. **A few are not.** Chrome also offers its own online voices (the ones whose names begin with "Google"), and for those the browser sends the line to its maker to be synthesized. The Web Speech API marks the difference with `localService`; the extension does not choose the voice for you, so which kind you are using depends on which voice you picked in the settings page. The text goes to no one else, is not stored by the extension beyond a small in-memory replay cache, and the developer never receives it. The provider's handling of the text is governed by its own privacy policy. Turning the feature off, or removing the key, stops all such requests.
@@ -62,7 +70,7 @@ If you choose to use your own translation or speech provider, the key you enter 
 - **`storage`** — to save your subtitle preferences locally (see above), and an API key you choose to add.
 - **A font file you import** (settings page, "Import font file…") is copied into the extension's own storage in this browser profile (IndexedDB) so it keeps working after the original file moves; it is used only to draw subtitles on this machine, is not synced, is not sent anywhere, and deleting the entry on the settings page deletes the copy.
 - **`fontSettings`** — to read the **names of the fonts installed on your computer** (`chrome.fontSettings.getFontList`), so the font picker offers only fonts that really exist there instead of a fixed list of names that may not. The list is read on your machine and used there, to build the picker and to check which of those fonts can draw your subtitle language; it is not sent anywhere. What is stored, in `chrome.storage.local` on that machine only, is your own list of chosen fonts, a small cache of which fonts can draw which subtitle language (so the check is not repeated), and the original languages of the last five videos you watched (so the settings page can start on them); none of it is synced or sent (font lists differ too much between computers to be worth syncing either). The same permission would also allow an extension to *change* the browser's default fonts for every website; this extension does not call any of those methods, and its test suite fails the build if such a call ever appears in the packaged code. Chrome shows no permission warning for this permission, which is why it is spelled out here.
-- **Host access to `www.youtube.com`** (content scripts) — to display the bilingual subtitle overlay inside the YouTube player and read the active caption track of the video you are watching.
+- **Host access to `www.youtube.com`, `www.netflix.com` and `www.crunchyroll.com`** (content scripts) — to display the bilingual subtitle overlay inside the player on those sites and read the subtitle track of the video you are watching. Nothing else on those pages is read or sent.
 - **Host access to `translate.googleapis.com`** — to fetch machine translations of caption text for the Smart-sentences engine (used automatically when YouTube's own track translation is unavailable, or when selected manually).
 - **Optional host access to translation and speech providers** — the extension ships with access to none of them. Each provider's domain (including the endpoints used only for speech — `texttospeech.googleapis.com`, `*.tts.speech.microsoft.com`, `*.tts.speech.azure.cn` and `api.elevenlabs.io` — and the two loopback hosts `http://localhost` / `http://127.0.0.1`, which exist solely so a model server on your own machine can be used and whose traffic does not leave that machine) is listed as an *optional* host permission, and Chrome asks you to grant it at the moment you press "Save and test" for that provider. A provider you never choose is never contacted and never granted anything. A custom endpoint on any other domain is not in this list at all: requests to it are only possible if that server itself opts in via CORS.
 
@@ -82,20 +90,9 @@ The use of information received through this extension adheres to the [Chrome We
 
 ---
 
-## The project's website, which is not the extension
+## Website
 
-Everything above is about the extension. The project also has a website
-(the GitHub Pages site linked from the store listing and the repository), and
-that is a separate thing with a separate answer: **the website loads Cloudflare
-Web Analytics.** The extension does not carry it. But the pages themselves are
-ordinary web pages and are counted like ordinary web pages — including the
-"what's new" page the extension opens for you after an update, which means the
-update does show up there as a visit.
-
-This is stated here because this document is what the website calls its privacy
-policy. A policy that only describes the extension, linked from a page that
-also measures its readers, would be answering a narrower question than the one
-being asked.
+Subtwin has no website yet, and the extension opens no web pages of its own after an update. If a website is added later, this section will say what it collects.
 
 ## Children's privacy
 
@@ -107,8 +104,8 @@ If this policy changes, the updated version will be posted at this URL with a re
 
 ## Contact
 
-Questions or concerns: please open an issue at https://github.com/Gythiro/yt-dual-subs/issues
+Questions or concerns: please open an issue at https://github.com/onyxtide/Subtwin/issues
 
 ---
 
-*Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. "YouTube" is a trademark of Google LLC.*
+*Not affiliated with, endorsed by, or sponsored by YouTube, Google LLC, Netflix, Inc. or Crunchyroll, LLC. "YouTube" is a trademark of Google LLC, "Netflix" of Netflix, Inc. and "Crunchyroll" of Crunchyroll, LLC.*

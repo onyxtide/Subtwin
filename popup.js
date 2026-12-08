@@ -2876,7 +2876,7 @@ function showVersion() {
 // Subtwin has no website yet: links that used to go to the upstream project's
 // site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
 // repository, or are hidden where GitHub has nothing equivalent.
-const REPO_URL = "https://github.com/onyxtide/dual-subs";
+const REPO_URL = "https://github.com/onyxtide/Subtwin";
 
 function popupLang() {
   try {
