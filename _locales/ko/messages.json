@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube용 이중 자막 — 원문과 번역을 겹치지 않는 하나의 레이어에 표시합니다."
+    "message": "이중 자막으로 언어 학습: 원문과 번역을 함께, 병음과 소리 내어 읽기 지원."
   },
   "headerSub": {
-    "message": "YouTube™ · 단일 레이어"
+    "message": "언어 학습용 이중 자막"
   },
   "disclaimer": {
-    "message": "YouTube 또는 Google과 제휴하지 않습니다."
+    "message": "YouTube, Netflix, Crunchyroll 또는 Google과 제휴하지 않습니다."
   },
   "enableTitle": {
     "message": "켜기 / 끄기"
@@ -534,7 +534,7 @@
     "message": "버전"
   },
   "aboutBlurb": {
-    "message": "YouTube용 두 번째 자막 줄: 한 줄에는 원문, 다른 줄에는 번역. 글꼴, 색, 위치는 직접 정할 수 있습니다. 오픈 소스, 무료, 광고 없음."
+    "message": "Subtwin은 YouTube, Netflix, Crunchyroll에서 원문과 번역을 함께 보여 주며, 병음, 아는 단어 목록, 소리 내어 읽기를 제공해 보면서 배울 수 있습니다. 오픈 소스, 무료, 광고 없음."
   },
   "aboutPrivacy": {
     "message": "이 확장 프로그램에는 자체 서버가 없으며 통계를 수집하지 않습니다. 자막 텍스트는 선택한 서비스로만 전송됩니다. 고른 번역 서비스와, 켠 경우 읽어 주기용 음성 제공업체 및 요약을 위해 설정한 제공업체입니다. 본인 키를 쓰면 키는 이 컴퓨터에만 저장됩니다."

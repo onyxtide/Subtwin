@@ -2493,7 +2493,10 @@ async function deeplTargets(t) {
 //             once per version (user-disableable via the popup toggle);
 //             patch bump: just a "NEW" badge on the icon (popup clears it).
 // Dev reloads report previousVersion === current version and stay silent.
-const SITE_URL = "https://gythiro.github.io/yt-dual-subs/";
+// Subtwin has no website of its own yet. The upstream project's release notes
+// describe a different product, so updates no longer open them in a tab; the
+// toolbar badge still says something changed. Set this once Subtwin has a site.
+const SITE_URL = "";
 
 function uiLang() {
   try {
@@ -2606,7 +2609,7 @@ chrome.runtime.onInstalled.addListener((details) => {
     chrome.storage.local.set({ updShownFor: cur, updWhatsNew: cur });
     if (!isFeatureBump(prev, cur)) { showUpdateBadge(); return; }
     chrome.storage.sync.get({ updateNotes: true, uiLocale: "auto" }, (s) => {
-      if (s && s.updateNotes) {
+      if (s && s.updateNotes && SITE_URL) {
         // The popup and the settings page honour the interface-language
         // override for this same link; this was the one caller still asking
         // the browser, so a reader who had chosen Chinese on an English

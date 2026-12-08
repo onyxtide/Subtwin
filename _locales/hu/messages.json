@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Kétnyelvű feliratok YouTube-hoz — eredeti és fordítás egyetlen, nem átfedő rétegben."
+    "message": "Tanulj nyelveket kettős felirattal: eredeti és fordítás együtt, pinjinnel és felolvasással."
   },
   "headerSub": {
-    "message": "YouTube™ · egy réteg"
+    "message": "Kettős feliratok nyelvtanuláshoz"
   },
   "disclaimer": {
-    "message": "Nem áll kapcsolatban a YouTube-bal vagy a Google-lel."
+    "message": "Nem áll kapcsolatban a YouTube-bal, a Netflixszel, a Crunchyrollal vagy a Google-lel."
   },
   "enableTitle": {
     "message": "Be / ki"
@@ -630,7 +630,7 @@
     "message": "A bővítmény telepítésekor a böngésződ nyelvi beállításaiból tippelte. Itt módosítsd, ha a tipp hibás — a popup bármikor átállíthatja."
   },
   "aboutBlurb": {
-    "message": "Egy második feliratsor YouTube-hoz: az eredeti az egyik soron, a fordítás a másikon, betű, szín és helyzet a te döntésed. Nyílt forrású, ingyenes, reklám nélkül."
+    "message": "A Subtwin együtt mutatja az eredeti sort és a fordításodat a YouTube-on, a Netflixen és a Crunchyrollon, pinjinnel, az ismert szavaid listájával és felolvasással, így nézés közben tanulsz. Nyílt forráskódú, ingyenes, reklámmentes."
   },
   "aboutPrivacy": {
     "message": "A bővítménynek nincs saját szerverünk, és nem gyűjt statisztikát. A felirat szövege csak a választott szolgáltatásokhoz megy: a fordítószolgáltatáshoz, amit kiválasztasz, és ha bekapcsolod őket, a felolvasás hangszolgáltatójához és az összefoglalóhoz beállított szolgáltatóhoz. Saját kulccsal a kulcs csak ezen a számítógépen tárolódik."

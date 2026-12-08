@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Subtitle dwibahasa untuk YouTube — asli dan terjemahan dalam satu lapisan, tanpa tumpang tindih."
+    "message": "Belajar bahasa dengan subtitel ganda: asli dan terjemahan bersama, dengan pinyin dan bacakan."
   },
   "headerSub": {
-    "message": "YouTube™ · satu lapisan"
+    "message": "Subtitel ganda untuk belajar bahasa"
   },
   "disclaimer": {
-    "message": "Tidak terafiliasi dengan YouTube atau Google."
+    "message": "Tidak terafiliasi dengan YouTube, Netflix, Crunchyroll atau Google."
   },
   "enableTitle": {
     "message": "Nyala / mati"
@@ -630,7 +630,7 @@
     "message": "Ditebak dari preferensi bahasa browser kamu saat ekstensi dipasang. Ubah di sini kalau tebakannya salah — popup bisa mengubahnya kapan saja."
   },
   "aboutBlurb": {
-    "message": "Baris subtitle kedua untuk YouTube: yang asli di satu baris, terjemahan di baris lain, font, warna, dan posisi terserah kamu. Sumber terbuka, gratis, tanpa iklan."
+    "message": "Subtwin menampilkan baris asli dan terjemahan Anda bersamaan di YouTube, Netflix, dan Crunchyroll, dengan pinyin, daftar kata yang sudah Anda kenal, dan bacakan, sehingga Anda belajar sambil menonton. Sumber terbuka, gratis, tanpa iklan."
   },
   "aboutPrivacy": {
     "message": "Ekstensi ini tidak punya server kami dan tidak mengumpulkan statistik. Teks subtitle hanya ke layanan yang kamu pilih: layanan terjemahan yang kamu pilih dan, kalau kamu nyalakan, penyedia suara untuk baca nyaring serta penyedia yang kamu setel untuk ringkasan. Dengan kunci kamu, kuncinya hanya disimpan di komputer ini."

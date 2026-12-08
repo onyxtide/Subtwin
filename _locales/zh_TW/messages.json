@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "YouTube 雙語字幕——原文與譯文單層顯示，互不重疊。"
+    "message": "用雙語字幕學外語：原文與譯文同時顯示，支援拼音和朗讀。"
   },
   "headerSub": {
-    "message": "YouTube™ · 單層字幕"
+    "message": "雙語字幕，學外語"
   },
   "disclaimer": {
-    "message": "非 YouTube / Google 官方出品，與其無關聯。"
+    "message": "非 YouTube / Netflix / Crunchyroll / Google 官方出品，與其無關聯。"
   },
   "enableTitle": {
     "message": "啟用 / 停用"
@@ -630,7 +630,7 @@
     "message": "安裝時按你瀏覽器的語言偏好猜了一個。不對就在這裡換，之後也隨時能在彈窗裡改。"
   },
   "aboutBlurb": {
-    "message": "為 YouTube 加上一層雙語字幕：原文一行、譯文一行，字型、顏色、位置都能自己調。開源、免費、無廣告。"
+    "message": "Subtwin 在 YouTube、Netflix 和 Crunchyroll 上同時顯示原文和譯文，並提供拼音、已掌握詞彙表和朗讀，邊看邊學。開源、免費、無廣告。"
   },
   "aboutPrivacy": {
     "message": "擴充功能沒有我們的伺服器，也不做任何統計。字幕文字只傳給你選的服務：你選的翻譯服務，以及在你開啟時，朗讀用的語音服務商和你為總結設定的那一家。用自帶 Key 時，Key 只儲存在這台電腦上。"

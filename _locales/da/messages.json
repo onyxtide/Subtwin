@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Tosprogede undertekster til YouTube — original og oversættelse i ét lag uden overlap."
+    "message": "Lær sprog med dobbelte undertekster: original og oversættelse sammen, med pinyin og oplæsning."
   },
   "headerSub": {
-    "message": "YouTube™ · ét lag"
+    "message": "Dobbelte undertekster til sprogindlæring"
   },
   "disclaimer": {
-    "message": "Ikke tilknyttet YouTube eller Google."
+    "message": "Ikke tilknyttet YouTube, Netflix, Crunchyroll eller Google."
   },
   "enableTitle": {
     "message": "Slå til / fra"
@@ -630,7 +630,7 @@
     "message": "Gættet ud fra browserens sprogindstillinger, da udvidelsen blev installeret. Skift det her, hvis gættet er forkert — popuppen kan skifte det når som helst."
   },
   "aboutBlurb": {
-    "message": "En anden undertekstlinje til YouTube: originalet på den ene, oversættelsen på den anden, med skrifttype, farve og placering, som du vil. Åben kildekode, gratis, ingen reklamer."
+    "message": "Subtwin viser den originale linje og din oversættelse sammen på YouTube, Netflix og Crunchyroll, med pinyin, en liste over ord du kender og oplæsning, så du lærer, mens du ser. Open source, gratis, ingen reklamer."
   },
   "aboutPrivacy": {
     "message": "Udvidelsen har ingen server hos os og indsamler ingen statistik. Underteksten går kun til tjenester, du har valgt: den oversættelsestjeneste, du vælger, og, hvis du slår dem til, stemmeudbyderen til oplæsning og den, du har sat op til resuméer. Med din egen nøgle gemmes nøglen kun på denne computer."

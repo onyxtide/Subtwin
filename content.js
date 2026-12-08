@@ -2607,7 +2607,7 @@
     toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
     const label =
       (on ? t("toggleTurnOff", "关闭双语字幕") : t("toggleTurnOn", "开启双语字幕")) +
-      " (Dual Subtitles for YouTube)";
+      " (Subtwin)";
     toggleBtn.setAttribute("aria-label", label);
     toggleBtn.title = label;
   }

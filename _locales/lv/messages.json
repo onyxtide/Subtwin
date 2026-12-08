@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Divvalodu subtitri YouTube — oriģināls un tulkojums vienā slānī, bez pārklāšanās."
+    "message": "Mācies valodas ar dubultiem subtitriem: oriģināls un tulkojums kopā, ar pinjiņu un nolasīšanu balsī."
   },
   "headerSub": {
-    "message": "YouTube™ · viens slānis"
+    "message": "Dubulti subtitri valodu apguvei"
   },
   "disclaimer": {
-    "message": "Nav saistīts ar YouTube vai Google."
+    "message": "Nav saistīts ar YouTube, Netflix, Crunchyroll vai Google."
   },
   "enableTitle": {
     "message": "Ieslēgt / izslēgt"
@@ -630,7 +630,7 @@
     "message": "Uzminēta no pārlūka valodas iestatījumiem, kad paplašinājums tika instalēts. Maini šeit, ja minējums nebija trāpīgs — lodziņā to vari mainīt jebkurā brīdī."
   },
   "aboutBlurb": {
-    "message": "Otra subtitru rinda YouTube: oriģināls vienā, tulkojums otrā, bet fonts, krāsa un vieta ir tavi. Atvērtais kods, bez maksas, bez reklāmām."
+    "message": "Subtwin kopā rāda oriģinālo rindu un tavu tulkojumu YouTube, Netflix un Crunchyroll, ar pinjiņu, zināmo vārdu sarakstu un nolasīšanu balsī, lai tu mācītos skatoties. Atvērtais kods, bez maksas, bez reklāmām."
   },
   "aboutPrivacy": {
     "message": "Paplašinājumam nav mūsu servera un tas nevāc statistiku. Subtitru teksts iet tikai pakalpojumiem, ko izvēlies: tulkošanas pakalpojumam un, ja tos ieslēdz, skaļās lasīšanas runas sniedzējam un kopsavilkumu sniedzējam, ko iestati. Ar savu atslēgu atslēga tiek glabāta tikai šajā datorā."

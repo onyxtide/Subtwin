@@ -2873,7 +2873,10 @@ function showVersion() {
 // ---- update badge + what's new row ---------------------------------------
 // Opening the popup clears the "NEW" badge; the row links to the release
 // notes and stays until opened once (per announced version).
-const SITE_URL = "https://gythiro.github.io/yt-dual-subs/";
+// Subtwin has no website yet: links that used to go to the upstream project's
+// site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
+// repository, or are hidden where GitHub has nothing equivalent.
+const REPO_URL = "https://github.com/onyxtide/Subtwin";
 
 function popupLang() {
   try {
@@ -2892,10 +2895,14 @@ const STORE_URL =
 function initFooterLinks() {
   const lang = popupLang();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
-  set("lnkSite", SITE_URL + "?src=popup&lang=" + lang);
-  set("lnkGithub", "https://github.com/Gythiro/yt-dual-subs");
-  set("lnkFeedback", SITE_URL + "feedback.html?src=popup&lang=" + lang);
-  set("lnkReview", STORE_URL + "/reviews");
+  const site = $("lnkSite");
+  if (site) site.hidden = true;
+  set("lnkGithub", REPO_URL);
+  set("lnkFeedback", REPO_URL + "/issues/new");
+  // STORE_URL is still the upstream listing: until Subtwin has its own, the
+  // "rate us" link would send reviews to another product, so it stays hidden.
+  const review = $("lnkReview");
+  if (review) review.hidden = true;
 }
 
 function initWhatsNew() {
@@ -2910,7 +2917,7 @@ function initWhatsNew() {
       let label = "";
       try { label = self.YTDS_I18N.get("whatsNewRow", [ver]); } catch (_e) { /* ignore */ }
       el.textContent = label || ("See what's new in v" + ver + " →");
-      el.href = SITE_URL + "updated.html?ver=" + ver + "&lang=" + lang + "&src=popup";
+      el.href = REPO_URL + "/commits/main";
       el.hidden = false;
       el.addEventListener("click", () => {
         try { chrome.storage.local.set({ updRowSeen: ver }); } catch (_e) { /* ignore */ }

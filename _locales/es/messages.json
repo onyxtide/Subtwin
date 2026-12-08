@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "Dual Subtitles for YouTube™"
+    "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Subtítulos bilingües para YouTube: original y traducción en una sola capa, sin solaparse."
+    "message": "Aprende idiomas con subtítulos dobles: original y traducción juntos, con pinyin y lectura en voz alta."
   },
   "headerSub": {
-    "message": "YouTube™ · una capa"
+    "message": "Subtítulos dobles para aprender idiomas"
   },
   "disclaimer": {
-    "message": "No está afiliado a YouTube ni a Google."
+    "message": "No está afiliado a YouTube, Netflix, Crunchyroll ni a Google."
   },
   "enableTitle": {
     "message": "Activar / desactivar"
@@ -534,7 +534,7 @@
     "message": "Versión"
   },
   "aboutBlurb": {
-    "message": "Una segunda línea de subtítulos para YouTube: el original en una, la traducción en la otra, con fuente, color y posición a tu gusto. Código abierto, gratis, sin anuncios."
+    "message": "Subtwin muestra juntas la línea original y tu traducción en YouTube, Netflix y Crunchyroll, con pinyin, una lista de palabras que ya conoces y lectura en voz alta, para que aprendas mientras ves. Código abierto, gratis y sin anuncios."
   },
   "aboutPrivacy": {
     "message": "La extensión no tiene ningún servidor propio y no recopila estadísticas. El texto de los subtítulos solo se envía a los servicios que elijas: el de traducción que selecciones y, si los activas, el proveedor de voz para la lectura en voz alta y el que configures para los resúmenes. Si usas tu propia clave, esta se guarda solo en este ordenador."
