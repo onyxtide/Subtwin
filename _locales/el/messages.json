@@ -1433,5 +1433,83 @@
   "wordCardSound": {
     "message": "ήχος",
     "description": "Word card: marks the component of a character that gives its sound."
+  },
+  "menuSubFile": {
+    "message": "Φόρτωση υποτίτλων (SRT/VTT)",
+    "description": "Player menu and popup: load a subtitle file of the user's own."
+  },
+  "menuSubEarlier": {
+    "message": "Υπότιτλοι νωρίτερα (−0,5 δευτ.)",
+    "description": "Player menu: shift the loaded subtitle file earlier."
+  },
+  "menuSubLater": {
+    "message": "Υπότιτλοι αργότερα (+0,5 δευτ.)",
+    "description": "Player menu: shift the loaded subtitle file later."
+  },
+  "menuSubRemove": {
+    "message": "Αφαίρεση αρχείου υποτίτλων",
+    "description": "Player menu: stop using the loaded file, go back to the site's subtitles."
+  },
+  "subFileFailed": {
+    "message": "Δεν βρέθηκαν υπότιτλοι σε αυτό το αρχείο.",
+    "description": "Notice on the player when a chosen file has no readable subtitles."
+  },
+  "subFilePromptText": {
+    "message": "Διάλεξε το αρχείο υποτίτλων για αυτό το βίντεο:",
+    "description": "Notice on the player after the popup's load-file button."
+  },
+  "noSubsNotice": {
+    "message": "Αυτή η έκδοση δεν έχει υπότιτλους. Διάλεξε άλλο ήχο ή υπότιτλους, ή φόρτωσε δικό σου αρχείο.",
+    "description": "Notice on the player when the site lists no subtitles for this version (e.g. a dub)."
+  },
+  "menuSrcNone": {
+    "message": "Πηγή: δεν βρέθηκαν υπότιτλοι",
+    "description": "Player menu header."
+  },
+  "thirdLineLabel": {
+    "message": "Υπότιτλοι σε άλλη γλώσσα",
+    "description": "Options: what the second line shows when the subtitles are in neither the learning language nor the user's own."
+  },
+  "thirdLineNative": {
+    "message": "Δείξε τη γλώσσα μου (μετάφραση)",
+    "description": "Options choice."
+  },
+  "thirdLineOriginal": {
+    "message": "Δείξε τους αρχικούς υπότιτλους",
+    "description": "Options choice."
+  },
+  "thirdLineHint": {
+    "message": "Π.χ. μόνο αγγλικοί υπότιτλοι ενώ μαθαίνεις κινέζικα: κινέζικα πάνω, και από κάτω είτε η γλώσσα σου (δεύτερη μετάφραση) είτε τα αγγλικά.",
+    "description": "Options hint under the setting."
+  },
+  "menuSrcPlatform": {
+    "message": "Πηγή: υπότιτλοι $SITE$ ($LANG$)",
+    "description": "Player menu header. $SITE$ = Netflix/Crunchyroll/YouTube, $LANG$ = subtitle language.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuSrcFile": {
+    "message": "Πηγή: αρχείο $NAME$",
+    "description": "Player menu header. $NAME$ = file name (with timing shift).",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSrcLines": {
+    "message": "Εμφάνιση: $LANGS$",
+    "description": "Player menu header, second line. $LANGS$ = e.g. 'Chinese + Greek'.",
+    "placeholders": {
+      "langs": {
+        "content": "$1"
+      }
+    }
   }
 }
