@@ -2539,6 +2539,11 @@ function initReadaloud() {
     chrome.storage.sync.get({ ttsRead: "learn" }, (got) => { rd.value = (got && got.ttsRead) || "learn"; });
     rd.addEventListener("change", () => { chrome.storage.sync.set({ ttsRead: rd.value }); });
   }
+  const tl3 = $("thirdLine");
+  if (tl3) {
+    chrome.storage.sync.get({ thirdLine: "native" }, (got) => { tl3.value = (got && got.thirdLine) === "original" ? "original" : "native"; });
+    tl3.addEventListener("change", () => { chrome.storage.sync.set({ thirdLine: tl3.value }); });
+  }
   const pm = $("pinyinMode");
   if (pm) {
     chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });

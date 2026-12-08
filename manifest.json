@@ -66,6 +66,7 @@
         "sites/youtube/site.js",
         "vendor/pinyin-pro.js",
         "pinyin.js",
+        "subparse.js",
         "content.js"
       ],
       "css": [
@@ -95,6 +96,7 @@
         "sites/netflix/site.js",
         "vendor/pinyin-pro.js",
         "pinyin.js",
+        "subparse.js",
         "content.js"
       ],
       "css": [
@@ -125,6 +127,7 @@
         "sites/crunchyroll/site.js",
         "vendor/pinyin-pro.js",
         "pinyin.js",
+        "subparse.js",
         "content.js"
       ],
       "css": [

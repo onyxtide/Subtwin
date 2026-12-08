@@ -1412,5 +1412,95 @@
   },
   "wordCardMark": {
     "message": "点击标为认识"
+  },
+  "wordCardMW": {
+    "message": "量词",
+    "description": "Word card: label before a Chinese measure word (classifier)."
+  },
+  "wordCardMeaning": {
+    "message": "表意",
+    "description": "Word card: marks the component of a character that gives its meaning."
+  },
+  "wordCardSound": {
+    "message": "表音",
+    "description": "Word card: marks the component of a character that gives its sound."
+  },
+  "menuSubFile": {
+    "message": "加载字幕文件（SRT/VTT）",
+    "description": "Player menu and popup: load a subtitle file of the user's own."
+  },
+  "menuSubEarlier": {
+    "message": "字幕提前（−0.5 秒）",
+    "description": "Player menu: shift the loaded subtitle file earlier."
+  },
+  "menuSubLater": {
+    "message": "字幕延后（+0.5 秒）",
+    "description": "Player menu: shift the loaded subtitle file later."
+  },
+  "menuSubRemove": {
+    "message": "移除字幕文件",
+    "description": "Player menu: stop using the loaded file, go back to the site's subtitles."
+  },
+  "subFileFailed": {
+    "message": "无法从这个文件读取字幕。",
+    "description": "Notice on the player when a chosen file has no readable subtitles."
+  },
+  "subFilePromptText": {
+    "message": "选择这个视频的字幕文件：",
+    "description": "Notice on the player after the popup's load-file button."
+  },
+  "noSubsNotice": {
+    "message": "这个版本没有字幕。请换一个音轨或字幕，或者加载你自己的文件。",
+    "description": "Notice on the player when the site lists no subtitles for this version (e.g. a dub)."
+  },
+  "menuSrcNone": {
+    "message": "来源：没有找到字幕",
+    "description": "Player menu header."
+  },
+  "thirdLineLabel": {
+    "message": "其他语言的字幕",
+    "description": "Options: what the second line shows when the subtitles are in neither the learning language nor the user's own."
+  },
+  "thirdLineNative": {
+    "message": "显示我的语言（翻译）",
+    "description": "Options choice."
+  },
+  "thirdLineOriginal": {
+    "message": "显示原字幕",
+    "description": "Options choice."
+  },
+  "thirdLineHint": {
+    "message": "例如学中文时只有英文字幕：上面显示中文，下面显示你的语言（第二次翻译）或英文。",
+    "description": "Options hint under the setting."
+  },
+  "menuSrcPlatform": {
+    "message": "来源：$SITE$ 字幕（$LANG$）",
+    "description": "Player menu header. $SITE$ = Netflix/Crunchyroll/YouTube, $LANG$ = subtitle language.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuSrcFile": {
+    "message": "来源：文件 $NAME$",
+    "description": "Player menu header. $NAME$ = file name (with timing shift).",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSrcLines": {
+    "message": "显示：$LANGS$",
+    "description": "Player menu header, second line. $LANGS$ = e.g. 'Chinese + Greek'.",
+    "placeholders": {
+      "langs": {
+        "content": "$1"
+      }
+    }
   }
 }

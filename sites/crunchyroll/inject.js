@@ -155,7 +155,7 @@
   }
 
   // ---- tracks from the playback answer -------------------------------------
-  // play: { guid, videoId (page it belongs to), tracks: [{lang, kind, format, url}], audio }
+  // play: { guid, videoIds (its guid + the page it arrived on), tracks: [{lang, kind, format, url}], audio }
   let play = null;
   let shown = null;             // { videoId, url, lang }
   const textCache = new Map();  // url -> text
@@ -170,7 +170,10 @@
         tracks.push({ lang: t.language || lang, kind, format, url: t.url });
       }
     }
-    play = { guid, videoId: videoIdFromLocation(), tracks, audio: json.audioLocale || "" };
+    // The answer belongs to its own guid, and to the page it arrived on: an
+    // audio switch loads the dub as another episode, and the address can
+    // change before or after its answer arrives.
+    play = { guid, videoIds: [guid, videoIdFromLocation()], tracks, audio: json.audioLocale || "" };
     produce(false);
   }
 
@@ -186,13 +189,17 @@
       all.find((t) => /^en/i.test(t.lang)) || all[0];
   }
 
+  function playIsFor(vid) { return !!play && !!vid && play.videoIds.indexOf(vid) >= 0; }
+
   async function produce(force) {
     if (!cfg || !play) return;
     const vid = videoIdFromLocation();
     // An answer for the page we were on before a navigation is not this one.
-    if (!vid || play.videoId !== vid) return;
+    if (!playIsFor(vid)) return;
     const tr = pickTrack();
-    if (!tr) { post("nocues"); return; }
+    // No subtitle file at all in this version (dubs usually have none): say
+    // so, so the reader is told instead of shown an empty box.
+    if (!tr) { post("nocues", play.tracks.length ? {} : { reason: "notracks" }); return; }
     if (!force && shown && shown.videoId === vid && shown.url === tr.url) return;
     const nonce = reqNonce;
     let text = textCache.get(tr.url);
@@ -249,7 +256,10 @@
   setInterval(() => {
     try {
       const vid = videoIdFromLocation();
-      if (vid !== currentVideoId) { currentVideoId = vid; shown = null; }
+      if (vid !== currentVideoId) {
+        currentVideoId = vid; shown = null;
+        if (cfg && playIsFor(vid)) produce(false);   // its answer came first
+      }
       syncNativeHidden();
     } catch (_e) { /* never throw */ }
   }, 500);
@@ -266,7 +276,7 @@
         cfg = { targetLang: d.targetLang, learnLang: d.learnLang || "" };
         if (typeof d.nonce === "number") reqNonce = d.nonce;
         currentVideoId = videoIdFromLocation();
-        if (play && play.videoId === currentVideoId) produce(true);
+        if (playIsFor(currentVideoId)) produce(true);
         else setTimeout(() => { if (!shown && cfg) post("nocues"); }, 15000);
       } else if (d.type === "export-request") {
         const text = shown && textCache.get(shown.url);

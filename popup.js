@@ -483,6 +483,8 @@ const BYO_FIX_ON_SETUP = new Set([
 function paintSumBtn(r) {
   const btn = $("sumOpen");
   if (btn) btn.hidden = !(r && r.ok && r.video);
+  const fb = $("subFileOpen");
+  if (fb) fb.hidden = !(r && r.ok && r.video);
 }
 
 async function paintEngineStatus() {
@@ -2485,6 +2487,13 @@ function wire() {
   $("ttsRead").addEventListener("change", (e) => {
     setKey("ttsRead", e.target.value);
     paintTtsCard();
+  });
+
+  $("subFileOpen").addEventListener("click", async () => {
+    const tab = await getActiveTab();
+    if (!tab || tab.id == null) return;
+    await sendToTab(tab.id, { type: "subFilePrompt" }, 800);
+    window.close();                 // the button to pick the file is on the player
   });
 
   // backend info tooltip
