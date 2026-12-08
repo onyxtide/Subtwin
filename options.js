@@ -21,7 +21,7 @@ const ICONS = self.YTDS_ICONS;
 // Subtwin has no website yet: links that used to go to the upstream project's
 // site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
 // repository, or are hidden where GitHub has nothing equivalent.
-const REPO_URL = "https://github.com/onyxtide/dual-subs";
+const REPO_URL = "https://github.com/onyxtide/Subtwin";
 
 // Switched on for local model servers (issue #4): the manifest now declares
 // the two loopback hosts, so http://localhost / http://127.0.0.1 endpoints are
