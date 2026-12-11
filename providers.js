@@ -35,8 +35,9 @@
       id: "deepseek", name: "DeepSeek", short: "DeepSeek", kind: "llm",
       baseUrl: "https://api.deepseek.com/v1",
       origin: "https://api.deepseek.com",
-      defaultModel: "deepseek-chat",
-      models: [],
+      // deepseek-chat left the price list in 2026; deepseek-flash is V4.1 Flash.
+      defaultModel: "deepseek-flash",
+      models: ["deepseek-flash", "deepseek-v4-pro"],
       keyUrl: "https://platform.deepseek.com/api_keys",
       pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing",
       tint: "#4D6BFE", initials: "DS"
@@ -47,8 +48,8 @@
       origin: "https://api.openai.com",
       // Deliberately blank: the GPT line moves fast and a stale default reads as
       // a broken extension. The options page pulls the live list instead.
-      defaultModel: "",
-      models: [],
+      defaultModel: "gpt-6-luna",
+      models: ["gpt-6-luna", "gpt-6.1-terra"],
       keyUrl: "https://platform.openai.com/api-keys",
       pricingUrl: "https://openai.com/api/pricing/",
       tint: "#10A37F", initials: "AI"
@@ -61,8 +62,11 @@
       // "…-latest" tracks the current flash model. Pinning a version is how the
       // default goes stale: gemini-2.0-flash answers 429 "quota exceeded" on a
       // free key (verified R3-S3), which reads to the user as a broken add-on.
-      defaultModel: "gemini-flash-latest",
-      models: ["gemini-flash-latest", "gemini-flash-lite-latest"],
+      // Flash-Lite first: subtitles are short lines, and Lite has the lowest
+      // price with a free tier. The "-latest" aliases follow Google's current
+      // models, so this list does not go stale.
+      defaultModel: "gemini-flash-lite-latest",
+      models: ["gemini-flash-lite-latest", "gemini-flash-latest"],
       keyUrl: "https://aistudio.google.com/apikey",
       pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
       tint: "#4285F4", initials: "G"
@@ -71,8 +75,9 @@
       id: "claude", name: "Anthropic Claude", short: "Claude", kind: "llm",
       baseUrl: "https://api.anthropic.com/v1",
       origin: "https://api.anthropic.com",
-      defaultModel: "",
-      models: [],
+      // Haiku 5.5: top-tier translation at about the price of the small models.
+      defaultModel: "claude-haiku-5-5",
+      models: ["claude-haiku-5-5", "claude-sonnet-5-5"],
       keyUrl: "https://platform.claude.com/settings/keys",
       pricingUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
       // Anthropic blocks browser-originated calls unless this opt-in is present.
@@ -214,7 +219,7 @@
       baseUrl: "https://api.mistral.ai/v1",
       origin: "https://api.mistral.ai",
       defaultModel: "mistral-small-latest",
-      models: ["mistral-small-latest", "mistral-medium-latest", "ministral-8b-latest"],
+      models: ["mistral-small-latest", "mistral-large-latest"],
       keyUrl: "https://console.mistral.ai/api-keys",
       pricingUrl: "https://mistral.ai/pricing#api-pricing",
       tint: "#FA520F", initials: "M"
@@ -226,7 +231,7 @@
       baseUrl: "https://api.groq.com/openai/v1",
       origin: "https://api.groq.com",
       defaultModel: "llama-3.3-70b-versatile",
-      models: ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"],
+      models: ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "openai/gpt-oss-120b"],
       keyUrl: "https://console.groq.com/keys",
       pricingUrl: "https://groq.com/pricing",
       tint: "#F55036", initials: "GQ"
@@ -320,8 +325,8 @@
   // (price and translation quality as of 2026-12; see docs/providers.md).
   const TIERS = {
     free: ["custom", "ollama", "lmstudio"],
-    global: ["gemini", "openai", "claude", "mistral", "groq", "deepl", "grok", "openrouter"],
-    china: ["deepseek", "qwen", "kimi", "glm", "doubao", "siliconflow"]
+    global: ["gemini", "claude", "openai", "groq", "mistral", "deepl", "openrouter", "grok"],
+    china: ["qwen", "deepseek", "glm", "kimi", "doubao", "siliconflow"]
   };
   const ORDER = [].concat(TIERS.free, TIERS.global, TIERS.china);
   for (const p of PROVIDERS) {
@@ -871,13 +876,14 @@
     {
       // Gemini's own speech models: the same Gemini API key as translation,
       // a free tier, and one voice that speaks every language it reads
-      // (the language is detected from the text). Answers raw 24 kHz PCM,
-      // which the worker wraps as WAV.
+      // (the language is detected from the text). Interactions API; the worker
+      // also understands the older generateContent answer (raw 24 kHz PCM).
       id: "gemini-tts", freeTier: true, name: "Gemini TTS", short: "Gemini", kind: "gemini-tts",
       baseUrl: "https://generativelanguage.googleapis.com/v1beta",
       origin: "https://generativelanguage.googleapis.com",
-      defaultModel: "gemini-2.5-flash-preview-tts",
-      models: ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"],
+      // Flash-Lite TTS: the cheapest, free tier, 100+ languages (2026-12).
+      defaultModel: "gemini-3.8-flash-lite-tts",
+      models: ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts"],
       voices: [
         "Kore", "Puck", "Zephyr", "Charon", "Aoede", "Leda", "Orus", "Fenrir",
         "Callirrhoe", "Autonoe", "Enceladus", "Iapetus", "Umbriel", "Algieba",
@@ -913,7 +919,7 @@
       tint: "#10A37F", initials: "AI"
     },
     {
-      id: "google-tts", name: "Google Cloud TTS", short: "Google", kind: "google-tts",
+      id: "google-tts", freeTier: true, name: "Google Cloud TTS", short: "Google", kind: "google-tts",
       baseUrl: "https://texttospeech.googleapis.com",
       origin: "https://texttospeech.googleapis.com",
       defaultModel: "",
@@ -1044,7 +1050,7 @@
       tint: "#000000", initials: "11"
     },
     {
-      id: "azure-speech", name: "Azure Speech", short: "Azure", kind: "azure-speech",
+      id: "azure-speech", freeTier: true, name: "Azure Speech", short: "Azure", kind: "azure-speech",
       // The real endpoint is region-scoped: https://<region>.tts.speech…;
       // the region comes from settings (needsRegion below), baseUrl is unused.
       baseUrl: "",
@@ -1120,7 +1126,7 @@
   ];
   const TTS_TIERS = {
     free: ["local-speech", "custom-speech"],
-    global: ["gemini-tts", "openai-tts", "google-tts", "azure-speech", "elevenlabs"],
+    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "elevenlabs"],
     china: ["qwen-tts"]
   };
   const TTS_ORDER = [].concat(TTS_TIERS.free, TTS_TIERS.global, TTS_TIERS.china);
