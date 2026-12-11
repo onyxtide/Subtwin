@@ -1896,5 +1896,17 @@
   "wcOrigin": {
     "message": "Origin",
     "description": "Word card: label before a character's glyph origin."
+  },
+  "wtRemovingN": {
+    "message": "Removing $N$ words in $S$ s",
+    "description": "Thesaurus: many words waiting 5 seconds before removal.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

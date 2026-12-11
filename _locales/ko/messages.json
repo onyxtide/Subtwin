@@ -1649,5 +1649,16 @@
   },
   "wcOrigin": {
     "message": "자원"
+  },
+  "wtRemovingN": {
+    "message": "$S$초 후 $N$개 단어 삭제",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

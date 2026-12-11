@@ -1653,5 +1653,16 @@
   },
   "wcOrigin": {
     "message": "Походження"
+  },
+  "wtRemovingN": {
+    "message": "Видалення слів ($N$) через $S$ с",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -486,11 +486,13 @@
         <div class="oknown-bar">
           <button type="button" class="obtn ghost" id="knownCsv" data-i18n="knownExportCsv">Export CSV</button>
           <button type="button" class="obtn ghost" id="knownAnki" data-i18n="knownExportAnki">Export for Anki</button>
-          <button type="button" class="obtn ghost" id="wtSelect" data-i18n="wtSelect">Select</button>
+          <button type="button" class="obtn ghost wt-danger" id="wtClear" data-i18n="wtClear">Clear this list</button>
           <button type="button" class="obtn ghost" id="wtSelAll" data-i18n="wtSelAll" hidden>Select all</button>
-          <button type="button" class="obtn ghost" id="wtDelSel" hidden>Remove selected</button>
-          <button type="button" class="obtn ghost" id="wtClear" data-i18n="wtClear">Clear this list</button>
+          <button type="button" class="obtn ghost wt-danger" id="wtDelSel" hidden>Remove selected</button>
+          <label class="ochk wt-selswitch"><input type="checkbox" id="wtSelect" />
+            <span data-i18n="wtSelect">Select</span></label>
         </div>
+        <div class="wt-bulk" id="wtBulk" role="status" aria-live="polite" hidden></div>
         <p class="ohint" id="wtStatus" role="status" aria-live="polite" hidden></p>
         <p class="ohint" data-i18n="wtAnkiHint">Anki: File, Import, pick the .txt file. Front: the word. Back: the whole word card (reading, meaning, characters and their parts, roots, an example).</p>
       </div>

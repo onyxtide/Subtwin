@@ -1653,5 +1653,16 @@
   },
   "wcOrigin": {
     "message": "Origin"
+  },
+  "wtRemovingN": {
+    "message": "Removing $N$ words in $S$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }
