@@ -121,6 +121,17 @@ def main(cedict_path, mmah_path, out_dir):
                 row.pop()
             shards[shard_of(ch)]["c"][ch] = row
             m += 1
+    # A traditional pointer must lead to a simplified form that has entries of
+    # its own: 841 of them did not (一塊兒 -> 一块儿), and the card then showed
+    # nothing for a word whose shorter form it knew. Drop those.
+    dropped = 0
+    for s in shards:
+        for k in [k for k, v in s["w"].items() if isinstance(v, str)]:
+            target = shards[shard_of(s["w"][k])]["w"].get(s["w"][k])
+            if not isinstance(target, list):
+                del s["w"][k]
+                dropped += 1
+    print(f"dropped {dropped} traditional pointers with no target")
     os.makedirs(out_dir, exist_ok=True)
     total = 0
     for i, s in enumerate(shards):

@@ -76,13 +76,20 @@
 
   function subst(entry, subs) {
     let msg = entry.message;
+    // A single value is one substitution, not a list of its characters.
+    if (subs != null && !Array.isArray(subs)) subs = [subs];
+    // "$$" is a literal dollar sign in the messages format: set aside first,
+    // so neither a placeholder nor a substituted value is affected.
+    msg = msg.replace(/\$\$/g, "\u0000");
     const ph = entry.placeholders || {};
     for (const name of Object.keys(ph)) {
       const idx = parseInt(String(ph[name].content || "").slice(1), 10);
       const val = subs && subs[idx - 1] != null ? String(subs[idx - 1]) : "";
-      msg = msg.replace(new RegExp("\\$" + name + "\\$", "gi"), val);
+      // A function, so a "$" in the value (a title, a price) is not read as
+      // a replacement pattern.
+      msg = msg.replace(new RegExp("\\$" + name + "\\$", "gi"), () => val);
     }
-    return msg;
+    return msg.replace(/\u0000/g, "$");
   }
 
   function get(key, subs) {
