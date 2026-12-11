@@ -88,6 +88,14 @@
            document.querySelector("video");
   }
 
+  // Caption text without ruby readings (<rt>, <rp>): 東京 over とうきょう
+  // reads 東京, not 東京とうきょう.
+  function textNoRuby(el) {
+    if (!el.querySelector || !el.querySelector("rt, rp")) return el.textContent || "";
+    const c = el.cloneNode(true);
+    c.querySelectorAll("rt, rp").forEach((n) => n.remove());
+    return c.textContent || "";
+  }
   // Read the currently displayed native caption text (fallback path).
   // Read ONLY .ytp-caption-segment (the combined node would duplicate text),
   // scoped to the ACTIVE player so a hidden preloaded player can't leak text.
@@ -98,7 +106,7 @@
     if (!segs.length) return "";
     let parts = [];
     segs.forEach((s) => {
-      const t = s.textContent.trim();
+      const t = textNoRuby(s).trim();
       if (t) parts.push(t);
     });
     return parts.join(" ").replace(/\s+/g, " ").trim();

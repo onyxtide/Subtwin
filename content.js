@@ -332,21 +332,12 @@
     return settings.targetLang;
   }
   function transLang() { return cueTransLang || effTransLang(trackLang()); }
+  // "Is this the same language?" for the learning-language question: the two
+  // Chinese scripts count as Chinese, and alias codes (iw/he, in/id, no/nb,
+  // fil/tl, zh-Hant-TW style tags) match. One rule, shared with the site
+  // adapters: sites/common/subtext.js.
   function sameLangCode(a, b) {
-    const norm = (c) => {
-      c = String(c || "").toLowerCase().replace(/_/g, "-");
-      if (/^zh-(cn|sg|my|hans)/.test(c)) return "zh-hans";
-      if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-hant";
-      if (c === "in") return "id";
-      if (c === "iw") return "he";
-      return c;
-    };
-    const x = norm(a), y = norm(b);
-    if (!x || !y) return false;
-    if (x === y) return true;
-    // zh-hans vs zh-hant are different scripts, but both are Chinese for the
-    // question "is this the language being learned".
-    return x.split("-")[0] === y.split("-")[0];
+    return globalThis.__dsSubText.isLangOf(a, b);
   }
   // Read-aloud speaks the line in the chosen language: the learning language
   // (default) or the reader's own. When that line is the ORIGINAL subtitle

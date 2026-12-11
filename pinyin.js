@@ -49,25 +49,28 @@
       ? word.toLowerCase() : word;
   }
 
+  // Changes to the lists go to the extension's worker, which applies them
+  // one after another: read, change and write from here raced the Word
+  // Thesaurus page (and two quick clicks raced each other), and one of them
+  // was lost. The sets here update at once, so the line repaints right away.
+  function vocabOps(ops) {
+    try {
+      chrome.runtime.sendMessage({ type: "vocabEdit", ops }, () => { void chrome.runtime.lastError; });
+    } catch (_e) { /* extension reloaded: the page will be reloaded too */ }
+  }
+  function listOp(list, word, on, meta) {
+    if (!on) return { list, word, entry: null };
+    return { list, word, merge: true, entry: Object.assign({}, meta || {}),
+      pyFallback: (meta && meta.py) ? "" : readingOf(word, meta && meta.l) };
+  }
   function setKnown(word, isKnown, meta) {
     if (!word) return;
     word = keyOf(word);
     if (isKnown) known.add(word); else known.delete(word);
-    if (isKnown && study.has(word)) setStudy(word, false);
-    try {
-      chrome.storage.local.set({ knownWords: Array.from(known) });
-      chrome.storage.local.get({ knownInfo: {} }, (got) => {
-        const info = (got && got.knownInfo) || {};
-        if (isKnown) {
-          const prev = info[word] || {};
-          info[word] = Object.assign({ t: Date.now() }, prev, meta || {},
-            { py: (meta && meta.py) || prev.py || readingOf(word, (meta && meta.l) || prev.l) });
-        } else {
-          delete info[word];
-        }
-        chrome.storage.local.set({ knownInfo: info });
-      });
-    } catch (_e) { /* ignore */ }
+    const ops = [listOp("known", word, isKnown, meta)];
+    // A word is in one list at a time.
+    if (isKnown && study.has(word)) { study.delete(word); ops.push(listOp("study", word, false)); }
+    vocabOps(ops);
   }
 
   // A word is in one list at a time: starring a known word moves it to
@@ -76,20 +79,9 @@
     if (!word) return;
     word = keyOf(word);
     if (on) study.add(word); else study.delete(word);
-    try {
-      chrome.storage.local.get({ studyInfo: {} }, (got) => {
-        const info = (got && got.studyInfo) || {};
-        if (on) {
-          const prev = info[word] || {};
-          info[word] = Object.assign({ t: Date.now() }, prev, meta || {},
-            { py: (meta && meta.py) || prev.py || readingOf(word, (meta && meta.l) || prev.l) });
-        } else {
-          delete info[word];
-        }
-        chrome.storage.local.set({ studyInfo: info });
-      });
-    } catch (_e) { /* ignore */ }
-    if (on && known.has(word)) setKnown(word, false);
+    const ops = [listOp("study", word, on, meta)];
+    if (on && known.has(word)) { known.delete(word); ops.push(listOp("known", word, false)); }
+    vocabOps(ops);
   }
 
   function readingOf(word, lang) {

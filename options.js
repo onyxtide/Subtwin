@@ -3713,7 +3713,10 @@ function wtKey(w) {
 function wtLoad() {
   return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {}, studyInfo: {} }, (got) => {
     got = got || {};
-    res({ words: got.knownWords || [], info: got.knownInfo || {}, study: got.studyInfo || {} });
+    const d = { words: got.knownWords || [], info: got.knownInfo || {}, study: got.studyInfo || {} };
+    // What was read, to send back only what this page changed (wtSave).
+    Object.defineProperty(d, "orig", { value: JSON.parse(JSON.stringify(d)), enumerable: false, configurable: true });
+    res(d);
   }));
 }
 function wtRows(d, list) {
@@ -3730,8 +3733,33 @@ function wtLangName(code) {
   const e = L && (L.get(code) || L.all().find((x) => wtBase(x.code) === wtBase(code)));
   return e ? e.native : code;
 }
-function wtSave(d) {
-  chrome.storage.local.set({ knownWords: d.words, knownInfo: d.info, studyInfo: d.study });
+// Only the words this page changed go out, as edits the extension's worker
+// applies in turn (background.js vocabEdit). Writing back the whole lists from
+// the snapshot read a moment earlier undid a word marked in the player, or a
+// meaning filled in by the other loop, in between.
+function wtDiff(d) {
+  const ops = [];
+  const o = d.orig || { words: [], info: {}, study: {} };
+  const own = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const knownNow = new Set(d.words), knownWas = new Set(o.words);
+  for (const w of knownWas) if (!knownNow.has(w)) ops.push({ list: "known", word: w, entry: null });
+  for (const w of knownNow) {
+    const e = own(d.info, w) ? d.info[w] : {};
+    if (!knownWas.has(w) || !same(e, own(o.info, w) ? o.info[w] : {})) ops.push({ list: "known", word: w, entry: e });
+  }
+  for (const w of Object.keys(o.study)) if (!own(d.study, w)) ops.push({ list: "study", word: w, entry: null });
+  for (const w of Object.keys(d.study)) {
+    if (!own(o.study, w) || !same(d.study[w], o.study[w])) ops.push({ list: "study", word: w, entry: d.study[w] || {} });
+  }
+  return ops;
+}
+function wtSave(d, extra) {
+  const ops = wtDiff(d);
+  if (!ops.length && !extra) return Promise.resolve();
+  // The next save from this snapshot sends only what changes after this one.
+  Object.defineProperty(d, "orig", { value: JSON.parse(JSON.stringify(d)), enumerable: false, configurable: true });
+  return sendToBackground(Object.assign({ type: "vocabEdit", ops }, extra || {}));
 }
 async function wtRemove(list, word) {
   const d = await wtLoad();
@@ -4068,19 +4096,10 @@ function initKnownList() {
   // Removing for real, after the undo window. Cards go too once a word is on
   // neither list.
   const purge = async (items) => {
-    const d = await wtLoad();
-    for (const { list: l, w } of items) {
-      if (l === "study") delete d.study[w];
-      else { delete d.info[w]; d.words = d.words.filter((x) => x !== w); }
-    }
-    wtSave(d);
-    const cards = await wcardLoad();
-    let changed = false;
-    for (const k of Object.keys(cards)) {
-      const w = cards[k] && cards[k].w;
-      if (w && !d.words.includes(w) && !d.study[w]) { delete cards[k]; changed = true; }
-    }
-    if (changed) chrome.storage.local.set({ wordCards: cards });
+    // One edit for the batch; the worker also forgets the cards of words that
+    // end up on neither list.
+    await sendToBackground({ type: "vocabEdit", cardsDropOrphans: true,
+      ops: items.map(({ list: l, w }) => ({ list: l === "study" ? "study" : "known", word: w, entry: null })) });
   };
   const schedule = (items) => {
     const until = Date.now() + UNDO_MS;

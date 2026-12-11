@@ -155,26 +155,13 @@
   // learning language. With no learning language set, the old single target.
   function forLangFor(trackL) {
     const learn = cfg && cfg.learnLang;
-    if (learn && trackL && !isSameLang(trackL, learn)) return learn;
-    return cfg.targetLang;
+    if (learn && trackL && !window.__dsSubText.isLangOf(trackL, learn)) return learn;
+    return cfg && cfg.targetLang;
   }
-  function isSameLang(track, target) {
-    const norm = (c) => {
-      c = String(c || "").toLowerCase();
-      if (c === "zh-cn" || c === "zh-sg" || c === "zh-my" || c === "zh-hans") return "zh-hans";
-      if (c === "zh-tw" || c === "zh-hk" || c === "zh-mo" || c === "zh-hant") return "zh-hant";
-      if (c === "in") return "id";   // YouTube still serves legacy ISO codes
-      if (c === "iw") return "he";   // on some tracks
-      return c;
-    };
-    const a = norm(track), b = norm(target);
-    if (!a || !b) return false;
-    if (a === b) return true;
-    const ab = a.split("-")[0], bb = b.split("-")[0];
-    if (ab !== bb) return false;
-    if (ab === "zh") return false;   // differing zh forms: let tlang convert
-    return true;
-  }
+  // The language rules: sites/common/subtext.js (loaded first), shared
+  // with the other sites (aliases iw/he, in/id, no/nb, fil/tl, underscores
+  // and zh-Hans-CN style tags included).
+  const isSameLang = window.__dsSubText.isSameLang;
 
   // Parse the "v" param off a captured timedtext URL when present; otherwise
   // fall back to the current location video id.
@@ -204,26 +191,44 @@
   function parseJson3(json) {
     const cues = [];
     if (!json || !Array.isArray(json.events)) return cues;
+    const pens = Array.isArray(json.pens) ? json.pens : [];
+    // Ruby: a pen with rb 2..5 draws the reading (or its parentheses) over
+    // or beside the base text. Only the base is the line: 東京 over とうきょう
+    // reads 東京.
+    const isRubyReading = (s) => {
+      const p = typeof s.pPenId === "number" ? pens[s.pPenId] : null;
+      const rb = p && +p.rb;
+      return rb >= 2 && rb <= 5;
+    };
     for (const ev of json.events) {
       if (!ev || !Array.isArray(ev.segs)) continue;
       let text = "";
       let off = 0;
+      // Word timings mark an auto-generated (speech recognition) event.
+      let asr = false;
       for (const s of ev.segs) {
         if (s && typeof s.utf8 === "string") {
+          if (isRubyReading(s)) continue;
+          if (typeof s.tOffsetMs === "number") asr = true;
           text += s.utf8;
           // Track the last NON-BLANK word's offset. ASR tracks carry per-word
           // tOffsetMs; blank segs ("\n") may carry one too and would inflate it.
           if (s.utf8.trim() && typeof s.tOffsetMs === "number") off = s.tOffsetMs;
         }
       }
-      text = text.replace(/\s+/g, " ").trim();
+      // Human tracks: a ">>" only counts when it opens a (wrapped) line; in
+      // the middle of one it is text ("cin >> x").
+      if (!asr) text = text.split("\n").map((l) => l.replace(/^\s*>{2,}\s*/, "")).join("\n");
+      // A wrapped line joins with a space, except between characters of
+      // scripts written without spaces (Chinese, Japanese, Thai, Khmer...).
+      text = window.__dsSubText.cleanLine(text);
       // Auto-generated tracks carry the broadcast captioning convention for a
       // change of speaker: ">>", and ">>>" for a change of topic. It means
       // nothing to someone reading subtitles under a video, and it does not
       // stay put: it goes to the translator as text and comes back sitting in
       // front of the Chinese line too. Strip it where cue text is born, so the
       // overlay, the translation and the exported SRT all agree.
-      text = text.replace(/(^|\s)>{2,}\s*/g, "$1").trim();
+      if (asr) text = text.replace(/(^|\s)>{2,}\s*/g, "$1").trim();
       if (!text) continue;          // skip style/window/blank events
       const start = typeof ev.tStartMs === "number" ? ev.tStartMs : 0;
       const dur = typeof ev.dDurationMs === "number" ? ev.dDurationMs : 0;
@@ -646,7 +651,7 @@
       // audioTrackId looks like "en-US.4" / "ar.10": language prefix + suffix.
       const origLang = a && typeof a.audioTrackId === "string" ? a.audioTrackId.split(".")[0] : "";
       if (!origLang) return;
-      const base = (s) => String(s || "").toLowerCase().split("-")[0];
+      const base = window.__dsSubText.langBase;
       let curLang = "";
       try { curLang = new URL(srcUrl, location.href).searchParams.get("lang") || ""; } catch (_e) { /* ignore */ }
       if (!curLang || base(curLang) === base(origLang)) return;  // already the original's language
@@ -791,11 +796,19 @@
       const v = videoIdFromLocation();
       if (v && v !== currentVideoId) {
         currentVideoId = v;
-        sourceUrl = "";
-        sourceVid = "";
-        sourceKey = "";
+        // The new video's track can be on the wire BEFORE its address shows
+        // up here (timedtext first, yt-navigate-finish later): that capture
+        // already belongs to v, so it stays and produces now. Wiping it left
+        // the new video blank until the six-second watchdog.
+        const early = !!sourceUrl && sourceVid === v;
+        if (!early) {
+          sourceUrl = "";
+          sourceVid = "";
+          sourceKey = "";
+        }
         producedForUrl = "";
         clearNocuesTimer();
+        if (early && cfg) setTimeout(() => produceCues(false), 0);
         // The latch itself is keyed by track, so the next video gets its own
         // second chance without resetting anything; this just stops a pending
         // timer from waking up for a video nobody is watching.
@@ -996,7 +1009,9 @@
       duckRampTimer = 0;
       let cur;
       try { cur = p.getVolume(); } catch (_e) { return; }
-      if (cur !== duckLastWrote && cur !== from) return;   // user grabbed it
+      // Stop if the user grabbed it. Their starting value only counts before our first
+      // step: after it, a slider dragged back to exactly that value is theirs.
+      if (cur !== duckLastWrote && (step > 0 || cur !== from)) return;
       step++;
       const v = step >= DUCK_RAMP_STEPS ? target
         : Math.round(from + (target - from) * step / DUCK_RAMP_STEPS);
@@ -1062,6 +1077,12 @@
       if (p.getVolume() === duckLastWrote) {
         duckRestoreTo = giveBack;
         duckRampTo(p, giveBack, () => { duckLastWrote = -1; duckRestoreTo = -1; });
+      } else {
+        // The user moved the volume mid-ramp: theirs now. Stop the ramp,
+        // which would otherwise keep walking it down to the duck depth
+        // with nothing left to give it back.
+        duckRampClear();
+        duckLastWrote = -1; duckRestoreTo = -1;
       }
       duckSavedVol = -1; duckSetVol = -1;
     }
@@ -1200,6 +1221,7 @@
         // parsed both tracks for a listener that was gone (D156).
         cfg = null;
         try { clearTlangRetry(); } catch (_e) { /* not armed */ }
+        try { duck(false); } catch (_e) { /* give the volume back */ }
         return;
       }
       if (d.type === "config") {
