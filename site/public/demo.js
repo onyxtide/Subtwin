@@ -3,12 +3,11 @@
   var DATA = {
     zh: {
       // [text, pinyin or "" when the word is already known]
-      words: [["这个", ""], ["电影", "diànyǐng"], ["很", ""], ["好看", "hǎokàn"], ["，", ""], ["我们", ""], ["再", ""], ["看", ""], ["一遍", "yí biàn"], ["吧", ""], ["。", ""]],
-      tr: "This movie is really good, let's watch it again.",
+      words: [["这个", ""], ["电影", "diànyǐng"], ["很", ""], ["好看", "hǎokàn"], ["。", ""]],
+      tr: "This movie is really good.",
       cards: {
         "电影": ["diàn yǐng", "movie; film", "电 diàn · electricity  +  影 yǐng · image"],
-        "好看": ["hǎo kàn", "good-looking; good to watch", "好 hǎo · good  +  看 kàn · to look"],
-        "一遍": ["yí biàn", "once through; one more time", "一 yī · one  +  遍 biàn · a time, a pass"]
+        "好看": ["hǎo kàn", "good-looking; good to watch", "好 hǎo · good  +  看 kàn · to look"]
       },
       first: "电影"
     },
@@ -21,6 +20,52 @@
         "vez": ["VEZ", "time, occasion", "otra vez · again"]
       },
       first: "película"
+    },
+    ja: {
+      words: [["この", ""], ["映画", "eiga"], ["、", ""], ["本当に", "hontō ni"], ["いいね。", ""]],
+      tr: "This movie is really good.",
+      cards: {
+        "映画": ["eiga · えいが", "movie; film", "映 ei · to reflect  +  画 ga · picture"],
+        "本当に": ["hontō ni · ほんとうに", "really, truly", "本当 hontō · truth  +  に ni"]
+      },
+      first: "映画"
+    },
+    ko: {
+      words: [["이", ""], [" ", ""], ["영화", "yeonghwa"], [" ", ""], ["정말", "jeongmal"], [" ", ""], ["재밌다", "jaemitda"], [".", ""]],
+      tr: "This movie is really fun.",
+      cards: {
+        "영화": ["yeonghwa", "movie; film", "Sino-Korean word, 映畫"],
+        "정말": ["jeongmal", "really, truly", "adverb"],
+        "재밌다": ["jaemitda", "is fun, is interesting", "short for 재미있다"]
+      },
+      first: "영화"
+    },
+    ru: {
+      words: [["Этот", ""], [" ", ""], ["фильм", "film"], [" ", ""], ["очень", ""], [" ", ""], ["хороший", "khoroshiy"], [".", ""]],
+      tr: "This movie is really good.",
+      cards: {
+        "фильм": ["film", "movie; film", "masculine noun"],
+        "хороший": ["khoroshiy", "good", "adjective, masculine"]
+      },
+      first: "хороший"
+    },
+    hi: {
+      words: [["यह", ""], [" ", ""], ["फ़िल्म", "film"], [" ", ""], ["बहुत", ""], [" ", ""], ["अच्छी", "acchī"], [" है।", ""]],
+      tr: "This movie is really good.",
+      cards: {
+        "फ़िल्म": ["film", "movie; film", "feminine noun"],
+        "अच्छी": ["acchī", "good", "अच्छा acchā · feminine form"]
+      },
+      first: "अच्छी"
+    },
+    el: {
+      words: [["Αυτή", ""], [" η ", ""], ["ταινία", "tainia"], [" είναι ", ""], ["πολύ", ""], [" ", ""], ["καλή", "kali"], [".", ""]],
+      tr: "This movie is really good.",
+      cards: {
+        "ταινία": ["tainia", "movie; film", "feminine noun · η ταινία"],
+        "καλή": ["kali", "good", "καλός · feminine form"]
+      },
+      first: "ταινία"
     }
   };
 
@@ -45,28 +90,35 @@
     var d = DATA[lang];
     subs.innerHTML = "";
     var line1 = document.createElement("div");
-    line1.className = "line orig" + (lang === "zh" ? " zh" : "");
+    var hasReading = d.words.some(function (w) { return !!w[1]; });
+    line1.className = "line orig" + (hasReading ? " zh" : "");
     d.words.forEach(function (w) {
-      var hasCard = !!d.cards[w[0]];
-      var el;
-      if (w[1]) {
-        el = document.createElement("ruby");
-        el.appendChild(document.createTextNode(w[0]));
-        var rt = document.createElement("rt");
-        rt.textContent = w[1];
-        el.appendChild(rt);
-      } else {
-        el = document.createElement("span");
-        el.textContent = w[0];
-      }
-      if (hasCard) {
-        el.className = "w";
+      // Whitespace stays plain text so the browser keeps the space.
+      var parts = w[0].match(/^(\s*)([\s\S]*?)(\s*)$/);
+      if (parts[1]) line1.appendChild(document.createTextNode(parts[1]));
+      if (!parts[2]) return;
+      var text = parts[2];
+      // Every token is a column (reading over word) so all words share one baseline.
+      var el = document.createElement("span");
+      el.className = "tok";
+      var rt = document.createElement("span");
+      rt.className = "rd";
+      rt.textContent = w[1] || "\u00a0";
+      if (!w[1]) rt.setAttribute("aria-hidden", "true");
+      var base = document.createElement("span");
+      base.className = "b";
+      base.textContent = text;
+      el.appendChild(rt);
+      el.appendChild(base);
+      if (d.cards[w[0]]) {
+        el.className += " w";
         el.tabIndex = 0;
         el.addEventListener("mouseenter", function () { showCard(lang, w[0], el); });
         el.addEventListener("focus", function () { showCard(lang, w[0], el); });
         el.addEventListener("click", function () { showCard(lang, w[0], el); });
       }
       line1.appendChild(el);
+      if (parts[3]) line1.appendChild(document.createTextNode(parts[3]));
     });
     var line2 = document.createElement("div");
     line2.className = "line tr";

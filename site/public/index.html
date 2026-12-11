@@ -44,6 +44,7 @@
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Chrome, Microsoft Edge, Chromium-based browsers",
+      "softwareVersion": "1.5",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "image": "https://subtwin.stream/og.png",
@@ -56,7 +57,8 @@
         { "@type": "Question", "name": "Is Subtwin free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin is completely free, with no paid tier, no ads and no account. The built-in translation engines need no API key." } },
         { "@type": "Question", "name": "Which streaming sites does Subtwin work on?", "acceptedAnswer": { "@type": "Answer", "text": "Netflix, YouTube and Crunchyroll, in Chrome, Microsoft Edge and other Chromium-based browsers. You can also load your own SRT or VTT subtitle file." } },
         { "@type": "Question", "name": "Can I learn Chinese with Netflix using Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin shows the Chinese line with pinyin above the words you have not learned yet, your own language underneath, and a word card with reading, meaning and character parts when you hover a word." } },
-        { "@type": "Question", "name": "Do I need my own AI or API key?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free engines work without a key. If you prefer, you can add your own translation and voice providers, such as DeepSeek, Gemini, DeepL or ElevenLabs, and switch between them at any time." } },
+        { "@type": "Question", "name": "Which languages can I learn?", "acceptedAnswer": { "@type": "Answer", "text": "Subtitles can be translated into 86 languages. Readings over words work offline for Chinese, Japanese kana, Korean, Russian, Ukrainian, Greek, Hindi, Bengali, Tamil, Georgian, Armenian and Amharic, and through a free dictionary for Arabic, Hebrew, Thai and Japanese kanji." } },
+        { "@type": "Question", "name": "Do I need my own AI or API key?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free translation engines work without a key. If you prefer, you can add your own translation and voice providers, such as DeepSeek, Gemini, DeepL, ElevenLabs, Speechify or Fish Audio, and switch between them at any time." } },
         { "@type": "Question", "name": "How do I install Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Subtwin is in early access and not on the Chrome Web Store yet. Download it from the GitHub repository and load it as an unpacked extension in Chrome or Edge." } }
       ]
     }
@@ -86,7 +88,7 @@
 <section class="hero">
   <div class="hero-text">
     <h1><span class="nw">Watch what you love.</span><br><span class="u-coral">Learn</span> the <span class="u-teal">language</span> while you do.</h1>
-    <p class="lede">Subtwin adds dual subtitles to <strong>Netflix</strong>, <strong>YouTube</strong> and <strong>Crunchyroll</strong>: the original line and your own language together. Pinyin over the words you do not know yet, word cards on hover, and a voice that reads each line at the speed of the video.</p>
+    <p class="lede">Subtwin adds dual subtitles to <strong>Netflix</strong>, <strong>YouTube</strong> and <strong>Crunchyroll</strong>: the original line and your own language together. Readings over the words you do not know yet, word cards when you hover, and a voice that reads each line at the speed of the video.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/onyxtide/Subtwin" rel="noopener">Get early access</a>
       <a class="textlink" href="#features">or see what it does</a>
@@ -107,8 +109,13 @@
       <div class="speed" title="Playback speed: the voice follows it"><span>0.75×</span></div>
     </div>
     <div class="switch" role="tablist" aria-label="Example language">
-      <button role="tab" aria-selected="true" data-lang="zh">中文 Mandarin</button>
-      <button role="tab" aria-selected="false" data-lang="es">Español</button>
+      <button role="tab" aria-selected="true" data-lang="zh" lang="zh">中文</button>
+      <button role="tab" aria-selected="false" data-lang="ja" lang="ja">日本語</button>
+      <button role="tab" aria-selected="false" data-lang="ko" lang="ko">한국어</button>
+      <button role="tab" aria-selected="false" data-lang="es" lang="es">Español</button>
+      <button role="tab" aria-selected="false" data-lang="ru" lang="ru">Русский</button>
+      <button role="tab" aria-selected="false" data-lang="hi" lang="hi">हिन्दी</button>
+      <button role="tab" aria-selected="false" data-lang="el" lang="el">Ελληνικά</button>
     </div>
   </figure>
 </section>
@@ -126,30 +133,44 @@
     </li>
     <li>
       <span class="n">02</span>
-      <h3>YouTube, Netflix and Crunchyroll</h3>
+      <h3>Netflix, YouTube and Crunchyroll</h3>
       <p>One extension for all three. Drag the subtitles anywhere, resize them, or load your own SRT or VTT file when a show has none in your language.</p>
     </li>
     <li>
       <span class="n">03</span>
-      <h3>Pinyin only where you need it</h3>
-      <p>Reading help sits above the words you have not learned yet, like <ruby>电影<rt>diànyǐng</rt></ruby>, and stays off the ones you know. Click a word to mark it known.</p>
+      <h3>Readings only where you need them</h3>
+      <p>Pinyin for Chinese, romaji for Japanese and Latin letters for Korean, Russian, Hindi, Greek, Arabic and more sit above the words you have not learned yet, like <ruby>电影<rt>diànyǐng</rt></ruby> or <ruby>映画<rt>eiga</rt></ruby>. Click a word to mark it known and its reading goes away.</p>
     </li>
     <li>
       <span class="n">04</span>
-      <h3>Word cards and your own word list</h3>
-      <p>Hover a word for its reading, meaning and character parts. Every word you mark goes into a list you can export to CSV or Anki.</p>
+      <h3>Word Hovering <span class="new">New in 1.5</span></h3>
+      <p>Rest the pointer on a word for its reading, meaning and parts. Hear it said aloud, or keep it silent with one switch, also in the popup. Everything about hovering now has its own settings page.</p>
     </li>
     <li>
       <span class="n">05</span>
-      <h3>Spoken captions</h3>
-      <p>Each line can be read aloud while the video's own sound ducks underneath. Watch at 0.75× and the voice slows down with it.</p>
+      <h3>A voice for words <span class="new">New in 1.5</span></h3>
+      <p>Words can use your browser's voice, the same voice as Spoken Captions, or a separate provider and voice just for words. The Word Thesaurus speaks with that voice too.</p>
     </li>
     <li>
       <span class="n">06</span>
+      <h3>Word Thesaurus</h3>
+      <p>Every word you mark is kept in one place to review, hear again and export to CSV or Anki.</p>
+    </li>
+    <li>
+      <span class="n">07</span>
+      <h3>Spoken Captions</h3>
+      <p>Each line can be read aloud while the video's own sound ducks underneath. Watch at 0.75× and the voice slows down with it.</p>
+    </li>
+    <li>
+      <span class="n">08</span>
       <h3>Your AI, your keys</h3>
-      <p>The free engines need no key at all. If you prefer, plug in your own translation and voice providers, such as DeepSeek, Gemini, DeepL or ElevenLabs, and switch whenever you like.</p>
+      <p>The free translation engines need no key. Or plug in your own: DeepSeek, Gemini, DeepL and more for translation, and ElevenLabs, OpenAI, Google Cloud, Azure, Gemini TTS, Qwen-TTS, Speechify, Fish Audio or Soniox for voices. Switch whenever you like.</p>
     </li>
   </ol>
+  <figure class="shot">
+    <img src="/word-hovering.webp" width="1400" height="975" loading="lazy" alt="Subtwin settings, Word Hovering page: pronunciation over new words only, say each word when hovering, and a separate Fish Audio voice for words">
+    <figcaption>The Word Hovering settings page in Subtwin 1.5. The interface now uses Inter at a larger, easier to read size.</figcaption>
+  </figure>
 </section>
 
 <section id="privacy" class="privacy">
@@ -176,8 +197,12 @@
       <p>Yes. You get the Chinese line with pinyin above the words you have not learned yet, your own language underneath, and a word card with reading, meaning and character parts when you hover a word.</p>
     </details>
     <details>
+      <summary>Which languages can I learn?</summary>
+      <p>Subtitles can be translated into 86 languages. Readings over words work offline for Chinese, Japanese kana, Korean, Russian, Ukrainian, Greek, Hindi, Bengali, Tamil, Georgian, Armenian and Amharic, and through a free dictionary for Arabic, Hebrew, Thai and Japanese kanji.</p>
+    </details>
+    <details>
       <summary>Do I need my own AI or API key?</summary>
-      <p>No. The free engines work without a key. If you prefer, add your own translation and voice providers, such as DeepSeek, Gemini, DeepL or ElevenLabs, and switch between them at any time.</p>
+      <p>No. The free translation engines work without a key. If you prefer, add your own translation and voice providers, such as DeepSeek, Gemini, DeepL, ElevenLabs, Speechify or Fish Audio, and switch between them at any time.</p>
     </details>
     <details>
       <summary>How do I install it?</summary>
