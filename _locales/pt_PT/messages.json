@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Cores dos tons (chinês)"
+  },
+  "toneColorsPinyin": {
+    "message": "No pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin e caracteres"
+  },
+  "presetsLabel": {
+    "message": "Estilos rápidos"
+  },
+  "presetCinema": {
+    "message": "Cinema"
+  },
+  "presetContrast": {
+    "message": "Alto contraste"
+  },
+  "presetWarm": {
+    "message": "Estudo quente"
+  },
+  "presetDefault": {
+    "message": "Predefinido"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

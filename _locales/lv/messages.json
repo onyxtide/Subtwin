@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Toņu krāsas (ķīniešu)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinjiņā"
+  },
+  "toneColorsBoth": {
+    "message": "Pinjiņš un rakstzīmes"
+  },
+  "presetsLabel": {
+    "message": "Ātrie izskati"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Augsts kontrasts"
+  },
+  "presetWarm": {
+    "message": "Silta mācīšanās"
+  },
+  "presetDefault": {
+    "message": "Noklusējums"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Ton renkleri (Çince)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinyin üzerinde"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin ve karakterler"
+  },
+  "presetsLabel": {
+    "message": "Hızlı görünümler"
+  },
+  "presetCinema": {
+    "message": "Sinema"
+  },
+  "presetContrast": {
+    "message": "Yüksek kontrast"
+  },
+  "presetWarm": {
+    "message": "Sıcak çalışma"
+  },
+  "presetDefault": {
+    "message": "Varsayılan"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

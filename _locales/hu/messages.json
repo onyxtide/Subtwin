@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Hangsúlyszínek (kínai)"
+  },
+  "toneColorsPinyin": {
+    "message": "A pinjinen"
+  },
+  "toneColorsBoth": {
+    "message": "Pinjin és írásjegyek"
+  },
+  "presetsLabel": {
+    "message": "Gyors megjelenések"
+  },
+  "presetCinema": {
+    "message": "Mozi"
+  },
+  "presetContrast": {
+    "message": "Nagy kontraszt"
+  },
+  "presetWarm": {
+    "message": "Meleg tanulás"
+  },
+  "presetDefault": {
+    "message": "Alapértelmezett"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

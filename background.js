@@ -3693,8 +3693,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // The word card's dictionary: bundled data only, no network.
     const D = self.YTDS_ZHDICT;
     if (!D) { sendResponse({ ok: false }); return; }
-    D.lookup(msg.word)
-      .then((r) => sendResponse(Object.assign({ ok: true }, r)))
+    // ...plus the word's HSK 3.0 level for the card's badge (bundled too).
+    Promise.all([D.lookup(msg.word), hskLevel(String(msg.word || ""))])
+      .then(([r, hsk]) => sendResponse(Object.assign({ ok: true }, r, hsk ? { hsk } : {})))
       .catch(() => sendResponse({ ok: false }));
     return true;                                            // async reply
   }

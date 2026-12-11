@@ -1185,6 +1185,30 @@
   "pinyinModeOff": {
     "message": "关闭"
   },
+  "toneColorsLabel": {
+    "message": "声调颜色（中文）"
+  },
+  "toneColorsPinyin": {
+    "message": "拼音上色"
+  },
+  "toneColorsBoth": {
+    "message": "拼音和汉字"
+  },
+  "presetsLabel": {
+    "message": "快速样式"
+  },
+  "presetCinema": {
+    "message": "影院"
+  },
+  "presetContrast": {
+    "message": "高对比度"
+  },
+  "presetWarm": {
+    "message": "暖色学习"
+  },
+  "presetDefault": {
+    "message": "默认"
+  },
   "pinyinKnownHint": {
     "message": "把鼠标停在你在学的语言的词上，就能看到它的读音和在你语言里的意思（中文是拼音，日语是罗马音，阿拉伯语、希伯来语、俄语、印地语等是拉丁字母）。认识这个词就点词卡上的「认识」，读音就不再显示；再点一次取消。"
   },

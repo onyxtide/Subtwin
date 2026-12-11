@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Rangi za toni (Kichina)"
+  },
+  "toneColorsPinyin": {
+    "message": "Kwenye pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin na herufi"
+  },
+  "presetsLabel": {
+    "message": "Mionekano ya haraka"
+  },
+  "presetCinema": {
+    "message": "Sinema"
+  },
+  "presetContrast": {
+    "message": "Utofautishaji wa juu"
+  },
+  "presetWarm": {
+    "message": "Masomo ya joto"
+  },
+  "presetDefault": {
+    "message": "Chaguo-msingi"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

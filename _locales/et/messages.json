@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Toonide värvid (hiina)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinyinil"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin ja märgid"
+  },
+  "presetsLabel": {
+    "message": "Kiirvälimused"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Kõrge kontrast"
+  },
+  "presetWarm": {
+    "message": "Soe õpe"
+  },
+  "presetDefault": {
+    "message": "Vaikimisi"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Boje tonova (kineski)"
+  },
+  "toneColorsPinyin": {
+    "message": "Na pinyinu"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin i znakovi"
+  },
+  "presetsLabel": {
+    "message": "Brzi izgledi"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Visoki kontrast"
+  },
+  "presetWarm": {
+    "message": "Toplo učenje"
+  },
+  "presetDefault": {
+    "message": "Zadano"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Tonfärger (kinesiska)"
+  },
+  "toneColorsPinyin": {
+    "message": "På pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin och tecken"
+  },
+  "presetsLabel": {
+    "message": "Snabba utseenden"
+  },
+  "presetCinema": {
+    "message": "Bio"
+  },
+  "presetContrast": {
+    "message": "Hög kontrast"
+  },
+  "presetWarm": {
+    "message": "Varm studie"
+  },
+  "presetDefault": {
+    "message": "Standard"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

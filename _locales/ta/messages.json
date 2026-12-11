@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "தொனி நிறங்கள் (சீனம்)"
+  },
+  "toneColorsPinyin": {
+    "message": "பின்யினில்"
+  },
+  "toneColorsBoth": {
+    "message": "பின்யின் மற்றும் எழுத்துகள்"
+  },
+  "presetsLabel": {
+    "message": "விரைவு தோற்றங்கள்"
+  },
+  "presetCinema": {
+    "message": "சினிமா"
+  },
+  "presetContrast": {
+    "message": "அதிக மாறுபாடு"
+  },
+  "presetWarm": {
+    "message": "இதமான படிப்பு"
+  },
+  "presetDefault": {
+    "message": "இயல்புநிலை"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

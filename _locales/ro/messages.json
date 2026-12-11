@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Culorile tonurilor (chineză)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pe pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin și caractere"
+  },
+  "presetsLabel": {
+    "message": "Stiluri rapide"
+  },
+  "presetCinema": {
+    "message": "Cinema"
+  },
+  "presetContrast": {
+    "message": "Contrast ridicat"
+  },
+  "presetWarm": {
+    "message": "Studiu cald"
+  },
+  "presetDefault": {
+    "message": "Implicit"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Tonų spalvos (kinų)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinyine"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyinas ir rašmenys"
+  },
+  "presetsLabel": {
+    "message": "Greitos išvaizdos"
+  },
+  "presetCinema": {
+    "message": "Kinas"
+  },
+  "presetContrast": {
+    "message": "Didelis kontrastas"
+  },
+  "presetWarm": {
+    "message": "Šiltas mokymasis"
+  },
+  "presetDefault": {
+    "message": "Numatytasis"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

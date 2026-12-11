@@ -2608,6 +2608,11 @@ function initReadaloud() {
     chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });
     pm.addEventListener("change", () => { chrome.storage.sync.set({ pinyinMode: pm.value }); });
   }
+  const tc = $("toneColors");
+  if (tc) {
+    chrome.storage.sync.get({ toneColors: "off" }, (got) => { tc.value = (got && got.toneColors) || "off"; });
+    tc.addEventListener("change", () => { chrome.storage.sync.set({ toneColors: tc.value }); });
+  }
   const kc = $("knownCount");
   const paintKnown = () => chrome.storage.local.get({ knownWords: [] }, (got) => {
     const n = ((got && got.knownWords) || []).length;

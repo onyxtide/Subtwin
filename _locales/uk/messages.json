@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Кольори тонів (китайська)"
+  },
+  "toneColorsPinyin": {
+    "message": "На піньїні"
+  },
+  "toneColorsBoth": {
+    "message": "Піньїнь та ієрогліфи"
+  },
+  "presetsLabel": {
+    "message": "Швидкі стилі"
+  },
+  "presetCinema": {
+    "message": "Кіно"
+  },
+  "presetContrast": {
+    "message": "Висока контрастність"
+  },
+  "presetWarm": {
+    "message": "Тепле навчання"
+  },
+  "presetDefault": {
+    "message": "За замовчуванням"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

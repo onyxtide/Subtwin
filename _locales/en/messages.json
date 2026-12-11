@@ -1189,6 +1189,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Tone colours (Chinese)"
+  },
+  "toneColorsPinyin": {
+    "message": "On the pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin and characters"
+  },
+  "presetsLabel": {
+    "message": "Quick looks"
+  },
+  "presetCinema": {
+    "message": "Cinema"
+  },
+  "presetContrast": {
+    "message": "High contrast"
+  },
+  "presetWarm": {
+    "message": "Warm study"
+  },
+  "presetDefault": {
+    "message": "Default"
+  },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
   },

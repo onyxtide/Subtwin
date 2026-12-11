@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Цвета тонов (китайский)"
+  },
+  "toneColorsPinyin": {
+    "message": "На пиньине"
+  },
+  "toneColorsBoth": {
+    "message": "Пиньинь и иероглифы"
+  },
+  "presetsLabel": {
+    "message": "Быстрые стили"
+  },
+  "presetCinema": {
+    "message": "Кино"
+  },
+  "presetContrast": {
+    "message": "Высокий контраст"
+  },
+  "presetWarm": {
+    "message": "Тёплая учёба"
+  },
+  "presetDefault": {
+    "message": "По умолчанию"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },
