@@ -1354,7 +1354,7 @@
     "message": "Prononciation au-dessus des mots"
   },
   "pinyinKnownHint": {
-    "message": "Survolez un mot de la langue que vous apprenez pour voir sa prononciation et son sens dans votre langue (pinyin pour le chinois, romaji pour le japonais, lettres latines pour l'arabe, l'hébreu, le russe, l'hindi et les autres). Un clic le marque comme connu : sa lecture disparaît. Un autre clic annule."
+    "message": "Survolez un mot de la langue que vous apprenez pour voir sa prononciation et son sens dans votre langue (pinyin pour le chinois, romaji pour le japonais, lettres latines pour l'arabe, l'hébreu, le russe, l'hindi et les autres). Appuyez sur « Connu » sur la fiche quand vous le connaissez : sa lecture disparaît. Appuyez à nouveau pour annuler."
   },
   "hoverSpeakLabel": {
     "message": "Prononcer le mot au survol"
@@ -1420,13 +1420,13 @@
     "message": "Anki : Fichier, Importer, choisir le .txt. Recto : le mot. Verso : toute la fiche (lecture, sens, caractères et leurs parties, racines, un exemple)."
   },
   "wtKnownHint": {
-    "message": "Les mots cliqués dans les sous-titres (ou marqués sur la fiche). Leur lecture ne s'affiche plus au-dessus."
+    "message": "Les mots marqués « Connu » sur la fiche. Leur lecture ne s'affiche plus au-dessus."
   },
   "wtStudyHint": {
     "message": "Les mots marqués d'une étoile sur la fiche. Ils sont soulignés dans les sous-titres jusqu'à ce que vous les marquiez comme connus."
   },
   "wtEmptyKnown": {
-    "message": "Aucun mot connu pour l'instant. Cliquez sur un mot des sous-titres ou ajoutez-en ci-dessus."
+    "message": "Aucun mot connu pour l'instant. Survolez un mot des sous-titres et appuyez sur « Connu », ou ajoutez-en ci-dessus."
   },
   "wtEmptyStudy": {
     "message": "Rien à étudier pour l'instant. Survolez un mot des sous-titres et appuyez sur l'étoile de sa fiche."

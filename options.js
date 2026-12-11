@@ -4126,7 +4126,7 @@ function initKnownList() {
     });
     if (hint) hint.textContent = wtList === "study"
       ? t("wtStudyHint", "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.")
-      : t("wtKnownHint", "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.");
+      : t("wtKnownHint", "Words you marked with Known on the word card. Their reading is no longer shown over them.");
     const q = String((filter && filter.value) || "").trim().toLowerCase();
     list.textContent = "";
     list.classList.toggle("wt-selecting", selecting);
@@ -4206,7 +4206,7 @@ function initKnownList() {
       li.className = "kw-empty";
       li.textContent = wtList === "study"
         ? t("wtEmptyStudy", "Nothing to study yet. Hover a word in the subtitles and press the star on its card.")
-        : t("wtEmptyKnown", "No known words yet. Click a word in the subtitles, or add some above.");
+        : t("wtEmptyKnown", "No known words yet. Hover a word in the subtitles and press Known, or add some above.");
       list.appendChild(li);
     }
     lastVisible = visible;
