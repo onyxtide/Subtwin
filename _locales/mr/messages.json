@@ -1440,5 +1440,32 @@
   },
   "aboutPrivacyLink": {
     "message": "गोपनीयता धोरण"
+  },
+  "pairsLabel": {
+    "message": "भाषा जोड्या"
+  },
+  "pairSave": {
+    "message": "ही जोडी जतन करा"
+  },
+  "pairRemove": {
+    "message": "जोडी काढा"
+  },
+  "pairAutoLabel": {
+    "message": "व्हिडिओच्या भाषेनुसार जोडी निवडा"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "$PAIR$ वर बदलले",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

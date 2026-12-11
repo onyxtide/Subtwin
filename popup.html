@@ -71,6 +71,21 @@
         <label for="learnLang" data-i18n="learnLangShort">我在学</label>
         <select id="learnLang"></select>
       </div>
+      <div class="row">
+        <label for="targetLang" data-i18n="targetLang">译文语言</label>
+        <!-- Filled from languages.js at boot: only the languages this user
+             keeps, plus a last entry that opens the manager. The full list is
+             fifty long and an <option> cannot hold a remove button, so the
+             adding and removing lives on the settings page. -->
+        <select id="targetLang"></select>
+      </div>
+
+      <!-- Saved language pairs (learning + my language): one click switches
+           both. Shown once a learning language is set or a pair is saved. -->
+      <div class="row" id="pairRow" hidden>
+        <label id="pairsLabel" data-i18n="pairsLabel">Language pairs</label>
+        <div class="pairs" id="pairs" role="group" aria-labelledby="pairsLabel"></div>
+      </div>
       <!-- A hovered word of the learning language is said out loud. -->
       <div class="row" id="hoverSpeakRow" hidden>
         <label for="hoverSpeak" data-i18n="hoverSpeakLabel">Say words on hover</label>
@@ -81,14 +96,6 @@
         </select>
       </div>
 
-      <div class="row">
-        <label for="targetLang" data-i18n="targetLang">译文语言</label>
-        <!-- Filled from languages.js at boot: only the languages this user
-             keeps, plus a last entry that opens the manager. The full list is
-             fifty long and an <option> cannot hold a remove button, so the
-             adding and removing lives on the settings page. -->
-        <select id="targetLang"></select>
-      </div>
 
       <div class="row">
         <label class="with-info">

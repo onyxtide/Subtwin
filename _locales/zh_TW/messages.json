@@ -1609,5 +1609,32 @@
   },
   "aboutPrivacyLink": {
     "message": "隱私權政策"
+  },
+  "pairsLabel": {
+    "message": "語言組合"
+  },
+  "pairSave": {
+    "message": "儲存此組合"
+  },
+  "pairRemove": {
+    "message": "刪除組合"
+  },
+  "pairAutoLabel": {
+    "message": "依影片語言自動選擇組合"
+  },
+  "pairsHint": {
+    "message": "把每個在學的語言和你的語言儲存成組合，例如說俄語的人學阿拉伯語和中文。在彈出視窗或播放器選單裡點一下就同時切換兩者。勾選後，用已儲存學習語言說話的影片會自動選擇對應組合。"
+  },
+  "pairsEmpty": {
+    "message": "先在上面選擇在學的語言，再儲存組合。"
+  },
+  "pairSwitched": {
+    "message": "已切換到 $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

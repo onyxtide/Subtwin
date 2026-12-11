@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "プライバシーポリシー"
+  },
+  "pairsLabel": {
+    "message": "言語ペア"
+  },
+  "pairSave": {
+    "message": "このペアを保存"
+  },
+  "pairRemove": {
+    "message": "ペアを削除"
+  },
+  "pairAutoLabel": {
+    "message": "動画の言語でペアを選ぶ"
+  },
+  "pairsHint": {
+    "message": "学んでいる言語を自分の言語と組にして保存します（例：ロシア語話者のアラビア語と中国語）。ポップアップかプレーヤーメニューでワンクリックで両方を切り替え。チェックすると、保存した学習言語の動画は自動でそのペアを選びます。"
+  },
+  "pairsEmpty": {
+    "message": "上で学習中の言語を選び、ペアを保存してください。"
+  },
+  "pairSwitched": {
+    "message": "$PAIR$ に切り替えました",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

@@ -1610,5 +1610,32 @@
   },
   "aboutPrivacyLink": {
     "message": "隐私政策"
+  },
+  "pairsLabel": {
+    "message": "语言组合"
+  },
+  "pairSave": {
+    "message": "保存此组合"
+  },
+  "pairRemove": {
+    "message": "删除组合"
+  },
+  "pairAutoLabel": {
+    "message": "按视频语言自动选择组合"
+  },
+  "pairsHint": {
+    "message": "把每个在学的语言和你的语言保存成组合，比如说俄语的人学阿拉伯语和中文。在弹窗或播放器菜单里点一下就同时切换两者。勾选后，用已保存学习语言说话的视频会自动选择对应组合。"
+  },
+  "pairsEmpty": {
+    "message": "先在上面选择在学的语言，再保存组合。"
+  },
+  "pairSwitched": {
+    "message": "已切换到 $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

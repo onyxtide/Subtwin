@@ -104,6 +104,10 @@
     // the browser's own voices (free, nothing leaves the machine), "voice" =
     // the Spoken Captions provider, "off" = silent.
     hoverSpeak: "browser",
+    // Saved language pairs [{learn, native}] and whether a video in one of
+    // their learning languages switches to that pair on its own.
+    langPairs: [],
+    pairAuto: true,
     // Readings and word cards from the reader's own AI model (the translation
     // provider) instead of the free endpoint. Off by default: it costs tokens.
     wordAi: false,
@@ -1191,6 +1195,57 @@
     if (!v || v.toLowerCase() === "und") return "";
     try { new Intl.Locale(v); } catch (_e) { return ""; }
     return v;
+  }
+
+  // ---- saved language pairs --------------------------------------------------
+  // A pair is a learning language and "My language" together (Arabic for a
+  // Russian speaker, Chinese for the same reader). With pairAuto on, a video
+  // spoken in a pair's learning language switches to that pair, once per
+  // video, so the reader's own pick later in the video stands.
+  let autoPairFor = "";
+  function pairList() {
+    const raw = Array.isArray(settings.langPairs) ? settings.langPairs : [];
+    return raw.filter((p) => p && typeof p.learn === "string" && p.learn && typeof p.native === "string" && p.native);
+  }
+  function spokenBase(c) {
+    const b = String(c || "").toLowerCase().split(/[-_]/)[0];
+    return ({ cmn: "zh", iw: "he", in: "id", nb: "no", tl: "fil" })[b] || b;
+  }
+  function langAutonym(code) {
+    try {
+      const n = new Intl.DisplayNames([code], { type: "language" }).of(code);
+      return n ? n.charAt(0).toLocaleUpperCase(code) + n.slice(1) : code;
+    } catch (_e) { return code; }
+  }
+  function pairLabel(p) { return langAutonym(p.learn) + " \u2192 " + langAutonym(p.native); }
+  function isCurrentPair(p) {
+    return sameLangCode(p.learn, settings.learnLang) && sameLangCode(p.native, settings.targetLang);
+  }
+  function applyPair(p) {
+    if (!p) return;
+    // Storage first, settings after: the change listener compares old and new
+    // to decide that the cues must be fetched again for the new pair.
+    extCall(() => chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native }));
+  }
+  function maybeAutoPair(data) {
+    if (!settings.pairAuto || fileActive()) return false;
+    const vid = currentVideoId;
+    if (!vid || autoPairFor === vid) return false;
+    const spoken = String((data && data.audioLang) || trackLang() || "");
+    if (!spoken) return false;
+    autoPairFor = vid;
+    const pairs = pairList();
+    if (!pairs.length) return false;
+    const sb = spokenBase(spoken);
+    // Already learning it, or a video in the reader's own language: stay.
+    if (spokenBase(settings.learnLang) === sb || spokenBase(settings.targetLang) === sb) return false;
+    // Prefer a pair that keeps the reader's current own language.
+    const hits = pairs.filter((p) => spokenBase(p.learn) === sb);
+    const p = hits.find((x) => sameLangCode(x.native, settings.targetLang)) || hits[0];
+    if (!p || isCurrentPair(p)) return false;
+    applyPair(p);
+    showNotice(tsub("pairSwitched", [pairLabel(p)], "Switched to $1$"), false, 4000);
+    return true;
   }
 
   function trackLang() {
@@ -2318,6 +2373,7 @@
     hoverSpeak: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 17l3.6-10h.8L12 17M5.4 13.4h5.2"/><path d="M15 9.8a3 3 0 0 1 0 4.4M17.6 7.6a6.2 6.2 0 0 1 0 8.8"/></svg>',
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
+    pair: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 7h9M8.5 5v2c0 3.5-2 6-4.5 7M6 10c1 2 3 3.6 5.5 4.4"/><path d="M12.5 19l3.5-9 3.5 9M13.7 16.2h4.6"/></svg>',
     subFile: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 13h6M9.5 16.5h4"/></svg>',
     subEarlier: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>',
     subLater: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></svg>',
@@ -2566,11 +2622,27 @@
     if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
   }
 
+  // The switches, then one row per saved language pair (two or more: with a
+  // single pair there is nothing to switch to), then the actions.
+  let menuRowsNow = MENU_ROWS;
+  function menuRows() {
+    const pairs = pairList();
+    if (pairs.length < 2) return MENU_ROWS;
+    const rows = MENU_ROWS.slice();
+    const at = rows.findIndex((r) => r.action);
+    const pr = pairs.slice(0, 8).map((p, i) => ({
+      key: "pair" + i, icon: "pair", label: () => pairLabel(p),
+      get: () => isCurrentPair(p),
+      pick: () => applyPair(p)
+    }));
+    rows.splice(at < 0 ? rows.length : at, 0, ...pr);
+    return rows;
+  }
   function paintMenuRows() {
     if (!menuEl) return;
     for (const el of menuEl.querySelectorAll(".ytds-mi[data-key]")) {
       const k = el.getAttribute("data-key");
-      const def = MENU_ROWS.find((r) => r.key === k);
+      const def = menuRowsNow.find((r) => r.key === k);
       if (!def || def.action) continue;                    // action rows, not switches
       el.setAttribute("aria-pressed", menuRowOn(def) ? "true" : "false");
     }
@@ -2623,20 +2695,29 @@
       else next = at >= last ? 0 : at + 1;
       try { rows[next].focus(); } catch (_e) { /* ignore */ }
     });
-    for (const row of MENU_ROWS) {
+    menuRowsNow = menuRows();
+    let pairSep = false;
+    for (const row of menuRowsNow) {
       if (row.show && !row.show()) continue;
-      // The switches and the actions live apart: ONE visible seam before the
-      // first action row is what tells a row that flips from a row that does.
-      if (row.action && !menuEl.querySelector(".ytds-msep")) {
+      // The pairs are a choice of one, set apart from the on/off switches.
+      if (row.pick && !pairSep) {
+        pairSep = true;
         const sep = document.createElement("div");
         sep.className = "ytds-msep";
+        menuEl.appendChild(sep);
+      }
+      // The switches and the actions live apart: ONE visible seam before the
+      // first action row is what tells a row that flips from a row that does.
+      if (row.action && !menuEl.querySelector(".ytds-msep-act")) {
+        const sep = document.createElement("div");
+        sep.className = "ytds-msep ytds-msep-act";
         menuEl.appendChild(sep);
       }
       const b = document.createElement("button");
       b.type = "button";
       b.className = "ytds-mi";
       b.setAttribute("data-key", row.key);
-      b.innerHTML = (MENU_ICONS[row.key] || "") +
+      b.innerHTML = (MENU_ICONS[row.icon || row.key] || "") +
         '<span class="ytds-mi-label"></span>' +
         (row.action ? (row.keep ? "" : MENU_GO_SVG) : MENU_STATE_SVG);
       b.querySelector(".ytds-mi-label").textContent = row.label();
@@ -2652,6 +2733,11 @@
           if (row.run) row.run();
           if (row.keep) { paintSourceInfo(); return; }   // timing nudges stay open
           closeMenu();
+          return;
+        }
+        if (row.pick) {
+          row.pick();
+          paintMenuRows();
           return;
         }
         if (row.set) {
@@ -5360,6 +5446,7 @@
     if (data.videoId && data.videoId !== currentVideoId) return; // stale (videoId)
     if (typeof data.nonce === "number" && data.nonce !== configNonce) return; // stale (nonce)
     if (Array.isArray(data.cues) && data.cues.length) { noSubsSeen = false; hideNotice(); }
+    if (maybeAutoPair(data)) return;      // the new pair re-captures the cues
     nocuesFallback = false;
     stopFallback();                 // cue mode wins; stop scraping
     blankRecoveries = 0;            // recovery worked (or was never needed):

@@ -275,6 +275,7 @@
       tlangStatus: 0,
       // content.js reads the language off this through DS_SITE.trackLang
       trackId: "nf:" + vid + ":" + trackKey(t) + "|" + trackLang,
+      audioLang: audioLangNow(),
       nonce: reqNonce,
     });
     clearNocuesTimer();
@@ -297,6 +298,14 @@
   // "Language I'm learning"), else the audio language. Once per movie, and
   // never over a choice the viewer made.
   let autoPickedFor = "";
+  // The language of the audio playing now (picks a saved language pair).
+  function audioLangNow() {
+    try {
+      const p = nfPlayer();
+      const a = p && p.getAudioTrack && p.getAudioTrack();
+      return String((a && (a.bcp47 || a.language)) || "");
+    } catch (_e) { return ""; }
+  }
   function ensureTrackOn() {
     try {
       if (!cfg) return;

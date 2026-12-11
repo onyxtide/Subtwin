@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Chính sách quyền riêng tư"
+  },
+  "pairsLabel": {
+    "message": "Cặp ngôn ngữ"
+  },
+  "pairSave": {
+    "message": "Lưu cặp này"
+  },
+  "pairRemove": {
+    "message": "Xóa cặp"
+  },
+  "pairAutoLabel": {
+    "message": "Chọn cặp theo ngôn ngữ của video"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Đã chuyển sang $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

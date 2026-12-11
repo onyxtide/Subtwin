@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Privaatsuspoliitika"
+  },
+  "pairsLabel": {
+    "message": "Keelepaarid"
+  },
+  "pairSave": {
+    "message": "Salvesta paar"
+  },
+  "pairRemove": {
+    "message": "Eemalda paar"
+  },
+  "pairAutoLabel": {
+    "message": "Vali paar video keele järgi"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Vahetatud: $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

@@ -506,6 +506,7 @@
         // export leg has carried transStatus for the same reason since it was
         // built.
         tlangStatus: tlangFailed ? tlangStatus : 0,
+        audioLang: videoAudioLang(vid),
         // stable track identity (normKey strips pot/fmt/tlang): lets content.js
         // drop cached translations when the TRACK changes on the same video
         // (CC language switch / auto-dub mismatch fix): same cache keys,
@@ -605,6 +606,23 @@
       }
     } catch (_e) { /* ignore */ }
     return null;
+  }
+
+  // The language the video is spoken in, for picking a saved language pair:
+  // the default audio track's language when the video has several, else the
+  // auto-generated (ASR) track's, which YouTube makes in the spoken language.
+  function videoAudioLang(vid) {
+    try {
+      const pr = playerResponseFor(vid);
+      const r = pr && pr.captions && pr.captions.playerCaptionsTracklistRenderer;
+      if (!r) return "";
+      const audio = Array.isArray(r.audioTracks) ? r.audioTracks : [];
+      const defIdx = typeof r.defaultAudioTrackIndex === "number" ? r.defaultAudioTrackIndex : -1;
+      const a = defIdx >= 0 ? audio[defIdx] : null;
+      if (audio.length > 1 && a && typeof a.audioTrackId === "string") return a.audioTrackId.split(".")[0];
+      const asr = (r.captionTracks || []).find((t2) => t2 && t2.kind === "asr");
+      return asr && asr.languageCode ? String(asr.languageCode) : "";
+    } catch (_e) { return ""; }
   }
 
   function checkTrackMismatch(vid, srcUrl) {

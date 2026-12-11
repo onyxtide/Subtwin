@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Politique de confidentialité"
+  },
+  "pairsLabel": {
+    "message": "Paires de langues"
+  },
+  "pairSave": {
+    "message": "Enregistrer cette paire"
+  },
+  "pairRemove": {
+    "message": "Retirer la paire"
+  },
+  "pairAutoLabel": {
+    "message": "Choisir la paire selon la langue de la vidéo"
+  },
+  "pairsHint": {
+    "message": "Enregistrez chaque langue apprise avec la vôtre, par exemple l'arabe et le chinois pour un russophone. Un clic dans la fenêtre ou le menu du lecteur change les deux. Case cochée, une vidéo parlée dans une langue enregistrée choisit sa paire toute seule."
+  },
+  "pairsEmpty": {
+    "message": "Choisissez ci-dessus une langue apprise, puis enregistrez la paire."
+  },
+  "pairSwitched": {
+    "message": "Passé à $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

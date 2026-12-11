@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Polityka prywatności"
+  },
+  "pairsLabel": {
+    "message": "Pary językowe"
+  },
+  "pairSave": {
+    "message": "Zapisz parę"
+  },
+  "pairRemove": {
+    "message": "Usuń parę"
+  },
+  "pairAutoLabel": {
+    "message": "Wybieraj parę według języka filmu"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Przełączono na $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

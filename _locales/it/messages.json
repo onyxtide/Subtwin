@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Informativa sulla privacy"
+  },
+  "pairsLabel": {
+    "message": "Coppie di lingue"
+  },
+  "pairSave": {
+    "message": "Salva questa coppia"
+  },
+  "pairRemove": {
+    "message": "Rimuovi coppia"
+  },
+  "pairAutoLabel": {
+    "message": "Scegli la coppia in base alla lingua del video"
+  },
+  "pairsHint": {
+    "message": "Salva ogni lingua che studi insieme alla tua, per esempio arabo e cinese per chi parla russo. Un clic nel popup o nel menu del player cambia entrambe. Con la casella spuntata, un video in una lingua salvata sceglie da solo la sua coppia."
+  },
+  "pairsEmpty": {
+    "message": "Scegli sopra una lingua che studi, poi salva la coppia."
+  },
+  "pairSwitched": {
+    "message": "Passato a $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

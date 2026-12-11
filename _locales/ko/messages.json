@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "개인정보처리방침"
+  },
+  "pairsLabel": {
+    "message": "언어 쌍"
+  },
+  "pairSave": {
+    "message": "이 쌍 저장"
+  },
+  "pairRemove": {
+    "message": "쌍 삭제"
+  },
+  "pairAutoLabel": {
+    "message": "동영상 언어로 쌍 선택"
+  },
+  "pairsHint": {
+    "message": "배우는 언어를 내 언어와 함께 쌍으로 저장하세요(예: 러시아어 사용자의 아랍어와 중국어). 팝업이나 플레이어 메뉴에서 한 번 클릭으로 둘 다 바꿉니다. 체크하면 저장된 학습 언어로 말하는 동영상이 자동으로 쌍을 고릅니다."
+  },
+  "pairsEmpty": {
+    "message": "위에서 배우는 언어를 고른 뒤 쌍을 저장하세요."
+  },
+  "pairSwitched": {
+    "message": "$PAIR$(으)로 전환됨",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

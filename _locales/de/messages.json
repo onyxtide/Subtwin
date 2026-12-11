@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Datenschutzerklärung"
+  },
+  "pairsLabel": {
+    "message": "Sprachpaare"
+  },
+  "pairSave": {
+    "message": "Paar speichern"
+  },
+  "pairRemove": {
+    "message": "Paar entfernen"
+  },
+  "pairAutoLabel": {
+    "message": "Paar nach der Sprache des Videos wählen"
+  },
+  "pairsHint": {
+    "message": "Speichere jede Sprache, die du lernst, zusammen mit deiner eigenen, zum Beispiel Arabisch und Chinesisch für jemanden, der Russisch spricht. Ein Klick im Popup oder im Player-Menü wechselt beide. Mit dem Häkchen wählt ein Video in einer gespeicherten Lernsprache sein Paar selbst."
+  },
+  "pairsEmpty": {
+    "message": "Wähle oben eine Lernsprache und speichere dann das Paar."
+  },
+  "pairSwitched": {
+    "message": "Gewechselt zu $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }
