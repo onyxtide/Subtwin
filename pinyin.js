@@ -45,7 +45,7 @@
   // Known words are stored as written for Chinese, Japanese and the like, and
   // lower-cased for scripts with capitals ("Casa" and "casa" are one word).
   function keyOf(word) {
-    return /[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u10a0-\u10ff]/.test(word)
+    return /[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u10a0-\u10ff\u1c90-\u1cbf\u1e00-\u1eff\u1f00-\u1fff]/.test(word)
       ? word.toLowerCase() : word;
   }
 
@@ -93,7 +93,7 @@
   }
 
   function readingOf(word, lang) {
-    if (HAN.test(word) && !/^(ja|ko)/.test(String(lang || ""))) return wordPinyin(word);
+    if (HAN.test(word) && !/^(ja|ko|yue)/.test(String(lang || ""))) return wordPinyin(word);
     const T = globalThis.DS_TRANSLIT;
     return T ? T.romanize(word, lang) : "";
   }
@@ -326,10 +326,33 @@
       return text.split(/(\s+)/).map((t) => ({ text: t, word: /\S/.test(t) }));
     }
   }
+  // Japanese: the segmenter cuts a verb or adjective between its kanji and
+  // the kana that follow it (食|べ, 読|んで), and 食 alone reads "shoku".
+  // A kanji-ending word takes the kana run after it, unless that run is a
+  // particle on its own (は, を, に...).
+  const JA_KANJI_END = /[\u3005\u3400-\u9fff\uf900-\ufaff]$/;
+  const JA_HIRA = /^[\u3041-\u309f]+$/;
+  const JA_PARTICLE = new Set(["は", "が", "を", "に", "で", "と", "も", "の", "へ", "や", "か", "ね", "よ", "な",
+    "から", "まで", "より", "だけ", "しか", "ほど", "など", "って", "でも", "には", "では", "とは", "です", "だ"]);
+  function jaMerge(segs) {
+    const out = [];
+    for (const seg of segs) {
+      const prev = out[out.length - 1];
+      if (prev && prev.word && seg.word && JA_KANJI_END.test(prev.text) && JA_HIRA.test(seg.text) &&
+          !JA_PARTICLE.has(seg.text)) {
+        prev.text += seg.text;
+        continue;
+      }
+      out.push(Object.assign({}, seg));
+    }
+    return out;
+  }
   function renderWords(el, text, mode, lang) {
     const frag = document.createDocumentFragment();
     let annotated = false;
-    for (const seg of wordSegments(text, lang)) {
+    let segs = wordSegments(text, lang);
+    if (baseLang(lang) === "ja") segs = jaMerge(segs);
+    for (const seg of segs) {
       if (!seg.word) { frag.appendChild(document.createTextNode(seg.text)); continue; }
       const w = seg.text;
       const isKnown = known.has(keyOf(w));
@@ -370,17 +393,20 @@
     // Pinyin is for a reader learning Chinese. Learning Japanese or Spanish
     // with Chinese as the reader's own language, the Chinese translation line
     // stays plain, and a kanji-only Japanese line (大丈夫！) is Japanese.
-    const learnZh = !learnLang || /^(zh|yue)$/.test(baseLang(learnLang));
+    // Cantonese is not read in Mandarin pinyin: it goes the way of the other
+    // languages (Jyutping from the AI model, or Google's reading).
+    const learnZh = !learnLang || baseLang(learnLang) === "zh";
     const zh = learnZh && isChinese(el, text) && globalThis.pinyinPro;
     if (!zh) {
-      if (learnLang && !learnZh && sameLang(lineLang || learnLang, learnLang)) {
+      if (learnLang && !learnZh && (sameLang(lineLang || learnLang, learnLang) ||
+          (baseLang(learnLang) === "yue" && /^zh-(hk|mo)/i.test(lineLang)))) {
         // A line with no language of its own is only taken as the learning
         // language when its script can be: Chinese text is not Spanish.
-        if (!lineLang && HAN.test(text) && !KANA_HANGUL.test(text) && baseLang(learnLang) !== "ja") {
+        if (!lineLang && HAN.test(text) && !KANA_HANGUL.test(text) && !/^(ja|yue)$/.test(baseLang(learnLang))) {
           el.textContent = text;
           return false;
         }
-        return renderWords(el, text, mode, lineLang || learnLang);
+        return renderWords(el, text, mode, baseLang(learnLang) === "yue" ? learnLang : (lineLang || learnLang));
       }
       el.textContent = text;
       return false;

@@ -3703,11 +3703,12 @@ function wtLangOf(w, i) {
   return "";
 }
 function wtReading(w, l) {
-  if (WT_HAN.test(w) && !/^(ja|ko)/.test(l || "")) return knownPinyin(w);
+  if (WT_HAN.test(w) && !/^(ja|ko|yue)/.test(l || "")) return knownPinyin(w);
   return self.DS_TRANSLIT ? self.DS_TRANSLIT.romanize(w, l) : "";
 }
 function wtKey(w) {
-  return /[A-Za-zÀ-ɏͰ-ϿЀ-ӿ԰-֏Ⴀ-ჿ]/.test(w) ? w.toLowerCase() : w;
+  // Same rule as keyOf in pinyin.js: scripts with capitals are kept lower-case.
+  return /[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u10a0-\u10ff\u1c90-\u1cbf\u1e00-\u1eff\u1f00-\u1fff]/.test(w) ? w.toLowerCase() : w;
 }
 function wtLoad() {
   return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {}, studyInfo: {} }, (got) => {
