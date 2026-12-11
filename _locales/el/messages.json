@@ -1616,5 +1616,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Να αφαιρεθούν όλες οι λέξεις από τις Προς μελέτη;"
+  },
+  "aboutPrivacyLink": {
+    "message": "Πολιτική απορρήτου"
   }
 }

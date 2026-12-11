@@ -1651,5 +1651,9 @@
   "wtClearStudyConfirm": {
     "message": "Remove every word from To study?",
     "description": "Confirm emptying the To study list"
+  },
+  "aboutPrivacyLink": {
+    "message": "Privacy policy",
+    "description": "About: link to the privacy policy on subtwin.stream"
   }
 }

@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Remover todas as palavras de Para estudar?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Política de privacidade"
   }
 }

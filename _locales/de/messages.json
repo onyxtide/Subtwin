@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Alle Wörter aus Zum Lernen entfernen?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Datenschutzerklärung"
   }
 }

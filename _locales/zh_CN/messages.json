@@ -1607,5 +1607,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "清空待学习的所有词？"
+  },
+  "aboutPrivacyLink": {
+    "message": "隐私政策"
   }
 }

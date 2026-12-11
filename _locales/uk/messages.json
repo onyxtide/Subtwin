@@ -1437,5 +1437,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Видалити всі слова зі списку Вивчити?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Політика конфіденційності"
   }
 }

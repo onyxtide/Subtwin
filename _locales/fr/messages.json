@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Retirer tous les mots de À étudier ?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Politique de confidentialité"
   }
 }
