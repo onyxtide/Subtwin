@@ -263,6 +263,8 @@
     isKnown: (w) => known.has(keyOf(w)),
     keyOf,
     readingFor,
+    // Readings came from another source now (AI on/off): ask again.
+    clearReadings: () => remote.clear(),
     setKnown,
     wordPinyin,
     count: () => known.size,

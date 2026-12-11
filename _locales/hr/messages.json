@@ -1359,5 +1359,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Izgovori riječ pri prelasku mišem"
+  },
+  "menuHoverSpeak": {
+    "message": "Izgovaraj riječi"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Glas preglednika (besplatno)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Glas izgovorenih titlova"
+  },
+  "hoverSpeakOff": {
+    "message": "Isključeno"
+  },
+  "wordAiLabel": {
+    "message": "Koristi moj AI model za kartice riječi i izgovor"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
   }
 }

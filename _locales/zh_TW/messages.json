@@ -1528,5 +1528,26 @@
   },
   "provLmStudio": {
     "message": "LM Studio（本機）"
+  },
+  "hoverSpeakLabel": {
+    "message": "懸停時朗讀詞語"
+  },
+  "menuHoverSpeak": {
+    "message": "懸停朗讀"
+  },
+  "hoverSpeakBrowser": {
+    "message": "瀏覽器語音（免費）"
+  },
+  "hoverSpeakVoice": {
+    "message": "語音字幕的聲音"
+  },
+  "hoverSpeakOff": {
+    "message": "關閉"
+  },
+  "wordAiLabel": {
+    "message": "用我的 AI 模型產生詞卡和讀音"
+  },
+  "wordAiHint": {
+    "message": "關閉：由免費詞典提供。開啟：由你用來翻譯的聊天模型（翻譯服務）給出讀音、釋義和例句。每個新詞會產生一次小請求。"
   }
 }

@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "Fahre über ein Wort der Sprache, die du lernst, um Aussprache und Bedeutung in deiner Sprache zu sehen (Pinyin für Chinesisch, Romaji für Japanisch, lateinische Buchstaben für Arabisch, Hebräisch, Russisch, Hindi und die übrigen). Klick markiert es als bekannt: seine Lesung verschwindet. Noch ein Klick macht es rückgängig."
+  },
+  "hoverSpeakLabel": {
+    "message": "Wörter beim Überfahren sprechen"
+  },
+  "menuHoverSpeak": {
+    "message": "Wörter sprechen"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Browserstimme (kostenlos)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Stimme der gesprochenen Untertitel"
+  },
+  "hoverSpeakOff": {
+    "message": "Aus"
+  },
+  "wordAiLabel": {
+    "message": "Mein KI-Modell für Wortkarten und Aussprache nutzen"
+  },
+  "wordAiHint": {
+    "message": "Aus: ein kostenloses Wörterbuch antwortet. An: das Chatmodell, mit dem du übersetzt (Übersetzungsdienst), liefert Aussprache, Bedeutung und einen Beispielsatz. Jedes neue Wort kostet eine kleine Anfrage."
   }
 }

@@ -1359,5 +1359,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "హోవర్ చేస్తే పదాన్ని పలుకు"
+  },
+  "menuHoverSpeak": {
+    "message": "పదాలు పలుకు"
+  },
+  "hoverSpeakBrowser": {
+    "message": "బ్రౌజర్ గొంతు (ఉచితం)"
+  },
+  "hoverSpeakVoice": {
+    "message": "మాట్లాడే క్యాప్షన్ల గొంతు"
+  },
+  "hoverSpeakOff": {
+    "message": "ఆఫ్"
+  },
+  "wordAiLabel": {
+    "message": "పద కార్డులు, ఉచ్చారణకు నా AI మోడల్ వాడు"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
   }
 }

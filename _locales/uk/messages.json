@@ -1359,5 +1359,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Озвучувати слово при наведенні"
+  },
+  "menuHoverSpeak": {
+    "message": "Озвучувати слова"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Голос браузера (безкоштовно)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Голос озвучених субтитрів"
+  },
+  "hoverSpeakOff": {
+    "message": "Вимк."
+  },
+  "wordAiLabel": {
+    "message": "Використовувати мою модель ШІ для карток слів і вимови"
+  },
+  "wordAiHint": {
+    "message": "Вимк.: відповідає безкоштовний словник. Увімк.: чат-модель, якою ви перекладаєте (Сервіс перекладу), дає читання, значення й приклад речення. Кожне нове слово коштує невеликого запиту."
   }
 }

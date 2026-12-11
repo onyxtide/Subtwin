@@ -1529,5 +1529,26 @@
   },
   "provLmStudio": {
     "message": "LM Studio（本机）"
+  },
+  "hoverSpeakLabel": {
+    "message": "悬停时朗读词语"
+  },
+  "menuHoverSpeak": {
+    "message": "悬停朗读"
+  },
+  "hoverSpeakBrowser": {
+    "message": "浏览器语音（免费）"
+  },
+  "hoverSpeakVoice": {
+    "message": "语音字幕的声音"
+  },
+  "hoverSpeakOff": {
+    "message": "关闭"
+  },
+  "wordAiLabel": {
+    "message": "用我的 AI 模型生成词卡和读音"
+  },
+  "wordAiHint": {
+    "message": "关闭：由免费词典提供。开启：由你用来翻译的聊天模型（翻译服务）给出读音、释义和例句。每个新词会产生一次小请求。"
   }
 }

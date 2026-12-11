@@ -1359,5 +1359,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Bigkasin ang salita kapag itinapat ang mouse"
+  },
+  "menuHoverSpeak": {
+    "message": "Bigkasin ang mga salita"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Boses ng browser (libre)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Boses ng Spoken Captions"
+  },
+  "hoverSpeakOff": {
+    "message": "Naka-off"
+  },
+  "wordAiLabel": {
+    "message": "Gamitin ang AI model ko sa word card at bigkas"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
   }
 }

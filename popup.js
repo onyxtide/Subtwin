@@ -15,6 +15,8 @@ const DEFAULTS = {
   targetLang: "zh-CN",         // the reader's own language
   learnLang: "",               // the language being learned ("" = none set)
   ttsRead: "learn",            // read aloud the "learn" line or the "native" one
+  hoverSpeak: "browser",       // say a hovered word: "off" | "browser" | "voice"
+  wordAi: false,               // word readings and cards from the reader's AI model
   uiLocale: "auto",            // interface language; "auto" = follow the browser
   uiSkin: "default",           // optional skin; "default" = the stylesheets as written
   ttsEnabled: false,           // read the translation line aloud (own key)
@@ -350,7 +352,7 @@ function paintLearn() {
   sel.textContent = "";
   const none = document.createElement("option");
   none.value = "";
-  none.textContent = t("learnLangNone", ": ");
+  none.textContent = t("learnLangNone", "Not set");
   sel.appendChild(none);
   for (const l of self.YTDS_LANGS.all()) {
     const o = document.createElement("option");
@@ -363,6 +365,10 @@ function paintLearn() {
   if (rd) rd.value = state.ttsRead === "native" ? "native" : "learn";
   const row = $("ttsReadRow");
   if (row) row.hidden = !state.learnLang;
+  const hs = $("hoverSpeak");
+  if (hs) hs.value = ["off", "browser", "voice"].includes(state.hoverSpeak) ? state.hoverSpeak : "browser";
+  const hsRow = $("hoverSpeakRow");
+  if (hsRow) hsRow.hidden = !state.learnLang;
 }
 
 function paintLangs() {
@@ -2488,6 +2494,8 @@ function wire() {
     setKey("ttsRead", e.target.value);
     paintTtsCard();
   });
+  $("hoverSpeak").addEventListener("change", (e) => setKey("hoverSpeak", e.target.value));
+  guardArrows($("hoverSpeak"));
 
   $("subFileOpen").addEventListener("click", async () => {
     const tab = await getActiveTab();

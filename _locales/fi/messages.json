@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Lausu sana osoitettaessa"
+  },
+  "menuHoverSpeak": {
+    "message": "Lausu sanat"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Selaimen ääni (ilmainen)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Puhuttujen tekstitysten ääni"
+  },
+  "hoverSpeakOff": {
+    "message": "Pois"
+  },
+  "wordAiLabel": {
+    "message": "Käytä omaa tekoälymalliani sanakortteihin ja ääntämiseen"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
   }
 }

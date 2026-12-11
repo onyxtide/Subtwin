@@ -398,6 +398,19 @@
       </div>
       <p class="ohint"><span data-i18n="pinyinKnownHint">点字幕里的词，把它标为「认识」，拼音就不再显示；再点一次取消。</span>
         <b id="knownCount"></b></p>
+      <div class="orow">
+        <label for="hoverSpeak"><span data-i18n="hoverSpeakLabel">Say words on hover</span></label>
+        <select id="hoverSpeak">
+          <option value="browser" data-i18n="hoverSpeakBrowser">Browser voice (free)</option>
+          <option value="voice" data-i18n="hoverSpeakVoice">Spoken Captions voice</option>
+          <option value="off" data-i18n="hoverSpeakOff">Off</option>
+        </select>
+      </div>
+      <div class="orow">
+        <label class="ochk"><input type="checkbox" id="wordAi" />
+          <span data-i18n="wordAiLabel">Use my AI model for word cards and pronunciation</span></label>
+      </div>
+      <p class="ohint" data-i18n="wordAiHint">Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request.</p>
       <!-- The known-word list: every word marked in the player (or added here),
            with its pinyin and its meaning in "My language". Local to this
            computer (storage.local). -->

@@ -1534,5 +1534,26 @@
   },
   "provLmStudio": {
     "message": "LM Studio (local)"
+  },
+  "hoverSpeakLabel": {
+    "message": "Decir la palabra al pasar el ratón"
+  },
+  "menuHoverSpeak": {
+    "message": "Decir palabras"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voz del navegador (gratis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voz de los subtítulos hablados"
+  },
+  "hoverSpeakOff": {
+    "message": "Desactivado"
+  },
+  "wordAiLabel": {
+    "message": "Usar mi modelo de IA para las fichas de palabras y la pronunciación"
+  },
+  "wordAiHint": {
+    "message": "Desactivado: responde un diccionario gratuito. Activado: el modelo de chat con el que traduces (Servicio de traducción) da la lectura, el significado y una frase de ejemplo. Cada palabra nueva cuesta una pequeña solicitud."
   }
 }

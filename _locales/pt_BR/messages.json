@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "Passe o cursor sobre uma palavra do idioma que você aprende para ver a pronúncia e o significado no seu idioma (pinyin para chinês, romaji para japonês, letras latinas para árabe, hebraico, russo, hindi e os demais). Clique para marcar como conhecida: a leitura some. Clique de novo para desfazer."
+  },
+  "hoverSpeakLabel": {
+    "message": "Falar a palavra ao passar o mouse"
+  },
+  "menuHoverSpeak": {
+    "message": "Falar palavras"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voz do navegador (grátis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voz das legendas faladas"
+  },
+  "hoverSpeakOff": {
+    "message": "Desligado"
+  },
+  "wordAiLabel": {
+    "message": "Usar meu modelo de IA nos cartões de palavras e na pronúncia"
+  },
+  "wordAiHint": {
+    "message": "Desligado: responde um dicionário gratuito. Ligado: o modelo de chat com que você traduz (Serviço de tradução) dá a leitura, o significado e uma frase de exemplo. Cada palavra nova custa uma pequena solicitação."
   }
 }
