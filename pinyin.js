@@ -32,8 +32,16 @@
     });
   } catch (_e) { /* extension context gone */ }
 
+  // Known words are stored as written for Chinese, Japanese and the like, and
+  // lower-cased for scripts with capitals ("Casa" and "casa" are one word).
+  function keyOf(word) {
+    return /[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u10a0-\u10ff]/.test(word)
+      ? word.toLowerCase() : word;
+  }
+
   function setKnown(word, isKnown, meta) {
     if (!word) return;
+    word = keyOf(word);
     if (isKnown) known.add(word); else known.delete(word);
     try {
       chrome.storage.local.set({ knownWords: Array.from(known) });
@@ -42,13 +50,19 @@
         if (isKnown) {
           const prev = info[word] || {};
           info[word] = Object.assign({ t: Date.now() }, prev, meta || {},
-            { py: (meta && meta.py) || prev.py || wordPinyin(word) });
+            { py: (meta && meta.py) || prev.py || readingOf(word, (meta && meta.l) || prev.l) });
         } else {
           delete info[word];
         }
         chrome.storage.local.set({ knownInfo: info });
       });
     } catch (_e) { /* ignore */ }
+  }
+
+  function readingOf(word, lang) {
+    if (HAN.test(word) && !/^(ja|ko)/.test(String(lang || ""))) return wordPinyin(word);
+    const T = globalThis.DS_TRANSLIT;
+    return T ? T.romanize(word, lang) : "";
   }
 
   // The reading of a word on its own (the list and the hover card use it;
@@ -85,12 +99,114 @@
     } catch (_e) { return null; }
   }
 
+  // ---- every other learning language ----------------------------------
+  // Words of the learning-language line become hoverable, clickable spans,
+  // with a reading over the new ones when the script is not Latin: offline
+  // from translit.js where the letters can be read one by one, otherwise
+  // asked of the service worker once per line and drawn when it answers.
+  const baseLang = (l) => String(l || "").toLowerCase().split(/[-_]/)[0];
+  const remote = new Map();                // "lang|word" -> reading ("" = none)
+  const asked = new Set();
+  let askTimer = 0;
+  const askQueue = new Map();               // lang -> Set(words)
+  function readingFor(word, lang) {
+    const T = globalThis.DS_TRANSLIT;
+    if (!T || !T.needsReading(word)) return "";
+    const off = T.romanize(word, lang);
+    if (off) return off;
+    const k = baseLang(lang) + "|" + word;
+    if (remote.has(k)) return remote.get(k);
+    if (!asked.has(k)) {
+      asked.add(k);
+      if (!askQueue.has(lang)) askQueue.set(lang, new Set());
+      askQueue.get(lang).add(word);
+      clearTimeout(askTimer);
+      askTimer = setTimeout(flushAsk, 60);
+    }
+    return "";
+  }
+  function flushAsk() {
+    for (const [lang, set] of askQueue) {
+      const words = Array.from(set);
+      askQueue.delete(lang);
+      try {
+        chrome.runtime.sendMessage({ type: "romanize", words, lang }, (resp) => {
+          void chrome.runtime.lastError;
+          const got = (resp && resp.readings) || {};
+          let any = false;
+          for (const w of words) {
+            const r = String(got[w] || "");
+            remote.set(baseLang(lang) + "|" + w, r);
+            if (r) any = true;
+          }
+          if (any) listeners.forEach((f) => { try { f(); } catch (_e) { /* ignore */ } });
+        });
+      } catch (_e) { /* extension context gone */ }
+    }
+  }
+  function sameLang(a, b) {
+    const x = baseLang(a), y = baseLang(b);
+    if (!x || !y) return false;
+    const alias = { he: "iw", tl: "fil", nb: "no" };
+    return (alias[x] || x) === (alias[y] || y);
+  }
+  let segCache = { lang: "", seg: null };
+  function wordSegments(text, lang) {
+    try {
+      if (segCache.lang !== lang) {
+        segCache = { lang, seg: new Intl.Segmenter(lang === "iw" ? "he" : lang, { granularity: "word" }) };
+      }
+      return Array.from(segCache.seg.segment(text), (s) => ({ text: s.segment, word: !!s.isWordLike }));
+    } catch (_e) {
+      return text.split(/(\s+)/).map((t) => ({ text: t, word: /\S/.test(t) }));
+    }
+  }
+  function renderWords(el, text, mode, lang) {
+    const frag = document.createDocumentFragment();
+    let annotated = false;
+    for (const seg of wordSegments(text, lang)) {
+      if (!seg.word) { frag.appendChild(document.createTextNode(seg.text)); continue; }
+      const w = seg.text;
+      const isKnown = known.has(keyOf(w));
+      const span = document.createElement("span");
+      span.className = "ytds-w" + (isKnown ? " ytds-known" : "");
+      span.dataset.w = w;
+      span.dataset.l = lang;
+      const reading = (mode === "all" || !isKnown) ? readingFor(w, lang) : "";
+      if (reading) {
+        span.dataset.py = reading;
+        const ruby = document.createElement("ruby");
+        ruby.appendChild(document.createTextNode(w));
+        const rt = document.createElement("rt");
+        rt.textContent = reading;
+        ruby.appendChild(rt);
+        span.appendChild(ruby);
+        annotated = true;
+      } else {
+        span.textContent = w;
+      }
+      frag.appendChild(span);
+    }
+    el.textContent = "";
+    el.appendChild(frag);
+    return annotated;
+  }
+
   // Write `text` into `el`, with <ruby> over unknown words when mode is
   // "unknown" (or over every word when "all"). Returns true if it wrote
   // annotated markup, false if it left the line as plain text.
-  function render(el, text, mode) {
+  // learnLang: the language being learned. A line in that language (other
+  // than Chinese, which keeps its own path below) gets word spans and
+  // readings for every script.
+  function render(el, text, mode, learnLang) {
     el.__dsRaw = text;
-    if (!mode || mode === "off" || !text || !isChinese(el, text) || !globalThis.pinyinPro) {
+    if (!mode || mode === "off" || !text) { el.textContent = text; return false; }
+    const lineLang = el.getAttribute("lang") || "";
+    const zh = isChinese(el, text) && globalThis.pinyinPro;
+    if (!zh) {
+      if (learnLang && !/^(zh|yue)/.test(baseLang(learnLang)) && sameLang(lineLang || learnLang, learnLang)) {
+        return renderWords(el, text, mode, lineLang || learnLang);
+      }
       el.textContent = text;
       return false;
     }
@@ -144,7 +260,9 @@
 
   globalThis.DS_PINYIN = Object.freeze({
     render,
-    isKnown: (w) => known.has(w),
+    isKnown: (w) => known.has(keyOf(w)),
+    keyOf,
+    readingFor,
     setKnown,
     wordPinyin,
     count: () => known.size,

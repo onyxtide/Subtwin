@@ -1349,5 +1349,11 @@
   },
   "provLmStudio": {
     "message": "LM Studio (lokal)"
+  },
+  "pinyinModeLabel": {
+    "message": "Aussprache über den Wörtern"
+  },
+  "pinyinKnownHint": {
+    "message": "Fahre über ein Wort der Sprache, die du lernst, um Aussprache und Bedeutung in deiner Sprache zu sehen (Pinyin für Chinesisch, Romaji für Japanisch, lateinische Buchstaben für Arabisch, Hebräisch, Russisch, Hindi und die übrigen). Klick markiert es als bekannt: seine Lesung verschwindet. Noch ein Klick macht es rückgängig."
   }
 }

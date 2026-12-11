@@ -1178,7 +1178,7 @@
     "message": "The subtitle track hasn't arrived: retrying automatically. In a hurry? Refresh the page to try again now."
   },
   "pinyinModeLabel": {
-    "message": "Pinyin on Chinese subtitles"
+    "message": "Pronunciation over words"
   },
   "pinyinModeUnknown": {
     "message": "Only new words"
@@ -1190,7 +1190,7 @@
     "message": "Off"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in a Chinese subtitle to see its pinyin and meaning in your language. Click it to mark it as known: its pinyin disappears. Click again to undo."
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

@@ -814,6 +814,109 @@ async function gtxFetch(text, targetLang, attempt) {
 }
 
 // ---------------------------------------------------------------------------
+// word readings and word cards for every learning language
+// ---------------------------------------------------------------------------
+// The same key-free endpoint, asked for its transliteration (dt=rm) and its
+// dictionary (dt=bd). The source-side reading sits in data[0] as a segment
+// whose fourth field is a string: [null, null, targetReading, sourceReading].
+const LANG_CODE_RE = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
+const wordCache = new Map();               // "kind|lang|tl|word" -> result
+function wordCacheSet(k, v) {
+  wordCache.set(k, v);
+  if (wordCache.size > 3000) wordCache.delete(wordCache.keys().next().value);
+}
+async function gtxRaw(text, sl, tl, dts) {
+  const url = "https://translate.googleapis.com/translate_a/single?client=gtx" +
+    "&sl=" + encodeURIComponent(sl || "auto") + "&tl=" + encodeURIComponent(tl || "en") +
+    dts.map((d) => "&dt=" + d).join("") + "&q=" + encodeURIComponent(text);
+  let res;
+  try {
+    res = await fetch(url, { method: "GET", signal: AbortSignal.timeout(GTX_TIMEOUT_MS) });
+  } catch (_e) {
+    throw tag(new Error("gtx fetch failed"), { netfail: true, code: "netfail" });
+  }
+  if (!res.ok) throw tag(new Error("gtx http " + res.status), { rateLimited: res.status === 429, code: "limited" });
+  return res.json();
+}
+function gtxSourceReading(data) {
+  let out = "";
+  if (Array.isArray(data) && Array.isArray(data[0])) {
+    for (const seg of data[0]) {
+      if (Array.isArray(seg) && seg[0] == null && typeof seg[3] === "string") out += seg[3];
+    }
+  }
+  return out.trim();
+}
+function gtxTranslation(data) {
+  let out = "";
+  if (Array.isArray(data) && Array.isArray(data[0])) {
+    for (const seg of data[0]) if (Array.isArray(seg) && typeof seg[0] === "string") out += seg[0];
+  }
+  return out.trim();
+}
+// data[1]: [[partOfSpeech, [terms…], [[term, [backTranslations…], …], …], base, …], …]
+function gtxDictionary(data) {
+  const out = [];
+  if (!Array.isArray(data) || !Array.isArray(data[1])) return out;
+  for (const row of data[1].slice(0, 4)) {
+    if (!Array.isArray(row) || typeof row[0] !== "string" || !Array.isArray(row[1])) continue;
+    const terms = row[1].filter((x) => typeof x === "string").slice(0, 6);
+    if (terms.length) out.push({ pos: row[0], terms });
+  }
+  return out;
+}
+async function romanizeWords(words, lang) {
+  const sl = LANG_CODE_RE.test(lang) ? lang : "auto";
+  const readings = {};
+  const todo = [];
+  for (const w of words) {
+    const word = String(w || "").slice(0, 40);
+    if (!word) continue;
+    const k = "rm|" + sl + "|" + word;
+    if (wordCache.has(k)) { readings[word] = wordCache.get(k); continue; }
+    todo.push(word);
+  }
+  if (!todo.length) return readings;
+  if (AI_WORDS_OK && await wordsUseAi()) {
+    const ai = await aiRomanize(todo, sl).catch(() => null);
+    if (ai) {
+      for (const w of todo) { const r = noDash(ai[w] || ""); wordCacheSet("rm|" + sl + "|" + w, r); readings[w] = r; }
+      return readings;
+    }
+  }
+  // One request for the whole line: words on their own lines come back as
+  // readings on their own lines.
+  const data = await gtxRaw(todo.join("\n"), sl, "en", ["t", "rm"]);
+  const lines = gtxSourceReading(data).split(/\n/).map((x) => x.trim());
+  if (lines.length === todo.length) {
+    todo.forEach((w, i) => { wordCacheSet("rm|" + sl + "|" + w, lines[i]); readings[w] = lines[i]; });
+  } else if (todo.length === 1) {
+    wordCacheSet("rm|" + sl + "|" + todo[0], lines.join(" ")); readings[todo[0]] = lines.join(" ");
+  }
+  return readings;
+}
+async function wordInfo(word, lang, targetLang) {
+  const sl = LANG_CODE_RE.test(lang) ? lang : "auto";
+  const tl = LANG_CODE_RE.test(targetLang) ? targetLang : "en";
+  const k = "wi|" + sl + "|" + tl + "|" + word;
+  if (wordCache.has(k)) return wordCache.get(k);
+  let info = null;
+  if (AI_WORDS_OK && await wordsUseAi()) info = await aiWordInfo(word, sl, tl).catch(() => null);
+  if (!info) {
+    const data = await gtxRaw(word, sl, tl, ["t", "rm", "bd"]);
+    info = { roman: gtxSourceReading(data), tr: gtxTranslation(data), senses: gtxDictionary(data), source: "free" };
+  }
+  wordCacheSet(k, info);
+  return info;
+}
+// The AI path for words arrives with the next change; until then the free
+// endpoint answers.
+const AI_WORDS_OK = false;
+async function wordsUseAi() { return false; }
+async function aiRomanize() { return null; }
+async function aiWordInfo() { return null; }
+
+// ---------------------------------------------------------------------------
 // adapter: byo (llm / deepl)
 // ---------------------------------------------------------------------------
 // Measured on the China-region endpoints (R3-S3): roughly one connection in
@@ -2835,6 +2938,21 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     dropPlaybackJobs(ttsLane, "left the video");
     sendResponse({ ok: true });
     return false;
+  }
+  if (msg && msg.type === "romanize") {
+    // Readings for subtitle words the page cannot read on its own (kanji,
+    // unvowelled Arabic and Hebrew, Thai, Khmer…). Free endpoint, cached.
+    romanizeWords(Array.isArray(msg.words) ? msg.words.slice(0, 40) : [], String(msg.lang || ""))
+      .then((readings) => sendResponse({ ok: true, readings }))
+      .catch(() => sendResponse({ ok: false, readings: {} }));
+    return true;
+  }
+  if (msg && msg.type === "wordInfo") {
+    // The word card for languages without a bundled dictionary.
+    wordInfo(String(msg.word || "").slice(0, 80), String(msg.lang || ""), String(msg.targetLang || ""))
+      .then((info) => sendResponse(Object.assign({ ok: true }, info)))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
   }
   if (msg && msg.type === "dictLookup") {
     // The word card's dictionary: bundled data only, no network.

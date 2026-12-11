@@ -77,7 +77,48 @@
     { code: "af", native: "Afrikaans", en: "Afrikaans", deepl: "AF" },
     { code: "ca", native: "Català", en: "Catalan", deepl: "CA" },
     { code: "eu", native: "Euskara", en: "Basque", deepl: "EU" },
-    { code: "is", native: "Íslenska", en: "Icelandic", deepl: "IS" }
+    { code: "is", native: "Íslenska", en: "Icelandic", deepl: "IS" },
+
+    // ---- Subtwin 1.1: more of the "hard" languages, with their own scripts
+    // (Semitic, Brahmic, Caucasian, Southeast Asian) and a few more Cyrillic
+    // and Turkic ones. DeepL covers none of them: the free engine and the AI
+    // providers do. "dir" marks right-to-left scripts.
+    { code: "am", native: "አማርኛ", en: "Amharic", deepl: null },
+    { code: "ti", native: "ትግርኛ", en: "Tigrinya", deepl: null },
+    { code: "mt", native: "Malti", en: "Maltese", deepl: null },
+    { code: "yi", native: "ייִדיש", en: "Yiddish", deepl: null },
+    { code: "ps", native: "پښتو", en: "Pashto", deepl: null },
+    { code: "ckb", native: "کوردیی ناوەندی", en: "Central Kurdish (Sorani)", deepl: null },
+    { code: "ku", native: "Kurdî", en: "Kurdish (Kurmanji)", deepl: null },
+    { code: "ug", native: "ئۇيغۇرچە", en: "Uyghur", deepl: null },
+    { code: "sd", native: "سنڌي", en: "Sindhi", deepl: null },
+    { code: "ka", native: "ქართული", en: "Georgian", deepl: null },
+    { code: "hy", native: "Հայերեն", en: "Armenian", deepl: null },
+    { code: "ne", native: "नेपाली", en: "Nepali", deepl: null },
+    { code: "pa", native: "ਪੰਜਾਬੀ", en: "Punjabi", deepl: null },
+    { code: "gu", native: "ગુજરાતી", en: "Gujarati", deepl: null },
+    { code: "kn", native: "ಕನ್ನಡ", en: "Kannada", deepl: null },
+    { code: "ml", native: "മലയാളം", en: "Malayalam", deepl: null },
+    { code: "or", native: "ଓଡ଼ିଆ", en: "Odia", deepl: null },
+    { code: "si", native: "සිංහල", en: "Sinhala", deepl: null },
+    { code: "km", native: "ខ្មែរ", en: "Khmer", deepl: null },
+    { code: "lo", native: "ລາວ", en: "Lao", deepl: null },
+    { code: "my", native: "မြန်မာ", en: "Burmese", deepl: null },
+    { code: "bo", native: "བོད་སྐད", en: "Tibetan", deepl: null },
+    { code: "mn", native: "Монгол", en: "Mongolian", deepl: null },
+    { code: "kk", native: "Қазақ", en: "Kazakh", deepl: null },
+    { code: "ky", native: "Кыргызча", en: "Kyrgyz", deepl: null },
+    { code: "tg", native: "Тоҷикӣ", en: "Tajik", deepl: null },
+    { code: "uz", native: "Oʻzbek", en: "Uzbek", deepl: null },
+    { code: "az", native: "Azərbaycan", en: "Azerbaijani", deepl: null },
+    { code: "be", native: "Беларуская", en: "Belarusian", deepl: null },
+    { code: "mk", native: "Македонски", en: "Macedonian", deepl: null },
+    { code: "yue", native: "粵語", en: "Cantonese", deepl: null },
+    { code: "la", native: "Latina", en: "Latin", deepl: null },
+    { code: "ha", native: "Hausa", en: "Hausa", deepl: null },
+    { code: "yo", native: "Yorùbá", en: "Yoruba", deepl: null },
+    { code: "zu", native: "isiZulu", en: "Zulu", deepl: null },
+    { code: "so", native: "Soomaali", en: "Somali", deepl: null }
   ];
 
   // What a fresh install offers. Exactly the sixteen that shipped through 3.5,
@@ -88,6 +129,7 @@
   ];
 
   const byCode = new Map(LANGS.map((l) => [l.code, l]));
+  const RTL = new Set(["ar", "iw", "he", "fa", "ur", "yi", "ps", "ckb", "ug", "sd", "dv"]);
 
   // One line per target language for the read-aloud preview: pressing Preview
   // should let you hear the voice speaking the language you actually read in,
@@ -177,6 +219,8 @@
     // Same reason, and here the failure is quieter: an inherited function
     // lands in `tl`, JSON.stringify drops it, and the request goes out with no
     // target at all.
+    // Right-to-left scripts: the subtitle line and word card turn around.
+    isRtl: (code) => RTL.has(String(code || "").toLowerCase().split(/[-_]/)[0]),
     deeplTargets: () => {
       const out = Object.create(null);
       for (const l of LANGS) if (l.deepl) out[l.code] = l.deepl;

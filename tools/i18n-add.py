@@ -4,9 +4,10 @@
     python3 tools/i18n-add.py strings.json
 
 strings.json: {"key": {"description": "...", "en": "...", "el": "...", ...}, ...}
-A locale without its own text gets the English one (chrome.i18n would fall
-back to it anyway; writing it keeps every file complete). Keys that already
-exist are rewritten in place, new ones are appended. No em dashes allowed.
+A NEW key gets the English text in every locale that has no text of its own
+(chrome.i18n would fall back to it anyway; writing it keeps every file
+complete). An EXISTING key is rewritten only in the locales given. No em
+dashes allowed.
 """
 import json, os, sys
 
@@ -32,10 +33,14 @@ def main(path):
         with open(p, encoding="utf-8") as f:
             data = json.load(f)
         for k, v in strings.items():
-            msg = v.get(lang) or v.get(lang.split("_")[0]) or v["en"]
+            own = v.get(lang) or v.get(lang.split("_")[0])
+            msg = own or v["en"]
             desc = v.get("description", "") if lang == "en" else ""
             if k in data:
-                data[k]["message"] = msg
+                # Rewriting an existing key: only the locales given here change;
+                # the others keep their translation.
+                if own:
+                    data[k]["message"] = msg
             else:
                 data[k] = {"message": msg}
                 if desc:

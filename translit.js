@@ -112,6 +112,8 @@
       return c >= 0x30a1 && c <= 0x30f6 ? String.fromCodePoint(c - 0x60) : ch;
     });
     if (h.some((ch) => /[㐀-鿿]/.test(ch))) return "";      // kanji: ask the dictionary
+    const particle = { "は": "wa", "へ": "e", "を": "o" }[h.join("")];
+    if (particle) return particle;
     let out = "";
     for (let i = 0; i < h.length; i++) {
       const ch = h[i], n = h[i + 1];
@@ -121,6 +123,7 @@
         continue;
       }
       if (ch === "ー") { const m = out.match(/[aeiou]$/); out += m ? m[0] : ""; continue; }
+      if (ch === "ん") { out += /^[aiueoy]/.test(KANA[n] || "") ? "n'" : "n"; continue; }
       let r = KANA[ch];
       if (r == null) { out += ch; continue; }
       if (n && SMALL_Y[n] && /i$/.test(r) && r !== "i") {
@@ -130,7 +133,7 @@
       }
       out += r;
     }
-    return out.replace(/n(?=[aiueoy])/g, "n'");
+    return out;
   }
 
   // ---- Brahmic scripts: one table by offset inside each Unicode block ------

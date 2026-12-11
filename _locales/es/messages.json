@@ -1130,7 +1130,7 @@
     "message": "La pista de subtítulos no ha llegado; se reintenta automáticamente. ¿Prisa? Recarga la página para intentarlo ya."
   },
   "pinyinModeLabel": {
-    "message": "Pinyin en los subtítulos chinos"
+    "message": "Pronunciación sobre las palabras"
   },
   "pinyinModeUnknown": {
     "message": "Solo palabras nuevas"
@@ -1142,7 +1142,7 @@
     "message": "Desactivado"
   },
   "pinyinKnownHint": {
-    "message": "Pasa el ratón por una palabra de un subtítulo chino para ver su pinyin y su significado en tu idioma. Haz clic para marcarla como conocida: su pinyin desaparece. Otro clic lo deshace."
+    "message": "Pasa el cursor sobre una palabra del idioma que aprendes para ver su pronunciación y su significado en tu idioma (pinyin para el chino, romaji para el japonés, letras latinas para árabe, hebreo, ruso, hindi y los demás). Haz clic para marcarla como conocida: su lectura desaparece. Otro clic lo deshace."
   },
   "pinyinKnownClear": {
     "message": "Olvidar palabras conocidas"

@@ -1335,10 +1335,11 @@
     // The same line written again (the cue loop repaints) must not rebuild
     // the word spans under the pointer: the hover card and the click on a
     // word both hold on to them.
-    if (!force && el.__dsRaw === text && el.__dsMode === settings.pinyinMode) return;
+    const modeKey = settings.pinyinMode + "|" + (settings.learnLang || "");
+    if (!force && el.__dsRaw === text && el.__dsMode === modeKey) return;
     if (wordCardFor && el.contains(wordCardFor)) hideWordCard();
-    el.__dsMode = settings.pinyinMode;
-    if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode);
+    el.__dsMode = modeKey;
+    if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode, settings.learnLang);
     else { el.textContent = text; el.__dsRaw = text; }
   }
   // The known-word list changed (here or in another tab): redraw both lines
@@ -1500,10 +1501,11 @@
     const word = w.dataset.w;
     const nowKnown = !DS_PINYIN.isKnown(word);
     const tr = wordTrCache.get(word + "|" + settings.targetLang) || "";
-    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang } : null);
+    const wl = w.dataset.l || (settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN");
+    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang, l: wl, py: w.dataset.py || "" } : null);
     if (nowKnown && !tr) {
       // Fill the list's translation in when it arrives, without blocking.
-      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang }); });
+      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang, l: wl }); });
     }
     hideWordCard();
   }
@@ -1684,9 +1686,66 @@
     cx = Math.min(Math.max(cx, pr.left + half + 6), pr.right - half - 6);
     wordCardEl.style.left = Math.round(cx - or.left) + "px";
   }
+  // Words of any other learning language: reading, meaning in my language and
+  // the dictionary senses, from the worker (free endpoint, or the AI model).
+  const wordInfoCache = new Map();
+  function wordInfoFor(word, lang, cb) {
+    const key = lang + "|" + settings.targetLang + "|" + word;
+    if (wordInfoCache.has(key)) { cb(wordInfoCache.get(key)); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "wordInfo", word, lang, targetLang: settings.targetLang }, (resp) => {
+        if (chrome.runtime.lastError || !resp || !resp.ok) { cb(null); return; }
+        wordInfoCache.set(key, resp);
+        if (wordInfoCache.size > 400) wordInfoCache.delete(wordInfoCache.keys().next().value);
+        cb(resp);
+      }));
+    if (!sent) cb(null);
+  }
+  function showWordCardGeneric(w) {
+    const word = w.dataset.w, lang = w.dataset.l;
+    wordCardEl.textContent = "";
+    wordCardEl.dir = "auto";
+    const top = wcEl("div", "ytds-wc-top");
+    const hz = wcEl("span", "ytds-wc-hz ytds-wc-word", word);
+    hz.lang = lang;
+    hz.dir = "auto";
+    const off = globalThis.DS_TRANSLIT ? DS_TRANSLIT.romanize(word, lang) : "";
+    const py = wcEl("span", "ytds-wc-py", w.dataset.py || off || "");
+    top.append(hz, py);
+    const tr = wcEl("div", "ytds-wc-tr", "…");
+    const dict = wcEl("div", "ytds-wc-dict");
+    const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
+      ? t("wordCardKnown", "Known. Click to unmark")
+      : t("wordCardMark", "Click to mark as known"));
+    wordCardEl.append(top, tr, dict, hint);
+    overlay.appendChild(wordCardEl);
+    placeWordCard(w);
+    wordInfoFor(word, lang, (info) => {
+      if (wordCardFor !== w) return;
+      if (!info) { tr.textContent = ""; placeWordCard(w); return; }
+      if (!py.textContent && info.roman && info.roman !== word) py.textContent = info.roman;
+      tr.textContent = info.tr && info.tr.toLowerCase() !== word.toLowerCase() ? info.tr : "";
+      dict.textContent = "";
+      for (const sn of (info.senses || []).slice(0, 3)) {
+        const row = wcEl("div", "ytds-wc-sense");
+        row.append(wcEl("span", "ytds-wc-spy", sn.pos), wcEl("span", "", sn.terms.join(", ")));
+        dict.appendChild(row);
+      }
+      if (info.example) dict.appendChild(wcEl("div", "ytds-wc-ety", info.example));
+      if (info.tr) wordTrCache.set(word + "|" + settings.targetLang, info.tr);
+      placeWordCard(w);
+    });
+  }
   function showWordCard(w) {
     if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
     const word = w.dataset.w;
+    if (w.dataset.l) {
+      wordCardFor = w;
+      if (!wordCardEl) { wordCardEl = document.createElement("div"); wordCardEl.className = "ytds-wordcard"; }
+      showWordCardGeneric(w);
+      return;
+    }
+    if (wordCardEl) wordCardEl.removeAttribute("dir");
     wordCardFor = w;
     if (!wordCardEl) {
       wordCardEl = document.createElement("div");

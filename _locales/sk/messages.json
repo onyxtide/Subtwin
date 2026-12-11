@@ -1353,5 +1353,11 @@
   },
   "provLmStudio": {
     "message": "LM Studio (lokálne)"
+  },
+  "pinyinModeLabel": {
+    "message": "Výslovnosť nad slovami"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
   }
 }

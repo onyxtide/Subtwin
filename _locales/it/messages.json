@@ -1349,5 +1349,11 @@
   },
   "provLmStudio": {
     "message": "LM Studio (locale)"
+  },
+  "pinyinModeLabel": {
+    "message": "Pronuncia sopra le parole"
+  },
+  "pinyinKnownHint": {
+    "message": "Passa sopra una parola della lingua che studi per vederne la pronuncia e il significato nella tua lingua (pinyin per il cinese, romaji per il giapponese, lettere latine per arabo, ebraico, russo, hindi e le altre). Un clic la segna come conosciuta: la lettura sparisce. Un altro clic annulla."
   }
 }

@@ -597,3 +597,5 @@ button.ytds-toggle:focus-visible {
   font-size: 20px; line-height: 1; padding: 2px 6px; cursor: pointer;
 }
 .ytds-notice-x:hover { color: #fff; }
+.ytds-wc-word { letter-spacing: 0; }
+.ytds-wordcard[dir="rtl"], .ytds-wordcard [dir="rtl"] { text-align: right; }
