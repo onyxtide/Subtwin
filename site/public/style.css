@@ -200,3 +200,7 @@ footer p { margin: 4px 0; }
 }
 .tok.known .rd { visibility: hidden; }
 .tok.study .b { text-decoration: underline dashed var(--coral); text-underline-offset: 4px; }
+
+.fixlist { list-style: none; margin: 0; padding: 0; }
+.fixlist li { padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--muted); max-width: 60em; }
+.fixlist strong { color: var(--text); font-weight: 650; margin-right: 4px; }
