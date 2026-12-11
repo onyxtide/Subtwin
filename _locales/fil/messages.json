@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Kulay ng tono (Chinese)"
+  },
+  "toneColorsPinyin": {
+    "message": "Sa pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin at mga character"
+  },
+  "presetsLabel": {
+    "message": "Mabilis na itsura"
+  },
+  "presetCinema": {
+    "message": "Sinehan"
+  },
+  "presetContrast": {
+    "message": "Mataas na contrast"
+  },
+  "presetWarm": {
+    "message": "Mainit na pag-aaral"
+  },
+  "presetDefault": {
+    "message": "Default"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

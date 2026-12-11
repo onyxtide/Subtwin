@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "성조 색상 (중국어)"
+  },
+  "toneColorsPinyin": {
+    "message": "병음에"
+  },
+  "toneColorsBoth": {
+    "message": "병음과 한자"
+  },
+  "presetsLabel": {
+    "message": "빠른 스타일"
+  },
+  "presetCinema": {
+    "message": "시네마"
+  },
+  "presetContrast": {
+    "message": "고대비"
+  },
+  "presetWarm": {
+    "message": "따뜻한 학습"
+  },
+  "presetDefault": {
+    "message": "기본값"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

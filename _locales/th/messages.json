@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "สีวรรณยุกต์ (ภาษาจีน)"
+  },
+  "toneColorsPinyin": {
+    "message": "บนพินอิน"
+  },
+  "toneColorsBoth": {
+    "message": "พินอินและตัวอักษร"
+  },
+  "presetsLabel": {
+    "message": "สไตล์ด่วน"
+  },
+  "presetCinema": {
+    "message": "โรงภาพยนตร์"
+  },
+  "presetContrast": {
+    "message": "คอนทราสต์สูง"
+  },
+  "presetWarm": {
+    "message": "เรียนโทนอุ่น"
+  },
+  "presetDefault": {
+    "message": "ค่าเริ่มต้น"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

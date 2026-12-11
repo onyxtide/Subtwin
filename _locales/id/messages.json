@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Warna nada (Mandarin)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pada pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin dan aksara"
+  },
+  "presetsLabel": {
+    "message": "Tampilan cepat"
+  },
+  "presetCinema": {
+    "message": "Bioskop"
+  },
+  "presetContrast": {
+    "message": "Kontras tinggi"
+  },
+  "presetWarm": {
+    "message": "Belajar hangat"
+  },
+  "presetDefault": {
+    "message": "Bawaan"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

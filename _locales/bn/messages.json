@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "টোনের রং (চীনা)"
+  },
+  "toneColorsPinyin": {
+    "message": "পিনইয়িনে"
+  },
+  "toneColorsBoth": {
+    "message": "পিনইয়িন ও অক্ষর"
+  },
+  "presetsLabel": {
+    "message": "দ্রুত লুক"
+  },
+  "presetCinema": {
+    "message": "সিনেমা"
+  },
+  "presetContrast": {
+    "message": "উচ্চ কনট্রাস্ট"
+  },
+  "presetWarm": {
+    "message": "উষ্ণ পড়াশোনা"
+  },
+  "presetDefault": {
+    "message": "ডিফল্ট"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

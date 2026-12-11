@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Sävyjen värit (kiina)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinyinissä"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin ja merkit"
+  },
+  "presetsLabel": {
+    "message": "Pikatyylit"
+  },
+  "presetCinema": {
+    "message": "Elokuva"
+  },
+  "presetContrast": {
+    "message": "Suuri kontrasti"
+  },
+  "presetWarm": {
+    "message": "Lämmin opiskelu"
+  },
+  "presetDefault": {
+    "message": "Oletus"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

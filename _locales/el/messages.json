@@ -1189,6 +1189,30 @@
   "pinyinModeOff": {
     "message": "Ανενεργό"
   },
+  "toneColorsLabel": {
+    "message": "Χρώματα τόνων (Κινέζικα)"
+  },
+  "toneColorsPinyin": {
+    "message": "Στο pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin και χαρακτήρες"
+  },
+  "presetsLabel": {
+    "message": "Γρήγορες εμφανίσεις"
+  },
+  "presetCinema": {
+    "message": "Σινεμά"
+  },
+  "presetContrast": {
+    "message": "Υψηλή αντίθεση"
+  },
+  "presetWarm": {
+    "message": "Ζεστή μελέτη"
+  },
+  "presetDefault": {
+    "message": "Προεπιλογή"
+  },
   "pinyinKnownHint": {
     "message": "Πέρνα τον κέρσορα πάνω από μια λέξη της γλώσσας που μαθαίνεις για να δεις την προφορά της και τη σημασία στη γλώσσα σου (pinyin για τα κινεζικά, romaji για τα ιαπωνικά, λατινικά γράμματα για αραβικά, εβραϊκά, ρωσικά, χίντι και τις υπόλοιπες). Πάτα «Γνωστή» στην κάρτα όταν την ξέρεις: η προφορά της φεύγει. Πάτα ξανά για αναίρεση."
   },

@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "声調の色分け（中国語）"
+  },
+  "toneColorsPinyin": {
+    "message": "ピンインに"
+  },
+  "toneColorsBoth": {
+    "message": "ピンインと漢字"
+  },
+  "presetsLabel": {
+    "message": "クイックスタイル"
+  },
+  "presetCinema": {
+    "message": "シネマ"
+  },
+  "presetContrast": {
+    "message": "ハイコントラスト"
+  },
+  "presetWarm": {
+    "message": "暖色の学習"
+  },
+  "presetDefault": {
+    "message": "デフォルト"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Toonkleuren (Chinees)"
+  },
+  "toneColorsPinyin": {
+    "message": "Op het pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin en karakters"
+  },
+  "presetsLabel": {
+    "message": "Snelle stijlen"
+  },
+  "presetCinema": {
+    "message": "Bioscoop"
+  },
+  "presetContrast": {
+    "message": "Hoog contrast"
+  },
+  "presetWarm": {
+    "message": "Warm studeren"
+  },
+  "presetDefault": {
+    "message": "Standaard"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

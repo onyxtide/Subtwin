@@ -55,5 +55,22 @@ eq("diag netflix", D.diagPageRef("https://www.netflix.com/watch/81234567?trackId
 eq("diag crunchyroll", D.diagPageRef("https://www.crunchyroll.com/watch/GY2P1Q98Y/the-title"), "crunchyroll watch GY2P1Q98Y");
 eq("diag other path dropped", D.diagPageRef("https://www.youtube.com/@someone/videos"), "youtube (not a video page)");
 
+// ---- the player's skin colours are the settings pages' own
+{
+  const css = fs.readFileSync(path.join(root, "skins.css"), "utf8");
+  const cjs = fs.readFileSync(path.join(root, "content.js"), "utf8");
+  const keys = JSON.parse(/const SKIN_KEYS = (\[[^\]]*\]);/.exec(cjs)[1]);
+  const table = vm.runInNewContext("(" + /const PLAYER_SKINS = (\{[\s\S]*?\n  \});/.exec(cjs)[1] + ")");
+  const re = /html\[data-skin="([a-z]+)"\] \{([^}]*)\}/g;
+  let m, n = 0;
+  while ((m = re.exec(css))) {
+    n++;
+    const toks = {};
+    for (const t of m[2].matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)) toks[t[1]] = t[2].trim();
+    eq("player skin " + m[1], JSON.stringify(table[m[1]]), JSON.stringify(keys.map((k) => toks["--" + k])));
+  }
+  eq("player skins count", Object.keys(table).length, n);
+}
+
 console.log(fails ? `${fails} of ${checks} checks failed` : `integrity: all ${checks} checks pass`);
 process.exit(fails ? 1 : 0);

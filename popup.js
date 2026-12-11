@@ -16,6 +16,7 @@ const DEFAULTS = {
   learnLang: "",               // the language being learned ("" = none set)
   ttsRead: "learn",            // read aloud the "learn" line or the "native" one
   hoverSpeak: "browser",       // say a hovered word: "off" | "browser" | "voice" | "own"
+  pinyinMode: "unknown",       // reading over words: "unknown" | "all" | "off"
   langPairs: [],               // saved [{learn, native}] pairs, switched in one click
   pairAuto: true,              // a video in a pair's learning language picks that pair
   wordAi: false,               // word readings and cards from the reader's AI model
@@ -371,6 +372,10 @@ function paintLearn() {
   if (hs) hs.value = ["off", "browser", "voice", "own"].includes(state.hoverSpeak) ? state.hoverSpeak : "browser";
   const hsRow = $("hoverSpeakRow");
   if (hsRow) hsRow.hidden = !state.learnLang;
+  const pm = $("pinyinMode");
+  if (pm) pm.value = ["unknown", "all", "off"].includes(state.pinyinMode) ? state.pinyinMode : "unknown";
+  const pmRow = $("pinyinModeRow");
+  if (pmRow) pmRow.hidden = !state.learnLang;
   paintPairs();
 }
 
@@ -2481,6 +2486,25 @@ function wireTablistKeys(listEl, tabSelector) {
   });
 }
 
+// ---- quick looks: colours, background and outline of both lines at once ----
+const PRESETS = {
+  cinema: { origColor: "#ffffff", transColor: "#ffe98a", origBgOpacity: 0, transBgOpacity: 0,
+    origStroke: "#000000", transStroke: "#000000", origStrokeOpacity: 0.9, transStrokeOpacity: 0.9 },
+  contrast: { origColor: "#ffffff", transColor: "#ffff00", origBg: "#000000", transBg: "#000000",
+    origBgOpacity: 0.85, transBgOpacity: 0.85, origStrokeOpacity: 0, transStrokeOpacity: 0 },
+  warm: { origColor: "#f3ece4", transColor: "#ffc857", origBg: "#1c1510", transBg: "#1c1510",
+    origBgOpacity: 0.72, transBgOpacity: 0.72, origStrokeOpacity: 0, transStrokeOpacity: 0 }
+};
+PRESETS.default = {};
+for (const k of Object.keys(PRESETS.cinema).concat(Object.keys(PRESETS.contrast), ["origBg", "transBg"])) {
+  PRESETS.default[k] = DEFAULTS[k];
+}
+function applyPreset(id) {
+  const p = PRESETS[id];
+  if (!p) return;
+  for (const k of Object.keys(p)) setKey(k, p[k]);
+  bindLineControls();
+}
 function bindLineControls() {
   const m = LINE[activeLine];
   $("lineShowLabel").textContent =
@@ -2564,6 +2588,8 @@ function wire() {
     if (e.target.value !== "off") setKey("hoverSpeakMode", e.target.value);
   });
   guardArrows($("hoverSpeak"));
+  $("pinyinMode").addEventListener("change", (e) => setKey("pinyinMode", e.target.value));
+  guardArrows($("pinyinMode"));
 
   $("subFileOpen").addEventListener("click", async () => {
     const tab = await getActiveTab();
@@ -2818,6 +2844,8 @@ function wire() {
     b.addEventListener("click", () => { activeLine = b.dataset.line; bindLineControls(); }));
 
   // per-line controls write to the ACTIVE line's keys
+  document.querySelectorAll(".preset").forEach((b) =>
+    b.addEventListener("click", () => applyPreset(b.dataset.preset)));
   $("lineShow").addEventListener("change", (e) => setKey(LINE[activeLine].show, e.target.checked));
   $("lineFont").addEventListener("change", (e) => {
     if (e.target.value === FONT_MORE) {
@@ -2940,7 +2968,7 @@ function wire() {
       // page and the player only, so only a remove reaches them.
       chrome.storage.sync.remove(["ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
         "thirdLine", "pinyinMode", "ttsFollowSpeed", "hoverSpeakMode",
-        "hoverTtsProvider", "hoverTtsVoice"]);
+        "hoverTtsProvider", "hoverTtsVoice", "toneColors"]);
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
     } catch (_e) { /* ignore */ }

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "टोन के रंग (चीनी)"
+  },
+  "toneColorsPinyin": {
+    "message": "पिनयिन पर"
+  },
+  "toneColorsBoth": {
+    "message": "पिनयिन और अक्षर"
+  },
+  "presetsLabel": {
+    "message": "त्वरित लुक"
+  },
+  "presetCinema": {
+    "message": "सिनेमा"
+  },
+  "presetContrast": {
+    "message": "उच्च कंट्रास्ट"
+  },
+  "presetWarm": {
+    "message": "गर्म अध्ययन"
+  },
+  "presetDefault": {
+    "message": "डिफ़ॉल्ट"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

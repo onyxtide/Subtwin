@@ -665,9 +665,36 @@
       wordInfoCache.clear();
       if (globalThis.DS_PINYIN && DS_PINYIN.clearReadings) DS_PINYIN.clearReadings();
       rewriteLines();
-    } else if (area === "sync" && "pinyinMode" in changes) rewriteLines();
+    } else if (area === "sync" && ("pinyinMode" in changes || "toneColors" in changes)) rewriteLines();
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
+
+  // ---- skin --------------------------------------------------------------
+  // The look picked in the settings (uiSkin) paints the player's own menu,
+  // word card, summary and notices too. Its colours are page-level custom
+  // properties under --ytds-*, which no site uses; content.css falls back to
+  // the default look when none is set. Values mirror skins.css (checked by
+  // tools/test-integrity.js).
+  const SKIN_KEYS = ["bg", "surface", "surface-2", "line", "txt", "muted", "accent", "scroll", "line-hi"];
+  const PLAYER_SKINS = {
+    ember: ["#140e0a", "#1c1510", "#261c16", "#3a2c22", "#f3ece4", "#b9a89a", "#ec9e5d", "#4a382c", "#5e4838"],
+    mocha: ["#1a1815", "#262220", "#322c28", "#453e38", "#eaddcf", "#a5998e", "#8ba876", "#574d45", "#6b5f55"],
+    ink: ["#000000", "#0c0c0e", "#16161a", "#2a2a32", "#ececf1", "#9a9aa8", "#8ba3c7", "#26262e", "#3a3a45"],
+    dusk: ["#121018", "#1a1722", "#231f2c", "#332e42", "#ece8f4", "#a89bb8", "#b794f6", "#3b3550", "#4e4668"],
+    neon: ["#07080c", "#0d0f16", "#141826", "#1e2333", "#e8ecf1", "#8f97ad", "#38e8ff", "#232a3d", "#33405c"],
+  };
+  function applySkin(id) {
+    const root = document.documentElement;
+    const vals = PLAYER_SKINS[id];
+    for (let i = 0; i < SKIN_KEYS.length; i++) {
+      if (vals) root.style.setProperty("--ytds-" + SKIN_KEYS[i], vals[i]);
+      else root.style.removeProperty("--ytds-" + SKIN_KEYS[i]);
+    }
+  }
+  try {
+    chrome.storage.sync.get({ uiSkin: "default" }, (got) => { void chrome.runtime.lastError; applySkin(got && got.uiSkin); });
+    chrome.storage.onChanged.addListener((ch, area) => { if (area === "sync" && ch.uiSkin) applySkin(ch.uiSkin.newValue); });
+  } catch (_e) { /* extension context gone */ }
 
   // ---- generic helpers -----------------------------------------------------
   // Site-specific answers come from the adapter (sites/<site>/site.js),
@@ -2100,6 +2127,7 @@
     });
     wordDict(word, (d) => {
       if (!live()) return;
+      if (d && d.hsk) top.appendChild(wcEl("span", "ytds-wc-hsk", "HSK " + (d.hsk >= 7 ? "7-9" : d.hsk)));
       wcRenderDict(dict, d, word, py.textContent);
       placeWordCard(wordCardFor);
       // With the AI model on, an example sentence joins the dictionary.

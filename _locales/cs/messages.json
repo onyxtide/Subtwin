@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Barvy tónů (čínština)"
+  },
+  "toneColorsPinyin": {
+    "message": "Na pchin-jinu"
+  },
+  "toneColorsBoth": {
+    "message": "Pchin-jin i znaky"
+  },
+  "presetsLabel": {
+    "message": "Rychlé vzhledy"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Vysoký kontrast"
+  },
+  "presetWarm": {
+    "message": "Teplé studium"
+  },
+  "presetDefault": {
+    "message": "Výchozí"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

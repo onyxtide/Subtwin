@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "టోన్ రంగులు (చైనీస్)"
+  },
+  "toneColorsPinyin": {
+    "message": "పిన్యిన్‌పై"
+  },
+  "toneColorsBoth": {
+    "message": "పిన్యిన్ మరియు అక్షరాలు"
+  },
+  "presetsLabel": {
+    "message": "త్వరిత రూపాలు"
+  },
+  "presetCinema": {
+    "message": "సినిమా"
+  },
+  "presetContrast": {
+    "message": "అధిక కాంట్రాస్ట్"
+  },
+  "presetWarm": {
+    "message": "వెచ్చని అధ్యయనం"
+  },
+  "presetDefault": {
+    "message": "డిఫాల్ట్"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },

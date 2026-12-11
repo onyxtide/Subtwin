@@ -1141,6 +1141,30 @@
   "pinyinModeOff": {
     "message": "Desactivado"
   },
+  "toneColorsLabel": {
+    "message": "Colores de los tonos (chino)"
+  },
+  "toneColorsPinyin": {
+    "message": "En el pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin y caracteres"
+  },
+  "presetsLabel": {
+    "message": "Estilos rápidos"
+  },
+  "presetCinema": {
+    "message": "Cine"
+  },
+  "presetContrast": {
+    "message": "Alto contraste"
+  },
+  "presetWarm": {
+    "message": "Estudio cálido"
+  },
+  "presetDefault": {
+    "message": "Predeterminado"
+  },
   "pinyinKnownHint": {
     "message": "Pasa el cursor sobre una palabra del idioma que aprendes para ver su pronunciación y su significado en tu idioma (pinyin para el chino, romaji para el japonés, letras latinas para árabe, hebreo, ruso, hindi y los demás). Pulsa «Conocida» en la ficha cuando ya la sepas: su lectura desaparece. Púlsalo otra vez para deshacer."
   },

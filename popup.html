@@ -97,6 +97,16 @@
           <option value="off" data-i18n="hoverSpeakOff">Off</option>
         </select>
       </div>
+      <!-- The reading over the words, switched here for a quick listening
+           test without it (the same setting as Word Hovering in Settings). -->
+      <div class="row" id="pinyinModeRow" hidden>
+        <label for="pinyinMode" data-i18n="pinyinModeLabel">Pronunciation over words</label>
+        <select id="pinyinMode">
+          <option value="unknown" data-i18n="pinyinModeUnknown">Only new words</option>
+          <option value="all" data-i18n="pinyinModeAll">Every word</option>
+          <option value="off" data-i18n="pinyinModeOff">Off</option>
+        </select>
+      </div>
 
 
       <div class="row">
@@ -326,6 +336,17 @@
              aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <div id="lineBody" hidden>
+      <!-- One click sets both lines' colours, background and outline;
+           sizes and fonts stay as they are. -->
+      <div class="row" id="presetRow">
+        <label id="presetsLabel" data-i18n="presetsLabel">Quick looks</label>
+        <div class="presets" role="group" aria-labelledby="presetsLabel">
+          <button type="button" class="preset" data-preset="cinema" data-i18n="presetCinema">Cinema</button>
+          <button type="button" class="preset" data-preset="contrast" data-i18n="presetContrast">High contrast</button>
+          <button type="button" class="preset" data-preset="warm" data-i18n="presetWarm">Warm study</button>
+          <button type="button" class="preset" data-preset="default" data-i18n="presetDefault">Default</button>
+        </div>
+      </div>
       <div class="tabs" id="lineTabs" role="tablist" aria-label="字幕行" data-i18n-aria="lineTabsAria">
         <button class="tab" id="tab-trans" data-line="trans" type="button" role="tab"
                 aria-controls="lineEditor" aria-selected="true" data-i18n="tabTrans">译文</button>

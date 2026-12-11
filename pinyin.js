@@ -412,6 +412,31 @@
   // learnLang: the language being learned. A line in that language (other
   // than Chinese, which keeps its own path below) gets word spans and
   // readings for every script.
+  // Tone colours (opt-in, toneColors: off | pinyin | both): each syllable of
+  // the pinyin, and with "both" each character too, in its tone's colour
+  // (content.css .ytds-t1 to .ytds-t5), as Pleco and Hanping do.
+  let toneColors = "off";
+  try {
+    chrome.storage.sync.get({ toneColors: "off" }, (got) => { void chrome.runtime.lastError; toneColors = (got && got.toneColors) || "off"; });
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area === "sync" && ch.toneColors) toneColors = ch.toneColors.newValue || "off";
+    });
+  } catch (_e) { /* not in an extension page */ }
+  const TONE_MARKS = ["āēīōūǖĀĒĪŌŪǕ", "áéíóúǘÁÉÍÓÚǗ", "ǎěǐǒǔǚǍĚǏǑǓǙ", "àèìòùǜÀÈÌÒÙǛ"];
+  function toneOf(syl) {
+    const s = String(syl || "");
+    for (let t = 0; t < 4; t++) for (const ch of s) if (TONE_MARKS[t].indexOf(ch) >= 0) return t + 1;
+    const n = /([1-5])$/.exec(s);
+    return n ? +n[1] : 5;
+  }
+  function toneSpans(parent, parts, syls) {
+    parts.forEach((p, i) => {
+      const sp = document.createElement("span");
+      sp.className = "ytds-t" + toneOf(syls[i]);
+      sp.textContent = p;
+      parent.appendChild(sp);
+    });
+  }
   function render(el, text, mode, learnLang) {
     el.__dsRaw = text;
     if (!mode || mode === "off" || !text) { el.textContent = text; return false; }
@@ -449,13 +474,18 @@
       const ctxPy = tok.py.join(" ");
       const wordPy = tok.py.join("");
       if (ctxPy) span.dataset.py = ctxPy;
+      const chars = Array.from(w);
+      const tones = toneColors !== "off" && tok.py.length === chars.length;
       if ((mode === "all" || !isKnown) && wordPy) {
         const ruby = document.createElement("ruby");
-        ruby.appendChild(document.createTextNode(w));
+        if (tones && toneColors === "both") toneSpans(ruby, chars, tok.py);
+        else ruby.appendChild(document.createTextNode(w));
         const rt = document.createElement("rt");
-        rt.textContent = wordPy;
+        if (tones) toneSpans(rt, tok.py, tok.py); else rt.textContent = wordPy;
         ruby.appendChild(rt);
         span.appendChild(ruby);
+      } else if (tones && toneColors === "both") {
+        toneSpans(span, chars, tok.py);
       } else {
         span.textContent = w;
       }

@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "toneColorsLabel": {
+    "message": "Màu thanh điệu (tiếng Trung)"
+  },
+  "toneColorsPinyin": {
+    "message": "Trên pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin và chữ Hán"
+  },
+  "presetsLabel": {
+    "message": "Kiểu nhanh"
+  },
+  "presetCinema": {
+    "message": "Điện ảnh"
+  },
+  "presetContrast": {
+    "message": "Tương phản cao"
+  },
+  "presetWarm": {
+    "message": "Học ấm áp"
+  },
+  "presetDefault": {
+    "message": "Mặc định"
+  },
   "pinyinKnownClear": {
     "message": "Forget known words"
   },
