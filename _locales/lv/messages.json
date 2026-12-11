@@ -582,7 +582,7 @@
     "message": "Saskarnes izskats"
   },
   "uiSkinHint": {
-    "message": "Maina tikai šī paplašinājuma lodziņu un iestatījumus. Pašu subtitru fonts, krāsa un izmērs tiek iestatīti lodziņa kartītē „Rindas stils“."
+    "message": "Iekrāso paplašinājuma uznirstošo logu un iestatījumus, kā arī tā izvēlni un vārdu kartītes atskaņotājā. Subtitru rindu izskatu (fonts, krāsa, izmērs) iestata uznirstošā loga kartītē Rindas stils."
   },
   "skinDefault": {
     "message": "Noklusējums"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Apturēt video, kamēr atvērta vārda kartīte"
+  },
+  "blurNativeLabel": {
+    "message": "Izpludināt manas valodas rindu, līdz norādu uz to"
+  },
+  "backupTitle": {
+    "message": "Dublējums"
+  },
+  "backupExport": {
+    "message": "Saglabāt dublējumu"
+  },
+  "backupImport": {
+    "message": "Atjaunot no faila"
+  },
+  "backupHint": {
+    "message": "Iestatījumi, vārdu saraksti un saglabātās kartītes vienā failā. API atslēgas nav iekļautas. Atjaunojot faila vārdi tiek pievienoti tavējiem."
+  },
+  "backupBad": {
+    "message": "Šis fails nav Subtwin dublējums."
+  },
+  "backupDone": {
+    "message": "Atjaunots. Pievienoti jauni vārdi: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Toņu krāsas (ķīniešu)"

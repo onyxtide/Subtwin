@@ -582,7 +582,7 @@
     "message": "Udseende af grænsefladen"
   },
   "uiSkinHint": {
-    "message": "Gælder kun udvidelsens egen popup og indstillinger. Underteksternes skrifttype, farve og størrelse ændres under ”Linjestil” i popuppen."
+    "message": "Farver udvidelsens popup og indstillinger samt dens menu og ordkort i afspilleren. Undertekstlinjernes udseende (skrift, farve, størrelse) indstilles i popuppens kort Linjestil."
   },
   "skinDefault": {
     "message": "Standard"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Sæt videoen på pause, mens et ordkort er åbent"
+  },
+  "blurNativeLabel": {
+    "message": "Slør linjen på mit sprog, indtil jeg peger på den"
+  },
+  "backupTitle": {
+    "message": "Sikkerhedskopi"
+  },
+  "backupExport": {
+    "message": "Gem kopi"
+  },
+  "backupImport": {
+    "message": "Gendan fra fil"
+  },
+  "backupHint": {
+    "message": "Dine indstillinger, ordlister og gemte ordkort i én fil. API-nøgler er ikke med. Gendannelse lægger filens ord til dine."
+  },
+  "backupBad": {
+    "message": "Denne fil er ikke en Subtwin-kopi."
+  },
+  "backupDone": {
+    "message": "Gendannet. $N$ nye ord tilføjet.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Tonefarver (kinesisk)"

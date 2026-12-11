@@ -771,7 +771,7 @@
     "message": "Aspecto de la interfaz"
   },
   "uiSkinHint": {
-    "message": "Solo afecta a la ventana emergente y los ajustes de la extensión. La fuente, color y tamaño de los subtítulos se configuran en la tarjeta «Estilo de línea» de la ventana."
+    "message": "Pinta la ventana emergente y los ajustes de la extensión, y su menú y tarjetas de palabras en el reproductor. El aspecto de las líneas de subtítulos (fuente, color, tamaño) se ajusta en la tarjeta Estilo de línea de la ventana emergente."
   },
   "skinDefault": {
     "message": "Predeterminado"
@@ -1140,6 +1140,35 @@
   },
   "pinyinModeOff": {
     "message": "Desactivado"
+  },
+  "cardPauseLabel": {
+    "message": "Pausar el vídeo mientras haya una tarjeta de palabra abierta"
+  },
+  "blurNativeLabel": {
+    "message": "Difuminar la línea en mi idioma hasta que pase el cursor"
+  },
+  "backupTitle": {
+    "message": "Copia de seguridad"
+  },
+  "backupExport": {
+    "message": "Guardar copia"
+  },
+  "backupImport": {
+    "message": "Restaurar desde archivo"
+  },
+  "backupHint": {
+    "message": "Tus ajustes, listas de palabras y tarjetas guardadas en un solo archivo. No incluye las claves de API. Al restaurar, las palabras del archivo se suman a las tuyas."
+  },
+  "backupBad": {
+    "message": "Este archivo no es una copia de Subtwin."
+  },
+  "backupDone": {
+    "message": "Restaurado. Se añadieron $N$ palabras nuevas.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Colores de los tonos (chino)"

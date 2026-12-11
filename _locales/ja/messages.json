@@ -771,7 +771,7 @@
     "message": "インターフェースの外観"
   },
   "uiSkinHint": {
-    "message": "この拡張機能のポップアップと設定画面にのみ適用されます。動画上の字幕のフォントや色、サイズは、ポップアップの「行のスタイル」で設定します。"
+    "message": "この拡張機能のポップアップと設定、プレーヤー内のメニューと単語カードの見た目を変えます。字幕行の見た目（フォント、色、サイズ）はポップアップの「行のスタイル」で設定します。"
   },
   "skinDefault": {
     "message": "デフォルト"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "単語カードを開いている間は動画を一時停止"
+  },
+  "blurNativeLabel": {
+    "message": "自分の言語の行をポインターを合わせるまでぼかす"
+  },
+  "backupTitle": {
+    "message": "バックアップ"
+  },
+  "backupExport": {
+    "message": "バックアップを保存"
+  },
+  "backupImport": {
+    "message": "ファイルから復元"
+  },
+  "backupHint": {
+    "message": "設定、単語リスト、保存した単語カードを1つのファイルに。APIキーは含まれません。復元するとファイルの単語があなたの単語に追加されます。"
+  },
+  "backupBad": {
+    "message": "このファイルは Subtwin のバックアップではありません。"
+  },
+  "backupDone": {
+    "message": "復元しました。新しい単語を $N$ 語追加しました。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "声調の色分け（中国語）"

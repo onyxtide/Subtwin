@@ -582,7 +582,7 @@
     "message": "Penampilan antara muka"
   },
   "uiSkinHint": {
-    "message": "Hanya untuk pop timbul dan halaman tetapan sambungan ni. Fon, warna dan saiz sari kata tu sendiri ditetapkan dalam kad “Gaya baris” pada pop timbul."
+    "message": "Mewarnakan popup dan tetapan sambungan, serta menu dan kad perkataannya dalam pemain. Rupa baris sari kata (fon, warna, saiz) ditetapkan dalam kad Gaya baris pada popup."
   },
   "skinDefault": {
     "message": "Lalai"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Jeda video semasa kad perkataan dibuka"
+  },
+  "blurNativeLabel": {
+    "message": "Kaburkan baris bahasa saya sehingga saya menunjuknya"
+  },
+  "backupTitle": {
+    "message": "Sandaran"
+  },
+  "backupExport": {
+    "message": "Simpan sandaran"
+  },
+  "backupImport": {
+    "message": "Pulihkan daripada fail"
+  },
+  "backupHint": {
+    "message": "Tetapan, senarai perkataan dan kad perkataan tersimpan dalam satu fail. Kunci API tidak disertakan. Pemulihan menambah perkataan fail kepada milik anda."
+  },
+  "backupBad": {
+    "message": "Fail ini bukan sandaran Subtwin."
+  },
+  "backupDone": {
+    "message": "Dipulihkan. $N$ perkataan baharu ditambah.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Warna nada (Cina)"

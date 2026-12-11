@@ -582,7 +582,7 @@
     "message": "Gränssnittsutseende"
   },
   "uiSkinHint": {
-    "message": "Gäller bara tilläggets egen popup och inställningar. Själva undertexternas typsnitt, färg och storlek ändras i kortet ”Radstil” i popupen."
+    "message": "Färgar tilläggets popup och inställningar samt dess meny och ordkort i spelaren. Hur undertextraderna ser ut (typsnitt, färg, storlek) ställs in i popupens kort Radstil."
   },
   "skinDefault": {
     "message": "Standard"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pausa videon medan ett ordkort är öppet"
+  },
+  "blurNativeLabel": {
+    "message": "Gör raden på mitt språk suddig tills jag pekar på den"
+  },
+  "backupTitle": {
+    "message": "Säkerhetskopia"
+  },
+  "backupExport": {
+    "message": "Spara kopia"
+  },
+  "backupImport": {
+    "message": "Återställ från fil"
+  },
+  "backupHint": {
+    "message": "Inställningar, ordlistor och sparade ordkort i en fil. API-nycklar ingår inte. Återställning lägger till filens ord till dina."
+  },
+  "backupBad": {
+    "message": "Den här filen är inte en Subtwin-kopia."
+  },
+  "backupDone": {
+    "message": "Återställt. $N$ nya ord tillagda.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Tonfärger (kinesiska)"

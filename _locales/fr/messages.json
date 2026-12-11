@@ -771,7 +771,7 @@
     "message": "Apparence de l’interface"
   },
   "uiSkinHint": {
-    "message": "Uniquement pour la fenêtre et les réglages de l’extension. La police, couleur et taille des sous-titres eux-mêmes se règlent dans la carte « Style de ligne » de la fenêtre."
+    "message": "Habille la fenêtre et les réglages de l'extension, ainsi que son menu et ses fiches de mots dans le lecteur. L'apparence des lignes de sous-titres (police, couleur, taille) se règle dans la carte Style de ligne de la fenêtre."
   },
   "skinDefault": {
     "message": "Par défaut"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Mettre la vidéo en pause pendant qu'une fiche de mot est ouverte"
+  },
+  "blurNativeLabel": {
+    "message": "Flouter la ligne dans ma langue jusqu'à ce que je la survole"
+  },
+  "backupTitle": {
+    "message": "Sauvegarde"
+  },
+  "backupExport": {
+    "message": "Enregistrer la sauvegarde"
+  },
+  "backupImport": {
+    "message": "Restaurer depuis un fichier"
+  },
+  "backupHint": {
+    "message": "Tes réglages, listes de mots et fiches enregistrées dans un seul fichier. Les clés d'API ne sont pas incluses. La restauration ajoute les mots du fichier aux tiens."
+  },
+  "backupBad": {
+    "message": "Ce fichier n'est pas une sauvegarde Subtwin."
+  },
+  "backupDone": {
+    "message": "Restauré. $N$ nouveaux mots ajoutés.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Couleurs des tons (chinois)"

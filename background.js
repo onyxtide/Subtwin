@@ -1377,6 +1377,48 @@ function vocabEdit(ops, opts) {
   });
 }
 
+// Restore from a backup file (Settings > About): the backup's words join the
+// lists, never replace them. A word on both sides keeps the newer entry, a
+// word known on one side and starred on the other goes where it was put
+// last, and a saved card is only taken when there is none here.
+function vocabImport(data) {
+  return vocabLocked(async () => {
+    const got = await localGet({ knownWords: [], knownInfo: {}, studyInfo: {}, wordCards: {} });
+    const obj = (x) => (x && typeof x === "object" && !Array.isArray(x)) ? x : {};
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const info = Object.assign({}, obj(got.knownInfo)), study = Object.assign({}, obj(got.studyInfo));
+    const words = new Set(Array.isArray(got.knownWords) ? got.knownWords : []);
+    const cards = Object.assign({}, obj(got.wordCards));
+    const inWords = Array.isArray(data.knownWords) ? data.knownWords : [];
+    const inInfo = obj(data.knownInfo), inStudy = obj(data.studyInfo), inCards = obj(data.wordCards);
+    const tOf = (e) => (e && +e.t) || 0;
+    let added = 0;
+    const take = (w, entry, list) => {
+      w = String(w || "").slice(0, 80);
+      if (!w) return;
+      const e = obj(entry);
+      const mine = list === "study" ? study : info, other = list === "study" ? info : study;
+      if (has(other, w) || (list === "study" && words.has(w))) {
+        if (tOf(other[w]) >= tOf(e)) return;               // put on the other list later
+        delete other[w];
+        if (list === "study") words.delete(w);
+      }
+      if (has(mine, w) && tOf(mine[w]) >= tOf(e) && (list === "study" || words.has(w))) return;
+      if (!has(mine, w) && !(list === "known" && words.has(w))) added++;
+      mine[w] = Object.assign({}, e, { t: tOf(e) || Date.now() });
+      if (list === "known") words.add(w);
+    };
+    for (const w of inWords) take(w, inInfo[w] || {}, "known");
+    for (const w of Object.keys(inStudy)) take(w, inStudy[w], "study");
+    let cardsAdded = 0;
+    for (const k of Object.keys(inCards)) {
+      if (!has(cards, k) && inCards[k] && typeof inCards[k] === "object") { cards[k] = inCards[k]; cardsAdded++; }
+    }
+    await localSet({ knownWords: Array.from(words), knownInfo: info, studyInfo: study, wordCards: cards });
+    return { added, cardsAdded, words: words.size, study: Object.keys(study).length };
+  });
+}
+
 // Optional AI for words: when the reader turns "Use my AI model for words" on
 // and the translation provider is a chat model, readings and word cards come
 // from that model instead of the free endpoint. Any failure falls back to the
@@ -3552,7 +3594,7 @@ async function uiTableFor() {
 // the reader's account. Only the extension's own pages (popup, settings) ask
 // for them; a tab, even one of our content scripts, never does.
 const PAGE_ONLY = new Set(["guessTargetLang", "byoTest", "byoModels", "ttsTest",
-  "ttsModels", "ttsVoices", "catalogTag"]);
+  "ttsModels", "ttsVoices", "catalogTag", "vocabImport"]);
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && PAGE_ONLY.has(msg.type) && sender && sender.tab) {
     sendResponse({ ok: false, code: "refused" });
@@ -3687,6 +3729,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     saveWordCard(w, l, String(msg.targetLang || ""), String(msg.py || ""))
       .then((card) => sendResponse({ ok: true, card }))
       .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "vocabImport") {
+    vocabImport(msg.data && typeof msg.data === "object" ? msg.data : {})
+      .then((r) => sendResponse(Object.assign({ ok: true }, r)))
+      .catch((e) => sendResponse({ ok: false, error: String(e && e.message || e) }));
     return true;
   }
   if (msg && msg.type === "dictLookup") {

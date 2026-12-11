@@ -582,7 +582,7 @@
     "message": "Vzhľad rozhrania"
   },
   "uiSkinHint": {
-    "message": "Platí len pre vyskakovacie okno a nastavenia tohto rozšírenia. Písmo, farba a veľkosť samotných titulkov sa upravuje na karte „Štýl riadka“ vo vyskakovacom okne."
+    "message": "Mení vzhľad vyskakovacieho okna a nastavení rozšírenia aj jeho ponuky a kariet slov v prehrávači. Vzhľad riadkov titulkov (písmo, farba, veľkosť) nastavíš v karte Štýl riadka vo vyskakovacom okne."
   },
   "skinDefault": {
     "message": "Predvolené"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pozastaviť video, kým je otvorená karta slova"
+  },
+  "blurNativeLabel": {
+    "message": "Rozmazať riadok v mojom jazyku, kým naň neukážem"
+  },
+  "backupTitle": {
+    "message": "Záloha"
+  },
+  "backupExport": {
+    "message": "Uložiť zálohu"
+  },
+  "backupImport": {
+    "message": "Obnoviť zo súboru"
+  },
+  "backupHint": {
+    "message": "Nastavenia, zoznamy slov a uložené karty v jednom súbore. Kľúče API nie sú zahrnuté. Obnovenie pridá slová zo súboru k tvojim."
+  },
+  "backupBad": {
+    "message": "Tento súbor nie je záloha Subtwin."
+  },
+  "backupDone": {
+    "message": "Obnovené. Pridaných nových slov: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Farby tónov (čínština)"

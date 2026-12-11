@@ -771,7 +771,7 @@
     "message": "Oberflächendesign"
   },
   "uiSkinHint": {
-    "message": "Gilt nur für das Popup und die Einstellungen dieser Erweiterung. Schriftart, Farbe und Größe der Untertitel selbst werden im Bereich „Zeilenstil“ im Popup angepasst."
+    "message": "Gestaltet Popup und Einstellungen der Erweiterung sowie ihr Menü und die Wortkarten im Player. Wie die Untertitelzeilen aussehen (Schrift, Farbe, Größe), stellst du im Popup unter Zeilenstil ein."
   },
   "skinDefault": {
     "message": "Standard"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Video anhalten, solange eine Wortkarte offen ist"
+  },
+  "blurNativeLabel": {
+    "message": "Zeile in meiner Sprache verschwommen, bis ich darauf zeige"
+  },
+  "backupTitle": {
+    "message": "Sicherung"
+  },
+  "backupExport": {
+    "message": "Sicherung speichern"
+  },
+  "backupImport": {
+    "message": "Aus Datei wiederherstellen"
+  },
+  "backupHint": {
+    "message": "Einstellungen, Wortlisten und gespeicherte Wortkarten in einer Datei. API-Schlüssel sind nicht enthalten. Beim Wiederherstellen kommen die Wörter der Datei zu deinen dazu."
+  },
+  "backupBad": {
+    "message": "Diese Datei ist keine Subtwin-Sicherung."
+  },
+  "backupDone": {
+    "message": "Wiederhergestellt. $N$ neue Wörter hinzugefügt.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Tonfarben (Chinesisch)"

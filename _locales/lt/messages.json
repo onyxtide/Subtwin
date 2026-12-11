@@ -582,7 +582,7 @@
     "message": "Sąsajos išvaizda"
   },
   "uiSkinHint": {
-    "message": "Veikia tik šio plėtinio iššokantįjį langelį ir nustatymus. Pačių subtitrų šriftas, spalva ir dydis nustatomi langelio kortelėje „Eilutės stilius“."
+    "message": "Nuspalvina plėtinio iššokantįjį langą ir nustatymus, taip pat jo meniu ir žodžių korteles grotuve. Subtitrų eilučių išvaizda (šriftas, spalva, dydis) nustatoma iššokančiojo lango kortelėje Eilutės stilius."
   },
   "skinDefault": {
     "message": "Numatytoji"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pristabdyti vaizdo įrašą, kol atidaryta žodžio kortelė"
+  },
+  "blurNativeLabel": {
+    "message": "Sulieti mano kalbos eilutę, kol užvesiu žymeklį"
+  },
+  "backupTitle": {
+    "message": "Atsarginė kopija"
+  },
+  "backupExport": {
+    "message": "Išsaugoti kopiją"
+  },
+  "backupImport": {
+    "message": "Atkurti iš failo"
+  },
+  "backupHint": {
+    "message": "Nustatymai, žodžių sąrašai ir išsaugotos kortelės viename faile. API raktai neįtraukiami. Atkuriant failo žodžiai pridedami prie tavo."
+  },
+  "backupBad": {
+    "message": "Šis failas nėra Subtwin kopija."
+  },
+  "backupDone": {
+    "message": "Atkurta. Pridėta naujų žodžių: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Tonų spalvos (kinų)"

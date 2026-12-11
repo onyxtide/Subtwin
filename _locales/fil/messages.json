@@ -582,7 +582,7 @@
     "message": "Hitsura ng interface"
   },
   "uiSkinHint": {
-    "message": "Para lang sa sariling popup at setting ng extension na 'to. Inaayos ang font, kulay, at laki ng mga subtitle sa card na “Istilo ng linya” ng popup."
+    "message": "Kinukulayan ang popup at settings ng extension, pati ang menu at mga word card nito sa player. Ang itsura ng mga linya ng subtitle (font, kulay, laki) ay itinatakda sa card na Line style ng popup."
   },
   "skinDefault": {
     "message": "Default"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "I-pause ang video habang bukas ang word card"
+  },
+  "blurNativeLabel": {
+    "message": "I-blur ang linya sa wika ko hanggang ituro ko ito"
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "backupExport": {
+    "message": "I-save ang backup"
+  },
+  "backupImport": {
+    "message": "Ibalik mula sa file"
+  },
+  "backupHint": {
+    "message": "Ang settings, mga listahan ng salita at naka-save na word card sa iisang file. Hindi kasama ang mga API key. Ang pag-restore ay nagdadagdag ng mga salita ng file sa iyo."
+  },
+  "backupBad": {
+    "message": "Hindi Subtwin backup ang file na ito."
+  },
+  "backupDone": {
+    "message": "Naibalik. $N$ bagong salita ang naidagdag.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Kulay ng tono (Chinese)"

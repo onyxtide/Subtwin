@@ -55,6 +55,7 @@ const DEFAULTS = {
   position: "bottom",          // "top" | "center" | "bottom"
   posMode: "preset",           // "preset" | "custom"
   selectText: false,           // lines take the pointer for select-and-copy
+  blurNative: false,           // my language's line blurred until hovered
   posXpct: 50,
   posYpct: 90,
   // original line
@@ -2538,6 +2539,7 @@ function bindUI() {
   $("enabled").checked = state.enabled;
   $("updateNotes").checked = !!state.updateNotes;
   $("selectText").checked = !!state.selectText;
+  $("blurNative").checked = !!state.blurNative;
   paintLangs();
   $("backend").value = state.engine;
   $("backendGtxHint").hidden = state.engine !== "gtx";
@@ -2562,6 +2564,7 @@ function wire() {
   $("diagCopy").addEventListener("click", onDiagCopy);
   $("updateNotes").addEventListener("change", (e) => setKey("updateNotes", e.target.checked));
   $("selectText").addEventListener("change", (e) => setKey("selectText", e.target.checked));
+  $("blurNative").addEventListener("change", (e) => setKey("blurNative", e.target.checked));
   $("targetLang").addEventListener("change", (e) => {
     if (e.target.value === MANAGE) {
       e.target.value = state.targetLang;   // put it back before leaving
@@ -2968,7 +2971,7 @@ function wire() {
       // page and the player only, so only a remove reaches them.
       chrome.storage.sync.remove(["ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
         "thirdLine", "pinyinMode", "ttsFollowSpeed", "hoverSpeakMode",
-        "hoverTtsProvider", "hoverTtsVoice", "toneColors"]);
+        "hoverTtsProvider", "hoverTtsVoice", "toneColors", "cardPause"]);
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
     } catch (_e) { /* ignore */ }

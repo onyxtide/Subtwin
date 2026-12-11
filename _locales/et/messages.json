@@ -771,7 +771,7 @@
     "message": "Liidese välimus"
   },
   "uiSkinHint": {
-    "message": "Mõjutab ainult selle laienduse hüpikakent ja seadeid. Subtiitrite fonti, värvi ja suurust saab muuta hüpikakna kaardil „Rea stiil“."
+    "message": "Värvib laienduse hüpikakna ja seaded ning selle menüü ja sõnakaardid mängijas. Subtiitriridade välimus (font, värv, suurus) määratakse hüpikakna kaardil Rea stiil."
   },
   "skinDefault": {
     "message": "Vaikimisi"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Peata video, kuni sõnakaart on avatud"
+  },
+  "blurNativeLabel": {
+    "message": "Hägusta minu keele rida, kuni osutan sellele"
+  },
+  "backupTitle": {
+    "message": "Varukoopia"
+  },
+  "backupExport": {
+    "message": "Salvesta varukoopia"
+  },
+  "backupImport": {
+    "message": "Taasta failist"
+  },
+  "backupHint": {
+    "message": "Seaded, sõnaloendid ja salvestatud sõnakaardid ühes failis. API-võtmeid ei lisata. Taastamine lisab faili sõnad sinu omadele."
+  },
+  "backupBad": {
+    "message": "See fail ei ole Subtwini varukoopia."
+  },
+  "backupDone": {
+    "message": "Taastatud. Lisati $N$ uut sõna.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Toonide värvid (hiina)"

@@ -771,7 +771,7 @@
     "message": "Käyttöliittymän ulkoasu"
   },
   "uiSkinHint": {
-    "message": "Vaikuttaa vain tämän laajennuksen ponnahdusikkunaan ja asetuksiin. Tekstitysten fontti, väri ja koko säädetään ponnahdusikkunan ”Rivityyli”-kohdassa."
+    "message": "Muuttaa laajennuksen ponnahdusikkunan ja asetusten sekä soittimen valikon ja sanakorttien ulkoasun. Tekstitysrivien ulkoasu (fontti, väri, koko) asetetaan ponnahdusikkunan Rivin tyyli -kortissa."
   },
   "skinDefault": {
     "message": "Oletus"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pysäytä video, kun sanakortti on auki"
+  },
+  "blurNativeLabel": {
+    "message": "Sumenna oman kieleni rivi, kunnes osoitan sitä"
+  },
+  "backupTitle": {
+    "message": "Varmuuskopio"
+  },
+  "backupExport": {
+    "message": "Tallenna varmuuskopio"
+  },
+  "backupImport": {
+    "message": "Palauta tiedostosta"
+  },
+  "backupHint": {
+    "message": "Asetukset, sanalistat ja tallennetut sanakortit yhdessä tiedostossa. API-avaimet eivät ole mukana. Palautus lisää tiedoston sanat omiisi."
+  },
+  "backupBad": {
+    "message": "Tämä tiedosto ei ole Subtwinin varmuuskopio."
+  },
+  "backupDone": {
+    "message": "Palautettu. Lisättiin $N$ uutta sanaa.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Sävyjen värit (kiina)"

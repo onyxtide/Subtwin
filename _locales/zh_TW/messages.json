@@ -582,7 +582,7 @@
     "message": "介面外觀"
   },
   "uiSkinHint": {
-    "message": "只影響這個擴充功能自己的彈出視窗和設定頁。影片上那兩行字幕的字型、顏色、大小，是在彈出視窗的「行樣式」裡調整。"
+    "message": "作用於本擴充功能的彈出視窗和設定頁，以及播放器裡的選單和詞卡。影片上那兩行字幕的字型、顏色、字級，在彈出視窗的「行樣式」裡調。"
   },
   "skinDefault": {
     "message": "預設"
@@ -1183,6 +1183,35 @@
   },
   "pinyinModeOff": {
     "message": "關閉"
+  },
+  "cardPauseLabel": {
+    "message": "開啟詞卡時暫停影片"
+  },
+  "blurNativeLabel": {
+    "message": "我的語言那一行先模糊，指向它才顯示"
+  },
+  "backupTitle": {
+    "message": "備份"
+  },
+  "backupExport": {
+    "message": "儲存備份"
+  },
+  "backupImport": {
+    "message": "從檔案還原"
+  },
+  "backupHint": {
+    "message": "設定、詞表和已儲存的詞卡放在一個檔案裡，不含 API 金鑰。還原時檔案裡的詞會加進你現有的詞表。"
+  },
+  "backupBad": {
+    "message": "這個檔案不是 Subtwin 備份。"
+  },
+  "backupDone": {
+    "message": "已還原，新增 $N$ 個詞。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "聲調顏色（中文）"
