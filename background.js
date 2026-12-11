@@ -1116,7 +1116,14 @@ const TATOEBA_LANG = { "zh-CN": "cmn", "zh-TW": "cmn", yue: "yue", ja: "jpn", ko
   hi: "hin", th: "tha", vi: "vie", tr: "tur", nl: "nld", pl: "pol", sv: "swe", da: "dan", no: "nob", nb: "nob",
   fi: "fin", cs: "ces", hu: "hun", ro: "ron", bg: "bul", hr: "hrv", sr: "srp", sk: "slk", sl: "slv", lt: "lit",
   lv: "lvs", et: "est", fa: "pes", id: "ind", ms: "zsm", bn: "ben", ta: "tam", te: "tel", mr: "mar", ur: "urd",
-  fil: "tgl", sw: "swh", ca: "cat", eu: "eus", is: "isl", af: "afr" };
+  fil: "tgl", sw: "swh", ca: "cat", eu: "eus", is: "isl", af: "afr",
+  // Subtwin 1.1 languages, by Tatoeba's own ISO 639-3 codes. A code with no
+  // sentences there just yields no example.
+  am: "amh", ti: "tir", mt: "mlt", yi: "yid", ji: "yid", ps: "pus", ckb: "ckb", ku: "kmr",
+  ug: "uig", sd: "snd", ka: "kat", hy: "hye", ne: "npi", pa: "pan", gu: "guj", kn: "kan",
+  ml: "mal", or: "ori", si: "sin", km: "khm", lo: "lao", my: "mya", bo: "bod", mn: "mon",
+  kk: "kaz", ky: "kir", tg: "tgk", uz: "uzb", az: "aze", be: "bel", mk: "mkd", la: "lat",
+  ha: "hau", yo: "yor", zu: "zul", so: "som", tl: "tgl", in: "ind", nn: "nob" };
 function tatoebaCode(l) {
   return TATOEBA_LANG[l] || TATOEBA_LANG[String(l || "").split(/[-_]/)[0]] || "";
 }
@@ -2001,7 +2008,14 @@ const SUM_SCRIPTS = {
   te: /[\u0C00-\u0C7F]/, kn: /[\u0C80-\u0CFF]/, ml: /[\u0D00-\u0D7F]/,
   gu: /[\u0A80-\u0AFF]/, pa: /[\u0A00-\u0A7F]/, ka: /[\u10A0-\u10FF]/,
   hy: /[\u0530-\u058F]/, km: /[\u1780-\u17FF]/, lo: /[\u0E80-\u0EFF]/,
-  my: /[\u1000-\u109F]/, si: /[\u0D80-\u0DFF]/, am: /[\u1200-\u137F]/
+  my: /[\u1000-\u109F]/, si: /[\u0D80-\u0DFF]/, am: /[\u1200-\u137F]/,
+  // The rest of the Subtwin 1.1 languages with a script of their own. Uzbek,
+  // Azerbaijani and Kurmanji are written in Latin and stay out.
+  ti: /[\u1200-\u137F]/, yi: /[\u0590-\u05FF]/, ps: /[\u0600-\u06FF]/,
+  ckb: /[\u0600-\u06FF]/, ug: /[\u0600-\u06FF]/, sd: /[\u0600-\u06FF]/,
+  or: /[\u0B00-\u0B7F]/, bo: /[\u0F00-\u0FFF]/, yue: /[\u3400-\u4DBF\u4E00-\u9FFF]/,
+  mn: /[\u0400-\u04FF]/, kk: /[\u0400-\u04FF]/, ky: /[\u0400-\u04FF]/,
+  tg: /[\u0400-\u04FF]/, be: /[\u0400-\u04FF]/, mk: /[\u0400-\u04FF]/
 };
 function sumLangHolds(text, targetLang) {
   const re = SUM_SCRIPTS[String(targetLang || "").split("-")[0].toLowerCase()];

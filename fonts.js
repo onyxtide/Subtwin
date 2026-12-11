@@ -64,6 +64,21 @@
   const BENG = "অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহড়ঢ়য়ৎািীুূৃেৈোৌংঃঁ্";
   const TAML = "அஆஇஈஉஊஎஏஐஒஓஔகஙசஞடணதநபமயரலவழளறனஜஷஸஹாிீுூெேைொோௌ்ஃ";
   const TELU = "అఆఇఈఉఊఋఎఏఐఒఓఔకఖగఘఙచఛజఝఞటఠడఢణతథదధనపఫబభమయరలవశషసహళాిీుూృెేైొోౌం్";
+  // Subtwin 1.1 scripts. Georgian is the everyday mkhedruli set only:
+  // capitals (mtavruli) are rare in subtitles and missing from most fonts.
+  const ETHI = "ሀለሐመሠረሰሸቀበተቸኀነኘአከኸወዐዘዠየደጀገጠጨጰጸፀፈፐሁሂሃሄህሆቡቢባቤብቦ።፣";
+  const GEOR = "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ";
+  const ARMN = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔՕՖաբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքօֆև։";
+  const GURU = "ਅਆਇਈਉਊਏਐਓਔਕਖਗਘਙਚਛਜਝਞਟਠਡਢਣਤਥਦਧਨਪਫਬਭਮਯਰਲਵੜਸਹਾਿੀੁੂੇੈੋੌੰੱਂ੍";
+  const GUJR = "અઆઇઈઉઊએઐઓઔકખગઘઙચછજઝઞટઠડઢણતથદધનપફબભમયરલવશષસહળાિીુૂેૈોૌંઃ્";
+  const KNDA = "ಅಆಇಈಉಊಋಎಏಐಒಓಔಕಖಗಘಙಚಛಜಝಞಟಠಡಢಣತಥದಧನಪಫಬಭಮಯರಲವಶಷಸಹಳಾಿೀುೂೃೆೇೈೊೋೌಂಃ್";
+  const MLYM = "അആഇഈഉഊഋഎഏഐഒഓഔകഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരലവശഷസഹളഴറാിീുൂൃെേൈൊോൌംഃ്ൺൻർൽൾ";
+  const ORYA = "ଅଆଇଈଉଊଋଏଐଓଔକଖଗଘଙଚଛଜଝଞଟଠଡଢଣତଥଦଧନପଫବଭମଯରଲଳଶଷସହୟାିୀୁୂୃେୈୋୌଂଃଁ୍";
+  const SINH = "අආඇඈඉඊඋඌඑඒඔඕකඛගඝඞචඡජඣඤටඨඩඪණතථදධනපඵබභමයරලවශෂසහළෆාැෑිීුූෘෙේෛොෝංඃ්";
+  const KHMR = "កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអាិីឹឺុូួើឿៀេែៃោៅំះ់៉៊្។";
+  const LAOO = "ກຂຄງຈຊຍດຕຖທນບປຜຝພຟມຢຣລວສຫອຮະັາຳິີຶືຸູົຼຽເແໂໃໄ່້໊໋ໍໆ";
+  const MYMR = "ကခဂဃငစဆဇဈညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠအဥဦဧဩဪါာိီုူေဲံ့း္်ျြွှ၊။";
+  const TIBT = "ཀཁགངཅཆཇཉཏཐདནཔཕབམཙཚཛཝཞཟའཡརལཤསཧཨིེོུཾཿྐྒྔྟྡྣྤྦྨྱྲླ་།";
 
   const PROBE = {
     "zh-CN": HANS,
@@ -115,7 +130,45 @@
     af: LATIN + "êëïôöûÊËÏÔÖÛ",
     ca: LATIN + "àçèéíïòóúüÀÇÈÉÍÏÒÓÚÜ·",
     eu: LATIN + "ñÑ",
-    is: LATIN + "áðéíóúýþæöÁÐÉÍÓÚÝÞÆÖ"
+    is: LATIN + "áðéíóúýþæöÁÐÉÍÓÚÝÞÆÖ",
+    am: ETHI,
+    ti: ETHI,
+    mt: LATIN + "àèìòùċġħżĊĠĦŻ",
+    yi: HEBR + "ײװױַָ",
+    ps: ARAB + "پچژګکيټډړږښڼۍې",
+    ckb: ARAB + "پچژگکیڕڤۆێەڵ",
+    ku: LATIN + "çêîşûÇÊÎŞÛ",
+    ug: ARAB + "پچژگکھۆۇۈۋېىەڭ",
+    sd: ARAB + "ٺٽٿڀڃڄڇڊڌڍڎڏڙڦڪڱڳڻھ",
+    ka: GEOR,
+    hy: ARMN,
+    ne: DEVA,
+    pa: GURU,
+    gu: GUJR,
+    kn: KNDA,
+    ml: MLYM,
+    or: ORYA,
+    si: SINH,
+    km: KHMR,
+    lo: LAOO,
+    my: MYMR,
+    bo: TIBT,
+    mn: CYRL + "ёөүЁӨҮ",
+    kk: CYRL + "әғқңөұүһіӘҒҚҢӨҰҮҺІ",
+    ky: CYRL + "ңөүҢӨҮ",
+    tg: CYRL + "ғӣқӯҳҷҒӢҚӮҲҶ",
+    uz: LATIN + "ʻ",
+    az: LATIN + "çəğıİöşüÇƏĞÖŞÜ",
+    be: CYRL + "ёіўЁІЎ",
+    mk: CYRL + "ѓѕјљњќџЃЅЈЉЊЌЏ",
+    // Cantonese is written in traditional characters, plus a few of its own
+    // that every Big5 font carries (佢 唔 係).
+    yue: HANT + "佢唔係",
+    la: LATIN,
+    ha: LATIN + "ɓɗƙƁƊƘ",
+    yo: LATIN + "àáèéìíòóùúẹọṣẸỌṢ",
+    zu: LATIN,
+    so: LATIN
   };
 
   // Writing-system group of each language, for the default-order table.
@@ -123,7 +176,13 @@
     "zh-CN": "hans", "zh-TW": "hant", ja: "jpan", ko: "hangul",
     ru: "cyrillic", uk: "cyrillic", bg: "cyrillic", sr: "cyrillic",
     el: "greek", ar: "arabic", fa: "arabic", ur: "urdu", iw: "hebrew", th: "thai",
-    hi: "deva", mr: "deva", bn: "bengali", ta: "tamil", te: "telugu"
+    hi: "deva", mr: "deva", bn: "bengali", ta: "tamil", te: "telugu",
+    am: "ethiopic", ti: "ethiopic", yi: "hebrew", ps: "arabic", ckb: "arabic",
+    ug: "arabic", sd: "arabic", ka: "georgian", hy: "armenian", ne: "deva",
+    pa: "gurmukhi", gu: "gujarati", kn: "kannada", ml: "malayalam", or: "oriya",
+    si: "sinhala", km: "khmer", lo: "lao", my: "myanmar", bo: "tibetan",
+    mn: "cyrillic", kk: "cyrillic", ky: "cyrillic", tg: "cyrillic", be: "cyrillic",
+    mk: "cyrillic", yue: "hant"
   };
   const scriptOf = (lang) => SCRIPT[lang] || (PROBE[lang] ? "latin" : "");
 
@@ -163,7 +222,28 @@
     tamil: ["Tamil Sangam MN", "Nirmala UI", "InaiMathi", "Tamil MN", "Noto Sans Tamil",
       "Lohit Tamil"],
     telugu: ["Kohinoor Telugu", "Nirmala UI", "Telugu Sangam MN", "Telugu MN",
-      "Noto Sans Telugu", "Lohit Telugu"]
+      "Noto Sans Telugu", "Lohit Telugu"],
+    // Subtwin 1.1 scripts: the stock Windows 11 face first (Nirmala UI covers
+    // every Indic script, Leelawadee UI covers Khmer and Lao), then the macOS
+    // one, then Noto. A name that is not installed is simply not offered, and
+    // the probe still decides whether one that is installed draws the line.
+    ethiopic: ["Ebrima", "Nyala", "Kefa", "Noto Sans Ethiopic", "Abyssinica SIL"],
+    georgian: ["Segoe UI", "Sylfaen", "Helvetica Neue", "Noto Sans Georgian", "DejaVu Sans"],
+    armenian: ["Segoe UI", "Sylfaen", "Mshtakan", "Noto Sans Armenian", "DejaVu Sans"],
+    gurmukhi: ["Nirmala UI", "Gurmukhi Sangam MN", "Gurmukhi MN", "Raavi",
+      "Noto Sans Gurmukhi", "Lohit Gurmukhi"],
+    gujarati: ["Nirmala UI", "Gujarati Sangam MN", "Kohinoor Gujarati", "Gujarati MT", "Shruti",
+      "Noto Sans Gujarati", "Lohit Gujarati"],
+    kannada: ["Nirmala UI", "Kannada Sangam MN", "Kannada MN", "Tunga", "Noto Sans Kannada",
+      "Lohit Kannada"],
+    malayalam: ["Nirmala UI", "Malayalam Sangam MN", "Malayalam MN", "Kartika",
+      "Noto Sans Malayalam", "Lohit Malayalam"],
+    oriya: ["Nirmala UI", "Oriya Sangam MN", "Oriya MN", "Kalinga", "Noto Sans Oriya", "Lohit Odia"],
+    sinhala: ["Nirmala UI", "Sinhala Sangam MN", "Sinhala MN", "Iskoola Pota", "Noto Sans Sinhala"],
+    khmer: ["Leelawadee UI", "Khmer Sangam MN", "Khmer MN", "Khmer UI", "Noto Sans Khmer"],
+    lao: ["Leelawadee UI", "Lao Sangam MN", "Lao MN", "Lao UI", "Noto Sans Lao"],
+    myanmar: ["Myanmar Text", "Myanmar Sangam MN", "Myanmar MN", "Noto Sans Myanmar", "Padauk"],
+    tibetan: ["Microsoft Himalaya", "Kailasa", "Noto Serif Tibetan", "Jomolhari"]
   };
 
   // Chrome on Linux puts these three fontconfig aliases into getFontList
@@ -651,13 +731,49 @@
     ca: "La ràpida guineu marró",
     eu: "Azeri marroi azkarra",
     is: "Fljóti brúni refurinn",
+    am: "ፈጣኑ ቡናማ ቀበሮ",
+    ti: "ቅልጡፍ ቡናዊ ወኻርያ",
+    mt: "Il-volpi kannella mgħaġġla",
+    yi: "דער גיכער ברוינער פֿוקס",
+    ps: "چټکه نسواري ګيدړه",
+    ckb: "ڕێوییە قاوەییە خێراکە",
+    ku: "Rovîya qehweyî ya bilez",
+    ug: "چاققان قوڭۇر تۈلكە",
+    sd: "تکي ناسي لومڙ",
+    ka: "სწრაფი ყავისფერი მელა",
+    hy: "Արագ շագանակագույն աղվեսը",
+    ne: "छिटो खैरो फ्याउरो",
+    pa: "ਤੇਜ਼ ਭੂਰੀ ਲੂੰਬੜੀ",
+    gu: "ઝડપી ભૂરું શિયાળ",
+    kn: "ವೇಗದ ಕಂದು ನರಿ",
+    ml: "വേഗമേറിയ തവിട്ടു കുറുക്കൻ",
+    or: "ଦ୍ରୁତ ବାଦାମୀ ଠେକୁଆ",
+    si: "වේගවත් දුඹුරු නරියා",
+    km: "កញ្ជ្រោងពណ៌ត្នោតរហ័ស",
+    lo: "ໝາຈອກສີນ້ຳຕານໄວ",
+    my: "မြန်ဆန်သော အညိုရောင် မြေခွေး",
+    bo: "ཝ་སྨུག་མྱུར་པོ།",
+    mn: "Хурдан бор үнэг",
+    kk: "Жылдам қоңыр түлкі",
+    ky: "Тез күрөң түлкү",
+    tg: "Рӯбоҳи қаҳваранги тез",
+    uz: "Chaqqon qoʻngʻir tulki",
+    az: "Cəld qəhvəyi tülkü",
+    be: "Хуткая карычневая ліса",
+    mk: "Брзата кафеава лисица",
+    yue: "好快嘅啡色狐狸",
+    la: "Vulpes fusca velox",
+    ha: "Dila mai launin ruwan kasa mai sauri",
+    yo: "Kọ̀lọ̀kọ̀lọ̀ aláwọ̀ ilẹ̀ tó yára",
+    zu: "Impungushe ensundu esheshayo",
+    so: "Dawaco bunni ah oo dhakhso badan",
   };
 
   // A YouTube track tag ("zh-Hans", "zh-Hant", "en-US", "pt-BR", "he",
   // "nb", "tl"…) to the key the probe strings and the language table use,
   // or "" when there is none. An unknown language is not measured, and so
   // not hidden: rather than measured as some other one.
-  const LANG_ALIAS = { he: "iw", nb: "no", nn: "no", tl: "fil", in: "id" };
+  const LANG_ALIAS = { he: "iw", nb: "no", nn: "no", tl: "fil", in: "id", ji: "yi" };
   function probeLang(tag) {
     const v = String(tag || "").trim();
     if (!v) return "";
