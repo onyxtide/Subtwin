@@ -2199,7 +2199,7 @@ function showExportMsg(text, kind) {
   const el = $("exportMsg");
   if (!el) return;
   el.textContent = text || "";
-  el.classList.remove("ok", "err");
+  el.classList.remove("ok", "err", "warn");
   if (kind) el.classList.add(kind);
   el.hidden = !text;
   // 成功和失败是转折，念。进度和倒计时的 kind 是 null，它们一分钟来八十次，
