@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Jifunze lugha kwa manukuu mawili: asili na tafsiri pamoja, pamoja na pinyin na kusoma kwa sauti."
+    "message": "Jifunze lugha kwa manukuu mawili: asili na tafsiri pamoja, pamoja na pinyin na kumanukuu ya kusemwa."
   },
   "headerSub": {
     "message": "Manukuu mawili ya kujifunza lugha"
@@ -92,10 +92,10 @@
     "message": "Ufunguo wako (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Otomatiki</b>: hutumia tafsiri ya mkondo wa manukuu ya YouTube video inapoweza, na inabadilisha kwenda sentensi mahiri isipoweza.<br><b>Mkondo mzima</b>: tafsiri ya YouTube yenyewe; inalingana kipande kwa kipande. Matumizi mengi yanaweza kufanya YouTube uzuie kwa muda — kiendelezi husubiri na kuomba tena.<br><b>Sentensi mahiri</b>: huunda manukuu yaliyokatakata kuwa sentensi kamili, kisha huyatafsiri kupitia kiungo cha bure cha Google — maneno bora kuliko mkondo wa manukuu kwenye mikondo iliyochafuka, lakini matumizi mengi yanaweza kuzuiliwa huko pia; kiendelezi hupunguza kasi na kujaribu tena.<br><b>Ufunguo wako</b>: hutuma sentensi iliyokusanywa kwa mtoa huduma uliyemweka."
+    "message": "<b>Otomatiki</b>: hutumia tafsiri ya mkondo wa manukuu ya YouTube video inapoweza, na inabadilisha kwenda sentensi mahiri isipoweza.<br><b>Mkondo mzima</b>: tafsiri ya YouTube yenyewe; inalingana kipande kwa kipande. Matumizi mengi yanaweza kufanya YouTube uzuie kwa muda: kiendelezi husubiri na kuomba tena.<br><b>Sentensi mahiri</b>: huunda manukuu yaliyokatakata kuwa sentensi kamili, kisha huyatafsiri kupitia kiungo cha bure cha Google, maneno bora kuliko mkondo wa manukuu kwenye mikondo iliyochafuka, lakini matumizi mengi yanaweza kuzuiliwa huko pia; kiendelezi hupunguza kasi na kujaribu tena.<br><b>Ufunguo wako</b>: hutuma sentensi iliyokusanywa kwa mtoa huduma uliyemweka."
   },
   "backendGtxHint": {
-    "message": "Hutumia kiungo cha bure cha Google — matumizi mengi yanaweza kuzuiliwa kwa muda; kiendelezi hupunguza kasi na kujaribu tena chenyewe."
+    "message": "Hutumia kiungo cha bure cha Google: matumizi mengi yanaweza kuzuiliwa kwa muda; kiendelezi hupunguza kasi na kujaribu tena chenyewe."
   },
   "backendStatusTlang": {
     "message": "Video hii: tafsiri ya mkondo wa manukuu (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Video hii: sentensi mahiri (Google)"
   },
   "backendStatusLimited": {
-    "message": "Kiungo cha tafsiri kimezuia kasi — inapunguza mwendo na kujaribu tena chenyewe. Mistari iliyotafsiriwa tayari inaendelea kufanya kazi."
+    "message": "Kiungo cha tafsiri kimezuia kasi: inapunguza mwendo na kujaribu tena chenyewe. Mistari iliyotafsiriwa tayari inaendelea kufanya kazi."
   },
   "diagCopy": {
     "message": "Nakili taarifa ya uchunguzi"
   },
   "diagCopied": {
-    "message": "Imenakiliwa — ibandike kwenye barua pepe au suala"
+    "message": "Imenakiliwa: ibandike kwenye barua pepe au suala"
   },
   "diagCopyFail": {
-    "message": "Kunikili kumeshindikana — piga picha ya skrini badala yake"
+    "message": "Kunikili kumeshindikana: piga picha ya skrini badala yake"
   },
   "backendStatusSame": {
-    "message": "Manukuu ya video hii tayari yako katika lugha yako ya tafsiri — hakuna cha kutafsiri."
+    "message": "Manukuu ya video hii tayari yako katika lugha yako ya tafsiri: hakuna cha kutafsiri."
   },
   "backendStatusNoTrack": {
     "message": "Hakuna mkondo wa manukuu uliopatikana kwa video hii, kwa hiyo hakuna cha kuonyesha.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Acha mipangilio yangu",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Weka yote upya",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Zima manukuu mawili"
@@ -273,19 +273,19 @@
     "message": "Manukuu yamepakuliwa"
   },
   "exportNoTrans": {
-    "message": "Hakuna tafsiri ya video hii — jaribu injini ya mkondo wa manukuu au lugha nyingine ya tafsiri."
+    "message": "Hakuna tafsiri ya video hii: jaribu injini ya mkondo wa manukuu au lugha nyingine ya tafsiri."
   },
   "exportLimited": {
-    "message": "YouTube inazuia tafsiri ya mkondo wa manukuu sasa — jaribu tena baada ya dakika. Badilisha \"Injini\" iwe \"Ufunguo wako mwenyewe\" na kadi ya kuhamisha inatoa alama ya kutiki inayozunguka hilo."
+    "message": "YouTube inazuia tafsiri ya mkondo wa manukuu sasa: jaribu tena baada ya dakika. Badilisha \"Injini\" iwe \"Ufunguo wako mwenyewe\" na kadi ya kuhamisha inatoa alama ya kutiki inayozunguka hilo."
   },
   "exportNoCues": {
-    "message": "Hakuna manukuu ya kupakua — cheza sekunde chache ili manukuu yapakie, kisha jaribu tena."
+    "message": "Hakuna manukuu ya kupakua: cheza sekunde chache ili manukuu yapakie, kisha jaribu tena."
   },
   "exportNotYoutube": {
     "message": "Fungua ukurasa wa video ya YouTube ili uhamishe."
   },
   "exportFailed": {
-    "message": "Kuhamisha kumeshindikana — onyesha upya ukurasa na ujaribu tena."
+    "message": "Kuhamisha kumeshindikana: onyesha upya ukurasa na ujaribu tena."
   },
   "updateNotesLabel": {
     "message": "Fungua maelezo ya toleo baada ya masasisho"
@@ -319,7 +319,7 @@
     "message": "Tovuti"
   },
   "byoSiteHint": {
-    "message": "Chagua tovuti uliyojisajili — hizi ni majukwaa mawili tofauti na ufunguo wa moja haukubaliwi na nyingine."
+    "message": "Chagua tovuti uliyojisajili: hizi ni majukwaa mawili tofauti na ufunguo wa moja haukubaliwi na nyingine."
   },
   "byoSiteGlobal": {
     "message": "Kimataifa"
@@ -388,7 +388,7 @@
     "message": "Unahitaji msaada wa kusanidi?"
   },
   "byoLocalHint": {
-    "message": "Ufunguo wa API unabaki kwenye kivinjari hiki, kwenye kompyuta hii, na hausawazishwi na akaunti yako. Huenda mahali pamoja tu: kwa mtoa huduma uliyemchagua, kama kichwa cha uidhinishaji kwenye kila ombi — na vivyo hivyo kwa maandishi ya manukuu."
+    "message": "Ufunguo wa API unabaki kwenye kivinjari hiki, kwenye kompyuta hii, na hausawazishwi na akaunti yako. Huenda mahali pamoja tu: kwa mtoa huduma uliyemchagua, kama kichwa cha uidhinishaji kwenye kila ombi, na vivyo hivyo kwa maandishi ya manukuu."
   },
   "byoErrNoProvider": {
     "message": "Chagua mtoa huduma kwanza."
@@ -397,53 +397,53 @@
     "message": "Weka ufunguo wa API kwanza, kisha bonyeza Hifadhi na ujaribu."
   },
   "byoErrNoModel": {
-    "message": "Chagua modeli kwanza — chagua moja kwenye orodha, au bonyeza “Orodhesha modeli kwa ufunguo wangu”."
+    "message": "Chagua modeli kwanza: chagua moja kwenye orodha, au bonyeza “Orodhesha modeli kwa ufunguo wangu”."
   },
   "byoErrNoModelEmpty": {
     "message": "Mtoa huduma huyu haleti orodha. Leta modeli zilizopo kwanza, au andika jina la modeli mwenyewe."
   },
   "byoErrNotApi": {
-    "message": "Anwani hiyo ilijibu kwa ukurasa wa wavuti, si API — mara nyingi ni ukuta wa kuingia au mtandao unaozuia maombi. Kagua anwani, au jaribu mtandao mwingine."
+    "message": "Anwani hiyo ilijibu kwa ukurasa wa wavuti, si API: mara nyingi ni ukuta wa kuingia au mtandao unaozuia maombi. Kagua anwani, au jaribu mtandao mwingine."
   },
   "byoErrBadBaseUrl": {
-    "message": "URL msingi ya API lazima iwe anwani kamili inayoanza na https:// — http:// inafanya kazi kwa localhost na 127.0.0.1 tu."
+    "message": "URL msingi ya API lazima iwe anwani kamili inayoanza na https://; http:// inafanya kazi kwa localhost na 127.0.0.1 tu."
   },
   "byoErrUrlHasKey": {
-    "message": "Anwani ina ufunguo ndani yake. Utoe kwenye anwani na uubandike kwenye uga wa ufunguo wa API — anwani husawazishwa na akaunti ya kivinjari chako, uga wa ufunguo hausawazishwi."
+    "message": "Anwani ina ufunguo ndani yake. Utoe kwenye anwani na uubandike kwenye uga wa ufunguo wa API: anwani husawazishwa na akaunti ya kivinjari chako, uga wa ufunguo hausawazishwi."
   },
   "byoErrNoPerm": {
     "message": "Bila ruhusa ya kufika kwenye seva hiyo ya API kiendelezi hakiwezi kuunganisha. Bonyeza “Hifadhi na ujaribu” tena na uruhusu."
   },
   "byoErrAuth": {
-    "message": "Ufunguo umekataliwa (401) — kagua kuwa umenakiliwa kamili na bado unafanya kazi."
+    "message": "Ufunguo umekataliwa (401): kagua kuwa umenakiliwa kamili na bado unafanya kazi."
   },
   "byoErrForbiddenLocal": {
     "message": "Seva kwenye kompyuta hii ilikataa ombi (403). Huenda haijaambiwa kuruhusu kiendelezi: OLLAMA_ORIGINS kwa Ollama, swichi ya CORS katika LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Mtoa huduma alikataa ombi hili (403). Mara nyingi ufunguo uko sawa na akaunti ndiyo isiyoruhusiwa — salio lisilolipwa, ukaguzi wa utambulisho bado unasubiri, modeli haijawashwa, au eneo. Kagua akaunti kwenye dashibodi ya mtoa huduma."
+    "message": "Mtoa huduma alikataa ombi hili (403). Mara nyingi ufunguo uko sawa na akaunti ndiyo isiyoruhusiwa: salio lisilolipwa, ukaguzi wa utambulisho bado unasubiri, modeli haijawashwa, au eneo. Kagua akaunti kwenye dashibodi ya mtoa huduma."
   },
   "byoErrListAuth": {
     "message": "Ufunguo huu hauruhusiwi kusoma orodha. Mpe ruhusa hiyo kwenye dashibodi ya mtoa huduma, kisha leta tena.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Mtoa huduma anazuia kasi — inapunguza mwendo na kujaribu tena chenyewe."
+    "message": "Mtoa huduma anazuia kasi: inapunguza mwendo na kujaribu tena chenyewe."
   },
   "byoErrLimitedTest": {
     "message": "Mtoa huduma anazuia kasi. Subiri kidogo na ubonyeze tena."
   },
   "byoErrQuota": {
-    "message": "Akaunti hii imemaliza salio au mgao wa kipindi hiki — ijaze kwenye dashibodi ya mtoa huduma ili uendelee."
+    "message": "Akaunti hii imemaliza salio au mgao wa kipindi hiki: ijaze kwenye dashibodi ya mtoa huduma ili uendelee."
   },
   "byoErrBadRequest": {
-    "message": "Anwani ya API ilikataa ombi — jina la modeli au URL msingi linaweza kuwa si sahihi."
+    "message": "Anwani ya API ilikataa ombi: jina la modeli au URL msingi linaweza kuwa si sahihi."
   },
   "byoErrBadShape": {
-    "message": "Modeli haikujibu mstari kwa mstari kama ilivyoulizwa, na majaribio madogo yameshindikana pia — jaribu modeli nyingine."
+    "message": "Modeli haikujibu mstari kwa mstari kama ilivyoulizwa, na majaribio madogo yameshindikana pia: jaribu modeli nyingine."
   },
   "byoErrReasoning": {
-    "message": "Modeli hiyo ilirudisha mnyororo wa mawazo tu bila tafsiri — chagua modeli isiyofikiri."
+    "message": "Modeli hiyo ilirudisha mnyororo wa mawazo tu bila tafsiri: chagua modeli isiyofikiri."
   },
   "byoErrNetfail": {
     "message": "Haiwezi kufika kwenye anwani hiyo (mtandao au kizuizi cha eneo)."
@@ -452,7 +452,7 @@
     "message": "Haiwezi kufika kwenye anwani hiyo: ama seva haiendeshwi, au haijaambiwa kuruhusu kiendelezi (OLLAMA_ORIGINS kwa Ollama, swichi ya CORS katika LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Mtoa huduma huyu hawezi kutafsiri kwenda lugha uliyochagua — badilisha lugha au injini."
+    "message": "Mtoa huduma huyu hawezi kutafsiri kwenda lugha uliyochagua: badilisha lugha au injini."
   },
   "byoErrFailed": {
     "message": "Muunganisho umeshindikana. Jaribu tena baada ya kidogo."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” haipo tena kwenye orodha ya mtoa huduma huyu — chagua nyingine hapo juu.",
+    "message": "“$MODEL$” haipo tena kwenye orodha ya mtoa huduma huyu: chagua nyingine hapo juu.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Haikuweza kuorodhesha modeli — andika jina la modeli badala yake."
+    "message": "Haikuweza kuorodhesha modeli: andika jina la modeli badala yake."
   },
   "optModelCustom": {
     "message": "Maalum…"
   },
   "optNoModelsYet": {
-    "message": "Bado hakuna orodha ya modeli — leta moja kwa ufunguo wako, au andika jina tu."
+    "message": "Bado hakuna orodha ya modeli: leta moja kwa ufunguo wako, au andika jina tu."
   },
   "optNoModelsYetNoKey": {
-    "message": "Bado hakuna orodha ya modeli — leta moja, au andika jina tu."
+    "message": "Bado hakuna orodha ya modeli: leta moja, au andika jina tu."
   },
   "optModelEndpointId": {
-    "message": "Mtoa huduma huyu anahitaji endpoint ID kutoka kwenye dashibodi yake mwenyewe — kama inavyoonyeshwa hapo juu — na si jina la modeli la umma."
+    "message": "Mtoa huduma huyu anahitaji endpoint ID kutoka kwenye dashibodi yake mwenyewe (kama inavyoonyeshwa hapo juu) na si jina la modeli la umma."
   },
   "optShowKey": {
     "message": "Onyesha"
@@ -540,7 +540,7 @@
     "message": "Vitu vinne. Si lazima usanidi chochote ili uitumie."
   },
   "startS1Title": {
-    "message": "Fungua video — ndiyo tu"
+    "message": "Fungua video: ndiyo tu"
   },
   "startS1Body": {
     "message": "Video yoyote ya YouTube yenye manukuu: mistari miwili inaonekana yenyewe."
@@ -573,7 +573,7 @@
     "message": "Lugha ya kiolesura"
   },
   "uiLocaleAuto": {
-    "message": "Otomatiki — fuata kivinjari"
+    "message": "Otomatiki: fuata kivinjari"
   },
   "uiLocaleHint": {
     "message": "Lugha ya menyu na mipangilio ya kiendelezi hiki. Lebo chache zinazochorwa kwenye video yenyewe bado zinafuata lugha ya kivinjari. Lugha ya tafsiri huchaguliwa kwenye ibukizi; paneli ya “Lugha za tafsiri” inaamua tu ni lugha zipi ibukizi inaorodhesha."
@@ -606,7 +606,7 @@
     "message": "Washa au zima manukuu"
   },
   "cmdToggleTts": {
-    "message": "Kusoma kwa sauti on/off"
+    "message": "Manukuu ya kusemwa on/off"
   },
   "cmdToggleTransLine": {
     "message": "Onyesha au ficha mstari wa tafsiri"
@@ -618,22 +618,22 @@
     "message": "Weka njia za mkato"
   },
   "optShortcutsHint": {
-    "message": "Chrome ndiye anayeshika vitufe hivi, si kiendelezi. Hakuna kilichofungwa mwanzoni; vitu vitatu vinaweza: washa/zima manukuu, washa/zima kusoma kwa sauti, na onyesha au ficha mstari wa tafsiri."
+    "message": "Chrome ndiye anayeshika vitufe hivi, si kiendelezi. Hakuna kilichofungwa mwanzoni; vitu vitatu vinaweza: washa/zima manukuu, washa/zima kumanukuu ya kusemwa, na onyesha au ficha mstari wa tafsiri."
   },
   "optShortcutsFallback": {
-    "message": "Chrome haikufungua ukurasa huo kutoka hapa — bandika chrome://extensions/shortcuts kwenye upau wa anwani."
+    "message": "Chrome haikufungua ukurasa huo kutoka hapa: bandika chrome://extensions/shortcuts kwenye upau wa anwani."
   },
   "startTargetLabel": {
     "message": "Lugha ya tafsiri"
   },
   "startTargetHint": {
-    "message": "Ilikisiwa kutoka mapendeleo ya lugha ya kivinjari chako kiendelezi kilipowekwa. Ibadilishe hapa kama kisia si sahihi — ibukizi inaweza kuibadilisha wakati wowote."
+    "message": "Ilikisiwa kutoka mapendeleo ya lugha ya kivinjari chako kiendelezi kilipowekwa. Ibadilishe hapa kama kisia si sahihi: ibukizi inaweza kuibadilisha wakati wowote."
   },
   "aboutBlurb": {
-    "message": "Subtwin huonyesha mstari asilia na tafsiri yako pamoja kwenye YouTube, Netflix na Crunchyroll, pamoja na pinyin, orodha ya maneno unayoyajua na kusoma kwa sauti, ili ujifunze unapotazama. Chanzo huria, bure, bila matangazo."
+    "message": "Subtwin huonyesha mstari asilia na tafsiri yako pamoja kwenye YouTube, Netflix na Crunchyroll, pamoja na pinyin, orodha ya maneno unayoyajua na kumanukuu ya kusemwa, ili ujifunze unapotazama. Chanzo huria, bure, bila matangazo."
   },
   "aboutPrivacy": {
-    "message": "Kiendelezi hakina seva yetu wala hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma ulizochagua: huduma ya tafsiri unayochagua na, ukiziwasha, mtoa huduma wa sauti kwa kusoma kwa sauti na mtoa huduma uliyemweka kwa muhtasari. Ukiwa na ufunguo wako, ufunguo huhifadhiwa kwenye kompyuta hii tu."
+    "message": "Kiendelezi hakina seva yetu wala hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma ulizochagua: huduma ya tafsiri unayochagua na, ukiziwasha, mtoa huduma wa sauti kwa kumanukuu ya kusemwa na mtoa huduma uliyemweka kwa muhtasari. Ukiwa na ufunguo wako, ufunguo huhifadhiwa kwenye kompyuta hii tu."
   },
   "aboutChangelog": {
     "message": "Orodha ya mabadiliko"
@@ -681,7 +681,7 @@
     "message": "Hakuna modeli iliyochaguliwa"
   },
   "exportUsesYouTube": {
-    "message": "Upakuaji hutumia tafsiri ya mkondo wa manukuu ya YouTube yenyewe — bila malipo, na hautumii ufunguo wako wa API."
+    "message": "Upakuaji hutumia tafsiri ya mkondo wa manukuu ya YouTube yenyewe: bila malipo, na hautumii ufunguo wako wa API."
   },
   "exportUseByo": {
     "message": "Tafsiri kwa ufunguo wangu (ulinganifu bora, inatumia mgao)"
@@ -690,7 +690,7 @@
     "message": "Mkondo wa manukuu utatafsiriwa na mtoa huduma wako kwa ufunguo wako. Utaona makisio kabla ya kitu chochote kutumwa."
   },
   "exportConfirm": {
-    "message": "Tafsiri mistari $N$ ya manukuu kwa $NAME$ — takriban maombi $REQ$ dhidi ya mgao wako. Mkondo wa manukuu unaondoka kivinjari chako kwenda kwa mtoa huduma huyo; wakati wa kucheza, sehemu unazotazama tu ndizo zinazotumwa.",
+    "message": "Tafsiri mistari $N$ ya manukuu kwa $NAME$: takriban maombi $REQ$ dhidi ya mgao wako. Mkondo wa manukuu unaondoka kivinjari chako kwenda kwa mtoa huduma huyo; wakati wa kucheza, sehemu unazotazama tu ndizo zinazotumwa.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Ikadirie kwenye Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Bado hakuna ufunguo — mtoa huduma huyu hawezi kutumika hadi uongeze moja."
+    "message": "Bado hakuna ufunguo: mtoa huduma huyu hawezi kutumika hadi uongeze moja."
   },
   "optNeedBase": {
-    "message": "Bado hakuna anwani ya API — mtoa huduma huyu hawezi kutumika hadi uweke moja."
+    "message": "Bado hakuna anwani ya API: mtoa huduma huyu hawezi kutumika hadi uweke moja."
   },
   "optBaseHint": {
-    "message": "URL msingi au anwani kamili zote zinafaa, k.m. https://example.com/v1 au https://example.com/v1/chat/completions. Seva ya modeli kwenye kompyuta hii inachukua port yake yenyewe — http://localhost:11434/v1 kwa Ollama, http://localhost:1234/v1 kwa LM Studio. Ufunguo unaweza kubaki tupu; http hufanya kazi kwa anwani za loopback tu."
+    "message": "URL msingi au anwani kamili zote zinafaa, k.m. https://example.com/v1 au https://example.com/v1/chat/completions. Seva ya modeli kwenye kompyuta hii inachukua port yake yenyewe: http://localhost:11434/v1 kwa Ollama, http://localhost:1234/v1 kwa LM Studio. Ufunguo unaweza kubaki tupu; http hufanya kazi kwa anwani za loopback tu."
   },
   "startS1Alt": {
     "message": "Mchoro wa kichezaji: mstari wa asili na mstari wa tafsiri viko karibu na chini ya picha"
@@ -789,19 +789,19 @@
     "message": "Kuna menyu ndogo kwenye kichezaji"
   },
   "startS4Body": {
-    "message": "Mshale mdogo kando ya kitufe cha manukuu hufungua menyu: manukuu, soma kwa sauti, chagua maandishi, muhtasari wa video na mipangilio — bila kuondoka kichezaji."
+    "message": "Mshale mdogo kando ya kitufe cha manukuu hufungua menyu: manukuu, manukuu ya kusemwa, chagua maandishi, muhtasari wa video na mipangilio, bila kuondoka kichezaji."
   },
   "startS4Alt": {
     "message": "Mchoro wa kichezaji: mshale mdogo kando ya kitufe cha manukuu, chini kulia, hufungua menyu ndogo"
   },
   "menuHintBubble": {
-    "message": "Soma kwa sauti, muhtasari wa video, chagua maandishi — vyote nyuma ya mshale huu mdogo"
+    "message": "Manukuu ya kusemwa, muhtasari wa video, chagua maandishi: vyote nyuma ya mshale huu mdogo"
   },
   "troubleTitle": {
     "message": "Kuna tatizo"
   },
   "troubleStep1": {
-    "message": "Kagua swichi kwenye ibukizi kwanza — ikiwa imezimwa, safu yote ya manukuu inakaa mbali."
+    "message": "Kagua swichi kwenye ibukizi kwanza: ikiwa imezimwa, safu yote ya manukuu inakaa mbali."
   },
   "troubleStep2": {
     "message": "Je, video hii ina manukuu hata kidogo? Jaribu kitufe cha CC kwenye kichezaji: bila asili hakuna cha kutafsiri."
@@ -810,7 +810,7 @@
     "message": "Jaribu video maarufu. Ikiwa nyingine zinafanya kazi na hii peke yake haifanyi, mara nyingi ni mkondo wa manukuu wa video hii."
   },
   "troubleDiagHint": {
-    "message": "Bado umekwama? Bandika taarifa ya uchunguzi kwenye barua pepe au suala — inabeba toleo, hali ya injini na kile kichupo cha sasa kinachofanya, jambo linalookoa mizunguko miwili."
+    "message": "Bado umekwama? Bandika taarifa ya uchunguzi kwenye barua pepe au suala: inabeba toleo, hali ya injini na kile kichupo cha sasa kinachofanya, jambo linalookoa mizunguko miwili."
   },
   "langManage": {
     "message": "Simamia lugha…"
@@ -819,7 +819,7 @@
     "message": "Lugha za tafsiri"
   },
   "optNavReadaloud": {
-    "message": "Soma kwa sauti"
+    "message": "Manukuu ya kusemwa"
   },
   "ttsIntro": {
     "message": "Soma mstari wa tafsiri kwa sauti. Sauti za kivinjari chako hazihitaji ufunguo hata kidogo; watoa huduma wa wingu wanawekwa na kujaribiwa hapa."
@@ -834,7 +834,7 @@
     "message": "Inacheza…"
   },
   "ttsPreviewFail": {
-    "message": "Haikuweza kucheza — kagua ufunguo na ujaribu Hifadhi na ujaribu"
+    "message": "Haikuweza kucheza: kagua ufunguo na ujaribu Hifadhi na ujaribu"
   },
   "ttsFetchVoices": {
     "message": "Leta orodha kamili ya lugha hii kwa ufunguo wako"
@@ -854,10 +854,10 @@
     "message": "Rudi kwenye sauti za kila siku (zinafuata lugha)"
   },
   "ttsVoicesNone": {
-    "message": "Mtoa huduma huyu hana sauti za ziada za lugha hii — za ndani bado zinafanya kazi."
+    "message": "Mtoa huduma huyu hana sauti za ziada za lugha hii: za ndani bado zinafanya kazi."
   },
   "ttsVoicesSuggested": {
-    "message": "Imepata sauti $N$ — ni mapendekezo chini ya uga hapo juu.",
+    "message": "Imepata sauti $N$: ni mapendekezo chini ya uga hapo juu.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Sauti nyingi za kivinjari chako zimewekwa kwenye kompyuta hii na husoma mstari hapa. Chache si hivyo: Chrome pia hutoa sauti za mtandaoni — zile majina yake huanza na \"Google\" — na kwa hizo kivinjari hutuma mstari kwa mtengenezaji wake. Kwa mtoa huduma wa wingu, maandishi yasomwe huenda tu kwa mtoa huduma uliyemchagua, na ufunguo unabaki kwenye kompyuta hii."
+    "message": "Sauti nyingi za kivinjari chako zimewekwa kwenye kompyuta hii na husoma mstari hapa. Chache si hivyo: Chrome pia hutoa sauti za mtandaoni (zile majina yake huanza na \"Google\") na kwa hizo kivinjari hutuma mstari kwa mtengenezaji wake. Kwa mtoa huduma wa wingu, maandishi yasomwe huenda tu kwa mtoa huduma uliyemchagua, na ufunguo unabaki kwenye kompyuta hii."
   },
   "ttsEnableLabel": {
     "message": "Soma tafsiri kwa sauti kwenye video"
   },
   "ttsEnableHint": {
-    "message": "Ikiwasha, tafsiri ya kila manukuu husomwa inapoonekana; mstari ambao tafsiri yake haijawa tayari kwa wakati hurukwa badala ya kuchelewa kuusoma baadaye. Mstari unaposomwa, sauti asili hushuka hadi kiasi kilichowekwa hapa chini. Mstari mrefu hupunguza kasi ya picha kidogo na kutumia pengo linalofuata — kwa sauti za wingu na za kivinjari chako; swichi hapa chini inaendelea kupunguza kasi ili mistari zaidi imalizike."
+    "message": "Ikiwasha, tafsiri ya kila manukuu husomwa inapoonekana; mstari ambao tafsiri yake haijawa tayari kwa wakati hurukwa badala ya kuchelewa kuusoma baadaye. Mstari unaposomwa, sauti asili hushuka hadi kiasi kilichowekwa hapa chini. Mstari mrefu hupunguza kasi ya picha kidogo na kutumia pengo linalofuata: kwa sauti za wingu na za kivinjari chako; swichi hapa chini inaendelea kupunguza kasi ili mistari zaidi imalizike."
   },
   "langsIntro": {
     "message": "Ni lugha zipi za tafsiri ibukizi inazotoa."
@@ -946,7 +946,7 @@
     "message": "Mviringo wa Kichina"
   },
   "ttsVolLabel": {
-    "message": "Kiasi cha sauti ya kusoma"
+    "message": "Sauti ya manukuu ya kusemwa"
   },
   "ttsGroupPlayback": {
     "message": "Uchezaji"
@@ -961,10 +961,10 @@
     "message": "Inasema"
   },
   "ttsStatusOn": {
-    "message": "Sauti imewashwa"
+    "message": "Manukuu ya kusemwa yamewashwa"
   },
   "ttsOpenSettings": {
-    "message": "Mipangilio ya kusoma kwa sauti"
+    "message": "Mipangilio ya manukuu ya kusemwa"
   },
   "ttsStatusCounts": {
     "message": "Mistari $N$ video hii · $M$ imerukwa",
@@ -1007,7 +1007,7 @@
     "message": "Kompyuta hii haina sauti za kusoma nazo."
   },
   "ttsNoVoiceForLang": {
-    "message": "Kompyuta hii haina sauti inayosoma $NAME$. Orodha hapa chini ni sauti za lugha nyingine — chagua moja na mstari utasomwa kwa lafudhi ya lugha hiyo.",
+    "message": "Kompyuta hii haina sauti inayosoma $NAME$. Orodha hapa chini ni sauti za lugha nyingine: chagua moja na mstari utasomwa kwa lafudhi ya lugha hiyo.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Inatafuta sauti za kompyuta hii…"
   },
   "ttsErrRefused": {
-    "message": "Mtoa huduma alikataa ombi hili — jaribu sauti nyingine."
+    "message": "Mtoa huduma alikataa ombi hili: jaribu sauti nyingine."
   },
   "ttsErrNoAudio": {
-    "message": "Sauti haikufika — jaribu tena, au chagua sauti nyingine."
+    "message": "Sauti haikufika: jaribu tena, au chagua sauti nyingine."
   },
   "startPicChop1": {
     "message": "kuna mbili kubwa",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "sababu moja ni",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Kuna sababu mbili kubwa,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "ya kwanza ni…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Sauti zaidi…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Washa tena manukuu ili ufanye muhtasari — muhtasari unatengenezwa kutoka mkondo wa manukuu."
+    "message": "Washa tena manukuu ili ufanye muhtasari: muhtasari unatengenezwa kutoka mkondo wa manukuu."
   },
   "sumNeedKey": {
     "message": "Muhtasari unahitaji huduma yako: mtoa huduma yeyote aliye na ufunguo wako kwenye paneli ya tafsiri, au modeli ya ndani kwenye kompyuta hii. Injini za bure hutafsiri tu. Hazifanyi muhtasari.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Kiungo cha tafsiri kinazuia kasi — kinaendelea baada ya takriban sekunde $SECONDS$.",
+    "message": "Kiungo cha tafsiri kinazuia kasi: kinaendelea baada ya takriban sekunde $SECONDS$.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "URL msingi au anwani kamili zote zinafaa, k.m. http://localhost:8880/v1 au http://localhost:8880/v1/audio/speech (seva za sauti za ndani kama Kokoro au openai-edge-tts). Ufunguo unaweza kubaki tupu; http tupu hufanya kazi kwa anwani za localhost tu."
   },
   "optTtsNeedUrl": {
-    "message": "Bado hakuna anwani ya API — mtoa huduma huyu hawezi kutumika hadi uongeze moja."
+    "message": "Bado hakuna anwani ya API: mtoa huduma huyu hawezi kutumika hadi uongeze moja."
   },
   "ttsSkipRefused": {
     "message": "mtoa huduma alikataa maombi hayo"
@@ -1167,7 +1167,7 @@
     "message": "hakuna sauti ya lugha hii"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ hawezi kusoma sasa. Chagua mwingine kwenye safu hapo juu — sauti za kivinjari chako ziko kwenye orodha hiyo.",
+    "message": "$NAME$ hawezi kusoma sasa. Chagua mwingine kwenye safu hapo juu: sauti za kivinjari chako ziko kwenye orodha hiyo.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Mkondo wa manukuu haujafika — inajaribu tena chenyewe. Una haraka? Onyesha upya ukurasa kujaribu sasa."
+    "message": "Mkondo wa manukuu haujafika: inajaribu tena chenyewe. Una haraka? Onyesha upya ukurasa kujaribu sasa."
   },
   "ttsCompleteLabel": {
     "message": "Jaribu kumaliza kila mstari (picha hupungua kasi sehemu zenye msongamano)"
   },
   "ttsCompleteHint": {
-    "message": "Kwa kasi kubwa mistari mirefu mara nyingi hupoteza mkia wake kwa inayofuata. Ikiwasha hii, picha hupungua kasi kiasi mstari unavyohitaji — kamwe chini ya robo ya kasi uliyochagua — na inarudi kasi kwenye mapengo. Picha ikiwa imepunguzwa kasi hivyo, sauti ya video yenyewe hushuka zaidi ya kiasi ulichoweka, hadi kimya."
+    "message": "Kwa kasi kubwa mistari mirefu mara nyingi hupoteza mkia wake kwa inayofuata. Ikiwasha hii, picha hupungua kasi kiasi mstari unavyohitaji (kamwe chini ya robo ya kasi uliyochagua) na inarudi kasi kwenye mapengo. Picha ikiwa imepunguzwa kasi hivyo, sauti ya video yenyewe hushuka zaidi ya kiasi ulichoweka, hadi kimya."
   },
   "ttsCompleteHintText": {
     "message": "Mistari mingi inakatwa katika kasi hii. Washa, na picha hupungua kasi inapohitaji, ili mingi zaidi imalizike."
@@ -1326,5 +1326,14 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Saidia Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Saidia"
+  },
+  "supportBody": {
+    "message": "Subtwin ni bure na itabaki bure, bila matangazo wala akaunti. Ikikusaidia kujifunza, unaweza kusaidia uendelezaji wake kwa mchango mdogo."
   }
 }

@@ -1,4 +1,4 @@
-// sites/netflix/inject.js — MAIN world, document_start. The Netflix adapter's
+// sites/netflix/inject.js: MAIN world, document_start. The Netflix adapter's
 // page-side half (its isolated-world partner is sites/netflix/site.js).
 //
 // What it does, and speaks the same postMessage protocol as the YouTube

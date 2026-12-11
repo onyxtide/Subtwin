@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "二重字幕で語学学習：原文と翻訳を同時に表示、ピンインと読み上げ付き。"
+    "message": "二重字幕で語学学習：原文と翻訳を同時に表示、ピンインと音声字幕付き。"
   },
   "headerSub": {
     "message": "語学学習のための二重字幕"
@@ -101,10 +101,10 @@
     "message": "この動画：スマート文単位（Google）"
   },
   "backendStatusLimited": {
-    "message": "翻訳エンドポイントのレート制限中 — 自動でペースを落として再試行します。翻訳済みの行はそのまま表示されます。"
+    "message": "翻訳エンドポイントのレート制限中、自動でペースを落として再試行します。翻訳済みの行はそのまま表示されます。"
   },
   "backendStatusSame": {
-    "message": "この動画の字幕はすでに翻訳言語です — 翻訳は不要です。"
+    "message": "この動画の字幕はすでに翻訳言語です。翻訳は不要です。"
   },
   "secLayout": {
     "message": "レイアウト"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "設定を保持",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "すべてリセット",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "バイリンガル字幕をオフ"
@@ -248,19 +248,19 @@
     "message": "字幕をダウンロードしました"
   },
   "exportNoTrans": {
-    "message": "この動画の翻訳はありません — 全トラックエンジンか、別の翻訳言語をお試しください。"
+    "message": "この動画の翻訳はありません。全トラックエンジンか、別の翻訳言語をお試しください。"
   },
   "exportLimited": {
     "message": "YouTubeがトラック全体の翻訳を制限中です。1分ほど待って再試行してください。「エンジン」を「自分のキー」に切り替えると、書き出しカードに回避用のチェックが表示されます。"
   },
   "exportNoCues": {
-    "message": "ダウンロードできる字幕がありません — 数秒再生して字幕を読み込んでから、もう一度お試しください。"
+    "message": "ダウンロードできる字幕がありません。数秒再生して字幕を読み込んでから、もう一度お試しください。"
   },
   "exportNotYoutube": {
     "message": "エクスポートするにはYouTubeの動画ページを開いてください。"
   },
   "exportFailed": {
-    "message": "エクスポートに失敗しました — ページを再読み込みして、もう一度お試しください。"
+    "message": "エクスポートに失敗しました。ページを再読み込みして、もう一度お試しください。"
   },
   "updateNotesLabel": {
     "message": "更新後にリリースノートを開く"
@@ -373,7 +373,7 @@
     "message": "そのアドレスは API ではなくウェブページを返しました。ログイン画面や、通信を傍受するネットワークが原因であることが多いです。アドレスを確認するか、別のネットワークをお試しください。"
   },
   "byoErrBadBaseUrl": {
-    "message": "APIのベースURLは https:// から始まる完全なアドレスにしてください — http:// が使えるのは localhost と 127.0.0.1 だけです。"
+    "message": "APIのベースURLは https:// から始まる完全なアドレスにしてください。http:// が使えるのは localhost と 127.0.0.1 だけです。"
   },
   "byoErrNoPerm": {
     "message": "そのAPIホストへのアクセス許可がないと、拡張機能は接続できません。「保存してテスト」をもう一度押して、許可してください。"
@@ -534,10 +534,10 @@
     "message": "バージョン"
   },
   "aboutBlurb": {
-    "message": "Subtwin は YouTube、Netflix、Crunchyroll で原文と翻訳を同時に表示し、ピンイン、覚えた単語のリスト、読み上げも備えています。見ながら学べます。オープンソース、無料、広告なし。"
+    "message": "Subtwin は YouTube、Netflix、Crunchyroll で原文と翻訳を同時に表示し、ピンイン、覚えた単語のリスト、音声字幕も備えています。見ながら学べます。オープンソース、無料、広告なし。"
   },
   "aboutPrivacy": {
-    "message": "この拡張機能に当社のサーバーはなく、統計も収集しません。字幕テキストは、選んだ翻訳サービスと、有効にした場合は読み上げ用の音声プロバイダーおよび要約用に設定したプロバイダーにのみ送られます。自分のキーを使う場合、キーはこのパソコンにのみ保存されます。"
+    "message": "この拡張機能に当社のサーバーはなく、統計も収集しません。字幕テキストは、選んだ翻訳サービスと、有効にした場合は音声字幕用の音声プロバイダーおよび要約用に設定したプロバイダーにのみ送られます。自分のキーを使う場合、キーはこのパソコンにのみ保存されます。"
   },
   "aboutChangelog": {
     "message": "変更履歴"
@@ -665,7 +665,7 @@
     "message": "エンドポイントがまだ入力されていません。入力するまでこのプロバイダーは使えません。"
   },
   "optBaseHint": {
-    "message": "Base URL でも完全なエンドポイントでも構いません。例: https://example.com/v1 または https://example.com/v1/chat/completions。このパソコンのモデルサーバーはそのポートを使います — Ollama なら http://localhost:11434/v1、LM Studio なら http://localhost:1234/v1。キーは空でも可。http が使えるのはループバックアドレスだけです。"
+    "message": "Base URL でも完全なエンドポイントでも構いません。例: https://example.com/v1 または https://example.com/v1/chat/completions。このパソコンのモデルサーバーはそのポートを使います。Ollama なら http://localhost:11434/v1、LM Studio なら http://localhost:1234/v1。キーは空でも可。http が使えるのはループバックアドレスだけです。"
   },
   "startS1Alt": {
     "message": "プレーヤー図: 画面下部付近に原文と訳文の2行が並んでいる"
@@ -689,13 +689,13 @@
     "message": "プレーヤーの中に小さなメニュー"
   },
   "startS4Body": {
-    "message": "字幕ボタン横の小さな矢印からメニューが開きます。字幕、読み上げ、テキスト選択、動画要約、設定を、プレーヤーを離れずに使えます。"
+    "message": "字幕ボタン横の小さな矢印からメニューが開きます。字幕、音声字幕、テキスト選択、動画要約、設定を、プレーヤーを離れずに使えます。"
   },
   "startS4Alt": {
     "message": "プレーヤーの図：右下の字幕ボタンの隣に小さな矢印があり、押すと小さなメニューが開きます"
   },
   "menuHintBubble": {
-    "message": "読み上げ・動画の要約・テキスト選択——この小さな矢印の中にあります"
+    "message": "音声字幕・動画の要約・テキスト選択、この小さな矢印の中にあります"
   },
   "langManage": {
     "message": "言語を管理…"
@@ -762,7 +762,7 @@
     "message": "インターフェース言語"
   },
   "uiLocaleAuto": {
-    "message": "自動 — ブラウザに合わせる"
+    "message": "自動、ブラウザに合わせる"
   },
   "uiLocaleHint": {
     "message": "この拡張機能のメニューと設定の言語です。動画上に描画される一部のラベルは、ブラウザの言語に従います。字幕の翻訳言語はポップアップで選びます。「翻訳言語の一覧」の画面は、ポップアップに並ぶ言語を決めるだけです。"
@@ -795,7 +795,7 @@
     "message": "字幕のオン/オフ"
   },
   "cmdToggleTts": {
-    "message": "読み上げのオン/オフ"
+    "message": "音声字幕のオン/オフ"
   },
   "cmdToggleTransLine": {
     "message": "翻訳行の表示／非表示"
@@ -807,7 +807,7 @@
     "message": "ショートカットを設定"
   },
   "optShortcutsHint": {
-    "message": "これらのキーは拡張機能ではなくChromeが管理します。最初は何も割り当てられていません。割り当てできるのは字幕のオン/オフ、読み上げのオン/オフ、翻訳行の表示/非表示の3つです。"
+    "message": "これらのキーは拡張機能ではなくChromeが管理します。最初は何も割り当てられていません。割り当てできるのは字幕のオン/オフ、音声字幕のオン/オフ、翻訳行の表示/非表示の3つです。"
   },
   "optShortcutsFallback": {
     "message": "このページはここからは開けませんでした。chrome://extensions/shortcuts をアドレスバーに貼り付けてください。"
@@ -822,13 +822,13 @@
     "message": "診断情報をコピー"
   },
   "diagCopied": {
-    "message": "コピーしました — メールや Issue に貼り付けてください"
+    "message": "コピーしました。メールや Issue に貼り付けてください"
   },
   "diagCopyFail": {
-    "message": "コピー失敗 — スクリーンショットを撮ってください"
+    "message": "コピー失敗、スクリーンショットを撮ってください"
   },
   "optNavReadaloud": {
-    "message": "読み上げ"
+    "message": "音声字幕"
   },
   "ttsIntro": {
     "message": "翻訳した行を読み上げます。ブラウザ内蔵の音声ならキーは不要です。クラウドの音声はここで設定・テストします。"
@@ -854,7 +854,7 @@
     "message": "動画で翻訳を読み上げる"
   },
   "ttsVolLabel": {
-    "message": "読み上げ音量"
+    "message": "音声字幕の音量"
   },
   "ttsDuckLabel": {
     "message": "読み上げ中の元音声"
@@ -863,7 +863,7 @@
     "message": "読み上げ中"
   },
   "ttsStatusOn": {
-    "message": "読み上げオン"
+    "message": "音声字幕オン"
   },
   "ttsStatusCounts": {
     "message": "この動画 $N$ 行 · $M$ 件スキップ",
@@ -897,7 +897,7 @@
     "message": "音声が出なかった"
   },
   "ttsEnableHint": {
-    "message": "オンにすると、字幕の翻訳が表示されるたびに読み上げます。翻訳が間に合わない行はスキップし、あとから追いつけることはありません。読み上げ中は、元音声を下で設定した音量まで下げます。読み上げが長い行は映像を少し遅らせ、直後の隙間を使います — クラウド音声でもブラウザ音声でも同じです。下のスイッチをオンにすると、より多くの行が最後まで読まれるように遅延を続けます。"
+    "message": "オンにすると、字幕の翻訳が表示されるたびに読み上げます。翻訳が間に合わない行はスキップし、あとから追いつけることはありません。読み上げ中は、元音声を下で設定した音量まで下げます。読み上げが長い行は映像を少し遅らせ、直後の隙間を使います。クラウド音声でもブラウザ音声でも同じです。下のスイッチをオンにすると、より多くの行が最後まで読まれるように遅延を続けます。"
   },
   "ttsRegionLabel": {
     "message": "サービスリージョン"
@@ -927,7 +927,7 @@
     "message": "行のスタイル"
   },
   "ttsOpenSettings": {
-    "message": "読み上げ設定"
+    "message": "音声字幕の設定"
   },
   "ttsGroupPlayback": {
     "message": "再生"
@@ -960,7 +960,7 @@
     "message": "再生中…"
   },
   "ttsPreviewFail": {
-    "message": "再生できません — キーを確認し、「保存してテスト」を試してください"
+    "message": "再生できません。キーを確認し、「保存してテスト」を試してください"
   },
   "ttsFetchVoices": {
     "message": "この言語の全リストをキーで取得"
@@ -980,7 +980,7 @@
     "message": "いつもの音声に戻る（言語に追従）"
   },
   "ttsVoicesNone": {
-    "message": "このプロバイダーにはこの言語の追加音声がありません — 組み込み音声は引き続き使えます。"
+    "message": "このプロバイダーにはこの言語の追加音声がありません。組み込み音声は引き続き使えます。"
   },
   "ttsVoicesSuggested": {
     "message": "$N$件の音声を取得しました。上の欄の候補です。",
@@ -1322,5 +1322,14 @@
   "popupSummarize": {
     "message": "この動画を要約",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Subtwin を応援する"
+  },
+  "ftSupportLabel": {
+    "message": "応援"
+  },
+  "supportBody": {
+    "message": "Subtwin は無料で、これからも無料です。広告もアカウントもありません。学習の役に立っているなら、少額の寄付で開発を応援できます。"
   }
 }

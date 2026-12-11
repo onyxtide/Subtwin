@@ -89,10 +89,10 @@
     "message": "Vlastní klíč (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automaticky</b>: použije překlad celé stopy od YouTube, kdykoli to video podporuje, jinak přepne na chytré věty.<br><b>Celá stopa</b>: vlastní překlad YouTube, zarovnaný titulek po titulku. Při intenzivním používání může YouTube přístup na chvíli omezit — rozšíření počká a zkusí to znovu.<br><b>Chytré věty</b>: z útržkovitých titulků složí celé věty a přeloží je přes bezplatný endpoint Google — na rozbitých stopách srozumitelnější než celá stopa, ale i tady může intenzivní používání narazit na omezení; rozšíření zpomalí a zkusí to znovu.<br><b>Vlastní klíč</b>: složenou větu odešle poskytovateli, kterého jste nastavili."
+    "message": "<b>Automaticky</b>: použije překlad celé stopy od YouTube, kdykoli to video podporuje, jinak přepne na chytré věty.<br><b>Celá stopa</b>: vlastní překlad YouTube, zarovnaný titulek po titulku. Při intenzivním používání může YouTube přístup na chvíli omezit: rozšíření počká a zkusí to znovu.<br><b>Chytré věty</b>: z útržkovitých titulků složí celé věty a přeloží je přes bezplatný endpoint Google, na rozbitých stopách srozumitelnější než celá stopa, ale i tady může intenzivní používání narazit na omezení; rozšíření zpomalí a zkusí to znovu.<br><b>Vlastní klíč</b>: složenou větu odešle poskytovateli, kterého jste nastavili."
   },
   "backendGtxHint": {
-    "message": "Používá bezplatný endpoint Google — při intenzivním používání může dojít ke krátkému omezení; rozšíření samo zvolní tempo a zkusí to znovu."
+    "message": "Používá bezplatný endpoint Google: při intenzivním používání může dojít ke krátkému omezení; rozšíření samo zvolní tempo a zkusí to znovu."
   },
   "backendStatusTlang": {
     "message": "Toto video: překlad celé stopy (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Toto video: chytré věty (Google)"
   },
   "backendStatusLimited": {
-    "message": "Překladový endpoint omezil přístup — zpomaluji a automaticky zkouším znovu. Už přeložené řádky fungují dál."
+    "message": "Překladový endpoint omezil přístup: zpomaluji a automaticky zkouším znovu. Už přeložené řádky fungují dál."
   },
   "backendStatusSame": {
-    "message": "Titulky tohoto videa už jsou v jazyce překladu — není co překládat."
+    "message": "Titulky tohoto videa už jsou v jazyce překladu: není co překládat."
   },
   "secLayout": {
     "message": "Rozložení"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Ponechat nastavení",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Resetovat vše",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Vypnout dvojjazyčné titulky"
@@ -248,19 +248,19 @@
     "message": "Titulky staženy"
   },
   "exportNoTrans": {
-    "message": "Pro toto video není překlad k dispozici — zkuste překladač Celá stopa nebo jiný jazyk překladu."
+    "message": "Pro toto video není překlad k dispozici: zkuste překladač Celá stopa nebo jiný jazyk překladu."
   },
   "exportLimited": {
-    "message": "YouTube teď omezuje překlad celé stopy — zkuste to za minutu znovu. Po přepnutí volby Překladač na Vlastní klíč nabídne karta exportu zaškrtnutí, které to obejde."
+    "message": "YouTube teď omezuje překlad celé stopy: zkuste to za minutu znovu. Po přepnutí volby Překladač na Vlastní klíč nabídne karta exportu zaškrtnutí, které to obejde."
   },
   "exportNoCues": {
-    "message": "Žádné titulky ke stažení — přehrajte pár sekund, ať se titulky načtou, a zkuste to znovu."
+    "message": "Žádné titulky ke stažení: přehrajte pár sekund, ať se titulky načtou, a zkuste to znovu."
   },
   "exportNotYoutube": {
     "message": "Pro export otevřete stránku videa na YouTube."
   },
   "exportFailed": {
-    "message": "Export se nezdařil — obnovte stránku a zkuste to znovu."
+    "message": "Export se nezdařil: obnovte stránku a zkuste to znovu."
   },
   "updateNotesLabel": {
     "message": "Po aktualizaci otevřít poznámky k vydání"
@@ -294,7 +294,7 @@
     "message": "Web"
   },
   "byoSiteHint": {
-    "message": "Vyberte web, na kterém jste se zaregistrovali — jde o dvě samostatné platformy a klíč z jedné druhá nepřijme."
+    "message": "Vyberte web, na kterém jste se zaregistrovali: jde o dvě samostatné platformy a klíč z jedné druhá nepřijme."
   },
   "byoSiteGlobal": {
     "message": "Mezinárodní"
@@ -355,7 +355,7 @@
     "message": "Potřebujete pomoc s nastavením?"
   },
   "byoLocalHint": {
-    "message": "API klíč zůstává v tomto prohlížeči, na tomto počítači a nesynchronizuje se s vaším účtem. Odesílá se jen na jedno místo: poskytovateli, kterého jste vybrali, jako autorizační hlavička každého požadavku — stejně jako text titulků."
+    "message": "API klíč zůstává v tomto prohlížeči, na tomto počítači a nesynchronizuje se s vaším účtem. Odesílá se jen na jedno místo: poskytovateli, kterého jste vybrali, jako autorizační hlavička každého požadavku, stejně jako text titulků."
   },
   "byoErrNoProvider": {
     "message": "Nejprve vyberte poskytovatele."
@@ -364,50 +364,50 @@
     "message": "Nejdřív zadejte API klíč, pak stiskněte „Uložit a otestovat“."
   },
   "byoErrNoModel": {
-    "message": "Nejprve vyberte model — zvolte jeden ze seznamu, nebo stiskněte „Vypsat modely mým klíčem“."
+    "message": "Nejprve vyberte model: zvolte jeden ze seznamu, nebo stiskněte „Vypsat modely mým klíčem“."
   },
   "byoErrNoModelEmpty": {
     "message": "Tento poskytovatel žádný seznam nenabízí. Nejprve načtěte dostupné modely, nebo zadejte název modelu sami."
   },
   "byoErrNotApi": {
-    "message": "Tato adresa odpověděla webovou stránkou, ne API — obvykle přihlašovací zeď nebo síť, která zachytává požadavky. Zkontrolujte adresu, nebo zkuste jinou síť."
+    "message": "Tato adresa odpověděla webovou stránkou, ne API: obvykle přihlašovací zeď nebo síť, která zachytává požadavky. Zkontrolujte adresu, nebo zkuste jinou síť."
   },
   "byoErrBadBaseUrl": {
-    "message": "Základní URL API musí být úplná adresa začínající na https:// — http:// funguje jen pro localhost a 127.0.0.1."
+    "message": "Základní URL API musí být úplná adresa začínající na https://; http:// funguje jen pro localhost a 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Bez oprávnění k tomuto hostiteli API se rozšíření nemůže připojit. Stiskněte znovu „Uložit a otestovat“ a přístup povolte."
   },
   "byoErrAuth": {
-    "message": "Klíč byl odmítnut (401) — zkontrolujte, že je zkopírovaný celý a stále aktivní."
+    "message": "Klíč byl odmítnut (401): zkontrolujte, že je zkopírovaný celý a stále aktivní."
   },
   "byoErrForbiddenLocal": {
     "message": "Server na tomto počítači požadavek odmítl (403). Pravděpodobně nemá povolené toto rozšíření: OLLAMA_ORIGINS u Ollama, přepínač CORS v LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Poskytovatel tento požadavek odmítl (403). Klíč je většinou v pořádku, účet ale požadavek nesmí odeslat — nezaplacený zůstatek, čekající ověření identity, nezapnutý model nebo region. Zkontrolujte účet v konzoli poskytovatele."
+    "message": "Poskytovatel tento požadavek odmítl (403). Klíč je většinou v pořádku, účet ale požadavek nesmí odeslat: nezaplacený zůstatek, čekající ověření identity, nezapnutý model nebo region. Zkontrolujte účet v konzoli poskytovatele."
   },
   "byoErrListAuth": {
     "message": "Tento klíč nemá oprávnění číst seznam. Přidejte mu ho v panelu poskytovatele a zkuste to znovu.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Poskytovatel omezuje počet požadavků — zpomalujeme a automaticky zkoušíme znovu."
+    "message": "Poskytovatel omezuje počet požadavků: zpomalujeme a automaticky zkoušíme znovu."
   },
   "byoErrLimitedTest": {
     "message": "Poskytovatel omezuje počet požadavků. Chvilku počkejte a stiskněte znovu."
   },
   "byoErrQuota": {
-    "message": "Tento účet vyčerpal kredit nebo kvótu na aktuální období — dobijte ho v konzoli poskytovatele a pokračujte."
+    "message": "Tento účet vyčerpal kredit nebo kvótu na aktuální období: dobijte ho v konzoli poskytovatele a pokračujte."
   },
   "byoErrBadRequest": {
-    "message": "Koncový bod požadavek odmítl — název modelu nebo základní URL může být špatně."
+    "message": "Koncový bod požadavek odmítl: název modelu nebo základní URL může být špatně."
   },
   "byoErrBadShape": {
-    "message": "Model neodpověděl řádek po řádku, jak bylo požadováno, a menší opakované pokusy také selhaly — zkuste jiný model."
+    "message": "Model neodpověděl řádek po řádku, jak bylo požadováno, a menší opakované pokusy také selhaly: zkuste jiný model."
   },
   "byoErrReasoning": {
-    "message": "Tento model vrátil jen řetězec úvah a žádný překlad — vyberte model bez uvažování."
+    "message": "Tento model vrátil jen řetězec úvah a žádný překlad: vyberte model bez uvažování."
   },
   "byoErrNetfail": {
     "message": "K tomuto koncovému bodu se nelze připojit (síťové nebo regionální omezení)."
@@ -416,7 +416,7 @@
     "message": "K této adrese se nelze připojit: server neběží, nebo zatím nepovoluje přístup rozšíření (OLLAMA_ORIGINS u Ollamy, přepínač CORS v LM Studiu)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Tento poskytovatel neumí přeložit do zvoleného jazyka — změňte jazyk nebo překladač."
+    "message": "Tento poskytovatel neumí přeložit do zvoleného jazyka: změňte jazyk nebo překladač."
   },
   "byoErrFailed": {
     "message": "Připojení selhalo. Zkuste to za chvíli znovu."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "„$MODEL$“ už není v seznamu tohoto poskytovatele — vyberte jiný výše.",
+    "message": "„$MODEL$“ už není v seznamu tohoto poskytovatele: vyberte jiný výše.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Modely se nepodařilo vypsat — zadejte název modelu ručně."
+    "message": "Modely se nepodařilo vypsat: zadejte název modelu ručně."
   },
   "optModelCustom": {
     "message": "Vlastní…"
   },
   "optNoModelsYet": {
-    "message": "Seznam modelů zatím chybí — načtěte ho pomocí klíče, nebo zadejte název ručně."
+    "message": "Seznam modelů zatím chybí: načtěte ho pomocí klíče, nebo zadejte název ručně."
   },
   "optNoModelsYetNoKey": {
-    "message": "Seznam modelů zatím chybí — načtěte jej, nebo zadejte název ručně."
+    "message": "Seznam modelů zatím chybí: načtěte jej, nebo zadejte název ručně."
   },
   "optModelEndpointId": {
-    "message": "Tento poskytovatel vyžaduje ID koncového bodu z vlastní konzole — ve tvaru uvedeném výše — nikoliv veřejný název modelu."
+    "message": "Tento poskytovatel vyžaduje ID koncového bodu z vlastní konzole (ve tvaru uvedeném výše) nikoliv veřejný název modelu."
   },
   "optShowKey": {
     "message": "Zobrazit"
@@ -504,7 +504,7 @@
     "message": "Čtyři věci. K používání nic nastavovat nemusíte."
   },
   "startS1Title": {
-    "message": "Otevřete video — a hotovo"
+    "message": "Otevřete video: a hotovo"
   },
   "startS1Body": {
     "message": "U jakéhokoli videa na YouTube s titulky se oba řádky zobrazí samy."
@@ -581,7 +581,7 @@
     "message": "Model nevybrán"
   },
   "exportUsesYouTube": {
-    "message": "Stahování používá vlastní překlad celé stopy od YouTube — zdarma a nespotřebuje váš API klíč."
+    "message": "Stahování používá vlastní překlad celé stopy od YouTube: zdarma a nespotřebuje váš API klíč."
   },
   "exportUseByo": {
     "message": "Přeložit vlastním klíčem (věrnější, spotřebuje kvótu)"
@@ -590,7 +590,7 @@
     "message": "Celou stopu přeloží váš poskytovatel vaším klíčem. Před odesláním čehokoli uvidíte odhad."
   },
   "exportConfirm": {
-    "message": "Přeložit $N$ řádků titulků pomocí $NAME$ — zhruba $REQ$ požadavků z vaší kvóty. Celá stopa opustí prohlížeč k tomuto poskytovateli; při přehrávání se odesílají jen části, které skutečně sledujete.",
+    "message": "Přeložit $N$ řádků titulků pomocí $NAME$: zhruba $REQ$ požadavků z vaší kvóty. Celá stopa opustí prohlížeč k tomuto poskytovateli; při přehrávání se odesílají jen části, které skutečně sledujete.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Ohodnotit v Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Zatím žádný klíč — tohoto poskytovatele nelze použít, dokud ho nepřidáte."
+    "message": "Zatím žádný klíč: tohoto poskytovatele nelze použít, dokud ho nepřidáte."
   },
   "optNeedBase": {
-    "message": "Zatím žádná adresa endpointu — tohoto poskytovatele nelze použít, dokud ji nezadáte."
+    "message": "Zatím žádná adresa endpointu: tohoto poskytovatele nelze použít, dokud ji nezadáte."
   },
   "optBaseHint": {
-    "message": "Funguje base URL i úplný endpoint, např. https://example.com/v1 nebo https://example.com/v1/chat/completions. Modelový server na tomto počítači používá svůj port — http://localhost:11434/v1 pro Ollama, http://localhost:1234/v1 pro LM Studio. Klíč může zůstat prázdný; http funguje jen pro loopback adresy."
+    "message": "Funguje base URL i úplný endpoint, např. https://example.com/v1 nebo https://example.com/v1/chat/completions. Modelový server na tomto počítači používá svůj port: http://localhost:11434/v1 pro Ollama, http://localhost:1234/v1 pro LM Studio. Klíč může zůstat prázdný; http funguje jen pro loopback adresy."
   },
   "startS1Alt": {
     "message": "Schéma přehrávače: původní a přeložený řádek u spodního okraje obrazu"
@@ -689,13 +689,13 @@
     "message": "V přehrávači je malé menu"
   },
   "startS4Body": {
-    "message": "Malá šipka vedle tlačítka titulků otevře nabídku: titulky, čtení nahlas, výběr textu, shrnutí videa a nastavení — bez opuštění přehrávače."
+    "message": "Malá šipka vedle tlačítka titulků otevře nabídku: titulky, čtení nahlas, výběr textu, shrnutí videa a nastavení, bez opuštění přehrávače."
   },
   "startS4Alt": {
     "message": "Ilustrace přehrávače: malá šipka vedle tlačítka titulků vpravo dole otevře malé menu"
   },
   "menuHintBubble": {
-    "message": "Čtení nahlas, shrnutí videa, výběr textu — vše se skrývá za touto šipkou"
+    "message": "Čtení nahlas, shrnutí videa, výběr textu: vše se skrývá za touto šipkou"
   },
   "langManage": {
     "message": "Spravovat jazyky…"
@@ -762,7 +762,7 @@
     "message": "Jazyk rozhraní"
   },
   "uiLocaleAuto": {
-    "message": "Automaticky — podle prohlížeče"
+    "message": "Automaticky: podle prohlížeče"
   },
   "uiLocaleHint": {
     "message": "Jazyk nabídek a nastavení tohoto rozšíření. Několik popisků vykreslených přímo ve videu se stále řídí jazykem prohlížeče. Jazyk překladu titulků se vybírá ve vyskakovacím okně; panel „Jazyky překladu“ jen určuje, které jazyky okno nabízí."
@@ -795,7 +795,7 @@
     "message": "Zapnout nebo vypnout titulky"
   },
   "cmdToggleTts": {
-    "message": "Zapnout nebo vypnout čtení nahlas"
+    "message": "Zapnout nebo vypnout mluvené titulky"
   },
   "cmdToggleTransLine": {
     "message": "Zobrazit nebo skrýt řádek překladu"
@@ -810,25 +810,25 @@
     "message": "Tyto klávesy si ponechává Chrome, ne rozšíření. Na začátku není nic přiřazeno; přiřadit lze tři věci: zapnutí/vypnutí titulků, zapnutí/vypnutí čtení nahlas a zobrazení nebo skrytí řádku překladu."
   },
   "optShortcutsFallback": {
-    "message": "Odsud se stránka neotevřela — vložte chrome://extensions/shortcuts do adresního řádku."
+    "message": "Odsud se stránka neotevřela: vložte chrome://extensions/shortcuts do adresního řádku."
   },
   "startTargetLabel": {
     "message": "Jazyk překladu"
   },
   "startTargetHint": {
-    "message": "Odhadnuto podle jazykových preferencí prohlížeče při instalaci rozšíření. Pokud odhad nesedí, změňte ho zde — v popupu ho můžete změnit kdykoli."
+    "message": "Odhadnuto podle jazykových preferencí prohlížeče při instalaci rozšíření. Pokud odhad nesedí, změňte ho zde: v popupu ho můžete změnit kdykoli."
   },
   "diagCopy": {
     "message": "Kopírovat diagnostiku"
   },
   "diagCopied": {
-    "message": "Zkopírováno — vložte do e-mailu nebo issue"
+    "message": "Zkopírováno: vložte do e-mailu nebo issue"
   },
   "diagCopyFail": {
-    "message": "Kopírování selhalo — pořiďte snímek obrazovky"
+    "message": "Kopírování selhalo: pořiďte snímek obrazovky"
   },
   "optNavReadaloud": {
-    "message": "Číst nahlas"
+    "message": "Mluvené titulky"
   },
   "ttsIntro": {
     "message": "Přečte přeložený řádek nahlas. Vlastní hlasy prohlížeče nepotřebují žádný klíč; cloudové služby se nastavují a testují zde."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Většina hlasů vestavěných v prohlížeči je nainstalovaná v tomto počítači a čte řádek přímo tady. Některé ne: Chrome nabízí i online hlasy — ty, jejichž názvy začínají na „Google“ — a u nich prohlížeč odesílá řádek výrobci. U cloudového poskytovatele jde text k přečtení jen k poskytovateli, kterého jste zvolili, a klíč zůstává v tomto počítači."
+    "message": "Většina hlasů vestavěných v prohlížeči je nainstalovaná v tomto počítači a čte řádek přímo tady. Některé ne: Chrome nabízí i online hlasy (ty, jejichž názvy začínají na „Google“) a u nich prohlížeč odesílá řádek výrobci. U cloudového poskytovatele jde text k přečtení jen k poskytovateli, kterého jste zvolili, a klíč zůstává v tomto počítači."
   },
   "ttsEnableLabel": {
     "message": "Číst překlad nahlas ve videu"
   },
   "ttsVolLabel": {
-    "message": "Hlasitost předčítání"
+    "message": "Hlasitost mluvených titulků"
   },
   "ttsDuckLabel": {
     "message": "Původní zvuk při mluvení"
@@ -863,7 +863,7 @@
     "message": "Mluví"
   },
   "ttsStatusOn": {
-    "message": "Předčítání zapnuto"
+    "message": "Mluvené titulky zapnuty"
   },
   "ttsStatusCounts": {
     "message": "$N$ řádků v tomto videu · $M$ přeskočeno",
@@ -897,7 +897,7 @@
     "message": "hlas se neozval"
   },
   "ttsEnableHint": {
-    "message": "Když je zapnuto, překlad každého titulku se vysloví, jakmile se objeví; řádek, jehož překlad není včas připraven, se přeskočí a později se nedožene. Zatímco se řádek vyslovuje, původní zvuk klesne na úroveň nastavenou níže. Řádek, který trvá déle, trochu zpomalí obraz a využije mezeru za ním — u cloudových hlasů i u hlasu prohlížeče; přepínač níže zpomaluje, aby skončilo více řádků."
+    "message": "Když je zapnuto, překlad každého titulku se vysloví, jakmile se objeví; řádek, jehož překlad není včas připraven, se přeskočí a později se nedožene. Zatímco se řádek vyslovuje, původní zvuk klesne na úroveň nastavenou níže. Řádek, který trvá déle, trochu zpomalí obraz a využije mezeru za ním: u cloudových hlasů i u hlasu prohlížeče; přepínač níže zpomaluje, aby skončilo více řádků."
   },
   "ttsRegionLabel": {
     "message": "Oblast služby"
@@ -927,7 +927,7 @@
     "message": "Styl řádku"
   },
   "ttsOpenSettings": {
-    "message": "Nastavení čtení nahlas"
+    "message": "Nastavení mluvených titulků"
   },
   "ttsGroupPlayback": {
     "message": "Přehrávání"
@@ -942,7 +942,7 @@
     "message": "Něco je špatně"
   },
   "troubleStep1": {
-    "message": "Nejdřív zkontrolujte přepínač v popupu — když je vypnutý, celá vrstva titulků se nezobrazí."
+    "message": "Nejdřív zkontrolujte přepínač v popupu: když je vypnutý, celá vrstva titulků se nezobrazí."
   },
   "troubleStep2": {
     "message": "Má tohle video vůbec titulky? Zkuste tlačítko CC v přehrávači: bez originálu není co překládat."
@@ -951,7 +951,7 @@
     "message": "Zkuste populární video. Pokud všechno ostatní funguje a jen tohle ne, jde obvykle o stopu titulků tohoto videa."
   },
   "troubleDiagHint": {
-    "message": "Pořád to nejde? Vložte diagnostické informace do e-mailu nebo hlášení — nesou verzi, stav enginu a co právě dělá aktuální karta, což ušetří jedno nebo dvě kolečka."
+    "message": "Pořád to nejde? Vložte diagnostické informace do e-mailu nebo hlášení: nesou verzi, stav enginu a co právě dělá aktuální karta, což ušetří jedno nebo dvě kolečka."
   },
   "ttsPreview": {
     "message": "Náhled"
@@ -960,7 +960,7 @@
     "message": "Přehrává se…"
   },
   "ttsPreviewFail": {
-    "message": "Nelze přehrát — zkontrolujte klíč a zkuste Uložit a otestovat"
+    "message": "Nelze přehrát: zkontrolujte klíč a zkuste Uložit a otestovat"
   },
   "ttsFetchVoices": {
     "message": "Načíst úplný seznam tohoto jazyka pomocí klíče"
@@ -980,10 +980,10 @@
     "message": "Zpět k běžným hlasům (sledují jazyk)"
   },
   "ttsVoicesNone": {
-    "message": "Tento poskytovatel nemá další hlasy pro tento jazyk — vestavěné stále fungují."
+    "message": "Tento poskytovatel nemá další hlasy pro tento jazyk: vestavěné stále fungují."
   },
   "ttsVoicesSuggested": {
-    "message": "Načteno $N$ hlasů — jsou to návrhy pod polem výše.",
+    "message": "Načteno $N$ hlasů: jsou to návrhy pod polem výše.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Vlastní hlasy prohlížeče (zdarma)"
   },
   "ttsErrRefused": {
-    "message": "Poskytovatel tento požadavek odmítl — zkuste jiný hlas."
+    "message": "Poskytovatel tento požadavek odmítl: zkuste jiný hlas."
   },
   "ttsErrNoAudio": {
-    "message": "Zvuk nedorazil — zkuste to znovu, nebo vyberte jiný hlas."
+    "message": "Zvuk nedorazil: zkuste to znovu, nebo vyberte jiný hlas."
   },
   "popupVoiceMore": {
     "message": "Další hlasy…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Nejprve zapněte titulky, abyste mohli vytvořit shrnutí — shrnutí se tvoří ze stopy titulků."
+    "message": "Nejprve zapněte titulky, abyste mohli vytvořit shrnutí: shrnutí se tvoří ze stopy titulků."
   },
   "sumNeedKey": {
     "message": "Shrnutí potřebuje vaši vlastní službu: poskytovatele s vaším klíčem, nebo lokální model na tomto počítači. Bezplatné překladače jen překládají, neshrnují.",
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Překladový endpoint omezuje počet požadavků — pokračování za přibližně $SECONDS$ s.",
+    "message": "Překladový endpoint omezuje počet požadavků: pokračování za přibližně $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Funguje základní URL i úplný endpoint, např. http://localhost:8880/v1 nebo http://localhost:8880/v1/audio/speech (místní hlasové servery jako Kokoro nebo openai-edge-tts). Klíč může zůstat prázdný; prosté http funguje jen pro adresy zpětné smyčky."
   },
   "optTtsNeedUrl": {
-    "message": "Zatím žádná adresa endpointu — tohoto poskytovatele nelze používat, dokud ji nepřidáte."
+    "message": "Zatím žádná adresa endpointu: tohoto poskytovatele nelze používat, dokud ji nepřidáte."
   },
   "ttsSkipRefused": {
     "message": "poskytovatel tyto požadavky odmítl"
@@ -1127,13 +1127,13 @@
     "message": "nelze se spojit s poskytovatelem"
   },
   "statusTrackRetry": {
-    "message": "Stopa titulků nedorazila — zkouší se to automaticky znovu. Spěcháte? Obnovte stránku a zkuste to hned."
+    "message": "Stopa titulků nedorazila: zkouší se to automaticky znovu. Spěcháte? Obnovte stránku a zkuste to hned."
   },
   "ttsCompleteLabel": {
     "message": "Zkusit dokončit každý řádek (obraz v hustých částech zpomalí)"
   },
   "ttsCompleteHint": {
-    "message": "Při vyšších rychlostech dlouhé řádky často přijdou o konec ve prospěch následujícího. Když je to zapnuto, obraz zpomalí, jak řádek potřebuje — nikdy pod čtvrtinu zvolené rychlosti — a v mezerách se zase dožene. Zatímco je obraz takto silně zpomalený, vlastní zvuk videa klesne níž než úroveň, kterou jste nastavili, až k tichu."
+    "message": "Při vyšších rychlostech dlouhé řádky často přijdou o konec ve prospěch následujícího. Když je to zapnuto, obraz zpomalí, jak řádek potřebuje (nikdy pod čtvrtinu zvolené rychlosti) a v mezerách se zase dožene. Zatímco je obraz takto silně zpomalený, vlastní zvuk videa klesne níž než úroveň, kterou jste nastavili, až k tichu."
   },
   "ttsCompleteHintText": {
     "message": "Při této rychlosti se dost řádků usekává. Když je to zapnuto, obraz podle potřeby zpomalí, aby se jich dočetlo co nejvíce."
@@ -1162,7 +1162,7 @@
     "message": "pro tento jazyk není hlas"
   },
   "ttsNoVoiceForLang": {
-    "message": "Tento počítač nemá hlas, který čte $NAME$. Níže jsou hlasy jiných jazyků — vyberte jeden a řádek se přečte s přízvukem daného jazyka.",
+    "message": "Tento počítač nemá hlas, který čte $NAME$. Níže jsou hlasy jiných jazyků: vyberte jeden a řádek se přečte s přízvukem daného jazyka.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ teď nemůže mluvit. Vyberte jiného v řádku výše — hlasy vašeho prohlížeče jsou v tom seznamu.",
+    "message": "$NAME$ teď nemůže mluvit. Vyberte jiného v řádku výše: hlasy vašeho prohlížeče jsou v tom seznamu.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Adresa obsahuje klíč. Odstraňte ho z adresy a vložte do pole API klíče — adresa se synchronizuje s vaším účtem prohlížeče, pole klíče nikoli."
+    "message": "Adresa obsahuje klíč. Odstraňte ho z adresy a vložte do pole API klíče: adresa se synchronizuje s vaším účtem prohlížeče, pole klíče nikoli."
   },
   "backendStatusNoTrack": {
     "message": "U tohoto videa se nenašla žádná titulková stopa, takže není co zobrazit.",
@@ -1322,5 +1322,14 @@
   "popupSummarize": {
     "message": "Shrň toto video",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Podpořte Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Podpořit"
+  },
+  "supportBody": {
+    "message": "Subtwin je zdarma a zůstane zdarma, bez reklam a bez účtu. Pokud vám pomáhá učit se, můžete jeho vývoj podpořit malým darem."
   }
 }

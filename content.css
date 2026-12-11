@@ -1,4 +1,4 @@
-/* content.css — overlay + native caption suppression */
+/* content.css: overlay + native caption suppression */
 
 /* When the extension is active, visually hide YouTube's own caption layer.
    We keep it in the DOM (display stays) so we can still read its text. */
@@ -97,7 +97,7 @@ html.ytds-active .caption-window {
   /* Sits fully ABOVE the text block, flush with its left edge: at 1.8x pulse
      scale anything overlapping the corner would cover the first word. Grows
      from its bottom edge (transform-origin below) so the gap never closes.
-     Fixed px on purpose — a control must keep its hit size on a 640px player
+     Fixed px on purpose: a control must keep its hit size on a 640px player
      and on a 4K one; only the subtitles scale. */
   top: -34px;
   left: 0;
@@ -125,7 +125,7 @@ html.ytds-active .caption-window {
 .ytds-handle.ytds-dragging { cursor: grabbing; }
 .ytds-handle svg { width: 21px; height: 15px; display: block; pointer-events: none; }
 
-/* Selecting subtitle text (opt-in). Only the LINES take the pointer — the
+/* Selecting subtitle text (opt-in). Only the LINES take the pointer: the
    overlay box itself stays pointer-events:none, so the gaps between and
    around the lines still click through to the player. The bracketed
    -webkit- twin matters: the player forces user-select:none down the tree,
@@ -134,12 +134,12 @@ html.ytds-active .caption-window {
    (设计规范 §一): surfaces #241d47/#2e2752, text #f4f2fb, accent #f2766b. */
 .ytds-toggle { position: relative; }
 /* The menu zone. Two designs failed before this one: a 17px hover-only corner
-   square (small, cornered, invisible — "小三角太难按了"), then a full-height
+   square (small, cornered, invisible: "小三角太难按了"), then a full-height
    seam-and-chevron bar whose hairline floated outside the icon's capsule and
-   looked broken at rest (seen on real screenshots — geometry assertions alone
+   looked broken at rest (seen on real screenshots: geometry assertions alone
    missed it, which is exactly what the design rules' "look at the render"
    step exists for). Now: the HIT AREA stays the full right flank of the
-   button — invisible, finger-sized — and the only resting visual is a small
+   button (invisible, finger-sized) and the only resting visual is a small
    chevron tucked by the icon. Hovering the zone lights a rounded pill inset
    inside the button, so what highlights is clearly part of the same control,
    not a stray line beside it. */
@@ -179,7 +179,7 @@ button.ytds-toggle:focus-visible {
   margin: 0; min-height: 32px; padding: 5px 14px; border: 0;
   background: transparent; color: #f4f2fb; text-align: left;
   font: 400 13px/1.35 Roboto, Arial, sans-serif; cursor: pointer;
-  /* Long locales wrap — never ellipsis: a menu label cut to "Select t…" is
+  /* Long locales wrap, never ellipsis: a menu label cut to "Select t…" is
      worse than a taller row (design spec: size for the longest language). */
   white-space: normal;
 }
@@ -208,7 +208,7 @@ button.ytds-toggle:focus-visible {
   pointer-events: auto; color: #f4f2fb;
   font: 400 13px/1.6 Roboto, Arial, sans-serif;
   /* CJK has no spaces to break on, so a long clause is chopped wherever the
-     box ends — "三分之一" split across two lines. Keep whole words together
+     box ends: "三分之一" split across two lines. Keep whole words together
      and let the browser hyphenate the scripts that can be hyphenated. */
   word-break: normal; overflow-wrap: anywhere; line-break: strict;
 }
@@ -244,7 +244,7 @@ button.ytds-toggle:focus-visible {
   border-left: 2px solid #f2766b; padding: 1px 0 1px 10px;
 }
 /* Chapters: one grid per chapter, stamp in the first column, everything that
-   belongs to it in the second — so a 1:02:33 stamp moves the text with it
+   belongs to it in the second, so a 1:02:33 stamp moves the text with it
    instead of leaving it under a 46px guess. */
 .ytds-sum-sec {
   display: grid; grid-template-columns: auto minmax(0, 1fr);
@@ -292,7 +292,7 @@ button.ytds-toggle:focus-visible {
 /* While dragging, the box floats as one frosted pane: the user is moving a
    thing, not loose text. A translucent white wash was invisible over bright
    footage (a red BBC banner ate it), so this blurs what is behind it instead.
-   Only background/blur/shadow — never top/bottom, which the control-bar
+   Only background/blur/shadow, never top/bottom, which the control-bar
    avoidance owns. */
 #ytds-overlay.ytds-drag {
   background: rgba(18, 18, 22, 0.45);
@@ -306,17 +306,17 @@ button.ytds-toggle:focus-visible {
 }
 
 /* First runs only: show the grip by itself so it gets discovered without the
-   user having to read a hint in the popup. Scale, not position — see above. */
+   user having to read a hint in the popup. Scale, not position: see above. */
 #ytds-overlay.ytds-hint .ytds-handle {
   opacity: 1;
-  /* 1.8x peak over 4 cycles — 1.42x/3 was reported as "not big enough", and
+  /* 1.8x peak over 4 cycles: 1.42x/3 was reported as "not big enough", and
      both reviewers landed on the same number independently. The glow is what
      carries it over busy, high-contrast footage. */
   animation: ytds-grip 0.85s ease-in-out 4;
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.85), 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 /* Two swells per cycle: a single fade reads as a flicker you might have
-   imagined. Scale only — position belongs to the avoidance. */
+   imagined. Scale only: position belongs to the avoidance. */
 @keyframes ytds-grip {
   0%, 100% { transform: scale(1); }
   22%      { transform: scale(1.80); }
@@ -326,7 +326,7 @@ button.ytds-toggle:focus-visible {
 }
 
 /* First runs only, the menu's turn: the arrow is 9px of text, which is why it
-   goes undiscovered — pulse it on the first few videos (install AND update:
+   goes undiscovered: pulse it on the first few videos (install AND update:
    the menu itself is new), retire it the moment the menu opens once. Scale +
    glow like the grip; blue is the extension's accent, and inside the player
    it is what says "this one is ours, not YouTube's". */
@@ -335,11 +335,11 @@ button.ytds-toggle:focus-visible {
   color: #f2766b;
   text-shadow: 0 0 10px rgba(242, 118, 107, 0.95), 0 0 3px rgba(242, 118, 107, 0.8);
   /* The grip's numbers exactly: 1.42x/3 was judged "not big enough" there,
-     and 1.7x/4 was judged the same HERE (owner, 2026-09-01) — so the arrow
+     and 1.7x/4 was judged the same HERE (owner, 2026-09-01), so the arrow
      gets the full 1.8 peak the grip earned, plus the halo below. */
   animation: ytds-menu-nudge 0.85s ease-in-out 4;
 }
-/* The arrow is 9px even at 1.8x, so the BUTTON carries a halo too — on dark
+/* The arrow is 9px even at 1.8x, so the BUTTON carries a halo too: on dark
    footage the ring is what the corner of the eye actually catches. */
 .ytds-toggle.ytds-menu-hint {
   border-radius: 6px;
@@ -352,7 +352,7 @@ button.ytds-toggle:focus-visible {
   68%      { transform: scale(1.45); }
   86%      { transform: scale(1.08); }
 }
-/* The one-time callout that says what the arrow IS — the pulse catches the
+/* The one-time callout that says what the arrow IS: the pulse catches the
    eye, the words carry the meaning (owner asked for both). Extension tokens,
    not YouTube's; clickable = the context entrance itself. */
 .ytds-menu-bubble {
@@ -388,7 +388,7 @@ button.ytds-toggle:focus-visible {
 /* Discoverable when the player's control bar is visible. We gate on
    :not(.ytp-autohide): YouTube adds .ytp-autohide to the player whenever it
    auto-hides the controls (cursor idle). A plain :hover rule failed in
-   fullscreen — there the cursor is always over the player, so :hover stayed true
+   fullscreen: there the cursor is always over the player, so :hover stayed true
    and the handle lingered after the progress bar hid. Gating on the control-bar
    state makes the handle appear and disappear together with the progress bar in
    BOTH fullscreen and windowed. An active drag always wins so a gesture is never
@@ -412,7 +412,7 @@ button.ytds-toggle:focus-visible {
   top: 50%;
   left: 50%;
   /* Nudged 3px left of true centre: the icon spans x12-36 when centred, and
-     the menu flank starts at 32 — dead centre would let the icon's right edge
+     the menu flank starts at 32: dead centre would let the icon's right edge
      open the menu. Off-centre-plus-chevron also reads as what this button now
      is: a control with a dropdown, not an icon with a stray line. */
   transform: translate(calc(-50% - 3px), -50%);

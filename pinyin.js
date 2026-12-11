@@ -1,4 +1,4 @@
-// pinyin.js — pinyin over Chinese subtitle lines, only for words the reader
+// pinyin.js: pinyin over Chinese subtitle lines, only for words the reader
 // has not marked as known. Isolated world, loaded after vendor/pinyin-pro.js
 // (MIT, zh-lx) and before content.js, which calls DS_PINYIN.render().
 //

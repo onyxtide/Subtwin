@@ -89,10 +89,10 @@
     "message": "Votre propre clé (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b> : utilise la traduction de piste complète de YouTube dès que la vidéo le permet, et bascule vers les phrases intelligentes sinon.<br><b>Piste complète</b> : la traduction native de YouTube, alignée cue par cue. Un usage intensif peut provoquer une limitation temporaire par YouTube — l’extension attend et réessaie.<br><b>Phrases intelligentes</b> : reconstitue les sous-titres fragmentés en phrases complètes, puis les traduit via le service gratuit de Google — meilleure formulation que la piste complète sur les pistes mal découpées, mais un usage intensif peut aussi y être limité ; l’extension ralentit et réessaie.<br><b>Clé personnelle</b> : envoie la phrase reconstituée au fournisseur que vous avez configuré."
+    "message": "<b>Auto</b> : utilise la traduction de piste complète de YouTube dès que la vidéo le permet, et bascule vers les phrases intelligentes sinon.<br><b>Piste complète</b> : la traduction native de YouTube, alignée cue par cue. Un usage intensif peut provoquer une limitation temporaire par YouTube: l’extension attend et réessaie.<br><b>Phrases intelligentes</b> : reconstitue les sous-titres fragmentés en phrases complètes, puis les traduit via le service gratuit de Google, meilleure formulation que la piste complète sur les pistes mal découpées, mais un usage intensif peut aussi y être limité ; l’extension ralentit et réessaie.<br><b>Clé personnelle</b> : envoie la phrase reconstituée au fournisseur que vous avez configuré."
   },
   "backendGtxHint": {
-    "message": "Utilise le service gratuit de Google — un usage intensif peut être brièvement limité ; l’extension régule le rythme et réessaie automatiquement."
+    "message": "Utilise le service gratuit de Google: un usage intensif peut être brièvement limité ; l’extension régule le rythme et réessaie automatiquement."
   },
   "backendStatusTlang": {
     "message": "Cette vidéo : traduction piste complète (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Cette vidéo : phrases intelligentes (Google)"
   },
   "backendStatusLimited": {
-    "message": "Limitation de débit du service de traduction — ralentissement et nouvelles tentatives automatiques. Les lignes déjà traduites restent affichées."
+    "message": "Limitation de débit du service de traduction: ralentissement et nouvelles tentatives automatiques. Les lignes déjà traduites restent affichées."
   },
   "backendStatusSame": {
-    "message": "Les sous-titres de cette vidéo sont déjà dans votre langue de traduction — rien à traduire."
+    "message": "Les sous-titres de cette vidéo sont déjà dans votre langue de traduction: rien à traduire."
   },
   "secLayout": {
     "message": "Disposition"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Garder mes paramètres",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Tout réinitialiser",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Désactiver les sous-titres bilingues"
@@ -248,19 +248,19 @@
     "message": "Sous-titres téléchargés"
   },
   "exportNoTrans": {
-    "message": "Aucune traduction disponible pour cette vidéo — essayez le moteur Piste complète ou une autre langue de traduction."
+    "message": "Aucune traduction disponible pour cette vidéo: essayez le moteur Piste complète ou une autre langue de traduction."
   },
   "exportLimited": {
-    "message": "YouTube limite actuellement la traduction de pistes entières — réessayez dans une minute. En passant Moteur sur Votre propre clé, la carte d’export propose une case pour contourner cette limite."
+    "message": "YouTube limite actuellement la traduction de pistes entières: réessayez dans une minute. En passant Moteur sur Votre propre clé, la carte d’export propose une case pour contourner cette limite."
   },
   "exportNoCues": {
-    "message": "Aucun sous-titre téléchargeable — lancez la lecture quelques secondes pour charger les sous-titres, puis réessayez."
+    "message": "Aucun sous-titre téléchargeable: lancez la lecture quelques secondes pour charger les sous-titres, puis réessayez."
   },
   "exportNotYoutube": {
     "message": "Ouvrez une page de vidéo YouTube pour exporter."
   },
   "exportFailed": {
-    "message": "Échec de l’export — actualisez la page et réessayez."
+    "message": "Échec de l’export: actualisez la page et réessayez."
   },
   "updateNotesLabel": {
     "message": "Ouvrir les notes de version après les mises à jour"
@@ -294,7 +294,7 @@
     "message": "Site"
   },
   "byoSiteHint": {
-    "message": "Choisissez le site sur lequel vous vous êtes inscrit — ce sont deux plateformes distinctes, et une clé de l’une n’est pas acceptée par l’autre."
+    "message": "Choisissez le site sur lequel vous vous êtes inscrit: ce sont deux plateformes distinctes, et une clé de l’une n’est pas acceptée par l’autre."
   },
   "byoSiteGlobal": {
     "message": "International"
@@ -355,7 +355,7 @@
     "message": "Besoin d’aide pour configurer ?"
   },
   "byoLocalHint": {
-    "message": "La clé API reste dans ce navigateur, sur cet ordinateur, et n’est pas synchronisée avec votre compte. Elle ne va qu’à un seul endroit : le fournisseur que vous avez choisi, en tant qu’en-tête d’autorisation à chaque requête — tout comme le texte des sous-titres."
+    "message": "La clé API reste dans ce navigateur, sur cet ordinateur, et n’est pas synchronisée avec votre compte. Elle ne va qu’à un seul endroit : le fournisseur que vous avez choisi, en tant qu’en-tête d’autorisation à chaque requête, tout comme le texte des sous-titres."
   },
   "byoErrNoProvider": {
     "message": "Choisissez d’abord un fournisseur."
@@ -364,50 +364,50 @@
     "message": "Saisissez d’abord une clé API, puis appuyez sur Enregistrer et tester."
   },
   "byoErrNoModel": {
-    "message": "Choisissez d’abord un modèle — sélectionnez-en un dans la liste, ou cliquez sur « Lister les modèles avec ma clé »."
+    "message": "Choisissez d’abord un modèle: sélectionnez-en un dans la liste, ou cliquez sur « Lister les modèles avec ma clé »."
   },
   "byoErrNoModelEmpty": {
     "message": "Ce fournisseur n’envoie aucune liste. Récupérez d’abord les modèles disponibles, ou saisissez le nom du modèle vous-même."
   },
   "byoErrNotApi": {
-    "message": "Cette adresse a renvoyé une page web, pas l’API — généralement un écran de connexion ou un réseau qui intercepte les requêtes. Vérifiez l’adresse, ou essayez un autre réseau."
+    "message": "Cette adresse a renvoyé une page web, pas l’API: généralement un écran de connexion ou un réseau qui intercepte les requêtes. Vérifiez l’adresse, ou essayez un autre réseau."
   },
   "byoErrBadBaseUrl": {
-    "message": "L’URL de base de l’API doit être une adresse complète commençant par https:// — http:// ne vaut que pour localhost et 127.0.0.1."
+    "message": "L’URL de base de l’API doit être une adresse complète commençant par https://; http:// ne vaut que pour localhost et 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Sans autorisation d’atteindre cet hôte API, l’extension ne peut pas se connecter. Appuyez de nouveau sur « Enregistrer et tester » et autorisez l’accès."
   },
   "byoErrAuth": {
-    "message": "La clé a été rejetée (401) — vérifiez qu’elle a bien été copiée en entier et qu’elle est toujours active."
+    "message": "La clé a été rejetée (401): vérifiez qu’elle a bien été copiée en entier et qu’elle est toujours active."
   },
   "byoErrForbiddenLocal": {
     "message": "Le serveur de cette machine a refusé l’appel (403). Il n’a probablement pas été configuré pour autoriser l’extension : OLLAMA_ORIGINS pour Ollama, l’option CORS dans LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Le fournisseur a refusé cet appel (403). En général, la clé est valide mais le compte n’est pas autorisé à l’effectuer — solde impayé, vérification d’identité en attente, modèle non activé, ou région. Vérifiez le compte dans la console du fournisseur."
+    "message": "Le fournisseur a refusé cet appel (403). En général, la clé est valide mais le compte n’est pas autorisé à l’effectuer: solde impayé, vérification d’identité en attente, modèle non activé, ou région. Vérifiez le compte dans la console du fournisseur."
   },
   "byoErrListAuth": {
     "message": "Cette clé n’a pas le droit de lire la liste. Accordez-lui cette permission dans le tableau de bord du fournisseur, puis réessayez.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Le fournisseur limite le débit — ralentissement et nouvelle tentative automatique."
+    "message": "Le fournisseur limite le débit: ralentissement et nouvelle tentative automatique."
   },
   "byoErrLimitedTest": {
     "message": "Le fournisseur limite le débit. Patientez un instant, puis réessayez."
   },
   "byoErrQuota": {
-    "message": "Ce compte n’a plus de crédit ni de quota pour la période en cours — rechargez-le dans la console du fournisseur pour continuer."
+    "message": "Ce compte n’a plus de crédit ni de quota pour la période en cours: rechargez-le dans la console du fournisseur pour continuer."
   },
   "byoErrBadRequest": {
-    "message": "Le point de terminaison a refusé la requête — le nom du modèle ou l’URL de base est peut-être incorrect."
+    "message": "Le point de terminaison a refusé la requête: le nom du modèle ou l’URL de base est peut-être incorrect."
   },
   "byoErrBadShape": {
-    "message": "Le modèle n’a pas répondu ligne par ligne comme demandé, et les tentatives plus petites ont aussi échoué — essayez un autre modèle."
+    "message": "Le modèle n’a pas répondu ligne par ligne comme demandé, et les tentatives plus petites ont aussi échoué: essayez un autre modèle."
   },
   "byoErrReasoning": {
-    "message": "Ce modèle n’a renvoyé que son raisonnement, sans traduction — choisissez un modèle sans réflexion."
+    "message": "Ce modèle n’a renvoyé que son raisonnement, sans traduction: choisissez un modèle sans réflexion."
   },
   "byoErrNetfail": {
     "message": "Impossible d’atteindre ce point de terminaison (réseau ou restriction régionale)."
@@ -416,7 +416,7 @@
     "message": "Impossible de joindre cette adresse : soit le serveur ne tourne pas, soit il n’autorise pas encore l’extension (OLLAMA_ORIGINS pour Ollama, l’option CORS dans LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Ce fournisseur ne peut pas traduire vers la langue choisie — changez de langue ou de moteur."
+    "message": "Ce fournisseur ne peut pas traduire vers la langue choisie: changez de langue ou de moteur."
   },
   "byoErrFailed": {
     "message": "Connexion échouée. Réessayez dans un instant."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "« $MODEL$ » n’est plus dans la liste de ce fournisseur — choisissez-en un autre ci-dessus.",
+    "message": "« $MODEL$ » n’est plus dans la liste de ce fournisseur: choisissez-en un autre ci-dessus.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Impossible de lister les modèles — saisissez plutôt le nom."
+    "message": "Impossible de lister les modèles: saisissez plutôt le nom."
   },
   "optModelCustom": {
     "message": "Personnalisé…"
   },
   "optNoModelsYet": {
-    "message": "Pas encore de liste de modèles — récupérez-en une avec votre clé, ou saisissez le nom."
+    "message": "Pas encore de liste de modèles: récupérez-en une avec votre clé, ou saisissez le nom."
   },
   "optNoModelsYetNoKey": {
-    "message": "Pas encore de liste de modèles — récupérez-en une, ou saisissez le nom."
+    "message": "Pas encore de liste de modèles: récupérez-en une, ou saisissez le nom."
   },
   "optModelEndpointId": {
-    "message": "Ce fournisseur exige l’ID du point de terminaison de sa propre console — comme illustré ci-dessus — et non un nom de modèle public."
+    "message": "Ce fournisseur exige l’ID du point de terminaison de sa propre console (comme illustré ci-dessus) et non un nom de modèle public."
   },
   "optShowKey": {
     "message": "Afficher"
@@ -504,7 +504,7 @@
     "message": "Quatre points. Aucune configuration n’est nécessaire pour l’utiliser."
   },
   "startS1Title": {
-    "message": "Ouvrez une vidéo — c’est tout"
+    "message": "Ouvrez une vidéo: c’est tout"
   },
   "startS1Body": {
     "message": "Toute vidéo YouTube avec des sous-titres : les deux lignes apparaissent toutes seules."
@@ -581,7 +581,7 @@
     "message": "Aucun modèle choisi"
   },
   "exportUsesYouTube": {
-    "message": "Le téléchargement utilise la traduction de piste complète de YouTube — gratuit, et cela ne consomme pas votre clé API."
+    "message": "Le téléchargement utilise la traduction de piste complète de YouTube: gratuit, et cela ne consomme pas votre clé API."
   },
   "exportUseByo": {
     "message": "Traduire avec ma clé (plus fidèle, consomme le quota)"
@@ -590,7 +590,7 @@
     "message": "La piste entière sera traduite par votre fournisseur avec votre clé. Une estimation s’affichera avant tout envoi."
   },
   "exportConfirm": {
-    "message": "Traduire $N$ lignes de sous-titres avec $NAME$ — environ $REQ$ requêtes sur votre quota. La piste entière quitte votre navigateur vers ce fournisseur ; pendant la lecture, seules les parties réellement regardées sont envoyées.",
+    "message": "Traduire $N$ lignes de sous-titres avec $NAME$: environ $REQ$ requêtes sur votre quota. La piste entière quitte votre navigateur vers ce fournisseur ; pendant la lecture, seules les parties réellement regardées sont envoyées.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Noter sur le Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Pas encore de clé — ce fournisseur est inutilisable tant que vous n’en ajoutez pas une."
+    "message": "Pas encore de clé: ce fournisseur est inutilisable tant que vous n’en ajoutez pas une."
   },
   "optNeedBase": {
-    "message": "Pas encore d’adresse d’endpoint — ce fournisseur est inutilisable tant que vous n’en saisissez pas une."
+    "message": "Pas encore d’adresse d’endpoint: ce fournisseur est inutilisable tant que vous n’en saisissez pas une."
   },
   "optBaseHint": {
-    "message": "Une base URL ou un endpoint complet conviennent, p. ex. https://example.com/v1 ou https://example.com/v1/chat/completions. Un serveur de modèle sur cette machine prend son propre port — http://localhost:11434/v1 pour Ollama, http://localhost:1234/v1 pour LM Studio. La clé peut rester vide ; http ne vaut que pour les adresses de boucle locale."
+    "message": "Une base URL ou un endpoint complet conviennent, p. ex. https://example.com/v1 ou https://example.com/v1/chat/completions. Un serveur de modèle sur cette machine prend son propre port: http://localhost:11434/v1 pour Ollama, http://localhost:1234/v1 pour LM Studio. La clé peut rester vide ; http ne vaut que pour les adresses de boucle locale."
   },
   "startS1Alt": {
     "message": "Schéma du lecteur : une ligne originale et une ligne traduite en bas de l’image"
@@ -689,13 +689,13 @@
     "message": "Un petit menu se cache dans le lecteur"
   },
   "startS4Body": {
-    "message": "La petite flèche à côté du bouton de sous-titres ouvre un menu : sous-titres, lecture à voix haute, sélection de texte, résumé vidéo et paramètres — sans quitter le lecteur."
+    "message": "La petite flèche à côté du bouton de sous-titres ouvre un menu : sous-titres, lecture à voix haute, sélection de texte, résumé vidéo et paramètres, sans quitter le lecteur."
   },
   "startS4Alt": {
     "message": "Illustration du lecteur : une petite flèche à côté du bouton de sous-titres, en bas à droite, ouvre un petit menu"
   },
   "menuHintBubble": {
-    "message": "Lire à voix haute, résumé de la vidéo, sélection du texte — tout est derrière cette petite flèche"
+    "message": "Sous-titres parlés, résumé de la vidéo, sélection du texte: tout est derrière cette petite flèche"
   },
   "langManage": {
     "message": "Gérer les langues…"
@@ -762,7 +762,7 @@
     "message": "Langue de l’interface"
   },
   "uiLocaleAuto": {
-    "message": "Auto — suivre le navigateur"
+    "message": "Auto: suivre le navigateur"
   },
   "uiLocaleHint": {
     "message": "La langue des menus et réglages de l’extension. Quelques libellés affichés sur la vidéo suivent encore la langue du navigateur. La langue de traduction des sous-titres se choisit dans la fenêtre de l’extension ; le volet « Langues de traduction » décide seulement des langues qu’elle propose."
@@ -795,7 +795,7 @@
     "message": "Activer ou désactiver les sous-titres"
   },
   "cmdToggleTts": {
-    "message": "Activer ou désactiver la lecture à voix haute"
+    "message": "Activer ou désactiver les sous-titres parlés"
   },
   "cmdToggleTransLine": {
     "message": "Afficher ou masquer la ligne de traduction"
@@ -810,25 +810,25 @@
     "message": "Chrome conserve ces touches, pas l’extension. Rien n’est attribué au départ ; trois actions peuvent l’être : sous-titres on/off, lecture à voix haute on/off, et afficher ou masquer la ligne de traduction."
   },
   "optShortcutsFallback": {
-    "message": "Impossible d’ouvrir cette page d’ici — collez chrome://extensions/shortcuts dans la barre d’adresse."
+    "message": "Impossible d’ouvrir cette page d’ici: collez chrome://extensions/shortcuts dans la barre d’adresse."
   },
   "startTargetLabel": {
     "message": "Langue de traduction"
   },
   "startTargetHint": {
-    "message": "Devinée d’après les préférences linguistiques de votre navigateur lors de l’installation de l’extension. Modifiez-la ici si la suggestion est incorrecte — le popup peut la changer à tout moment."
+    "message": "Devinée d’après les préférences linguistiques de votre navigateur lors de l’installation de l’extension. Modifiez-la ici si la suggestion est incorrecte: le popup peut la changer à tout moment."
   },
   "diagCopy": {
     "message": "Copier les infos de diagnostic"
   },
   "diagCopied": {
-    "message": "Copié — collez-le dans un e-mail ou un ticket"
+    "message": "Copié: collez-le dans un e-mail ou un ticket"
   },
   "diagCopyFail": {
-    "message": "Échec de la copie — faites plutôt une capture d’écran"
+    "message": "Échec de la copie: faites plutôt une capture d’écran"
   },
   "optNavReadaloud": {
-    "message": "Lire à voix haute"
+    "message": "Sous-titres parlés"
   },
   "ttsIntro": {
     "message": "Faites lire la ligne traduite à voix haute. Les voix de votre navigateur n’ont besoin d’aucune clé ; les fournisseurs cloud se configurent et se testent ici."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "La plupart des voix de votre navigateur sont installées sur cet ordinateur et lisent la ligne ici. Quelques-unes ne le sont pas : Chrome propose aussi des voix en ligne — celles dont le nom commence par « Google » — et pour celles-ci, le navigateur envoie la ligne à son éditeur. Avec un fournisseur cloud, le texte à prononcer n’est envoyé qu’au fournisseur que vous avez choisi, et la clé reste sur cette machine."
+    "message": "La plupart des voix de votre navigateur sont installées sur cet ordinateur et lisent la ligne ici. Quelques-unes ne le sont pas : Chrome propose aussi des voix en ligne (celles dont le nom commence par « Google ») et pour celles-ci, le navigateur envoie la ligne à son éditeur. Avec un fournisseur cloud, le texte à prononcer n’est envoyé qu’au fournisseur que vous avez choisi, et la clé reste sur cette machine."
   },
   "ttsEnableLabel": {
     "message": "Lire la traduction à voix haute dans la vidéo"
   },
   "ttsVolLabel": {
-    "message": "Volume de lecture"
+    "message": "Volume des sous-titres parlés"
   },
   "ttsDuckLabel": {
     "message": "Audio original pendant la lecture"
@@ -863,7 +863,7 @@
     "message": "En lecture"
   },
   "ttsStatusOn": {
-    "message": "Lecture activée"
+    "message": "Sous-titres parlés activés"
   },
   "ttsStatusCounts": {
     "message": "$N$ lignes cette vidéo · $M$ ignorées",
@@ -897,7 +897,7 @@
     "message": "aucun son n’est sorti"
   },
   "ttsEnableHint": {
-    "message": "Lorsque cette option est activée, la traduction de chaque sous-titre est lue dès qu’elle apparaît ; une ligne dont la traduction n’est pas prête à temps est ignorée plutôt que rattrapée plus tard. Pendant la lecture d’une ligne, l’audio original baisse au niveau défini ci-dessous. Une ligne trop longue ralentit un peu l’image et emprunte le silence qui suit — avec les voix cloud comme avec celle du navigateur ; le commutateur ci-dessous maintient le ralentissement pour que plus de lignes se terminent."
+    "message": "Lorsque cette option est activée, la traduction de chaque sous-titre est lue dès qu’elle apparaît ; une ligne dont la traduction n’est pas prête à temps est ignorée plutôt que rattrapée plus tard. Pendant la lecture d’une ligne, l’audio original baisse au niveau défini ci-dessous. Une ligne trop longue ralentit un peu l’image et emprunte le silence qui suit: avec les voix cloud comme avec celle du navigateur ; le commutateur ci-dessous maintient le ralentissement pour que plus de lignes se terminent."
   },
   "ttsRegionLabel": {
     "message": "Région du service"
@@ -927,7 +927,7 @@
     "message": "Style de ligne"
   },
   "ttsOpenSettings": {
-    "message": "Paramètres de lecture à voix haute"
+    "message": "Paramètres des sous-titres parlés"
   },
   "ttsGroupPlayback": {
     "message": "Lecture"
@@ -942,7 +942,7 @@
     "message": "Un problème"
   },
   "troubleStep1": {
-    "message": "Vérifiez d’abord l’interrupteur dans la popup — s’il est désactivé, toute la couche de sous-titres reste masquée."
+    "message": "Vérifiez d’abord l’interrupteur dans la popup: s’il est désactivé, toute la couche de sous-titres reste masquée."
   },
   "troubleStep2": {
     "message": "Cette vidéo a-t-elle des sous-titres ? Essayez le bouton CC du lecteur : sans original, il n’y a rien à traduire."
@@ -951,7 +951,7 @@
     "message": "Essayez une vidéo populaire. Si tout le reste fonctionne et que celle-ci seule échoue, c’est généralement la piste de sous-titres de cette vidéo."
   },
   "troubleDiagHint": {
-    "message": "Toujours bloqué ? Collez les infos de diagnostic dans votre e-mail ou votre ticket — elles indiquent la version, l’état du moteur et ce que fait l’onglet actuel, ce qui évite un aller-retour ou deux."
+    "message": "Toujours bloqué ? Collez les infos de diagnostic dans votre e-mail ou votre ticket: elles indiquent la version, l’état du moteur et ce que fait l’onglet actuel, ce qui évite un aller-retour ou deux."
   },
   "ttsPreview": {
     "message": "Aperçu"
@@ -960,7 +960,7 @@
     "message": "Lecture…"
   },
   "ttsPreviewFail": {
-    "message": "Impossible de lire — vérifiez la clé et réessayez Enregistrer et tester"
+    "message": "Impossible de lire: vérifiez la clé et réessayez Enregistrer et tester"
   },
   "ttsFetchVoices": {
     "message": "Récupérer la liste complète de cette langue avec votre clé"
@@ -980,10 +980,10 @@
     "message": "Retour aux voix habituelles (elles suivent la langue)"
   },
   "ttsVoicesNone": {
-    "message": "Ce fournisseur n’a pas de voix supplémentaires pour cette langue — les voix intégrées fonctionnent toujours."
+    "message": "Ce fournisseur n’a pas de voix supplémentaires pour cette langue: les voix intégrées fonctionnent toujours."
   },
   "ttsVoicesSuggested": {
-    "message": "$N$ voix récupérées — ce sont des suggestions sous le champ ci-dessus.",
+    "message": "$N$ voix récupérées: ce sont des suggestions sous le champ ci-dessus.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Voix de votre navigateur (gratuit)"
   },
   "ttsErrRefused": {
-    "message": "Le fournisseur a refusé cette demande — essayez une autre voix."
+    "message": "Le fournisseur a refusé cette demande: essayez une autre voix."
   },
   "ttsErrNoAudio": {
-    "message": "L’audio n’est pas arrivé — réessayez, ou choisissez une autre voix."
+    "message": "L’audio n’est pas arrivé: réessayez, ou choisissez une autre voix."
   },
   "popupVoiceMore": {
     "message": "Plus de voix…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Active d’abord les sous-titres pour résumer — le résumé est créé à partir de la piste de sous-titres."
+    "message": "Active d’abord les sous-titres pour résumer: le résumé est créé à partir de la piste de sous-titres."
   },
   "sumNeedKey": {
     "message": "Le résumé demande un service à vous : un fournisseur avec votre clé, ou un modèle local sur cette machine. Les moteurs gratuits traduisent, ils ne résument pas.",
@@ -1058,7 +1058,7 @@
     "message": "Résumer à nouveau"
   },
   "sumFail": {
-    "message": "Le résumé a échoué — réessayez plus tard.",
+    "message": "Le résumé a échoué: réessayez plus tard.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "L’endpoint de traduction limite le débit — reprise dans environ $SECONDS$ s.",
+    "message": "L’endpoint de traduction limite le débit: reprise dans environ $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Une URL de base ou un point de terminaison complet conviennent, p. ex. http://localhost:8880/v1 ou http://localhost:8880/v1/audio/speech (serveurs vocaux locaux comme Kokoro ou openai-edge-tts). La clé peut rester vide ; le http simple ne fonctionne que pour les adresses de bouclage."
   },
   "optTtsNeedUrl": {
-    "message": "Pas encore d’adresse de point de terminaison — ce fournisseur ne peut pas être utilisé tant que vous n’en ajoutez pas une."
+    "message": "Pas encore d’adresse de point de terminaison: ce fournisseur ne peut pas être utilisé tant que vous n’en ajoutez pas une."
   },
   "ttsSkipRefused": {
     "message": "le fournisseur a refusé ces requêtes"
@@ -1127,13 +1127,13 @@
     "message": "impossible de contacter le fournisseur"
   },
   "statusTrackRetry": {
-    "message": "La piste de sous-titres n’est pas arrivée — nouvel essai automatique. Pressé ? Actualisez la page pour réessayer tout de suite."
+    "message": "La piste de sous-titres n’est pas arrivée: nouvel essai automatique. Pressé ? Actualisez la page pour réessayer tout de suite."
   },
   "ttsCompleteLabel": {
     "message": "Essayer de terminer chaque ligne (l’image ralentit dans les passages denses)"
   },
   "ttsCompleteHint": {
-    "message": "À plus haute vitesse, la fin des longues lignes est souvent coupée par la suivante. Avec cette option, l’image ralentit autant que la ligne l’exige — jamais en dessous d’un quart de la vitesse choisie — puis rattrape dans les silences. Tant que l’image est autant ralentie, le son original de la vidéo descend plus bas que le niveau que vous avez défini, jusqu’au silence."
+    "message": "À plus haute vitesse, la fin des longues lignes est souvent coupée par la suivante. Avec cette option, l’image ralentit autant que la ligne l’exige (jamais en dessous d’un quart de la vitesse choisie) puis rattrape dans les silences. Tant que l’image est autant ralentie, le son original de la vidéo descend plus bas que le niveau que vous avez défini, jusqu’au silence."
   },
   "ttsCompleteHintText": {
     "message": "À cette vitesse, pas mal de lignes sont coupées. Avec cette option, l’image ralentit au besoin pour que davantage de lignes soient lues en entier."
@@ -1162,7 +1162,7 @@
     "message": "aucune voix pour cette langue"
   },
   "ttsNoVoiceForLang": {
-    "message": "Cet ordinateur n’a aucune voix qui lit $NAME$. La liste ci-dessous propose les voix d’autres langues — choisissez-en une et la ligne sera lue avec l’accent de cette langue.",
+    "message": "Cet ordinateur n’a aucune voix qui lit $NAME$. La liste ci-dessous propose les voix d’autres langues: choisissez-en une et la ligne sera lue avec l’accent de cette langue.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ ne peut pas parler pour le moment. Choisissez-en un autre dans la rangée du dessus — les voix de votre navigateur y figurent.",
+    "message": "$NAME$ ne peut pas parler pour le moment. Choisissez-en un autre dans la rangée du dessus: les voix de votre navigateur y figurent.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "L’adresse contient une clé. Retirez-la de l’adresse et collez-la dans le champ de clé API — l’adresse est synchronisée avec votre compte de navigateur, le champ de clé ne l’est pas."
+    "message": "L’adresse contient une clé. Retirez-la de l’adresse et collez-la dans le champ de clé API: l’adresse est synchronisée avec votre compte de navigateur, le champ de clé ne l’est pas."
   },
   "backendStatusNoTrack": {
     "message": "Aucune piste de sous-titres n’a été trouvée pour cette vidéo, il n’y a donc rien à afficher.",
@@ -1322,5 +1322,14 @@
   "popupSummarize": {
     "message": "Résumer cette vidéo",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Soutenir Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Soutenir"
+  },
+  "supportBody": {
+    "message": "Subtwin est gratuit et le restera, sans publicité ni compte. S'il vous aide à apprendre, vous pouvez soutenir son développement par un petit don."
   }
 }

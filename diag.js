@@ -1,7 +1,7 @@
-// diag.js — the "copy diagnostic info" bundle, shared by the popup and the
+// diag.js: the "copy diagnostic info" bundle, shared by the popup and the
 // settings page.
 //
-// It used to live in options.js with a second, older copy in popup.js — the
+// It used to live in options.js with a second, older copy in popup.js: the
 // popup's button only appears when the status line shows a warning, which is
 // exactly when someone presses it, and that copy still printed the format
 // D125 had replaced. One builder, two buttons.
@@ -15,7 +15,7 @@
   // ---- diagnostics (the permanent entry; the popup has a warning-only twin) ----
   // This page is not the YouTube tab, so it cannot ask "the active tab" what it
   // is rendering. It asks EVERY tab instead: only tabs carrying our content
-  // script answer, which is exactly the set we want. No new permission — the
+  // script answer, which is exactly the set we want. No new permission: the
   // reply comes from a script we already inject, and tabs.query without the
   // "tabs" permission still returns ids. Several YouTube tabs open is not a
   // problem to disambiguate but a thing to report: all of them go in the bundle.
@@ -25,7 +25,7 @@
       // Declared here, above the timer, on purpose: the timeout used to hand over
       // an empty list because this was scoped inside the query callback and there
       // was nothing else it could name. Every tab in every window is asked, and
-      // one that is mid-load — or that Chrome has frozen in the background —
+      // one that is mid-load, or that Chrome has frozen in the background:
       // simply never calls back, so a single quiet tab threw away every answer
       // that had arrived and the bundle reported "no YouTube tab open". That
       // bundle is the only source of truth support gets.
@@ -72,7 +72,7 @@
   function diagOrigin(url) {
     const raw = String(url || "").trim();
     if (!raw) return "";
-    // "localhost:11434" parses — protocol "localhost:", origin "null" — and the
+    // "localhost:11434" parses, protocol "localhost:", origin "null", and the
     // bundle printed the word null for anyone who left off the scheme.
     try {
       const u = new URL(raw);
@@ -91,7 +91,7 @@
     try { ui = (chrome.i18n && chrome.i18n.getUILanguage()) || ""; } catch (_e) { /* ignore */ }
     // Read the settings this page does not keep in `state`. state holds what the
     // options UI edits; a bug report needs what the extension is actually set to,
-    // which is a different and larger set — and two lines below used to guess at
+    // which is a different and larger set, and two lines below used to guess at
     // it from `state` and get it wrong (see the read-aloud note).
     const CFG_DEFAULTS = {
       uiLocale: "auto", enabled: true, engine: "auto", ttsEnabled: false,
@@ -110,18 +110,18 @@
     // bundle that never mentions it cannot rule the switch out.
     L.push("subtitles: " + (cfg.enabled ? "on" : "OFF"));
     L.push("target-language: " + (state.targetLang || "?"));
-    // The engine setting itself, for everyone — not just own-key users. This line
+    // The engine setting itself, for everyone, not just own-key users. This line
     // used to read "see popup" for the whole free-engine majority, which is the
     // one thing a bundle must never say: it exists so nobody has to go and look.
     // The provider rides on this line only when the engine IS byo. Anyone who
     // has saved a key but still runs auto (the common case: the settings page
-    // never writes `engine`) used to read "auto — qwen / qwen-flash", and
+    // never writes `engine`) used to read "auto: qwen / qwen-flash", and
     // support went looking at qwen's quota while YouTube's own translation was
     // doing the work.
     const prov = state.byoProvider
       ? state.byoProvider + (state.byoModel ? " / " + state.byoModel : "") : "";
     L.push("engine-setting: " + (cfg.engine || "?") +
-      (cfg.engine === "byo" && prov ? " — " + prov : ""));
+      (cfg.engine === "byo" && prov ? ": " + prov : ""));
     if (cfg.engine !== "byo" && prov) L.push("byo-configured: " + prov + " (not in use)");
     // ttsProvider defaults to "local-speech" and is never emptied, so the old
     // `state.ttsProvider || "off"` could not print "off" even once: a user who
@@ -134,11 +134,11 @@
     if (!cfg.ttsEnabled) {
       L.push("read-aloud: off");
     } else {
-      L.push("read-aloud: on — " + (state.ttsProvider || "?") +
+      L.push("read-aloud: on, " + (state.ttsProvider || "?") +
         (state.ttsVoice ? " / " + state.ttsVoice : "") +
         // Only where a region is part of the address. It is stored per
         // machine, not per provider, so a region typed for Azure months ago
-        // was printed beside the browser's own voices — which have no region,
+        // was printed beside the browser's own voices, which have no region,
         // and reading one there sends the diagnosis somewhere it cannot go.
         (cfg.ttsRegion && ttsUsesRegion(state.ttsProvider) ? " / " + cfg.ttsRegion : "") +
         ", finish-every-line " + (cfg.ttsComplete ? "on" : "off") +
@@ -149,7 +149,7 @@
     if (cfg.byoBaseUrl) bases.push("translation " + diagOrigin(cfg.byoBaseUrl));
     if (cfg.ttsBaseUrl) bases.push("speech " + diagOrigin(cfg.ttsBaseUrl));
     if (bases.length) L.push("custom-endpoint: " + bases.join(", "));
-    // Which providers have a key SAVED — names only, never a key or any part of
+    // Which providers have a key SAVED: names only, never a key or any part of
     // one. "Translation stopped working" and "no key was ever saved" look the
     // same from outside, and this is the line that tells them apart.
     try {
@@ -233,25 +233,25 @@
     if (!pages.length) {
       // Nobody answered. That is two situations, and the bundle used to report
       // both as "no YouTube tab open": on the real machine, straight after a
-      // reload, a watch page WAS open — its content script predated the
+      // reload, a watch page WAS open: its content script predated the
       // update and had gone quiet, as orphans are built to. They cannot be
       // told apart from here: without the "tabs" permission (deliberately not
       // asked for) tabs.query hands back no URLs, and its url filter answers
       // zero even with youtube.com among the granted hosts (measured
       // 2026-09-02). So say both, and the one thing that fixes the second.
-      L.push("page: no YouTube tab answered — if one is open, refresh it");
+      L.push("page: no YouTube tab answered, if one is open, refresh it");
     } else {
       pages.forEach((r, i) => {
         const n = pages.length > 1 ? " #" + (i + 1) : "";
         // The video, not the visit. A full watch URL carries the timestamp the
         // reader was at, the playlist they came through, and whatever tracking
-        // parameters the link they followed had on it — and the hint under this
+        // parameters the link they followed had on it, and the hint under this
         // button tells people to paste the result into an email or an issue,
         // where issues are public. The id is what a report needs to reproduce
         // anything; the rest is a record of somebody's afternoon.
         L.push("page" + n + ": " + diagPageRef(r.href));
         // engineStatus already carries all of this; the bundle used to keep four
-        // fields of it and drop the rest on the floor — including every number
+        // fields of it and drop the rest on the floor: including every number
         // the read-aloud investigations of 2026-08/09 were actually conducted on
         // (the playback rate, the cut count, why lines were skipped) and both
         // "why is it behaving like this" flags (rate-limited, recovering).
@@ -261,7 +261,7 @@
           (r.track && r.track !== "none" ? ", track=" + r.track : "") +
           (r.fellBack ? ", fell-back" : "") +
           (r.tlangLimited ? ", whole-track rate-limited" : "") +
-          (r.trackWait ? ", no caption track — retrying" : ""));
+          (r.trackWait ? ", no caption track: retrying" : ""));
         const s = r.tts;
         if (s) {
           // Speed first: it is the single number every read-aloud report turns
@@ -284,7 +284,7 @@
           // Three cut shapes come down the trace. "take" carries the index of the
           // line that TOOK OVER (content.js says so: the cut line's own index is
           // gone by claim time), "lcancel" the index of the line that was
-          // stopped, and "jump" — a seek — carries neither an index nor a
+          // stopped, and "jump" (a seek) carries neither an index nor a
           // duration, and used to print "cue undefined lost undefinedms".
           const cuts = (s.trace || []).filter((e) => e && e.k === "cut" &&
             (e.by === "take" || e.by === "lcancel")).slice(-5);

@@ -1,4 +1,4 @@
-// sites/youtube/site.js — the YouTube adapter for the isolated-world script.
+// sites/youtube/site.js: the YouTube adapter for the isolated-world script.
 //
 // Everything content.js needs to know about ONE streaming site lives behind
 // globalThis.DS_SITE: which video is playing, where the player and its
@@ -20,8 +20,8 @@
       // Shorts URLs carry the id in the path, not in ?v=. So does /embed/, and
       // this side has to agree with inject.js about that or the two disagree
       // about what is playing: everything gated on an id here goes quiet on an
-      // embed page, including BOTH blank-overlay recoveries — the 20s watchdog
-      // and the visibilitychange one — which return early when there is no id.
+      // embed page, including BOTH blank-overlay recoveries: the 20s watchdog
+      // and the visibilitychange one, which return early when there is no id.
       // /embed/videoseries and /embed/live_stream are excluded for the same
       // reason as there: eleven legal id characters that are not an id.
       // /live/<id> is the third shape that carries the id in the path. It has
@@ -56,7 +56,7 @@
   function getPlayer() {
     // The player's id is the identity: #movie_player on watch / embed / live,
     // #shorts-player on Shorts. The bare-class fallback is only for a page
-    // that has lost the id mid-navigation — and on the home, search and
+    // that has lost the id mid-navigation, and on the home, search and
     // channel pages the only .html5-video-player is the hover preview, which
     // used to get our toggle button and overlay. So the fallback is allowed
     // on video URLs only; the id lookup needs no such gate.
@@ -69,7 +69,7 @@
   }
 
   // YouTube plays its advertisements through the SAME media element, so while
-  // one runs, currentTime is the AD's clock — a number that lands squarely on
+  // one runs, currentTime is the AD's clock: a number that lands squarely on
   // this video's opening cues. Measured: two lines drawn over the ad and
   // read-aloud speaking them. The player says so on itself while it happens,
   // which is the only signal there is: the element, the URL and the video id

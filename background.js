@@ -1,17 +1,17 @@
-// background.js — translation service worker
+// background.js: translation service worker
 // Routes cross-origin translation requests here so host_permissions apply
 // and content scripts never hit page-CORS restrictions.
 //
 // Three adapters behind one message contract (content.js is engine-agnostic):
-//   gtx   — key-free Google endpoint, one text per request (the 3.4 behaviour,
+//   gtx: key-free Google endpoint, one text per request (the 3.4 behaviour,
 //           unchanged: 1.2s spacing, exponential backoff, prefetch shedding)
-//   llm   — any OpenAI-compatible /chat/completions, user's own key, several
+//   llm: any OpenAI-compatible /chat/completions, user's own key, several
 //           sentences per request via the numbered-line protocol
-//   deepl — DeepL v2 REST, natively batched, free/pro endpoint from the key
+//   deepl: DeepL v2 REST, natively batched, free/pro endpoint from the key
 //
 // Each adapter owns a LANE: its own pacing gate, backoff state and queues, so a
 // rate-limited Google never delays the user's paid endpoint (or vice versa).
-// Two priority tiers inside a lane — the sentence being watched (urgent) jumps
+// Two priority tiers inside a lane: the sentence being watched (urgent) jumps
 // ahead of prefetch. No internal retries for transport errors: a failed request
 // is simply re-issued by content.js when its cue is next active.
 
@@ -25,7 +25,7 @@ const CACHE_MAX = 2000;           // simple LRU-ish cap
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // chrome.storage.session needs Chromium >= 102 (manifest sets that minimum,
-// but Chromium forks may lag) — degrade to in-memory state without it.
+// but Chromium forks may lag): degrade to in-memory state without it.
 const sessionStore = (chrome.storage && chrome.storage.session) || null;
 
 // ---------------------------------------------------------------------------
@@ -46,7 +46,7 @@ const cfg = {
   ttsVoice: "",          // read-aloud voice ("" = the provider's default)
   ttsRegion: "",         // Azure only: the region its key is bound to ("eastus")
   // Which of a provider's platforms this reader is on, keyed by provider id.
-  // A handful of providers run two — a China site and a global one — with
+  // A handful of providers run two (a China site and a global one) with
   // separate accounts whose keys are not interchangeable. One map covers both
   // panes: a translate id and a read-aloud id never collide. Empty (and any
   // id not in it) means the first site, which is where everyone was before
@@ -68,7 +68,7 @@ const cfgReady = new Promise((resolve) => {
       got = got || {};
       // Same read-side migration as content.js: a stored "gtx" backend was a
       // deliberate pre-3.4 choice, everything unknown lands on auto. Never
-      // written back — old versions on the same sync profile read "auto" as gtx.
+      // written back: old versions on the same sync profile read "auto" as gtx.
       const e = got.engine;
       cfg.engine = (e === "auto" || e === "tlang" || e === "gtx" || e === "byo")
         ? e
@@ -84,8 +84,8 @@ const cfgReady = new Promise((resolve) => {
         ? got.ttsModelBy : {};
       // Which of a provider's two platforms this reader signed up on. It was
       // in cfgRefresh and in the onChanged mirror but NOT in this first read,
-      // so a worker that had just started — which, in MV3, is most of the
-      // time — resolved every provider to its first site until the reader
+      // so a worker that had just started, which, in MV3, is most of the
+      // time: resolved every provider to its first site until the reader
       // happened to change a setting. A key issued on the global platform was
       // then sent to the China host, on the translate side as well as the
       // speech side, and no amount of re-picking the site could fix it.
@@ -97,11 +97,11 @@ const cfgReady = new Promise((resolve) => {
 });
 
 // A user-initiated probe (Save-and-test, voice test) answers "does what I
-// JUST saved work" — so it must read what was saved, not what this worker has
+// JUST saved work", so it must read what was saved, not what this worker has
 // heard about. The mirror above is fed by storage.onChanged, and the probe
 // message can outrun that delivery: the options page writes, then sends, and
 // Chrome guarantees no order between the two pipelines. On the losing side
-// the probe resolved yesterday's provider/model — the first Save-and-test
+// the probe resolved yesterday's provider/model: the first Save-and-test
 // after switching to Ollama asked it for the previous provider's model and
 // got a 404 dressed as "接口拒绝了请求" (reported 2026-09-01, every first
 // click). One fresh read per probe; playback paths stay on the mirror.
@@ -141,7 +141,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (k !== "engine") byoChanged = true;
   }
   // Read-aloud settings ride the same listener but must NOT flush the
-  // translation lane — a voice change has nothing to do with queued subtitles.
+  // translation lane: a voice change has nothing to do with queued subtitles.
   for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl"]) {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
@@ -152,7 +152,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     cfg.ttsModelBy = (v && typeof v === "object") ? v : {};
   }
   // Switching a provider to its other platform changes the address every queued
-  // job would go to, so it counts as a target change like the model does — and
+  // job would go to, so it counts as a target change like the model does, and
   // it must land here rather than waiting for the next worker start, or the
   // reader picks the global site, presses Save and test, and is answered by the
   // China one.
@@ -186,7 +186,7 @@ function keyFor(providerId) {
 // A short, one-way fingerprint of a key, so the settings page can tell "this
 // is the same key as last time" WITHOUT ever holding the key. It deliberately
 // never sees key values (it stores only whether one exists), and a cached
-// model or voice list has to be voided when the key behind it changes — an
+// model or voice list has to be voided when the key behind it changes: an
 // ElevenLabs or Azure key can be swapped for one with different permissions,
 // and the old list would then offer voices this key may not use.
 //
@@ -208,7 +208,7 @@ async function keyFingerprint(key) {
 async function resolveByo(opts) {
   // Which provider this is FOR. Normally the one the extension translates with,
   // but the settings page can ask about a provider the user is only looking at
-  // — reading its model list is a question about that provider, not a decision
+  // - reading its model list is a question about that provider, not a decision
   // to start using it. An id that is not in the registry is ignored rather than
   // trusted: this arrives in a message.
   const asked = opts && opts.provider ? PROVIDERS.get(opts.provider) : null;
@@ -218,7 +218,7 @@ async function resolveByo(opts) {
   let baseUrl = p.baseUrl;
   let origin = p.origin;
   // A provider with two platforms answers on the one this reader chose. The
-  // default is its first site — where everyone was before there was a choice —
+  // default is its first site: where everyone was before there was a choice:
   // so an existing setup keeps working without being asked anything.
   const site = PROVIDERS.siteFor(p, (cfg.byoSiteBy || {})[p.id]);
   if (site) { baseUrl = site.baseUrl || baseUrl; origin = site.origin || origin; }
@@ -243,7 +243,7 @@ async function resolveByo(opts) {
   // Named providers must hold their declared host permission. A custom origin
   // may be one the manifest cannot name (a tunnel domain): the grant check
   // would always fail there, while the fetch itself can still succeed under
-  // CORS if the server allows this extension — so for custom endpoints a
+  // CORS if the server allows this extension, so for custom endpoints a
   // missing grant downgrades from "refuse" to "let the request find out".
   await ensureHostPermission(origin, { soft: !!p.custom });
 
@@ -257,7 +257,7 @@ async function resolveByo(opts) {
 }
 
 // Host permission is granted from the popup (a user gesture is required, which
-// a worker does not have) — here we only verify and report. `soft` (custom
+// a worker does not have): here we only verify and report. `soft` (custom
 // endpoints) turns a missing grant into a pass: those origins may be
 // unrequestable by design, and the fetch is still subject to CORS.
 async function ensureHostPermission(origin, opts) {
@@ -287,7 +287,7 @@ function cacheNs() {
   if (cfg.engine !== "byo") return "gtx";
   // The address and the platform belong in here for the same reason the model
   // does: a custom endpoint moved to another server is a different translator,
-  // and so is the same provider's other platform — separate accounts, separate
+  // and so is the same provider's other platform: separate accounts, separate
   // answers. Everything already cached was written by the old one.
   // The site as well as the address: a provider with two platforms answers
   // from two separate accounts, and the requests already go to the right one.
@@ -357,7 +357,7 @@ function makeLane(opts) {
     qUrgent: [],
     qNormal: [],
     // One flag per pump. A lane with urgentSlot runs two: they share the rate
-    // gate and the backoff, so the pair is still limited to the lane's pace —
+    // gate and the backoff, so the pair is still limited to the lane's pace:
     // what they do not share is the wait for each other's request.
     pumping: false,
     pumpingUrgent: false,
@@ -365,7 +365,7 @@ function makeLane(opts) {
   };
 }
 
-// gtx: one text per request, 1.2s spacing — the tuned 3.4 numbers, unchanged.
+// gtx: one text per request, 1.2s spacing, the tuned 3.4 numbers, unchanged.
 const gtxLane = makeLane({
   id: "gtx",
   minIntervalMs: 1200,
@@ -395,7 +395,7 @@ const byoLane = makeLane({
   send: byoSend
 });
 
-// tts: one utterance per request — a speech API has no batch, and coalescing a
+// tts: one utterance per request, a speech API has no batch, and coalescing a
 // line that is about to be spoken is the one delay that cannot be recovered
 // from. minIntervalMs is a burst brake rather than a quota pace: what the
 // providers actually meter is characters, which the lane cannot see.
@@ -428,7 +428,7 @@ function laneFor() {
   return cfg.engine === "byo" ? byoLane : gtxLane;
 }
 
-// Persist only on state TRANSITIONS (enter/deepen/clear backoff) — a handful of
+// Persist only on state TRANSITIONS (enter/deepen/clear backoff): a handful of
 // writes per limiting episode. Doubles as the popup's read-only status channel
 // (the "rate-limited" line reads ytdsGtxGate).
 function persistGate(lane) {
@@ -446,7 +446,7 @@ function persistGate(lane) {
 // by video (measured live 2026-08-26: 429 + a "Sorry..." page, still 429
 // twenty-one seconds later on an earlier occasion). inject.js reports the 429;
 // what has to be REMEMBERED across videos, tabs and worker restarts lives
-// here, shaped like the lanes' gates but with no pump — nothing queues for
+// here, shaped like the lanes' gates but with no pump: nothing queues for
 // tlang, content.js simply steers new videos to gtx while the gate holds, and
 // lets the first video after expiry knock once. Success clears it; another
 // 429 doubles it, up to the cap. The floor is minutes because the measured
@@ -505,7 +505,7 @@ const hydrated = sessionStore
 // Surface the last BYO failure for the popup (session-scoped, read-only there).
 // On transitions only, the way persistGate has always done it. This is called
 // after every batch, success included, and the byo lane spaces batches 250ms
-// apart — so a healthy run was writing session storage four times a second and
+// apart, so a healthy run was writing session storage four times a second and
 // waking both the popup and the settings page through onChanged each time, to
 // tell them the same thing they already knew.
 let lastByoStatus = null;
@@ -536,7 +536,7 @@ function flushLane(lane, why, only) {
 
 // Everything still queued for a video the viewer has left is waste: content.js
 // throws the answers away anyway (cueEpoch), and on a run of shorts those
-// requests are exactly what pushes the free endpoint into rate limiting — which
+// requests are exactly what pushes the free endpoint into rate limiting, which
 // the NEXT short then waits out behind a backoff, showing "…" the whole time.
 // Export chunks are not playback: they carry noShed, have no "next time the cue
 // is active" to be re-asked on, and stay.
@@ -552,7 +552,7 @@ function dropPlaybackJobs(lane, why) {
 
 function enqueue(lane, job) {
   // A job with no text poisons takeBatch (`head.text.length`) rather than
-  // failing here — and takeBatch runs OUTSIDE the try that catches a failed
+  // failing here, and takeBatch runs OUTSIDE the try that catches a failed
   // request, so the job it had already shifted out was left unsettled forever.
   // The three callers all pass text today; this makes the fourth one's mistake
   // an error the caller sees.
@@ -560,7 +560,7 @@ function enqueue(lane, job) {
     job.reject(tag(new Error(lane.id + " job has no text"), { code: "badRequest" }));
     return;
   }
-  // Deep backoff: shed prefetch instead of queueing it for a minute — content
+  // Deep backoff: shed prefetch instead of queueing it for a minute, content
   // simply re-requests when the sentence becomes active. The watched sentence
   // (urgent) always queues and goes out the moment the gate opens.
   // job.noShed opts out: an export chunk has no "next time the cue is active"
@@ -574,7 +574,7 @@ function enqueue(lane, job) {
     // The line on screen has changed, so the one that was waiting has no cue
     // left to speak for. Without this a backoff turns every passed cue into a
     // paid request nobody hears: pump sits out the gate while the queue grows
-    // one urgent job per cue — twenty of them across a 60s backoff — and when
+    // one urgent job per cue (twenty of them across a 60s backoff) and when
     // the gate opens they all go out, all succeed, all get billed, and every
     // reply is dropped by content's staleness check. Before the lane existed
     // these were 429s the provider refused.
@@ -590,7 +590,7 @@ function enqueue(lane, job) {
 
 // Take the next batch: the head job decides the target language (one request
 // carries one target), then same-target jobs join it up to the size caps.
-// Non-matching jobs stay queued and form the next batch — the head is always
+// Non-matching jobs stay queued and form the next batch: the head is always
 // consumed, so the pump cannot spin.
 function takeBatch(lane, only) {
   const queues = only === "urgent" ? [lane.qUrgent]
@@ -600,7 +600,7 @@ function takeBatch(lane, only) {
   for (const q of queues) { if ((head = q.shift())) break; }
   if (!head) return [];
   const batch = [head];
-  // A solo job carries its own sender (aligned mode) — one sentence per
+  // A solo job carries its own sender (aligned mode): one sentence per
   // request, so nothing may ride along with it.
   if (lane.maxBatch <= 1 || head.solo) return batch;
   let chars = head.text.length;
@@ -612,8 +612,8 @@ function takeBatch(lane, only) {
       // own sender dropped: an aligned request would come back as a flat
       // string instead of {aligned, translated}, and an export chunk as one
       // line instead of its groups. In own-key mode content.js queues both
-      // kinds on this queue in the same breath — a single-cue group as a plain
-      // translate, a multi-cue group as translateAligned — so the collision is
+      // kinds on this queue in the same breath: a single-cue group as a plain
+      // translate, a multi-cue group as translateAligned, so the collision is
       // the ordinary case rather than a corner.
       if (job.solo || job.targetLang !== head.targetLang ||
           chars + job.text.length > lane.maxBatchChars) {
@@ -629,7 +629,7 @@ function takeBatch(lane, only) {
 }
 
 // `only` is "" on a lane with one pump, and "urgent"/"normal" on a lane that
-// keeps a slot for the watched line — see makeLane.
+// keeps a slot for the watched line: see makeLane.
 async function pump(lane, only) {
   const flag = only === "urgent" ? "pumpingUrgent"
     : only === "normal" ? "pumpingNormal" : "pumping";
@@ -659,7 +659,7 @@ async function pump(lane, only) {
       // Which backoff episode this send belongs to: read before the request and
       // compared after it, so a second reply carrying the SAME refusal does not
       // double a backoff the first one already doubled. Reading a field cannot
-      // throw, so it sits out here where the catch below can still see it —
+      // throw, so it sits out here where the catch below can still see it:
       // and everything between taking the batch and entering the try is now
       // two assignments, neither of which can throw past the handler that
       // settles these jobs.
@@ -667,7 +667,7 @@ async function pump(lane, only) {
       try {
         // The namespace as it stands at the moment this batch goes out. A job's
         // cache key was built when the request was made, and the provider and
-        // model are read again inside send(), behind two storage round trips —
+        // model are read again inside send(), behind two storage round trips:
         // long enough for the settings page to change them. Whatever comes back
         // was produced by the configuration in force somewhere across that gap,
         // and if the gap moved, no namespace can honestly claim it: the answer
@@ -678,13 +678,13 @@ async function pump(lane, only) {
         const outs = batch[0].send
           ? await batch[0].send()
           : await lane.send(batch.map((j) => j.text), batch[0].targetLang);
-        // Recovered — but only if this reply is news. A request that left
+        // Recovered, but only if this reply is news. A request that left
         // before a refusal was recorded says nothing about the state the
         // refusal put the lane in, and with two pumps the look-ahead's 200
         // routinely lands after the watched line's 429. Clearing on it meant
         // the next refusal started from the base instead of doubling, so while
         // anything at all was still succeeding the backoff could never reach
-        // backoffShedMs — and shedding look-ahead is the one thing that stops
+        // backoffShedMs, and shedding look-ahead is the one thing that stops
         // a provider that has said stop from being asked six more times.
         if (lane.backoffMs && era === lane.era) {
           lane.backoffMs = 0;
@@ -702,7 +702,7 @@ async function pump(lane, only) {
         });
       } catch (err) {
         // Settle first. Everything below is bookkeeping, and a throw in any of
-        // it would leave these jobs held by a promise nobody settles — from
+        // it would leave these jobs held by a promise nobody settles: from
         // the content script's side, the worker simply stops answering.
         for (const job of batch) job.reject(err);
         if (err && err.rateLimited && era === lane.era) {
@@ -718,7 +718,7 @@ async function pump(lane, only) {
       }
     }
   } catch (err) {
-    // The loop itself came apart — not the request inside it. Everything that
+    // The loop itself came apart, not the request inside it. Everything that
     // was already shifted out of the queue is now held by a promise nobody
     // will ever settle, and the caller's sendResponse is never called: from
     // content.js's side the worker simply stopped answering. Rejecting is the
@@ -737,7 +737,7 @@ async function pump(lane, only) {
 // it used to happen too late. The backoff a rate limit left behind is written
 // to session storage and read back when the worker wakes; the read is a real
 // round trip. `enqueue` decides whether to shed a prefetch by looking at that
-// backoff, and it ran first — so for the whole of that gap the lane looked
+// backoff, and it ran first, so for the whole of that gap the lane looked
 // calm, nothing was shed, and prefetches piled into a queue that could not move
 // for another forty seconds. The gate then opened onto a burst, which is the
 // behaviour the shedding exists to prevent. A worker is killed after thirty
@@ -757,7 +757,7 @@ async function translate(text, targetLang, urgent) {
 // ---------------------------------------------------------------------------
 // adapter: gtx (key-free Google endpoint)
 // ---------------------------------------------------------------------------
-// The endpoint occasionally returns a PARTIAL translation — the leading
+// The endpoint occasionally returns a PARTIAL translation: the leading
 // sentences translated, the tail echoed back in the source language. Verified
 // transient (the same input translates fully on retry). For CJK targets the
 // echo is easy to spot: a large share of latin letters survives in the output.
@@ -771,7 +771,7 @@ function looksPartial(out, text, targetLang) {
 // Unofficial, key-free Google Translate endpoint (same one most free tools use).
 // Returns a nested array; translated chunks live at data[0][i][0].
 // Rate-limit style statuses mark the error so the pump can grow the backoff; a
-// thrown fetch (endpoint unreachable — blocked network, offline) is marked
+// thrown fetch (endpoint unreachable: blocked network, offline) is marked
 // netfail so content.js can fall back to YouTube's own translation.
 async function gtxFetch(text, targetLang, attempt) {
   const url =
@@ -783,8 +783,8 @@ async function gtxFetch(text, targetLang, attempt) {
   let res;
   try {
     // A deadline, like every other outbound call here. Without one, a socket
-    // that is accepted and then never answers — how a blocked endpoint usually
-    // behaves, as opposed to a refused connection — held the free lane for as
+    // that is accepted and then never answers: how a blocked endpoint usually
+    // behaves, as opposed to a refused connection: held the free lane for as
     // long as the operating system took to give up, minutes, with the pump
     // awaiting this one send and the subtitles stuck on "…". The fall back to
     // YouTube's own translation needs an error to fire; none was coming.
@@ -817,8 +817,8 @@ async function gtxFetch(text, targetLang, attempt) {
 // adapter: byo (llm / deepl)
 // ---------------------------------------------------------------------------
 // Measured on the China-region endpoints (R3-S3): roughly one connection in
-// several is dropped at handshake. gtx can shrug that off — content.js re-asks
-// when the cue is active, and auto falls back to YouTube's own translation —
+// several is dropped at handshake. gtx can shrug that off: content.js re-asks
+// when the cue is active, and auto falls back to YouTube's own translation:
 // but a BYO request has no fallback and takes a whole sentence (or eight) down
 // with it, so one paced retry is worth the call.
 async function withNetRetry(run) {
@@ -845,13 +845,23 @@ async function byoSend(texts, targetLang) {
 // translation quality (ASR cues are fragments with no punctuation, so
 // translating them one by one produces nonsense). The cost is that the
 // translation line then sits still for the whole group while the original line
-// advances cue by cue — the two lines visibly run at different speeds.
+// advances cue by cue: the two lines visibly run at different speeds.
 //
 // Aligned mode gets both: translate the sentence as a whole, then split the
 // result back into N lines so each cue has its own. Only the BYO engines can do
-// it — an LLM because we write the prompt, DeepL because its API takes a
+// it: an LLM because we write the prompt, DeepL because its API takes a
 // `context` string. The key-free gtx endpoint has neither and keeps the group
 // behaviour.
+// Subtwin shows no em dashes anywhere, model output included: the prompts ask
+// for none and noDash() cleans what still slips through (summaries, word cards).
+const NO_DASH_RULE = "- Never use em dashes or en dashes as punctuation; use a comma, period, colon or parentheses.";
+const EM_DASH = String.fromCharCode(0x2014), EN_DASH = String.fromCharCode(0x2013);
+function noDash(text) {
+  return String(text == null ? "" : text)
+    .replace(new RegExp("\\s+[" + EM_DASH + EN_DASH + "]\\s+", "g"), ", ")
+    .split(EM_DASH).join(", ");
+}
+
 function alignedMessages(texts, targetLang) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = texts.length;
@@ -864,7 +874,8 @@ function alignedMessages(texts, targetLang) {
     "Rules:\n" +
     "- Output exactly " + n + " line(s), nothing else, each as N|translation\n" +
     "- Every line must be non-empty. Never merge, split, reorder or drop lines.\n" +
-    "- No notes, no markdown. Keep names and numbers as-is. Spoken register.";
+    "- No notes, no markdown. Keep names and numbers as-is. Spoken register.\n" +
+    NO_DASH_RULE;
   return [
     { role: "system", content: system },
     { role: "user", content: packNumbered(texts) }
@@ -925,7 +936,7 @@ function packNumbered(texts) {
 }
 
 // Returns an array of n translations, or null when the shape is off (missing,
-// duplicated, extra or empty lines) — the caller then splits and retries.
+// duplicated, extra or empty lines): the caller then splits and retries.
 function unpackNumbered(raw, n) {
   let body = String(raw || "").trim();
   // Models like to wrap answers in a fenced block; unwrap before parsing.
@@ -950,7 +961,7 @@ function unpackNumbered(raw, n) {
 }
 
 // Two-level numbering, "G.K|text": G = sentence, K = fragment inside it. It is
-// the numbered protocol plus the sentence boundaries — one request can then
+// the numbered protocol plus the sentence boundaries: one request can then
 // carry many sentences and still come back split per on-screen cue, which is
 // exactly what an SRT file needs (aligned mode does the same thing for a single
 // sentence at a time, where latency rules out batching).
@@ -1002,7 +1013,8 @@ function llmMessages(texts, targetLang) {
     "- Output exactly " + texts.length + " line(s), one per input line, nothing else.\n" +
     '- Keep the numbering and the "|" separator: N|translation\n' +
     "- Never merge, split, reorder or drop lines. Never add notes or markdown.\n" +
-    "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.";
+    "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.\n" +
+    NO_DASH_RULE;
   return [
     { role: "system", content: system },
     { role: "user", content: packNumbered(texts) }
@@ -1015,7 +1027,7 @@ function llmMessages(texts, targetLang) {
 // opts.unpack   override the reply parser to match those messages
 async function llmOnce(texts, targetLang, target, opts) {
   const bareOk = !!(opts && opts.bareOk);
-  // extraBody carries provider-specific switches (see providers.js) — notably
+  // extraBody carries provider-specific switches (see providers.js): notably
   // DashScope's enable_thinking:false, worth ~4x on latency.
   const body = Object.assign({
     model: target.model,
@@ -1027,7 +1039,7 @@ async function llmOnce(texts, targetLang, target, opts) {
   }, target.provider.extraBody || {});
   const headers = Object.assign(
     { "Content-Type": "application/json" },
-    // No key (keyless custom endpoint) means no Authorization header at all —
+    // No key (keyless custom endpoint) means no Authorization header at all:
     // "Bearer " with nothing after it is the shape some servers 401 on.
     target.key ? { Authorization: "Bearer " + target.key } : {},
     target.provider.extraHeaders || {}
@@ -1068,8 +1080,8 @@ async function llmOnce(texts, targetLang, target, opts) {
   const msg = (choice && choice.message) || null;
   const content = (msg && msg.content) || "";
   // A reasoning model can spend the whole answer on its chain of thought and
-  // hand back an empty content field. Splitting the batch cannot fix that —
-  // it is a model choice — so say which problem it is and stop.
+  // hand back an empty content field. Splitting the batch cannot fix that:
+  // it is a model choice, so say which problem it is and stop.
   if (!content.trim() && msg && msg.reasoning_content) {
     throw tag(new Error("llm answered with reasoning only"), {
       badShape: true, code: "reasoning"
@@ -1109,7 +1121,7 @@ async function llmTranslate(texts, targetLang, target) {
 // ---------------------------------------------------------------------------
 // Playback translates one sentence at a time because latency is what matters
 // there. A download has no such clock, so the unit becomes a CHUNK of
-// consecutive sentences — a 20-minute talk costs a handful of requests instead
+// consecutive sentences: a 20-minute talk costs a handful of requests instead
 // of one per sentence. What it must NOT do is go the whole way and send the
 // track in a single call: output caps (4k–8k tokens on most services) and the
 // line-count discipline both break down long before that, and one dropped line
@@ -1146,7 +1158,7 @@ async function llmOnceGrouped(groups, targetLang, target) {
 
 // Asking for the translation of a sentence to be split back into exactly K
 // pieces is the one instruction weaker models drop lines on, and the risk
-// compounds with the number of sentences in the request — playback only ever
+// compounds with the number of sentences in the request: playback only ever
 // asks for one at a time. Measured (tests/export-live.js): qwen-flash drops a
 // line on 5 of 5 grouped requests of 24 lines, and translates the same 24 lines
 // flat without a slip.
@@ -1157,7 +1169,7 @@ async function llmOnceGrouped(groups, targetLang, target) {
 //
 // After two chunks in a row that the model would not label, stop asking: this
 // provider evidently cannot do it, and every later chunk would pay the same
-// wasted request. Reset when the provider or model changes (below) — the next
+// wasted request. Reset when the provider or model changes (below): the next
 // one may be fine.
 let groupedMisses = 0;
 const GROUPED_GIVE_UP = 2;
@@ -1181,7 +1193,7 @@ async function llmExport(groups, targetLang, target) {
   const plain = await llmOnce(flat, targetLang, target, { bareOk: flat.length === 1 });
   if (plain) return reshapeLike(plain, groups);
 
-  // Neither shape held. Halve — but only ever at a SENTENCE boundary (aligned
+  // Neither shape held. Halve, but only ever at a SENTENCE boundary (aligned
   // mode refuses to split at all because halving a sentence destroys the
   // alignment it exists for; between sentences it costs nothing but a request).
   // A lone sentence that still fails is given up on: its fragments come back
@@ -1225,7 +1237,7 @@ async function byoExportSend(groups, targetLang) {
 // One chunk = one solo job on the byo lane, so a download obeys the same pacing
 // and backoff as playback. noShed because there is no second chance: an export
 // chunk that is dropped is a hole in the file, not a cue that will be re-asked
-// for a second later. Not urgent either — a video playing in the tab keeps
+// for a second later. Not urgent either: a video playing in the tab keeps
 // priority over a download the user is watching a progress line for.
 function translateExport(groups, targetLang) {
   return cfgReady.then(() => {
@@ -1248,7 +1260,7 @@ function translateExport(groups, targetLang) {
 
 // ---- video summary ----------------------------------------------------------
 // BYO-only: the free endpoints translate, they do not summarize. Every piece
-// rides the byo lane exactly like an export chunk — solo, noShed, not urgent —
+// rides the byo lane exactly like an export chunk: solo, noShed, not urgent:
 // so a summary obeys the same pacing and backoff as everything else there.
 // The stamps ride IN the text so the model can only anchor chapters to marks
 // that really exist; asking it to invent times is how stamps get hallucinated.
@@ -1259,14 +1271,14 @@ const SUM_SHAPE =
   "@ <stamp> <chapter title>\n" +
   "- <key point>\n" +
   "(3-8 chapters, 1-3 points each; every <stamp> must be copied verbatim from " +
-  "the input stamps; no markdown, no preamble, nothing else.)";
+  "the input stamps; no markdown, no preamble, nothing else.)\n" + NO_DASH_RULE;
 function sumMapMessages(chunk, targetLang) {
   return [
     { role: "system", content:
       "You take notes on one segment of a video's subtitle track. Input lines " +
       "look like [m:ss] text. Write 3-6 key points in " + sumLang(targetLang) +
       ", each as \"- [m:ss] point\", the stamp copied verbatim from the line " +
-      "where the point begins. No preamble, no markdown, nothing else." },
+      "where the point begins. No preamble, no markdown, nothing else.\n" + NO_DASH_RULE },
     { role: "user", content: chunk }
   ];
 }
@@ -1286,7 +1298,7 @@ function sumOnceMessages(chunk, targetLang) {
     { role: "user", content: chunk }
   ];
 }
-// DeepL holds a byo slot but has no chat endpoint — a summary cannot go there,
+// DeepL holds a byo slot but has no chat endpoint: a summary cannot go there,
 // and saying so beats a 404 dressed up as a connection failure.
 async function sumLlm(messages) {
   const target = await resolveByo({});
@@ -1297,9 +1309,9 @@ async function sumLlm(messages) {
     messages,
     unpack: (raw) => [String(raw == null ? "" : raw).trim()]
   });
-  const text = (out && out[0]) || "";
-  // An empty answer is not a summary. It came back as one — the unpacker
-  // returns an array, and an array is truthy — so the panel rendered nothing,
+  const text = noDash((out && out[0]) || "");
+  // An empty answer is not a summary. It came back as one: the unpacker
+  // returns an array, and an array is truthy, so the panel rendered nothing,
   // said nothing, and cached the nothing against the track.
   if (!text.trim()) {
     throw tag(new Error("summary came back empty"), { badShape: true, code: "empty" });
@@ -1321,7 +1333,7 @@ function summarizeJob(messages, label) {
 }
 
 // The prompts name the target language, but a small model summarizing an
-// English track happily ignores that for a chunk or two — the panel then
+// English track happily ignores that for a chunk or two: the panel then
 // mixes chapters in two languages (reported 2026-09-01, screenshot: English
 // TLDR over a Chinese chapter). For a target written in a script Latin text
 // cannot fake, that wrongness is measurable; for Latin targets it is not, and
@@ -1329,7 +1341,7 @@ function summarizeJob(messages, label) {
 // Serbian is deliberately NOT here, though its Cyrillic is as distinctive as
 // Russian's: it is digraphic, Latin is equally official and is what most models
 // answer in. Requiring Cyrillic made every Serbian chunk fail the check, pay
-// for a retry, come back in Latin again and fall back to the first answer \u2014
+// for a retry, come back in Latin again and fall back to the first answer:
 // twice the bill, same output, no way for the user to see why. The rule above
 // is "a script Latin text cannot fake", and Serbian Latin is not a fake.
 const SUM_SCRIPTS = {
@@ -1361,11 +1373,11 @@ function sumLangHolds(text, targetLang) {
 }
 // One reinforced retry per failed piece: a second sentence in the system
 // prompt, not a new protocol. At most one extra request, and only when a
-// non-Latin target came back Latin — the button was pressed for a summary the
+// non-Latin target came back Latin: the button was pressed for a summary the
 // reader can read, and this is the cheapest way to still deliver one.
 function sumStrict(messages, targetLang) {
   const note = "\nIMPORTANT: Write the ENTIRE answer in " + sumLang(targetLang) +
-    " — translate the content. Only proper names, numbers and code stay as-is.";
+    ": translate the content. Only proper names, numbers and code stay as-is.";
   return messages.map((m, i) => (i === 0
     ? { role: m.role, content: m.content + note } : m));
 }
@@ -1375,8 +1387,8 @@ async function sumJobChecked(messages, targetLang, label) {
   if (sumLangHolds(text, targetLang)) return text;
   // The retry is a bonus attempt on top of an answer already paid for, so it
   // must not be able to take that answer down with it. Without this catch a
-  // 429 on the retry — the likeliest outcome, since summarising fires several
-  // calls back to back — rejected all the way out to the message handler and
+  // 429 on the retry: the likeliest outcome, since summarising fires several
+  // calls back to back: rejected all the way out to the message handler and
   // the panel said "summary failed" for a summary that was sitting right here.
   // That was worse than before the language check existed.
   let again;
@@ -1386,7 +1398,7 @@ async function sumJobChecked(messages, targetLang, label) {
     return text;
   }
   const t2 = String(Array.isArray(again) ? (again[0] || "") : (again || ""));
-  // A retry that still fails the check does not beat the original — keep the
+  // A retry that still fails the check does not beat the original: keep the
   // first answer rather than pay for a third attempt.
   return sumLangHolds(t2, targetLang) && t2 ? t2 : text;
 }
@@ -1398,7 +1410,7 @@ async function sumJobChecked(messages, targetLang, label) {
 // live /v2/languages list (110 targets, 2026-07-27).
 const DEEPL_TARGETS = LANGS.deeplTargets();
 
-// context (optional) is sent along but not translated — DeepL uses it to
+// context (optional) is sent along but not translated: DeepL uses it to
 // disambiguate short fragments. That is what makes aligned mode possible here.
 async function deeplTranslate(texts, targetLang, target, context) {
   const tl = DEEPL_TARGETS[targetLang];
@@ -1440,7 +1452,7 @@ async function deeplTranslate(texts, targetLang, target, context) {
 
 // The 200 characters of a provider's error body ride back to the page inside
 // the Error message, which is how the popup can say something better than
-// "failed". Some providers echo the request back in a 400 — headers included —
+// "failed". Some providers echo the request back in a 400: headers included:
 // and the read-aloud side already has an assertion saying an error text never
 // carries a key. The translation side had the same exposure and no such rule.
 // Shapes only: nothing here decides whether a string IS a key, it decides that
@@ -1456,10 +1468,10 @@ function redactSecrets(text) {
 // One place to turn HTTP status into our error vocabulary. Auth problems the
 // user must fix are never retried; 429/5xx is the lane's backoff.
 //
-// 401 and 403 used to share one sentence, "the key was rejected — check that
+// 401 and 403 used to share one sentence, "the key was rejected: check that
 // it was copied in full". Probed with a deliberately wrong key, every provider
 // we ship answers 401: siliconflow, deepseek, openrouter, glm, anthropic. So a
-// 403 in the wild is almost never a mistyped key — it is a key that works on
+// 403 in the wild is almost never a mistyped key: it is a key that works on
 // an account which is not allowed to make this call (no balance, no identity
 // check, a model not enabled, a region block, or a local server that has not
 // been told to allow us). Merging them cost a real user two rounds of checking
@@ -1472,7 +1484,7 @@ async function throwForStatus(res, who) {
   // provider almost always says something more useful than our sentence can
   // ("model not found", "please complete real-name verification", "balance
   // insufficient"), and until now we collected that text, redacted it, handed
-  // it to the page — and displayed none of it. Keys are stripped by
+  // it to the page, and displayed none of it. Keys are stripped by
   // redactSecrets; what is left is the provider's own words.
   const detail = await bodyDetail(res);
   if (s === 401) {
@@ -1521,7 +1533,7 @@ async function throwForStatus(res, who) {
 // caller was the options page's "save and test". Both halves stopped being
 // true: ttsLane is defined with the other two, and content.js asks for a line
 // on every cue plus a window of lines ahead of it. ttsTest still bypasses the
-// lane — it is a user-initiated probe, not part of the playback stream.
+// lane: it is a user-initiated probe, not part of the playback stream.
 function keyForTts(providerId) {
   return new Promise((resolve) => {
     chrome.storage.local.get({ ttsKeys: {} }, (got) => {
@@ -1536,7 +1548,7 @@ function keyForTts(providerId) {
 
 // The upper bound on one synthesis request. Deliberately generous: the point
 // is to stop a hung socket from owning the "Testing…" button (and, later, the
-// lane) until the worker is killed — not to give up on a slow provider.
+// lane) until the worker is killed, not to give up on a slow provider.
 //
 // Below it, a separate one for the free translate endpoint. That one answers
 // in well under a second when it answers at all, so its line is "something is
@@ -1565,18 +1577,18 @@ function googleVoiceName(t, lang) {
 // agree by construction. A FETCHED name is the case both sides do check, and
 // they check it with the same predicate.
 
-// lang: the target language the line will be READ in. Optional — the two
+// lang: the target language the line will be READ in. Optional: the two
 // callers that have it pass it, and without it the language check below is
 // skipped rather than guessed at.
 //
 // askedProvider: for the settings page's two buttons ONLY. cfg is refreshed by
 // a storage.onChanged listener, which is a different async path from the write
-// the page just made — so "save, then test" could reach here before cfg had
+// the page just made, so "save, then test" could reach here before cfg had
 // caught up, and Preview could reach here having never written at all (the
 // provider dropdown does not save on change; the language one does). Both ways
 // the worker resolved a DIFFERENT provider from the one on screen, and the
-// honest answer it gave for the browser's own engine — "nothing to synthesize"
-// — was rendered by the page as "connection failed", for a request that never
+// honest answer it gave for the browser's own engine: "nothing to synthesize"
+// - was rendered by the page as "connection failed", for a request that never
 // touched the network. Measured on a real machine 2026-08-24.
 // The override only picks WHICH provider; the key, host permission and voice
 // checks below are unchanged, so naming a provider you have not configured
@@ -1585,7 +1597,7 @@ async function resolveTts(lang, askedProvider) {
   const p = PROVIDERS.tts.get(askedProvider || cfg.ttsProvider);
   if (!p) throw tag(new Error("no tts provider selected"), { noKey: true, code: "noProvider" });
   // The browser's own voices need no key and no host: there is no endpoint of
-  // OURS to authorize. That is not the same as "nothing leaves the machine" —
+  // OURS to authorize. That is not the same as "nothing leaves the machine":
   // which is what this used to say, and it is not true of all of them. Chrome
   // also offers its own online voices (localService === false; on a Mac those
   // are the three named "Google …"), and for those the browser sends the line
@@ -1597,7 +1609,7 @@ async function resolveTts(lang, askedProvider) {
   let origin = p.origin;
   // Same two-platform story as the translate pane: 百炼 answers on its own
   // global host, and Azure China is a separate cloud whose Speech endpoints
-  // live on another domain entirely. Only the suffix differs there — the
+  // live on another domain entirely. Only the suffix differs there: the
   // region the reader typed still goes in front of it.
   const ttsSite = PROVIDERS.siteFor(p, (cfg.byoSiteBy || {})[p.id]);
   const hostSuffix = (ttsSite && ttsSite.suffix) || "tts.speech.microsoft.com";
@@ -1615,7 +1627,7 @@ async function resolveTts(lang, askedProvider) {
   if (!p.keyless) {
     key = await keyForTts(p.id);
     // A custom endpoint may not want a key at all (Piper/Kokoro servers ignore
-    // auth) — there an empty key means "send no Authorization header", the
+    // auth): there an empty key means "send no Authorization header", the
     // same bargain resolveByo strikes for its custom sibling.
     if (!key && !p.custom) throw tag(new Error("no tts api key"), { noKey: true, code: "noKey" });
     // …and its origin may be one the manifest cannot name (a tunnel domain):
@@ -1625,34 +1637,34 @@ async function resolveTts(lang, askedProvider) {
   // A voice belongs to ONE provider: "alloy" spliced into Google's naming
   // scheme yields zh-CN-Chirp3-HD-alloy, which is a 400 and reads to the user
   // as "read-aloud is broken". A stored voice that is not in this provider's
-  // list is stale — a provider switched somewhere that did not rewrite it, or
-  // a voice we stopped listing — so the provider's own default wins. The
+  // list is stale: a provider switched somewhere that did not rewrite it, or
+  // a voice we stopped listing, so the provider's own default wins. The
   // pickers show that same default, which keeps the UI honest about what is
   // actually being spoken.
   const stored = (cfg.ttsVoice || "").trim();
   // "Belongs to this provider" is the built-in family PLUS anything the user
-  // fetched for a language on the settings page — otherwise the voice they
+  // fetched for a language on the settings page: otherwise the voice they
   // just picked there would be bounced back to the default by the engine, and
   // the menu would be describing something that never plays. Fetched ids are
   // still shaped like this provider's, which is what the pattern checks.
   // The local engine's voices are whatever this machine has, so the worker
-  // cannot vet them — the page that enumerated them is the only authority.
+  // cannot vet them: the page that enumerated them is the only authority.
   // "Belongs to this provider" AND "works for the language being read". Both
-  // pickers already ask the second question — tts.voiceAppliesTo — and the
+  // pickers already ask the second question: tts.voiceAppliesTo, and the
   // engine did not, so a voice fetched for Japanese and kept after the target
   // moved to Chinese was spliced straight into the request while both menus
   // showed the family default. The menu said Ava and the speaker said Nanami,
   // reading Chinese. Google was covered by googleVoiceName rebuilding the
   // name; nothing covered Azure. (ElevenLabs is not in this story either way:
   // its ids carry no locale, so the predicate has nothing to read.) And the
-  // family a provider SHIPS is exempt — see ttsVoiceAppliesTo for why the
+  // family a provider SHIPS is exempt: see ttsVoiceAppliesTo for why the
   // first cut of this took Azure's twelve multilingual voices out with it.
   const known = PROVIDERS.tts.voiceOwned(p, stored) &&
     (!lang || PROVIDERS.tts.voiceAppliesTo(p, stored, lang));
   const voice = known ? stored : (p.defaultVoice || (p.voices || [])[0] || "");
   let region = "";
   if (p.needsRegion) {
-    // The region is spliced into the request HOST — gate it to a hostname
+    // The region is spliced into the request HOST: gate it to a hostname
     // label so a stray value cannot rewrite where the key gets sent.
     region = String(cfg.ttsRegion || "").trim().toLowerCase();
     if (!/^[a-z0-9]{1,42}$/.test(region)) {
@@ -1671,8 +1683,8 @@ const QWEN_TTS_LANGS = new Set([
   "zh-CN", "zh-TW", "en", "fr", "de", "ru", "it", "es", "pt", "ja", "ko"
 ]);
 
-// DashScope streams speech back as base64 PCM segments — 24 kHz, 16-bit,
-// mono — with the finished file only offered as a URL on a storage host we
+// DashScope streams speech back as base64 PCM segments: 24 kHz, 16-bit,
+// mono, with the finished file only offered as a URL on a storage host we
 // deliberately do not ask permission for. Wrapping the samples in a WAV header
 // here keeps everything on the one origin the user already granted.
 function wavFromPcm(pcm, sampleRate) {
@@ -1713,7 +1725,7 @@ function bytesFromB64(b64) {
 
 // DashScope answers HTTP 200 and then puts the failure IN the stream: an event
 // that is valid JSON and carries code + message instead of audio. Parsing it
-// succeeds, so the read used to end with "no audio at all" — badShape, which
+// succeeds, so the read used to end with "no audio at all": badShape, which
 // carries no rateLimited flag, so the lane never backed off and the look-ahead
 // went on firing into a provider that had already said stop. Mapped here onto
 // the same vocabulary the HTTP statuses use, so one backend fault gets one
@@ -1750,7 +1762,7 @@ function qwenBizError(payload) {
 // key or a throttle often enough that reading the body is the only way to tell
 // them apart, and the two need opposite words: one says top up, the other says
 // wait. The Chinese providers say it in Chinese, and DeepSeek answers 402 with
-// "Insufficient Balance" — none of which the English-only pattern matched.
+// "Insufficient Balance": none of which the English-only pattern matched.
 function creditGone(body) {
   return /insufficient[_ ]?(quota|balance|credits?|funds)|quota[_ ]?exceeded|exceeded your current quota|out of credits?|arrears|余额不足|额度.{0,4}(不足|用完|耗尽)|欠费/i
     .test(String(body || ""));
@@ -1766,7 +1778,7 @@ async function bodyDetail(res) {
     const j = JSON.parse(body);
     const e = j && (j.error || j.err || j);
     msg = String((e && (e.message || e.msg)) || j.message || j.msg || "");
-  } catch (_e) { /* not JSON — fall back to the raw text */ }
+  } catch (_e) { /* not JSON: fall back to the raw text */ }
   return redactSecrets((msg || body).replace(/\s+/g, " ").trim()).slice(0, 200);
 }
 
@@ -1775,11 +1787,11 @@ async function outOfCredit(res) {
 }
 
 // One more try for a connection that failed outright, the way the translate
-// side has treated a dropped connection since withNetRetry was written — a
+// side has treated a dropped connection since withNetRetry was written: a
 // blink of the network used to cost a whole line. Deliberately narrower than
 // that one: a timeout has already spent fifteen seconds and the line it was
-// for is long past, and anything the provider actually ANSWERED — a refusal, a
-// throttle, an exhausted allowance — is not made truer by asking again, while
+// for is long past, and anything the provider actually ANSWERED: a refusal, a
+// throttle, an exhausted allowance: is not made truer by asking again, while
 // every ask costs the user money.
 async function withTtsRetry(run) {
   try {
@@ -1791,25 +1803,25 @@ async function withTtsRetry(run) {
   }
 }
 
-// The status rule for every read-aloud request — synthesis and voice list
+// The status rule for every read-aloud request: synthesis and voice list
 // alike. It is deliberately not the shared throwForStatus: that one is the
 // translate side's and calls every 5xx a rate limit. Having two rules behind
 // two buttons of the same card meant one backend fault got two explanations,
 // depending on whether the user pressed test or fetch voices.
 async function ttsThrowForStatus(res) {
-  // A 2xx answer IS the payload — the JSON that carries audioContent, the mp3
-  // bytes, or the SSE stream — and the caller reads it next. Reading the body
+  // A 2xx answer IS the payload: the JSON that carries audioContent, the mp3
+  // bytes, or the SSE stream, and the caller reads it next. Reading the body
   // HERE for a detail string that is only ever used inside a thrown error
   // consumes the stream, and every SUCCESSFUL synthesis then came back empty:
   // google-tts as noAudio (res.json() on a spent body), qwen-tts as a locked
   // stream ("connection failed"), the arrayBuffer providers as noAudio. A 2xx
-  // never throws from here, so there is nothing to explain — leave the body be.
+  // never throws from here, so there is nothing to explain: leave the body be.
   if (res.ok) return;
   // Read once, carry on everything thrown from here: the provider's own
   // sentence is usually the specific half. Google answers 403 with "Cloud
   // Text-to-Speech API has not been used in project … Enable it by visiting",
   // which is the entire fix, and this side used to drop it and say "the key
-  // was rejected (401) — check that it was copied in full" instead. Our own
+  // was rejected (401): check that it was copied in full" instead. Our own
   // guide already told the reader that a 403 here means the API is not
   // switched on; the product contradicted the guide.
   const detail = await bodyDetail(res);
@@ -1821,7 +1833,7 @@ async function ttsThrowForStatus(res) {
   if (res.status === 403) {
     // Same split the translate side makes: every speech provider answers 401
     // to a key that is simply wrong, so a 403 is a key that works on an
-    // account that may not make this call — an API not enabled, an unpaid
+    // account that may not make this call: an API not enabled, an unpaid
     // balance, a region.
     throw tag(new Error("tts forbidden 403"),
       { code: creditGone(detail) ? "quota" : "forbidden", detail: detail });
@@ -1842,7 +1854,7 @@ async function ttsThrowForStatus(res) {
       code: spent ? "quota" : (throttled ? "limited" : "server"), detail: detail
     });
   }
-  // Anything else the provider refused — 400, 404, 415, 422. NOT badRequest:
+  // Anything else the provider refused: 400, 404, 415, 422. NOT badRequest:
   // that sentence names a model name and a base URL, the translate card's two
   // fields, and the read-aloud card has neither. A retired ElevenLabs voice id
   // (404, and the id is in the path) sent the reader off to check two controls
@@ -1851,7 +1863,7 @@ async function ttsThrowForStatus(res) {
 }
 
 // The most of a line that qwen3-tts-flash will accept, cut where a listener
-// would not notice the seam. Not a general splitter: one line, one request —
+// would not notice the seam. Not a general splitter: one line, one request:
 // speaking half a sentence and then half of the next one is worse than
 // speaking one whole clause.
 const QWEN_TTS_MAX_CHARS = 600;
@@ -1874,7 +1886,7 @@ async function qwenPcmFromSse(res) {
   const reader = res.body && res.body.getReader ? res.body.getReader() : null;
   // Read-aloud has its own word for "nothing came back to play". badShape's
   // sentence asks the reader for a model that does not think out loud, which
-  // is a sentence about translating — this card has no model of that kind and
+  // is a sentence about translating: this card has no model of that kind and
   // no line to act on.
   if (!reader) throw tag(new Error("no stream"), { code: "noAudio" });
   const dec = new TextDecoder();
@@ -1970,7 +1982,7 @@ async function ttsSynthesize(text, t, targetLang) {
           // A fetched name already carries its locale and family; only the
           // short family names get assembled. But a fetched name is PINNED to
           // the language it was fetched for, and the reader can change target
-          // language afterwards — that sent languageCode ja-JP carrying a
+          // language afterwards: that sent languageCode ja-JP carrying a
           // cmn-CN name, which is a 400 and a line that never speaks. The short
           // family name is the one that follows the reader, so it answers.
           voice: {
@@ -1997,7 +2009,7 @@ async function ttsSynthesize(text, t, targetLang) {
         { unsupportedTarget: true, code: "unsupportedTarget" });
     }
     // qwen3-tts-flash refuses more than 600 characters with a 400, and a 400
-    // is a refusal we would tell the reader to fix by changing voice — which
+    // is a refusal we would tell the reader to fix by changing voice, which
     // would not help, because the fault is the length. A line can only get
     // here that long if a translation more than doubled a source already
     // capped at MAX_GROUP_CHARS, so this is a last resort and not a budget:
@@ -2030,7 +2042,7 @@ async function ttsSynthesize(text, t, targetLang) {
     };
   } else {
     // No key = no Authorization header at all (custom endpoints; the named
-    // OpenAI provider cannot get here keyless — resolveTts threw).
+    // OpenAI provider cannot get here keyless: resolveTts threw).
     const headers = { "Content-Type": "application/json" };
     if (t.key) headers["Authorization"] = "Bearer " + t.key;
     req = {
@@ -2053,14 +2065,14 @@ async function ttsSynthesize(text, t, targetLang) {
     // A connection that opens and then goes quiet keeps "Testing…" on the
     // settings page until the service worker is killed thirty seconds later,
     // and the user is looking at a button that will never answer. An abort
-    // lands in the catch below as netfail — "cannot reach that endpoint",
+    // lands in the catch below as netfail: "cannot reach that endpoint",
     // which is what happened. 15s is generous for one sentence.
     res = await fetch(req.url, Object.assign({}, req.init, {
       signal: AbortSignal.timeout(TTS_TIMEOUT_MS)
     }));
   } catch (e) {
     // Which kind of "no answer" this was. A dropped connection is worth one
-    // more try; the fifteen-second timeout above is not — see withTtsRetry.
+    // more try; the fifteen-second timeout above is not: see withTtsRetry.
     const timedOut = !!e && (e.name === "TimeoutError" || e.name === "AbortError");
     throw tag(new Error("tts fetch failed"),
       { netfail: true, timedOut: timedOut, code: "netfail" });
@@ -2093,7 +2105,7 @@ function ttsAskedLang(raw) {
   return self.YTDS_LANGS && self.YTDS_LANGS.get && self.YTDS_LANGS.get(s) ? s : "";
 }
 
-// User-initiated probe from the options page — the read-aloud twin of byoTest.
+// User-initiated probe from the options page: the read-aloud twin of byoTest.
 // The probe speaks in the CURRENT target language: for Google that is the
 // language the voice name is built from, so testing anything else would pass
 // on a voice that then fails on the first real subtitle.
@@ -2101,19 +2113,19 @@ async function ttsTest(voiceOverride, asked) {
   // The language first, and then resolve WITH it. This was the one path that
   // resolved without it, which made it the one path that would cheerfully
   // sample a voice the video is not going to get: the settings page said
-  // "connected — sampled with Xiaoyi", played Xiaoyi, and YouTube then read
+  // "connected: sampled with Xiaoyi", played Xiaoyi, and YouTube then read
   // the line in the family default. A button whose whole job is to tell you
   // whether this will work has to be asked the same question the playback is.
   //
   // The page may name the language too. The language dropdown DOES write on
-  // change, so reading storage is usually right — but "usually" is the same
+  // change, so reading storage is usually right, but "usually" is the same
   // race the provider had, one storage round-trip wide, and a button pressed
   // the instant after a change is exactly when it is open. Shape-checked
   // rather than trusted: a value that is not a language tag is ignored, not
   // spliced into a request.
   const a = asked || {};
-  // Shape first, then membership. The shape alone let "en-US" through — well
-  // formed, not one of our fifty — and the Google path then threw
+  // Shape first, then membership. The shape alone let "en-US" through: well
+  // formed, not one of our fifty, and the Google path then threw
   // unsupportedTarget for a language the extension does not offer, while
   // playback, reading the stored code, worked fine. An unknown code falls
   // back to storage exactly like a malformed one.
@@ -2132,7 +2144,7 @@ async function ttsTest(voiceOverride, asked) {
   }
   // Previewing a voice you have not saved yet is the whole point of a preview:
   // the caller may name one, and it is honoured only if it belongs to the
-  // provider actually resolved — the same predicate resolveTts applies to what
+  // provider actually resolved: the same predicate resolveTts applies to what
   // is in storage, not a second opinion. The second opinion this replaces was
   // the built-in table alone, which refuses every FETCHED voice: exactly the
   // ones a preview exists for. You pressed Preview on the name you had just
@@ -2140,7 +2152,7 @@ async function ttsTest(voiceOverride, asked) {
   if (voiceOverride && PROVIDERS.tts.voiceOwned(t.provider, voiceOverride)) {
     t.voice = voiceOverride;
   }
-  // A sentence in the language being READ, not "Hi." — the point is to hear
+  // A sentence in the language being READ, not "Hi.": the point is to hear
   // this voice speak your language, and an English probe passes on a voice
   // that then mangles the first real subtitle.
   const line = (self.YTDS_LANGS && self.YTDS_LANGS.sample(targetLang)) || "Hi.";
@@ -2154,7 +2166,7 @@ async function ttsTest(voiceOverride, asked) {
 }
 
 // Speech for one subtitle line, as base64 the content script can turn into a
-// Blob — sendMessage is JSON, an ArrayBuffer would not survive the trip. Small
+// Blob: sendMessage is JSON, an ArrayBuffer would not survive the trip. Small
 // LRU so a replayed or re-entered cue does not bill the user twice; keyed by
 // provider+voice+text because a voice change must not serve the old voice.
 const TTS_CACHE = new Map();
@@ -2183,8 +2195,8 @@ async function ttsSpeak(text, targetLang, urgent) {
   // The language is part of the identity: the same line synthesized under a
   // different target is different audio (Google even bakes it into the voice).
   // The model and the address are part of what produced this audio. Without
-  // them, changing the model on a custom server — or pointing it at a
-  // different server entirely — went on replaying the previous one's voice for
+  // them, changing the model on a custom server, or pointing it at a
+  // different server entirely: went on replaying the previous one's voice for
   // everything still in the cache, which is the reader hearing a change they
   // asked for not happen.
   const key = t.provider.id + "|" + (t.model || "") + "|" + ttsCatalogBase(t) +
@@ -2195,7 +2207,7 @@ async function ttsSpeak(text, targetLang, urgent) {
     TTS_CACHE.set(key, hit);
     return { b64: hit, mime: ttsMime(t.provider), cached: true };
   }
-  // Only now — a cache hit must not wait on a round trip, and it cannot be
+  // Only now: a cache hit must not wait on a round trip, and it cannot be
   // shed either. Past this point the request is going to the network, so the
   // backoff that a rate limit left behind has to be in memory before enqueue
   // decides whether to shed: that read is a real cross-process round trip and
@@ -2274,7 +2286,7 @@ async function byoModels(providerId) {
 }
 
 // What this speech provider still offers. The shipped lists carry versions in
-// their names — qwen3-tts-flash, tts-1, eleven_multilingual_v2 — and the day a
+// their names (qwen3-tts-flash, tts-1, eleven_multilingual_v2) and the day a
 // provider retires one, the dropdown here would go on offering it. The
 // translation pane already asks; this is the same question on this side.
 // Google and Azure have no model to choose, only voices, and both can already
@@ -2287,7 +2299,7 @@ async function ttsModels(providerId) {
   if (!base) return { models: [], listable: false };
   // ElevenLabs authenticates with its own header, the way synthesis and the
   // voice list on this same provider already do. Sending it a Bearer token
-  // reaches the right address and is refused there — which is the fault the
+  // reaches the right address and is refused there, which is the fault the
   // path fix above was meant to end, arriving one line later.
   const headers = !t.key ? {}
     : (p.keyHeader ? { [p.keyHeader]: t.key } : { Authorization: "Bearer " + t.key });
@@ -2296,7 +2308,7 @@ async function ttsModels(providerId) {
     // Most of these are OpenAI-compatible servers whose address already ends
     // in /v1, so "/models" hangs off it. ElevenLabs is not: its base carries no
     // version, because synthesis and voices each name their own (/v1/… and
-    // /v2/…). Asking it for /models is a 404 — measured — so "the model you
+    // /v2/…). Asking it for /models is a 404 (measured) so "the model you
     // are using has been retired" could never fire for that provider, and the
     // comment below about the shape it answers with was written for a path
     // that has never returned anything.
@@ -2338,14 +2350,14 @@ function ttsCatalogBase(t) {
 
 // The read-aloud twin of byoModels: the voices this provider has FOR THE
 // LANGUAGE BEING READ. Deliberately a button on the settings page rather than
-// something the popup does on open — a menu that needs the network is a menu
+// something the popup does on open: a menu that needs the network is a menu
 // that is empty on a train, and the built-in family list is the answer when
 // this fails. Google filters server-side; Azure returns everything it has and
 // is narrowed here, which is why the result is cached rather than re-fetched.
 async function ttsVoices(asked) {
   // Same two races the test button had, and it got neither fix at the time:
   // the provider dropdown does not write on change, and cfg refreshes on a
-  // different async path than the page's write — so "fetch voices" could ask
+  // different async path than the page's write, so "fetch voices" could ask
   // whatever storage still held instead of the provider on screen.
   const a = asked || {};
   const t = await resolveTts(undefined, a.provider);
@@ -2408,7 +2420,7 @@ async function ttsVoices(asked) {
     // first hundred and everything after it looked deleted. Bounded at five
     // pages: a request per page against a 15s timeout each, and five hundred
     // entries is already more than a dropdown can be read at.
-    // A Set, not an array: a page that repeats — see the token check below —
+    // A Set, not an array: a page that repeats, see the token check below:
     // must not put the same voice in the menu twice, and neither must an
     // overlap between two pages of a library someone is editing while we walk
     // it. Insertion order is kept, so the list is still the endpoint's order.
@@ -2435,7 +2447,7 @@ async function ttsVoices(asked) {
       const next = (data && data.has_more && data.next_page_token) || "";
       // A server that does not recognise the parameter answers page one again,
       // and hands back the same token with it. Following that asks five times
-      // for one page and lists every voice five times — worse than the
+      // for one page and lists every voice five times: worse than the
       // truncation this loop replaced. The token has to move for us to.
       if (!next || next === token) break;
       token = next;
@@ -2470,7 +2482,7 @@ async function ttsVoices(asked) {
 async function deeplTargets(t) {
   try {
     // With no bound on it, a connection that opens and then goes quiet keeps
-    // Save-and-test saying "Testing…" until the service worker is torn down —
+    // Save-and-test saying "Testing…" until the service worker is torn down:
     // the same shape as the two fetches next door, and the one this list was
     // missing. A language list is not worth more than fifteen seconds; the
     // caller treats null as "ask the hard-coded table instead".
@@ -2535,7 +2547,7 @@ function mapAcceptToTarget(code) {
 }
 
 // First install only: guess the translation target from the browser's own
-// preferred-content languages. The UI language is the wrong signal on its own —
+// preferred-content languages. The UI language is the wrong signal on its own:
 // much of the measured user base reads Chinese on an English-UI browser, and
 // their accept-languages list usually still carries zh. The guess is written
 // once, only when sync holds no targetLang (a reinstall under the same account
@@ -2544,7 +2556,7 @@ function mapAcceptToTarget(code) {
 // `force` is the reset: "back to how it was when first installed" has to
 // include this guess, and the stored value is exactly what the reset just
 // wrote. Without it a reader in Vietnamese pressed Reset and started getting
-// Chinese subtitles — DEFAULTS carries zh-CN, and install-time derivation was
+// Chinese subtitles: DEFAULTS carries zh-CN, and install-time derivation was
 // the only thing that had ever overwritten it.
 function deriveTargetLang(force, done) {
   const finished = (code) => { if (done) { try { done(code || ""); } catch (_e) { /* ignore */ } } };
@@ -2579,7 +2591,7 @@ chrome.runtime.onInstalled.addListener((details) => {
     deriveTargetLang();
     // Let the drag grip show itself on the first few videos. Install only:
     // an upgrade must not pester people who already know how to drag.
-    // The corner-menu arrow rides along — new installs have never seen it.
+    // The corner-menu arrow rides along: new installs have never seen it.
     try { chrome.storage.local.set({ handleHintsLeft: 3, menuHintsLeft: 3 }); } catch (_e) {}
     // The extension's own page, not the site: it works offline, it is already
     // in the user's language, and step 2 (the subtitle box can be dragged) is
@@ -2591,7 +2603,7 @@ chrome.runtime.onInstalled.addListener((details) => {
   }
   if (details.reason !== "update") return;
   // The corner menu is NEW: people updating have never seen the arrow either,
-  // so its pulse seeds once here too — and only once. The key's very presence
+  // so its pulse seeds once here too, and only once. The key's very presence
   // (even a spent 0) marks the budget as already given, so later updates
   // never re-pester (the grip's install-only rule, kept for a feature that
   // this time is genuinely new to everyone).
@@ -2642,7 +2654,7 @@ const COMMAND_KEYS = {
   "toggle-subtitles": ["enabled", true],
   "toggle-read-aloud": ["ttsEnabled", false],
   // Hiding just the translation, keeping the original, is a thing a language
-  // learner does over and over in one video — guess first, then check. The
+  // learner does over and over in one video: guess first, then check. The
   // setting has always existed; it lived four clicks deep in the line-style
   // panel, which is the wrong depth for something done that often. A command
   // with no suggested key costs nothing to everyone who never binds it, and
@@ -2668,8 +2680,8 @@ if (chrome.commands && chrome.commands.onCommand) {
 // The content script paints its strings through chrome.i18n, which answers in
 // the BROWSER's language. Everything else honours the interface-language
 // override (i18n-runtime.js fetches the chosen _locales table); the player
-// side cannot fetch that file itself — a content script's fetch of an
-// extension resource needs web_accessible_resources — so it asks here.
+// side cannot fetch that file itself: a content script's fetch of an
+// extension resource needs web_accessible_resources, so it asks here.
 let uiTableCache = { loc: "", table: null };
 async function uiTableFor() {
   const got = await new Promise((res) => chrome.storage.sync.get({ uiLocale: "auto" }, res));
@@ -2697,11 +2709,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "fontBytes") {
     // A font the reader imported on the settings page, wanted by the subtitle
     // layer. The copy lives in this extension's IndexedDB, which a content
-    // script cannot open — so the bytes make one hop, as text. Only ids of
+    // script cannot open, so the bytes make one hop, as text. Only ids of
     // our own minting are looked up; anything else is answered with nothing.
     const F = self.YTDS_FONTS;
     const id = msg.id;
-    // `why` tells the two refusals apart — a test cannot otherwise see whether
+    // `why` tells the two refusals apart: a test cannot otherwise see whether
     // the id check exists, since a worker without the store says no to
     // everything.
     if (!F || !F.isImport(id)) { sendResponse({ ok: false, why: "notImport" }); return false; }
@@ -2722,7 +2734,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   // The tlang rate-limit gate: content.js reports what inject saw, and asks
   // on every new video whether to even try. Every handler waits for hydration
-  // first — a worker is killed after thirty seconds idle and the gate outlasts
+  // first: a worker is killed after thirty seconds idle and the gate outlasts
   // that, so "cold worker, first message is about the gate" is the ordinary
   // case. The first cut answered from the unhydrated zeros: doubling restarted
   // from the base on every worker rebirth, and a clear against apparent zeros
@@ -2759,7 +2771,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       // mode the steering itself keeps aligned tracks from ever arriving, so
       // the "success clears it" path is unreachable there and the backoff
       // would only ever grow across the whole browser session. Expiry is the
-      // honest reset point — the next refusal starts again from the base,
+      // honest reset point: the next refusal starts again from the base,
       // which also restores the probing cadence instead of freezing it at the
       // cap. (A refusal DURING the window still doubles, as before.)
       if (!gated) tlangCleared();
@@ -2772,7 +2784,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     dropPlaybackJobs(byoLane, "left the video");
     // Read-aloud is playback too, and on a run of shorts a queue of lines for
     // a video nobody is watching is exactly the traffic that earns the next
-    // rate limit — which the NEXT short then waits out in silence.
+    // rate limit, which the NEXT short then waits out in silence.
     dropPlaybackJobs(ttsLane, "left the video");
     sendResponse({ ok: true });
     return false;
@@ -2880,7 +2892,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .then(() => ttsVoices({ provider: msg.provider, targetLang: msg.targetLang }))
       // `names` rides along or the picker shows ids. ElevenLabs identifies a
       // voice by an opaque token and sends the human name separately, which
-      // ttsVoices collects for exactly this reason — and this line used to
+      // ttsVoices collects for exactly this reason, and this line used to
       // drop it on the floor, turning that provider's menu into a column of
       // tokens. Nobody saw it because it was the one provider never called
       // for real until 2026-08-29.
@@ -2909,7 +2921,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // What the settings page needs to look up a catalogue it stored earlier:
   // which endpoint and which key are in force right now, the key given only as
   // the same one-way fingerprint the list was tagged with. Deliberately not a
-  // way to read a key — the fingerprint cannot be turned back into one, and
+  // way to read a key: the fingerprint cannot be turned back into one, and
   // the settings page has never held key values.
   if (msg && msg.type === "catalogTag") {
     cfgReady
@@ -2968,7 +2980,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((err) => sendResponse({
         ok: false,
         // A shed is not a failure of this request, it is the lane still
-        // waiting out a rate limit — which is what "limited" already says,
+        // waiting out a rate limit, which is what "limited" already says,
         // and what the extension is in fact doing. Reporting it as the
         // generic failure would blame the provider for the pacing we chose.
         code: (err && err.shed) ? "limited" : ((err && err.code) || "failed"),

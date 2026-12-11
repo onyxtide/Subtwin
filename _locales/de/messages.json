@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Sprachen lernen mit doppelten Untertiteln: Original und Übersetzung zusammen, mit Pinyin und Vorlesen."
+    "message": "Sprachen lernen mit doppelten Untertiteln: Original und Übersetzung zusammen, mit Pinyin und gesprochenen Untertiteln."
   },
   "headerSub": {
     "message": "Doppelte Untertitel zum Sprachenlernen"
@@ -89,10 +89,10 @@
     "message": "Eigener Schlüssel (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: nutzt YouTubes Übersetzung der ganzen Spur, wenn das Video das unterstützt, und wechselt sonst zu intelligenten Sätzen.<br><b>Ganze Spur</b>: YouTubes eigene Übersetzung; Untertitel für Untertitel ausgerichtet. Starke Nutzung kann YouTube kurz drosseln — die Erweiterung wartet und fragt erneut.<br><b>Intelligente Sätze</b>: setzt fragmentierte Untertitel zu ganzen Sätzen zusammen und übersetzt sie über Googles kostenlosen Endpunkt — bessere Formulierung als die ganze Spur bei unordentlichen Spuren, aber starke Nutzung kann auch dort gedrosselt werden; die Erweiterung verlangsamt und versucht es erneut.<br><b>Eigener Schlüssel</b>: sendet den zusammengesetzten Satz an den konfigurierten Anbieter."
+    "message": "<b>Auto</b>: nutzt YouTubes Übersetzung der ganzen Spur, wenn das Video das unterstützt, und wechselt sonst zu intelligenten Sätzen.<br><b>Ganze Spur</b>: YouTubes eigene Übersetzung; Untertitel für Untertitel ausgerichtet. Starke Nutzung kann YouTube kurz drosseln: die Erweiterung wartet und fragt erneut.<br><b>Intelligente Sätze</b>: setzt fragmentierte Untertitel zu ganzen Sätzen zusammen und übersetzt sie über Googles kostenlosen Endpunkt, bessere Formulierung als die ganze Spur bei unordentlichen Spuren, aber starke Nutzung kann auch dort gedrosselt werden; die Erweiterung verlangsamt und versucht es erneut.<br><b>Eigener Schlüssel</b>: sendet den zusammengesetzten Satz an den konfigurierten Anbieter."
   },
   "backendGtxHint": {
-    "message": "Nutzt Googles kostenlosen Endpunkt — starke Nutzung kann kurz gedrosselt werden; die Erweiterung passt das Tempo an und versucht es automatisch erneut."
+    "message": "Nutzt Googles kostenlosen Endpunkt: starke Nutzung kann kurz gedrosselt werden; die Erweiterung passt das Tempo an und versucht es automatisch erneut."
   },
   "backendStatusTlang": {
     "message": "Dieses Video: ganze Spur (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Dieses Video: intelligente Sätze (Google)"
   },
   "backendStatusLimited": {
-    "message": "Vom Übersetzungsendpunkt gedrosselt — Tempo wird reduziert und automatisch erneut versucht. Bereits übersetzte Zeilen funktionieren weiter."
+    "message": "Vom Übersetzungsendpunkt gedrosselt: Tempo wird reduziert und automatisch erneut versucht. Bereits übersetzte Zeilen funktionieren weiter."
   },
   "backendStatusSame": {
-    "message": "Die Untertitel dieses Videos sind bereits in der Übersetzungssprache — nichts zu übersetzen."
+    "message": "Die Untertitel dieses Videos sind bereits in der Übersetzungssprache: nichts zu übersetzen."
   },
   "secLayout": {
     "message": "Layout"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Einstellungen behalten",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Alles zurücksetzen",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Zweisprachige Untertitel aus"
@@ -248,19 +248,19 @@
     "message": "Untertitel heruntergeladen"
   },
   "exportNoTrans": {
-    "message": "Keine Übersetzung für dieses Video — versuche die Engine „Ganze Spur“ oder eine andere Übersetzungssprache."
+    "message": "Keine Übersetzung für dieses Video: versuche die Engine „Ganze Spur“ oder eine andere Übersetzungssprache."
   },
   "exportLimited": {
-    "message": "YouTube drosselt gerade die Übersetzung ganzer Spuren — in einer Minute erneut versuchen. Wenn du Engine auf Eigener Schlüssel umstellst, bietet die Export-Karte ein Häkchen, das das umgeht."
+    "message": "YouTube drosselt gerade die Übersetzung ganzer Spuren: in einer Minute erneut versuchen. Wenn du Engine auf Eigener Schlüssel umstellst, bietet die Export-Karte ein Häkchen, das das umgeht."
   },
   "exportNoCues": {
-    "message": "Keine herunterladbaren Untertitel — spiele ein paar Sekunden, damit die Untertitel laden, und versuche es erneut."
+    "message": "Keine herunterladbaren Untertitel: spiele ein paar Sekunden, damit die Untertitel laden, und versuche es erneut."
   },
   "exportNotYoutube": {
     "message": "Öffne eine YouTube-Videoseite zum Exportieren."
   },
   "exportFailed": {
-    "message": "Export fehlgeschlagen — Seite aktualisieren und erneut versuchen."
+    "message": "Export fehlgeschlagen: Seite aktualisieren und erneut versuchen."
   },
   "updateNotesLabel": {
     "message": "Versionshinweise nach Updates öffnen"
@@ -294,7 +294,7 @@
     "message": "Plattform"
   },
   "byoSiteHint": {
-    "message": "Wähle die Seite, auf der du dich registriert hast — die beiden sind getrennte Plattformen, und ein Schlüssel der einen wird von der anderen nicht akzeptiert."
+    "message": "Wähle die Seite, auf der du dich registriert hast: die beiden sind getrennte Plattformen, und ein Schlüssel der einen wird von der anderen nicht akzeptiert."
   },
   "byoSiteGlobal": {
     "message": "International"
@@ -355,7 +355,7 @@
     "message": "Hilfe beim Einrichten?"
   },
   "byoLocalHint": {
-    "message": "Der API-Schlüssel bleibt in diesem Browser, auf diesem Rechner, und wird nicht mit deinem Konto synchronisiert. Er wird nur an einen Ort gesendet: an den von dir gewählten Anbieter, als Autorisierungs-Header bei jeder Anfrage — genau wie der Untertiteltext."
+    "message": "Der API-Schlüssel bleibt in diesem Browser, auf diesem Rechner, und wird nicht mit deinem Konto synchronisiert. Er wird nur an einen Ort gesendet: an den von dir gewählten Anbieter, als Autorisierungs-Header bei jeder Anfrage, genau wie der Untertiteltext."
   },
   "byoErrNoProvider": {
     "message": "Zuerst einen Anbieter wählen."
@@ -364,50 +364,50 @@
     "message": "Zuerst einen API-Schlüssel eingeben, dann Speichern und testen."
   },
   "byoErrNoModel": {
-    "message": "Wähle zuerst ein Modell — nimm eines aus der Liste oder klicke auf „Modelle mit meinem Schlüssel auflisten“."
+    "message": "Wähle zuerst ein Modell: nimm eines aus der Liste oder klicke auf „Modelle mit meinem Schlüssel auflisten“."
   },
   "byoErrNoModelEmpty": {
     "message": "Dieser Anbieter liefert keine Liste. Zuerst die verfügbaren Modelle abrufen oder den Modellnamen selbst eingeben."
   },
   "byoErrNotApi": {
-    "message": "Diese Adresse hat mit einer Webseite geantwortet, nicht mit der API — meist eine Anmeldeseite oder ein Netzwerk, das Anfragen abfängt. Adresse prüfen oder ein anderes Netzwerk versuchen."
+    "message": "Diese Adresse hat mit einer Webseite geantwortet, nicht mit der API: meist eine Anmeldeseite oder ein Netzwerk, das Anfragen abfängt. Adresse prüfen oder ein anderes Netzwerk versuchen."
   },
   "byoErrBadBaseUrl": {
-    "message": "Die API-Basis-URL muss eine vollständige Adresse sein, die mit https:// beginnt — http:// geht nur für localhost und 127.0.0.1."
+    "message": "Die API-Basis-URL muss eine vollständige Adresse sein, die mit https:// beginnt, http:// geht nur für localhost und 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Ohne Berechtigung, diesen API-Host zu erreichen, kann die Erweiterung nicht verbinden. Drücke erneut „Speichern und testen“ und erlaube den Zugriff."
   },
   "byoErrAuth": {
-    "message": "Der Schlüssel wurde abgelehnt (401) — prüfe, ob er vollständig kopiert und noch aktiv ist."
+    "message": "Der Schlüssel wurde abgelehnt (401): prüfe, ob er vollständig kopiert und noch aktiv ist."
   },
   "byoErrForbiddenLocal": {
     "message": "Der Server auf diesem Rechner hat den Aufruf abgelehnt (403). Vermutlich darf die Erweiterung nicht zugreifen: OLLAMA_ORIGINS bei Ollama, der CORS-Schalter in LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Der Anbieter hat diesen Aufruf abgelehnt (403). Meist ist der Schlüssel in Ordnung, das Konto darf ihn aber nicht ausführen — offener Betrag, ausstehende Identitätsprüfung, nicht aktiviertes Modell oder die Region. Prüfe das Konto in der Konsole des Anbieters."
+    "message": "Der Anbieter hat diesen Aufruf abgelehnt (403). Meist ist der Schlüssel in Ordnung, das Konto darf ihn aber nicht ausführen: offener Betrag, ausstehende Identitätsprüfung, nicht aktiviertes Modell oder die Region. Prüfe das Konto in der Konsole des Anbieters."
   },
   "byoErrListAuth": {
     "message": "Dieser Schlüssel darf die Liste nicht lesen. Erteile ihm im Dashboard des Anbieters die Leseberechtigung und hol sie erneut ab.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Der Anbieter drosselt die Anfragen — es wird automatisch verlangsamt und erneut versucht."
+    "message": "Der Anbieter drosselt die Anfragen: es wird automatisch verlangsamt und erneut versucht."
   },
   "byoErrLimitedTest": {
     "message": "Der Anbieter drosselt die Anfragen. Warte kurz und drücke erneut."
   },
   "byoErrQuota": {
-    "message": "Dieses Konto hat für den aktuellen Zeitraum kein Guthaben oder Kontingent mehr — lade es in der Konsole des Anbieters auf, um fortzufahren."
+    "message": "Dieses Konto hat für den aktuellen Zeitraum kein Guthaben oder Kontingent mehr: lade es in der Konsole des Anbieters auf, um fortzufahren."
   },
   "byoErrBadRequest": {
-    "message": "Der Endpunkt hat die Anfrage abgelehnt — Modellname oder Basis-URL sind möglicherweise falsch."
+    "message": "Der Endpunkt hat die Anfrage abgelehnt: Modellname oder Basis-URL sind möglicherweise falsch."
   },
   "byoErrBadShape": {
-    "message": "Das Modell hat nicht wie verlangt zeilenweise geantwortet, und kleinere Wiederholungen sind ebenfalls gescheitert — ein anderes Modell versuchen."
+    "message": "Das Modell hat nicht wie verlangt zeilenweise geantwortet, und kleinere Wiederholungen sind ebenfalls gescheitert: ein anderes Modell versuchen."
   },
   "byoErrReasoning": {
-    "message": "Dieses Modell hat nur seine Gedankenkette und keine Übersetzung geliefert — ein Modell ohne Denkmodus wählen."
+    "message": "Dieses Modell hat nur seine Gedankenkette und keine Übersetzung geliefert: ein Modell ohne Denkmodus wählen."
   },
   "byoErrNetfail": {
     "message": "Dieser Endpunkt ist nicht erreichbar (Netzwerk oder regionale Einschränkung)."
@@ -416,7 +416,7 @@
     "message": "Diese Adresse ist nicht erreichbar: Entweder läuft der Server nicht, oder er erlaubt der Erweiterung den Zugriff noch nicht (OLLAMA_ORIGINS bei Ollama, der CORS-Schalter in LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Dieser Anbieter kann nicht in deine gewählte Sprache übersetzen — Sprache oder Engine ändern."
+    "message": "Dieser Anbieter kann nicht in deine gewählte Sprache übersetzen: Sprache oder Engine ändern."
   },
   "byoErrFailed": {
     "message": "Verbindung fehlgeschlagen. In einem Moment erneut versuchen."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "„$MODEL$“ steht nicht mehr in der Liste dieses Anbieters — wähl oben ein anderes.",
+    "message": "„$MODEL$“ steht nicht mehr in der Liste dieses Anbieters: wähl oben ein anderes.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Modelle konnten nicht aufgelistet werden — Modellnamen stattdessen eingeben."
+    "message": "Modelle konnten nicht aufgelistet werden: Modellnamen stattdessen eingeben."
   },
   "optModelCustom": {
     "message": "Benutzerdefiniert…"
   },
   "optNoModelsYet": {
-    "message": "Noch keine Modellliste — mit dem Schlüssel abrufen oder den Namen eingeben."
+    "message": "Noch keine Modellliste: mit dem Schlüssel abrufen oder den Namen eingeben."
   },
   "optNoModelsYetNoKey": {
-    "message": "Noch keine Modellliste — abrufen oder den Namen eingeben."
+    "message": "Noch keine Modellliste: abrufen oder den Namen eingeben."
   },
   "optModelEndpointId": {
-    "message": "Dieser Anbieter verlangt die Endpoint-ID aus seiner eigenen Konsole — in dem Format wie oben gezeigt — und keinen öffentlichen Modellnamen."
+    "message": "Dieser Anbieter verlangt die Endpoint-ID aus seiner eigenen Konsole (in dem Format wie oben gezeigt) und keinen öffentlichen Modellnamen."
   },
   "optShowKey": {
     "message": "Anzeigen"
@@ -504,7 +504,7 @@
     "message": "Vier Dinge. Du musst nichts einrichten, um es zu nutzen."
   },
   "startS1Title": {
-    "message": "Ein Video öffnen — das war’s"
+    "message": "Ein Video öffnen: das war’s"
   },
   "startS1Body": {
     "message": "Jedes YouTube-Video mit Untertiteln: die zwei Zeilen erscheinen von selbst."
@@ -534,10 +534,10 @@
     "message": "Version"
   },
   "aboutBlurb": {
-    "message": "Subtwin zeigt die Originalzeile und deine Übersetzung gemeinsam auf YouTube, Netflix und Crunchyroll, mit Pinyin, einer Liste bekannter Wörter und Vorlesen, damit du beim Zuschauen lernst. Open Source, kostenlos, ohne Werbung."
+    "message": "Subtwin zeigt die Originalzeile und deine Übersetzung gemeinsam auf YouTube, Netflix und Crunchyroll, mit Pinyin, einer Liste bekannter Wörter und gesprochenen Untertiteln, damit du beim Zuschauen lernst. Open Source, kostenlos, ohne Werbung."
   },
   "aboutPrivacy": {
-    "message": "Die Erweiterung hat keinen eigenen Server und erfasst keine Statistiken. Untertiteltext wird nur an Dienste gesendet, die du gewählt hast: den Übersetzungsdienst deiner Wahl und, falls aktiviert, den Sprachdienst fürs Vorlesen sowie den für Zusammenfassungen eingerichteten Dienst. Ein eigener Schlüssel wird nur auf diesem Computer gespeichert."
+    "message": "Die Erweiterung hat keinen eigenen Server und erfasst keine Statistiken. Untertiteltext wird nur an Dienste gesendet, die du gewählt hast: den Übersetzungsdienst deiner Wahl und, falls aktiviert, den Sprachdienst fürs Gesprochene Untertitel sowie den für Zusammenfassungen eingerichteten Dienst. Ein eigener Schlüssel wird nur auf diesem Computer gespeichert."
   },
   "aboutChangelog": {
     "message": "Änderungsprotokoll"
@@ -581,7 +581,7 @@
     "message": "Kein Modell gewählt"
   },
   "exportUsesYouTube": {
-    "message": "Der Download nutzt YouTubes eigene Übersetzung der gesamten Spur — kostenlos, und dein API-Schlüssel wird nicht verbraucht."
+    "message": "Der Download nutzt YouTubes eigene Übersetzung der gesamten Spur: kostenlos, und dein API-Schlüssel wird nicht verbraucht."
   },
   "exportUseByo": {
     "message": "Mit meinem Schlüssel übersetzen (treffender, verbraucht Kontingent)"
@@ -590,7 +590,7 @@
     "message": "Die gesamte Spur wird von deinem Anbieter mit deinem Schlüssel übersetzt. Du siehst eine Schätzung, bevor etwas gesendet wird."
   },
   "exportConfirm": {
-    "message": "$N$ Untertitelzeilen mit $NAME$ übersetzen — etwa $REQ$ Anfragen gegen dein eigenes Kontingent. Die gesamte Spur verlässt deinen Browser zu diesem Anbieter; während der Wiedergabe werden nur die tatsächlich angesehenen Teile gesendet.",
+    "message": "$N$ Untertitelzeilen mit $NAME$ übersetzen: etwa $REQ$ Anfragen gegen dein eigenes Kontingent. Die gesamte Spur verlässt deinen Browser zu diesem Anbieter; während der Wiedergabe werden nur die tatsächlich angesehenen Teile gesendet.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Im Chrome Web Store bewerten"
   },
   "optNeedKey": {
-    "message": "Noch kein Schlüssel — dieser Anbieter kann erst verwendet werden, wenn du einen hinzufügst."
+    "message": "Noch kein Schlüssel: dieser Anbieter kann erst verwendet werden, wenn du einen hinzufügst."
   },
   "optNeedBase": {
-    "message": "Noch keine Endpunktadresse — dieser Anbieter kann erst verwendet werden, wenn du eine einträgst."
+    "message": "Noch keine Endpunktadresse: dieser Anbieter kann erst verwendet werden, wenn du eine einträgst."
   },
   "optBaseHint": {
-    "message": "Eine Base-URL oder ein vollständiger Endpunkt gehen beide, z. B. https://example.com/v1 oder https://example.com/v1/chat/completions. Ein Modellserver auf diesem Rechner nimmt seinen eigenen Port — http://localhost:11434/v1 für Ollama, http://localhost:1234/v1 für LM Studio. Der Schlüssel darf leer bleiben; http geht nur für Loopback-Adressen."
+    "message": "Eine Base-URL oder ein vollständiger Endpunkt gehen beide, z. B. https://example.com/v1 oder https://example.com/v1/chat/completions. Ein Modellserver auf diesem Rechner nimmt seinen eigenen Port: http://localhost:11434/v1 für Ollama, http://localhost:1234/v1 für LM Studio. Der Schlüssel darf leer bleiben; http geht nur für Loopback-Adressen."
   },
   "startS1Alt": {
     "message": "Player-Diagramm: eine Originalzeile und eine übersetzte Zeile sitzen unten im Bild"
@@ -689,13 +689,13 @@
     "message": "Im Player steckt ein kleines Menü"
   },
   "startS4Body": {
-    "message": "Der kleine Pfeil neben der Untertitel-Schaltfläche öffnet ein Menü: Untertitel, Vorlesen, Text auswählen, Videozusammenfassung und Einstellungen — ohne den Player zu verlassen."
+    "message": "Der kleine Pfeil neben der Untertitel-Schaltfläche öffnet ein Menü: Untertitel, Gesprochene Untertitel, Text auswählen, Videozusammenfassung und Einstellungen, ohne den Player zu verlassen."
   },
   "startS4Alt": {
     "message": "Player-Illustration: Ein kleiner Pfeil neben dem Untertitel-Button unten rechts öffnet ein kleines Menü"
   },
   "menuHintBubble": {
-    "message": "Vorlesen, Video-Zusammenfassung, Textauswahl – alles hinter diesem kleinen Pfeil"
+    "message": "Gesprochene Untertitel, Video-Zusammenfassung, Textauswahl: alles hinter diesem kleinen Pfeil"
   },
   "langManage": {
     "message": "Sprachen verwalten…"
@@ -762,7 +762,7 @@
     "message": "Oberflächensprache"
   },
   "uiLocaleAuto": {
-    "message": "Automatisch — dem Browser folgen"
+    "message": "Automatisch: dem Browser folgen"
   },
   "uiLocaleHint": {
     "message": "Die Sprache der Menüs und Einstellungen dieser Erweiterung. Einige direkt auf dem Video eingeblendete Beschriftungen folgen weiterhin der Browsersprache. Die Übersetzungssprache der Untertitel wird im Popup gewählt; der Bereich „Übersetzungssprachen“ legt nur fest, welche Sprachen das Popup anbietet."
@@ -795,7 +795,7 @@
     "message": "Untertitel ein/aus"
   },
   "cmdToggleTts": {
-    "message": "Vorlesen ein/aus"
+    "message": "Gesprochene Untertitel ein/aus"
   },
   "cmdToggleTransLine": {
     "message": "Übersetzungszeile ein- oder ausblenden"
@@ -807,28 +807,28 @@
     "message": "Kürzel festlegen"
   },
   "optShortcutsHint": {
-    "message": "Chrome behält diese Tasten, nicht die Erweiterung. Anfangs ist nichts belegt; drei Dinge können es sein: Untertitel ein/aus, Vorlesen ein/aus und die Übersetzungszeile ein- oder ausblenden."
+    "message": "Chrome behält diese Tasten, nicht die Erweiterung. Anfangs ist nichts belegt; drei Dinge können es sein: Untertitel ein/aus, Gesprochene Untertitel ein/aus und die Übersetzungszeile ein- oder ausblenden."
   },
   "optShortcutsFallback": {
-    "message": "Von hier aus ließ sich die Seite nicht öffnen — füge chrome://extensions/shortcuts in die Adressleiste ein."
+    "message": "Von hier aus ließ sich die Seite nicht öffnen: füge chrome://extensions/shortcuts in die Adressleiste ein."
   },
   "startTargetLabel": {
     "message": "Übersetzungssprache"
   },
   "startTargetHint": {
-    "message": "Beim Installieren der Erweiterung aus den Spracheinstellungen deines Browsers ermittelt. Ändere sie hier, falls die Annahme falsch ist — das Pop-up kann sie jederzeit ändern."
+    "message": "Beim Installieren der Erweiterung aus den Spracheinstellungen deines Browsers ermittelt. Ändere sie hier, falls die Annahme falsch ist: das Pop-up kann sie jederzeit ändern."
   },
   "diagCopy": {
     "message": "Diagnoseinfos kopieren"
   },
   "diagCopied": {
-    "message": "Kopiert — in E-Mail oder Issue einfügen"
+    "message": "Kopiert: in E-Mail oder Issue einfügen"
   },
   "diagCopyFail": {
-    "message": "Kopieren fehlgeschlagen — stattdessen Screenshot machen"
+    "message": "Kopieren fehlgeschlagen: stattdessen Screenshot machen"
   },
   "optNavReadaloud": {
-    "message": "Vorlesen"
+    "message": "Gesprochene Untertitel"
   },
   "ttsIntro": {
     "message": "Die übersetzte Zeile vorlesen. Die Stimmen des Browsers brauchen gar keinen Schlüssel; die Cloud-Anbieter werden hier eingerichtet und getestet."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Die meisten Stimmen deines Browsers sind auf diesem Computer installiert und sprechen den Text hier vor. Einige nicht: Chrome bietet auch Online-Stimmen an — jene, deren Namen mit \"Google\" beginnen — und für diese sendet der Browser den Text an den Hersteller. Bei einem Cloud-Anbieter geht der vorzulesende Text nur an den Anbieter deiner Wahl, und der Schlüssel bleibt auf diesem Gerät."
+    "message": "Die meisten Stimmen deines Browsers sind auf diesem Computer installiert und sprechen den Text hier vor. Einige nicht: Chrome bietet auch Online-Stimmen an (jene, deren Namen mit \"Google\" beginnen) und für diese sendet der Browser den Text an den Hersteller. Bei einem Cloud-Anbieter geht der vorzulesende Text nur an den Anbieter deiner Wahl, und der Schlüssel bleibt auf diesem Gerät."
   },
   "ttsEnableLabel": {
     "message": "Übersetzung im Video vorlesen"
   },
   "ttsVolLabel": {
-    "message": "Vorlese-Lautstärke"
+    "message": "Lautstärke der gesprochenen Untertitel"
   },
   "ttsDuckLabel": {
     "message": "Originalton beim Vorlesen"
@@ -863,7 +863,7 @@
     "message": "Spricht"
   },
   "ttsStatusOn": {
-    "message": "Vorlesen an"
+    "message": "Gesprochene Untertitel an"
   },
   "ttsStatusCounts": {
     "message": "$N$ Zeilen in diesem Video · $M$ übersprungen",
@@ -897,7 +897,7 @@
     "message": "keine Stimme zu hören"
   },
   "ttsEnableHint": {
-    "message": "Wenn aktiv, wird die Übersetzung jeder Untertitelzeile gesprochen, sobald sie erscheint; eine Zeile, deren Übersetzung nicht rechtzeitig bereit ist, wird übersprungen statt nachgeholt. Während eine Zeile gesprochen wird, sinkt der Originalton auf den unten festgelegten Pegel. Eine zu lange Zeile verlangsamt das Bild etwas und leiht sich die Pause danach — bei Cloud-Stimmen und bei der des Browsers; der Schalter darunter hält die Verlangsamung, damit mehr Zeilen fertig werden."
+    "message": "Wenn aktiv, wird die Übersetzung jeder Untertitelzeile gesprochen, sobald sie erscheint; eine Zeile, deren Übersetzung nicht rechtzeitig bereit ist, wird übersprungen statt nachgeholt. Während eine Zeile gesprochen wird, sinkt der Originalton auf den unten festgelegten Pegel. Eine zu lange Zeile verlangsamt das Bild etwas und leiht sich die Pause danach: bei Cloud-Stimmen und bei der des Browsers; der Schalter darunter hält die Verlangsamung, damit mehr Zeilen fertig werden."
   },
   "ttsRegionLabel": {
     "message": "Serviceregion"
@@ -927,7 +927,7 @@
     "message": "Zeilenstil"
   },
   "ttsOpenSettings": {
-    "message": "Vorlese-Einstellungen"
+    "message": "Einstellungen für gesprochene Untertitel"
   },
   "ttsGroupPlayback": {
     "message": "Wiedergabe"
@@ -942,7 +942,7 @@
     "message": "Etwas stimmt nicht"
   },
   "troubleStep1": {
-    "message": "Prüfe zuerst den Schalter im Popup — ist er aus, bleibt die ganze Untertitel-Ebene weg."
+    "message": "Prüfe zuerst den Schalter im Popup: ist er aus, bleibt die ganze Untertitel-Ebene weg."
   },
   "troubleStep2": {
     "message": "Hat dieses Video überhaupt Untertitel? Probier den CC-Button im Player: ohne Original gibt es nichts zu übersetzen."
@@ -951,7 +951,7 @@
     "message": "Versuch ein beliebtes Video. Wenn sonst alles funktioniert und nur dieses nicht, liegt es meist an der Untertitelspur dieses Videos."
   },
   "troubleDiagHint": {
-    "message": "Immer noch festgefahren? Füg die Diagnoseinfos in deine E-Mail oder das Issue ein — sie enthalten die Version, den Engine-Status und was der aktuelle Tab macht, das spart ein, zwei Rückfragen."
+    "message": "Immer noch festgefahren? Füg die Diagnoseinfos in deine E-Mail oder das Issue ein: sie enthalten die Version, den Engine-Status und was der aktuelle Tab macht, das spart ein, zwei Rückfragen."
   },
   "ttsPreview": {
     "message": "Vorschau"
@@ -960,7 +960,7 @@
     "message": "Wiedergabe…"
   },
   "ttsPreviewFail": {
-    "message": "Konnte nicht abspielen — Schlüssel prüfen und Speichern und testen versuchen"
+    "message": "Konnte nicht abspielen: Schlüssel prüfen und Speichern und testen versuchen"
   },
   "ttsFetchVoices": {
     "message": "Vollständige Liste dieser Sprache mit deinem Schlüssel abrufen"
@@ -980,10 +980,10 @@
     "message": "Zurück zu den üblichen Stimmen (sie folgen der Sprache)"
   },
   "ttsVoicesNone": {
-    "message": "Dieser Anbieter hat keine zusätzlichen Stimmen für diese Sprache — die integrierten funktionieren weiterhin."
+    "message": "Dieser Anbieter hat keine zusätzlichen Stimmen für diese Sprache: die integrierten funktionieren weiterhin."
   },
   "ttsVoicesSuggested": {
-    "message": "$N$ Stimmen geladen — sie sind Vorschläge unter dem Feld oben.",
+    "message": "$N$ Stimmen geladen: sie sind Vorschläge unter dem Feld oben.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Eigene Browser-Stimmen (kostenlos)"
   },
   "ttsErrRefused": {
-    "message": "Der Anbieter hat diese Anfrage abgelehnt — versuche eine andere Stimme."
+    "message": "Der Anbieter hat diese Anfrage abgelehnt: versuche eine andere Stimme."
   },
   "ttsErrNoAudio": {
-    "message": "Der Ton ist nicht angekommen — versuche es erneut oder wähle eine andere Stimme."
+    "message": "Der Ton ist nicht angekommen: versuche es erneut oder wähle eine andere Stimme."
   },
   "popupVoiceMore": {
     "message": "Weitere Stimmen…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Schalte zuerst die Untertitel ein, um zusammenzufassen — die Zusammenfassung wird aus der Untertitelspur erstellt."
+    "message": "Schalte zuerst die Untertitel ein, um zusammenzufassen: die Zusammenfassung wird aus der Untertitelspur erstellt."
   },
   "sumNeedKey": {
     "message": "Zusammenfassungen brauchen deinen eigenen Dienst: einen Anbieter mit deinem Schlüssel oder ein lokales Modell auf diesem Rechner. Die kostenlosen Engines übersetzen nur, sie fassen nicht zusammen.",
@@ -1058,7 +1058,7 @@
     "message": "Erneut zusammenfassen"
   },
   "sumFail": {
-    "message": "Zusammenfassung fehlgeschlagen — versuch es später noch einmal.",
+    "message": "Zusammenfassung fehlgeschlagen: versuch es später noch einmal.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Der Übersetzungsendpunkt begrenzt die Anfragerate — Fortsetzung in etwa $SECONDS$ s.",
+    "message": "Der Übersetzungsendpunkt begrenzt die Anfragerate: Fortsetzung in etwa $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Eine Base-URL oder ein vollständiger Endpunkt gehen beide, z. B. http://localhost:8880/v1 oder http://localhost:8880/v1/audio/speech (lokale Sprachserver wie Kokoro oder openai-edge-tts). Der Schlüssel darf leer bleiben; einfaches http geht nur für Loopback-Adressen."
   },
   "optTtsNeedUrl": {
-    "message": "Noch keine Endpunkt-Adresse — dieser Anbieter kann erst verwendet werden, wenn du eine hinzufügst."
+    "message": "Noch keine Endpunkt-Adresse: dieser Anbieter kann erst verwendet werden, wenn du eine hinzufügst."
   },
   "ttsSkipRefused": {
     "message": "der Anbieter hat diese Anfragen abgelehnt"
@@ -1127,13 +1127,13 @@
     "message": "Anbieter nicht erreichbar"
   },
   "statusTrackRetry": {
-    "message": "Die Untertitelspur ist nicht angekommen — es wird automatisch erneut versucht. Eilig? Seite neu laden, dann sofort noch einmal."
+    "message": "Die Untertitelspur ist nicht angekommen: es wird automatisch erneut versucht. Eilig? Seite neu laden, dann sofort noch einmal."
   },
   "ttsCompleteLabel": {
     "message": "Möglichst jede Zeile zu Ende (Bild langsamer in dichten Stellen)"
   },
   "ttsCompleteHint": {
-    "message": "Bei höherer Geschwindigkeit verlieren lange Zeilen oft ihr Ende an die nächste. Ist dies aktiv, wird das Bild so stark verlangsamt, wie die Zeile braucht — nie unter ein Viertel der gewählten Geschwindigkeit — und holt in den Lücken wieder auf. Solange das Bild so stark verlangsamt ist, sinkt der eigene Ton des Videos weiter als der von dir festgelegte Pegel, bis zur Stille."
+    "message": "Bei höherer Geschwindigkeit verlieren lange Zeilen oft ihr Ende an die nächste. Ist dies aktiv, wird das Bild so stark verlangsamt, wie die Zeile braucht (nie unter ein Viertel der gewählten Geschwindigkeit) und holt in den Lücken wieder auf. Solange das Bild so stark verlangsamt ist, sinkt der eigene Ton des Videos weiter als der von dir festgelegte Pegel, bis zur Stille."
   },
   "ttsCompleteHintText": {
     "message": "Bei diesem Tempo werden etliche Zeilen abgeschnitten. Ist dies aktiv, wird das Bild nach Bedarf langsamer, damit möglichst viele zu Ende gelesen werden."
@@ -1162,7 +1162,7 @@
     "message": "keine Stimme für diese Sprache"
   },
   "ttsNoVoiceForLang": {
-    "message": "Dieser Computer hat keine Stimme, die $NAME$ vorliest. Die Liste unten zeigt Stimmen anderer Sprachen — wähl eine aus, dann wird die Zeile mit dem Akzent dieser Sprache vorgelesen.",
+    "message": "Dieser Computer hat keine Stimme, die $NAME$ vorliest. Die Liste unten zeigt Stimmen anderer Sprachen: wähl eine aus, dann wird die Zeile mit dem Akzent dieser Sprache vorgelesen.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ kann gerade nicht sprechen. Wähle oben in der Reihe einen anderen Anbieter — die Stimmen deines Browsers stehen in der Liste.",
+    "message": "$NAME$ kann gerade nicht sprechen. Wähle oben in der Reihe einen anderen Anbieter: die Stimmen deines Browsers stehen in der Liste.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Die Adresse enthält einen Schlüssel. Nimm ihn aus der Adresse und füge ihn ins API-Schlüssel-Feld ein — die Adresse wird mit deinem Browserkonto synchronisiert, das Schlüsselfeld nicht."
+    "message": "Die Adresse enthält einen Schlüssel. Nimm ihn aus der Adresse und füge ihn ins API-Schlüssel-Feld ein: die Adresse wird mit deinem Browserkonto synchronisiert, das Schlüsselfeld nicht."
   },
   "backendStatusNoTrack": {
     "message": "Für dieses Video wurde keine Untertitelspur gefunden, daher gibt es nichts anzuzeigen.",
@@ -1322,5 +1322,14 @@
   "popupSummarize": {
     "message": "Video zusammenfassen",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Subtwin unterstützen"
+  },
+  "ftSupportLabel": {
+    "message": "Unterstützen"
+  },
+  "supportBody": {
+    "message": "Subtwin ist kostenlos und bleibt es, ohne Werbung und ohne Konto. Wenn es dir beim Lernen hilft, kannst du die Entwicklung mit einer kleinen Spende unterstützen."
   }
 }

@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Çift altyazıyla dil öğren: orijinal ve çeviri bir arada, pinyin ve sesli okuma ile."
+    "message": "Çift altyazıyla dil öğren: orijinal ve çeviri bir arada, pinyin ve sesli altyazıma ile."
   },
   "headerSub": {
     "message": "Dil öğrenmek için çift altyazı"
@@ -89,10 +89,10 @@
     "message": "Kendi anahtarınız (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Otomatik</b>: video destekliyorsa YouTube'un tüm parça çevirisini kullanır, desteklemiyorsa akıllı cümlelere geçer.<br><b>Tüm parça</b>: YouTube'un kendi çevirisi; satır satır hizalı. Yoğun kullanım YouTube'un kısa süre hız sınırı uygulamasına yol açabilir — uzantı bekler ve yeniden dener.<br><b>Akıllı cümleler</b>: parçalı altyazıları tam cümlelere birleştirir, ardından Google'ın ücretsiz hizmetiyle çevirir — dağınık parçalarda tüm parçadan daha iyi ifade, ama yoğun kullanımda orada da hız sınırı olabilir; uzantı yavaşlar ve yeniden dener.<br><b>Kendi anahtarınız</b>: birleştirilmiş cümleyi yapılandırdığınız sağlayıcıya gönderir."
+    "message": "<b>Otomatik</b>: video destekliyorsa YouTube'un tüm parça çevirisini kullanır, desteklemiyorsa akıllı cümlelere geçer.<br><b>Tüm parça</b>: YouTube'un kendi çevirisi; satır satır hizalı. Yoğun kullanım YouTube'un kısa süre hız sınırı uygulamasına yol açabilir: uzantı bekler ve yeniden dener.<br><b>Akıllı cümleler</b>: parçalı altyazıları tam cümlelere birleştirir, ardından Google'ın ücretsiz hizmetiyle çevirir, dağınık parçalarda tüm parçadan daha iyi ifade, ama yoğun kullanımda orada da hız sınırı olabilir; uzantı yavaşlar ve yeniden dener.<br><b>Kendi anahtarınız</b>: birleştirilmiş cümleyi yapılandırdığınız sağlayıcıya gönderir."
   },
   "backendGtxHint": {
-    "message": "Google'ın ücretsiz hizmetini kullanır — yoğun kullanım kısa süre hız sınırına takılabilir; uzantı kendini yavaşlatır ve otomatik yeniden dener."
+    "message": "Google'ın ücretsiz hizmetini kullanır: yoğun kullanım kısa süre hız sınırına takılabilir; uzantı kendini yavaşlatır ve otomatik yeniden dener."
   },
   "backendStatusTlang": {
     "message": "Bu video: tüm parça çevirisi (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Bu video: akıllı cümleler (Google)"
   },
   "backendStatusLimited": {
-    "message": "Çeviri hizmeti hız sınırı uyguluyor — yavaşlatılıp otomatik yeniden deneniyor. Çevrilmiş satırlar çalışmaya devam eder."
+    "message": "Çeviri hizmeti hız sınırı uyguluyor: yavaşlatılıp otomatik yeniden deneniyor. Çevrilmiş satırlar çalışmaya devam eder."
   },
   "backendStatusSame": {
-    "message": "Bu videonun altyazıları zaten çeviri dilinizde — çevrilecek bir şey yok."
+    "message": "Bu videonun altyazıları zaten çeviri dilinizde: çevrilecek bir şey yok."
   },
   "secLayout": {
     "message": "Düzen"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Ayarlarımı koru",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Her şeyi sıfırla",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Çift altyazıyı kapat"
@@ -248,19 +248,19 @@
     "message": "Altyazılar indirildi"
   },
   "exportNoTrans": {
-    "message": "Bu video için çeviri yok — Tüm parça motorunu veya başka bir çeviri dili deneyin."
+    "message": "Bu video için çeviri yok: Tüm parça motorunu veya başka bir çeviri dili deneyin."
   },
   "exportLimited": {
-    "message": "YouTube şu anda tüm parça çevirisini hız sınırına takıyor — bir dakika sonra tekrar deneyin. Motor ayarını Kendi anahtarınız olarak değiştirdiğinizde, dışa aktarma kartı bunu atlatan bir işaret kutusu sunar."
+    "message": "YouTube şu anda tüm parça çevirisini hız sınırına takıyor: bir dakika sonra tekrar deneyin. Motor ayarını Kendi anahtarınız olarak değiştirdiğinizde, dışa aktarma kartı bunu atlatan bir işaret kutusu sunar."
   },
   "exportNoCues": {
-    "message": "İndirilebilir altyazı yok — altyazıların yüklenmesi için birkaç saniye oynatın, sonra tekrar deneyin."
+    "message": "İndirilebilir altyazı yok: altyazıların yüklenmesi için birkaç saniye oynatın, sonra tekrar deneyin."
   },
   "exportNotYoutube": {
     "message": "Dışa aktarmak için bir YouTube video sayfası açın."
   },
   "exportFailed": {
-    "message": "Dışa aktarma başarısız — sayfayı yenileyip tekrar deneyin."
+    "message": "Dışa aktarma başarısız: sayfayı yenileyip tekrar deneyin."
   },
   "updateNotesLabel": {
     "message": "Güncellemelerden sonra sürüm notlarını aç"
@@ -294,7 +294,7 @@
     "message": "Site"
   },
   "byoSiteHint": {
-    "message": "Kayıt olduğunuz siteyi seçin — ikisi ayrı platformlar ve birinin anahtarı diğerinde kabul edilmez."
+    "message": "Kayıt olduğunuz siteyi seçin: ikisi ayrı platformlar ve birinin anahtarı diğerinde kabul edilmez."
   },
   "byoSiteGlobal": {
     "message": "Uluslararası"
@@ -355,7 +355,7 @@
     "message": "Kurulumda yardıma mı ihtiyacın var?"
   },
   "byoLocalHint": {
-    "message": "API anahtarı bu tarayıcıda ve makinede tutulur, hesabınızla senkronize edilmez. Sadece bir yere gider: seçtiğiniz sağlayıcıya, her istekte yetkilendirme başlığı olarak — altyazı metni de öyle."
+    "message": "API anahtarı bu tarayıcıda ve makinede tutulur, hesabınızla senkronize edilmez. Sadece bir yere gider: seçtiğiniz sağlayıcıya, her istekte yetkilendirme başlığı olarak, altyazı metni de öyle."
   },
   "byoErrNoProvider": {
     "message": "Önce bir sağlayıcı seçin."
@@ -364,50 +364,50 @@
     "message": "Önce bir API anahtarı girin, ardından “Kaydet ve dene” düğmesine basın."
   },
   "byoErrNoModel": {
-    "message": "Önce bir model seçin — listeden birini seçin veya “Anahtarımla modelleri listele”ye basın."
+    "message": "Önce bir model seçin: listeden birini seçin veya “Anahtarımla modelleri listele”ye basın."
   },
   "byoErrNoModelEmpty": {
     "message": "Bu sağlayıcı liste göndermiyor. Önce kullanılabilir modelleri getirin veya model adını kendiniz yazın."
   },
   "byoErrNotApi": {
-    "message": "Bu adres API değil, bir web sayfası döndürdü — genellikle bir giriş duvarı veya istekleri kesen bir ağ. Adresi kontrol edin veya başka bir ağ deneyin."
+    "message": "Bu adres API değil, bir web sayfası döndürdü: genellikle bir giriş duvarı veya istekleri kesen bir ağ. Adresi kontrol edin veya başka bir ağ deneyin."
   },
   "byoErrBadBaseUrl": {
-    "message": "API taban URL'si https:// ile başlayan tam bir adres olmalı — http:// yalnızca localhost ve 127.0.0.1 için çalışır."
+    "message": "API taban URL'si https:// ile başlayan tam bir adres olmalı, http:// yalnızca localhost ve 127.0.0.1 için çalışır."
   },
   "byoErrNoPerm": {
     "message": "Bu API sunucusuna erişim izni olmadan eklenti bağlanamaz. “Kaydet ve dene” düğmesine tekrar basıp izin verin."
   },
   "byoErrAuth": {
-    "message": "Anahtar reddedildi (401) — eksiksiz kopyalandığından ve hâlâ etkin olduğundan emin olun."
+    "message": "Anahtar reddedildi (401): eksiksiz kopyalandığından ve hâlâ etkin olduğundan emin olun."
   },
   "byoErrForbiddenLocal": {
     "message": "Bu makinedeki sunucu çağrıyı reddetti (403). Büyük olasılıkla uzantıya izin verilmemiş: Ollama için OLLAMA_ORIGINS, LM Studio'daki CORS anahtarı."
   },
   "byoErrForbidden": {
-    "message": "Sağlayıcı bu çağrıyı reddetti (403). Anahtar genellikle sorunsuzdur; hesabın bunu yapmasına izin verilmiyor — ödenmemiş bakiye, bekleyen kimlik doğrulaması, açılmamış bir model veya bölge. Hesabı sağlayıcının konsolundan kontrol edin."
+    "message": "Sağlayıcı bu çağrıyı reddetti (403). Anahtar genellikle sorunsuzdur; hesabın bunu yapmasına izin verilmiyor: ödenmemiş bakiye, bekleyen kimlik doğrulaması, açılmamış bir model veya bölge. Hesabı sağlayıcının konsolundan kontrol edin."
   },
   "byoErrListAuth": {
     "message": "Bu anahtarın listeyi okuma izni yok. Sağlayıcının panelinden izni verip yeniden çekin.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Sağlayıcı hız sınırı uyguluyor — yavaşlatılıp otomatik olarak yeniden deneniyor."
+    "message": "Sağlayıcı hız sınırı uyguluyor: yavaşlatılıp otomatik olarak yeniden deneniyor."
   },
   "byoErrLimitedTest": {
     "message": "Sağlayıcı hız sınırına takıldı. Biraz bekleyip tekrar basın."
   },
   "byoErrQuota": {
-    "message": "Bu hesabın geçerli dönem için kredisi veya kotası tükenmiş — devam etmek için sağlayıcının konsolundan yükleme yapın."
+    "message": "Bu hesabın geçerli dönem için kredisi veya kotası tükenmiş: devam etmek için sağlayıcının konsolundan yükleme yapın."
   },
   "byoErrBadRequest": {
-    "message": "Uç nokta isteği reddetti — model adı veya taban URL yanlış olabilir."
+    "message": "Uç nokta isteği reddetti: model adı veya taban URL yanlış olabilir."
   },
   "byoErrBadShape": {
-    "message": "Model istenen gibi satır satır yanıt vermedi, daha küçük yeniden denemeler de başarısız oldu — başka bir model dene."
+    "message": "Model istenen gibi satır satır yanıt vermedi, daha küçük yeniden denemeler de başarısız oldu: başka bir model dene."
   },
   "byoErrReasoning": {
-    "message": "Bu model yalnızca düşünce zincirini döndürdü, çeviri yok — düşünmeyen bir model seçin."
+    "message": "Bu model yalnızca düşünce zincirini döndürdü, çeviri yok: düşünmeyen bir model seçin."
   },
   "byoErrNetfail": {
     "message": "Bu uç noktaya ulaşılamıyor (ağ veya bölgesel kısıtlama)."
@@ -416,7 +416,7 @@
     "message": "Bu adrese ulaşılamıyor: ya sunucu çalışmıyor ya da eklentinin erişimine henüz izin vermiyor (Ollama'da OLLAMA_ORIGINS, LM Studio'da CORS anahtarı)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Bu sağlayıcı seçtiğiniz dile çeviremiyor — dili veya motoru değiştirin."
+    "message": "Bu sağlayıcı seçtiğiniz dile çeviremiyor: dili veya motoru değiştirin."
   },
   "byoErrFailed": {
     "message": "Bağlantı başarısız. Biraz sonra tekrar deneyin."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” artık bu sağlayıcının listesinde yok — yukarıdan başka birini seçin.",
+    "message": "“$MODEL$” artık bu sağlayıcının listesinde yok: yukarıdan başka birini seçin.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,16 +456,16 @@
     }
   },
   "optModelsFailed": {
-    "message": "Modeller listelenemedi — bunun yerine model adını yaz."
+    "message": "Modeller listelenemedi: bunun yerine model adını yaz."
   },
   "optModelCustom": {
     "message": "Özel…"
   },
   "optNoModelsYet": {
-    "message": "Henüz model listesi yok — anahtarınla getir veya adı yaz."
+    "message": "Henüz model listesi yok: anahtarınla getir veya adı yaz."
   },
   "optNoModelsYetNoKey": {
-    "message": "Henüz model listesi yok — getir veya adı yaz."
+    "message": "Henüz model listesi yok: getir veya adı yaz."
   },
   "optModelEndpointId": {
     "message": "Bu sağlayıcı genel bir model adı değil, kendi konsolundan alınan uç nokta kimliğini (yukarıda gösterilen biçimde) istiyor."
@@ -504,7 +504,7 @@
     "message": "Dört şey. Kullanmak için hiçbir şey kurmana gerek yok."
   },
   "startS1Title": {
-    "message": "Bir video açın — bu kadar"
+    "message": "Bir video açın: bu kadar"
   },
   "startS1Body": {
     "message": "Altyazısı olan herhangi bir YouTube videosu: iki satır kendiliğinden görünür."
@@ -534,10 +534,10 @@
     "message": "Sürüm"
   },
   "aboutBlurb": {
-    "message": "Subtwin, YouTube, Netflix ve Crunchyroll'da orijinal satırı ve çevirini birlikte gösterir; pinyin, bildiğin kelimelerin listesi ve sesli okuma ile izlerken öğrenirsin. Açık kaynak, ücretsiz, reklamsız."
+    "message": "Subtwin, YouTube, Netflix ve Crunchyroll'da orijinal satırı ve çevirini birlikte gösterir; pinyin, bildiğin kelimelerin listesi ve sesli altyazıma ile izlerken öğrenirsin. Açık kaynak, ücretsiz, reklamsız."
   },
   "aboutPrivacy": {
-    "message": "Uzantının bize ait bir sunucusu yoktur ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmetlere gider: seçtiğiniz çeviri hizmetine ve, bunları açarsanız, sesli okuma için konuşma sağlayıcısına ve özetler için ayarladığınız sağlayıcıya. Kendi anahtarınız kullanıldığında anahtar yalnızca bu bilgisayarda saklanır."
+    "message": "Uzantının bize ait bir sunucusu yoktur ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmetlere gider: seçtiğiniz çeviri hizmetine ve, bunları açarsanız, sesli altyazıma için konuşma sağlayıcısına ve özetler için ayarladığınız sağlayıcıya. Kendi anahtarınız kullanıldığında anahtar yalnızca bu bilgisayarda saklanır."
   },
   "aboutChangelog": {
     "message": "Sürüm notları"
@@ -581,7 +581,7 @@
     "message": "Model seçilmedi"
   },
   "exportUsesYouTube": {
-    "message": "İndirme, YouTube'un kendi tam parça çevirisini kullanır — ücretsizdir ve API anahtarını harcamaz."
+    "message": "İndirme, YouTube'un kendi tam parça çevirisini kullanır: ücretsizdir ve API anahtarını harcamaz."
   },
   "exportUseByo": {
     "message": "Kendi anahtarımla çevir (daha yakın eşleşme, kota harcar)"
@@ -590,7 +590,7 @@
     "message": "Tüm parça, sağlayıcın tarafından senin anahtarınla çevrilecek. Herhangi bir şey gönderilmeden önce bir tahmin göreceksin."
   },
   "exportConfirm": {
-    "message": "$N$ altyazı satırını $NAME$ ile çevir — kendi kotandan kabaca $REQ$ istek. Tüm parça o sağlayıcıya tarayıcından çıkar; oynatma sırasında yalnızca gerçekten izlediğin kısımlar gönderilir.",
+    "message": "$N$ altyazı satırını $NAME$ ile çevir: kendi kotandan kabaca $REQ$ istek. Tüm parça o sağlayıcıya tarayıcından çıkar; oynatma sırasında yalnızca gerçekten izlediğin kısımlar gönderilir.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Chrome Web Store'da puanla"
   },
   "optNeedKey": {
-    "message": "Henüz anahtar yok — bir tane eklemeden bu sağlayıcı kullanılamaz."
+    "message": "Henüz anahtar yok: bir tane eklemeden bu sağlayıcı kullanılamaz."
   },
   "optNeedBase": {
-    "message": "Henüz endpoint adresi yok — bir tane girmeden bu sağlayıcı kullanılamaz."
+    "message": "Henüz endpoint adresi yok: bir tane girmeden bu sağlayıcı kullanılamaz."
   },
   "optBaseHint": {
-    "message": "Base URL de tam endpoint de olur, örn. https://example.com/v1 veya https://example.com/v1/chat/completions. Bu bilgisayardaki model sunucusu kendi portunu kullanır — Ollama için http://localhost:11434/v1, LM Studio için http://localhost:1234/v1. Anahtar boş kalabilir; http yalnızca loopback adreslerinde çalışır."
+    "message": "Base URL de tam endpoint de olur, örn. https://example.com/v1 veya https://example.com/v1/chat/completions. Bu bilgisayardaki model sunucusu kendi portunu kullanır: Ollama için http://localhost:11434/v1, LM Studio için http://localhost:1234/v1. Anahtar boş kalabilir; http yalnızca loopback adreslerinde çalışır."
   },
   "startS1Alt": {
     "message": "Oynatıcı şeması: orijinal satır ve çevrilmiş satır görüntünün altına yakın duruyor"
@@ -689,13 +689,13 @@
     "message": "Oynatıcıda küçük bir menü var"
   },
   "startS4Body": {
-    "message": "Altyazı düğmesinin yanındaki küçük ok bir menü açar: altyazılar, sesli okuma, metin seçme, video özeti ve ayarlar — oynatıcıdan çıkmadan."
+    "message": "Altyazı düğmesinin yanındaki küçük ok bir menü açar: altyazılar, sesli altyazıma, metin seçme, video özeti ve ayarlar, oynatıcıdan çıkmadan."
   },
   "startS4Alt": {
     "message": "Oynatıcı çizimi: sağ altta altyazı düğmesinin yanındaki küçük ok küçük bir menü açar"
   },
   "menuHintBubble": {
-    "message": "Sesli okuma, video özeti, metin seçimi — hepsi bu küçük okun arkasında"
+    "message": "Sesli altyazıma, video özeti, metin seçimi: hepsi bu küçük okun arkasında"
   },
   "langManage": {
     "message": "Dilleri yönet…"
@@ -762,7 +762,7 @@
     "message": "Arayüz dili"
   },
   "uiLocaleAuto": {
-    "message": "Otomatik — tarayıcıyı takip et"
+    "message": "Otomatik: tarayıcıyı takip et"
   },
   "uiLocaleHint": {
     "message": "Bu eklentinin kendi menü ve ayarlarının dili. Videonun üzerine çizilen birkaç etiket hâlâ tarayıcının dilini izler. Altyazıların çeviri dili açılır pencerede seçilir; “Çeviri dilleri” bölümü yalnızca açılır pencerede hangi dillerin listeleneceğini belirler."
@@ -795,7 +795,7 @@
     "message": "Altyazıları aç veya kapat"
   },
   "cmdToggleTts": {
-    "message": "Sesli okumayı aç veya kapat"
+    "message": "Sesli altyazıyı aç veya kapat"
   },
   "cmdToggleTransLine": {
     "message": "Çeviri satırını göster veya gizle"
@@ -807,28 +807,28 @@
     "message": "Kısayolları ayarla"
   },
   "optShortcutsHint": {
-    "message": "Bu tuşları Chrome tutar, uzantı değil. Başlangıçta hiçbir şey atanmaz; üç şey atanabilir: altyazı aç/kapat, sesli okuma aç/kapat ve çeviri satırını göster veya gizle."
+    "message": "Bu tuşları Chrome tutar, uzantı değil. Başlangıçta hiçbir şey atanmaz; üç şey atanabilir: altyazı aç/kapat, sesli altyazıma aç/kapat ve çeviri satırını göster veya gizle."
   },
   "optShortcutsFallback": {
-    "message": "Sayfa buradan açılmadı — chrome://extensions/shortcuts adresini adres çubuğuna yapıştırın."
+    "message": "Sayfa buradan açılmadı: chrome://extensions/shortcuts adresini adres çubuğuna yapıştırın."
   },
   "startTargetLabel": {
     "message": "Çeviri dili"
   },
   "startTargetHint": {
-    "message": "Uzantı kurulduğunda tarayıcınızın dil tercihlerinden tahmin edildi. Tahmin yanlışsa buradan değiştirin — açılır pencereden istediğiniz zaman değiştirebilirsiniz."
+    "message": "Uzantı kurulduğunda tarayıcınızın dil tercihlerinden tahmin edildi. Tahmin yanlışsa buradan değiştirin: açılır pencereden istediğiniz zaman değiştirebilirsiniz."
   },
   "diagCopy": {
     "message": "Tanılama bilgilerini kopyala"
   },
   "diagCopied": {
-    "message": "Kopyalandı — e-postaya veya bir soruna yapıştırın"
+    "message": "Kopyalandı: e-postaya veya bir soruna yapıştırın"
   },
   "diagCopyFail": {
-    "message": "Kopyalama başarısız — bunun yerine ekran görüntüsü alın"
+    "message": "Kopyalama başarısız: bunun yerine ekran görüntüsü alın"
   },
   "optNavReadaloud": {
-    "message": "Sesli oku"
+    "message": "Sesli altyazı"
   },
   "ttsIntro": {
     "message": "Çevrilen satırı sesli okuyun. Tarayıcının kendi sesleri için hiç anahtar gerekmez; bulut sağlayıcıları burada kurulur ve test edilir."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Tarayıcınızın kendi seslerinin çoğu bu bilgisayara yüklüdür ve metni burada okur. Birkaçı yüklü değildir: Chrome çevrimiçi sesler de sunar — adları \"Google\" ile başlayanlar — ve bunlar için tarayıcı metni üreticisine gönderir. Bir bulut sağlayıcısı kullanıldığında okunacak metin yalnızca seçtiğiniz sağlayıcıya gider ve anahtar bu makinede kalır."
+    "message": "Tarayıcınızın kendi seslerinin çoğu bu bilgisayara yüklüdür ve metni burada okur. Birkaçı yüklü değildir: Chrome çevrimiçi sesler de sunar (adları \"Google\" ile başlayanlar) ve bunlar için tarayıcı metni üreticisine gönderir. Bir bulut sağlayıcısı kullanıldığında okunacak metin yalnızca seçtiğiniz sağlayıcıya gider ve anahtar bu makinede kalır."
   },
   "ttsEnableLabel": {
     "message": "Videoda çeviriyi sesli oku"
   },
   "ttsVolLabel": {
-    "message": "Sesli okuma sesi"
+    "message": "Sesli altyazı ses düzeyi"
   },
   "ttsDuckLabel": {
     "message": "Konuşurken orijinal ses"
@@ -863,7 +863,7 @@
     "message": "Konuşuyor"
   },
   "ttsStatusOn": {
-    "message": "Sesli okuma açık"
+    "message": "Sesli altyazı açık"
   },
   "ttsStatusCounts": {
     "message": "Bu videoda $N$ satır · $M$ atlandı",
@@ -897,7 +897,7 @@
     "message": "ses çıkmadı"
   },
   "ttsEnableHint": {
-    "message": "Açıkken her altyazının çevirisi göründüğü anda seslendirilir; çevirisi zamanında hazır olmayan satır sonradan telafi edilmek yerine atlanır. Bir satır seslendirilirken orijinal ses aşağıda ayarlanan seviyeye düşer. Uzayan bir satır görüntüyü biraz yavaşlatır ve sonraki boşluktan ödünç alır — hem bulut sesleriyle hem tarayıcının kendi sesiyle; aşağıdaki anahtar daha fazla satırın bitmesi için yavaşlatmayı sürdürür."
+    "message": "Açıkken her altyazının çevirisi göründüğü anda seslendirilir; çevirisi zamanında hazır olmayan satır sonradan telafi edilmek yerine atlanır. Bir satır seslendirilirken orijinal ses aşağıda ayarlanan seviyeye düşer. Uzayan bir satır görüntüyü biraz yavaşlatır ve sonraki boşluktan ödünç alır: hem bulut sesleriyle hem tarayıcının kendi sesiyle; aşağıdaki anahtar daha fazla satırın bitmesi için yavaşlatmayı sürdürür."
   },
   "ttsRegionLabel": {
     "message": "Hizmet bölgesi"
@@ -927,7 +927,7 @@
     "message": "Satır stili"
   },
   "ttsOpenSettings": {
-    "message": "Sesli okuma ayarları"
+    "message": "Sesli altyazı ayarları"
   },
   "ttsGroupPlayback": {
     "message": "Oynatma"
@@ -942,7 +942,7 @@
     "message": "Bir sorun var"
   },
   "troubleStep1": {
-    "message": "Önce açılır penceredeki anahtarı kontrol edin — kapalıysa altyazı katmanı hiç görünmez."
+    "message": "Önce açılır penceredeki anahtarı kontrol edin: kapalıysa altyazı katmanı hiç görünmez."
   },
   "troubleStep2": {
     "message": "Bu videoda hiç altyazı var mı? Oynatıcıdaki CC düğmesini deneyin: orijinal yoksa çevrilecek bir şey de yoktur."
@@ -951,7 +951,7 @@
     "message": "Popüler bir video deneyin. Başka her şey çalışıyor ve yalnızca bu video çalışmıyorsa, sorun genellikle bu videonun altyazı izindedir."
   },
   "troubleDiagHint": {
-    "message": "Hâlâ takıldınız mı? Tanılama bilgilerini e-postanıza veya sorun bildiriminize yapıştırın — sürümü, motor durumunu ve geçerli sekmenin ne yaptığını içerir; bu da bir iki yazışma turunu kurtarır."
+    "message": "Hâlâ takıldınız mı? Tanılama bilgilerini e-postanıza veya sorun bildiriminize yapıştırın: sürümü, motor durumunu ve geçerli sekmenin ne yaptığını içerir; bu da bir iki yazışma turunu kurtarır."
   },
   "ttsPreview": {
     "message": "Önizle"
@@ -960,7 +960,7 @@
     "message": "Oynatılıyor…"
   },
   "ttsPreviewFail": {
-    "message": "Oynatılamadı — anahtarı kontrol edip Kaydet ve dene'yi deneyin"
+    "message": "Oynatılamadı: anahtarı kontrol edip Kaydet ve dene'yi deneyin"
   },
   "ttsFetchVoices": {
     "message": "Bu dilin tam listesini anahtarınızla getirin"
@@ -980,10 +980,10 @@
     "message": "Günlük seslere dön (dile uyarlar)"
   },
   "ttsVoicesNone": {
-    "message": "Bu sağlayıcının bu dil için ek sesi yok — yerleşik sesler hâlâ çalışır."
+    "message": "Bu sağlayıcının bu dil için ek sesi yok: yerleşik sesler hâlâ çalışır."
   },
   "ttsVoicesSuggested": {
-    "message": "$N$ ses alındı — bunlar yukarıdaki alanın altındaki önerilerdir.",
+    "message": "$N$ ses alındı: bunlar yukarıdaki alanın altındaki önerilerdir.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Tarayıcınızın kendi sesleri (ücretsiz)"
   },
   "ttsErrRefused": {
-    "message": "Sağlayıcı bu isteği reddetti — farklı bir ses deneyin."
+    "message": "Sağlayıcı bu isteği reddetti: farklı bir ses deneyin."
   },
   "ttsErrNoAudio": {
-    "message": "Ses gelmedi — tekrar deneyin veya farklı bir ses seçin."
+    "message": "Ses gelmedi: tekrar deneyin veya farklı bir ses seçin."
   },
   "popupVoiceMore": {
     "message": "Diğer sesler…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Özetlemek için önce altyazıları açın — özet altyazı parçasından oluşturulur."
+    "message": "Özetlemek için önce altyazıları açın: özet altyazı parçasından oluşturulur."
   },
   "sumNeedKey": {
     "message": "Özet için kendi hizmetiniz gerekir: anahtarını girdiğiniz bir sağlayıcı ya da bu bilgisayardaki yerel bir model. Ücretsiz motorlar yalnızca çevirir, özetlemez.",
@@ -1058,7 +1058,7 @@
     "message": "Yeniden özetle"
   },
   "sumFail": {
-    "message": "Özet başarısız oldu — daha sonra tekrar deneyin.",
+    "message": "Özet başarısız oldu: daha sonra tekrar deneyin.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Çeviri endpoint'i hız sınırına takıldı — yaklaşık $SECONDS$ s içinde devam edilecek.",
+    "message": "Çeviri endpoint'i hız sınırına takıldı: yaklaşık $SECONDS$ s içinde devam edilecek.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Temel URL de tam uç nokta da olur, örn. http://localhost:8880/v1 veya http://localhost:8880/v1/audio/speech (Kokoro veya openai-edge-tts gibi yerel konuşma sunucuları). Anahtar boş kalabilir; düz http yalnızca geri döngü adreslerinde çalışır."
   },
   "optTtsNeedUrl": {
-    "message": "Henüz uç nokta adresi yok — bir tane eklemeden bu sağlayıcı kullanılamaz."
+    "message": "Henüz uç nokta adresi yok: bir tane eklemeden bu sağlayıcı kullanılamaz."
   },
   "ttsSkipRefused": {
     "message": "sağlayıcı bu istekleri reddetti"
@@ -1127,13 +1127,13 @@
     "message": "sağlayıcıya ulaşılamadı"
   },
   "statusTrackRetry": {
-    "message": "Altyazı parçası gelmedi — otomatik olarak yeniden deneniyor. Aceleniz mi var? Hemen denemek için sayfayı yenileyin."
+    "message": "Altyazı parçası gelmedi: otomatik olarak yeniden deneniyor. Aceleniz mi var? Hemen denemek için sayfayı yenileyin."
   },
   "ttsCompleteLabel": {
     "message": "Her satırı bitirmeye çalış (yoğun yerlerde görüntü yavaşlar)"
   },
   "ttsCompleteHint": {
-    "message": "Yüksek hızlarda uzun satırların sonu çoğu zaman bir sonrakine kayar. Bu açıkken görüntü, satırın ihtiyaç duyduğu kadar yavaşlar — seçtiğiniz hızın dörtte birinin altına inmeden — ve boşluklarda hızı toparlar. Görüntü o kadar yavaşlarken videonun kendi sesi, ayarladığınız seviyenin de altına iner, sessizliğe kadar."
+    "message": "Yüksek hızlarda uzun satırların sonu çoğu zaman bir sonrakine kayar. Bu açıkken görüntü, satırın ihtiyaç duyduğu kadar yavaşlar (seçtiğiniz hızın dörtte birinin altına inmeden) ve boşluklarda hızı toparlar. Görüntü o kadar yavaşlarken videonun kendi sesi, ayarladığınız seviyenin de altına iner, sessizliğe kadar."
   },
   "ttsCompleteHintText": {
     "message": "Bu hızda epey satır yarıda kesiliyor. Bu açıkken görüntü gerektiği kadar yavaşlar, böylece daha fazla satır sonuna dek okunur."
@@ -1162,7 +1162,7 @@
     "message": "bu dil için ses yok"
   },
   "ttsNoVoiceForLang": {
-    "message": "Bu bilgisayarda $NAME$ okuyan bir ses yok. Aşağıdaki liste diğer dillerin sesleri — birini seçin, satır o dilin aksanıyla okunur.",
+    "message": "Bu bilgisayarda $NAME$ okuyan bir ses yok. Aşağıdaki liste diğer dillerin sesleri: birini seçin, satır o dilin aksanıyla okunur.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ şu anda konuşamıyor. Yukarıdaki satırdan başka birini seçin — tarayıcınızın kendi sesleri o listede.",
+    "message": "$NAME$ şu anda konuşamıyor. Yukarıdaki satırdan başka birini seçin: tarayıcınızın kendi sesleri o listede.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Adresin içinde bir anahtar var. Anahtarı adresten çıkarıp API anahtarı alanına yapıştırın — adres tarayıcı hesabınıza senkronize edilir, anahtar alanı edilmez."
+    "message": "Adresin içinde bir anahtar var. Anahtarı adresten çıkarıp API anahtarı alanına yapıştırın: adres tarayıcı hesabınıza senkronize edilir, anahtar alanı edilmez."
   },
   "backendStatusNoTrack": {
     "message": "Bu video için altyazı izi bulunamadı, gösterilecek bir şey yok.",
@@ -1322,5 +1322,14 @@
   "popupSummarize": {
     "message": "Bu videoyu özetle",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Subtwin'e destek ol"
+  },
+  "ftSupportLabel": {
+    "message": "Destek"
+  },
+  "supportBody": {
+    "message": "Subtwin ücretsizdir ve öyle kalacak, reklam ve hesap yok. Öğrenmene yardım ediyorsa küçük bir bağışla geliştirilmesine destek olabilirsin."
   }
 }
