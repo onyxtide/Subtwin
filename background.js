@@ -3642,14 +3642,21 @@ async function uiTableFor() {
 // for them; a tab, even one of our content scripts, never does.
 const PAGE_ONLY = new Set(["guessTargetLang", "byoTest", "byoModels", "ttsTest",
   "ttsModels", "ttsVoices", "catalogTag"]);
+// The extension's own pages are sender.url chrome-extension://<id>/...; the
+// settings page opens in a tab, so sender.tab alone does not tell a content
+// script (a web page's URL) from it.
+const OWN_PAGE = chrome.runtime.getURL("");
+function fromOwnPage(sender) {
+  return !!sender && typeof sender.url === "string" && sender.url.indexOf(OWN_PAGE) === 0;
+}
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg && PAGE_ONLY.has(msg.type) && sender && sender.tab) {
+  if (msg && PAGE_ONLY.has(msg.type) && !fromOwnPage(sender)) {
     sendResponse({ ok: false, code: "refused" });
     return false;
   }
   // A word voice named in the message (provider + voice) is a settings-page
-  // preview too; from a tab only the stored choice applies.
-  if (msg && msg.type === "ttsSpeak" && sender && sender.tab && msg.word && typeof msg.word === "object") {
+  // preview too; from a web page only the stored choice applies.
+  if (msg && msg.type === "ttsSpeak" && !fromOwnPage(sender) && msg.word && typeof msg.word === "object") {
     msg.word = {};
   }
   if (msg && msg.type === "uiTable") {
