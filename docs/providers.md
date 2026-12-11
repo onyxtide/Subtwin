@@ -34,15 +34,23 @@ characters unless noted). They change often: check the provider's own page.
 
 ## Spoken Captions (TTS)
 
-| Group | Provider | Default | Price | Free tier |
-|---|---|---|---|---|
-| Free | Your browser's own voices, Custom (OpenAI-compatible) | | free | yes |
-| Global | Gemini TTS | gemini-3.8-flash-lite-tts | $0.50 text + $6 audio per 1M tokens (2026), double from 2027 | yes |
-| Global | Google Cloud TTS | Chirp 3 HD | $30 | 1M chars/month |
-| Global | Azure Speech | Multilingual neural | about $15 | 500K chars/month |
-| Global | OpenAI TTS | gpt-4o-mini-tts | token billed; tts-1 $15 | no. Shuts down 2027-01-06 |
-| Global | ElevenLabs | Multilingual v2 | $40 to $80 | 10K chars/month |
-| China | Qwen-TTS | qwen3-tts-flash | | |
+Since 1.5 the extension shows no "free tier" labels on voice providers:
+vendors change those allowances often. Check the provider's pricing page.
+
+| Group | Provider | Default | Price |
+|---|---|---|---|
+| Free | Your browser's own voices, Custom (OpenAI-compatible) | | free |
+| Global | Gemini TTS | gemini-3.8-flash-lite-tts | $0.50 text + $6 audio per 1M tokens (2026), double from 2027 |
+| Global | Google Cloud TTS | Chirp 3 HD | $30 |
+| Global | Azure Speech | Multilingual neural, MAI-Voice 2.1 and 2.1 Flash (preview) | about $15 (neural) |
+| Global | OpenAI TTS | gpt-4o-mini-tts | token billed; tts-1 $15. Shuts down 2027-01-06 |
+| Global | ElevenLabs | Multilingual v2 | $40 to $80 |
+| Global | Speechify | simba-3.5 (48 languages) | see speechify.ai/text-to-speech-api |
+| Global | Fish Audio | s3-pro | see fish.audio |
+| Global | Soniox | tts-rt-v2 (60+ languages) | about $0.70 per hour of speech |
+| China | Qwen-TTS | qwen3-tts-flash | |
+
+MAI-Voice 2.1 (Microsoft, public preview) is reached through Azure Speech with the same key: pick a Harper or Grant MAI voice. It speaks 24 locales (Chinese, Spanish as es-MX, Korean, Russian, Hindi, Thai and more, but not Greek, Japanese or Arabic); for other languages the Multilingual default voice speaks. MAI-Transcribe is speech-to-text, so it is not a voice provider.
 
 Note: OpenAI retires tts-1, tts-1-hd and gpt-4o-mini-tts on 2027-01-06; its
 replacement is a Realtime model, which Subtwin does not speak yet.

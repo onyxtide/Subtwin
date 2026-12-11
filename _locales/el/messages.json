@@ -1646,5 +1646,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Λέξεις με hover"
+  },
+  "hoverIntro": {
+    "message": "Τι γίνεται όταν αφήνεις τον δείκτη πάνω σε μια λέξη στους υπότιτλους: προφορά, κάρτα και ήχος."
+  },
+  "hoverSecCard": {
+    "message": "Κάρτα λέξης και προφορά"
+  },
+  "hoverSecSpeak": {
+    "message": "Εκφώνηση της λέξης"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Να ακούγεται κάθε λέξη όταν περνάω από πάνω"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Κλείσ' το αν θέλεις μόνο να διαβάζεις: η κάρτα δείχνει πάλι προφορά και σημασία."
+  },
+  "hoverVoiceLabel": {
+    "message": "Φωνή για λέξεις"
+  },
+  "hoverSpeakOwn": {
+    "message": "Ξεχωριστή φωνή για λέξεις"
+  },
+  "hoverProvLabel": {
+    "message": "Πάροχος"
+  },
+  "hoverVoiceAuto": {
+    "message": "Αυτόματα για τη γλώσσα"
+  },
+  "hoverNeedKey": {
+    "message": "Βάλε πρώτα το κλειδί αυτού του παρόχου στη σελίδα Spoken Captions. Μέχρι τότε τη λέξη τη λέει η φωνή του browser."
+  },
+  "hoverTry": {
+    "message": "Άκου μια λέξη"
+  },
+  "hoverTryFail": {
+    "message": "Η φωνή αυτή δεν απάντησε, οπότε μίλησε η φωνή του browser."
+  },
+  "hoverThesaurusHint": {
+    "message": "Το Word Thesaurus λέει τις λέξεις του με την ίδια φωνή."
+  },
+  "ttsForWordsLabel": {
+    "message": "Χρήση αυτής της φωνής και για τις λέξεις με hover"
   }
 }

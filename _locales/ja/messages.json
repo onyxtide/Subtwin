@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "単語ホバー"
+  },
+  "hoverIntro": {
+    "message": "字幕の単語にポインターを置いたときの動作：読み、単語カード、音声。"
+  },
+  "hoverSecCard": {
+    "message": "単語カードと読み"
+  },
+  "hoverSecSpeak": {
+    "message": "単語を読み上げる"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "ポインターを置いた単語を読み上げる"
+  },
+  "hoverSpeakOnHint": {
+    "message": "読むだけならオフに。カードには読みと意味が表示されます。"
+  },
+  "hoverVoiceLabel": {
+    "message": "単語の声"
+  },
+  "hoverSpeakOwn": {
+    "message": "単語専用の声"
+  },
+  "hoverProvLabel": {
+    "message": "プロバイダー"
+  },
+  "hoverVoiceAuto": {
+    "message": "言語に合わせて自動"
+  },
+  "hoverNeedKey": {
+    "message": "先に Spoken Captions のページでこのプロバイダーのキーを追加してください。それまではブラウザの声が読みます。"
+  },
+  "hoverTry": {
+    "message": "単語を聞く"
+  },
+  "hoverTryFail": {
+    "message": "その声が応答しなかったので、ブラウザの声で読みました。"
+  },
+  "hoverThesaurusHint": {
+    "message": "Word Thesaurus もこの声で単語を読みます。"
+  },
+  "ttsForWordsLabel": {
+    "message": "単語ホバーにもこの声を使う"
   }
 }

@@ -1689,5 +1689,65 @@
       }
     },
     "description": "Notice on the player: the saved language pair was switched automatically"
+  },
+  "optNavHover": {
+    "message": "Word Hovering",
+    "description": "Settings nav: the Word Hovering section"
+  },
+  "hoverIntro": {
+    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound.",
+    "description": "Header line of the Word Hovering section"
+  },
+  "hoverSecCard": {
+    "message": "Word card and reading",
+    "description": "Group title"
+  },
+  "hoverSecSpeak": {
+    "message": "Say the word aloud",
+    "description": "Group title"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Say each word when I hover over it",
+    "description": "Checkbox"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Turn it off if you only want to read: the card still shows the reading and meaning.",
+    "description": "Hint"
+  },
+  "hoverVoiceLabel": {
+    "message": "Voice for words",
+    "description": "Select label"
+  },
+  "hoverSpeakOwn": {
+    "message": "A voice just for words",
+    "description": "Option: a separate provider and voice for words"
+  },
+  "hoverProvLabel": {
+    "message": "Provider",
+    "description": "Select label"
+  },
+  "hoverVoiceAuto": {
+    "message": "Automatic for the language",
+    "description": "Voice option"
+  },
+  "hoverNeedKey": {
+    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word.",
+    "description": "Warning"
+  },
+  "hoverTry": {
+    "message": "Hear a word",
+    "description": "Button"
+  },
+  "hoverTryFail": {
+    "message": "That voice did not answer, so the browser voice spoke instead.",
+    "description": "Status"
+  },
+  "hoverThesaurusHint": {
+    "message": "The Word Thesaurus says its words with this same voice.",
+    "description": "Hint"
+  },
+  "ttsForWordsLabel": {
+    "message": "Use this voice for word hovering too",
+    "description": "Spoken Captions checkbox"
   }
 }

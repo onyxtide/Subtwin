@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Palavras ao passar"
+  },
+  "hoverIntro": {
+    "message": "O que acontece quando você deixa o ponteiro sobre uma palavra da legenda: leitura, cartão e som."
+  },
+  "hoverSecCard": {
+    "message": "Cartão e leitura"
+  },
+  "hoverSecSpeak": {
+    "message": "Falar a palavra"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Falar cada palavra ao passar o ponteiro"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Desligue se quiser só ler: o cartão continua mostrando a leitura e o significado."
+  },
+  "hoverVoiceLabel": {
+    "message": "Voz para palavras"
+  },
+  "hoverSpeakOwn": {
+    "message": "Uma voz só para palavras"
+  },
+  "hoverProvLabel": {
+    "message": "Provedor"
+  },
+  "hoverVoiceAuto": {
+    "message": "Automática para o idioma"
+  },
+  "hoverNeedKey": {
+    "message": "Adicione primeiro a chave deste provedor na página Spoken Captions. Até lá, a voz do navegador fala a palavra."
+  },
+  "hoverTry": {
+    "message": "Ouvir uma palavra"
+  },
+  "hoverTryFail": {
+    "message": "Essa voz não respondeu, então a voz do navegador falou."
+  },
+  "hoverThesaurusHint": {
+    "message": "O Word Thesaurus fala as palavras com esta mesma voz."
+  },
+  "ttsForWordsLabel": {
+    "message": "Usar esta voz também para as palavras ao passar"
   }
 }

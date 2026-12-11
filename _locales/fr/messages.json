@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Mots au survol"
+  },
+  "hoverIntro": {
+    "message": "Ce qui se passe quand le pointeur reste sur un mot des sous-titres : sa lecture, sa fiche et son son."
+  },
+  "hoverSecCard": {
+    "message": "Fiche et lecture"
+  },
+  "hoverSecSpeak": {
+    "message": "Prononcer le mot"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Prononcer chaque mot au survol"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Désactivez-le pour seulement lire : la fiche montre toujours la lecture et le sens."
+  },
+  "hoverVoiceLabel": {
+    "message": "Voix des mots"
+  },
+  "hoverSpeakOwn": {
+    "message": "Une voix rien que pour les mots"
+  },
+  "hoverProvLabel": {
+    "message": "Fournisseur"
+  },
+  "hoverVoiceAuto": {
+    "message": "Automatique selon la langue"
+  },
+  "hoverNeedKey": {
+    "message": "Ajoutez d'abord la clé de ce fournisseur dans la page Spoken Captions. D'ici là, la voix du navigateur prononce le mot."
+  },
+  "hoverTry": {
+    "message": "Écouter un mot"
+  },
+  "hoverTryFail": {
+    "message": "Cette voix n'a pas répondu, la voix du navigateur a parlé à sa place."
+  },
+  "hoverThesaurusHint": {
+    "message": "Le Word Thesaurus prononce ses mots avec cette même voix."
+  },
+  "ttsForWordsLabel": {
+    "message": "Utiliser aussi cette voix pour les mots au survol"
   }
 }

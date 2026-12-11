@@ -56,14 +56,21 @@ const cfg = {
   // the translation pane's custom entry, and two editable endpoints sharing
   // one key overwrite each other (the D105 scar).
   ttsBaseUrl: "",
-  ttsModelBy: {}         // per-provider speech-model override (settings page)
+  ttsModelBy: {},        // per-provider speech-model override (settings page)
+  // Word Hovering: which voice says a single word. "browser" = this machine's
+  // voices, "voice" = the Spoken Captions voice, "own" = its own provider and
+  // voice below (the key is the one saved for that provider), "off" = silent.
+  hoverSpeak: "browser",
+  hoverTtsProvider: "",
+  hoverTtsVoice: ""
 };
 
 const cfgReady = new Promise((resolve) => {
   chrome.storage.sync.get(
     { engine: "auto", backend: "tlang", byoProvider: "", byoModel: "", byoBaseUrl: "",
       ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", ttsBaseUrl: "",
-      ttsModelBy: {}, byoSiteBy: {} },
+      ttsModelBy: {}, byoSiteBy: {},
+      hoverSpeak: "browser", hoverTtsProvider: "", hoverTtsVoice: "" },
     (got) => {
       got = got || {};
       // Same read-side migration as content.js: a stored "gtx" backend was a
@@ -80,6 +87,9 @@ const cfgReady = new Promise((resolve) => {
       cfg.ttsVoice = String(got.ttsVoice || "");
       cfg.ttsRegion = String(got.ttsRegion || "");
       cfg.ttsBaseUrl = String(got.ttsBaseUrl || "");
+      cfg.hoverSpeak = String(got.hoverSpeak || "browser");
+      cfg.hoverTtsProvider = String(got.hoverTtsProvider || "");
+      cfg.hoverTtsVoice = String(got.hoverTtsVoice || "");
       cfg.ttsModelBy = (got.ttsModelBy && typeof got.ttsModelBy === "object")
         ? got.ttsModelBy : {};
       // Which of a provider's two platforms this reader signed up on. It was
@@ -144,7 +154,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
   // Read-aloud settings ride the same listener but must NOT flush the
   // translation lane: a voice change has nothing to do with queued subtitles.
-  for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl"]) {
+  for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl",
+    "hoverSpeak", "hoverTtsProvider", "hoverTtsVoice"]) {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
     cfg[k] = typeof v === "string" ? v : cfg[k];
@@ -1759,7 +1770,7 @@ function googleVoiceName(t, lang) {
 // The override only picks WHICH provider; the key, host permission and voice
 // checks below are unchanged, so naming a provider you have not configured
 // gets the real "no key" answer instead of a spurious success.
-async function resolveTts(lang, askedProvider) {
+async function resolveTts(lang, askedProvider, askedVoice) {
   const p = PROVIDERS.tts.get(askedProvider || cfg.ttsProvider);
   if (!p) throw tag(new Error("no tts provider selected"), { noKey: true, code: "noProvider" });
   // The browser's own voices need no key and no host: there is no endpoint of
@@ -1807,7 +1818,7 @@ async function resolveTts(lang, askedProvider) {
   // a voice we stopped listing, so the provider's own default wins. The
   // pickers show that same default, which keeps the UI honest about what is
   // actually being spoken.
-  const stored = (cfg.ttsVoice || "").trim();
+  const stored = (askedVoice != null ? String(askedVoice) : (cfg.ttsVoice || "")).trim();
   // "Belongs to this provider" is the built-in family PLUS anything the user
   // fetched for a language on the settings page: otherwise the voice they
   // just picked there would be bounced back to the default by the engine, and
@@ -2118,6 +2129,11 @@ async function ttsSynthesize(text, t, targetLang) {
   const kind = t.provider.kind;
   let req;
   if (kind === "azure-speech") {
+    // MAI-Voice personas get the reader's locale; a language MAI does not
+    // speak falls back to the Multilingual default rather than staying silent.
+    const mai = PROVIDERS.tts.maiVoiceFor(t.voice, targetLang);
+    const voiceName = mai ? (mai.name || t.provider.defaultVoice) : t.voice;
+    const docLang = mai && mai.locale ? mai.locale : "en-US";
     req = {
       url: "https://" + t.region + "." + t.hostSuffix + "/cognitiveservices/v1",
       init: {
@@ -2129,7 +2145,7 @@ async function ttsSynthesize(text, t, targetLang) {
         },
         // xml:lang names the DOCUMENT language; the Multilingual voice family
         // detects and follows the language of the text itself.
-        body: "<speak version='1.0' xml:lang='en-US'><voice name='" + t.voice + "'>" +
+        body: "<speak version='1.0' xml:lang='" + docLang + "'><voice name='" + voiceName + "'>" +
           escapeXml(text) + "</voice></speak>"
       }
     };
@@ -2169,6 +2185,38 @@ async function ttsSynthesize(text, t, targetLang) {
         headers: { "xi-api-key": t.key, "Content-Type": "application/json" },
         body: JSON.stringify({ text: text, model_id: t.model || "eleven_multilingual_v2" })
       }
+    };
+  } else if (kind === "fish-audio") {
+    // Fish Audio: the model rides in a header, the voice is a library model
+    // id (reference_id). No id means Fish's own default voice. Raw mp3 back.
+    const headers = { "Authorization": "Bearer " + t.key, "Content-Type": "application/json",
+      "model": /^[a-z0-9.\-]+$/.test(t.model || "") ? t.model : t.provider.defaultModel };
+    const body = { text: text, format: "mp3" };
+    if (t.voice) body.reference_id = t.voice;
+    req = { url: t.provider.baseUrl + "/v1/tts", init: { method: "POST", headers, body: JSON.stringify(body) } };
+  } else if (kind === "speechify") {
+    // Speechify answers JSON with base64 audio_data (read below). simba-3.5
+    // speaks 48 languages under one voice, routed by `language`.
+    const loc = PROVIDERS.tts.localeFor.azure[targetLang || ""] || "";
+    const body = { input: text, voice_id: t.voice, model: t.model || t.provider.defaultModel,
+      audio_format: "mp3" };
+    if (loc) body.language = loc;
+    req = {
+      url: t.provider.baseUrl + "/v1/audio/speech",
+      init: { method: "POST",
+        headers: { "Authorization": "Bearer " + t.key, "Content-Type": "application/json" },
+        body: JSON.stringify(body) }
+    };
+  } else if (kind === "soniox") {
+    // Soniox: every voice speaks every one of its 60+ languages, but the
+    // language of the text is required. Raw mp3 back.
+    const lang = String(targetLang || "en").split("-")[0].toLowerCase();
+    req = {
+      url: t.provider.baseUrl + "/tts",
+      init: { method: "POST",
+        headers: { "Authorization": "Bearer " + t.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text, model: t.model || t.provider.defaultModel,
+          language: lang, voice: t.voice || t.provider.defaultVoice, audio_format: "mp3" }) }
     };
   } else if (kind === "gemini-tts") {
     // Gemini's Interactions API. The model detects the language from the
@@ -2273,6 +2321,13 @@ async function ttsSynthesize(text, t, targetLang) {
     return b64FromBuf(wavFromPcm(await qwenPcmFromSse(res), 24000).buffer);
   }
   if (kind === "gemini-tts") return geminiTtsAudio(res);
+  if (kind === "speechify") {
+    let data;
+    try { data = await res.json(); } catch (_e) { data = null; }
+    const b64 = data && typeof data.audio_data === "string" ? data.audio_data : "";
+    if (!b64) throw tag(new Error("tts empty audio"), { code: "noAudio" });
+    return b64;
+  }
   const buf = await res.arrayBuffer();
   if (!buf || buf.byteLength === 0) {
     throw tag(new Error("tts empty audio"), { code: "noAudio" });
@@ -2395,10 +2450,23 @@ function b64FromBuf(buf) {
   return btoa(bin);
 }
 
-async function ttsSpeak(text, targetLang, urgent) {
+// Which provider and voice say a single word (Word Hovering and the Word
+// Thesaurus): the Spoken Captions voice, or the word voice of its own.
+function wordVoiceChoice(asked) {
+  const a = asked || {};
+  if (a.provider) return { provider: String(a.provider), voice: String(a.voice || "") };
+  if (cfg.hoverSpeak === "own" && PROVIDERS.tts.get(cfg.hoverTtsProvider)) {
+    return { provider: cfg.hoverTtsProvider, voice: cfg.hoverTtsVoice };
+  }
+  return null;
+}
+
+async function ttsSpeak(text, targetLang, urgent, word) {
   const line = String(text || "").trim();
   if (!line) throw tag(new Error("tts empty input"), { code: "badRequest" });
-  const t = await resolveTts(targetLang);
+  const wv = word ? wordVoiceChoice(word) : null;
+  const t = wv ? await resolveTts(targetLang, wv.provider, wv.voice)
+               : await resolveTts(targetLang);
   // Local speech never becomes bytes: a service worker has no
   // speechSynthesis, and there would be nothing to cache anyway. The reply
   // says "say this yourself" and the page that has a speaker does it.
@@ -2668,6 +2736,9 @@ async function ttsVoices(asked) {
     return { voices: [...seen], names: names, listable: true,
       forKey: await keyFingerprint(t.key), forBase: ttsCatalogBase(t) };
   }
+  if (p.kind === "speechify" || p.kind === "fish-audio" || p.kind === "soniox") {
+    return ttsVoicesSimple(p, t, targetLang);
+  }
   // azure-speech
   try {
     res = await fetch("https://" + t.region + "." + t.hostSuffix +
@@ -2687,6 +2758,53 @@ async function ttsVoices(asked) {
     .filter((v) => !want || String(v.Locale || "").toLowerCase() === want.toLowerCase())
     .map((v) => v.ShortName);
   return { voices: names, listable: true,
+    forKey: await keyFingerprint(t.key), forBase: ttsCatalogBase(t) };
+}
+
+// Voice lists for the providers added in 1.5 (Speechify, Fish Audio,
+// Soniox): one page of the voices that can read the language being read,
+// with their display names.
+async function ttsVoicesSimple(p, t, targetLang) {
+  const base = String(targetLang || "").split("-")[0].toLowerCase();
+  let url;
+  if (p.kind === "speechify") url = p.baseUrl + "/v1/voices?limit=200";
+  else if (p.kind === "fish-audio") {
+    url = p.baseUrl + "/model?page_size=100" + (base ? "&language=" + encodeURIComponent(base) : "");
+  } else url = "https://api.soniox.com/v1/tts-models";
+  let res;
+  try {
+    res = await fetch(url, { headers: { Authorization: "Bearer " + t.key },
+      signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
+  } catch (_e) {
+    throw tag(new Error("voices fetch failed"), { netfail: true, code: "netfail" });
+  }
+  await ttsThrowForStatus(res);
+  const data = await res.json().catch(() => null);
+  const ids = [];
+  const names = {};
+  const add = (id, name) => {
+    id = String(id || "");
+    if (!id || ids.includes(id)) return;
+    ids.push(id);
+    if (name) names[id] = String(name);
+  };
+  if (p.kind === "speechify") {
+    for (const v of (data && data.voices) || []) {
+      if (!v || !v.id) continue;
+      const langs = [String(v.locale || "")].concat(((v.models || []).flatMap((m) =>
+        (m.languages || []).map((l) => String(l.locale || "")))));
+      if (base && !langs.some((l) => l.split("-")[0].toLowerCase() === base)) continue;
+      add(v.id, v.display_name);
+    }
+  } else if (p.kind === "fish-audio") {
+    for (const v of (data && data.items) || []) if (v && v._id) add(v._id, v.title);
+  } else {
+    const want = t.model || p.defaultModel;
+    const models = (data && data.models) || [];
+    const m = models.find((x) => x && x.id === want) || models[0];
+    for (const v of (m && m.voices) || []) if (v && v.id) add(v.id, v.id);
+  }
+  return { voices: ids, names: names, listable: true,
     forKey: await keyFingerprint(t.key), forBase: ttsCatalogBase(t) };
 }
 
@@ -3202,7 +3320,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg && msg.type === "ttsSpeak") {
     cfgReady
-      .then(() => ttsSpeak(msg.text, msg.targetLang, msg.urgent))
+      .then(() => ttsSpeak(msg.text, msg.targetLang, msg.urgent,
+        msg.word ? (typeof msg.word === "object" ? msg.word : {}) : null))
       .then((r) => sendResponse({ ok: true, b64: r.b64, mime: r.mime, cached: r.cached,
         local: r.local, voice: r.voice, lang: r.lang }))
       .catch((err) => sendResponse({

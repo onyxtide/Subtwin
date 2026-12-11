@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "단어 호버"
+  },
+  "hoverIntro": {
+    "message": "자막의 단어에 포인터를 올렸을 때: 읽기, 단어 카드, 소리."
+  },
+  "hoverSecCard": {
+    "message": "단어 카드와 읽기"
+  },
+  "hoverSecSpeak": {
+    "message": "단어 읽어 주기"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "포인터를 올린 단어를 읽어 주기"
+  },
+  "hoverSpeakOnHint": {
+    "message": "읽기만 하려면 끄세요. 카드에는 읽기와 뜻이 계속 표시됩니다."
+  },
+  "hoverVoiceLabel": {
+    "message": "단어 음성"
+  },
+  "hoverSpeakOwn": {
+    "message": "단어 전용 음성"
+  },
+  "hoverProvLabel": {
+    "message": "제공업체"
+  },
+  "hoverVoiceAuto": {
+    "message": "언어에 맞춰 자동"
+  },
+  "hoverNeedKey": {
+    "message": "먼저 Spoken Captions 페이지에서 이 제공업체의 키를 추가하세요. 그 전까지는 브라우저 음성이 읽습니다."
+  },
+  "hoverTry": {
+    "message": "단어 들어 보기"
+  },
+  "hoverTryFail": {
+    "message": "그 음성이 응답하지 않아 브라우저 음성이 읽었습니다."
+  },
+  "hoverThesaurusHint": {
+    "message": "Word Thesaurus도 이 음성으로 단어를 읽습니다."
+  },
+  "ttsForWordsLabel": {
+    "message": "단어 호버에도 이 음성 사용"
   }
 }
