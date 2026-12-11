@@ -15,7 +15,7 @@ const DEFAULTS = {
   targetLang: "zh-CN",         // the reader's own language
   learnLang: "",               // the language being learned ("" = none set)
   ttsRead: "learn",            // read aloud the "learn" line or the "native" one
-  hoverSpeak: "browser",       // say a hovered word: "off" | "browser" | "voice"
+  hoverSpeak: "browser",       // say a hovered word: "off" | "browser" | "voice" | "own"
   langPairs: [],               // saved [{learn, native}] pairs, switched in one click
   pairAuto: true,              // a video in a pair's learning language picks that pair
   wordAi: false,               // word readings and cards from the reader's AI model
@@ -368,7 +368,7 @@ function paintLearn() {
   const row = $("ttsReadRow");
   if (row) row.hidden = !state.learnLang;
   const hs = $("hoverSpeak");
-  if (hs) hs.value = ["off", "browser", "voice"].includes(state.hoverSpeak) ? state.hoverSpeak : "browser";
+  if (hs) hs.value = ["off", "browser", "voice", "own"].includes(state.hoverSpeak) ? state.hoverSpeak : "browser";
   const hsRow = $("hoverSpeakRow");
   if (hsRow) hsRow.hidden = !state.learnLang;
   paintPairs();
@@ -2559,7 +2559,10 @@ function wire() {
     setKey("ttsRead", e.target.value);
     paintTtsCard();
   });
-  $("hoverSpeak").addEventListener("change", (e) => setKey("hoverSpeak", e.target.value));
+  $("hoverSpeak").addEventListener("change", (e) => {
+    setKey("hoverSpeak", e.target.value);
+    if (e.target.value !== "off") setKey("hoverSpeakMode", e.target.value);
+  });
   guardArrows($("hoverSpeak"));
 
   $("subFileOpen").addEventListener("click", async () => {

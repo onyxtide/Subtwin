@@ -1467,5 +1467,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Word Hovering"
+  },
+  "hoverIntro": {
+    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+  },
+  "hoverSecCard": {
+    "message": "Word card and reading"
+  },
+  "hoverSecSpeak": {
+    "message": "Say the word aloud"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Say each word when I hover over it"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+  },
+  "hoverVoiceLabel": {
+    "message": "Voice for words"
+  },
+  "hoverSpeakOwn": {
+    "message": "A voice just for words"
+  },
+  "hoverProvLabel": {
+    "message": "Provider"
+  },
+  "hoverVoiceAuto": {
+    "message": "Automatic for the language"
+  },
+  "hoverNeedKey": {
+    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+  },
+  "hoverTry": {
+    "message": "Hear a word"
+  },
+  "hoverTryFail": {
+    "message": "That voice did not answer, so the browser voice spoke instead."
+  },
+  "hoverThesaurusHint": {
+    "message": "The Word Thesaurus says its words with this same voice."
+  },
+  "ttsForWordsLabel": {
+    "message": "Use this voice for word hovering too"
   }
 }

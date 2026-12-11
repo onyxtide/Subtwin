@@ -1637,5 +1637,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "悬停查词"
+  },
+  "hoverIntro": {
+    "message": "鼠标停在字幕里的词上时：读音、词卡和发音。"
+  },
+  "hoverSecCard": {
+    "message": "词卡和读音"
+  },
+  "hoverSecSpeak": {
+    "message": "朗读这个词"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "鼠标停在词上时读出来"
+  },
+  "hoverSpeakOnHint": {
+    "message": "只想看不想听就关掉：词卡照样显示读音和意思。"
+  },
+  "hoverVoiceLabel": {
+    "message": "读词的声音"
+  },
+  "hoverSpeakOwn": {
+    "message": "单独给词用的声音"
+  },
+  "hoverProvLabel": {
+    "message": "服务商"
+  },
+  "hoverVoiceAuto": {
+    "message": "按语言自动选择"
+  },
+  "hoverNeedKey": {
+    "message": "请先在 Spoken Captions 页面填好这个服务商的 Key。在那之前由浏览器的声音来读。"
+  },
+  "hoverTry": {
+    "message": "试听一个词"
+  },
+  "hoverTryFail": {
+    "message": "这个声音没有响应，改由浏览器的声音读了。"
+  },
+  "hoverThesaurusHint": {
+    "message": "Word Thesaurus 也用这个声音读词。"
+  },
+  "ttsForWordsLabel": {
+    "message": "悬停查词也用这个声音"
   }
 }

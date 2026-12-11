@@ -1636,5 +1636,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "懸停查詞"
+  },
+  "hoverIntro": {
+    "message": "滑鼠停在字幕裡的詞上時：讀音、詞卡和發音。"
+  },
+  "hoverSecCard": {
+    "message": "詞卡和讀音"
+  },
+  "hoverSecSpeak": {
+    "message": "朗讀這個詞"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "滑鼠停在詞上時讀出來"
+  },
+  "hoverSpeakOnHint": {
+    "message": "只想看不想聽就關掉：詞卡照樣顯示讀音和意思。"
+  },
+  "hoverVoiceLabel": {
+    "message": "讀詞的聲音"
+  },
+  "hoverSpeakOwn": {
+    "message": "單獨給詞用的聲音"
+  },
+  "hoverProvLabel": {
+    "message": "服務商"
+  },
+  "hoverVoiceAuto": {
+    "message": "按語言自動選擇"
+  },
+  "hoverNeedKey": {
+    "message": "請先在 Spoken Captions 頁面填好這個服務商的 Key。在那之前由瀏覽器的聲音來讀。"
+  },
+  "hoverTry": {
+    "message": "試聽一個詞"
+  },
+  "hoverTryFail": {
+    "message": "這個聲音沒有回應，改由瀏覽器的聲音讀了。"
+  },
+  "hoverThesaurusHint": {
+    "message": "Word Thesaurus 也用這個聲音讀詞。"
+  },
+  "ttsForWordsLabel": {
+    "message": "懸停查詞也用這個聲音"
   }
 }

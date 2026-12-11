@@ -541,6 +541,9 @@
   // exactly what an opaque id looks like when the row beside it says Achernar.
   const ELEVEN_NAMES = {
     "21m00Tcm4TlvDq8ikWAM": ["Rachel", "f"],
+    // Fish Audio's two documented example voices.
+    "ca3007f96ae7499ab87d27ea3599956a": ["E-Girl", "f"],
+    "9a9cf47702da476aa4629e2506d4a857": ["Energetic Male", "m"],
     "AZnzlk1XvdvUeBnXmlld": ["Domi", "f"],
     "EXAVITQu4vr4xnSDxMaL": ["Bella", "f"],
     "ErXwobaYiN019PkySvjV": ["Antoni", "m"],
@@ -700,6 +703,9 @@
     // ElevenLabs ids are opaque 20-character tokens; anything else did not come
     // from its list and must not be pasted into a URL path.
     if (p.kind === "elevenlabs") return /^[A-Za-z0-9]{16,32}$/.test(voice);
+    // These three carry the voice in a JSON field, never a URL.
+    if (p.kind === "fish-audio") return /^[a-f0-9]{24,40}$/.test(voice);
+    if (p.kind === "speechify" || p.kind === "soniox") return /^[A-Za-z0-9_\-]{2,64}$/.test(voice);
     return false;
   }
 
@@ -878,7 +884,7 @@
       // a free tier, and one voice that speaks every language it reads
       // (the language is detected from the text). Interactions API; the worker
       // also understands the older generateContent answer (raw 24 kHz PCM).
-      id: "gemini-tts", freeTier: true, name: "Gemini TTS", short: "Gemini", kind: "gemini-tts",
+      id: "gemini-tts", name: "Gemini TTS", short: "Gemini", kind: "gemini-tts",
       baseUrl: "https://generativelanguage.googleapis.com/v1beta",
       origin: "https://generativelanguage.googleapis.com",
       // Flash-Lite TTS: the cheapest, free tier, 100+ languages (2026-12).
@@ -919,7 +925,7 @@
       tint: "#10A37F", initials: "AI"
     },
     {
-      id: "google-tts", freeTier: true, name: "Google Cloud TTS", short: "Google", kind: "google-tts",
+      id: "google-tts", name: "Google Cloud TTS", short: "Google", kind: "google-tts",
       baseUrl: "https://texttospeech.googleapis.com",
       origin: "https://texttospeech.googleapis.com",
       defaultModel: "",
@@ -1050,7 +1056,7 @@
       tint: "#000000", initials: "11"
     },
     {
-      id: "azure-speech", freeTier: true, name: "Azure Speech", short: "Azure", kind: "azure-speech",
+      id: "azure-speech", name: "Azure Speech", short: "Azure", kind: "azure-speech",
       // The real endpoint is region-scoped: https://<region>.tts.speech…;
       // the region comes from settings (needsRegion below), baseUrl is unused.
       baseUrl: "",
@@ -1093,6 +1099,62 @@
       tint: "#0078D4", initials: "Az"
     },
     {
+      // Speechify (added in 1.5). simba-3.5 speaks 48 languages under one
+      // voice id; the language rides in the request. Answers base64 JSON.
+      id: "speechify", name: "Speechify", short: "Speechify", kind: "speechify",
+      baseUrl: "https://api.speechify.ai",
+      origin: "https://api.speechify.ai",
+      defaultModel: "simba-3.5",
+      models: ["simba-3.5", "simba-3.2", "simba-3.0"],
+      // The voices Speechify's own quickstart names; "Fetch voices" lists the
+      // whole catalogue for the language being read.
+      voices: ["geffen_32", "george", "henry", "carly", "sabrina"],
+      defaultVoice: "geffen_32",
+      listVoices: true,
+      keyHint: "",
+      keyUrl: "https://platform.speechify.ai/api-keys",
+      pricingUrl: "https://speechify.ai/text-to-speech-api",
+      tint: "#2F43FA", initials: "Sp"
+    },
+    {
+      // Fish Audio (added in 1.5): a large community voice library. The voice
+      // is a library model id (reference_id).
+      id: "fish-audio", name: "Fish Audio", short: "Fish Audio", kind: "fish-audio",
+      baseUrl: "https://api.fish.audio",
+      origin: "https://api.fish.audio",
+      defaultModel: "s3-pro",
+      models: ["s3-pro", "s2.1-pro", "s2-pro", "s1"],
+      // Fish's two documented example voices; "Fetch voices" lists the
+      // library's voices for the language being read.
+      voices: ["9a9cf47702da476aa4629e2506d4a857", "ca3007f96ae7499ab87d27ea3599956a"],
+      defaultVoice: "9a9cf47702da476aa4629e2506d4a857",
+      listVoices: true,
+      keyHint: "",
+      keyUrl: "https://fish.audio/app/api-keys/",
+      pricingUrl: "https://fish.audio/plan/",
+      tint: "#111827", initials: "Fi"
+    },
+    {
+      // Soniox (added in 1.5): known for speech recognition, now also speech
+      // synthesis. Every voice speaks every one of its 60+ languages.
+      id: "soniox", name: "Soniox", short: "Soniox", kind: "soniox",
+      baseUrl: "https://tts-rt.soniox.com",
+      origin: "https://tts-rt.soniox.com",
+      altOrigins: ["https://api.soniox.com"],
+      defaultModel: "tts-rt-v2",
+      models: ["tts-rt-v2"],
+      voices: ["Maya", "Daniel", "Noah", "Nina", "Emma", "Jack", "Adrian", "Claire",
+               "Grace", "Owen", "Mina", "Kenji", "Rafael", "Mateo", "Lucia", "Sofia",
+               "Oliver", "Arthur", "Isla", "Victoria", "Cooper", "Mason", "Ruby",
+               "Elise", "Arjun", "Rohan", "Priya", "Meera"],
+      defaultVoice: "Maya",
+      listVoices: true,
+      keyHint: "",
+      keyUrl: "https://console.soniox.com",
+      pricingUrl: "https://soniox.com/pricing",
+      tint: "#0E7C66", initials: "So"
+    },
+    {
       // The read-aloud twin of the translation pane's "custom": a local TTS
       // server speaking the OpenAI shape (Piper wrappers, Kokoro-FastAPI,
       // openai-edge-tts all ship /v1/audio/speech). Same rules as its sibling:
@@ -1126,7 +1188,8 @@
   ];
   const TTS_TIERS = {
     free: ["local-speech", "custom-speech"],
-    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "elevenlabs"],
+    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "elevenlabs",
+             "speechify", "fish-audio", "soniox"],
     china: ["qwen-tts"]
   };
   const TTS_ORDER = [].concat(TTS_TIERS.free, TTS_TIERS.global, TTS_TIERS.china);
