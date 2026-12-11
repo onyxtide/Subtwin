@@ -13,9 +13,23 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 </div>
 
 > [!NOTE]
-> Subtwin is in early development (version 1.5.0) and is not on the Chrome Web Store yet. It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
+> Subtwin is in early development (version 1.6.0) and is not on the Chrome Web Store yet. It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
 
-## 🆕 New in 1.5
+## 🆕 New in 1.6
+
+| | |
+|---|---|
+| 🗂️ **Word cards in the Thesaurus** | Every word you mark or star keeps its full card: reading, meaning, characters with their parts, roots and an example. Click a word in the Thesaurus to open it. Glosses come in your own language. |
+| 🌱 **Roots for every language** | Etymology from Wiktionary (Greek words show their Ancient Greek roots, Russian its Old East Slavic ones, and so on), kanji readings and meanings from KANJIDIC2, and real example sentences from Tatoeba. Japanese cards show the word's hiragana, katakana and kanji parts. Chinese cards add each character's origin (oracle-bone and Shuowen forms, how it was put together, its traditional form) and the word's HSK 3.0 level. |
+| 🃏 **Anki gets the whole card** | The back of each Anki note is the full word card, not just the meaning. Export follows the list and the language you picked, and a language filter becomes its own Anki sub-deck. |
+| 🛟 **Safer removal** | The × asks first, then the word stays greyed out for 5 seconds with an undo arrow. Select several words, or a whole language, and remove them in one go with the same undo. |
+| 🌍 **Languages from your pairs** | The Thesaurus language list shows the languages of your saved pairs, even before they have words, with a count for each. |
+| ⚠️ **Honest warnings** | Subtitles in a third language (say Spanish on a Chinese show while you read Greek) now get a notice: each line is translated twice, with a one-click switch to show the subtitles as they are. Lines still on their way pulse softly, and if translations keep arriving late, a notice says why. |
+| ⚡ **Faster third-language lines** | Your own-language line is now fetched a dozen lines at a time in one request, so both lines arrive together instead of one lagging behind. |
+| 🧭 **Tidier settings** | The sidebar now follows the order you set things up: Getting started, Translation languages, Translation service, Spoken Captions, Word Hovering, Word Thesaurus, Subtitle fonts, About. |
+
+<details>
+<summary>New in 1.5</summary>
 
 | | |
 |---|---|
@@ -30,16 +44,18 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
   <img src="docs/screenshot-word-hovering.png" width="720" alt="The Word Hovering settings page: reading over words, word card and a voice just for words">
 </p>
 
+</details>
+
 ## ✨ What it does
 
 **Two lines, one layer.** The language you are learning sits on top, your own language below. The site's own subtitles are hidden so nothing overlaps, and lines change with whole sentences rather than word by word.
 
 **For learners**
-- **Learning language + My language.** Pick the language you study and the language you read. If a show only has subtitles in a third language (say English while you learn Chinese), Subtwin translates that line into both, so you still see Chinese on top and your language below.
+- **Learning language + My language.** Pick the language you study and the language you read. If a show only has subtitles in a third language (say English while you learn Chinese), Subtwin translates that line into both, so you still see Chinese on top and your language below. It tells you when that happens, since every line is then translated twice.
 - **Readings only where you need them.** Lines show a reading over the words you don't know yet: pinyin for Chinese, romaji for Japanese, romanization for Korean, and Latin letters for Russian, Greek, Hindi, Arabic, Hebrew, Thai and many more. Click a word to mark it as known and its reading goes away.
 - **Word card on hover.** Hover a word to see its reading, a translation into your language and dictionary senses. Chinese words also get measure words and each character with its components and a memory hint.
 - **Hear the word.** Each word can be said aloud on hover, with its own voice, or stay silent. Settings live in the Word Hovering tab.
-- **Word Thesaurus.** Your *Known* and *To study* words in one place, with readings and meanings, to edit, listen to and export to CSV or Anki.
+- **Word Thesaurus.** Your *Known* and *To study* words in one place, each with its saved word card (reading, meaning, characters and their parts, roots, an example), to edit, listen to and export to CSV or Anki with the whole card on the back.
 - **Language pairs.** Save the pairs you study (say Chinese → Greek and Spanish → Greek) and switch with one click.
 - **Spoken Captions, at the video's speed.** Lines can be spoken in the learning language or in yours. The voice follows the player's speed (0.25x to 4x), so slow-motion practice stays in sync.
 
@@ -104,6 +120,10 @@ Bug reports and ideas: [open an issue](https://github.com/onyxtide/Subtwin/issue
 - [CC-CEDICT](https://cc-cedict.org/wiki/) by MDBG and contributors (CC BY-SA 4.0) for the word senses.
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson (SIL Open Font License 1.1) for the interface font, bundled in `fonts/ui/`.
 - [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) by Shaunak Kishore (LGPL 3.0+, with Unicode Unihan data) for character components and etymology.
+- [Wiktionary](https://en.wiktionary.org/) contributors (CC BY-SA 4.0) for word etymology, fetched when a word card is saved.
+- [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) by the Electronic Dictionary Research and Development Group (CC BY-SA 4.0), through [kanjiapi.dev](https://kanjiapi.dev/), for kanji readings and meanings.
+- [Tatoeba](https://tatoeba.org/) contributors (CC BY 2.0 FR) for example sentences.
+- [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by Yanis Zafirópulos (MIT) for HSK 3.0 word levels, bundled in `vendor/hsk/`.
 
 ## 📜 License
 

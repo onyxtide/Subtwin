@@ -1436,20 +1436,32 @@
     const src = text || "";
     origWant = src;
     let next = src;
+    let waiting = false;
     if (src && thirdLangMode()) {
       // Third-language subtitles: this line carries the reader's own language,
-      // translated from the same subtitle. Until it lands the source shows.
+      // translated from the same subtitle. Until it lands the source shows,
+      // dimmed, so it reads as "on its way" rather than as the answer.
       const hit = nativeCache.get(nativeKey(src));
       if (hit) next = hit;
       else {
-        nativeTranslate(src, true, (tr) => {
-          if (tr && origWant === src && thirdLangMode() && overlay && origEl) paintOriginal(tr);
+        waiting = true;
+        // Asked a moment later on purpose: the learning line is the one being
+        // studied, so its request goes into the queue first (both are urgent,
+        // the queue is first come first served).
+        queueMicrotask(() => {
+          if (origWant !== src) return;
+          nativeTranslate(src, true, (tr) => {
+            if (origWant !== src || !overlay || !origEl) return;
+            if (tr && thirdLangMode()) paintOriginal(tr);
+            else origEl.classList.remove("ytds-wait");
+          });
         });
       }
     }
-    paintOriginal(next);
+    paintOriginal(next, waiting);
   }
-  function paintOriginal(next) {
+  function paintOriginal(next, waiting) {
+    if (origEl) origEl.classList.toggle("ytds-wait", !!waiting);
     if (selectionInside(origEl)) { pendingOrig = next; return; }
     pendingOrig = null;
     writeLine(origEl, next);
@@ -1496,18 +1508,94 @@
       for (const f of cbs) { try { f(""); } catch (_e) { /* ignore */ } }
     }
   }
-  // The next few lines, so the reader's line is usually ready when it shows.
+  // The lines ahead, so the reader's line is usually ready when it shows.
+  // Asked in chunks of NATIVE_CHUNK lines in one go, whenever fewer than
+  // NATIVE_LOW are left in hand: the worker sends same-language jobs queued
+  // together as one request, so this is fewer requests (and, with an AI model,
+  // one prompt overhead instead of a dozen) for the same lines. Nothing is
+  // asked that the viewer would not reach anyway, unless they skip ahead.
+  const NATIVE_CHUNK = 12, NATIVE_LOW = 4;
+  let nativeAhead = -1, nativeAheadList = null;
   function prefetchNative(idx) {
     if (!cueList || !thirdLangMode()) return;
-    for (let i = idx + 1; i <= idx + 3 && i < cueList.length; i++) {
-      const c = cueList[i];
-      if (c && c.text) nativeTranslate(c.text, false, null);
+    if (nativeAheadList !== cueList || nativeAhead < idx || nativeAhead > idx + NATIVE_CHUNK * 2) {
+      nativeAheadList = cueList;
+      nativeAhead = idx - 1;                    // new track or a seek: from this line on
     }
+    if (nativeAhead - idx > NATIVE_LOW) return;
+    // The line on screen rides in the chunk (first line, or after a seek):
+    // then the chunk goes on the urgent lane, right behind the learning line.
+    const urgent = nativeAhead < idx;
+    const end = Math.min(cueList.length - 1, nativeAhead + NATIVE_CHUNK);
+    const texts = [];
+    for (let i = nativeAhead + 1; i <= end; i++) {
+      const c = cueList[i];
+      if (c && c.text) texts.push(c.text);
+    }
+    nativeAhead = end;
+    nativeBatch(texts, urgent);
+  }
+  // The free engine sends ONE line per request, 1.2 seconds apart, so a
+  // dozen lines asked one by one held its queue for fifteen seconds while the
+  // learning line waited behind them (measured on a stub Netflix page: the
+  // reader's line arrived after its subtitle had gone). Here the chunk goes as
+  // one text, a line per row, and comes back split. With an AI model the
+  // worker already sends neighbouring lines together, so each goes alone.
+  // A reply whose rows do not match one for one is not guessed at: the lines
+  // are then asked again one by one when they show.
+  const NATIVE_BATCH_CHARS = 700;
+  function nativeBatch(texts, urgent) {
+    const want = [...new Set(texts)].filter((x) => x &&
+      !nativeCache.has(nativeKey(x)) && !nativeWaiting.has(nativeKey(x)));
+    if (!want.length) return;
+    if (settings.engine === "byo" || want.length === 1) {
+      want.forEach((x, i) => nativeTranslate(x, !!urgent && i === 0, null));
+      return;
+    }
+    let chunk = [], chars = 0;
+    let first = !!urgent;
+    const flush = () => { if (chunk.length) nativeBatchSend(chunk, first); first = false; chunk = []; chars = 0; };
+    for (const x of want) {
+      if (chars + x.length > NATIVE_BATCH_CHARS) flush();
+      chunk.push(x); chars += x.length + 1;
+    }
+    flush();
+  }
+  function nativeBatchSend(want, urgent) {
+    const lang = settings.targetLang;
+    const keys = want.map(nativeKey);
+    for (const k of keys) nativeWaiting.set(k, []);
+    const text = want.map((x) => x.replace(/\s*\n\s*/g, " ")).join("\n");
+    const settle = (rows) => {
+      want.forEach((x, i) => {
+        const cbs = nativeWaiting.get(keys[i]) || [];
+        nativeWaiting.delete(keys[i]);
+        if (rows) {
+          nativeCache.set(keys[i], rows[i]);
+          for (const f of cbs) { try { f(rows[i]); } catch (_e) { /* ignore */ } }
+        } else if (cbs.length && lang === settings.targetLang) {
+          // Someone is already looking at this line: ask for it alone, now.
+          nativeTranslate(x, true, (tr) => { for (const f of cbs) { try { f(tr); } catch (_e) { /* ignore */ } } });
+        } else {
+          for (const f of cbs) { try { f(""); } catch (_e) { /* ignore */ } }
+        }
+      });
+      while (nativeCache.size > 600) nativeCache.delete(nativeCache.keys().next().value);
+    };
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "translate", text, targetLang: lang, urgent: !!urgent }, (resp) => {
+        void chrome.runtime.lastError;
+        const tr = resp && resp.ok && resp.translated ? String(resp.translated) : "";
+        const rows = tr.split("\n").map((x) => x.trim());
+        settle(rows.length === want.length && rows.every(Boolean) ? rows : null);
+      }));
+    if (!sent) settle(null);
   }
 
   function setTranslation(text, forSource) {
     if (!ensureOverlay()) return;
     const next = text || "";
+    transEl.classList.toggle("ytds-wait", next === "…");
     if (arguments.length > 1) lastTransSource = forSource || "";
     if (selectionInside(transEl)) { pendingTrans = next; return; }
     pendingTrans = null;
@@ -1581,6 +1669,7 @@
     const tr = wordTrCache.get(word + "|" + settings.targetLang) || "";
     const wl = w.dataset.l || (settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN");
     DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang, l: wl, py: w.dataset.py || "" } : null);
+    if (nowKnown) saveWordCard(word, wl, w.dataset.py || "");
     if (nowKnown && !tr) {
       // Fill the list's translation in when it arrives, without blocking.
       wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang, l: wl }); });
@@ -1655,6 +1744,12 @@
     star: '<svg ' + WC_SVG + '><path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/></svg>',
     known: '<svg ' + WC_SVG + '><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
   };
+  // The whole card goes to the Thesaurus with the word (built and kept by the
+  // service worker in storage.local wordCards).
+  function saveWordCard(word, l, py) {
+    extCall(() => chrome.runtime.sendMessage({ type: "wordCardSave", word: DS_PINYIN.keyOf ? DS_PINYIN.keyOf(word) : word,
+      lang: l, targetLang: settings.targetLang, py: py || "" }, () => { void chrome.runtime.lastError; }));
+  }
   function wordMeta(w) {
     const word = w.dataset.w;
     return { tr: wordTrCache.get(word + "|" + settings.targetLang) || "", lang: settings.targetLang,
@@ -1686,6 +1781,7 @@
       const on = !DS_PINYIN.isStudy(word);
       const meta = wordMeta(w);
       DS_PINYIN.setStudy(word, on, on ? meta : null);
+      if (on) saveWordCard(word, meta.l, meta.py);
       if (on && !meta.tr) wordTranslate(word, (t2) => {
         if (t2 && DS_PINYIN.isStudy(word)) DS_PINYIN.setStudy(word, true, Object.assign(meta, { tr: t2 }));
       });
@@ -1693,7 +1789,9 @@
     });
     knownB.addEventListener("click", () => {
       const on = !DS_PINYIN.isKnown(word);
-      DS_PINYIN.setKnown(word, on, on ? wordMeta(w) : null);
+      const meta = wordMeta(w);
+      DS_PINYIN.setKnown(word, on, on ? meta : null);
+      if (on) saveWordCard(word, meta.l, meta.py);
       setTimeout(paint, 0);
     });
     paint();
@@ -2505,12 +2603,18 @@
     const span = document.createElement("span");
     span.textContent = text;
     noticeEl.appendChild(span);
+    // withPick: true for the file picker, or {label, run} for another
+    // one-press fix offered with the notice.
     if (withPick) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "ytds-notice-btn";
-      b.textContent = ct("menuSubFile", "Load subtitle file (SRT/VTT)");
-      b.addEventListener("click", (e) => { e.preventDefault(); pickSubFile(); });
+      const act = typeof withPick === "object" ? withPick : null;
+      b.textContent = act ? act.label : ct("menuSubFile", "Load subtitle file (SRT/VTT)");
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (act) { hideNotice(); act.run(); } else pickSubFile();
+      });
       noticeEl.appendChild(b);
     }
     const x = document.createElement("button");
@@ -2526,6 +2630,47 @@
   function hideNotice() {
     clearTimeout(noticeTimer);
     if (noticeEl) { try { noticeEl.remove(); } catch (_e) { /* ignore */ } noticeEl = null; }
+  }
+
+  // Subtitles in a third language (Spanish subtitles on a Chinese show, while
+  // learning Chinese and reading Greek): every line is translated twice, once
+  // into each language. Said once per tab for each combination, with the
+  // one-press way back to a single translation.
+  const thirdNoticeSeen = new Set();
+  function maybeThirdLangNotice() {
+    if (!thirdLangMode() || fileActive()) return;
+    const subs = trackLang();
+    const combo = [subs, settings.learnLang, settings.targetLang].join("|");
+    if (thirdNoticeSeen.has(combo)) return;
+    thirdNoticeSeen.add(combo);
+    const names = [langName(subs), langName(settings.learnLang), langName(settings.targetLang)];
+    const paid = settings.engine === "byo";
+    const text = paid
+      ? tsub("thirdLangNoticePaid", names,
+        "These subtitles are in $1$, neither $2$ nor $3$. Each line is translated twice (into $2$ and into $3$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $2$ subtitles in the player if there are any.")
+      : tsub("thirdLangNoticeFree", names,
+        "These subtitles are in $1$, neither $2$ nor $3$. Each line is translated twice (into $2$ and into $3$), so the lower line can lag a little. Tip: pick $2$ subtitles in the player if there are any.");
+    showNotice(text, {
+      label: tsub("thirdLangKeepOriginal", [names[0]], "Show $1$ instead (one translation)"),
+      run: () => extCall(() => chrome.storage.sync.set({ thirdLine: "original" }))
+    }, 20000);
+  }
+
+  // The learning line still on "…" well after its sentence began, more than
+  // once: say why, instead of leaving the reader to guess. Once per video.
+  const SLOW_LINE_MS = 3500;
+  let slowHits = 0, slowNoticeVid = "";
+  function watchSlowLine(isDone, vid, epoch) {
+    setTimeout(() => {
+      if (epoch !== cueEpoch || vid !== cueVideoId) return;
+      if (isDone()) { slowHits = Math.max(0, slowHits - 1); return; }
+      if (++slowHits < 3 || slowNoticeVid === cueVideoId) return;
+      slowNoticeVid = cueVideoId;
+      showNotice(thirdLangMode()
+        ? ct("slowNoticeThird", "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages).")
+        : ct("slowNotice", "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."),
+        false, 12000);
+    }, SLOW_LINE_MS);
   }
 
   // ---- where the lines come from (menu header) --------------------------------
@@ -5031,8 +5176,10 @@
     const cue = cueList[idx];
     setOriginal(cue.text);
     renderTranslationForCue(idx, cue);
+    // The reader's own line (third language) first: one request for a dozen
+    // lines, so it delays the learning line's look-ahead by one turn only.
+    prefetchNative(idx);
     prefetchFrom(idx);                    // warm upcoming translations (gtx mode)
-    prefetchNative(idx);                  // and the reader's own line (third language)
     // How far into this line the playhead already was when the line became the
     // current one. On an ordinary play-through this is one poll interval; after
     // a seek it is however far in the viewer landed. Measured HERE, at the
@@ -5375,6 +5522,7 @@
         if (transCache.has(key)) return;
         if (transCache.has(cueVideoId + " " + activeCueIdx)) return;   // aligned landed
         setTranslation("…", cueList[activeCueIdx].text);
+        watchSlowLine(() => transCache.has(key) || transCache.has(cueVideoId + " " + activeCueIdx), pVid, pEpoch);
       }, PENDING_ELLIPSIS_MS);
     }
     if (transInflight.has(ik)) return;
@@ -5561,6 +5709,7 @@
         cueList.every((c) => !c.trans || c.trans.trim() === (c.text || "").trim())) {
       cueSameLang = true;
     }
+    if (settings.enabled) maybeThirdLangNotice();
     // Sentence groups exist ONLY when there is no tlang data at all (gtx engine,
     // auto on an ASR track, or a failed tlang fetch). aligned true/false means
     // the tlang paths render: groups stay dormant (null). A same-language

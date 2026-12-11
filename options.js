@@ -43,6 +43,8 @@ const tsub = (k, subs, fb) => {
   try { return self.YTDS_I18N.get(k, subs) || fb; }
   catch (_e) { return fb; }
 };
+// tsub with an English fallback that carries $1, $2 itself.
+const tfill = (k, fb, subs) => tsub(k, subs, fb.replace(/\$(\d)/g, (_m, i) => String(subs[i - 1])));
 
 function uiLang() {
   try {
@@ -3940,15 +3942,102 @@ const WT_ICON = {
   say: '<svg ' + WT_SVG + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
   star: '<svg ' + WT_SVG + '><path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/></svg>',
   known: '<svg ' + WT_SVG + '><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
-  del: '<svg ' + WT_SVG + '><path d="M7 7l10 10M17 7L7 17"/></svg>'
+  del: '<svg ' + WT_SVG + '><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  undo: '<svg ' + WT_SVG + '><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>'
 };
+// ---- saved word cards --------------------------------------------------------
+// The card a word had in the player, kept by the service worker in
+// storage.local wordCards["l|word"] (see buildWordCard there). Rendered here
+// for the Thesaurus and, as HTML, for the back of an Anki note.
+function wcEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function wcardKey(l, w) { return (l || "") + "|" + w; }
+function wcardLoad() {
+  return new Promise((res) => chrome.storage.local.get({ wordCards: {} }, (g) => res((g && g.wordCards) || {})));
+}
+function wcardFor(cards, r) {
+  return cards[wcardKey(r.l, r.w)] || Object.values(cards).find((c) => c && c.w === r.w && wtBase(c.l) === wtBase(r.l)) || null;
+}
+const WC_SCRIPT = { h: "hiragana", k: "katakana", j: "kanji" };
+// One card as HTML. anki = inline styles only (Anki shows no stylesheet of ours).
+function wcardHtml(card, r, anki) {
+  const st = (css) => (anki ? ' style="' + css + '"' : "");
+  const out = [];
+  const tr = (card && card.tr) || (r && r.tr) || "";
+  const py = (card && card.py) || (r && r.py) || "";
+  if (anki) {
+    if (py) out.push('<div' + st("font-size:1.3em;color:#c0563d") + ">" + wcEsc(py) + "</div>");
+    if (tr) out.push('<div' + st("font-size:1.2em;margin:4px 0 8px") + "><b>" + wcEsc(tr) + "</b></div>");
+  }
+  if (!card) return out.join("");
+  if (card.hsk) {
+    out.push('<div class="wc-hsk"' + st("display:inline-block;margin:0 0 4px;padding:1px 8px;border-radius:9px;background:#eee;color:#555;font-size:.8em") +
+      ">HSK " + (card.hsk >= 7 ? "7-9" : card.hsk) + "</div>");
+  }
+  if (card.scripts && card.scripts.length) {
+    out.push('<div class="wc-scripts"' + st("margin:4px 0;color:#666") + ">" + card.scripts.map((x) =>
+      '<span lang="ja">' + wcEsc(x.s) + "</span> <small>" + wcEsc(t("wcScript_" + x.k, WC_SCRIPT[x.k] || "")) + "</small>").join(" · ") + "</div>");
+  }
+  for (const sn of card.senses || []) {
+    out.push('<div class="wc-sense"' + st("margin:2px 0") + '><span class="wc-k"' + st("color:#c0563d;margin-right:6px") + ">" +
+      wcEsc(sn.k) + "</span>" + wcEsc(sn.text) +
+      (sn.mw ? ' <span class="wc-mw"' + st("color:#888") + "> · " + wcEsc(t("wordCardMW", "measure word")) + " " + wcEsc(sn.mw) + "</span>" : "") + "</div>");
+  }
+  const chars = card.chars || [];
+  if (chars.length) {
+    out.push('<div class="wc-chars"' + st("margin-top:8px;border-top:1px solid #ddd;padding-top:6px") + ">");
+    for (const c of chars) {
+      out.push('<div class="wc-char"' + st("margin:4px 0") + '><span class="wc-cz" lang="' + (wtBase(card.l) === "ja" ? "ja" : "zh") + '"' +
+        st("font-size:1.4em;margin-right:6px") + ">" + wcEsc(c.c) + "</span>" +
+        (c.py ? '<span class="wc-k"' + st("color:#c0563d;margin-right:6px") + ">" + wcEsc(c.py) + "</span>" : "") + wcEsc(c.gloss));
+      if (c.parts && c.parts.length) {
+        out.push('<div class="wc-parts"' + st("color:#555;margin-left:1.6em") + ">" + c.parts.map((p) => {
+          const role = p.role === "m" ? t("wordCardMeaning", "meaning") : p.role === "s" ? t("wordCardSound", "sound") + (p.py ? " " + p.py : "") : "";
+          return '<span class="wc-pz"' + st("color:#c0563d") + ">" + wcEsc(p.c) + "</span> " + wcEsc(p.gloss) + (role ? " (" + wcEsc(role) + ")" : "");
+        }).join(" + ") + "</div>");
+      }
+      if (c.hint) out.push('<div class="wc-hint"' + st("color:#888;font-style:italic;margin-left:1.6em") + ">" + wcEsc(c.hint) + "</div>");
+      if (c.origin) out.push('<div class="wc-origin"' + st("color:#666;font-size:.9em;margin-left:1.6em") + '><span class="wc-lbl"' +
+        st("color:#888;font-size:.85em;text-transform:uppercase;letter-spacing:.05em") + ">" + wcEsc(t("wcOrigin", "Origin")) + "</span> " + wcEsc(c.origin) + "</div>");
+      out.push("</div>");
+    }
+    if (chars.some((c) => c.origin) && card.rootsSrc !== "wiktionary") {
+      out.push('<div class="wc-src"' + st("color:#aaa;font-size:.75em") + ">Wiktionary, CC BY-SA</div>");
+    }
+    out.push("</div>");
+  }
+  if (card.roots) {
+    out.push('<div class="wc-roots"' + st("margin-top:8px") + '><span class="wc-lbl"' + st("color:#888;font-size:.85em;text-transform:uppercase;letter-spacing:.05em") + ">" +
+      wcEsc(t("wcRoots", "Roots")) + "</span><div>" + wcEsc(card.roots) + "</div>" +
+      (card.rootsSrc === "wiktionary" ? '<div class="wc-src"' + st("color:#aaa;font-size:.75em") + ">Wiktionary, CC BY-SA</div>" : "") + "</div>");
+  }
+  if (card.ex) {
+    out.push('<div class="wc-ex"' + st("margin-top:8px;font-style:italic;color:#555") + ">" + wcEsc(card.ex) + "</div>" +
+      (card.exSrc === "tatoeba" ? '<div class="wc-src"' + st("color:#aaa;font-size:.75em") + ">Tatoeba, CC BY 2.0 FR</div>" : ""));
+  }
+  return out.join("");
+}
+async function wcardBuild(r) {
+  const resp = await sendToBackground({ type: "wordCardSave", word: r.w, lang: r.l, targetLang: state.targetLang, py: r.py });
+  return resp && resp.ok ? resp.card : null;
+}
+
 function initKnownList() {
   const list = $("knownList");
   if (!list) return;
   const filter = $("knownFilter"), add = $("knownAdd"), addBtn = $("knownAddBtn");
-  const langSel = $("wtLang"), hint = $("wtHint");
+  const langSel = $("wtLang"), hint = $("wtHint"), status = $("wtStatus");
   const tabs = [...document.querySelectorAll(".wt-tab")];
   let langPick = "";            // "" = all languages
+  let pairs = [];               // saved language pairs (sync langPairs)
+  let selecting = false;        // batch mode: rows carry a checkbox
+  const selected = new Set();   // words picked in batch mode
+  const open = new Set();       // words whose card is unfolded
+  // A removal waits UNDO_MS greyed out with an undo arrow before it happens.
+  const UNDO_MS = 5000;
+  const pending = new Map();    // "list|word" -> { timer, until }
+  const confirming = new Set(); // "list|word" waiting for "Remove?" yes/no
   const iconBtn = (cls, icon, label) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -3958,24 +4047,73 @@ function initKnownList() {
     b.setAttribute("aria-label", label);
     return b;
   };
+  const textBtn = (cls, label) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "kw-tbtn " + cls; b.textContent = label;
+    return b;
+  };
+  const say = (msg) => { if (status) { status.textContent = msg || ""; status.hidden = !msg; } };
+  // Removing for real, after the undo window. Cards go too once a word is on
+  // neither list.
+  const purge = async (items) => {
+    const d = await wtLoad();
+    for (const { list: l, w } of items) {
+      if (l === "study") delete d.study[w];
+      else { delete d.info[w]; d.words = d.words.filter((x) => x !== w); }
+    }
+    wtSave(d);
+    const cards = await wcardLoad();
+    let changed = false;
+    for (const k of Object.keys(cards)) {
+      const w = cards[k] && cards[k].w;
+      if (w && !d.words.includes(w) && !d.study[w]) { delete cards[k]; changed = true; }
+    }
+    if (changed) chrome.storage.local.set({ wordCards: cards });
+  };
+  const schedule = (items) => {
+    const until = Date.now() + UNDO_MS;
+    const timer = setTimeout(() => {
+      for (const it of items) pending.delete(it.list + "|" + it.w);
+      purge(items);
+    }, UNDO_MS);
+    for (const it of items) pending.set(it.list + "|" + it.w, { timer, until, items });
+    paint();
+    // Repaint each second for the countdown.
+    const tick = setInterval(() => { if (Date.now() > until) clearInterval(tick); paint(); }, 1000);
+  };
+  const undo = (key) => {
+    const p = pending.get(key);
+    if (!p) return;
+    clearTimeout(p.timer);
+    for (const it of p.items) pending.delete(it.list + "|" + it.w);
+    paint();
+  };
+  const pairLangs = () => {
+    // The learning languages of the saved pairs that share my language, plus
+    // the one being learned now: shown even while they hold no words.
+    const mine = wtBase(state.targetLang);
+    const out = pairs.filter((p) => p && p.learn && (!mine || wtBase(p.native) === mine)).map((p) => p.learn);
+    if (state.learnLang) out.push(state.learnLang);
+    return out;
+  };
   const paint = async () => {
     const d = await wtLoad();
+    const cards = await wcardLoad();
     const all = { known: wtRows(d, "known"), study: wtRows(d, "study") };
     $("wtKnownN").textContent = String(all.known.length);
     $("wtStudyN").textContent = String(all.study.length);
-    // The language filter offers the languages that have words, plus the one
-    // being learned.
     const langs = new Map();
-    for (const r of all.known.concat(all.study)) if (r.l) langs.set(wtBase(r.l), r.l);
-    if (state.learnLang && !langs.has(wtBase(state.learnLang))) langs.set(wtBase(state.learnLang), state.learnLang);
+    for (const code of pairLangs()) if (!langs.has(wtBase(code))) langs.set(wtBase(code), code);
+    for (const r of all.known.concat(all.study)) if (r.l && !langs.has(wtBase(r.l))) langs.set(wtBase(r.l), r.l);
     if (langSel) {
       langSel.textContent = "";
       const o0 = document.createElement("option");
       o0.value = ""; o0.textContent = t("wtAllLangs", "All languages");
       langSel.appendChild(o0);
+      const count = (code) => all[wtList].filter((r) => wtBase(r.l) === wtBase(code)).length;
       for (const code of [...langs.values()].sort((a, b) => wtLangName(a).localeCompare(wtLangName(b)))) {
         const o = document.createElement("option");
-        o.value = code; o.textContent = wtLangName(code);
+        o.value = code; o.textContent = wtLangName(code) + " (" + count(code) + ")";
         langSel.appendChild(o);
       }
       if (langPick && ![...langs.values()].includes(langPick)) langPick = "";
@@ -3991,14 +4129,31 @@ function initKnownList() {
       : t("wtKnownHint", "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.");
     const q = String((filter && filter.value) || "").trim().toLowerCase();
     list.textContent = "";
+    list.classList.toggle("wt-selecting", selecting);
     const other = wtList === "study" ? "known" : "study";
+    const visible = [];
     for (const r of all[wtList]) {
       if (langPick && wtBase(r.l) !== wtBase(langPick)) continue;
       if (q && !(r.w.toLowerCase().includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
+      visible.push(r);
+      const key = wtList + "|" + r.w;
       const li = document.createElement("li");
-      const hz = document.createElement("span"); hz.className = "kw-hz"; hz.textContent = r.w;
+      const pend = pending.get(key);
+      if (pend) li.classList.add("kw-pending");
+      if (selecting) {
+        const cb = document.createElement("input");
+        cb.type = "checkbox"; cb.className = "kw-sel"; cb.checked = selected.has(r.w);
+        cb.setAttribute("aria-label", r.w);
+        cb.addEventListener("change", () => { if (cb.checked) selected.add(r.w); else selected.delete(r.w); paintBatch(); });
+        li.appendChild(cb);
+      }
+      const hz = document.createElement("button");
+      hz.type = "button"; hz.className = "kw-hz"; hz.textContent = r.w;
+      hz.title = t("wcOpen", "Show the word card");
+      hz.setAttribute("aria-expanded", open.has(r.w) ? "true" : "false");
       if (r.l) hz.lang = r.l;
       hz.dir = "auto";
+      hz.addEventListener("click", () => { if (open.has(r.w)) open.delete(r.w); else open.add(r.w); paint(); });
       const py = document.createElement("span"); py.className = "kw-py"; py.textContent = r.py;
       const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr;
       if (!langPick && r.l) {
@@ -4006,16 +4161,44 @@ function initKnownList() {
         tr.prepend(chip);
       }
       const acts = document.createElement("span"); acts.className = "kw-acts";
-      const say = iconBtn("kw-say", WT_ICON.say, t("wordCardSay", "Say it") + " " + r.w);
-      say.addEventListener("click", () => wtSay(r.w, r.l));
-      const mv = other === "study"
-        ? iconBtn("kw-move", WT_ICON.star, t("wtMoveStudy", "Move to To study"))
-        : iconBtn("kw-move", WT_ICON.known, t("wtMoveKnown", "Mark as known"));
-      mv.addEventListener("click", () => wtMove(wtList, r.w));
-      const del = iconBtn("kw-del", WT_ICON.del, t("knownDelete", "Remove") + " " + r.w);
-      del.addEventListener("click", () => wtRemove(wtList, r.w));
-      acts.append(say, mv, del);
+      if (pend) {
+        const left = Math.max(0, Math.ceil((pend.until - Date.now()) / 1000));
+        const note = document.createElement("span"); note.className = "kw-note";
+        note.textContent = tfill("wtRemovedIn", "Removing in $1 s", [String(left)]);
+        const back = iconBtn("kw-undo", WT_ICON.undo, t("wtUndo", "Undo"));
+        back.classList.add("kw-undo-on");
+        back.addEventListener("click", () => undo(key));
+        acts.append(note, back);
+      } else if (confirming.has(key)) {
+        const ask = document.createElement("span"); ask.className = "kw-note"; ask.textContent = t("wtSure", "Remove this word?");
+        const yes = textBtn("kw-yes", t("wtYes", "Remove"));
+        const no = textBtn("kw-no", t("wtNo", "Keep"));
+        yes.addEventListener("click", () => { confirming.delete(key); schedule([{ list: wtList, w: r.w }]); });
+        no.addEventListener("click", () => { confirming.delete(key); paint(); });
+        acts.append(ask, yes, no);
+      } else {
+        const sayB = iconBtn("kw-say", WT_ICON.say, t("wordCardSay", "Say it") + " " + r.w);
+        sayB.addEventListener("click", () => wtSay(r.w, r.l));
+        const mv = other === "study"
+          ? iconBtn("kw-move", WT_ICON.star, t("wtMoveStudy", "Move to To study"))
+          : iconBtn("kw-move", WT_ICON.known, t("wtMoveKnown", "Mark as known"));
+        mv.addEventListener("click", () => wtMove(wtList, r.w));
+        const del = iconBtn("kw-del", WT_ICON.del, t("knownDelete", "Remove") + " " + r.w);
+        del.addEventListener("click", () => { confirming.add(key); paint(); });
+        acts.append(sayB, mv, del);
+      }
       li.append(hz, py, tr, acts);
+      if (open.has(r.w)) {
+        const box = document.createElement("div");
+        box.className = "kw-card";
+        const card = wcardFor(cards, r);
+        if (card) box.innerHTML = wcardHtml(card, r, false) || "";
+        if (!card || !box.innerHTML) {
+          box.textContent = t("wcLoading", "Building the card…");
+          wcardBuild(r).then((c) => { if (!c) box.textContent = t("wcNone", "No card for this word yet."); });
+        }
+        li.appendChild(box);
+      }
       list.appendChild(li);
     }
     if (!list.children.length) {
@@ -4026,15 +4209,39 @@ function initKnownList() {
         : t("wtEmptyKnown", "No known words yet. Click a word in the subtitles, or add some above.");
       list.appendChild(li);
     }
+    lastVisible = visible;
     const clr = $("wtClear");
-    if (clr) clr.disabled = !all[wtList].length;
+    if (clr) {
+      clr.disabled = !visible.length;
+      clr.textContent = langPick
+        ? tfill("wtClearLang", "Remove all $1 words", [wtLangName(langPick)])
+        : t("wtClear", "Clear this list");
+    }
+    paintBatch();
+  };
+  let lastVisible = [];
+  const paintBatch = () => {
+    const sel = $("wtSelect"), delSel = $("wtDelSel");
+    if (sel) sel.textContent = selecting ? t("wtSelectDone", "Done") : t("wtSelect", "Select");
+    if (delSel) {
+      delSel.hidden = !selecting;
+      delSel.disabled = !selected.size;
+      delSel.textContent = tfill("wtDelSel", "Remove selected ($1)", [String(selected.size)]);
+    }
+    const all = $("wtSelAll");
+    if (all) all.hidden = !selecting;
   };
   paint();
+  chrome.storage.sync.get({ langPairs: [] }, (g) => { pairs = (g && g.langPairs) || []; paint(); });
   chrome.storage.onChanged.addListener((ch, area) => {
-    if (area === "local" && (ch.knownWords || ch.knownInfo || ch.studyInfo)) paint();
+    if (area === "local" && (ch.knownWords || ch.knownInfo || ch.studyInfo || ch.wordCards)) paint();
+    if (area === "sync" && (ch.langPairs || ch.learnLang || ch.targetLang)) {
+      if (ch.langPairs) pairs = ch.langPairs.newValue || [];
+      setTimeout(paint, 0);
+    }
   });
-  tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; paint(); }));
-  if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; paint(); });
+  tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; selected.clear(); paint(); }));
+  if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; selected.clear(); paint(); });
   if (filter) filter.addEventListener("input", paint);
   const doAdd = () => {
     const words = String(add.value || "").split(/[\s,，、;；\/]+/).map((x) => x.trim()).filter(Boolean);
@@ -4043,42 +4250,87 @@ function initKnownList() {
   };
   if (addBtn) addBtn.addEventListener("click", doAdd);
   if (add) add.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doAdd(); } });
+  // Batch: pick words with checkboxes, or remove every word of the language
+  // (or list) shown. Both ask first and both wait 5 seconds with an undo.
+  const selBtn = $("wtSelect");
+  if (selBtn) selBtn.addEventListener("click", () => { selecting = !selecting; selected.clear(); paint(); });
+  const selAll = $("wtSelAll");
+  if (selAll) selAll.addEventListener("click", () => {
+    const every = lastVisible.every((r) => selected.has(r.w));
+    if (every) selected.clear(); else lastVisible.forEach((r) => selected.add(r.w));
+    paint();
+  });
+  const delSel = $("wtDelSel");
+  if (delSel) delSel.addEventListener("click", () => {
+    if (!selected.size) return;
+    const n = selected.size;
+    if (!window.confirm(tfill("wtDelSelConfirm", "Remove $1 words?", [String(n)]))) return;
+    const items = [...selected].map((w) => ({ list: wtList, w }));
+    selected.clear(); selecting = false;
+    schedule(items);
+  });
   const clr = $("wtClear");
-  if (clr) clr.addEventListener("click", async () => {
-    const msg = wtList === "study"
-      ? t("wtClearStudyConfirm", "Remove every word from To study?")
-      : t("pinyinKnownClearConfirm", "Forget every word marked as known?");
+  if (clr) clr.addEventListener("click", () => {
+    const rows = lastVisible;
+    if (!rows.length) return;
+    const msg = langPick
+      ? tfill("wtClearLangConfirm", "Remove all $1 $2 words from this list?", [String(rows.length), wtLangName(langPick)])
+      : (wtList === "study"
+        ? t("wtClearStudyConfirm", "Remove every word from To study?")
+        : t("pinyinKnownClearConfirm", "Forget every word marked as known?"));
     if (!window.confirm(msg)) return;
-    const d = await wtLoad();
-    const hit = (w, i) => !langPick || wtBase(wtLangOf(w, i)) === wtBase(langPick);
-    if (wtList === "study") { for (const w of Object.keys(d.study)) if (hit(w, d.study[w])) delete d.study[w]; }
-    else {
-      d.words = d.words.filter((w) => !hit(w, d.info[w]));
-      for (const w of Object.keys(d.info)) if (!d.words.includes(w)) delete d.info[w];
-    }
-    wtSave(d);
+    schedule(rows.map((r) => ({ list: wtList, w: r.w })));
   });
   const shown = async () => wtRows(await wtLoad(), wtList)
     .filter((r) => !langPick || wtBase(r.l) === wtBase(langPick));
   const fileBase = () => (wtList === "study" ? "words-to-study" : "known-words") + (langPick ? "-" + wtBase(langPick) : "");
   const csvCell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
   const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
+  // Cards the export needs and does not have yet are built first, two at a
+  // time, with a count on screen.
+  const ensureCards = async (rows) => {
+    let cards = await wcardLoad();
+    const missing = rows.filter((r) => !wcardFor(cards, r));
+    let done = 0;
+    const next = async () => {
+      while (missing.length) {
+        const r = missing.shift();
+        await wcardBuild(r);
+        done++;
+        say(tfill("wcBuilding", "Building cards: $1 of $2", [String(done), String(done + missing.length)]));
+      }
+    };
+    if (missing.length) await Promise.all([next(), next()]);
+    say("");
+    cards = await wcardLoad();
+    return cards;
+  };
   const csv = $("knownCsv"), anki = $("knownAnki");
   if (csv) csv.addEventListener("click", async () => {
     const rows = await shown();
-    const lines = ["word,reading,meaning,language,added"].concat(rows.map((r) =>
-      [r.w, r.py, r.tr, r.l, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",")));
+    const cards = await ensureCards(rows);
+    const lines = ["word,reading,meaning,language,roots,example,added"].concat(rows.map((r) => {
+      const c = wcardFor(cards, r) || {};
+      return [r.w, r.py || c.py, r.tr || c.tr, r.l, c.roots, c.ex, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",");
+    }));
     // BOM so Excel opens every script as UTF-8.
     knownDownload(fileBase() + ".csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
   });
   if (anki) anki.addEventListener("click", async () => {
     const rows = await shown();
+    const cards = await ensureCards(rows);
     // Anki's text import (File > Import) reads these header lines: tab
     // separated, HTML allowed, Basic note type, one deck. Front is the word,
-    // back is its reading over the meaning.
+    // back is the whole word card: reading, meaning, characters and their
+    // parts, roots and an example.
     const deck = wtList === "study" ? "Subtwin words to study" : "Subtwin known words";
-    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:" + deck, "#columns:Front\tBack"];
-    const body = rows.map((r) => ankiCell(r.w) + "\t" + ankiCell(r.py) + (r.tr ? "<br>" + ankiCell(r.tr) : ""));
+    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:" + deck + (langPick ? "::" + wtLangName(langPick) : ""),
+      "#columns:Front\tBack\tTags", "#tags column:3"];
+    const body = rows.map((r) => {
+      const c = wcardFor(cards, r);
+      const front = '<div style="font-size:2.4em">' + wcEsc(r.w) + "</div>";
+      return ankiCell(front) + "\t" + ankiCell(wcardHtml(c, r, true)) + "\t" + ankiCell("subtwin " + (wtBase(r.l) || "word"));
+    });
     knownDownload(fileBase() + "-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
   });
 }

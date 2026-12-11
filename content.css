@@ -87,6 +87,11 @@ html.ytds-active .caption-window {
 }
 
 .ytds-line:empty { display: none; }
+/* A line still on its way: the "…" placeholder, or the subtitle text standing
+   in until the reader's own language arrives (third-language subtitles). */
+.ytds-line.ytds-wait { opacity: .55; animation: ytds-wait 1.4s ease-in-out infinite; }
+@keyframes ytds-wait { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .ytds-line.ytds-wait { animation: none; } }
 
 /* ---- draggable handle -------------------------------------------------- */
 /* The overlay itself stays pointer-events:none so the player keeps receiving

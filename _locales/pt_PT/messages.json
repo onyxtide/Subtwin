@@ -1417,7 +1417,7 @@
     "message": "Adicione palavras separadas por espaços"
   },
   "wtAnkiHint": {
-    "message": "Anki: Ficheiro, Importar, escolha o ficheiro .txt. Frente: a palavra. Verso: leitura e significado."
+    "message": "Anki: Ficheiro, Importar, escolha o .txt. Frente: a palavra. Verso: o cartão inteiro (leitura, significado, caracteres e as suas partes, raízes, um exemplo)."
   },
   "wtKnownHint": {
     "message": "Palavras em que clicou nas legendas (ou marcou no cartão). A leitura deixa de aparecer por cima."
@@ -1508,5 +1508,146 @@
   },
   "ttsForWordsLabel": {
     "message": "Usar esta voz também para as palavras ao passar"
+  },
+  "wcScript_h": {
+    "message": "hiragana"
+  },
+  "wcScript_k": {
+    "message": "katakana"
+  },
+  "wcScript_j": {
+    "message": "kanji"
+  },
+  "wcRoots": {
+    "message": "Raízes"
+  },
+  "wcOpen": {
+    "message": "Ver o cartão"
+  },
+  "wcLoading": {
+    "message": "A criar o cartão…"
+  },
+  "wcNone": {
+    "message": "Ainda não há cartão para esta palavra."
+  },
+  "wcBuilding": {
+    "message": "A criar cartões: $N$ de $TOTAL$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "A remover em $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "Anular"
+  },
+  "wtSure": {
+    "message": "Remover esta palavra?"
+  },
+  "wtYes": {
+    "message": "Remover"
+  },
+  "wtNo": {
+    "message": "Manter"
+  },
+  "wtClearLang": {
+    "message": "Remover todas as palavras em $LANG$",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "Remover as $N$ palavras em $LANG$ desta lista?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "Selecionar"
+  },
+  "wtSelectDone": {
+    "message": "Concluído"
+  },
+  "wtSelAll": {
+    "message": "Selecionar tudo"
+  },
+  "wtDelSel": {
+    "message": "Remover selecionadas ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "Remover $N$ palavras?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "Estas legendas estão em $S$, nem em $L$ nem em $N$. Cada linha é traduzida duas vezes (para $L$ e para $N$), por isso o seu modelo de IA recebe o dobro dos pedidos e a linha de baixo pode atrasar. Dica: escolha legendas em $L$ no leitor, se houver.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "Estas legendas estão em $S$, nem em $L$ nem em $N$. Cada linha é traduzida duas vezes (para $L$ e para $N$), por isso a linha de baixo pode atrasar um pouco. Dica: escolha legendas em $L$ no leitor, se houver.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "Mostrar $S$ (uma só tradução)",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "As traduções estão a chegar devagar: cada linha é traduzida para dois idiomas. Vão recuperar. Para esperar metade, mostre as legendas originais na linha de baixo (Opções, Idiomas de tradução)."
+  },
+  "slowNotice": {
+    "message": "As traduções estão a chegar devagar. Vão recuperar. Se acontecer com frequência, o seu serviço de tradução pode estar ocupado ou a limitar pedidos (Opções, Serviço de tradução)."
+  },
+  "wcOrigin": {
+    "message": "Origem"
   }
 }
