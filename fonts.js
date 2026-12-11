@@ -383,8 +383,15 @@
           doc.fonts.add(faces.narrow);
         }
         await Promise.all([faces.wide.load(), faces.narrow.load()]);
-        return loaded();
-      } catch (_e) { return false; }
+        if (loaded()) return true;
+      } catch (_e) { /* dropped below */ }
+      // A face that failed once stays "error" for good: drop both, so the
+      // next call builds fresh ones instead of reusing a dead pair.
+      for (const k of ["wide", "narrow"]) {
+        try { if (faces[k]) doc.fonts.delete(faces[k]); } catch (_e) { /* ignore */ }
+        faces[k] = null;
+      }
+      return false;
     })();
     return ready;
   }
@@ -484,8 +491,13 @@
   }
   function dbOp(mode, fn) {
     return openDb().then((db) => new Promise((resolve, reject) => {
-      const tx = db.transaction(DB_STORE, mode);
-      const req = fn(tx.objectStore(DB_STORE));
+      // The handle is closed on every way out, including a transaction that
+      // throws before it starts (store missing, database closing).
+      let tx, req;
+      try {
+        tx = db.transaction(DB_STORE, mode);
+        req = fn(tx.objectStore(DB_STORE));
+      } catch (e) { db.close(); reject(e); return; }
       tx.oncomplete = () => { db.close(); resolve(req ? req.result : undefined); };
       tx.onerror = () => { db.close(); reject(tx.error || new Error("indexedDB")); };
       tx.onabort = () => { db.close(); reject(tx.error || new Error("indexedDB")); };
@@ -506,6 +518,15 @@
     return new Promise((res) => {
       try { root.chrome.storage.local.set({ fontImports: list }, () => res()); } catch (_e) { res(); }
     });
+  }
+  // Every change to the list is read-modify-write, so changes run one at a
+  // time: two imports finishing together would otherwise each write a list
+  // that lacks the other's row.
+  let listQueue = Promise.resolve();
+  function editImports(change) {
+    const run = listQueue.then(async () => setImports(change(await imports())));
+    listQueue = run.catch(() => {});
+    return run;
   }
 
   // What kind of font file this is, by its first bytes: the extension in
@@ -646,24 +667,36 @@
     try {
       await importPut({ id, name, kind, size: u8.length, added: Date.now(), bytes: buf });
     } catch (_e) { return { ok: false, why: "store" }; }
-    const list = (await imports()).filter((f) => f && f.id !== id);
-    list.push({ id, name, kind, size: u8.length, added: Date.now() });
-    await setImports(list);
+    await editImports((list) => list.filter((f) => f && f.id !== id)
+      .concat([{ id, name, kind, size: u8.length, added: Date.now() }]));
     return { ok: true, id, name };
   }
 
   async function importRemove(id) {
     try { await importDrop(id); } catch (_e) { /* the list entry still goes */ }
-    await setImports((await imports()).filter((f) => f && f.id !== id));
+    await editImports((list) => list.filter((f) => f && f.id !== id));
+    // Forget it in this page too: a later import must not be answered from
+    // a promise about a face that is gone.
+    const docs = ensured.get(id);
+    ensured.delete(id);
+    if (docs && root.document) {
+      try { for (const f of [...root.document.fonts]) if (f.family === id) root.document.fonts.delete(f); }
+      catch (_e) { /* ignore */ }
+    }
   }
 
   // Register an imported font in a document (once), from the copy in
   // IndexedDB. Extension pages only: a content script cannot reach this
   // origin's IndexedDB and asks the worker for the bytes instead.
-  const ensured = new Map();   // id -> Promise<boolean>
+  // id -> (document -> Promise<boolean>): keyed by document as well, since the
+  // popup and options page each have their own and a face added to one is
+  // not in the other.
+  const ensured = new Map();
   function ensureImported(doc, id) {
-    if (!isImport(id)) return Promise.resolve(false);
-    if (ensured.has(id)) return ensured.get(id);
+    if (!isImport(id) || !doc) return Promise.resolve(false);
+    let perDoc = ensured.get(id);
+    if (!perDoc) { perDoc = new WeakMap(); ensured.set(id, perDoc); }
+    if (perDoc.has(doc)) return perDoc.get(doc);
     const p = (async () => {
       try {
         if ([...doc.fonts].some((f) => f.family === id)) return true;
@@ -675,8 +708,8 @@
         return true;
       } catch (_e) { return false; }
     })();
-    ensured.set(id, p);
-    p.then((ok) => { if (!ok) ensured.delete(id); });
+    perDoc.set(doc, p);
+    p.then((ok) => { if (!ok) perDoc.delete(doc); });
     return p;
   }
 
