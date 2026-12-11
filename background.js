@@ -129,13 +129,13 @@ const cfgReady = new Promise((resolve) => {
 function cfgRefresh() {
   return new Promise((resolve) => {
     chrome.storage.sync.get(
-      { byoProvider: cfg.byoProvider, byoModel: cfg.byoModel,
-        byoBaseUrl: cfg.byoBaseUrl, ttsProvider: cfg.ttsProvider,
-        ttsVoice: cfg.ttsVoice, ttsRegion: cfg.ttsRegion,
-        ttsBaseUrl: cfg.ttsBaseUrl, ttsModelBy: cfg.ttsModelBy,
-        byoSiteBy: cfg.byoSiteBy, byoModelBy: cfg.byoModelBy, engine: cfg.engine,
-        hoverSpeak: cfg.hoverSpeak, hoverTtsProvider: cfg.hoverTtsProvider,
-        hoverTtsVoice: cfg.hoverTtsVoice },
+      // Defaults are the DEFAULTS, not the mirror: a key that was removed
+      // (Reset all settings, a cleared custom address) reads back as its
+      // default, the way the onChanged path treats it. Defaulting to the
+      // mirror kept the removed value alive for every probe.
+      // engine "" keeps the first read's answer: an unset engine is decided
+      // there from the legacy "backend" key, which this read does not repeat.
+      Object.assign({}, CFG_DEFAULT, { engine: "", ttsModelBy: {}, byoSiteBy: {}, byoModelBy: {} }),
       (got) => {
         got = got || {};
         for (const k of ["byoProvider", "byoModel", "byoBaseUrl",
@@ -1484,11 +1484,17 @@ async function aiWordInfo(word, sl, tl) {
 // when the cue is active, and auto falls back to YouTube's own translation:
 // but a BYO request has no fallback and takes a whole sentence (or eight) down
 // with it, so one paced retry is worth the call.
+// Only a connection that never got through is retried. A request that timed
+// out was sent, and the provider may well have done (and billed) the work: a
+// second copy would be charged again for an answer nobody waits for any more.
+function isTimeout(e) {
+  return !!e && (e.name === "TimeoutError" || e.name === "AbortError");
+}
 async function withNetRetry(run) {
   try {
     return await run();
   } catch (err) {
-    if (!err || !err.netfail) throw err;
+    if (!err || !err.netfail || err.timedOut) throw err;
     await sleep(600);
     return run();
   }
@@ -1496,9 +1502,10 @@ async function withNetRetry(run) {
 
 async function byoSend(texts, targetLang) {
   const t = await resolveByo();
-  return withNetRetry(() => (t.provider.kind === "deepl"
+  // DeepL retries per request inside deeplTranslate.
+  return t.provider.kind === "deepl"
     ? deeplTranslate(texts, targetLang, t)
-    : llmTranslate(texts, targetLang, t)));
+    : withNetRetry(() => llmTranslate(texts, targetLang, t));
 }
 
 // ---------------------------------------------------------------------------
@@ -1594,18 +1601,19 @@ async function llmAligned(texts, targetLang, target) {
 
 async function byoAlignedSend(texts, targetLang) {
   const t = await resolveByo();
-  return withNetRetry(async () => {
-    if (t.provider.kind === "deepl") {
-      // One request: the fragments as the payload, the whole sentence as
-      // context, so each line is translated knowing the rest.
-      const values = await deeplTranslate(texts, targetLang, t, texts.join(" "));
-      return { aligned: true, values };
-    }
-    const values = await llmAligned(texts, targetLang, t);
-    if (values) return { aligned: true, values };
-    const whole = await llmTranslate([texts.join(" ")], targetLang, t);
-    return { aligned: false, translated: whole[0] || "" };
-  });
+  if (t.provider.kind === "deepl") {
+    // One request: the fragments as the payload, the whole sentence as
+    // context, so each line is translated knowing the rest. Retried per
+    // request inside deeplTranslate.
+    const values = await deeplTranslate(texts, targetLang, t, texts.join(" "));
+    return { aligned: true, values };
+  }
+  // Each request retried on its own: a dropped connection on the fallback
+  // must not send the aligned request (already answered and billed) again.
+  const values = await withNetRetry(() => llmAligned(texts, targetLang, t));
+  if (values) return { aligned: true, values };
+  const whole = await withNetRetry(() => llmTranslate([texts.join(" ")], targetLang, t));
+  return { aligned: false, translated: whole[0] || "" };
 }
 
 // Queued on the byo lane as a solo job so it still respects pacing and backoff.
@@ -1775,8 +1783,8 @@ async function llmOnce(texts, targetLang, target, opts) {
       // it shipped; this side had none at all.
       signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
     });
-  } catch (_e) {
-    throw tag(new Error("llm fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw tag(new Error("llm fetch failed"), { netfail: true, timedOut: isTimeout(e), code: "netfail" });
   }
   await throwForStatus(res, "llm");
 
@@ -1951,9 +1959,10 @@ async function deeplExport(groups, targetLang, target) {
 
 async function byoExportSend(groups, targetLang) {
   const t = await resolveByo();
-  return withNetRetry(() => (t.provider.kind === "deepl"
+  // DeepL retries per request (an export is several), never the whole chunk.
+  return t.provider.kind === "deepl"
     ? deeplExport(groups, targetLang, t)
-    : llmExport(groups, targetLang, t)));
+    : withNetRetry(() => llmExport(groups, targetLang, t));
 }
 
 // One chunk = one solo job on the byo lane, so a download obeys the same pacing
@@ -2141,7 +2150,22 @@ const DEEPL_TARGETS = LANGS.deeplTargets();
 
 // context (optional) is sent along but not translated: DeepL uses it to
 // disambiguate short fragments. That is what makes aligned mode possible here.
+// DeepL takes at most DEEPL_MAX_TEXTS per request and answers 400 beyond
+// that. deeplExport splits between groups, but ONE group (a long run-on in
+// aligned mode) can hold more cues than that on its own, so the list goes out
+// in slices sharing the same context. Each slice gets its own one retry, so a
+// dropped connection on the second slice does not send (and bill) the first
+// one again.
 async function deeplTranslate(texts, targetLang, target, context) {
+  const out = [];
+  for (let i = 0; i < texts.length || i === 0; i += DEEPL_MAX_TEXTS) {
+    const part = texts.slice(i, i + DEEPL_MAX_TEXTS);
+    out.push(...await withNetRetry(() => deeplTranslateOnce(part, targetLang, target, context)));
+    if (texts.length <= DEEPL_MAX_TEXTS) break;
+  }
+  return out;
+}
+async function deeplTranslateOnce(texts, targetLang, target, context) {
   const tl = DEEPL_TARGETS[targetLang];
   if (!tl) {
     throw tag(new Error("deepl target unsupported"), {
@@ -2161,8 +2185,8 @@ async function deeplTranslate(texts, targetLang, target, context) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
     });
-  } catch (_e) {
-    throw tag(new Error("deepl fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw tag(new Error("deepl fetch failed"), { netfail: true, timedOut: isTimeout(e), code: "netfail" });
   }
   await throwForStatus(res, "deepl");
 
