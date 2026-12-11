@@ -73,7 +73,9 @@
   var card = document.getElementById("card");
   if (!subs || !card) return;
 
+  var current = null;
   function showCard(lang, word, el) {
+    current = el;
     var c = DATA[lang].cards[word];
     if (!c) return;
     document.getElementById("cardWord").textContent = word;
@@ -84,6 +86,7 @@
     for (var i = 0; i < active.length; i++) active[i].classList.remove("on");
     if (el) el.classList.add("on");
     card.classList.add("show");
+    if (document.getElementById("cardKnown")) syncButtons();
   }
 
   function render(lang) {
@@ -128,6 +131,26 @@
     var first = subs.querySelectorAll(".w")[0];
     showCard(lang, d.first, first);
   }
+
+  // Known / To study on the card, like the extension: only these buttons mark a word.
+  function syncButtons() {
+    var known = current && current.classList.contains("known");
+    var study = current && current.classList.contains("study");
+    document.getElementById("cardKnown").classList.toggle("on", !!known);
+    document.getElementById("cardStudy").classList.toggle("on", !!study);
+  }
+  document.getElementById("cardKnown").addEventListener("click", function () {
+    if (!current) return;
+    current.classList.toggle("known");
+    current.classList.remove("study");
+    syncButtons();
+  });
+  document.getElementById("cardStudy").addEventListener("click", function () {
+    if (!current) return;
+    current.classList.toggle("study");
+    current.classList.remove("known");
+    syncButtons();
+  });
 
   var tabs = document.querySelectorAll(".switch button");
   for (var i = 0; i < tabs.length; i++) {
