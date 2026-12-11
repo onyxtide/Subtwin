@@ -901,7 +901,13 @@
   // told to go and configure Ollama. So the local wording follows the ADDRESS,
   // not merely the fact that the reader typed one.
   function isLoopback(origin) {
-    const h = String(origin || "").replace(/^https?:\/\//, "").split(/[:/]/)[0].toLowerCase();
+    // Through URL: splitting on ":" cut "[::1]:11434" down to "[" and the
+    // IPv6 loopback never counted as local.
+    const raw = String(origin || "").trim();
+    let h = "";
+    try { h = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "http://" + raw).hostname; }
+    catch (_e) { h = raw.split(/[/]/)[0]; }
+    h = h.toLowerCase();
     return h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1";
   }
 
