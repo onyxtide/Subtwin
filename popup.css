@@ -713,3 +713,58 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
   padding: 5px 11px; border: 1px dashed var(--line-hi); border-radius: 999px; color: var(--muted);
 }
 .pair-add:hover { color: var(--txt); border-color: var(--accent); }
+
+/* ======================= QUIET STUDIO (2026-12) =======================
+   Direction A, picked to match the logo: today's colours with the boxes taken
+   away. Sections become one calm list split by hairlines, on/off settings are
+   switches lined up on the right, and coral shows only where something is on.
+   Written as a layer over the rules above so every skin keeps working: it only
+   uses the palette variables. */
+.ctrl { padding: 4px 0 0; gap: 0; }
+.card {
+  background: transparent; border: 0; border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 15px 16px 16px; gap: 13px;
+}
+.preview { padding: 13px 16px 13px; }
+.preview-frame { border-radius: 12px; }
+.fold-head { margin: -15px -16px -16px; padding: 15px 16px 16px; }
+.card-fold.open .fold-head { margin-bottom: 0; padding-bottom: 0; }
+.fold-head:focus-visible { border-radius: 0; }
+
+/* Fields sit on the page, not in wells. */
+select, .seg, .tabs, .tip, .byo { background: var(--surface); }
+.seg button.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tab.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pair, .pair-add { background: transparent; }
+.pair.on { background: var(--accent-dim); }
+
+/* Checkboxes become switches, label on the left, switch on the right. */
+.chk { justify-content: space-between; flex-direction: row-reverse; gap: 12px; width: 100%; }
+.chk > :not(input) { flex: 1; min-width: 0; }
+.chk input {
+  width: 34px; height: 20px; border-radius: 999px;
+  background: var(--line); border: 0; position: relative;
+  transition: background .15s ease;
+}
+.chk input::before {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--muted); transition: transform .15s ease, background .15s ease;
+}
+.chk:hover input:not(:checked) { background: var(--line-hi); }
+.chk input:checked { background: var(--accent); }
+.chk input:checked::before { transform: translateX(14px); background: #fff; }
+.chk input:checked::after { content: none; }
+.switch input:checked + .switch-track { background: var(--accent); }
+.switch input:checked + .switch-track .switch-thumb { background: #fff; }
+
+/* One coral thing per screen: the big buttons go quiet until pointed at. */
+.export-btn {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.export-btn:hover { background: var(--accent-dim); filter: none; }
+.reset { background: transparent; }
+.ficon:hover { background: transparent; border-color: transparent; color: var(--accent); }
+.ft { margin-top: 0; }
