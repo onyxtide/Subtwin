@@ -89,10 +89,10 @@
     "message": "Oma avain (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automaattinen</b>: käyttää YouTuben koko raidan käännöstä, kun video tukee sitä, ja vaihtaa älykkäisiin lauseisiin, kun ei tue.<br><b>Koko raita</b>: YouTuben oma käännös; kohdistettu ruutu ruudulta. Runsas käyttö voi saada YouTuben rajoittamaan sitä hetkellisesti — laajennus odottaa ja pyytää uudelleen.<br><b>Älykkäät lauseet</b>: kokoaa pirstaleiset tekstitykset kokonaisiksi lauseiksi ja kääntää ne Googlen ilmaisen rajapinnan kautta — selkeämpi kieli kuin koko raidalla sekavilla raidoilla, mutta runsas käyttö voi aiheuttaa käyttörajoituksen sielläkin; laajennus hidastaa ja yrittää uudelleen.<br><b>Oma avain</b>: lähettää kootun lauseen määrittämällesi tarjoajalle."
+    "message": "<b>Automaattinen</b>: käyttää YouTuben koko raidan käännöstä, kun video tukee sitä, ja vaihtaa älykkäisiin lauseisiin, kun ei tue.<br><b>Koko raita</b>: YouTuben oma käännös; kohdistettu ruutu ruudulta. Runsas käyttö voi saada YouTuben rajoittamaan sitä hetkellisesti: laajennus odottaa ja pyytää uudelleen.<br><b>Älykkäät lauseet</b>: kokoaa pirstaleiset tekstitykset kokonaisiksi lauseiksi ja kääntää ne Googlen ilmaisen rajapinnan kautta, selkeämpi kieli kuin koko raidalla sekavilla raidoilla, mutta runsas käyttö voi aiheuttaa käyttörajoituksen sielläkin; laajennus hidastaa ja yrittää uudelleen.<br><b>Oma avain</b>: lähettää kootun lauseen määrittämällesi tarjoajalle."
   },
   "backendGtxHint": {
-    "message": "Käyttää Googlen ilmaista rajapintaa — runsas käyttö voi aiheuttaa lyhyen käyttörajoituksen; laajennus säätelee tahtiaan ja yrittää automaattisesti uudelleen."
+    "message": "Käyttää Googlen ilmaista rajapintaa: runsas käyttö voi aiheuttaa lyhyen käyttörajoituksen; laajennus säätelee tahtiaan ja yrittää automaattisesti uudelleen."
   },
   "backendStatusTlang": {
     "message": "Tämä video: koko raidan käännös (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Tämä video: älykkäät lauseet (Google)"
   },
   "backendStatusLimited": {
-    "message": "Käännösrajapinta on asettanut käyttörajoituksen — hidastetaan ja yritetään automaattisesti uudelleen. Jo käännetyt rivit toimivat edelleen."
+    "message": "Käännösrajapinta on asettanut käyttörajoituksen: hidastetaan ja yritetään automaattisesti uudelleen. Jo käännetyt rivit toimivat edelleen."
   },
   "backendStatusSame": {
-    "message": "Tämän videon tekstitykset ovat jo käännöskielelläsi — ei käännettävää."
+    "message": "Tämän videon tekstitykset ovat jo käännöskielelläsi: ei käännettävää."
   },
   "secLayout": {
     "message": "Asettelu"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Säilytä asetukset",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Nollaa kaikki",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Poista kaksikieliset tekstitykset"
@@ -248,19 +248,19 @@
     "message": "Tekstitykset ladattu"
   },
   "exportNoTrans": {
-    "message": "Tälle videolle ei ole käännöstä — kokeile koko raidan moottoria tai toista käännöskieltä."
+    "message": "Tälle videolle ei ole käännöstä: kokeile koko raidan moottoria tai toista käännöskieltä."
   },
   "exportLimited": {
-    "message": "YouTube rajoittaa koko raidan käännöstä juuri nyt — yritä uudelleen minuutin kuluttua. Kun vaihdat kohdan Moottori valintaan Oma avain, vientikortti tarjoaa rastin, jolla rajoituksen voi kiertää."
+    "message": "YouTube rajoittaa koko raidan käännöstä juuri nyt: yritä uudelleen minuutin kuluttua. Kun vaihdat kohdan Moottori valintaan Oma avain, vientikortti tarjoaa rastin, jolla rajoituksen voi kiertää."
   },
   "exportNoCues": {
-    "message": "Ei ladattavia tekstityksiä — toista muutama sekunti, jotta tekstitykset latautuvat, ja yritä sitten uudelleen."
+    "message": "Ei ladattavia tekstityksiä: toista muutama sekunti, jotta tekstitykset latautuvat, ja yritä sitten uudelleen."
   },
   "exportNotYoutube": {
     "message": "Avaa YouTube-videon sivu viedäksesi."
   },
   "exportFailed": {
-    "message": "Vienti epäonnistui — päivitä sivu ja yritä uudelleen."
+    "message": "Vienti epäonnistui: päivitä sivu ja yritä uudelleen."
   },
   "updateNotesLabel": {
     "message": "Avaa julkaisutiedot päivitysten jälkeen"
@@ -294,7 +294,7 @@
     "message": "Sivusto"
   },
   "byoSiteHint": {
-    "message": "Valitse sivusto, jolla rekisteröidyit — ne ovat erillisiä alustoja, eikä toisen avain kelpaa toisella."
+    "message": "Valitse sivusto, jolla rekisteröidyit: ne ovat erillisiä alustoja, eikä toisen avain kelpaa toisella."
   },
   "byoSiteGlobal": {
     "message": "Kansainvälinen"
@@ -355,7 +355,7 @@
     "message": "Tarvitsetko apua asetuksissa?"
   },
   "byoLocalHint": {
-    "message": "API-avain pysyy tässä selaimessa, tällä koneella, eikä sitä synkronoida tilillesi. Se menee vain yhteen paikkaan: valitsemallesi tarjoajalle valtuutusotsikkona jokaisessa pyynnössä — ja niin tekee myös tekstityksen teksti."
+    "message": "API-avain pysyy tässä selaimessa, tällä koneella, eikä sitä synkronoida tilillesi. Se menee vain yhteen paikkaan: valitsemallesi tarjoajalle valtuutusotsikkona jokaisessa pyynnössä, ja niin tekee myös tekstityksen teksti."
   },
   "byoErrNoProvider": {
     "message": "Valitse ensin palveluntarjoaja."
@@ -364,50 +364,50 @@
     "message": "Syötä ensin API-avain, paina sitten Tallenna ja testaa."
   },
   "byoErrNoModel": {
-    "message": "Valitse ensin malli — valitse listasta tai paina ”Listaa mallit avaimellani”."
+    "message": "Valitse ensin malli: valitse listasta tai paina ”Listaa mallit avaimellani”."
   },
   "byoErrNoModelEmpty": {
     "message": "Tämä palveluntarjoaja ei toimita listaa. Hae ensin saatavilla olevat mallit tai kirjoita mallin nimi itse."
   },
   "byoErrNotApi": {
-    "message": "Osoite vastasi verkkosivulla, ei API:lla — yleensä kirjautumissivu tai verkko, joka sieppaa pyynnöt. Tarkista osoite tai kokeile toista verkkoa."
+    "message": "Osoite vastasi verkkosivulla, ei API:lla, yleensä kirjautumissivu tai verkko, joka sieppaa pyynnöt. Tarkista osoite tai kokeile toista verkkoa."
   },
   "byoErrBadBaseUrl": {
-    "message": "API-perusosoitteen on oltava täydellinen osoite, joka alkaa https:// — http:// toimii vain localhost ja 127.0.0.1 osoitteille."
+    "message": "API-perusosoitteen on oltava täydellinen osoite, joka alkaa https://; http:// toimii vain localhost ja 127.0.0.1 osoitteille."
   },
   "byoErrNoPerm": {
     "message": "Ilman lupaa kyseiseen API-palvelimeen laajennus ei voi yhdistää. Paina ”Tallenna ja testaa” uudelleen ja myönnä lupa."
   },
   "byoErrAuth": {
-    "message": "Avain hylättiin (401) — tarkista, että se kopioitiin kokonaan ja on yhä voimassa."
+    "message": "Avain hylättiin (401): tarkista, että se kopioitiin kokonaan ja on yhä voimassa."
   },
   "byoErrForbiddenLocal": {
     "message": "Tämän koneen palvelin hylkäsi kutsun (403). Sille ei todennäköisesti ole kerrottu sallia laajennusta: OLLAMA_ORIGINS Ollamalle, CORS-kytkin LM Studiossa."
   },
   "byoErrForbidden": {
-    "message": "Palveluntarjoaja hylkäsi tämän kutsun (403). Avain on yleensä kunnossa, mutta tili ei saa tehdä sitä — maksamaton saldo, kesken oleva henkilöllisyystarkistus, malli jota ei ole otettu käyttöön tai alue. Tarkista tili palveluntarjoajan konsolista."
+    "message": "Palveluntarjoaja hylkäsi tämän kutsun (403). Avain on yleensä kunnossa, mutta tili ei saa tehdä sitä: maksamaton saldo, kesken oleva henkilöllisyystarkistus, malli jota ei ole otettu käyttöön tai alue. Tarkista tili palveluntarjoajan konsolista."
   },
   "byoErrListAuth": {
     "message": "Tällä avaimella ei ole oikeutta lukea listaa. Anna oikeus palveluntarjoajan hallinnassa ja hae uudelleen.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Palveluntarjoaja rajoittaa pyyntötahtia — hidastetaan ja yritetään automaattisesti uudelleen."
+    "message": "Palveluntarjoaja rajoittaa pyyntötahtia: hidastetaan ja yritetään automaattisesti uudelleen."
   },
   "byoErrLimitedTest": {
     "message": "Palveluntarjoaja rajoittaa pyyntöjä. Odota hetki ja paina uudelleen."
   },
   "byoErrQuota": {
-    "message": "Tämän tilin saldo tai kiintiö on loppunut tältä jaksolta — täydennä sitä palveluntarjoajan konsolissa jatkaaksesi."
+    "message": "Tämän tilin saldo tai kiintiö on loppunut tältä jaksolta: täydennä sitä palveluntarjoajan konsolissa jatkaaksesi."
   },
   "byoErrBadRequest": {
-    "message": "Päätepiste hylkäsi pyynnön — mallin nimi tai perusosoite voi olla väärin."
+    "message": "Päätepiste hylkäsi pyynnön: mallin nimi tai perusosoite voi olla väärin."
   },
   "byoErrBadShape": {
-    "message": "Malli ei vastannut rivi riviltä kuten pyydettiin, ja pienemmät uudelleenyrityksetkin epäonnistuivat — kokeile toista mallia."
+    "message": "Malli ei vastannut rivi riviltä kuten pyydettiin, ja pienemmät uudelleenyrityksetkin epäonnistuivat: kokeile toista mallia."
   },
   "byoErrReasoning": {
-    "message": "Malli palautti vain päättelyketjunsa eikä käännöstä — valitse malli ilman päättelyä."
+    "message": "Malli palautti vain päättelyketjunsa eikä käännöstä: valitse malli ilman päättelyä."
   },
   "byoErrNetfail": {
     "message": "Päätepisteeseen ei saada yhteyttä (verkko- tai alueellinen rajoitus)."
@@ -416,7 +416,7 @@
     "message": "Osoitteeseen ei saada yhteyttä: palvelin ei ole käynnissä tai se ei salli vielä laajennuksen pääsyä (Ollamassa OLLAMA_ORIGINS, LM Studiossa CORS-kytkin)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Tämä palveluntarjoaja ei tue valitsemaasi kieltä — vaihda kieltä tai moottoria."
+    "message": "Tämä palveluntarjoaja ei tue valitsemaasi kieltä: vaihda kieltä tai moottoria."
   },
   "byoErrFailed": {
     "message": "Yhteys epäonnistui. Yritä hetken kuluttua uudelleen."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” ei ole enää tämän palveluntarjoajan listalla — valitse toinen yllä.",
+    "message": "“$MODEL$” ei ole enää tämän palveluntarjoajan listalla: valitse toinen yllä.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Malleja ei voitu listata — kirjoita mallin nimi sen sijaan."
+    "message": "Malleja ei voitu listata: kirjoita mallin nimi sen sijaan."
   },
   "optModelCustom": {
     "message": "Mukautettu…"
   },
   "optNoModelsYet": {
-    "message": "Ei mallilistaa vielä — hae lista avaimellasi tai kirjoita nimi."
+    "message": "Ei mallilistaa vielä: hae lista avaimellasi tai kirjoita nimi."
   },
   "optNoModelsYetNoKey": {
-    "message": "Ei mallilistaa vielä — hae lista tai kirjoita nimi."
+    "message": "Ei mallilistaa vielä: hae lista tai kirjoita nimi."
   },
   "optModelEndpointId": {
-    "message": "Tämä palveluntarjoaja vaatii päätepisteen tunnuksen omasta konsolistaan — yllä näkyvässä muodossa — eikä yleistä mallin nimeä."
+    "message": "Tämä palveluntarjoaja vaatii päätepisteen tunnuksen omasta konsolistaan (yllä näkyvässä muodossa) eikä yleistä mallin nimeä."
   },
   "optShowKey": {
     "message": "Näytä"
@@ -504,7 +504,7 @@
     "message": "Neljä asiaa. Käyttöä varten ei tarvitse säätää mitään."
   },
   "startS1Title": {
-    "message": "Avaa video — siinä kaikki"
+    "message": "Avaa video: siinä kaikki"
   },
   "startS1Body": {
     "message": "Mikä tahansa YouTube-video, jossa on tekstitys: kaksi riviä ilmestyy itsestään."
@@ -581,7 +581,7 @@
     "message": "Mallia ei valittu"
   },
   "exportUsesYouTube": {
-    "message": "Lataus käyttää YouTuben omaa koko raidan käännöstä — ilmaista, eikä se kuluta API-avaintasi."
+    "message": "Lataus käyttää YouTuben omaa koko raidan käännöstä: ilmaista, eikä se kuluta API-avaintasi."
   },
   "exportUseByo": {
     "message": "Käännä omalla avaimella (tarkempi, kuluttaa kiintiötä)"
@@ -590,7 +590,7 @@
     "message": "Koko raita käännetään palveluntarjoajallasi avaimellasi. Näet arvion ennen kuin mitään lähetetään."
   },
   "exportConfirm": {
-    "message": "Käännä $N$ tekstitysriviä palvelulla $NAME$ — noin $REQ$ pyyntöä omasta kiintiöstäsi. Koko raita lähtee selaimestasi tälle palvelulle; toiston aikana lähetetään vain ne osat, joita oikeasti katsot.",
+    "message": "Käännä $N$ tekstitysriviä palvelulla $NAME$: noin $REQ$ pyyntöä omasta kiintiöstäsi. Koko raita lähtee selaimestasi tälle palvelulle; toiston aikana lähetetään vain ne osat, joita oikeasti katsot.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Arvostele Chrome Web Storessa"
   },
   "optNeedKey": {
-    "message": "Ei avainta vielä — tätä palveluntarjoajaa ei voi käyttää ennen kuin lisäät avaimen."
+    "message": "Ei avainta vielä: tätä palveluntarjoajaa ei voi käyttää ennen kuin lisäät avaimen."
   },
   "optNeedBase": {
-    "message": "Ei päätepisteen osoitetta vielä — tätä palveluntarjoajaa ei voi käyttää ennen kuin lisäät osoitteen."
+    "message": "Ei päätepisteen osoitetta vielä: tätä palveluntarjoajaa ei voi käyttää ennen kuin lisäät osoitteen."
   },
   "optBaseHint": {
-    "message": "Base URL tai täysi päätepiste käyvät molemmat, esim. https://example.com/v1 tai https://example.com/v1/chat/completions. Tämän koneen mallipalvelin käyttää omaa porttiaan — http://localhost:11434/v1 Ollamalle, http://localhost:1234/v1 LM Studiolle. Avaimen voi jättää tyhjäksi; http toimii vain loopback-osoitteille."
+    "message": "Base URL tai täysi päätepiste käyvät molemmat, esim. https://example.com/v1 tai https://example.com/v1/chat/completions. Tämän koneen mallipalvelin käyttää omaa porttiaan: http://localhost:11434/v1 Ollamalle, http://localhost:1234/v1 LM Studiolle. Avaimen voi jättää tyhjäksi; http toimii vain loopback-osoitteille."
   },
   "startS1Alt": {
     "message": "Soittimen kaavio: alkuperäinen rivi ja käännetty rivi kuvan alareunassa"
@@ -689,13 +689,13 @@
     "message": "Soittimessa on pieni valikko"
   },
   "startS4Body": {
-    "message": "Pieni nuoli tekstityspainikkeen vieressä avaa valikon: tekstitykset, lue ääneen, tekstin valinta, videon tiivistelmä ja asetukset — poistumatta soittimesta."
+    "message": "Pieni nuoli tekstityspainikkeen vieressä avaa valikon: tekstitykset, puhutut tekstitykset, tekstin valinta, videon tiivistelmä ja asetukset, poistumatta soittimesta."
   },
   "startS4Alt": {
     "message": "Soittimen kuva: pieni nuoli tekstityspainikkeen vieressä oikealla alhaalla avaa pienen valikon"
   },
   "menuHintBubble": {
-    "message": "Lue ääneen, videon tiivistelmä, tekstin valinta — kaikki tämän pienen nuolen takana"
+    "message": "Puhutut tekstitykset, videon tiivistelmä, tekstin valinta: kaikki tämän pienen nuolen takana"
   },
   "langManage": {
     "message": "Hallitse kieliä…"
@@ -762,7 +762,7 @@
     "message": "Käyttöliittymän kieli"
   },
   "uiLocaleAuto": {
-    "message": "Automaattinen — seuraa selainta"
+    "message": "Automaattinen: seuraa selainta"
   },
   "uiLocaleHint": {
     "message": "Tämän laajennuksen omien valikoiden ja asetusten kieli. Muutama suoraan videolle piirretty teksti seuraa yhä selaimen kieltä. Tekstitysten käännöskieli valitaan ponnahdusikkunassa; ”Käännöskielet”-näkymä päättää vain, mitkä kielet siellä näkyvät."
@@ -795,7 +795,7 @@
     "message": "Tekstitys päälle tai pois"
   },
   "cmdToggleTts": {
-    "message": "Ääneen lukeminen päälle tai pois"
+    "message": "Puhutut tekstitykset päälle tai pois"
   },
   "cmdToggleTransLine": {
     "message": "Näytä tai piilota käännösrivi"
@@ -810,25 +810,25 @@
     "message": "Chrome pitää nämä näppäimet, ei laajennus. Aluksi mitään ei ole sidottu; sidottavissa on kolme: tekstitykset päälle/pois, ääneen luku päälle/pois ja käännösrivin näyttäminen tai piilottaminen."
   },
   "optShortcutsFallback": {
-    "message": "Sivu ei auennut täältä — liitä chrome://extensions/shortcuts osoiteriville."
+    "message": "Sivu ei auennut täältä: liitä chrome://extensions/shortcuts osoiteriville."
   },
   "startTargetLabel": {
     "message": "Käännöskieli"
   },
   "startTargetHint": {
-    "message": "Arvattu selaimen kieliasetuksista, kun laajennus asennettiin. Muuta tätä, jos arvaus on väärä — kielen voi vaihtaa ponnahdusikkunasta milloin tahansa."
+    "message": "Arvattu selaimen kieliasetuksista, kun laajennus asennettiin. Muuta tätä, jos arvaus on väärä: kielen voi vaihtaa ponnahdusikkunasta milloin tahansa."
   },
   "diagCopy": {
     "message": "Kopioi diagnostiikkatiedot"
   },
   "diagCopied": {
-    "message": "Kopioitu — liitä se sähköpostiin tai vikailmoitukseen"
+    "message": "Kopioitu: liitä se sähköpostiin tai vikailmoitukseen"
   },
   "diagCopyFail": {
-    "message": "Kopiointi epäonnistui — ota sen sijaan kuvakaappaus"
+    "message": "Kopiointi epäonnistui: ota sen sijaan kuvakaappaus"
   },
   "optNavReadaloud": {
-    "message": "Lue ääneen"
+    "message": "Puhutut tekstitykset"
   },
   "ttsIntro": {
     "message": "Lue käännetty rivi ääneen. Selaimen omat äänet eivät tarvitse avainta lainkaan; pilvipalvelut asetetaan ja testataan täällä."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Suurin osa selaimen omista äänistä on asennettu tälle tietokoneelle, ja ne puhuvat rivin täällä. Muutama ei: Chrome tarjoaa myös verkkoääniä — ne, joiden nimet alkavat \"Google\"-sanalla — ja niiden kohdalla selain lähettää rivin valmistajalleen. Pilvipalveluntarjoajaa käytettäessä puhuttava teksti menee vain valitsemallesi palveluntarjoajalle, ja avain pysyy tällä koneella."
+    "message": "Suurin osa selaimen omista äänistä on asennettu tälle tietokoneelle, ja ne puhuvat rivin täällä. Muutama ei: Chrome tarjoaa myös verkkoääniä (ne, joiden nimet alkavat \"Google\"-sanalla) ja niiden kohdalla selain lähettää rivin valmistajalleen. Pilvipalveluntarjoajaa käytettäessä puhuttava teksti menee vain valitsemallesi palveluntarjoajalle, ja avain pysyy tällä koneella."
   },
   "ttsEnableLabel": {
     "message": "Lue käännös ääneen videossa"
   },
   "ttsVolLabel": {
-    "message": "Lue ääneen -voimakkuus"
+    "message": "Puhuttujen tekstitysten äänenvoimakkuus"
   },
   "ttsDuckLabel": {
     "message": "Alkuperäinen ääni puhuttaessa"
@@ -863,7 +863,7 @@
     "message": "Puhuu"
   },
   "ttsStatusOn": {
-    "message": "Lue ääneen päällä"
+    "message": "Puhutut tekstitykset päällä"
   },
   "ttsStatusCounts": {
     "message": "$N$ riviä tässä videossa · $M$ ohitettu",
@@ -897,7 +897,7 @@
     "message": "ääntä ei kuulunut"
   },
   "ttsEnableHint": {
-    "message": "Kun päällä, jokaisen tekstityksen käännös luetaan ääneen sen ilmestyessä; rivi, jonka käännös ei ehdi ajoissa, ohitetaan eikä sitä kurota myöhemmin. Riviä luettaessa alkuperäinen ääni laskee alla asetettuun tasoon. Pitkä rivi hidastaa kuvaa hieman ja lainaa sen jälkeisen tauon — sekä pilviäänillä että selaimen omalla; alla oleva kytkin jatkaa hidastusta, jotta useampi rivi ehditään lukea."
+    "message": "Kun päällä, jokaisen tekstityksen käännös luetaan ääneen sen ilmestyessä; rivi, jonka käännös ei ehdi ajoissa, ohitetaan eikä sitä kurota myöhemmin. Riviä luettaessa alkuperäinen ääni laskee alla asetettuun tasoon. Pitkä rivi hidastaa kuvaa hieman ja lainaa sen jälkeisen tauon: sekä pilviäänillä että selaimen omalla; alla oleva kytkin jatkaa hidastusta, jotta useampi rivi ehditään lukea."
   },
   "ttsRegionLabel": {
     "message": "Palvelualue"
@@ -927,7 +927,7 @@
     "message": "Rivityyli"
   },
   "ttsOpenSettings": {
-    "message": "Lue ääneen -asetukset"
+    "message": "Puhuttujen tekstitysten asetukset"
   },
   "ttsGroupPlayback": {
     "message": "Toisto"
@@ -942,7 +942,7 @@
     "message": "Jotain vialla"
   },
   "troubleStep1": {
-    "message": "Tarkista ensin ponnahdusikkunan kytkin — pois päältä koko tekstityskerros pysyy poissa."
+    "message": "Tarkista ensin ponnahdusikkunan kytkin: pois päältä koko tekstityskerros pysyy poissa."
   },
   "troubleStep2": {
     "message": "Onko tällä videolla tekstityksiä lainkaan? Kokeile soittimen CC-painiketta: ilman alkuperäistä ei ole mitään käännettävää."
@@ -951,7 +951,7 @@
     "message": "Kokeile suosittua videota. Jos kaikki muu toimii ja vain tämä ei, vika on yleensä tämän videon tekstitysraidassa."
   },
   "troubleDiagHint": {
-    "message": "Yhä jumissa? Liitä diagnostiikkatiedot sähköpostiisi tai issueen — niissä on versio, moottorin tila ja mitä nykyinen välilehti tekee, mikä säästää yhden tai kaksi viestikierrosta."
+    "message": "Yhä jumissa? Liitä diagnostiikkatiedot sähköpostiisi tai issueen: niissä on versio, moottorin tila ja mitä nykyinen välilehti tekee, mikä säästää yhden tai kaksi viestikierrosta."
   },
   "ttsPreview": {
     "message": "Esikatselu"
@@ -960,7 +960,7 @@
     "message": "Toistetaan…"
   },
   "ttsPreviewFail": {
-    "message": "Toisto epäonnistui — tarkista avain ja kokeile Tallenna ja testaa"
+    "message": "Toisto epäonnistui: tarkista avain ja kokeile Tallenna ja testaa"
   },
   "ttsFetchVoices": {
     "message": "Hae tämän kielen täysi lista avaimellasi"
@@ -980,10 +980,10 @@
     "message": "Takaisin tavallisiin ääniin (ne seuraavat kieltä)"
   },
   "ttsVoicesNone": {
-    "message": "Tällä palveluntarjoajalla ei ole lisäääniä tälle kielelle — sisäänrakennetut äänet toimivat silti."
+    "message": "Tällä palveluntarjoajalla ei ole lisäääniä tälle kielelle: sisäänrakennetut äänet toimivat silti."
   },
   "ttsVoicesSuggested": {
-    "message": "Haettu $N$ ääntä — ne ovat ehdotuksia yllä olevan kentän alla.",
+    "message": "Haettu $N$ ääntä: ne ovat ehdotuksia yllä olevan kentän alla.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Selaimesi omat äänet (ilmainen)"
   },
   "ttsErrRefused": {
-    "message": "Palveluntarjoaja hylkäsi tämän pyynnön — kokeile toista ääntä."
+    "message": "Palveluntarjoaja hylkäsi tämän pyynnön: kokeile toista ääntä."
   },
   "ttsErrNoAudio": {
-    "message": "Ääntä ei kuulunut — yritä uudelleen tai valitse toinen ääni."
+    "message": "Ääntä ei kuulunut: yritä uudelleen tai valitse toinen ääni."
   },
   "popupVoiceMore": {
     "message": "Muita ääniä…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Ota tekstitykset ensin käyttöön tiivistääksesi — tiivistelmä luodaan tekstitysraidasta."
+    "message": "Ota tekstitykset ensin käyttöön tiivistääksesi: tiivistelmä luodaan tekstitysraidasta."
   },
   "sumNeedKey": {
     "message": "Tiivistelmä vaatii oman palvelusi: palveluntarjoajan, jolle annoit avaimen, tai paikallisen mallin tällä koneella. Ilmaiset moottorit vain kääntävät, eivät tiivistä.",
@@ -1058,7 +1058,7 @@
     "message": "Tiivistä uudelleen"
   },
   "sumFail": {
-    "message": "Tiivistelmä epäonnistui – yritä myöhemmin uudelleen.",
+    "message": "Tiivistelmä epäonnistui: yritä myöhemmin uudelleen.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Käännöspäätepiste rajoittaa pyyntöjä — jatketaan noin $SECONDS$ s kuluttua.",
+    "message": "Käännöspäätepiste rajoittaa pyyntöjä: jatketaan noin $SECONDS$ s kuluttua.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Sekä perus-URL että täysi päätepiste käyvät, esim. http://localhost:8880/v1 tai http://localhost:8880/v1/audio/speech (paikalliset puhepalvelimet kuten Kokoro tai openai-edge-tts). Avaimen voi jättää tyhjäksi; pelkkä http toimii vain loopback-osoitteille."
   },
   "optTtsNeedUrl": {
-    "message": "Päätepisteen osoite puuttuu — tätä palveluntarjoajaa ei voi käyttää ennen kuin lisäät sen."
+    "message": "Päätepisteen osoite puuttuu: tätä palveluntarjoajaa ei voi käyttää ennen kuin lisäät sen."
   },
   "ttsSkipRefused": {
     "message": "palveluntarjoaja hylkäsi nämä pyynnöt"
@@ -1127,13 +1127,13 @@
     "message": "palveluntarjoajaan ei saatu yhteyttä"
   },
   "statusTrackRetry": {
-    "message": "Tekstitysraita ei saapunut — yritetään automaattisesti uudelleen. Kiire? Päivitä sivu ja yritä heti."
+    "message": "Tekstitysraita ei saapunut: yritetään automaattisesti uudelleen. Kiire? Päivitä sivu ja yritä heti."
   },
   "ttsCompleteLabel": {
     "message": "Yritä puhua jokainen rivi loppuun (kuva hidastuu tiheissä kohdissa)"
   },
   "ttsCompleteHint": {
-    "message": "Suuremmilla nopeuksilla pitkät rivit jäävät usein kesken, kun seuraava alkaa. Kun tämä on päällä, kuva hidastuu niin paljon kuin rivi tarvitsee — ei kuitenkaan alle neljännekseen valitsemastasi nopeudesta — ja kiri kiinni tauoissa. Kun kuva on hidastunut näin syvälle, videon oma ääni vaimenee alemmas kuin asettamasi taso, aina hiljaisuuteen asti."
+    "message": "Suuremmilla nopeuksilla pitkät rivit jäävät usein kesken, kun seuraava alkaa. Kun tämä on päällä, kuva hidastuu niin paljon kuin rivi tarvitsee: ei kuitenkaan alle neljännekseen valitsemastasi nopeudesta, ja kiri kiinni tauoissa. Kun kuva on hidastunut näin syvälle, videon oma ääni vaimenee alemmas kuin asettamasi taso, aina hiljaisuuteen asti."
   },
   "ttsCompleteHintText": {
     "message": "Tällä nopeudella moni rivi katkeaa kesken. Kun tämä on päällä, kuva hidastuu tarpeen mukaan, jotta useampi rivi luetaan loppuun."
@@ -1162,7 +1162,7 @@
     "message": "ei ääntä tälle kielelle"
   },
   "ttsNoVoiceForLang": {
-    "message": "Tällä tietokoneella ei ole ääntä, joka lukee kieltä $NAME$. Alla on muiden kielten ääniä — valitse yksi, niin rivi luetaan kyseisen kielen aksentilla.",
+    "message": "Tällä tietokoneella ei ole ääntä, joka lukee kieltä $NAME$. Alla on muiden kielten ääniä: valitse yksi, niin rivi luetaan kyseisen kielen aksentilla.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ ei voi puhua juuri nyt. Valitse toinen yllä olevasta rivistä — selaimesi omat äänet ovat siinä listassa.",
+    "message": "$NAME$ ei voi puhua juuri nyt. Valitse toinen yllä olevasta rivistä: selaimesi omat äänet ovat siinä listassa.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Osoitteessa on avain. Poista se osoitteesta ja liitä se API-avainkenttään — osoite synkronoidaan selaintiliisi, avainkenttää ei."
+    "message": "Osoitteessa on avain. Poista se osoitteesta ja liitä se API-avainkenttään: osoite synkronoidaan selaintiliisi, avainkenttää ei."
   },
   "backendStatusNoTrack": {
     "message": "Tälle videolle ei löytynyt tekstitysraitaa, joten näytettävää ei ole.",
@@ -1322,5 +1322,14 @@
   "popupSummarize": {
     "message": "Tiivistä tämä video",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Tue Subtwinia"
+  },
+  "ftSupportLabel": {
+    "message": "Tue"
+  },
+  "supportBody": {
+    "message": "Subtwin on ilmainen ja pysyy ilmaisena, ilman mainoksia ja tiliä. Jos se auttaa sinua oppimaan, voit tukea kehitystä pienellä lahjoituksella."
   }
 }

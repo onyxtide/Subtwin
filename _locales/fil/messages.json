@@ -92,10 +92,10 @@
     "message": "Sarili mong key (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: ginagamit ang buong-track na pagsasalin ng YouTube kapag sinusuportahan ng video, at lumilipat sa matalinong pangungusap kapag hindi.<br><b>Buong track</b>: sariling pagsasalin ng YouTube; naka-align ang bawat cue. Sa mabigat na gamit, puwedeng limitahan ito sandali ng YouTube — maghihintay ang extension at tatanong ulit.<br><b>Matalinong pangungusap</b>: tinitipon ang pira-pirasong caption para maging buong pangungusap, tapos isinasalin sa libreng endpoint ng Google — mas maayos ang salita kaysa buong-track sa magulong track, pero sa mabigat na gamit puwede ring limitahan doon; bumabagal ang extension at sinusubukan ulit.<br><b>Sarili mong key</b>: ipinapadala ang nabuong pangungusap sa provider na naka-set mo."
+    "message": "<b>Auto</b>: ginagamit ang buong-track na pagsasalin ng YouTube kapag sinusuportahan ng video, at lumilipat sa matalinong pangungusap kapag hindi.<br><b>Buong track</b>: sariling pagsasalin ng YouTube; naka-align ang bawat cue. Sa mabigat na gamit, puwedeng limitahan ito sandali ng YouTube: maghihintay ang extension at tatanong ulit.<br><b>Matalinong pangungusap</b>: tinitipon ang pira-pirasong caption para maging buong pangungusap, tapos isinasalin sa libreng endpoint ng Google, mas maayos ang salita kaysa buong-track sa magulong track, pero sa mabigat na gamit puwede ring limitahan doon; bumabagal ang extension at sinusubukan ulit.<br><b>Sarili mong key</b>: ipinapadala ang nabuong pangungusap sa provider na naka-set mo."
   },
   "backendGtxHint": {
-    "message": "Ginagamit ang libreng endpoint ng Google — sa mabigat na gamit puwedeng limitahan sandali; inaayos ng extension ang bilis at sinusubukan ulit nang kusa."
+    "message": "Ginagamit ang libreng endpoint ng Google: sa mabigat na gamit puwedeng limitahan sandali; inaayos ng extension ang bilis at sinusubukan ulit nang kusa."
   },
   "backendStatusTlang": {
     "message": "Video na 'to: buong-track na pagsasalin (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Video na 'to: matalinong pangungusap (Google)"
   },
   "backendStatusLimited": {
-    "message": "Nililimitahan ng endpoint ng pagsasalin — bumabagal at sinusubukan ulit nang kusa. Patuloy ang mga linyang naisalin na."
+    "message": "Nililimitahan ng endpoint ng pagsasalin: bumabagal at sinusubukan ulit nang kusa. Patuloy ang mga linyang naisalin na."
   },
   "diagCopy": {
     "message": "Kopyahin ang diagnostic info"
   },
   "diagCopied": {
-    "message": "Nakopya — i-paste sa email o issue"
+    "message": "Nakopya: i-paste sa email o issue"
   },
   "diagCopyFail": {
-    "message": "Hindi nakopya — mag-screenshot na lang"
+    "message": "Hindi nakopya: mag-screenshot na lang"
   },
   "backendStatusSame": {
-    "message": "Naka-subtitle na ang video na 'to sa wika ng pagsasalin mo — walang isasalin."
+    "message": "Naka-subtitle na ang video na 'to sa wika ng pagsasalin mo: walang isasalin."
   },
   "backendStatusNoTrack": {
     "message": "Walang nakitang caption track sa video na 'to, kaya walang ipapakita.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Iwan ang settings ko",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "I-reset ang lahat",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "I-off ang dobleng subtitle"
@@ -273,19 +273,19 @@
     "message": "Na-download na ang mga subtitle"
   },
   "exportNoTrans": {
-    "message": "Walang pagsasalin para sa video na 'to — subukan ang Buong-track na engine o ibang wika ng pagsasalin."
+    "message": "Walang pagsasalin para sa video na 'to: subukan ang Buong-track na engine o ibang wika ng pagsasalin."
   },
   "exportLimited": {
-    "message": "Nililimitahan muna ng YouTube ang buong-track na pagsasalin ngayon — subukan ulit sa loob ng isang minuto. Ilipat ang \"Engine\" sa \"Sarili mong key\" at magkakaroon ng tsek sa export card na umiiwas dito."
+    "message": "Nililimitahan muna ng YouTube ang buong-track na pagsasalin ngayon: subukan ulit sa loob ng isang minuto. Ilipat ang \"Engine\" sa \"Sarili mong key\" at magkakaroon ng tsek sa export card na umiiwas dito."
   },
   "exportNoCues": {
-    "message": "Walang ma-download na subtitle — i-play ng ilang segundo para mag-load ang mga caption, tapos subukan ulit."
+    "message": "Walang ma-download na subtitle: i-play ng ilang segundo para mag-load ang mga caption, tapos subukan ulit."
   },
   "exportNotYoutube": {
     "message": "Magbukas ng page ng YouTube video para mag-export."
   },
   "exportFailed": {
-    "message": "Bigo ang export — i-refresh ang page at subukan ulit."
+    "message": "Bigo ang export: i-refresh ang page at subukan ulit."
   },
   "updateNotesLabel": {
     "message": "Buksan ang release notes pagkatapos ng update"
@@ -319,7 +319,7 @@
     "message": "Site"
   },
   "byoSiteHint": {
-    "message": "Piliin ang site kung saan ka nag-sign up — magkahiwalay na platform ang dalawa at hindi tinatanggap ng isa ang key ng isa."
+    "message": "Piliin ang site kung saan ka nag-sign up: magkahiwalay na platform ang dalawa at hindi tinatanggap ng isa ang key ng isa."
   },
   "byoSiteGlobal": {
     "message": "Internasyonal"
@@ -388,7 +388,7 @@
     "message": "Kailangan ng tulong sa pag-set up nito?"
   },
   "byoLocalHint": {
-    "message": "Nanatili ang API key sa browser na 'to, sa machine na 'to, at hindi naka-sync sa account mo. Pumupunta lang ito sa isang lugar: sa provider na pinili mo, bilang authorization header sa bawat request — at doon din pumupunta ang teksto ng subtitle."
+    "message": "Nanatili ang API key sa browser na 'to, sa machine na 'to, at hindi naka-sync sa account mo. Pumupunta lang ito sa isang lugar: sa provider na pinili mo, bilang authorization header sa bawat request, at doon din pumupunta ang teksto ng subtitle."
   },
   "byoErrNoProvider": {
     "message": "Pumili muna ng provider."
@@ -397,53 +397,53 @@
     "message": "Maglagay muna ng API key, tapos pindutin ang I-save at i-test."
   },
   "byoErrNoModel": {
-    "message": "Pumili muna ng modelo — pumili sa listahan, o pindutin ang “Ilista ang mga modelo gamit ang key ko”."
+    "message": "Pumili muna ng modelo: pumili sa listahan, o pindutin ang “Ilista ang mga modelo gamit ang key ko”."
   },
   "byoErrNoModelEmpty": {
     "message": "Walang listahan ang provider na 'to. Kunin muna ang mga available na modelo, o i-type mismo ang pangalan."
   },
   "byoErrNotApi": {
-    "message": "Web page ang isinagot ng address na 'yon, hindi API — kadalasan login wall o network na humaharang ng request. Tingnan ang address, o subukan ang ibang network."
+    "message": "Web page ang isinagot ng address na 'yon, hindi API: kadalasan login wall o network na humaharang ng request. Tingnan ang address, o subukan ang ibang network."
   },
   "byoErrBadBaseUrl": {
-    "message": "Dapat buong address na nag-uumpisa sa https:// ang API base URL — gumagana lang ang http:// para sa localhost at 127.0.0.1."
+    "message": "Dapat buong address na nag-uumpisa sa https:// ang API base URL, gumagana lang ang http:// para sa localhost at 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "May key sa address. Alisin doon at i-paste sa field ng API key — sine-sync ang address sa browser account mo, hindi ang field ng key."
+    "message": "May key sa address. Alisin doon at i-paste sa field ng API key: sine-sync ang address sa browser account mo, hindi ang field ng key."
   },
   "byoErrNoPerm": {
     "message": "Kung walang permiso na maabot ang API host na 'yon, hindi makakakonekta ang extension. Pindutin ulit ang “I-save at i-test” at payagan ito."
   },
   "byoErrAuth": {
-    "message": "Tinanggihan ang key (401) — tingnan kung buo ang nakopya at aktibo pa."
+    "message": "Tinanggihan ang key (401): tingnan kung buo ang nakopya at aktibo pa."
   },
   "byoErrForbiddenLocal": {
     "message": "Tinanggihan ng server sa machine na 'to ang tawag (403). Malamang hindi pa sinabihan na payagan ang extension: OLLAMA_ORIGINS para sa Ollama, ang CORS switch sa LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Tinanggihan ng provider ang tawag na 'to (403). Kadalasan ayos ang key at hindi pinapayagan ng account — hindi pa bayad, pending pa ang identity check, hindi naka-on ang modelo, o ang rehiyon. Tingnan ang account sa console ng provider."
+    "message": "Tinanggihan ng provider ang tawag na 'to (403). Kadalasan ayos ang key at hindi pinapayagan ng account: hindi pa bayad, pending pa ang identity check, hindi naka-on ang modelo, o ang rehiyon. Tingnan ang account sa console ng provider."
   },
   "byoErrListAuth": {
     "message": "Hindi puwedeng basahin ng key na 'to ang listahan. Bigyan ng permiso sa dashboard ng provider, tapos kunin ulit.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Nililimitahan muna ng provider — bumabagal at sinusubukan ulit nang kusa."
+    "message": "Nililimitahan muna ng provider: bumabagal at sinusubukan ulit nang kusa."
   },
   "byoErrLimitedTest": {
     "message": "Nililimitahan muna ng provider. Sandali, tapos pindutin ulit."
   },
   "byoErrQuota": {
-    "message": "Wala nang credit o quota ang account na 'to para sa kasalukuyang panahon — mag-top up sa console ng provider para magpatuloy."
+    "message": "Wala nang credit o quota ang account na 'to para sa kasalukuyang panahon: mag-top up sa console ng provider para magpatuloy."
   },
   "byoErrBadRequest": {
-    "message": "Tinanggihan ng endpoint ang request — puwedeng mali ang pangalan ng modelo o base URL."
+    "message": "Tinanggihan ng endpoint ang request: puwedeng mali ang pangalan ng modelo o base URL."
   },
   "byoErrBadShape": {
-    "message": "Hindi sumagot ang modelo nang linya-linya gaya ng hinihingi, at bigo rin ang mas maliliit na retry — subukan ang ibang modelo."
+    "message": "Hindi sumagot ang modelo nang linya-linya gaya ng hinihingi, at bigo rin ang mas maliliit na retry: subukan ang ibang modelo."
   },
   "byoErrReasoning": {
-    "message": "Chain of thought lang ang ibinalik ng modelong 'yon, walang pagsasalin — pumili ng non-thinking na modelo."
+    "message": "Chain of thought lang ang ibinalik ng modelong 'yon, walang pagsasalin: pumili ng non-thinking na modelo."
   },
   "byoErrNetfail": {
     "message": "Hindi maabot ang endpoint na 'yon (network o restriksyon sa rehiyon)."
@@ -452,7 +452,7 @@
     "message": "Hindi maabot ang address na 'yon: hindi tumatakbo ang server, o hindi pa sinabihan na payagan ang extension (OLLAMA_ORIGINS para sa Ollama, ang CORS switch sa LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Hindi maisalin ng provider na 'to sa wikang pinili mo — palitan ang wika o ang engine."
+    "message": "Hindi maisalin ng provider na 'to sa wikang pinili mo: palitan ang wika o ang engine."
   },
   "byoErrFailed": {
     "message": "Bigo ang koneksyon. Subukan ulit sandali."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "Wala na ang “$MODEL$” sa listahan ng provider na 'to — pumili ng iba sa itaas.",
+    "message": "Wala na ang “$MODEL$” sa listahan ng provider na 'to: pumili ng iba sa itaas.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Hindi nailista ang mga modelo — i-type na lang ang pangalan."
+    "message": "Hindi nailista ang mga modelo: i-type na lang ang pangalan."
   },
   "optModelCustom": {
     "message": "Custom…"
   },
   "optNoModelsYet": {
-    "message": "Wala pang listahan ng modelo — kunin gamit ang key mo, o i-type ang pangalan."
+    "message": "Wala pang listahan ng modelo: kunin gamit ang key mo, o i-type ang pangalan."
   },
   "optNoModelsYetNoKey": {
-    "message": "Wala pang listahan ng modelo — kunin, o i-type ang pangalan."
+    "message": "Wala pang listahan ng modelo: kunin, o i-type ang pangalan."
   },
   "optModelEndpointId": {
-    "message": "Kailangan ng provider na ito ang endpoint ID mula sa sarili nitong console — sa format na nasa itaas — at hindi pampublikong pangalan ng modelo."
+    "message": "Kailangan ng provider na ito ang endpoint ID mula sa sarili nitong console (sa format na nasa itaas) at hindi pampublikong pangalan ng modelo."
   },
   "optShowKey": {
     "message": "Ipakita"
@@ -540,7 +540,7 @@
     "message": "Apat na bagay. Hindi mo kailangang mag-set ng kahit ano para magamit."
   },
   "startS1Title": {
-    "message": "Magbukas ng video — 'yon lang"
+    "message": "Magbukas ng video: 'yon lang"
   },
   "startS1Body": {
     "message": "Anumang YouTube video na may subtitle: lumilitaw mag-isa ang dalawang linya."
@@ -573,7 +573,7 @@
     "message": "Wika ng interface"
   },
   "uiLocaleAuto": {
-    "message": "Auto — sundan ang browser"
+    "message": "Auto: sundan ang browser"
   },
   "uiLocaleHint": {
     "message": "Ang wika ng sariling menu at setting ng extension na 'to. Ilang label na iginuhit sa video mismo ay sumusunod pa rin sa wika ng browser. Pinipili ang wika ng pagsasalin sa popup; ang panel na “Mga wika ng pagsasalin” ang nagpapasya lang kung aling wika ang ililista ng popup."
@@ -606,7 +606,7 @@
     "message": "I-on o i-off ang mga subtitle"
   },
   "cmdToggleTts": {
-    "message": "I-on/i-off ang pagbasa"
+    "message": "I-on/i-off ang binibigkas na caption"
   },
   "cmdToggleTransLine": {
     "message": "Ipakita o itago ang linya ng pagsasalin"
@@ -618,16 +618,16 @@
     "message": "I-set ang mga shortcut"
   },
   "optShortcutsHint": {
-    "message": "Chrome ang may hawak ng mga key na 'to, hindi ang extension. Walang naka-bind sa simula; tatlo ang puwede: subtitle on/off, basahin nang malakas on/off, at ipakita o itago ang linya ng pagsasalin."
+    "message": "Chrome ang may hawak ng mga key na 'to, hindi ang extension. Walang naka-bind sa simula; tatlo ang puwede: subtitle on/off, binibigkas na caption on/off, at ipakita o itago ang linya ng pagsasalin."
   },
   "optShortcutsFallback": {
-    "message": "Ayaw buksan ng Chrome ang page na 'yon mula rito — i-paste ang chrome://extensions/shortcuts sa address bar."
+    "message": "Ayaw buksan ng Chrome ang page na 'yon mula rito: i-paste ang chrome://extensions/shortcuts sa address bar."
   },
   "startTargetLabel": {
     "message": "Wika ng pagsasalin"
   },
   "startTargetHint": {
-    "message": "Hinulaan mula sa language preferences ng browser mo nang i-install ang extension. Palitan dito kung mali ang hula — puwedeng palitan anumang oras sa popup."
+    "message": "Hinulaan mula sa language preferences ng browser mo nang i-install ang extension. Palitan dito kung mali ang hula: puwedeng palitan anumang oras sa popup."
   },
   "aboutBlurb": {
     "message": "Ipinapakita ng Subtwin nang magkasama ang orihinal na linya at ang iyong salin sa YouTube, Netflix at Crunchyroll, may pinyin, listahan ng mga salitang alam mo at pagbasa nang malakas, para matuto ka habang nanonood. Open source, libre, walang ads."
@@ -681,7 +681,7 @@
     "message": "Walang napiling modelo"
   },
   "exportUsesYouTube": {
-    "message": "Ginagamit ng download ang sariling buong-track na pagsasalin ng YouTube — libre, at hindi ginagastos ang API key mo."
+    "message": "Ginagamit ng download ang sariling buong-track na pagsasalin ng YouTube: libre, at hindi ginagastos ang API key mo."
   },
   "exportUseByo": {
     "message": "Isalin gamit ang sarili kong key (mas malapit, gumagastos ng quota)"
@@ -690,7 +690,7 @@
     "message": "Isasalin ng provider mo ang buong track gamit ang key mo. Makikita mo ang taya bago magpadala ng kahit ano."
   },
   "exportConfirm": {
-    "message": "Isalin ang $N$ linya ng subtitle gamit ang $NAME$ — humigit-kumulang $REQ$ request sa sarili mong quota. Lumabas ang buong track mula sa browser mo papunta sa provider na 'yon; habang nagpe-playback, ang mga parteng pinapanood mo lang ang ipinapadala.",
+    "message": "Isalin ang $N$ linya ng subtitle gamit ang $NAME$: humigit-kumulang $REQ$ request sa sarili mong quota. Lumabas ang buong track mula sa browser mo papunta sa provider na 'yon; habang nagpe-playback, ang mga parteng pinapanood mo lang ang ipinapadala.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "I-rate sa Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Wala pang key — hindi magagamit ang provider na 'to hanggang magdagdag ka."
+    "message": "Wala pang key: hindi magagamit ang provider na 'to hanggang magdagdag ka."
   },
   "optNeedBase": {
-    "message": "Wala pang address ng endpoint — hindi magagamit ang provider na 'to hanggang maglagay ka."
+    "message": "Wala pang address ng endpoint: hindi magagamit ang provider na 'to hanggang maglagay ka."
   },
   "optBaseHint": {
-    "message": "Puwede ang base URL o buong endpoint, hal. https://example.com/v1 o https://example.com/v1/chat/completions. May sariling port ang model server sa machine na 'to — http://localhost:11434/v1 para sa Ollama, http://localhost:1234/v1 para sa LM Studio. Puwedeng walang laman ang key; http lang para sa loopback address."
+    "message": "Puwede ang base URL o buong endpoint, hal. https://example.com/v1 o https://example.com/v1/chat/completions. May sariling port ang model server sa machine na 'to: http://localhost:11434/v1 para sa Ollama, http://localhost:1234/v1 para sa LM Studio. Puwedeng walang laman ang key; http lang para sa loopback address."
   },
   "startS1Alt": {
     "message": "Diagram ng player: may orihinal na linya at isinaling linya malapit sa ibaba ng larawan"
@@ -789,19 +789,19 @@
     "message": "May maliit na menu sa player"
   },
   "startS4Body": {
-    "message": "Ang maliit na arrow sa tabi ng subtitle button ay nagbubukas ng menu: mga subtitle, basahin nang malakas, pumili ng teksto, buod ng video at mga setting — nang hindi umaalis sa player."
+    "message": "Ang maliit na arrow sa tabi ng subtitle button ay nagbubukas ng menu: mga subtitle, binibigkas na caption, pumili ng teksto, buod ng video at mga setting, nang hindi umaalis sa player."
   },
   "startS4Alt": {
     "message": "Ilustrasyon ng player: maliit na arrow sa tabi ng subtitle button, kanang ibaba, nagbubukas ng maliit na menu"
   },
   "menuHintBubble": {
-    "message": "Basahin nang malakas, buod ng video, pumili ng teksto — lahat sa likod ng maliit na arrow na 'to"
+    "message": "Binibigkas na caption, buod ng video, pumili ng teksto: lahat sa likod ng maliit na arrow na 'to"
   },
   "troubleTitle": {
     "message": "May mali"
   },
   "troubleStep1": {
-    "message": "Tingnan muna ang switch sa popup — kung naka-off, hindi lilitaw ang buong layer ng subtitle."
+    "message": "Tingnan muna ang switch sa popup: kung naka-off, hindi lilitaw ang buong layer ng subtitle."
   },
   "troubleStep2": {
     "message": "May subtitle ba talaga ang video na 'to? Subukan ang CC button sa player: kung walang orihinal, walang isasalin."
@@ -810,7 +810,7 @@
     "message": "Subukan ang popular na video. Kung gumagana ang iba at 'to lang ang hindi, kadalasan ang subtitle track ng video na 'to."
   },
   "troubleDiagHint": {
-    "message": "Hindi pa rin? I-paste ang diagnostic info sa email o issue mo — nandiyan ang bersyon, estado ng engine, at ginagawa ng kasalukuyang tab, na nakakatipid ng isa o dalawang round trip."
+    "message": "Hindi pa rin? I-paste ang diagnostic info sa email o issue mo: nandiyan ang bersyon, estado ng engine, at ginagawa ng kasalukuyang tab, na nakakatipid ng isa o dalawang round trip."
   },
   "langManage": {
     "message": "I-manage ang mga wika…"
@@ -819,7 +819,7 @@
     "message": "Mga wika ng pagsasalin"
   },
   "optNavReadaloud": {
-    "message": "Basahin nang malakas"
+    "message": "Binibigkas na caption"
   },
   "ttsIntro": {
     "message": "Basahin nang malakas ang isinaling linya. Hindi kailangan ng key ang sariling boses ng browser mo; dito ise-set at tine-test ang mga cloud provider."
@@ -834,7 +834,7 @@
     "message": "Tumatugtog…"
   },
   "ttsPreviewFail": {
-    "message": "Hindi napatugtog — tingnan ang key at subukan ang I-save at i-test"
+    "message": "Hindi napatugtog: tingnan ang key at subukan ang I-save at i-test"
   },
   "ttsFetchVoices": {
     "message": "Kunin ang buong listahan ng wikang 'to gamit ang key mo"
@@ -854,10 +854,10 @@
     "message": "Bumalik sa pang-araw-araw na boses (sumusunod sa wika)"
   },
   "ttsVoicesNone": {
-    "message": "Walang dagdag na boses ang provider na 'to para sa wikang 'to — gumagana pa rin ang built-in."
+    "message": "Walang dagdag na boses ang provider na 'to para sa wikang 'to: gumagana pa rin ang built-in."
   },
   "ttsVoicesSuggested": {
-    "message": "Nakakuha ng $N$ boses — suhestiyon ang mga 'yan sa ilalim ng field sa itaas.",
+    "message": "Nakakuha ng $N$ boses: suhestiyon ang mga 'yan sa ilalim ng field sa itaas.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Karamihan sa sariling boses ng browser mo ay naka-install sa computer na 'to at dito binibigkas ang linya. Ilan ang hindi: may online na boses din ang Chrome — 'yung nagsisimula ang pangalan sa \"Google\" — at para sa mga 'yon, ipinapadala ng browser ang linya sa gumawa nito. Sa cloud provider, ang tekstong bibigkasin ay pumupunta lang sa provider na pinili mo, at nananatili ang key sa machine na 'to."
+    "message": "Karamihan sa sariling boses ng browser mo ay naka-install sa computer na 'to at dito binibigkas ang linya. Ilan ang hindi: may online na boses din ang Chrome ('yung nagsisimula ang pangalan sa \"Google\") at para sa mga 'yon, ipinapadala ng browser ang linya sa gumawa nito. Sa cloud provider, ang tekstong bibigkasin ay pumupunta lang sa provider na pinili mo, at nananatili ang key sa machine na 'to."
   },
   "ttsEnableLabel": {
     "message": "Basahin nang malakas ang pagsasalin sa video"
   },
   "ttsEnableHint": {
-    "message": "Kapag naka-on, binibigkas ang pagsasalin ng bawat subtitle paglitaw nito; ang linyang hindi pa handa ang pagsasalin sa oras ay nilalaktawan, hindi hinahabol mamaya. Habang may linya na nagsasalita, bumababa ang orihinal na audio sa antas na naka-set sa ibaba. Ang mahabang linya ay medyo binabagal ang larawan at humihiram sa agwat pagkatapos — sa cloud na boses at sa sarili ng browser; pinapanatili ng switch sa ibaba ang pagbagal para mas maraming linya ang matapos."
+    "message": "Kapag naka-on, binibigkas ang pagsasalin ng bawat subtitle paglitaw nito; ang linyang hindi pa handa ang pagsasalin sa oras ay nilalaktawan, hindi hinahabol mamaya. Habang may linya na nagsasalita, bumababa ang orihinal na audio sa antas na naka-set sa ibaba. Ang mahabang linya ay medyo binabagal ang larawan at humihiram sa agwat pagkatapos: sa cloud na boses at sa sarili ng browser; pinapanatili ng switch sa ibaba ang pagbagal para mas maraming linya ang matapos."
   },
   "langsIntro": {
     "message": "Aling wika ng pagsasalin ang inaalok ng popup."
@@ -946,7 +946,7 @@
     "message": "Bilog na Tsino"
   },
   "ttsVolLabel": {
-    "message": "Volume ng pagbasa nang malakas"
+    "message": "Volume ng binibigkas na caption"
   },
   "ttsGroupPlayback": {
     "message": "Pag-playback"
@@ -961,10 +961,10 @@
     "message": "Nagsasalita"
   },
   "ttsStatusOn": {
-    "message": "Pagbasa: on"
+    "message": "Binibigkas na caption: on"
   },
   "ttsOpenSettings": {
-    "message": "Setting ng pagbasa"
+    "message": "Setting ng binibigkas na caption"
   },
   "ttsStatusCounts": {
     "message": "$N$ linya sa video na 'to · $M$ nilaktawan",
@@ -1007,7 +1007,7 @@
     "message": "Walang boses na pambigkas ang computer na 'to."
   },
   "ttsNoVoiceForLang": {
-    "message": "Walang boses ang computer na 'to na magbabasa ng $NAME$. Ang listahan sa ibaba ay boses ng ibang wika — pumili at babasahin ang linya sa accent ng wikang 'yon.",
+    "message": "Walang boses ang computer na 'to na magbabasa ng $NAME$. Ang listahan sa ibaba ay boses ng ibang wika: pumili at babasahin ang linya sa accent ng wikang 'yon.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Hinahanap ang mga boses ng computer na 'to…"
   },
   "ttsErrRefused": {
-    "message": "Tinanggihan ng provider ang request na 'to — subukan ang ibang boses."
+    "message": "Tinanggihan ng provider ang request na 'to: subukan ang ibang boses."
   },
   "ttsErrNoAudio": {
-    "message": "Hindi dumating ang audio — subukan ulit, o pumili ng ibang boses."
+    "message": "Hindi dumating ang audio: subukan ulit, o pumili ng ibang boses."
   },
   "startPicChop1": {
     "message": "merong dalawang malaki",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "dahilan isa ay",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "May dalawang malaking dahilan,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "ang una ay…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Mas maraming boses…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "I-on ulit ang mga subtitle para makapag-buod — ang buod ay galing sa subtitle track."
+    "message": "I-on ulit ang mga subtitle para makapag-buod: ang buod ay galing sa subtitle track."
   },
   "sumNeedKey": {
     "message": "Kailangan ng buod ng sarili mong serbisyo: anumang provider na may key mo sa panel ng pagsasalin, o lokal na modelo sa machine na 'to. Nagsasalin lang ang libreng engine. Hindi sila nagbu-buod.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Nililimitahan muna ng endpoint ng pagsasalin — magpapatuloy sa mga $SECONDS$ s.",
+    "message": "Nililimitahan muna ng endpoint ng pagsasalin: magpapatuloy sa mga $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "Puwede ang base URL o buong endpoint, hal. http://localhost:8880/v1 o http://localhost:8880/v1/audio/speech (mga lokal na speech server tulad ng Kokoro o openai-edge-tts). Puwedeng walang laman ang key; plain http lang para sa loopback address."
   },
   "optTtsNeedUrl": {
-    "message": "Wala pang address ng endpoint — hindi magagamit ang provider na 'to hanggang magdagdag ka."
+    "message": "Wala pang address ng endpoint: hindi magagamit ang provider na 'to hanggang magdagdag ka."
   },
   "ttsSkipRefused": {
     "message": "tinanggihan ng provider ang mga request na 'yon"
@@ -1167,7 +1167,7 @@
     "message": "walang boses para sa wikang 'to"
   },
   "ttsProviderMute": {
-    "message": "Hindi makapagsalita ang $NAME$ ngayon. Pumili ng iba sa linya sa itaas — nandiyan sa listahan ang sariling boses ng browser mo.",
+    "message": "Hindi makapagsalita ang $NAME$ ngayon. Pumili ng iba sa linya sa itaas: nandiyan sa listahan ang sariling boses ng browser mo.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Hindi pa dumarating ang subtitle track — sinusubukan ulit nang kusa. Nagmamadali? I-refresh ang page para subukan ngayon."
+    "message": "Hindi pa dumarating ang subtitle track: sinusubukan ulit nang kusa. Nagmamadali? I-refresh ang page para subukan ngayon."
   },
   "ttsCompleteLabel": {
     "message": "Subukang tapusin ang bawat linya (bumabagal ang larawan sa mga siksik na parte)"
   },
   "ttsCompleteHint": {
-    "message": "Sa mas mabilis na bilis, madalas mawala ang dulo ng mahahabang linya sa susunod. Kapag naka-on 'to, bumabagal ang larawan nang kailangan ng linya — hindi kailanman mas mababa sa isang-kapat ng bilis na pinili mo — at nahuhabol ulit sa mga agwat. Habang ganoon kabagal ang larawan, bumababa pa ang sariling audio ng video kaysa sa antas na naka-set mo, hanggang katahimikan."
+    "message": "Sa mas mabilis na bilis, madalas mawala ang dulo ng mahahabang linya sa susunod. Kapag naka-on 'to, bumabagal ang larawan nang kailangan ng linya: hindi kailanman mas mababa sa isang-kapat ng bilis na pinili mo, at nahuhabol ulit sa mga agwat. Habang ganoon kabagal ang larawan, bumababa pa ang sariling audio ng video kaysa sa antas na naka-set mo, hanggang katahimikan."
   },
   "ttsCompleteHintText": {
     "message": "Medyo maraming linya ang napuputol sa bilis na 'to. I-on mo at bumabagal ang larawan kung saan kailangan, para mas marami ang matapos."
@@ -1326,5 +1326,14 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Suportahan ang Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Suporta"
+  },
+  "supportBody": {
+    "message": "Libre ang Subtwin at mananatiling libre, walang ads at walang account. Kung nakakatulong ito sa pag-aaral mo, puwede mong suportahan ang pag-develop nito sa maliit na donasyon."
   }
 }

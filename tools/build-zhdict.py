@@ -54,6 +54,10 @@ def is_cjk_word(w):
         and not re.search(r"[A-Za-z0-9]", w)
 
 
+EM, EN = chr(0x2014), chr(0x2013)
+DASH = re.compile(r"\s+[" + EM + EN + r"]\s+")
+
+
 def shard_of(key):
     return ord(key[0]) % SHARDS
 
@@ -79,7 +83,8 @@ def main(cedict_path, mmah_path, out_dir):
                 tw[trad] = simp
             continue
         py = mark(e["pinyin"])
-        joined = "/".join(defs)
+        # No em dashes anywhere in Subtwin's text (tools/check-text.js).
+        joined = DASH.sub(": ", "/".join(defs)).replace(EM, ", ")
         bucket = shards[shard_of(simp)]["w"].setdefault(simp, [])
         if not isinstance(bucket, list):          # was only a traditional pointer
             bucket = shards[shard_of(simp)]["w"][simp] = []

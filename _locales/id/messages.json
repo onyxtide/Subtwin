@@ -92,10 +92,10 @@
     "message": "Kunci kamu (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Otomatis</b>: memakai terjemahan trek utuh milik YouTube kalau videonya mendukung, dan pindah ke kalimat pintar kalau tidak.<br><b>Trek utuh</b>: terjemahan milik YouTube sendiri; cue diselaraskan dengan cue. Pemakaian berat bisa membuat YouTube membatasi permintaan sebentar — ekstensi menunggu lalu bertanya lagi.<br><b>Kalimat pintar</b>: merakit subtitle yang terpotong-potong jadi kalimat utuh, lalu menerjemahkannya lewat endpoint gratis Google — kata-katanya lebih rapi daripada trek utuh di trek yang berantakan, tapi pemakaian berat bisa dibatasi juga di sana; ekstensi memperlambat dan mencoba lagi.<br><b>Kunci kamu</b>: mengirim kalimat yang sudah dirakit ke penyedia yang kamu atur."
+    "message": "<b>Otomatis</b>: memakai terjemahan trek utuh milik YouTube kalau videonya mendukung, dan pindah ke kalimat pintar kalau tidak.<br><b>Trek utuh</b>: terjemahan milik YouTube sendiri; cue diselaraskan dengan cue. Pemakaian berat bisa membuat YouTube membatasi permintaan sebentar: ekstensi menunggu lalu bertanya lagi.<br><b>Kalimat pintar</b>: merakit subtitle yang terpotong-potong jadi kalimat utuh, lalu menerjemahkannya lewat endpoint gratis Google, kata-katanya lebih rapi daripada trek utuh di trek yang berantakan, tapi pemakaian berat bisa dibatasi juga di sana; ekstensi memperlambat dan mencoba lagi.<br><b>Kunci kamu</b>: mengirim kalimat yang sudah dirakit ke penyedia yang kamu atur."
   },
   "backendGtxHint": {
-    "message": "Memakai endpoint gratis Google — pemakaian berat bisa dibatasi sebentar; ekstensi mengatur temponya sendiri dan mencoba lagi."
+    "message": "Memakai endpoint gratis Google: pemakaian berat bisa dibatasi sebentar; ekstensi mengatur temponya sendiri dan mencoba lagi."
   },
   "backendStatusTlang": {
     "message": "Video ini: trek utuh (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Video ini: kalimat pintar (Google)"
   },
   "backendStatusLimited": {
-    "message": "Endpoint terjemahan sedang membatasi permintaan — memperlambat dan mencoba lagi sendiri. Baris yang sudah diterjemahkan tetap jalan."
+    "message": "Endpoint terjemahan sedang membatasi permintaan: memperlambat dan mencoba lagi sendiri. Baris yang sudah diterjemahkan tetap jalan."
   },
   "diagCopy": {
     "message": "Salin info diagnostik"
   },
   "diagCopied": {
-    "message": "Tersalin — tempel ke email atau isu"
+    "message": "Tersalin: tempel ke email atau isu"
   },
   "diagCopyFail": {
-    "message": "Gagal menyalin — ambil screenshot saja"
+    "message": "Gagal menyalin: ambil screenshot saja"
   },
   "backendStatusSame": {
-    "message": "Subtitle video ini sudah dalam bahasa terjemahanmu — tidak ada yang perlu diterjemahkan."
+    "message": "Subtitle video ini sudah dalam bahasa terjemahanmu: tidak ada yang perlu diterjemahkan."
   },
   "backendStatusNoTrack": {
     "message": "Tidak ada trek caption untuk video ini, jadi tidak ada yang ditampilkan.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Pertahankan setelanku",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Reset semuanya",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Matikan subtitle ganda"
@@ -273,19 +273,19 @@
     "message": "Subtitle terunduh"
   },
   "exportNoTrans": {
-    "message": "Tidak ada terjemahan untuk video ini — coba engine Trek utuh atau bahasa terjemahan lain."
+    "message": "Tidak ada terjemahan untuk video ini: coba engine Trek utuh atau bahasa terjemahan lain."
   },
   "exportLimited": {
-    "message": "YouTube sedang membatasi terjemahan trek utuh — coba lagi dalam satu menit. Ganti \"Engine\" ke \"Kunci kamu\" dan kartu ekspor akan menampilkan centang yang melewatinya."
+    "message": "YouTube sedang membatasi terjemahan trek utuh: coba lagi dalam satu menit. Ganti \"Engine\" ke \"Kunci kamu\" dan kartu ekspor akan menampilkan centang yang melewatinya."
   },
   "exportNoCues": {
-    "message": "Tidak ada subtitle yang bisa diunduh — putar beberapa detik supaya caption termuat, lalu coba lagi."
+    "message": "Tidak ada subtitle yang bisa diunduh: putar beberapa detik supaya caption termuat, lalu coba lagi."
   },
   "exportNotYoutube": {
     "message": "Buka halaman video YouTube untuk mengekspor."
   },
   "exportFailed": {
-    "message": "Ekspor gagal — muat ulang halaman dan coba lagi."
+    "message": "Ekspor gagal: muat ulang halaman dan coba lagi."
   },
   "updateNotesLabel": {
     "message": "Buka catatan rilis setelah pembaruan"
@@ -319,7 +319,7 @@
     "message": "Situs"
   },
   "byoSiteHint": {
-    "message": "Pilih situs tempat kamu daftar — keduanya platform terpisah dan kunci dari yang satu tidak diterima yang lain."
+    "message": "Pilih situs tempat kamu daftar: keduanya platform terpisah dan kunci dari yang satu tidak diterima yang lain."
   },
   "byoSiteGlobal": {
     "message": "Internasional"
@@ -388,7 +388,7 @@
     "message": "Perlu bantuan menyetel ini?"
   },
   "byoLocalHint": {
-    "message": "Kunci API tetap di browser ini, di mesin ini, dan tidak disinkronkan ke akunmu. Kunci ini hanya dikirim ke satu tempat: penyedia yang kamu pilih, sebagai header otorisasi pada setiap permintaan — begitu pula dengan teks subtitle."
+    "message": "Kunci API tetap di browser ini, di mesin ini, dan tidak disinkronkan ke akunmu. Kunci ini hanya dikirim ke satu tempat: penyedia yang kamu pilih, sebagai header otorisasi pada setiap permintaan, begitu pula dengan teks subtitle."
   },
   "byoErrNoProvider": {
     "message": "Pilih penyedia dulu."
@@ -397,53 +397,53 @@
     "message": "Masukkan kunci API dulu, lalu tekan Simpan dan tes."
   },
   "byoErrNoModel": {
-    "message": "Pilih model dulu — ambil dari daftar, atau tekan “Daftar model dengan kunciku”."
+    "message": "Pilih model dulu: ambil dari daftar, atau tekan “Daftar model dengan kunciku”."
   },
   "byoErrNoModelEmpty": {
     "message": "Penyedia ini tidak membawa daftar. Ambil model yang tersedia dulu, atau ketik sendiri nama modelnya."
   },
   "byoErrNotApi": {
-    "message": "Alamat itu menjawab dengan halaman web, bukan API — biasanya dinding masuk atau jaringan yang menyadap permintaan. Cek alamatnya, atau coba jaringan lain."
+    "message": "Alamat itu menjawab dengan halaman web, bukan API: biasanya dinding masuk atau jaringan yang menyadap permintaan. Cek alamatnya, atau coba jaringan lain."
   },
   "byoErrBadBaseUrl": {
-    "message": "URL dasar API harus alamat lengkap yang diawali https:// — http:// hanya jalan untuk localhost dan 127.0.0.1."
+    "message": "URL dasar API harus alamat lengkap yang diawali https://; http:// hanya jalan untuk localhost dan 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "Ada kunci di dalam alamat. Keluarkan dari alamat dan tempel ke kolom kunci API — alamat disinkronkan ke akun browser kamu, kolom kunci tidak."
+    "message": "Ada kunci di dalam alamat. Keluarkan dari alamat dan tempel ke kolom kunci API: alamat disinkronkan ke akun browser kamu, kolom kunci tidak."
   },
   "byoErrNoPerm": {
     "message": "Tanpa izin menjangkau host API itu, ekstensi tidak bisa terhubung. Tekan “Simpan dan tes” lagi dan izinkan."
   },
   "byoErrAuth": {
-    "message": "Kuncinya ditolak (401) — cek sudah tersalin utuh dan masih aktif."
+    "message": "Kuncinya ditolak (401): cek sudah tersalin utuh dan masih aktif."
   },
   "byoErrForbiddenLocal": {
     "message": "Server di mesin ini menolak panggilan (403). Kemungkinan besar belum disuruh mengizinkan ekstensi: OLLAMA_ORIGINS untuk Ollama, sakelar CORS di LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Penyedia menolak panggilan ini (403). Biasanya kuncinya aman dan akunnya yang tidak boleh — saldo belum dibayar, cek identitas masih tertunda, model belum dinyalakan, atau wilayah. Cek akun di konsol penyedia."
+    "message": "Penyedia menolak panggilan ini (403). Biasanya kuncinya aman dan akunnya yang tidak boleh: saldo belum dibayar, cek identitas masih tertunda, model belum dinyalakan, atau wilayah. Cek akun di konsol penyedia."
   },
   "byoErrListAuth": {
     "message": "Kunci ini tidak boleh membaca daftar. Beri izin itu di dasbor penyedia, lalu ambil lagi.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Penyedia sedang membatasi permintaan — memperlambat dan mencoba lagi sendiri."
+    "message": "Penyedia sedang membatasi permintaan: memperlambat dan mencoba lagi sendiri."
   },
   "byoErrLimitedTest": {
     "message": "Penyedia sedang membatasi permintaan. Tunggu sebentar lalu tekan lagi."
   },
   "byoErrQuota": {
-    "message": "Akun ini kehabisan kredit atau kuota untuk periode ini — isi ulang di konsol penyedia untuk lanjut."
+    "message": "Akun ini kehabisan kredit atau kuota untuk periode ini: isi ulang di konsol penyedia untuk lanjut."
   },
   "byoErrBadRequest": {
-    "message": "Endpoint menolak permintaan — nama model atau URL dasar mungkin salah."
+    "message": "Endpoint menolak permintaan: nama model atau URL dasar mungkin salah."
   },
   "byoErrBadShape": {
-    "message": "Model tidak menjawab baris demi baris seperti diminta, dan percobaan lebih kecil juga gagal — coba model lain."
+    "message": "Model tidak menjawab baris demi baris seperti diminta, dan percobaan lebih kecil juga gagal: coba model lain."
   },
   "byoErrReasoning": {
-    "message": "Model itu hanya mengembalikan alur pikirannya, tanpa terjemahan — pilih model yang tidak mode berpikir."
+    "message": "Model itu hanya mengembalikan alur pikirannya, tanpa terjemahan: pilih model yang tidak mode berpikir."
   },
   "byoErrNetfail": {
     "message": "Tidak bisa menjangkau endpoint itu (jaringan atau pembatasan wilayah)."
@@ -452,7 +452,7 @@
     "message": "Tidak bisa menjangkau alamat itu: servernya tidak berjalan, atau belum disuruh mengizinkan ekstensi (OLLAMA_ORIGINS untuk Ollama, sakelar CORS di LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Penyedia ini tidak bisa menerjemahkan ke bahasa yang kamu pilih — ganti bahasanya atau enginenya."
+    "message": "Penyedia ini tidak bisa menerjemahkan ke bahasa yang kamu pilih: ganti bahasanya atau enginenya."
   },
   "byoErrFailed": {
     "message": "Koneksi gagal. Coba lagi sebentar lagi."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” sudah tidak ada di daftar penyedia ini — pilih yang lain di atas.",
+    "message": "“$MODEL$” sudah tidak ada di daftar penyedia ini: pilih yang lain di atas.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Tidak bisa mendaftar model — ketik nama modelnya saja."
+    "message": "Tidak bisa mendaftar model: ketik nama modelnya saja."
   },
   "optModelCustom": {
     "message": "Kustom…"
   },
   "optNoModelsYet": {
-    "message": "Belum ada daftar model — ambil dengan kuncimu, atau ketik namanya."
+    "message": "Belum ada daftar model: ambil dengan kuncimu, atau ketik namanya."
   },
   "optNoModelsYetNoKey": {
-    "message": "Belum ada daftar model — ambil dulu, atau ketik namanya."
+    "message": "Belum ada daftar model: ambil dulu, atau ketik namanya."
   },
   "optModelEndpointId": {
-    "message": "Penyedia ini memerlukan ID endpoint dari konsolnya sendiri — dengan format seperti di atas — bukan nama model publik."
+    "message": "Penyedia ini memerlukan ID endpoint dari konsolnya sendiri (dengan format seperti di atas) bukan nama model publik."
   },
   "optShowKey": {
     "message": "Tampil"
@@ -540,7 +540,7 @@
     "message": "Empat hal. Kamu tidak perlu menyetel apa pun untuk memakainya."
   },
   "startS1Title": {
-    "message": "Buka video — itu saja"
+    "message": "Buka video: itu saja"
   },
   "startS1Body": {
     "message": "Video YouTube mana pun yang punya subtitle: dua baris itu muncul sendiri."
@@ -573,7 +573,7 @@
     "message": "Bahasa antarmuka"
   },
   "uiLocaleAuto": {
-    "message": "Otomatis — ikuti browser"
+    "message": "Otomatis: ikuti browser"
   },
   "uiLocaleHint": {
     "message": "Bahasa menu dan setelan milik ekstensi ini. Beberapa label yang digambar di video sendiri masih mengikuti bahasa browser. Bahasa terjemahan dipilih di popup; panel “Bahasa terjemahan” hanya memutuskan bahasa mana yang didaftar popup."
@@ -606,7 +606,7 @@
     "message": "Subtitle nyala atau mati"
   },
   "cmdToggleTts": {
-    "message": "Baca nyaring nyala atau mati"
+    "message": "Takarir lisan nyala atau mati"
   },
   "cmdToggleTransLine": {
     "message": "Tampil atau sembunyikan baris terjemahan"
@@ -618,22 +618,22 @@
     "message": "Setel pintasan"
   },
   "optShortcutsHint": {
-    "message": "Chrome yang memegang tombol-tombol ini, bukan ekstensi. Awalnya tidak ada yang terikat; tiga hal bisa diikat: subtitle nyala/mati, baca nyaring nyala/mati, dan tampil atau sembunyikan baris terjemahan."
+    "message": "Chrome yang memegang tombol-tombol ini, bukan ekstensi. Awalnya tidak ada yang terikat; tiga hal bisa diikat: subtitle nyala/mati, takarir lisan nyala/mati, dan tampil atau sembunyikan baris terjemahan."
   },
   "optShortcutsFallback": {
-    "message": "Chrome tidak mau membuka halaman itu dari sini — tempel chrome://extensions/shortcuts ke bilah alamat."
+    "message": "Chrome tidak mau membuka halaman itu dari sini: tempel chrome://extensions/shortcuts ke bilah alamat."
   },
   "startTargetLabel": {
     "message": "Bahasa terjemahan"
   },
   "startTargetHint": {
-    "message": "Ditebak dari preferensi bahasa browser kamu saat ekstensi dipasang. Ubah di sini kalau tebakannya salah — popup bisa mengubahnya kapan saja."
+    "message": "Ditebak dari preferensi bahasa browser kamu saat ekstensi dipasang. Ubah di sini kalau tebakannya salah: popup bisa mengubahnya kapan saja."
   },
   "aboutBlurb": {
     "message": "Subtwin menampilkan baris asli dan terjemahan Anda bersamaan di YouTube, Netflix, dan Crunchyroll, dengan pinyin, daftar kata yang sudah Anda kenal, dan bacakan, sehingga Anda belajar sambil menonton. Sumber terbuka, gratis, tanpa iklan."
   },
   "aboutPrivacy": {
-    "message": "Ekstensi ini tidak punya server kami dan tidak mengumpulkan statistik. Teks subtitle hanya ke layanan yang kamu pilih: layanan terjemahan yang kamu pilih dan, kalau kamu nyalakan, penyedia suara untuk baca nyaring serta penyedia yang kamu setel untuk ringkasan. Dengan kunci kamu, kuncinya hanya disimpan di komputer ini."
+    "message": "Ekstensi ini tidak punya server kami dan tidak mengumpulkan statistik. Teks subtitle hanya ke layanan yang kamu pilih: layanan terjemahan yang kamu pilih dan, kalau kamu nyalakan, penyedia suara untuk takarir lisan serta penyedia yang kamu setel untuk ringkasan. Dengan kunci kamu, kuncinya hanya disimpan di komputer ini."
   },
   "aboutChangelog": {
     "message": "Catatan perubahan"
@@ -681,7 +681,7 @@
     "message": "Belum ada model dipilih"
   },
   "exportUsesYouTube": {
-    "message": "Unduhan memakai terjemahan trek utuh milik YouTube — gratis, dan tidak menghabiskan kunci API kamu."
+    "message": "Unduhan memakai terjemahan trek utuh milik YouTube: gratis, dan tidak menghabiskan kunci API kamu."
   },
   "exportUseByo": {
     "message": "Terjemahkan dengan kunciku (lebih pas, memakai kuota)"
@@ -690,7 +690,7 @@
     "message": "Seluruh trek akan diterjemahkan oleh penyediamu dengan kuncimu. Kamu akan lihat perkiraan sebelum apa pun dikirim."
   },
   "exportConfirm": {
-    "message": "Terjemahkan $N$ baris subtitle dengan $NAME$ — kira-kira $REQ$ permintaan dari kuotamu sendiri. Seluruh trek keluar dari browser kamu ke penyedia itu; saat pemutaran hanya bagian yang benar-benar kamu tonton yang dikirim.",
+    "message": "Terjemahkan $N$ baris subtitle dengan $NAME$: kira-kira $REQ$ permintaan dari kuotamu sendiri. Seluruh trek keluar dari browser kamu ke penyedia itu; saat pemutaran hanya bagian yang benar-benar kamu tonton yang dikirim.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Nilai di Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Belum ada kunci — penyedia ini tidak bisa dipakai sampai kamu menambahkannya."
+    "message": "Belum ada kunci: penyedia ini tidak bisa dipakai sampai kamu menambahkannya."
   },
   "optNeedBase": {
-    "message": "Belum ada alamat endpoint — penyedia ini tidak bisa dipakai sampai kamu memasukkan satu."
+    "message": "Belum ada alamat endpoint: penyedia ini tidak bisa dipakai sampai kamu memasukkan satu."
   },
   "optBaseHint": {
-    "message": "URL dasar atau endpoint lengkap, keduanya jalan, mis. https://example.com/v1 atau https://example.com/v1/chat/completions. Server model di mesin ini memakai portnya sendiri — http://localhost:11434/v1 untuk Ollama, http://localhost:1234/v1 untuk LM Studio. Kuncinya boleh kosong; http hanya jalan untuk alamat loopback."
+    "message": "URL dasar atau endpoint lengkap, keduanya jalan, mis. https://example.com/v1 atau https://example.com/v1/chat/completions. Server model di mesin ini memakai portnya sendiri: http://localhost:11434/v1 untuk Ollama, http://localhost:1234/v1 untuk LM Studio. Kuncinya boleh kosong; http hanya jalan untuk alamat loopback."
   },
   "startS1Alt": {
     "message": "Diagram pemutar: satu baris asli dan satu baris terjemahan duduk di dekat bawah gambar"
@@ -789,19 +789,19 @@
     "message": "Ada menu kecil di pemutar"
   },
   "startS4Body": {
-    "message": "Panah kecil di samping tombol subtitle membuka menu: subtitle, baca nyaring, pilih teks, ringkasan video, dan setelan — tanpa meninggalkan pemutar."
+    "message": "Panah kecil di samping tombol subtitle membuka menu: subtitle, takarir lisan, pilih teks, ringkasan video, dan setelan, tanpa meninggalkan pemutar."
   },
   "startS4Alt": {
     "message": "Ilustrasi pemutar: panah kecil di samping tombol subtitle, kanan bawah, membuka menu kecil"
   },
   "menuHintBubble": {
-    "message": "Baca nyaring, ringkasan video, pilih teks — semuanya di belakang panah kecil ini"
+    "message": "Takarir lisan, ringkasan video, pilih teks: semuanya di belakang panah kecil ini"
   },
   "troubleTitle": {
     "message": "Ada yang salah"
   },
   "troubleStep1": {
-    "message": "Cek sakelar di popup dulu — kalau mati, seluruh lapisan subtitle menjauh."
+    "message": "Cek sakelar di popup dulu: kalau mati, seluruh lapisan subtitle menjauh."
   },
   "troubleStep2": {
     "message": "Video ini punya subtitle sama sekali? Coba tombol CC di pemutar: tanpa yang asli, tidak ada yang diterjemahkan."
@@ -810,7 +810,7 @@
     "message": "Coba video yang populer. Kalau yang lain jalan dan cuma yang ini tidak, biasanya trek subtitle video ini."
   },
   "troubleDiagHint": {
-    "message": "Masih macet? Tempel info diagnostik ke email atau isumu — isinya versi, keadaan engine, dan apa yang tab ini sedang kerjakan, jadi bolak-balik pertanyaan berkurang."
+    "message": "Masih macet? Tempel info diagnostik ke email atau isumu: isinya versi, keadaan engine, dan apa yang tab ini sedang kerjakan, jadi bolak-balik pertanyaan berkurang."
   },
   "langManage": {
     "message": "Kelola bahasa…"
@@ -819,7 +819,7 @@
     "message": "Bahasa terjemahan"
   },
   "optNavReadaloud": {
-    "message": "Baca nyaring"
+    "message": "Takarir lisan"
   },
   "ttsIntro": {
     "message": "Bacakan baris terjemahan dengan suara. Suara milik browser kamu tidak butuh kunci sama sekali; penyedia cloud disetel dan dites di sini."
@@ -834,7 +834,7 @@
     "message": "Memutar…"
   },
   "ttsPreviewFail": {
-    "message": "Tidak bisa diputar — cek kuncinya lalu coba Simpan dan tes"
+    "message": "Tidak bisa diputar: cek kuncinya lalu coba Simpan dan tes"
   },
   "ttsFetchVoices": {
     "message": "Ambil daftar lengkap bahasa ini dengan kuncimu"
@@ -854,10 +854,10 @@
     "message": "Kembali ke suara sehari-hari (ikut bahasanya)"
   },
   "ttsVoicesNone": {
-    "message": "Penyedia ini tidak punya suara tambahan untuk bahasa ini — yang bawaan tetap jalan."
+    "message": "Penyedia ini tidak punya suara tambahan untuk bahasa ini: yang bawaan tetap jalan."
   },
   "ttsVoicesSuggested": {
-    "message": "Diambil $N$ suara — itu saran di bawah kolom di atas.",
+    "message": "Diambil $N$ suara: itu saran di bawah kolom di atas.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Sebagian besar suara milik browser kamu terpasang di komputer ini dan mengucapkan baris di sini. Beberapa tidak: Chrome juga menawarkan suara daring — yang namanya diawali \"Google\" — dan untuk itu browser mengirim baris ke pembuatnya. Dengan penyedia cloud, teks yang dibacakan hanya ke penyedia yang kamu pilih, dan kuncinya tetap di mesin ini."
+    "message": "Sebagian besar suara milik browser kamu terpasang di komputer ini dan mengucapkan baris di sini. Beberapa tidak: Chrome juga menawarkan suara daring (yang namanya diawali \"Google\") dan untuk itu browser mengirim baris ke pembuatnya. Dengan penyedia cloud, teks yang dibacakan hanya ke penyedia yang kamu pilih, dan kuncinya tetap di mesin ini."
   },
   "ttsEnableLabel": {
     "message": "Bacakan terjemahan di video"
   },
   "ttsEnableHint": {
-    "message": "Kalau nyala, terjemahan tiap subtitle diucapkan saat muncul; baris yang terjemahannya belum siap tepat waktu dilewati, bukan dikejar belakangan. Saat sebuah baris berbicara, audio asli turun ke tingkat yang disetel di bawah. Baris yang kepanjangan sedikit memperlambat gambar dan meminjam jeda sesudahnya — dengan suara cloud dan suara browser sendiri; sakelar di bawah terus memperlambat agar lebih banyak baris selesai."
+    "message": "Kalau nyala, terjemahan tiap subtitle diucapkan saat muncul; baris yang terjemahannya belum siap tepat waktu dilewati, bukan dikejar belakangan. Saat sebuah baris berbicara, audio asli turun ke tingkat yang disetel di bawah. Baris yang kepanjangan sedikit memperlambat gambar dan meminjam jeda sesudahnya: dengan suara cloud dan suara browser sendiri; sakelar di bawah terus memperlambat agar lebih banyak baris selesai."
   },
   "langsIntro": {
     "message": "Bahasa terjemahan mana yang ditawarkan popup."
@@ -946,7 +946,7 @@
     "message": "China membulat"
   },
   "ttsVolLabel": {
-    "message": "Volume baca nyaring"
+    "message": "Volume takarir lisan"
   },
   "ttsGroupPlayback": {
     "message": "Pemutaran"
@@ -961,10 +961,10 @@
     "message": "Berbicara"
   },
   "ttsStatusOn": {
-    "message": "Baca nyaring nyala"
+    "message": "Takarir lisan nyala"
   },
   "ttsOpenSettings": {
-    "message": "Setelan baca nyaring"
+    "message": "Setelan takarir lisan"
   },
   "ttsStatusCounts": {
     "message": "$N$ baris video ini · $M$ dilewati",
@@ -1007,7 +1007,7 @@
     "message": "Komputer ini tidak punya suara untuk berbicara."
   },
   "ttsNoVoiceForLang": {
-    "message": "Komputer ini tidak punya suara yang membaca $NAME$. Daftar di bawah adalah suara bahasa lain — pilih satu dan baris akan dibaca dengan aksen bahasa itu.",
+    "message": "Komputer ini tidak punya suara yang membaca $NAME$. Daftar di bawah adalah suara bahasa lain: pilih satu dan baris akan dibaca dengan aksen bahasa itu.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Mencari suara komputer ini…"
   },
   "ttsErrRefused": {
-    "message": "Penyedia menolak permintaan ini — coba suara lain."
+    "message": "Penyedia menolak permintaan ini: coba suara lain."
   },
   "ttsErrNoAudio": {
-    "message": "Audionya tidak sampai — coba lagi, atau pilih suara lain."
+    "message": "Audionya tidak sampai: coba lagi, atau pilih suara lain."
   },
   "startPicChop1": {
     "message": "ada dua besar",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "alasan satu adalah",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Ada dua alasan besar,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "yang pertama adalah…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Suara lain…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Nyalakan lagi subtitle-nya dulu untuk merangkum — ringkasan dibuat dari trek subtitle."
+    "message": "Nyalakan lagi subtitle-nya dulu untuk merangkum: ringkasan dibuat dari trek subtitle."
   },
   "sumNeedKey": {
     "message": "Ringkasan butuh layanan milikmu: penyedia mana pun dengan kuncimu di panel terjemahan, atau model lokal di mesin ini. Engine gratis hanya menerjemahkan. Mereka tidak merangkum.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Endpoint terjemahan sedang membatasi permintaan — lanjut dalam sekitar $SECONDS$ dtk.",
+    "message": "Endpoint terjemahan sedang membatasi permintaan: lanjut dalam sekitar $SECONDS$ dtk.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "URL dasar atau endpoint lengkap, keduanya jalan, mis. http://localhost:8880/v1 atau http://localhost:8880/v1/audio/speech (server suara lokal seperti Kokoro atau openai-edge-tts). Kuncinya boleh kosong; http biasa hanya jalan untuk alamat loopback."
   },
   "optTtsNeedUrl": {
-    "message": "Belum ada alamat endpoint — penyedia ini tidak bisa dipakai sampai kamu menambahkannya."
+    "message": "Belum ada alamat endpoint: penyedia ini tidak bisa dipakai sampai kamu menambahkannya."
   },
   "ttsSkipRefused": {
     "message": "penyedia menolak permintaan itu"
@@ -1167,7 +1167,7 @@
     "message": "tidak ada suara untuk bahasa ini"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ tidak bisa berbicara sekarang. Pilih yang lain di baris atas — suara milik browser kamu ada di daftar itu.",
+    "message": "$NAME$ tidak bisa berbicara sekarang. Pilih yang lain di baris atas: suara milik browser kamu ada di daftar itu.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Trek subtitle belum sampai — mencoba lagi sendiri. Terburu-buru? Muat ulang halaman untuk coba sekarang."
+    "message": "Trek subtitle belum sampai: mencoba lagi sendiri. Terburu-buru? Muat ulang halaman untuk coba sekarang."
   },
   "ttsCompleteLabel": {
     "message": "Usahakan selesaikan setiap baris (gambar melambat di bagian padat)"
   },
   "ttsCompleteHint": {
-    "message": "Di kecepatan lebih tinggi, baris panjang sering kehilangan ekornya ke baris berikutnya. Kalau ini nyala, gambar melambat sebanyak yang dibutuhkan baris itu — tidak pernah di bawah seperempat kecepatan yang kamu pilih — lalu mengejar lagi di jedanya. Saat gambar diperlambat sedalam itu, audio video sendiri turun lebih jauh dari tingkat yang kamu setel, sampai sunyi."
+    "message": "Di kecepatan lebih tinggi, baris panjang sering kehilangan ekornya ke baris berikutnya. Kalau ini nyala, gambar melambat sebanyak yang dibutuhkan baris itu: tidak pernah di bawah seperempat kecepatan yang kamu pilih, lalu mengejar lagi di jedanya. Saat gambar diperlambat sedalam itu, audio video sendiri turun lebih jauh dari tingkat yang kamu setel, sampai sunyi."
   },
   "ttsCompleteHintText": {
     "message": "Cukup banyak baris yang terpotong di kecepatan ini. Nyalakan, dan gambar melambat di tempat yang perlu, jadi lebih banyak yang selesai."
@@ -1326,5 +1326,14 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Dukung Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Dukung"
+  },
+  "supportBody": {
+    "message": "Subtwin gratis dan akan tetap gratis, tanpa iklan dan tanpa akun. Jika membantu Anda belajar, Anda bisa mendukung pengembangannya dengan donasi kecil."
   }
 }

@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Leer talen met dubbele ondertitels: origineel en vertaling samen, met pinyin en voorlezen."
+    "message": "Leer talen met dubbele ondertitels: origineel en vertaling samen, met pinyin en gesproken ondertiteling."
   },
   "headerSub": {
     "message": "Dubbele ondertitels om talen te leren"
@@ -92,10 +92,10 @@
     "message": "Je eigen sleutel (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: gebruikt YouTubes vertaling van het hele spoor als de video dat ondersteunt, en schakelt anders over op slimme zinnen.<br><b>Heel spoor</b>: YouTubes eigen vertaling; cue op cue uitgelijnd. Veel gebruik kan YouTube even het aantal verzoeken laten beperken — de extensie wacht en vraagt opnieuw.<br><b>Slimme zinnen</b>: zet fragmentarische captions om tot hele zinnen en vertaalt ze via Googles gratis eindpunt — betere formulering dan heel spoor bij rommelige sporen, maar veel gebruik kan daar ook beperkt worden; de extensie vertraagt en probeert opnieuw.<br><b>Eigen sleutel</b>: stuurt de samengestelde zin naar de aanbieder die jij hebt ingesteld."
+    "message": "<b>Auto</b>: gebruikt YouTubes vertaling van het hele spoor als de video dat ondersteunt, en schakelt anders over op slimme zinnen.<br><b>Heel spoor</b>: YouTubes eigen vertaling; cue op cue uitgelijnd. Veel gebruik kan YouTube even het aantal verzoeken laten beperken: de extensie wacht en vraagt opnieuw.<br><b>Slimme zinnen</b>: zet fragmentarische captions om tot hele zinnen en vertaalt ze via Googles gratis eindpunt, betere formulering dan heel spoor bij rommelige sporen, maar veel gebruik kan daar ook beperkt worden; de extensie vertraagt en probeert opnieuw.<br><b>Eigen sleutel</b>: stuurt de samengestelde zin naar de aanbieder die jij hebt ingesteld."
   },
   "backendGtxHint": {
-    "message": "Gebruikt Googles gratis eindpunt — veel gebruik kan even beperkt worden; de extensie past het tempo aan en probeert zelf opnieuw."
+    "message": "Gebruikt Googles gratis eindpunt: veel gebruik kan even beperkt worden; de extensie past het tempo aan en probeert zelf opnieuw."
   },
   "backendStatusTlang": {
     "message": "Deze video: heel spoor (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Deze video: slimme zinnen (Google)"
   },
   "backendStatusLimited": {
-    "message": "Het vertaaleindpunt beperkt de verzoeken — tempo omlaag en automatisch opnieuw proberen. Regels die al vertaald zijn blijven werken."
+    "message": "Het vertaaleindpunt beperkt de verzoeken: tempo omlaag en automatisch opnieuw proberen. Regels die al vertaald zijn blijven werken."
   },
   "diagCopy": {
     "message": "Kopieer diagnostiek"
   },
   "diagCopied": {
-    "message": "Gekopieerd — plak het in een e-mail of issue"
+    "message": "Gekopieerd: plak het in een e-mail of issue"
   },
   "diagCopyFail": {
-    "message": "Kopiëren mislukt — maak in plaats daarvan een screenshot"
+    "message": "Kopiëren mislukt: maak in plaats daarvan een screenshot"
   },
   "backendStatusSame": {
-    "message": "De ondertitels van deze video staan al in je vertaaltaal — niets te vertalen."
+    "message": "De ondertitels van deze video staan al in je vertaaltaal: niets te vertalen."
   },
   "backendStatusNoTrack": {
     "message": "Er is geen caption-spoor voor deze video gevonden, dus er is niets te tonen.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Houd mijn instellingen",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Alles resetten",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Tweetalige ondertitels uit"
@@ -273,19 +273,19 @@
     "message": "Ondertitels gedownload"
   },
   "exportNoTrans": {
-    "message": "Geen vertaling voor deze video — probeer de engine Heel spoor of een andere vertaaltaal."
+    "message": "Geen vertaling voor deze video: probeer de engine Heel spoor of een andere vertaaltaal."
   },
   "exportLimited": {
-    "message": "YouTube beperkt nu de vertaling van het hele spoor — over een minuut opnieuw proberen. Zet \"Engine\" op \"Je eigen sleutel\" en de exportkaart biedt een vinkje dat eromheen gaat."
+    "message": "YouTube beperkt nu de vertaling van het hele spoor: over een minuut opnieuw proberen. Zet \"Engine\" op \"Je eigen sleutel\" en de exportkaart biedt een vinkje dat eromheen gaat."
   },
   "exportNoCues": {
-    "message": "Geen downloadbare ondertitels — speel een paar seconden zodat de captions laden, en probeer opnieuw."
+    "message": "Geen downloadbare ondertitels: speel een paar seconden zodat de captions laden, en probeer opnieuw."
   },
   "exportNotYoutube": {
     "message": "Open een YouTube-videopagina om te exporteren."
   },
   "exportFailed": {
-    "message": "Export mislukt — vernieuw de pagina en probeer opnieuw."
+    "message": "Export mislukt: vernieuw de pagina en probeer opnieuw."
   },
   "updateNotesLabel": {
     "message": "Versienotities openen na updates"
@@ -319,7 +319,7 @@
     "message": "Site"
   },
   "byoSiteHint": {
-    "message": "Kies de site waarop je je hebt ingeschreven — het zijn twee aparte platforms en een sleutel van de ene wordt door de andere niet geaccepteerd."
+    "message": "Kies de site waarop je je hebt ingeschreven: het zijn twee aparte platforms en een sleutel van de ene wordt door de andere niet geaccepteerd."
   },
   "byoSiteGlobal": {
     "message": "Internationaal"
@@ -388,7 +388,7 @@
     "message": "Hulp nodig bij het instellen?"
   },
   "byoLocalHint": {
-    "message": "De API-sleutel blijft in deze browser, op deze machine, en wordt niet gesynchroniseerd met je account. Hij gaat maar naar één plek: de aanbieder die jij koos, als autorisatie-header bij elk verzoek — net als de ondertiteltekst."
+    "message": "De API-sleutel blijft in deze browser, op deze machine, en wordt niet gesynchroniseerd met je account. Hij gaat maar naar één plek: de aanbieder die jij koos, als autorisatie-header bij elk verzoek, net als de ondertiteltekst."
   },
   "byoErrNoProvider": {
     "message": "Kies eerst een aanbieder."
@@ -397,53 +397,53 @@
     "message": "Voer eerst een API-sleutel in, en druk dan op Opslaan en testen."
   },
   "byoErrNoModel": {
-    "message": "Kies eerst een model — pak er een uit de lijst, of druk op “Modellen met mijn sleutel ophalen”."
+    "message": "Kies eerst een model: pak er een uit de lijst, of druk op “Modellen met mijn sleutel ophalen”."
   },
   "byoErrNoModelEmpty": {
     "message": "Deze aanbieder levert geen lijst. Haal eerst de beschikbare modellen op, of typ de modelnaam zelf."
   },
   "byoErrNotApi": {
-    "message": "Dat adres antwoordde met een webpagina, niet met de API — meestal een inlogmuur of een netwerk dat verzoeken onderschept. Check het adres, of probeer een ander netwerk."
+    "message": "Dat adres antwoordde met een webpagina, niet met de API: meestal een inlogmuur of een netwerk dat verzoeken onderschept. Check het adres, of probeer een ander netwerk."
   },
   "byoErrBadBaseUrl": {
-    "message": "De API-basis-URL moet een volledig adres dat begint met https:// zijn — http:// werkt alleen voor localhost en 127.0.0.1."
+    "message": "De API-basis-URL moet een volledig adres dat begint met https:// zijn, http:// werkt alleen voor localhost en 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "Er zit een sleutel in het adres. Haal hem uit het adres en plak hem in het veld API-sleutel — het adres wordt met je browseraccount gesynchroniseerd, het sleutelveld niet."
+    "message": "Er zit een sleutel in het adres. Haal hem uit het adres en plak hem in het veld API-sleutel: het adres wordt met je browseraccount gesynchroniseerd, het sleutelveld niet."
   },
   "byoErrNoPerm": {
     "message": "Zonder toestemming om die API-host te bereiken kan de extensie niet verbinden. Druk opnieuw op “Opslaan en testen” en sta het toe."
   },
   "byoErrAuth": {
-    "message": "De sleutel is geweigerd (401) — check of hij volledig is gekopieerd en nog actief is."
+    "message": "De sleutel is geweigerd (401): check of hij volledig is gekopieerd en nog actief is."
   },
   "byoErrForbiddenLocal": {
     "message": "De server op deze machine weigerde de aanroep (403). Waarschijnlijk mag de extensie er nog niet bij: OLLAMA_ORIGINS voor Ollama, de CORS-schakelaar in LM Studio."
   },
   "byoErrForbidden": {
-    "message": "De aanbieder weigerde deze aanroep (403). Meestal is de sleutel in orde en mag het account het niet — een openstaand saldo, een identiteitscheck die nog loopt, een model dat niet aanstaat, of de regio. Check het account in de console van de aanbieder."
+    "message": "De aanbieder weigerde deze aanroep (403). Meestal is de sleutel in orde en mag het account het niet: een openstaand saldo, een identiteitscheck die nog loopt, een model dat niet aanstaat, of de regio. Check het account in de console van de aanbieder."
   },
   "byoErrListAuth": {
     "message": "Deze sleutel mag de lijst niet lezen. Geef hem die rechten in het dashboard van de aanbieder, en haal opnieuw op.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "De aanbieder beperkt de verzoeken — tempo omlaag en automatisch opnieuw proberen."
+    "message": "De aanbieder beperkt de verzoeken: tempo omlaag en automatisch opnieuw proberen."
   },
   "byoErrLimitedTest": {
     "message": "De aanbieder beperkt de verzoeken. Wacht even en druk opnieuw."
   },
   "byoErrQuota": {
-    "message": "Dit account heeft voor deze periode geen tegoed of quotum meer — vul het bij in de console van de aanbieder om verder te gaan."
+    "message": "Dit account heeft voor deze periode geen tegoed of quotum meer: vul het bij in de console van de aanbieder om verder te gaan."
   },
   "byoErrBadRequest": {
-    "message": "Het eindpunt weigerde het verzoek — de modelnaam of basis-URL kan fout zijn."
+    "message": "Het eindpunt weigerde het verzoek: de modelnaam of basis-URL kan fout zijn."
   },
   "byoErrBadShape": {
-    "message": "Het model antwoordde niet regel voor regel zoals gevraagd, en kleinere herhalingen faalden ook — probeer een ander model."
+    "message": "Het model antwoordde niet regel voor regel zoals gevraagd, en kleinere herhalingen faalden ook: probeer een ander model."
   },
   "byoErrReasoning": {
-    "message": "Dat model gaf alleen zijn denkketen terug en geen vertaling — kies een model zonder denkmodus."
+    "message": "Dat model gaf alleen zijn denkketen terug en geen vertaling: kies een model zonder denkmodus."
   },
   "byoErrNetfail": {
     "message": "Kan dat eindpunt niet bereiken (netwerk of regionale beperking)."
@@ -452,7 +452,7 @@
     "message": "Kan dat adres niet bereiken: of de server draait niet, of hij mag de extensie nog niet binnen (OLLAMA_ORIGINS voor Ollama, de CORS-schakelaar in LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Deze aanbieder kan niet naar je gekozen taal vertalen — verander de taal of de engine."
+    "message": "Deze aanbieder kan niet naar je gekozen taal vertalen: verander de taal of de engine."
   },
   "byoErrFailed": {
     "message": "Verbinding mislukt. Probeer het zo meteen opnieuw."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” staat niet meer op de lijst van deze aanbieder — kies hierboven een andere.",
+    "message": "“$MODEL$” staat niet meer op de lijst van deze aanbieder: kies hierboven een andere.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Kon geen modellen ophalen — typ de modelnaam zelf."
+    "message": "Kon geen modellen ophalen: typ de modelnaam zelf."
   },
   "optModelCustom": {
     "message": "Aangepast…"
   },
   "optNoModelsYet": {
-    "message": "Nog geen modellijst — haal er een op met je sleutel, of typ de naam."
+    "message": "Nog geen modellijst: haal er een op met je sleutel, of typ de naam."
   },
   "optNoModelsYetNoKey": {
-    "message": "Nog geen modellijst — haal er een op, of typ de naam."
+    "message": "Nog geen modellijst: haal er een op, of typ de naam."
   },
   "optModelEndpointId": {
-    "message": "Deze aanbieder vraagt om de endpoint-ID uit zijn eigen console — in het formaat hierboven — en geen openbare modelnaam."
+    "message": "Deze aanbieder vraagt om de endpoint-ID uit zijn eigen console (in het formaat hierboven) en geen openbare modelnaam."
   },
   "optShowKey": {
     "message": "Tonen"
@@ -540,7 +540,7 @@
     "message": "Vier dingen. Je hoeft niets in te stellen om het te gebruiken."
   },
   "startS1Title": {
-    "message": "Open een video — dat is het"
+    "message": "Open een video: dat is het"
   },
   "startS1Body": {
     "message": "Elke YouTube-video met ondertitels: de twee regels verschijnen vanzelf."
@@ -573,7 +573,7 @@
     "message": "Taal van de interface"
   },
   "uiLocaleAuto": {
-    "message": "Auto — volg de browser"
+    "message": "Auto: volg de browser"
   },
   "uiLocaleHint": {
     "message": "De taal van de menu's en instellingen van deze extensie. Een paar labels die op de video zelf staan volgen nog de taal van de browser. De vertaaltaal kies je in de popup; het paneel “Vertaaltalen” bepaalt alleen welke talen de popup toont."
@@ -606,7 +606,7 @@
     "message": "Ondertitels aan of uit"
   },
   "cmdToggleTts": {
-    "message": "Voorlezen aan of uit"
+    "message": "Gesproken ondertiteling aan of uit"
   },
   "cmdToggleTransLine": {
     "message": "Vertaalregel tonen of verbergen"
@@ -618,22 +618,22 @@
     "message": "Sneltoetsen instellen"
   },
   "optShortcutsHint": {
-    "message": "Chrome houdt deze toetsen bij, niet de extensie. In het begin is er niets gekoppeld; drie dingen kunnen dat: ondertitels aan/uit, voorlezen aan/uit, en de vertaalregel tonen of verbergen."
+    "message": "Chrome houdt deze toetsen bij, niet de extensie. In het begin is er niets gekoppeld; drie dingen kunnen dat: ondertitels aan/uit, gesproken ondertiteling aan/uit, en de vertaalregel tonen of verbergen."
   },
   "optShortcutsFallback": {
-    "message": "Chrome opende die pagina hier niet — plak chrome://extensions/shortcuts in de adresbalk."
+    "message": "Chrome opende die pagina hier niet: plak chrome://extensions/shortcuts in de adresbalk."
   },
   "startTargetLabel": {
     "message": "Vertaaltaal"
   },
   "startTargetHint": {
-    "message": "Geraden uit de taalvoorkeuren van je browser toen de extensie werd geïnstalleerd. Verander het hier als de gok fout is — de popup kan het altijd wijzigen."
+    "message": "Geraden uit de taalvoorkeuren van je browser toen de extensie werd geïnstalleerd. Verander het hier als de gok fout is: de popup kan het altijd wijzigen."
   },
   "aboutBlurb": {
-    "message": "Subtwin toont de originele regel en je vertaling samen op YouTube, Netflix en Crunchyroll, met pinyin, een lijst van woorden die je kent en voorlezen, zodat je leert terwijl je kijkt. Open source, gratis, zonder advertenties."
+    "message": "Subtwin toont de originele regel en je vertaling samen op YouTube, Netflix en Crunchyroll, met pinyin, een lijst van woorden die je kent en gesproken ondertiteling, zodat je leert terwijl je kijkt. Open source, gratis, zonder advertenties."
   },
   "aboutPrivacy": {
-    "message": "De extensie heeft geen server van ons en verzamelt geen statistieken. Ondertiteltekst gaat alleen naar diensten die jij koos: de vertaaldienst die je kiest en, als je ze aanzet, de spraakaanbieder voor voorlezen en de aanbieder die je voor samenvattingen hebt ingesteld. Met je eigen sleutel blijft die alleen op deze computer."
+    "message": "De extensie heeft geen server van ons en verzamelt geen statistieken. Ondertiteltekst gaat alleen naar diensten die jij koos: de vertaaldienst die je kiest en, als je ze aanzet, de spraakaanbieder voor gesproken ondertiteling en de aanbieder die je voor samenvattingen hebt ingesteld. Met je eigen sleutel blijft die alleen op deze computer."
   },
   "aboutChangelog": {
     "message": "Wijzigingslog"
@@ -681,7 +681,7 @@
     "message": "Geen model gekozen"
   },
   "exportUsesYouTube": {
-    "message": "De download gebruikt YouTubes eigen vertaling van het hele spoor — gratis, en het gebruikt je API-sleutel niet."
+    "message": "De download gebruikt YouTubes eigen vertaling van het hele spoor: gratis, en het gebruikt je API-sleutel niet."
   },
   "exportUseByo": {
     "message": "Vertalen met mijn eigen sleutel (dichterbij, verbruikt quotum)"
@@ -690,7 +690,7 @@
     "message": "Het hele spoor wordt door je aanbieder met je sleutel vertaald. Je ziet een schatting voordat er iets wordt verstuurd."
   },
   "exportConfirm": {
-    "message": "Vertaal $N$ ondertitelregels met $NAME$ — ongeveer $REQ$ verzoeken op je eigen quotum. Het hele spoor verlaat je browser naar die aanbieder; tijdens het afspelen worden alleen de stukken die je echt kijkt verstuurd.",
+    "message": "Vertaal $N$ ondertitelregels met $NAME$: ongeveer $REQ$ verzoeken op je eigen quotum. Het hele spoor verlaat je browser naar die aanbieder; tijdens het afspelen worden alleen de stukken die je echt kijkt verstuurd.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Beoordeel in de Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Nog geen sleutel — deze aanbieder kan pas als je er een toevoegt."
+    "message": "Nog geen sleutel: deze aanbieder kan pas als je er een toevoegt."
   },
   "optNeedBase": {
-    "message": "Nog geen eindpuntadres — deze aanbieder kan pas als je er een invoert."
+    "message": "Nog geen eindpuntadres: deze aanbieder kan pas als je er een invoert."
   },
   "optBaseHint": {
-    "message": "Een basis-URL of een volledig eindpunt, beide werken, bijv. https://example.com/v1 of https://example.com/v1/chat/completions. Een modelserver op deze machine gebruikt zijn eigen poort — http://localhost:11434/v1 voor Ollama, http://localhost:1234/v1 voor LM Studio. De sleutel mag leeg blijven; http werkt alleen voor loopback-adressen."
+    "message": "Een basis-URL of een volledig eindpunt, beide werken, bijv. https://example.com/v1 of https://example.com/v1/chat/completions. Een modelserver op deze machine gebruikt zijn eigen poort: http://localhost:11434/v1 voor Ollama, http://localhost:1234/v1 voor LM Studio. De sleutel mag leeg blijven; http werkt alleen voor loopback-adressen."
   },
   "startS1Alt": {
     "message": "Spelerdiagram: een originele regel en een vertaalde regel zitten onder in beeld"
@@ -789,19 +789,19 @@
     "message": "Er zit een klein menu in de speler"
   },
   "startS4Body": {
-    "message": "Het pijltje naast de ondertitelknop opent een menu: ondertitels, voorlezen, tekst selecteren, videosamenvatting en instellingen — zonder de speler te verlaten."
+    "message": "Het pijltje naast de ondertitelknop opent een menu: ondertitels, gesproken ondertiteling, tekst selecteren, videosamenvatting en instellingen, zonder de speler te verlaten."
   },
   "startS4Alt": {
     "message": "Spelerillustratie: een klein pijltje naast de ondertitelknop, rechtsonder, opent een klein menu"
   },
   "menuHintBubble": {
-    "message": "Voorlezen, videosamenvatting, tekst selecteren — allemaal achter dit pijltje"
+    "message": "Gesproken ondertiteling, videosamenvatting, tekst selecteren: allemaal achter dit pijltje"
   },
   "troubleTitle": {
     "message": "Iets mis"
   },
   "troubleStep1": {
-    "message": "Check eerst de schakelaar in de popup — als die uit staat, blijft de hele ondertitellaag weg."
+    "message": "Check eerst de schakelaar in de popup: als die uit staat, blijft de hele ondertitellaag weg."
   },
   "troubleStep2": {
     "message": "Heeft deze video überhaupt ondertitels? Probeer de CC-knop in de speler: zonder origineel is er niets te vertalen."
@@ -810,7 +810,7 @@
     "message": "Probeer een populaire video. Als de rest werkt en alleen deze niet, ligt het meestal aan het ondertitelspoor van deze video."
   },
   "troubleDiagHint": {
-    "message": "Nog vast? Plak de diagnostiek in je e-mail of issue — er staan de versie, de staat van de engine en wat het huidige tabblad doet, dat scheelt een heen-en-weer."
+    "message": "Nog vast? Plak de diagnostiek in je e-mail of issue: er staan de versie, de staat van de engine en wat het huidige tabblad doet, dat scheelt een heen-en-weer."
   },
   "langManage": {
     "message": "Talen beheren…"
@@ -819,7 +819,7 @@
     "message": "Vertaaltalen"
   },
   "optNavReadaloud": {
-    "message": "Voorlezen"
+    "message": "Gesproken ondertiteling"
   },
   "ttsIntro": {
     "message": "Lees de vertaalde regel hardop voor. De eigen stemmen van je browser hebben helemaal geen sleutel nodig; de cloudaanbieders zet je hier klaar en test je hier."
@@ -834,7 +834,7 @@
     "message": "Speelt…"
   },
   "ttsPreviewFail": {
-    "message": "Kon niet afspelen — check de sleutel en probeer Opslaan en testen"
+    "message": "Kon niet afspelen: check de sleutel en probeer Opslaan en testen"
   },
   "ttsFetchVoices": {
     "message": "Haal de volledige lijst van deze taal op met je sleutel"
@@ -854,10 +854,10 @@
     "message": "Terug naar de alledaagse stemmen (die volgen de taal)"
   },
   "ttsVoicesNone": {
-    "message": "Deze aanbieder heeft geen extra stemmen voor deze taal — de ingebouwde blijven werken."
+    "message": "Deze aanbieder heeft geen extra stemmen voor deze taal: de ingebouwde blijven werken."
   },
   "ttsVoicesSuggested": {
-    "message": "$N$ stemmen opgehaald — het zijn suggesties onder het veld hierboven.",
+    "message": "$N$ stemmen opgehaald: het zijn suggesties onder het veld hierboven.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "De meeste eigen stemmen van je browser staan op deze computer en spreken de regel hier uit. Een paar niet: Chrome biedt ook online stemmen — die waarvan de naam met \"Google\" begint — en voor die stuurt de browser de regel naar de maker. Bij een cloudaanbieder gaat de voor te lezen tekst alleen naar de aanbieder die jij koos, en blijft de sleutel op deze machine."
+    "message": "De meeste eigen stemmen van je browser staan op deze computer en spreken de regel hier uit. Een paar niet: Chrome biedt ook online stemmen (die waarvan de naam met \"Google\" begint) en voor die stuurt de browser de regel naar de maker. Bij een cloudaanbieder gaat de voor te lezen tekst alleen naar de aanbieder die jij koos, en blijft de sleutel op deze machine."
   },
   "ttsEnableLabel": {
     "message": "Lees de vertaling voor in de video"
   },
   "ttsEnableHint": {
-    "message": "Als dit aan staat, wordt de vertaling van elke ondertitel uitgesproken zodra die verschijnt; een regel waarvan de vertaling niet op tijd klaar is, wordt overgeslagen in plaats van later ingehaald. Terwijl een regel spreekt, zakt het originele geluid naar het niveau hieronder. Een te lange regel vertraagt het beeld een beetje en leent de pauze erna — bij cloudstemmen en bij die van de browser; de schakelaar eronder blijft vertragen zodat er meer regels klaar zijn."
+    "message": "Als dit aan staat, wordt de vertaling van elke ondertitel uitgesproken zodra die verschijnt; een regel waarvan de vertaling niet op tijd klaar is, wordt overgeslagen in plaats van later ingehaald. Terwijl een regel spreekt, zakt het originele geluid naar het niveau hieronder. Een te lange regel vertraagt het beeld een beetje en leent de pauze erna: bij cloudstemmen en bij die van de browser; de schakelaar eronder blijft vertragen zodat er meer regels klaar zijn."
   },
   "langsIntro": {
     "message": "Welke vertaaltalen de popup aanbiedt."
@@ -946,7 +946,7 @@
     "message": "Chinees afgerond"
   },
   "ttsVolLabel": {
-    "message": "Voorleesvolume"
+    "message": "Volume gesproken ondertiteling"
   },
   "ttsGroupPlayback": {
     "message": "Afspelen"
@@ -961,10 +961,10 @@
     "message": "Spreekt"
   },
   "ttsStatusOn": {
-    "message": "Voorlezen aan"
+    "message": "Gesproken ondertiteling aan"
   },
   "ttsOpenSettings": {
-    "message": "Voorleesinstellingen"
+    "message": "Instellingen gesproken ondertiteling"
   },
   "ttsStatusCounts": {
     "message": "$N$ regels deze video · $M$ overgeslagen",
@@ -1007,7 +1007,7 @@
     "message": "Deze computer heeft geen stemmen om mee te spreken."
   },
   "ttsNoVoiceForLang": {
-    "message": "Deze computer heeft geen stem die $NAME$ voorleest. De lijst hieronder is van andere talen — kies er een en de regel wordt met het accent van die taal voorgelezen.",
+    "message": "Deze computer heeft geen stem die $NAME$ voorleest. De lijst hieronder is van andere talen: kies er een en de regel wordt met het accent van die taal voorgelezen.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Stemmen van deze computer zoeken…"
   },
   "ttsErrRefused": {
-    "message": "De aanbieder weigerde dit verzoek — probeer een andere stem."
+    "message": "De aanbieder weigerde dit verzoek: probeer een andere stem."
   },
   "ttsErrNoAudio": {
-    "message": "Het geluid kwam niet door — probeer opnieuw, of kies een andere stem."
+    "message": "Het geluid kwam niet door: probeer opnieuw, of kies een andere stem."
   },
   "startPicChop1": {
     "message": "er zijn twee grote",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "redenen een is",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Er zijn twee grote redenen,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "de eerste is…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Meer stemmen…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Zet de ondertitels weer aan om samen te vatten — de samenvatting komt uit het ondertitelspoor."
+    "message": "Zet de ondertitels weer aan om samen te vatten: de samenvatting komt uit het ondertitelspoor."
   },
   "sumNeedKey": {
     "message": "Samenvattingen hebben een dienst van jezelf nodig: een aanbieder met je sleutel in het vertaalpaneel, of een lokaal model op deze machine. De gratis engines vertalen alleen. Ze vatten niet samen.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Het vertaaleindpunt beperkt de verzoeken — verder over ongeveer $SECONDS$ s.",
+    "message": "Het vertaaleindpunt beperkt de verzoeken: verder over ongeveer $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "Een basis-URL of een volledig eindpunt, beide werken, bijv. http://localhost:8880/v1 of http://localhost:8880/v1/audio/speech (lokale spraakservers zoals Kokoro of openai-edge-tts). De sleutel mag leeg blijven; gewoon http werkt alleen voor loopback-adressen."
   },
   "optTtsNeedUrl": {
-    "message": "Nog geen eindpuntadres — deze aanbieder kan pas als je er een toevoegt."
+    "message": "Nog geen eindpuntadres: deze aanbieder kan pas als je er een toevoegt."
   },
   "ttsSkipRefused": {
     "message": "de aanbieder weigerde die verzoeken"
@@ -1167,7 +1167,7 @@
     "message": "geen stem voor deze taal"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ kan nu niet spreken. Kies een andere in de rij hierboven — de eigen stemmen van je browser staan in die lijst.",
+    "message": "$NAME$ kan nu niet spreken. Kies een andere in de rij hierboven: de eigen stemmen van je browser staan in die lijst.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Het ondertitelspoor is niet aangekomen — automatisch opnieuw proberen. Haast? Vernieuw de pagina om het nu opnieuw te proberen."
+    "message": "Het ondertitelspoor is niet aangekomen: automatisch opnieuw proberen. Haast? Vernieuw de pagina om het nu opnieuw te proberen."
   },
   "ttsCompleteLabel": {
     "message": "Probeer elke regel af te maken (beeld trager in dichte stukken)"
   },
   "ttsCompleteHint": {
-    "message": "Bij hogere snelheid verliezen lange regels hun staart vaak aan de volgende. Met dit aan vertraagt het beeld zoveel als de regel nodig heeft — nooit onder een kwart van je gekozen snelheid — en haalt in de gaten weer in. Terwijl het beeld zó traag is, zakt het eigen geluid van de video verder dan het niveau dat jij zette, tot stilte."
+    "message": "Bij hogere snelheid verliezen lange regels hun staart vaak aan de volgende. Met dit aan vertraagt het beeld zoveel als de regel nodig heeft (nooit onder een kwart van je gekozen snelheid) en haalt in de gaten weer in. Terwijl het beeld zó traag is, zakt het eigen geluid van de video verder dan het niveau dat jij zette, tot stilte."
   },
   "ttsCompleteHintText": {
     "message": "Nogal wat regels worden op deze snelheid afgekapt. Zet het aan en het beeld vertraagt waar het moet, zodat er meer afkomen."
@@ -1326,5 +1326,14 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Steun Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Steunen"
+  },
+  "supportBody": {
+    "message": "Subtwin is gratis en blijft gratis, zonder advertenties en zonder account. Helpt het je bij het leren, dan kun je de ontwikkeling steunen met een kleine donatie."
   }
 }

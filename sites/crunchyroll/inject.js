@@ -1,4 +1,4 @@
-// sites/crunchyroll/inject.js — MAIN world, document_start. The Crunchyroll
+// sites/crunchyroll/inject.js: MAIN world, document_start. The Crunchyroll
 // adapter's page-side half (partner: sites/crunchyroll/site.js). Loaded after
 // sites/common/duck.js.
 //

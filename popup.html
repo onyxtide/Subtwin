@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="popup.css" />
   <!-- 可选皮肤。样式表跟在自家样式表后面（它要压得过），脚本在**所有脚本之前**跑：
        它同步读一次上次选的皮肤、把 <html> 上的属性定下来。少了这一下，每次打开
-       都会先画默认皮肤再跳成选中的那一套——chrome.storage 是异步的，那一跳看得见。
+       都会先画默认皮肤再跳成选中的那一套，chrome.storage 是异步的，那一跳看得见。
        默认皮肤不带任何属性，所以这两行加载失败的后果是「看起来没换皮肤」，
        而不是半套界面。 -->
   <link rel="stylesheet" href="skins.css" />
@@ -32,7 +32,7 @@
     </div>
     <!-- The only unconditional way into the settings page. Before this, it was
          reachable solely from the own-key panel, so anyone on the default
-         engine could not open it at all — and Getting started and About live
+         engine could not open it at all, and Getting started and About live
          there too. -->
     <button type="button" class="hd-gear" id="openOptions"
             title="设置" data-i18n-title="openOptions" data-i18n-aria="openOptions">
@@ -99,17 +99,17 @@
           <option value="byo" data-i18n="backendByo">自带 Key（LLM / DeepL）</option>
         </select>
         <!-- Fallback only: applyI18n replaces this from the locale file. It is
-             kept byte-identical with zh_CN so the two cannot drift — the old
+             kept byte-identical with zh_CN so the two cannot drift: the old
              one was a version behind: three engines instead of four, and it
-             promised that whole-track translation is never rate-limited — an
+             promised that whole-track translation is never rate-limited: an
              absolute claim about YouTube that all twenty locales already
              contradicted. -->
-        <p class="tip" id="backendTip" hidden data-i18n-html="backendTipHtml"><b>自动</b>：优先使用 YouTube 整轨翻译，视频不支持时自动切换到智能整句。<br><b>整轨翻译</b>：YouTube 自带的整轨翻译，逐条对齐。重度使用时 YouTube 可能短暂限流——扩展会等一会儿再要一次。<br><b>智能整句</b>：先把碎片字幕拼回完整句子，再调用 Google 免费接口翻译——轨道乱时比整轨翻译通顺；重度使用同样可能被限流，扩展会自动放慢重试。<br><b>自带 Key</b>：把拼好的整句发给你配置的服务商。</p>
+        <p class="tip" id="backendTip" hidden data-i18n-html="backendTipHtml"><b>自动</b>：优先使用 YouTube 整轨翻译，视频不支持时自动切换到智能整句。<br><b>整轨翻译</b>：YouTube 自带的整轨翻译，逐条对齐。重度使用时 YouTube 可能短暂限流，扩展会等一会儿再要一次。<br><b>智能整句</b>：先把碎片字幕拼回完整句子，再调用 Google 免费接口翻译，轨道乱时比整轨翻译通顺；重度使用同样可能被限流，扩展会自动放慢重试。<br><b>自带 Key</b>：把拼好的整句发给你配置的服务商。</p>
         <p class="engine-hint" id="backendGtxHint" hidden data-i18n="backendGtxHint">使用 Google 免费接口，重度使用可能被短暂限流；扩展会自动放慢并重试。</p>
         <p class="engine-msg" id="backendStatus" role="status" aria-live="polite" hidden></p>
         <!-- Only under a warning, and only in the popup: here it reads as "copy
              THIS fault", which is what a support reply needs. It is not the
-             entry point people are told about — that one is permanent, on the
+             entry point people are told about: that one is permanent, on the
              settings page's About pane, because the commonest complaint
              ("no subtitles at all") raises no warning to hang this off.
              Left of the divider it was an orphan between two closed groups:
@@ -137,7 +137,7 @@
                   data-i18n="popupByoConfigure">配置…</button>
         </div>
         <!-- An inline panel, not a floating layer: a popup is 360px wide and
-             360px is not where an overlay wants to live (设计规范 §2 — the
+             360px is not where an overlay wants to live (设计规范 §2: the
              export confirmation took the same shape for the same reason). -->
         <div class="pmenu" id="byoModelMenu" hidden role="menu"
              data-i18n-aria="popupModelPick" aria-label="翻译模型"></div>
@@ -206,7 +206,7 @@
 
       <!-- The same shape as the translation row: mark, the provider, then the
            voice as the row's own control. It carried both dimensions in one
-           dropdown until 2026-08-30 — picking a voice still writes both keys,
+           dropdown until 2026-08-30: picking a voice still writes both keys,
            what changed is that the provider has a control of its own, so the
            menu offers ONE family's voices instead of four families' worth. -->
       <div class="row byo-sum tts-pick" id="ttsVoiceRow" hidden>
@@ -224,7 +224,7 @@
 
       <!-- Why nothing is being spoken, said while the card is drawn rather
            than after the engine has failed a line. It names the provider the
-           ENGINE will use, which is the one stored — this card used to paint
+           ENGINE will use, which is the one stored: this card used to paint
            a keyless substitute in its place and promise a voice nothing would
            ever reach for. -->
       <p class="engine-msg err" id="ttsBroken" role="status" aria-live="polite" hidden></p>
@@ -235,7 +235,7 @@
       <button type="button" class="tts-status" id="ttsStatus" hidden
               data-i18n-title="ttsOpenSettings" data-i18n-aria="ttsOpenSettings"></button>
       <!-- Shows itself only when THIS video at THIS speed is cutting line
-           tails and the completeness switch is off — a door, not a resident
+           tails and the completeness switch is off: a door, not a resident
            control (交互架构 §5-4: transient, self-hiding, one tap). -->
       <p class="engine-msg warn" id="ttsCompleteHint" role="status" hidden>
         <span data-i18n="ttsCompleteHintText">此倍速下不少句子被截断。开启后画面会按需放慢，尽量把每句读完。</span>
@@ -416,7 +416,7 @@
       <button id="exportStop" type="button" class="export-stop" hidden data-i18n="exportStop">
         停止
       </button>
-      <!-- 眼睛看的。每 700ms 刷一次进度，所以它**不带** live —— 带了就是
+      <!-- 眼睛看的。每 700ms 刷一次进度，所以它**不带** live，带了就是
            让读屏把四百次进度全念一遍。 -->
       <p class="export-msg" id="exportMsg" hidden></p>
       <!-- 耳朵听的。**永远不加 hidden**：带 hidden 的元素不在无障碍树里，
@@ -430,8 +430,8 @@
   <!-- ============================ FOOTER ============================ -->
   <footer class="ft">
     <!-- Above the divider so nothing actionable touches the destructive reset
-         below it. Every entry carries a label — bare glyphs are not
-         recognisable — and all four share one colour: dimming the review link
+         below it. Every entry carries a label: bare glyphs are not
+         recognisable, and all four share one colour: dimming the review link
          reads as "broken", not as restraint. Feedback comes FIRST on purpose: a
          user who arrived with a problem must meet support before the store,
          otherwise the store review becomes the bug tracker. -->
@@ -457,6 +457,14 @@
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub</span>
       </a>
+      <a class="ficon ficon-support" id="lnkSupport" target="_blank" rel="noopener"
+         data-i18n-title="supportTitle" data-i18n-aria="supportTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+        </svg>
+        <span data-i18n="ftSupportLabel">Support</span>
+      </a>
       <a class="ficon" id="lnkReview" target="_blank" rel="noopener"
          data-i18n-title="ftReview" data-i18n-aria="ftReview">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -473,7 +481,7 @@
     </div>
     <!-- Reset asks first. A native confirm() closes the popup (设计规范 §二),
          so this is the export card's inline panel again; the text names what
-         goes — the keys and the per-provider model/voice memory used to vanish
+         goes: the keys and the per-provider model/voice memory used to vanish
          without a word. -->
     <div class="confirm" id="resetConfirm" hidden role="alertdialog"
          aria-labelledby="resetConfirmText">

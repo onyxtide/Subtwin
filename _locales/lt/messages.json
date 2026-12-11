@@ -92,10 +92,10 @@
     "message": "Savas raktas (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automatinis</b>: naudoja YouTube viso takelio vertimą, kai vaizdo įrašas tai palaiko, o kai ne — persijungia į išmaniuosius sakinius.<br><b>Visas takelis</b>: paties YouTube vertimas; sulygiuotas subtitras po subtitru. Intensyviai naudojant YouTube gali trumpam apriboti — plėtinys palaukia ir klausia vėl.<br><b>Išmanūs sakiniai</b>: iš fragmentuotų subtitrų sudėlioja ištisus sakinius ir išverčia per nemokamą Google endpointą — tvarkingesnė kalba nei viso takelio, kai takelis padrikas, bet ir čia intensyvus naudojimas gali būti apribotas; plėtinys sulėtina ir bando iš naujo.<br><b>Savas raktas</b>: sudėtą sakinį siunčia teikėjui, kurį pasirinkai."
+    "message": "<b>Automatinis</b>: naudoja YouTube viso takelio vertimą, kai vaizdo įrašas tai palaiko, o kai ne, persijungia į išmaniuosius sakinius.<br><b>Visas takelis</b>: paties YouTube vertimas; sulygiuotas subtitras po subtitru. Intensyviai naudojant YouTube gali trumpam apriboti: plėtinys palaukia ir klausia vėl.<br><b>Išmanūs sakiniai</b>: iš fragmentuotų subtitrų sudėlioja ištisus sakinius ir išverčia per nemokamą Google endpointą, tvarkingesnė kalba nei viso takelio, kai takelis padrikas, bet ir čia intensyvus naudojimas gali būti apribotas; plėtinys sulėtina ir bando iš naujo.<br><b>Savas raktas</b>: sudėtą sakinį siunčia teikėjui, kurį pasirinkai."
   },
   "backendGtxHint": {
-    "message": "Naudoja nemokamą Google endpointą — intensyviai naudojant gali trumpam apriboti užklausas; plėtinys pats sulėtina tempą ir bando iš naujo."
+    "message": "Naudoja nemokamą Google endpointą: intensyviai naudojant gali trumpam apriboti užklausas; plėtinys pats sulėtina tempą ir bando iš naujo."
   },
   "backendStatusTlang": {
     "message": "Šis vaizdo įrašas: viso takelio vertimas (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Šis vaizdo įrašas: išmanūs sakiniai (Google)"
   },
   "backendStatusLimited": {
-    "message": "Vertimo endpointas riboja užklausas — lėtinu ir automatiškai bandau iš naujo. Jau išverstos eilutės veikia toliau."
+    "message": "Vertimo endpointas riboja užklausas: lėtinu ir automatiškai bandau iš naujo. Jau išverstos eilutės veikia toliau."
   },
   "diagCopy": {
     "message": "Kopijuoti diagnostiką"
   },
   "diagCopied": {
-    "message": "Nukopijuota — įklijuok į el. laišką ar pranešimą"
+    "message": "Nukopijuota: įklijuok į el. laišką ar pranešimą"
   },
   "diagCopyFail": {
-    "message": "Kopijuoti nepavyko — nufotografuok ekraną"
+    "message": "Kopijuoti nepavyko: nufotografuok ekraną"
   },
   "backendStatusSame": {
-    "message": "Šio vaizdo įrašo subtitrai jau yra vertimo kalba — versti nėra ko."
+    "message": "Šio vaizdo įrašo subtitrai jau yra vertimo kalba: versti nėra ko."
   },
   "backendStatusNoTrack": {
     "message": "Šiam vaizdo įrašui subtitrų takelio nerasta, tad nėra ką rodyti.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Palikti nustatymus",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Atkurti viską",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Išjungti dvikalbius subtitrus"
@@ -273,19 +273,19 @@
     "message": "Subtitrai atsisiųsti"
   },
   "exportNoTrans": {
-    "message": "Šiam vaizdo įrašui vertimo nėra — pabandyk viso takelio Engine arba kitą vertimo kalbą."
+    "message": "Šiam vaizdo įrašui vertimo nėra: pabandyk viso takelio Engine arba kitą vertimo kalbą."
   },
   "exportLimited": {
-    "message": "YouTube dabar riboja viso takelio vertimą — pabandyk po minutės. Pakeisk „Engine“ į „Savas raktas“ ir eksporto kortelėje atsiras varnelė, kuri tai apeina."
+    "message": "YouTube dabar riboja viso takelio vertimą: pabandyk po minutės. Pakeisk „Engine“ į „Savas raktas“ ir eksporto kortelėje atsiras varnelė, kuri tai apeina."
   },
   "exportNoCues": {
-    "message": "Nėra subtitrų atsisiuntimui — paleisk kelias sekundes, kad subtitrai įsikeltų, tada bandyk vėl."
+    "message": "Nėra subtitrų atsisiuntimui: paleisk kelias sekundes, kad subtitrai įsikeltų, tada bandyk vėl."
   },
   "exportNotYoutube": {
     "message": "Eksportui atidaryk YouTube vaizdo įrašo puslapį."
   },
   "exportFailed": {
-    "message": "Eksportuoti nepavyko — atnaujink puslapį ir bandyk vėl."
+    "message": "Eksportuoti nepavyko: atnaujink puslapį ir bandyk vėl."
   },
   "updateNotesLabel": {
     "message": "Po naujinimų atverti laidos pastabas"
@@ -319,7 +319,7 @@
     "message": "Svetainė"
   },
   "byoSiteHint": {
-    "message": "Pasirink svetainę, kurioje registravaisi — tai dvi atskiros platformos ir vienos raktas kitos nepriima."
+    "message": "Pasirink svetainę, kurioje registravaisi: tai dvi atskiros platformos ir vienos raktas kitos nepriima."
   },
   "byoSiteGlobal": {
     "message": "Tarptautinė"
@@ -388,7 +388,7 @@
     "message": "Reikia pagalbos nustatant?"
   },
   "byoLocalHint": {
-    "message": "API raktas lieka šioje naršyklėje, šiame kompiuteryje, ir nėra sinchronizuojamas su tavo paskyra. Jis eina tik į vieną vietą: tavo pasirinktam teikėjui, kaip autorizacijos antraštė kiekvienoje užklausoje — kaip ir subtitrų tekstas."
+    "message": "API raktas lieka šioje naršyklėje, šiame kompiuteryje, ir nėra sinchronizuojamas su tavo paskyra. Jis eina tik į vieną vietą: tavo pasirinktam teikėjui, kaip autorizacijos antraštė kiekvienoje užklausoje, kaip ir subtitrų tekstas."
   },
   "byoErrNoProvider": {
     "message": "Pirmiau pasirink teikėją."
@@ -397,53 +397,53 @@
     "message": "Pirmiau įvesk API raktą, tada spustelėk Išsaugoti ir išbandyti."
   },
   "byoErrNoModel": {
-    "message": "Pirmiau pasirink modelį — imk vieną iš sąrašo arba spustelėk „Išvardyti modelius mano raktu“."
+    "message": "Pirmiau pasirink modelį: imk vieną iš sąrašo arba spustelėk „Išvardyti modelius mano raktu“."
   },
   "byoErrNoModelEmpty": {
     "message": "Šis teikėjas sąrašo neduoda. Pirmiau parsiųsk turimus modelius arba pats įrašyk modelio pavadinimą."
   },
   "byoErrNotApi": {
-    "message": "Tas adresas atsakė tinklalapiu, ne API — paprastai prisijungimo siena arba tinklas, kuris perima užklausas. Patikrink adresą arba bandyk kitą tinklą."
+    "message": "Tas adresas atsakė tinklalapiu, ne API: paprastai prisijungimo siena arba tinklas, kuris perima užklausas. Patikrink adresą arba bandyk kitą tinklą."
   },
   "byoErrBadBaseUrl": {
-    "message": "API bazinis URL turi būti visas adresas, prasidedantis https:// — http:// veikia tik su localhost ir 127.0.0.1."
+    "message": "API bazinis URL turi būti visas adresas, prasidedantis https://; http:// veikia tik su localhost ir 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "Adrese yra raktas. Išimk jį iš adreso ir įklijuok į API rakto lauką — adresas sinchronizuojamas su naršyklės paskyra, rakto laukas ne."
+    "message": "Adrese yra raktas. Išimk jį iš adreso ir įklijuok į API rakto lauką: adresas sinchronizuojamas su naršyklės paskyra, rakto laukas ne."
   },
   "byoErrNoPerm": {
     "message": "Be leidimo pasiekti tą API serverį plėtinys negali prisijungti. Spustelėk „Išsaugoti ir išbandyti“ dar kartą ir leisk."
   },
   "byoErrAuth": {
-    "message": "Raktas atmestas (401) — patikrink, kad nukopijuotas visas ir vis dar aktyvus."
+    "message": "Raktas atmestas (401): patikrink, kad nukopijuotas visas ir vis dar aktyvus."
   },
   "byoErrForbiddenLocal": {
     "message": "Serveris šiame kompiuteryje atmetė kvietimą (403). Greičiausiai jam nepasakyta leisti plėtinį: OLLAMA_ORIGINS Ollama, CORS jungiklis LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Teikėjas atmetė šį kvietimą (403). Raktas paprastai geras, o paskyra neturi leidimo — neapmokėtas likutis, tapatybės patikra dar vyksta, modelis neįjungtas arba regionas. Patikrink paskyrą teikėjo konsolėje."
+    "message": "Teikėjas atmetė šį kvietimą (403). Raktas paprastai geras, o paskyra neturi leidimo: neapmokėtas likutis, tapatybės patikra dar vyksta, modelis neįjungtas arba regionas. Patikrink paskyrą teikėjo konsolėje."
   },
   "byoErrListAuth": {
     "message": "Šis raktas neturi teisės skaityti sąrašo. Suteik ją teikėjo skydelyje ir parsiųsk vėl.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Teikėjas riboja užklausas — lėtinu ir automatiškai bandau iš naujo."
+    "message": "Teikėjas riboja užklausas: lėtinu ir automatiškai bandau iš naujo."
   },
   "byoErrLimitedTest": {
     "message": "Teikėjas riboja užklausas. Palauk akimirką ir spustelėk dar kartą."
   },
   "byoErrQuota": {
-    "message": "Šiai paskyrai šiam laikotarpiui baigėsi kreditas arba kvota — papildyk teikėjo konsolėje, kad tęstum."
+    "message": "Šiai paskyrai šiam laikotarpiui baigėsi kreditas arba kvota: papildyk teikėjo konsolėje, kad tęstum."
   },
   "byoErrBadRequest": {
-    "message": "Endpointas atmetė užklausą — modelio pavadinimas arba bazinis URL gali būti neteisingi."
+    "message": "Endpointas atmetė užklausą: modelio pavadinimas arba bazinis URL gali būti neteisingi."
   },
   "byoErrBadShape": {
-    "message": "Modelis neatsakė eilute po eilutės, kaip prašyta, ir mažesni pakartojimai irgi nepavyko — bandyk kitą modelį."
+    "message": "Modelis neatsakė eilute po eilutės, kaip prašyta, ir mažesni pakartojimai irgi nepavyko: bandyk kitą modelį."
   },
   "byoErrReasoning": {
-    "message": "Tas modelis grąžino tik minčių grandinę, be vertimo — pasirink modelį be mąstymo."
+    "message": "Tas modelis grąžino tik minčių grandinę, be vertimo: pasirink modelį be mąstymo."
   },
   "byoErrNetfail": {
     "message": "Nepavyksta pasiekti to endpointo (tinklas arba regioninis apribojimas)."
@@ -452,7 +452,7 @@
     "message": "Nepavyksta pasiekti to adreso: serveris neveikia arba jam nepasakyta leisti plėtinį (OLLAMA_ORIGINS Ollama, CORS jungiklis LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Šis teikėjas negali versti į pasirinktą kalbą — pakeisk kalbą arba Engine."
+    "message": "Šis teikėjas negali versti į pasirinktą kalbą: pakeisk kalbą arba Engine."
   },
   "byoErrFailed": {
     "message": "Ryšys nepavyko. Pabandyk po akimirkos."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "„$MODEL$“ jau nėra šio teikėjo sąraše — pasirink kitą aukščiau.",
+    "message": "„$MODEL$“ jau nėra šio teikėjo sąraše: pasirink kitą aukščiau.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Modelių išvardyti nepavyko — įrašyk modelio pavadinimą pats."
+    "message": "Modelių išvardyti nepavyko: įrašyk modelio pavadinimą pats."
   },
   "optModelCustom": {
     "message": "Pasirinktinis…"
   },
   "optNoModelsYet": {
-    "message": "Modelių sąrašo dar nėra — parsiųsk jį raktu arba tiesiog įrašyk pavadinimą."
+    "message": "Modelių sąrašo dar nėra: parsiųsk jį raktu arba tiesiog įrašyk pavadinimą."
   },
   "optNoModelsYetNoKey": {
-    "message": "Modelių sąrašo dar nėra — parsiųsk jį arba tiesiog įrašyk pavadinimą."
+    "message": "Modelių sąrašo dar nėra: parsiųsk jį arba tiesiog įrašyk pavadinimą."
   },
   "optModelEndpointId": {
-    "message": "Šis teikėjas reikalauja endpointo ID iš savo konsolės — tokio formato, kaip parodyta aukščiau — o ne viešo modelio pavadinimo."
+    "message": "Šis teikėjas reikalauja endpointo ID iš savo konsolės (tokio formato, kaip parodyta aukščiau) o ne viešo modelio pavadinimo."
   },
   "optShowKey": {
     "message": "Rodyti"
@@ -540,7 +540,7 @@
     "message": "Keturi dalykai. Naudoti nieko nustatyti nereikia."
   },
   "startS1Title": {
-    "message": "Atidaryk vaizdo įrašą — ir viskas"
+    "message": "Atidaryk vaizdo įrašą: ir viskas"
   },
   "startS1Body": {
     "message": "Bet kuris YouTube vaizdo įrašas su subtitrais: abi eilutės atsiranda pačios."
@@ -573,7 +573,7 @@
     "message": "Sąsajos kalba"
   },
   "uiLocaleAuto": {
-    "message": "Automatinė — pagal naršyklę"
+    "message": "Automatinė: pagal naršyklę"
   },
   "uiLocaleHint": {
     "message": "Šio plėtinio meniu ir nustatymų kalba. Keletas etikečių, piešiamų pačiame vaizdo įraše, vis dar seka naršyklės kalbą. Vertimo kalba renkama langelyje; sritis „Vertimo kalbos“ tik nusprendžia, kurias kalbas langelis siūlo."
@@ -606,7 +606,7 @@
     "message": "Subtitrai įj./išj."
   },
   "cmdToggleTts": {
-    "message": "Skaityti garsiai įj./išj."
+    "message": "Įgarsinti subtitrai įj./išj."
   },
   "cmdToggleTransLine": {
     "message": "Rodyti arba slėpti vertimo eilutę"
@@ -621,13 +621,13 @@
     "message": "Šiuos klavišus laiko Chrome, ne plėtinys. Iš pradžių niekas nepriskirta; galima susieti tris dalykus: subtitrus įj./išj., skaitymą garsiai įj./išj. ir vertimo eilutės rodymą arba slėpimą."
   },
   "optShortcutsFallback": {
-    "message": "Chrome to puslapio iš čia neatidarė — įklijuok chrome://extensions/shortcuts į adreso juostą."
+    "message": "Chrome to puslapio iš čia neatidarė: įklijuok chrome://extensions/shortcuts į adreso juostą."
   },
   "startTargetLabel": {
     "message": "Vertimo kalba"
   },
   "startTargetHint": {
-    "message": "Atspėta iš naršyklės kalbos nuostatų, kai plėtinys buvo įdiegtas. Pakeisk čia, jei spėjimas netiko — langelyje gali keisti bet kada."
+    "message": "Atspėta iš naršyklės kalbos nuostatų, kai plėtinys buvo įdiegtas. Pakeisk čia, jei spėjimas netiko: langelyje gali keisti bet kada."
   },
   "aboutBlurb": {
     "message": "Subtwin kartu rodo originalią eilutę ir jūsų vertimą „YouTube“, „Netflix“ ir „Crunchyroll“, su pinjinu, žinomų žodžių sąrašu ir skaitymu balsu, kad mokytumėtės žiūrėdami. Atvirasis kodas, nemokama, be reklamų."
@@ -681,7 +681,7 @@
     "message": "Modelis nepasirinktas"
   },
   "exportUsesYouTube": {
-    "message": "Atsisiuntimas naudoja paties YouTube viso takelio vertimą — nemokamai ir neeikvoja tavo API rakto."
+    "message": "Atsisiuntimas naudoja paties YouTube viso takelio vertimą: nemokamai ir neeikvoja tavo API rakto."
   },
   "exportUseByo": {
     "message": "Versti savu raktu (tiksliau, eikvoja kvotą)"
@@ -690,7 +690,7 @@
     "message": "Visą takelį išvers tavo teikėjas tavo raktu. Prieš siunčiant ką nors pamatysi įvertį."
   },
   "exportConfirm": {
-    "message": "Išversti $N$ subtitrų eilučių su $NAME$ — maždaug $REQ$ užklausų iš tavo kvotos. Visas takelis palieka naršyklę tam teikėjui; atkūrimo metu siunčiamos tik tos dalys, kurias tikrai žiūri.",
+    "message": "Išversti $N$ subtitrų eilučių su $NAME$: maždaug $REQ$ užklausų iš tavo kvotos. Visas takelis palieka naršyklę tam teikėjui; atkūrimo metu siunčiamos tik tos dalys, kurias tikrai žiūri.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Įvertinti Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Rakto dar nėra — šio teikėjo negalima naudoti, kol jo nepridėsi."
+    "message": "Rakto dar nėra: šio teikėjo negalima naudoti, kol jo nepridėsi."
   },
   "optNeedBase": {
-    "message": "Endpointo adreso dar nėra — šio teikėjo negalima naudoti, kol jo neįvesi."
+    "message": "Endpointo adreso dar nėra: šio teikėjo negalima naudoti, kol jo neįvesi."
   },
   "optBaseHint": {
-    "message": "Tinka ir bazinis URL, ir visas endpointas, pvz. https://example.com/v1 arba https://example.com/v1/chat/completions. Modelių serveris šiame kompiuteryje naudoja savo prievadą — http://localhost:11434/v1 skirtas Ollama, http://localhost:1234/v1 skirtas LM Studio. Raktas gali likti tuščias; http veikia tik loopback adresams."
+    "message": "Tinka ir bazinis URL, ir visas endpointas, pvz. https://example.com/v1 arba https://example.com/v1/chat/completions. Modelių serveris šiame kompiuteryje naudoja savo prievadą: http://localhost:11434/v1 skirtas Ollama, http://localhost:1234/v1 skirtas LM Studio. Raktas gali likti tuščias; http veikia tik loopback adresams."
   },
   "startS1Alt": {
     "message": "Grotuvo schema: originalo eilutė ir vertimo eilutė prie apatinio kadro krašto"
@@ -789,19 +789,19 @@
     "message": "Grotuve yra mažas meniu"
   },
   "startS4Body": {
-    "message": "Maža rodyklė šalia subtitrų mygtuko atidaro meniu: subtitrai, skaitymas garsiai, teksto žymėjimas, vaizdo įrašo santrauka ir nustatymai — neišeinant iš grotuvo."
+    "message": "Maža rodyklė šalia subtitrų mygtuko atidaro meniu: subtitrai, skaitymas garsiai, teksto žymėjimas, vaizdo įrašo santrauka ir nustatymai, neišeinant iš grotuvo."
   },
   "startS4Alt": {
     "message": "Grotuvo iliustracija: maža rodyklė šalia subtitrų mygtuko, apačioje dešinėje, atidaro mažą meniu"
   },
   "menuHintBubble": {
-    "message": "Skaitymas garsiai, vaizdo įrašo santrauka, teksto žymėjimas — viskas už šios mažos rodyklės"
+    "message": "Skaitymas garsiai, vaizdo įrašo santrauka, teksto žymėjimas: viskas už šios mažos rodyklės"
   },
   "troubleTitle": {
     "message": "Kažkas ne taip"
   },
   "troubleStep1": {
-    "message": "Pirmiau patikrink jungiklį langelyje — jam esant išjungtam visas subtitrų sluoksnis lieka paslėptas."
+    "message": "Pirmiau patikrink jungiklį langelyje: jam esant išjungtam visas subtitrų sluoksnis lieka paslėptas."
   },
   "troubleStep2": {
     "message": "Ar šis vaizdo įrašas išvis turi subtitrų? Pabandyk CC mygtuką grotuve: be originalo nėra ko versti."
@@ -810,7 +810,7 @@
     "message": "Pabandyk populiarų vaizdo įrašą. Jei visa kita veikia, o tik šis ne, paprastai kaltas šio vaizdo įrašo subtitrų takelis."
   },
   "troubleDiagHint": {
-    "message": "Vis dar stringa? Įklijuok diagnostiką į el. laišką ar pranešimą — joje versija, Engine būsena ir ką daro dabartinis skirtukas, tad sutaupai vieną kitą laiškų ratą."
+    "message": "Vis dar stringa? Įklijuok diagnostiką į el. laišką ar pranešimą: joje versija, Engine būsena ir ką daro dabartinis skirtukas, tad sutaupai vieną kitą laiškų ratą."
   },
   "langManage": {
     "message": "Tvarkyti kalbas…"
@@ -819,7 +819,7 @@
     "message": "Vertimo kalbos"
   },
   "optNavReadaloud": {
-    "message": "Skaityti garsiai"
+    "message": "Įgarsinti subtitrai"
   },
   "ttsIntro": {
     "message": "Perskaityk išverstą eilutę garsiai. Pačios naršyklės balsams rakto visai nereikia; debesijos teikėjus nustatai ir išbandai čia."
@@ -834,7 +834,7 @@
     "message": "Grojama…"
   },
   "ttsPreviewFail": {
-    "message": "Groti nepavyko — patikrink raktą ir bandyk Išsaugoti ir išbandyti"
+    "message": "Groti nepavyko: patikrink raktą ir bandyk Išsaugoti ir išbandyti"
   },
   "ttsFetchVoices": {
     "message": "Parsiųsti visą šios kalbos sąrašą savo raktu"
@@ -854,10 +854,10 @@
     "message": "Atgal prie kasdienių balsų (seka kalbą)"
   },
   "ttsVoicesNone": {
-    "message": "Šis teikėjas neturi papildomų balsų šiai kalbai — įtaisyti vis dar veikia."
+    "message": "Šis teikėjas neturi papildomų balsų šiai kalbai: įtaisyti vis dar veikia."
   },
   "ttsVoicesSuggested": {
-    "message": "Parsiųsta $N$ balsų — tai pasiūlymai po lauku viršuje.",
+    "message": "Parsiųsta $N$ balsų: tai pasiūlymai po lauku viršuje.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Dauguma pačios naršyklės balsų įdiegti šiame kompiuteryje ir taria eilutę čia. Keletas ne: Chrome siūlo ir internetinius balsus — tuos, kurių pavadinimai prasideda „Google“ — ir jiems naršyklė siunčia eilutę gamintojui. Debesijos teikėjui sakomas tekstas eina tik tam teikėjui, kurį pasirinkai, o raktas lieka šiame kompiuteryje."
+    "message": "Dauguma pačios naršyklės balsų įdiegti šiame kompiuteryje ir taria eilutę čia. Keletas ne: Chrome siūlo ir internetinius balsus (tuos, kurių pavadinimai prasideda „Google“) ir jiems naršyklė siunčia eilutę gamintojui. Debesijos teikėjui sakomas tekstas eina tik tam teikėjui, kurį pasirinkai, o raktas lieka šiame kompiuteryje."
   },
   "ttsEnableLabel": {
     "message": "Skaityti vertimą garsiai vaizdo įraše"
   },
   "ttsEnableHint": {
-    "message": "Įjungus kiekvieno subtitros vertimas ištariamas vos pasirodžius; eilutė, kurios vertimas nespėja, praleidžiama, o ne vejasi vėliau. Kol eilutė sakoma, originalus garsas krenta iki žemiau nustatytos ribos. Per ilga eilutė truputį sulėtina vaizdą ir pasiskolina tarpą po savęs — ir debesijos balsams, ir pačios naršyklės; jungiklis žemiau laiko lėtinimą, kad baigtųsi daugiau eilučių."
+    "message": "Įjungus kiekvieno subtitros vertimas ištariamas vos pasirodžius; eilutė, kurios vertimas nespėja, praleidžiama, o ne vejasi vėliau. Kol eilutė sakoma, originalus garsas krenta iki žemiau nustatytos ribos. Per ilga eilutė truputį sulėtina vaizdą ir pasiskolina tarpą po savęs: ir debesijos balsams, ir pačios naršyklės; jungiklis žemiau laiko lėtinimą, kad baigtųsi daugiau eilučių."
   },
   "langsIntro": {
     "message": "Kurias vertimo kalbas siūlo langelis."
@@ -946,7 +946,7 @@
     "message": "Kinų apvalintas"
   },
   "ttsVolLabel": {
-    "message": "Skaitymo garsiai garsumas"
+    "message": "Įgarsintų subtitrų garsumas"
   },
   "ttsGroupPlayback": {
     "message": "Atkūrimas"
@@ -961,10 +961,10 @@
     "message": "Kalba"
   },
   "ttsStatusOn": {
-    "message": "Garsiai įjungta"
+    "message": "Įgarsinti subtitrai įjungti"
   },
   "ttsOpenSettings": {
-    "message": "Skaitymo garsiai nustatymai"
+    "message": "Įgarsintų subtitrų nustatymai"
   },
   "ttsStatusCounts": {
     "message": "$N$ eilučių šis vaizdo įrašas · $M$ praleista",
@@ -1007,7 +1007,7 @@
     "message": "Šis kompiuteris neturi balsų kalbėjimui."
   },
   "ttsNoVoiceForLang": {
-    "message": "Šis kompiuteris neturi balso, kuris skaitytų $NAME$. Sąrašas žemiau — kitų kalbų balsai; pasirink vieną ir eilutė bus skaitoma tos kalbos kirčiu.",
+    "message": "Šis kompiuteris neturi balso, kuris skaitytų $NAME$. Sąrašas žemiau: kitų kalbų balsai; pasirink vieną ir eilutė bus skaitoma tos kalbos kirčiu.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Ieškau šio kompiuterio balsų…"
   },
   "ttsErrRefused": {
-    "message": "Teikėjas atmetė šią užklausą — bandyk kitą balsą."
+    "message": "Teikėjas atmetė šią užklausą: bandyk kitą balsą."
   },
   "ttsErrNoAudio": {
-    "message": "Garsas neatėjo — bandyk vėl arba rinkis kitą balsą."
+    "message": "Garsas neatėjo: bandyk vėl arba rinkis kitą balsą."
   },
   "startPicChop1": {
     "message": "yra dvi didelės",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "priežastys viena yra",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Yra dvi didelės priežastys,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "pirmoji yra…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Daugiau balsų…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Įjunk subtitrus, kad apibendrintum — santrauka daroma iš subtitrų takelio."
+    "message": "Įjunk subtitrus, kad apibendrintum: santrauka daroma iš subtitrų takelio."
   },
   "sumNeedKey": {
     "message": "Santraukoms reikia tavo paslaugos: bet kurio teikėjo su raktu vertimo srityje arba vietinio modelio šiame kompiuteryje. Nemokami Engine tik verčia. Jie nedaro santraukų.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Vertimo endpointas riboja užklausas — tęsiama po maždaug $SECONDS$ s.",
+    "message": "Vertimo endpointas riboja užklausas: tęsiama po maždaug $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "Tinka ir bazinis URL, ir visas endpointas, pvz. http://localhost:8880/v1 arba http://localhost:8880/v1/audio/speech (vietiniai kalbos serveriai kaip Kokoro ar openai-edge-tts). Raktas gali likti tuščias; paprastas http veikia tik loopback adresams."
   },
   "optTtsNeedUrl": {
-    "message": "Endpointo adreso dar nėra — šio teikėjo negalima naudoti, kol jo nepridėsi."
+    "message": "Endpointo adreso dar nėra: šio teikėjo negalima naudoti, kol jo nepridėsi."
   },
   "ttsSkipRefused": {
     "message": "teikėjas atmetė tas užklausas"
@@ -1167,7 +1167,7 @@
     "message": "nėra balso šiai kalbai"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ dabar negali kalbėti. Pasirink kitą eilutėje viršuje — pačios naršyklės balsai yra tame sąraše.",
+    "message": "$NAME$ dabar negali kalbėti. Pasirink kitą eilutėje viršuje: pačios naršyklės balsai yra tame sąraše.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Subtitrų takelis neatėjo — automatiškai bandau iš naujo. Skubi? Atnaujink puslapį, kad bandytum dabar."
+    "message": "Subtitrų takelis neatėjo: automatiškai bandau iš naujo. Skubi? Atnaujink puslapį, kad bandytum dabar."
   },
   "ttsCompleteLabel": {
     "message": "Bandyti baigti kiekvieną eilutę (vaizdas lėtėja tankiose vietose)"
   },
   "ttsCompleteHint": {
-    "message": "Didesniu greičiu ilgos eilutės dažnai praranda uodegą kitai. Tai įjungus vaizdas lėtėja tiek, kiek eilutei reikia — niekada ne žemiau ketvirtadalio pasirinkto greičio — ir tarpų metu pasiveja. Kol vaizdas tiek sulėtintas, paties vaizdo įrašo garsas krenta žemiau tavo nustatytos ribos, iki tylos."
+    "message": "Didesniu greičiu ilgos eilutės dažnai praranda uodegą kitai. Tai įjungus vaizdas lėtėja tiek, kiek eilutei reikia (niekada ne žemiau ketvirtadalio pasirinkto greičio) ir tarpų metu pasiveja. Kol vaizdas tiek sulėtintas, paties vaizdo įrašo garsas krenta žemiau tavo nustatytos ribos, iki tylos."
   },
   "ttsCompleteHintText": {
     "message": "Šiuo greičiu nemažai eilučių nukerpama. Įjunk ir vaizdas lėtės ten, kur reikia, tad daugiau jų pasibaigs."
@@ -1326,5 +1326,14 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Paremk Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Paremti"
+  },
+  "supportBody": {
+    "message": "Subtwin nemokamas ir toks liks, be reklamų ir be paskyros. Jei jis padeda mokytis, kūrimą galite paremti nedidele auka."
   }
 }

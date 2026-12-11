@@ -1,20 +1,20 @@
-// fonts.js — the one place that knows about subtitle fonts, shared by the
+// fonts.js: the one place that knows about subtitle fonts, shared by the
 // content script (which only renders), the popup (which offers) and the
 // options page (which manages).
 //
 // Three jobs:
-//   1. PROBE — for each target language, the letters a font has to be able to
+//   1. PROBE: for each target language, the letters a font has to be able to
 //      draw before it may be offered for a line in that language. A font that
 //      is offered and cannot draw the line is worse than none: the browser
 //      swaps glyphs in from somewhere else, silently, and the picker looks
 //      like it worked. The user's rule (2026-09-04): what can be picked must
 //      exist on this computer and must really draw this line.
-//   2. css() — the ONE way a stored font value becomes a CSS font-family. A
+//   2. css(): the ONE way a stored font value becomes a CSS font-family. A
 //      font name is a string that came from outside (the OS, or later a file
 //      the user imported), and font-family is the only place this extension
 //      writes an outside string into CSS. Measured 2026-09-04: an unescaped
 //      name can carry arbitrary declarations into YouTube's subtitle layer.
-//   3. probe() — measures whether a font can draw a language's PROBE string,
+//   3. probe(): measures whether a font can draw a language's PROBE string,
 //      using two tiny fonts this extension ships as rulers (fonts/anchor-*.ttf).
 //      Why rulers of our own: the browser fills in missing glyphs from the
 //      NEXT family in the list. Put the candidate first and one of our rulers
@@ -40,14 +40,14 @@
   // Base letters per writing system, then the letters a particular language
   // adds. Vietnamese is the reason this is per language and not per script:
   // its stacked tones (ế ữ ộ) are precomposed code points that many Latin
-  // fonts simply do not carry — a French-capable font is not a
+  // fonts simply do not carry: a French-capable font is not a
   // Vietnamese-capable one. Measured 2026-09-04: with one shared ASCII probe,
   // 21% of the fonts offered for French could not draw French.
   const LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,!?:;'\"()-";
   const CYRL = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя";
   const GREK = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψωςάέήίόύώϊϋΐΰ";
   // Simplified Chinese: everyday characters, weighted towards the forms that
-  // only exist in the simplified set (这 们 说 会 …) — those are the ones a
+  // only exist in the simplified set (这 们 说 会 …): those are the ones a
   // Japanese or Traditional-only font lacks.
   const HANS = "的一是不了在人有我他这个们中来上大为和国说时要就出会可也你对生能过发后作里用道行学如都现当没动面还进关点业将两问头体见产讨论电话车马书语汉让谢什么";
   // Traditional: the same everyday set in its traditional forms, plus 臺灣.
@@ -131,7 +131,7 @@
   // Which of a computer's fonts a brand-new list starts with, in order of
   // preference. Every name here was seen on a real macOS 26 or a real Windows
   // 11 or is a stock Linux font; none is invented. It is
-  // NOT a CSS stack — it is matched against the installed list first, and only
+  // NOT a CSS stack: it is matched against the installed list first, and only
   // the ones that exist are offered. Per group: system UI faces lead the Latin
   // group, no Kaiti, Thonburi before Sukhumvit, Cyrillic is its own group.
   const DEFAULT_ORDER = {
@@ -217,7 +217,7 @@
   // css() is the only way a font name reaches CSS, and it is always assigned
   // through the CSSOM (element.style.fontFamily). Never concatenate it into
   // the text of a <style> element: quote() escapes quotes, backslashes and
-  // controls, which is everything a property value needs — and nothing a
+  // controls, which is everything a property value needs, and nothing a
   // stylesheet's text needs ("</style>").
   function css(value) {
     if (isFont(value)) return quote(idOf(value)) + ", " + SYSTEM_STACK;
@@ -226,7 +226,7 @@
   }
 
   // ---- installed fonts -----------------------------------------------------
-  // chrome.fontSettings.getFontList — the only silent way to learn what is
+  // chrome.fontSettings.getFontList: the only silent way to learn what is
   // installed (no install-time warning, no runtime prompt; measured on both of
   // the reference machines). The same permission also carries set*/clear*
   // methods that would change the browser's default fonts for every site;
@@ -252,7 +252,7 @@
 
   // A brand-new list: the first fonts of this computer that the default-order
   // table prefers for the languages given (the translation language first,
-  // then the reader's own, then Latin — original lines are so often English).
+  // then the reader's own, then Latin: original lines are so often English).
   function defaults(installed, langs) {
     const have = new Set((installed || []).map((f) => f.id));
     const groups = [];
@@ -276,7 +276,7 @@
   // ---- 3. can this font draw that language? --------------------------------
   const WIDE = "YTDS Anchor Wide", NARROW = "YTDS Anchor Narrow";
   // Where the ruler files live: next to this script. Read while the script
-  // runs (currentScript is null afterwards, and null in the content script —
+  // runs (currentScript is null afterwards, and null in the content script:
   // where the rulers must never be added to YouTube's document; the probe is
   // not run there).
   const HERE = (typeof document !== "undefined" && document.currentScript &&
@@ -287,7 +287,7 @@
 
   // The rulers are made here as FontFace objects and added to the document,
   // NOT declared in CSS. A CSS-connected face that no element uses is dropped
-  // again on the next style rebuild — a viewport change was enough — and
+  // again on the next style rebuild (a viewport change was enough) and
   // document.fonts.load() then resolves with a face whose status is
   // "unloaded"; measured 2026-09-04, 3 of 5 page loads, every font reported
   // as unable to draw anything. A face this module holds stays loaded.
@@ -311,11 +311,11 @@
   const loaded = () => !!(faces.wide && faces.narrow &&
     faces.wide.status === "loaded" && faces.narrow.status === "loaded");
 
-  // true / false, or null when the rulers are not available — in which case
+  // true / false, or null when the rulers are not available: in which case
   // nothing may be filtered on the strength of this (an unknown is offered,
   // not hidden).
   // `onProgress(done, total)`, when given, is called every few fonts and the
-  // loop hands the frame back before going on — a full list is a second on a
+  // loop hands the frame back before going on: a full list is a second on a
   // Mac and five on Windows (each family's first touch loads it), and a page
   // that is frozen for five seconds looks dead.
   async function probe(ids, langs, doc, onProgress) {
@@ -374,7 +374,7 @@
 
   // ---- 4. fonts the reader imported ---------------------------------------
   // A font file the reader hands over is COPIED into the extension's own
-  // IndexedDB (this machine, this profile) — not pointed at. Pointing at the
+  // IndexedDB (this machine, this profile), not pointed at. Pointing at the
   // file was measured first: the handle's permission dies with the popup, and
   // re-granting on every open breaks the one-hop rule. The copy is the only
   // thing this extension keeps; the original can move or go.
@@ -428,7 +428,7 @@
     });
   }
 
-  // What kind of font file this is, by its first bytes — the extension in
+  // What kind of font file this is, by its first bytes: the extension in
   // the file name is a claim, not a fact.
   function sniff(u8) {
     const tag = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
@@ -443,7 +443,7 @@
   // The family name in the file's `name` table (typographic family 16, else
   // family 1; English first). WOFF wraps the same table, zlib-compressed;
   // WOFF2 is Brotli, which the browser exposes no decoder for, so those keep
-  // the file's name. Anything unreadable also keeps the file's name — a bad
+  // the file's name. Anything unreadable also keeps the file's name: a bad
   // name is not a reason to refuse a font that loads.
   async function familyOf(u8, kind) {
     const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -578,7 +578,7 @@
   }
 
   // Register an imported font in a document (once), from the copy in
-  // IndexedDB. Extension pages only — a content script cannot reach this
+  // IndexedDB. Extension pages only: a content script cannot reach this
   // origin's IndexedDB and asks the worker for the bytes instead.
   const ensured = new Map();   // id -> Promise<boolean>
   function ensureImported(doc, id) {
@@ -616,7 +616,7 @@
   }
 
   // The mirror's sample sentence ("The quick brown fox") for the languages
-  // that ship no locale of their own — one line of real text per language,
+  // that ship no locale of their own: one line of real text per language,
   // so a font can be judged on words, not on the language's name alone.
   // Written once here, not once per interface language.
   const SAMPLE = {
@@ -655,8 +655,8 @@
 
   // A YouTube track tag ("zh-Hans", "zh-Hant", "en-US", "pt-BR", "he",
   // "nb", "tl"…) to the key the probe strings and the language table use,
-  // or "" when there is none. An unknown language is not measured — and so
-  // not hidden — rather than measured as some other one.
+  // or "" when there is none. An unknown language is not measured, and so
+  // not hidden: rather than measured as some other one.
   const LANG_ALIAS = { he: "iw", nb: "no", nn: "no", tl: "fil", in: "id" };
   function probeLang(tag) {
     const v = String(tag || "").trim();

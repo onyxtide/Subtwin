@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="options.css" />
   <!-- 可选皮肤。样式表跟在自家样式表后面（它要压得过），脚本在**所有脚本之前**跑：
        它同步读一次上次选的皮肤、把 <html> 上的属性定下来。少了这一下，每次打开
-       都会先画默认皮肤再跳成选中的那一套——chrome.storage 是异步的，那一跳看得见。
+       都会先画默认皮肤再跳成选中的那一套，chrome.storage 是异步的，那一跳看得见。
        默认皮肤不带任何属性，所以这两行加载失败的后果是「看起来没换皮肤」，
        而不是半套界面。 -->
   <link rel="stylesheet" href="skins.css" />
@@ -61,7 +61,7 @@
     <section class="odetail" id="detail" role="tabpanel">
       <div class="odetail-head">
         <span id="pIcon"></span>
-        <h2 id="pName">—</h2>
+        <h2 id="pName">: </h2>
         <span class="okind" id="pKind" hidden></span>
       </div>
 
@@ -71,8 +71,8 @@
         <a id="pGuideLink" target="_blank" rel="noopener" data-i18n="byoGuide" hidden>还不会配？看教程</a>
       </p>
 
-      <!-- A few providers run two independent platforms — a China site and a
-           global one — with separate accounts whose keys are not
+      <!-- A few providers run two independent platforms: a China site and a
+           global one, with separate accounts whose keys are not
            interchangeable. The address used to be hard-coded to one of them,
            so a reader on the other got a flat refusal for a key that was
            perfectly good. The buttons carry the bare hostnames: those need no
@@ -81,7 +81,7 @@
         <label for="siteSeg" id="siteRowLabel" data-i18n="byoSiteLabel">站点</label>
         <select id="siteSeg"></select>
         <p class="ohint" id="siteHint" data-i18n="byoSiteHint">
-          按你注册账号的那个网站选——两边是各自独立的平台，Key 不通用。
+          按你注册账号的那个网站选，两边是各自独立的平台，Key 不通用。
         </p>
       </div>
       <p class="oneed" id="needKey" hidden data-i18n="optNeedKey">
@@ -93,7 +93,7 @@
         <input type="url" id="baseUrl" spellcheck="false" autocomplete="off"
                placeholder="http://localhost:PORT/v1" />
         <p class="ohint" data-i18n="optBaseHint">
-          填 Base URL 或完整接口地址都行，例如 https://example.com/v1 或 https://example.com/v1/chat/completions。本机跑的模型服务器要填它自己的端口——Ollama 是 http://localhost:11434/v1，LM Studio 是 http://localhost:1234/v1。Key 可以留空；http 只有本机回环地址能用。
+          填 Base URL 或完整接口地址都行，例如 https://example.com/v1 或 https://example.com/v1/chat/completions。本机跑的模型服务器要填它自己的端口，Ollama 是 http://localhost:11434/v1，LM Studio 是 http://localhost:1234/v1。Key 可以留空；http 只有本机回环地址能用。
         </p>
       </div>
 
@@ -128,7 +128,7 @@
           </button>
         </div>
         <!-- Same field in its other form, so it takes the same visible label:
-             the select keeps it, and this input had none at all — only a
+             the select keeps it, and this input had none at all: only a
              placeholder, which is not a name. -->
         <input type="text" id="modelInput" spellcheck="false" autocomplete="off"
                aria-labelledby="modelSelLabel" hidden />
@@ -146,18 +146,18 @@
     <!-- --------------------------------- start ---------------------------- -->
     <!-- Three things, not a manual: one line per step and one drawing per step.
          The drawings are inline SVG rather than screenshots because a shot of
-         the player ages with YouTube and would need re-taking per locale — and
+         the player ages with YouTube and would need re-taking per locale, and
          they use the extension's own look (dark box, white line over yellow) so
          the page reads as the thing it describes.
          Step 2 exists because two separate users reported "there are only three
          positions" for a box that has been freely draggable since 3.2. -->
     <!-- Two demo-sentence families ON PURPOSE: steps 1-2 show the overlay's
-         FORM and reuse sampleOrig/sampleTrans — the same pair the popup's live
+         FORM and reuse sampleOrig/sampleTrans: the same pair the popup's live
          preview shows, so the page previews the product consistently. Step 3
          compares translation QUALITY and needs its own chop/whole pair
          (startPicChop*/Whole*). Unifying them would break one or the other. -->
     <section class="odetail ostart" id="secStart" hidden>
-      <!-- The single decision a fresh install asks for — one card, not loose
+      <!-- The single decision a fresh install asks for: one card, not loose
            controls floating over the steps. -->
       <div class="otgt">
         <div class="orow">
@@ -264,7 +264,7 @@
                  SVG text neither wraps nor shrinks, and this card is all text
                  (design spec §6-3, after the en overflow). The English lines
                  are the shared "foreign original"; the yellow lines are what
-                 a reader of the CURRENT UI language sees as its translation —
+                 a reader of the CURRENT UI language sees as its translation:
                  English UI shows the Spanish demo, same precedent as
                  sampleTrans. Chopped keys read broken ON PURPOSE. -->
             <div class="odemo ocmp-pair" role="img" data-i18n-aria="startS3Alt"
@@ -301,7 +301,7 @@
           </div>
           <div class="ostep-art">
             <!-- The arrow is the whole lesson, so it is the one accent-colored
-                 shape; the menu is four blank pills on purpose — labels are
+                 shape; the menu is four blank pills on purpose: labels are
                  the real menu's job, and SVG text neither wraps nor localizes
                  (设计规范 §6-3). -->
             <div class="odemo" role="img" data-i18n-aria="startS4Alt"
@@ -343,7 +343,7 @@
 
     <!-- --------------------------------- langs ---------------------------- -->
     <!-- The popup dropdown is a native <select> and an <option> cannot hold a
-         remove button — the same wall that moved provider setup here. So the
+         remove button: the same wall that moved provider setup here. So the
          list is arranged here and the popup just shows the result. -->
     <section class="odetail" id="secLangs" hidden>
       <div class="olangs">
@@ -428,8 +428,8 @@
          ones. The strip on top previews a font on both subtitle lines. -->
     <section class="odetail" id="secFonts" hidden>
       <!-- The same shape as the language list above: two columns, + and ×.
-           On top, a fitting mirror — the two subtitle lines at subtitle size
-           in the font being tried — with, right under it, the one control
+           On top, a fitting mirror: the two subtitle lines at subtitle size
+           in the font being tried, with, right under it, the one control
            that says which language the mirror's white line and the right
            column's switch are about. Every name here is read from this
            computer (chrome.fontSettings via fonts.js); the popup offers the
@@ -478,16 +478,16 @@
     <section class="odetail" id="secReadaloud" hidden>
       <!-- Two groups on purpose (HCI audit §5): the one-time setup half and the
            playback half people come back for. The playback half stays locked
-           until the STORED provider has its key — a switch that cannot sound
+           until the STORED provider has its key: a switch that cannot sound
            must not accept a tick (the popup enforces the same gate). -->
       <!-- The same head the translation pane has: whose page this is, and the
            three places that answer "where do I get a key, what does it cost,
            how do I set it up". Read-aloud had only the guide link, and no name
-           at all — the pane told you which provider you were configuring only
+           at all: the pane told you which provider you were configuring only
            by what was highlighted three columns away. -->
       <div class="odetail-head">
         <span id="ttsIcon"></span>
-        <h2 id="ttsPName">—</h2>
+        <h2 id="ttsPName">: </h2>
       </div>
       <p class="olinks">
         <a id="ttsKeyLink" target="_blank" rel="noopener" data-i18n="byoGetKey" hidden>去申请 Key</a>
@@ -496,10 +496,10 @@
       </p>
       <!-- Same field language as the translation pane (.ofield: label line on
            top, control full-width below). The first cut used .orow with the
-           setup pane's composite key label inside — the label column collapsed
+           setup pane's composite key label inside: the label column collapsed
            to ~100px, "清除" wrapped to a second line and nothing lined up. -->
       <!-- The provider is chosen in the list on the left, the same way the
-           translation pane does it — that list can show a key tick and say
+           translation pane does it: that list can show a key tick and say
            which provider is in use, which a dropdown cannot. The select stays
            as this pane's state (every painter here reads it) and as the way a
            keyboard reader can still change provider; it is the LIST that is on
@@ -510,7 +510,7 @@
         <select id="ttsProviderSel"></select>
       </div>
       <!-- custom-speech only: the server's address, its own key on purpose
-           (ttsBaseUrl — never byoBaseUrl, see the D105 scar). Same labels as
+           (ttsBaseUrl, never byoBaseUrl, see the D105 scar). Same labels as
            the translation pane's custom row: they are one idea. -->
       <div class="ofield" id="ttsBaseUrlRow" hidden>
         <label for="ttsBaseUrl" data-i18n="byoBaseLabel">接口地址</label>
@@ -522,8 +522,8 @@
           这类本机朗读服务）。Key 可以留空；http 只有本机回环地址能用。
         </p>
       </div>
-      <!-- A few providers run two independent platforms — a China site and a
-           global one — with separate accounts whose keys are not
+      <!-- A few providers run two independent platforms: a China site and a
+           global one, with separate accounts whose keys are not
            interchangeable. The address used to be hard-coded to one of them,
            so a reader on the other got a flat refusal for a key that was
            perfectly good. The buttons carry the bare hostnames: those need no
@@ -532,7 +532,7 @@
         <label for="ttsSiteSeg" id="ttsSiteRowLabel" data-i18n="byoSiteLabel">站点</label>
         <select id="ttsSiteSeg"></select>
         <p class="ohint" id="ttsSiteHint" data-i18n="byoSiteHint">
-          按你注册账号的那个网站选——两边是各自独立的平台，Key 不通用。
+          按你注册账号的那个网站选，两边是各自独立的平台，Key 不通用。
         </p>
       </div>
       <div class="ofield">
@@ -554,7 +554,7 @@
       <div class="ofield" id="ttsModelRow" hidden>
         <label for="ttsModelSel" id="ttsModelSelLabel" data-i18n="byoModelLabel">模型</label>
         <!-- Same bargain as the translation pane: a curated list that always
-             works, and a free entry for whatever the provider ships next —
+             works, and a free entry for whatever the provider ships next:
              "what if the models move on" is exactly the question this answers. -->
         <div class="orow">
           <select id="ttsModelSel"></select>
@@ -629,10 +629,10 @@
         </div>
         <!-- Stays here, above the sliders: the sentence says the video "drops
              to the level set BELOW", so its position is load-bearing in all
-             twenty languages. What it did wrong was spacing — see options.css,
+             twenty languages. What it did wrong was spacing: see options.css,
              where it is pulled up against the switch it explains so the switch
              and the two sliders still read as one group. -->
-        <p class="ohint" data-i18n="ttsEnableHint">开着时，每句字幕出现就朗读它的译文；来不及翻译的句子会被跳过，之后也不会补读。朗读期间，原声会降到下面设定的档位。句子长到读不完时，画面会稍微放慢、借用后面的空隙——云端音色和浏览器自带的音色都这样；想让更多句子读完，开下面那个开关。</p>
+        <p class="ohint" data-i18n="ttsEnableHint">开着时，每句字幕出现就朗读它的译文；来不及翻译的句子会被跳过，之后也不会补读。朗读期间，原声会降到下面设定的档位。句子长到读不完时，画面会稍微放慢、借用后面的空隙，云端音色和浏览器自带的音色都这样；想让更多句子读完，开下面那个开关。</p>
         <div class="orow">
           <label for="ttsVolume"><span data-i18n="ttsVolLabel">朗读音量</span>
             <b id="ttsVolumeV">100%</b></label>
@@ -657,7 +657,7 @@
         </div>
         <p class="ohint" data-i18n="ttsCompleteHint">开倍速时长句常被下一句顶掉结尾。打开后画面会按需要放慢到读完为止（最低不低于你所选倍速的四分之一），空隙处再追回来。画面放得很慢时，原声会压得比你设的那一档更低，直到静音。</p>
       </div>
-      <p class="ohint" data-i18n="ttsPrivacyNote">浏览器自带的音色，多数装在你这台电脑上，由它自己念。也有几个不是：Chrome 还提供联网音色——名字以「Google」开头的那几个——用它们时，浏览器会把这句话发给它的制造商。用云服务商时，要朗读的文本只发给你选择的那一家，Key 只存在本机。</p>
+      <p class="ohint" data-i18n="ttsPrivacyNote">浏览器自带的音色，多数装在你这台电脑上，由它自己念。也有几个不是：Chrome 还提供联网音色，名字以「Google」开头的那几个，用它们时，浏览器会把这句话发给它的制造商。用云服务商时，要朗读的文本只发给你选择的那一家，Key 只存在本机。</p>
     </section>
 
     <!-- Three cards in one view (the same move the Getting-started steps
@@ -679,20 +679,20 @@
       </div>
       <p class="ohint" data-i18n="uiLocaleHint">只影响这个扩展自己的菜单和设置。画在视频上的少数几个标签仍然跟随浏览器语言。译文语言在弹窗里选；「译文语言列表」那一面只决定弹窗里列出哪些语言。</p>
       <div class="orow">
-        <!-- span, not label: it labels no control of its own — the radiogroup
+        <!-- span, not label: it labels no control of its own, the radiogroup
              takes its name from it through aria-labelledby. .orow styles no
              label specially, so this renders identically. -->
         <span id="uiSkinLabel" data-i18n="uiSkinLabel">界面外观</span>
         <!-- 单选，不是下拉：两项，而且挑的是「看起来怎么样」。每行左边三块色
              是辨认（哪三块由 skins.js 的名单定：底、强调，再加那一套自己的第三个
-             颜色），右边的名字才是名字——光色块读屏念不出来，长词语言也没有落点。
+             颜色），右边的名字才是名字，光色块读屏念不出来，长词语言也没有落点。
              选中即生效，不要「应用」按钮。 -->
         <div class="oskins" id="uiSkinList" role="radiogroup" aria-labelledby="uiSkinLabel"></div>
       </div>
       <p class="ohint" data-i18n="uiSkinHint">只影响这个扩展自己的弹窗和设置页。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。</p>
       <!-- Keyboard shortcuts live here and not in the popup: they are bound
            once and never touched again (design spec §5, the two-layer rule).
-           The keys themselves belong to Chrome — this row is a door to its
+           The keys themselves belong to Chrome: this row is a door to its
            page, plus one sentence saying nothing is bound until you bind it,
            which is the only thing a page with no default keys must say. -->
       <div class="orow">
@@ -707,7 +707,7 @@
       <h2 class="olabel" data-i18n="optNavAbout">关于</h2>
       <p class="oabout-ver">
         <span data-i18n="aboutVersion">版本</span>
-        <b id="aboutVer">—</b>
+        <b id="aboutVer">: </b>
       </p>
       <p data-i18n="aboutBlurb">
         Subtwin 在 YouTube、Netflix 和 Crunchyroll 上同时显示原文和译文，并提供拼音、已掌握词汇表和朗读，边看边学。开源、免费、无广告。
@@ -721,10 +721,30 @@
       </p>
       </div>
 
+      <!-- Donations. Subtwin stays free; these are Mario's own pages. -->
+      <div class="odetail osupport" id="support">
+        <h2 class="olabel" data-i18n="supportTitle">Support Subtwin</h2>
+        <p data-i18n="supportBody">Subtwin is free and stays free.</p>
+        <div class="osupport-row">
+          <a class="obtn osupport-btn" id="supportKofi" target="_blank" rel="noopener"
+             href="https://ko-fi.com/mariokade">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/>
+            </svg><span>Ko-fi</span></a>
+          <a class="obtn osupport-btn" id="supportPaypal" target="_blank" rel="noopener"
+             href="https://www.paypal.com/biz/profile/marioathanasiou">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20l2-14h6a4 4 0 0 1 0 8h-4l-1 6H7z"/>
+            </svg><span>PayPal</span></a>
+        </div>
+      </div>
+
       <!-- A second card, not a sixth nav item. About is a page you READ
            (version, interface language, blurb, privacy, links); copying a
            diagnostic is something you DO, and dressed as a sixth link it read
-           as a broken one — grey and arrowless among five blue arrows, and
+           as a broken one: grey and arrowless among five blue arrows, and
            wide enough to push "Report a problem" onto its own line in German.
            Support replies still point at one sentence that never changes:
            settings → About → Copy diagnostic info. -->
@@ -734,12 +754,12 @@
              subtitles never appeared does not go looking under "getting
              started". -->
         <ol class="otrouble-list">
-          <li data-i18n="troubleStep1">先看弹窗里的开关是不是开着——关掉时整层字幕都不出现。</li>
+          <li data-i18n="troubleStep1">先看弹窗里的开关是不是开着，关掉时整层字幕都不出现。</li>
           <li data-i18n="troubleStep2">这个视频本身有没有字幕？点播放器右下角的 CC 看看，没有原文就加不出译文。</li>
           <li data-i18n="troubleStep3">换一个热门视频试试。别的正常、只有这条不行，多半是这条片子的字幕轨。</li>
         </ol>
         <p class="ohint" data-i18n="troubleDiagHint">
-          还是不行的话，把诊断信息贴进邮件或 issue——里面有版本、引擎状态和当前标签页在做什么，能少来回几轮。
+          还是不行的话，把诊断信息贴进邮件或 issue，里面有版本、引擎状态和当前标签页在做什么，能少来回几轮。
         </p>
         <div class="orow">
           <button type="button" class="obtn ghost" id="aboutDiag" data-i18n="diagCopy">复制诊断信息</button>
@@ -755,7 +775,7 @@
        provider marks show. showSection stamps data-sec; feedback stays. -->
   <footer class="oft" id="oft">
     <p class="oft-priv" data-i18n="byoLocalHint">
-      Key 存在这台电脑的浏览器里，不会同步到你的账号。它只去一个地方：你选的那家服务商，作为每次请求的认证头——字幕文本也只去那里。
+      Key 存在这台电脑的浏览器里，不会同步到你的账号。它只去一个地方：你选的那家服务商，作为每次请求的认证头，字幕文本也只去那里。
     </p>
     <p class="odim oft-tm" data-i18n="optTrademark">各服务商名称与标志均为其各自所有者的商标。本扩展与它们没有任何关联，也未获其背书或赞助；标志仅用于标识你所选择的接口。</p>
     <!-- The only way to reach us from the panes that have no other; About

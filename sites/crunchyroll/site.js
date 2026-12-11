@@ -1,4 +1,4 @@
-// sites/crunchyroll/site.js — the Crunchyroll adapter for the isolated-world
+// sites/crunchyroll/site.js: the Crunchyroll adapter for the isolated-world
 // script. Same contract as sites/youtube/site.js (globalThis.DS_SITE).
 // The player is a plain <video> in the top document; the overlay is mounted
 // in its parent, beside Crunchyroll's own subtitle layer.

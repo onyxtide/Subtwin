@@ -1,9 +1,9 @@
-/* options.css — settings page. Same dark palette as popup.css; the tokens are
+/* options.css: settings page. Same dark palette as popup.css; the tokens are
    duplicated on purpose (popup.css pins body width to 360px, so it cannot be
    linked here). Keep the two token blocks in step. */
 :root {
   /* Option C "surface" (2026-08-21, the picked palette): the neutral greys move to a
-     slightly cool tint — tinted, never pure (craft-floor). */
+     slightly cool tint: tinted, never pure (craft-floor). */
   --bg: #120e26;
   --surface: #1c1638;
   --surface-2: #241d47;
@@ -12,12 +12,12 @@
   --muted: #b9b3d6;
   --accent: #f2766b;
   /* 三个「小地方」的颜色。它们本来是写死的，于是换皮肤时整页都变了、
-     滚动条和这两处小标签还留在默认的冷灰上。值和从前逐字一致 ——
+     滚动条和这两处小标签还留在默认的冷灰上。值和从前逐字一致:
      默认皮肤不该因为这次收拢而动一个像素。 */
   --muted-2: #8d86ae;          /* 比 --muted 再暗一档：小体量的全大写标签 */
   --scroll: #3a3266;           /* 滚动条滑块 */
   --line-hi: #4a4180;          /* 被指着的时候亮一档：滑块、控件边框 */
-  /* 字幕预览那块「屏幕」。它比页面更深，像一块关着的屏 —— 这两个值以前是
+  /* 字幕预览那块「屏幕」。它比页面更深，像一块关着的屏，这两个值以前是
      写死的，于是换了暖色皮肤，整页暖了、这块还是冷灰。 */
   --screen-lo: #0b0818;        /* 屏幕的底 */
   --screen-hi: #2a2350;        /* 顶上那点光 */
@@ -82,7 +82,7 @@ a { text-underline-offset: 3px; }
 }
 /* a group label mid-section: more air above than below (设计规范 §2) */
 .olabel-gap { margin-top: 14px; }
-/* CJK has no capitals — uppercase only mangles embedded Latin ("Key"→"KEY")
+/* CJK has no capitals: uppercase only mangles embedded Latin ("Key"→"KEY")
    and 1.7px tracking scatters ideographs. applyI18n stamps <html lang>. */
 [lang^="zh"] .olabel, [lang^="ja"] .olabel, [lang^="ko"] .olabel {
   text-transform: none; letter-spacing: .8px;
@@ -113,16 +113,16 @@ a { text-underline-offset: 3px; }
 
 /* -------------------------------- start --------------------------------- */
 /* One line per step, one drawing per step, sides alternating. The earlier
-   version was three paragraphs stacked in a single card — no amount of border
+   version was three paragraphs stacked in a single card: no amount of border
    work fixes a wall of prose, so the structure changed rather than the skin. */
 /* .odetail is defined further down the file, so a bare .ostart would lose on
-   source order and leave a card drawn around the cards — write both classes. */
+   source order and leave a card drawn around the cards: write both classes. */
 .odetail.ostart {
   background: transparent; border: 0; padding: 0; gap: 0;
 }
 /* The translation-language confirm block: the one decision this page asks of
    a fresh install, carded so it reads as one thing (it used to be a bare row
-   and a hint floating over the steps — the ugliest corner of the page). */
+   and a hint floating over the steps: the ugliest corner of the page). */
 .otgt {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 15px 18px 13px; margin-bottom: 24px;
@@ -159,7 +159,7 @@ a { text-underline-offset: 3px; }
 /* The subtitle captions inside the step drawings, as HTML overlays positioned
    over the svg's caption boxes (spec §6-3: no typeset text inside SVG). The
    font tracks the drawing's width via container units; a line that still does
-   not fit ellipsizes — which is what a real subtitle box would do. */
+   not fit ellipsizes, which is what a real subtitle box would do. */
 .odemo-cap {
   position: absolute; display: flex; flex-direction: column;
   justify-content: center; gap: 1cqw; padding: 0 3cqw; overflow: hidden;
@@ -257,8 +257,8 @@ a { text-underline-offset: 3px; }
 }
 
 /* -------------------------------- fonts --------------------------------- */
-/* The fitting mirror: the popup's preview at player scale — same ground, the
-   two lines at real subtitle sizes — so a font is judged where it will be
+/* The fitting mirror: the popup's preview at player scale, same ground, the
+   two lines at real subtitle sizes, so a font is judged where it will be
    used. A strip, not a dashboard. */
 .ofont-frame {
   height: 100px; margin: 0 0 10px;
@@ -280,7 +280,7 @@ a { text-underline-offset: 3px; }
 .ytds-prev-orig  { color: #ffffff; font-size: 22px; }
 .ytds-prev-trans { color: #ffe98a; font-size: 24px; }
 /* The mirror's one control: which language it (and the switch) is about.
-   Labelled, content-wide, never the full row — a full-width select reads as
+   Labelled, content-wide, never the full row: a full-width select reads as
    a page-level setting. */
 .ofont-look { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
 .ofont-look .ohint { margin: 0; white-space: nowrap; }
@@ -295,7 +295,7 @@ a { text-underline-offset: 3px; }
    only while focused (WCAG bypass blocks; the lists have hundreds of stops). */
 .oskip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Inside the fonts pane the column is a grid, and an inline-block child is
-   blockified and stretched to the column's full height — a 284×204 empty blue
+   blockified and stretched to the column's full height: a 284×204 empty blue
    box over the list. Pin it to its own row at its own size. */
 .oskip:focus { position: static; width: max-content; height: auto; clip: auto; display: inline-block; margin: 0 0 8px; color: var(--accent); grid-column: 1 / -1; justify-self: start; align-self: start; }
 /* Each column's heading row: the heading and its one tool (the import link
@@ -307,7 +307,7 @@ a { text-underline-offset: 3px; }
 #secFonts .olangs { grid-template-rows: auto auto; }
 #secFonts .olang-col { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-content: start; }
 /* `flex: none` sized this heading by its own text and let it hang out of the
-   column when the text was long — Spanish "Mostradas en la ventana emergente"
+   column when the text was long: Spanish "Mostradas en la ventana emergente"
    is eight pixels past the edge, which the uppercase letter-spacing above
    makes worse in every language. The row already wraps; the heading now gives
    ground inside it instead of growing past it, and the two columns still line
@@ -325,16 +325,16 @@ a { text-underline-offset: 3px; }
 .ofont-hd input[type="search"]:hover { border-color: var(--line-hi); }
 /* The accent border is the resting cue; the ring is the keyboard's. This rule
    used to carry `outline: none`, and being three classes deep it beat the
-   page-wide `input:focus-visible` — so Tab landed in this box with nothing but
+   page-wide `input:focus-visible`, so Tab landed in this box with nothing but
    a border tint to say so. Measured: outline-style computed to `none` while
    :focus-visible matched. Same fault the sliders had, in another file. */
 .ofont-hd input[type="search"]:focus { border-color: var(--accent); }
-/* 皮肤单选。和这张卡上另外两行（下拉、按钮）混用控件类型没问题——
+/* 皮肤单选。和这张卡上另外两行（下拉、按钮）混用控件类型没问题:
    它们回答的是三个不同的问题。色块是三竖条，不是一个圆点：一套皮肤是
    「底 + 强调 + 第二色」，一个圆点说不出这件事。 */
 /* 两列，不是一列。一列在两套的时候是对的；到六套就是 430px，把「设置」这张
    卡整个占掉了，而它还要装界面语言和快捷键。两列 125px，名字照旧每套都在
-   （德语的 Dämmerung 也放得下 —— 量过，两种语言都是 125px）。
+   （德语的 Dämmerung 也放得下，量过，两种语言都是 125px）。
    控件种类没变：还是 radiogroup + 三色块 + 名字，换的只是排布。
    到十套左右这个网格仍然够用；真到那时再改成「一行当前 + 点开面板」。 */
 .oskins {
@@ -389,7 +389,7 @@ a { text-underline-offset: 3px; }
 /* The name is what the row is about: it keeps at least 40% of the row, and
    a long note (Russian) is the one that gets cut. */
 .olang.ofont .ofont-try { min-width: 40%; }
-/* The row whose font the mirror is showing: a wash, nothing more — no
+/* The row whose font the mirror is showing: a wash, nothing more, no
    coloured edge (spec §2), no colour or weight on the name (it is a sample). */
 .olang.trying { background: var(--accent-dim); }
 /* A rare, destructive-ish action must not stretch into a full-width primary
@@ -428,7 +428,7 @@ a { text-underline-offset: 3px; }
 /* The name takes whatever line one has left BESIDE the icon and wraps inside
    itself; only the "in use" chip drops to a second line when it no longer
    fits. `flex-basis: max-content` was tried first and pushed the icon onto a
-   line of its own above the name in every long locale — the icon belongs with
+   line of its own above the name in every long locale: the icon belongs with
    the name it labels. No line clamp: the factory default, "Your browser's own
    voices (free)", is exactly the name that lost its bracket to one. */
 .pitem-name { flex: 1 1 0; min-width: 10em; overflow-wrap: anywhere; white-space: normal;
@@ -475,7 +475,7 @@ a { text-underline-offset: 3px; }
   padding: 18px; display: flex; flex-direction: column; gap: 16px;
 }
 /* An author `display` beats the UA's `[hidden] { display: none }`, so anything
-   toggled by the hidden attribute has to say so itself — the section switch
+   toggled by the hidden attribute has to say so itself: the section switch
    showed all three panels stacked without this. */
 .odetail[hidden] { display: none; }
 .odetail-head { display: flex; align-items: center; gap: 10px; }
@@ -508,7 +508,7 @@ a { text-underline-offset: 3px; }
 .olink-out::after { content: " ↗"; opacity: .6; }
 #aboutDiag.ok { color: #5fd38a; border-color: #5fd38a; }
 
-/* "no key yet" line — the one thing a first-time visitor must notice */
+/* "no key yet" line: the one thing a first-time visitor must notice */
 .oneed {
   margin: -6px 0 0; padding: 8px 11px; font-size: 12.5px;
   color: #ffd88a; background: rgba(255, 216, 138, .08);
@@ -519,7 +519,7 @@ a { text-underline-offset: 3px; }
 .ofield { display: flex; flex-direction: column; gap: 7px; }
 .ofield[hidden] { display: none; }
 /* The row above a field. It used to BE the <label>, with the show-tick and the
-   clear button sitting inside it — so the field's accessible name came out as
+   clear button sitting inside it, so the field's accessible name came out as
    "API Key Show Clear", and a <label> containing another <label> is not valid
    markup either. The row is a plain container now and the name is the label;
    everything about the geometry is unchanged, which is why both selectors are
@@ -547,7 +547,7 @@ input[hidden] { display: none; }
 
 .orow { display: flex; gap: 9px; align-items: center; }
 .orow select { flex: 1; }
-/* model row: select above, button below — side by side, the German label
+/* model row: select above, button below, side by side, the German label
    ("Modelle mit meinem Schlüssel auflisten") blows the row apart. */
 #modelRow .orow { flex-direction: column; align-items: stretch; }
 #modelRow .obtn { align-self: flex-start; }
@@ -561,20 +561,20 @@ input[hidden] { display: none; }
 .orow[hidden] { display: none; }
 /* The fetch row carries two explanatory labels, not two verbs: D89 chose those
    words on purpose ("what does this button even do?"). Side by side they fit
-   English and nothing else — German runs "Vollständige Liste dieser Sprache mit
+   English and nothing else: German runs "Vollständige Liste dieser Sprache mit
    deinem Schlüssel abrufen" against "Zurück zu den üblichen Stimmen". Same
    answer the model row already reached: stack them. */
 #ttsFetchRow { flex-direction: column; align-items: stretch; }
 #ttsFetchRow .obtn, #ttsFetchRow .olink { align-self: flex-start; }
 
-/* Slider rows stack: label + readout above, full-width track below — the
+/* Slider rows stack: label + readout above, full-width track below, the
    readouts form a column whatever length the locale's label is. */
 .orow:has(> input[type="range"]) { flex-direction: column; align-items: stretch; gap: 7px; }
 .orow:has(> input[type="range"]) > label {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
 }
 
-/* ranges (read-aloud loudness) — same look as the popup's sliders */
+/* ranges (read-aloud loudness): same look as the popup's sliders */
 .orow input[type="range"] {
   flex: 1; height: 4px; appearance: none; -webkit-appearance: none;
   background: var(--line); border-radius: 999px; cursor: pointer;
@@ -607,40 +607,40 @@ input[hidden] { display: none; }
   flex: none; background: var(--surface-2); color: var(--txt);
   border: 1px solid var(--line); font-weight: 500;
 }
-/* :not(:disabled) — a button that is busy testing a key brightened under the
+/* :not(:disabled), a button that is busy testing a key brightened under the
    pointer and read as still pressable. */
 .obtn:hover:not(:disabled) { filter: brightness(1.1); }
 .obtn:disabled { opacity: .6; cursor: default; filter: none; }
 
 /* read-aloud playback half: same column rhythm as the section, and a locked
-   face while the stored provider has no key — the inputs carry the real
+   face while the stored provider has no key: the inputs carry the real
    `disabled`, the class only dims what they cannot do. */
 .otts-use { display: flex; flex-direction: column; gap: 16px; }
 .otts-use.locked { opacity: .55; }
 .otts-use.locked .ochk, .otts-use.locked input { cursor: default; }
 
 .ochk { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); cursor: pointer; }
-/* An author display: wins over the hidden attribute — this repo has shipped
+/* An author display: wins over the hidden attribute, this repo has shipped
    that mistake three times (设计规范 §2). The "show key" label is hidden while
    there is no draft, and without this line it simply would not be. */
 .ochk[hidden] { display: none; }
-/* The playback half is one group — a switch and the two levels it governs (the
+/* The playback half is one group: a switch and the two levels it governs (the
    popup keeps them together too). The four-line explanation between the switch
    and the sliders was sitting on the same 16px the group uses between its own
    members, so the group read as two. Pull the prose up against the control it
    explains: 组内紧,组间松 (设计规范 §2). */
 .otts-use > .ohint { margin-top: -7px; }
 /* The read-aloud master switch is a primary action, not an aside like "show
-   the key" — full text colour, same as the popup's switch row. */
+   the key": full text colour, same as the popup's switch row. */
 .ochk-primary { color: var(--txt); }
 /* Drawn by hand rather than left to the platform: an unchecked native checkbox
    stamps a white square onto the dark card even with color-scheme: dark.
-   16px to match the popup's .chk — 14px read as an afterthought (review R6). */
+   16px to match the popup's .chk: 14px read as an afterthought (review R6). */
 .ochk input {
   appearance: none; -webkit-appearance: none; margin: 0;
   width: 16px; height: 16px; cursor: pointer;
   /* A label long enough to wrap (ru's completeness row was the first) squeezes
-     the box below the 16px it declares — flex shaves the one pixel the click
+     the box below the 16px it declares: flex shaves the one pixel the click
      target audit then flags. The box is not the flexible part of this row. */
   flex: none;
   /* Border one step brighter than --line: on the card the unchecked box was
@@ -664,7 +664,7 @@ input[hidden] { display: none; }
 .ohint[hidden] { display: none; }
 /* Two of these lines are not hints: #modelMsg and #ttsVoiceMsg carry the answer
    to a button press, failure included. They were styled as hints, so a refused
-   fetch came out the same muted grey as the sentence explaining the field —
+   fetch came out the same muted grey as the sentence explaining the field:
    contrast fine, meaning lost. Same three colours .omsg already uses. */
 .ohint.ok { color: #5fd38a; }
 .ohint.err { color: #ff8a8a; }
@@ -738,3 +738,11 @@ input[hidden] { display: none; }
 }
 .oknown-list .kw-del:hover { color: var(--txt); background: var(--surface-2); }
 .oknown-list .kw-empty { display: block; color: var(--muted-2); }
+
+/* Support card: two plain buttons, the heart tint only on hover. */
+.osupport-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.osupport-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-hi);
+  background: var(--surface-2); color: var(--txt); font-weight: 600; font-size: 13px; }
+.osupport-btn svg { width: 16px; height: 16px; }
+.osupport-btn:hover { border-color: var(--accent); color: var(--accent); }

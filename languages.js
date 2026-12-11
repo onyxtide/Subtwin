@@ -1,16 +1,16 @@
-// languages.js — the one list of target languages, shared by the popup, the
+// languages.js: the one list of target languages, shared by the popup, the
 // options page and the worker.
 //
 // Each entry carries:
 //   code    what we store and what YouTube / the free Google endpoint expect
-//   native  the name in the language itself — a language is not a country, so
+//   native  the name in the language itself: a language is not a country, so
 //           there are no flags here: Spanish has no single flag, Arabic has
 //           twenty, and any choice for Chinese is a political statement rather
 //           than a label. A native name identifies itself and needs no
 //           translation into the other UI languages.
 //   en      the English name, used in the LLM prompt ("translate into …") and
 //           as the secondary line in the picker
-//   deepl   DeepL's own target code, or null when DeepL has no target for it —
+//   deepl   DeepL's own target code, or null when DeepL has no target for it:
 //           the adapter reports `unsupportedTarget` instead of guessing a
 //           neighbouring language.
 //
@@ -62,7 +62,7 @@
     { code: "lv", native: "Latviešu", en: "Latvian", deepl: "LV" },
     { code: "et", native: "Eesti", en: "Estonian", deepl: "ET" },
     // "iw", not "he": that is the code YouTube's own caption list uses, and
-    // Google's endpoint accepts both — so this is the one that keeps the
+    // Google's endpoint accepts both, so this is the one that keeps the
     // whole-track path working as well as the client-side one.
     { code: "iw", native: "עברית", en: "Hebrew", deepl: "HE" },
     { code: "fa", native: "فارسی", en: "Persian", deepl: "FA" },
@@ -93,7 +93,7 @@
   // should let you hear the voice speaking the language you actually read in,
   // not English. Written to be natural in each language rather than translated
   // word for word from one original, and long enough (8-14 words) to carry
-  // some prosody. Not i18n strings — these follow the TRANSLATION language,
+  // some prosody. Not i18n strings: these follow the TRANSLATION language,
   // not the interface one, so they live here beside the language table.
   const TTS_SAMPLE = {
     "zh-CN": "这就是朗读出来的声音，你可以先听一听。",
@@ -153,7 +153,7 @@
     all: () => LANGS.slice(),
     get: (code) => byCode.get(code) || null,
     // Keep the stored order the user arranged, drop anything unknown, and never
-    // hand back an empty list — a picker with no options is a dead control.
+    // hand back an empty list: a picker with no options is a dead control.
     shown: (stored) => {
       const list = Array.isArray(stored) ? stored.filter((c) => byCode.has(c)) : [];
       return list.length ? list : DEFAULT_SHOWN.slice();
@@ -164,7 +164,7 @@
     // LANGUAGE CODE, and a plain object answers "constructor" and "toString"
     // with a function. That function's source would then be interpolated into
     // the system prompt. Only our own pages write the target today, so this is
-    // a lock rather than a fix — but a lookup table keyed by data has no
+    // a lock rather than a fix, but a lookup table keyed by data has no
     // business inheriting anything.
     englishNames: () => {
       const out = Object.create(null);

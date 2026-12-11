@@ -92,10 +92,10 @@
     "message": "Egen nøgle (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: bruger YouTubes oversættelse af hele sporet, når videoen understøtter det, og skifter til smarte sætninger, når den ikke gør.<br><b>Helspor</b>: YouTubes egen oversættelse; undertekst for undertekst. Kraftig brug kan få YouTube til at begrænse den et øjeblik — udvidelsen venter og spørger igen.<br><b>Smarte sætninger</b>: samler fragmenterede undertekster til hele sætninger og oversætter dem via Googles gratis-slutpunkt — bedre formulering end helspor på rodede spor, men kraftig brug kan også begrænses der; udvidelsen sænker farten og prøver igen.<br><b>Egen nøgle</b>: sender den samlede sætning til den udbyder, du har sat op."
+    "message": "<b>Auto</b>: bruger YouTubes oversættelse af hele sporet, når videoen understøtter det, og skifter til smarte sætninger, når den ikke gør.<br><b>Helspor</b>: YouTubes egen oversættelse; undertekst for undertekst. Kraftig brug kan få YouTube til at begrænse den et øjeblik: udvidelsen venter og spørger igen.<br><b>Smarte sætninger</b>: samler fragmenterede undertekster til hele sætninger og oversætter dem via Googles gratis-slutpunkt, bedre formulering end helspor på rodede spor, men kraftig brug kan også begrænses der; udvidelsen sænker farten og prøver igen.<br><b>Egen nøgle</b>: sender den samlede sætning til den udbyder, du har sat op."
   },
   "backendGtxHint": {
-    "message": "Bruger Googles gratis-slutpunkt — kraftig brug kan begrænses et øjeblik; udvidelsen sænker tempoet og prøver igen af sig selv."
+    "message": "Bruger Googles gratis-slutpunkt: kraftig brug kan begrænses et øjeblik; udvidelsen sænker tempoet og prøver igen af sig selv."
   },
   "backendStatusTlang": {
     "message": "Denne video: helspor (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Denne video: smarte sætninger (Google)"
   },
   "backendStatusLimited": {
-    "message": "Oversættelsesslutpunktet begrænser tempoet — sænker farten og prøver igen automatisk. Allerede oversatte linjer virker videre."
+    "message": "Oversættelsesslutpunktet begrænser tempoet: sænker farten og prøver igen automatisk. Allerede oversatte linjer virker videre."
   },
   "diagCopy": {
     "message": "Kopiér diagnostik"
   },
   "diagCopied": {
-    "message": "Kopieret — sæt det ind i en mail eller et issue"
+    "message": "Kopieret: sæt det ind i en mail eller et issue"
   },
   "diagCopyFail": {
-    "message": "Kopiering mislykkedes — tag et skærmbillede i stedet"
+    "message": "Kopiering mislykkedes: tag et skærmbillede i stedet"
   },
   "backendStatusSame": {
-    "message": "Denne videos undertekster er allerede på dit oversættelsessprog — intet at oversætte."
+    "message": "Denne videos undertekster er allerede på dit oversættelsessprog: intet at oversætte."
   },
   "backendStatusNoTrack": {
     "message": "Intet undertekstspor blev fundet til denne video, så der er intet at vise.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Behold mine indstillinger",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Nulstil alt",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Slå tosprogede undertekster fra"
@@ -273,19 +273,19 @@
     "message": "Undertekster hentet"
   },
   "exportNoTrans": {
-    "message": "Ingen oversættelse til denne video — prøv motoren Helspor eller et andet oversættelsessprog."
+    "message": "Ingen oversættelse til denne video: prøv motoren Helspor eller et andet oversættelsessprog."
   },
   "exportLimited": {
-    "message": "YouTube begrænser lige nu oversættelse af hele spor — prøv igen om et minut. Skift \"Motor\" til \"Egen nøgle\", så har eksportkortet et flueben, der går uden om det."
+    "message": "YouTube begrænser lige nu oversættelse af hele spor: prøv igen om et minut. Skift \"Motor\" til \"Egen nøgle\", så har eksportkortet et flueben, der går uden om det."
   },
   "exportNoCues": {
-    "message": "Ingen undertekster at hente — afspil et par sekunder, så de indlæses, og prøv så igen."
+    "message": "Ingen undertekster at hente: afspil et par sekunder, så de indlæses, og prøv så igen."
   },
   "exportNotYoutube": {
     "message": "Åbn en YouTube-videoside for at eksportere."
   },
   "exportFailed": {
-    "message": "Eksport mislykkedes — opdater siden og prøv igen."
+    "message": "Eksport mislykkedes: opdater siden og prøv igen."
   },
   "updateNotesLabel": {
     "message": "Åbn udgivelsesnoter efter opdateringer"
@@ -319,7 +319,7 @@
     "message": "Websted"
   },
   "byoSiteHint": {
-    "message": "Vælg det site, du tilmeldte dig på — de to er separate platforme, og en nøgle fra den ene tages ikke imod af den anden."
+    "message": "Vælg det site, du tilmeldte dig på: de to er separate platforme, og en nøgle fra den ene tages ikke imod af den anden."
   },
   "byoSiteGlobal": {
     "message": "International"
@@ -388,7 +388,7 @@
     "message": "Brug for hjælp til at sætte det op?"
   },
   "byoLocalHint": {
-    "message": "API-nøglen bliver i denne browser, på denne computer, og synkroniseres ikke med din konto. Den går kun ét sted hen: til den udbyder, du har valgt, som godkendelseshoved på hver anmodning — og det samme gør underteksten."
+    "message": "API-nøglen bliver i denne browser, på denne computer, og synkroniseres ikke med din konto. Den går kun ét sted hen: til den udbyder, du har valgt, som godkendelseshoved på hver anmodning, og det samme gør underteksten."
   },
   "byoErrNoProvider": {
     "message": "Vælg en udbyder først."
@@ -397,53 +397,53 @@
     "message": "Indtast en API-nøgle først, og tryk så på Gem og test."
   },
   "byoErrNoModel": {
-    "message": "Vælg en model først — tag en fra listen, eller tryk på ”List modeller med min nøgle”."
+    "message": "Vælg en model først: tag en fra listen, eller tryk på ”List modeller med min nøgle”."
   },
   "byoErrNoModelEmpty": {
     "message": "Denne udbyder sender ingen liste. Hent de tilgængelige modeller først, eller skriv modelnavnet selv."
   },
   "byoErrNotApi": {
-    "message": "Den adresse svarede med en webside, ikke API’et — oftest en loginmur eller et netværk, der opsnapper kald. Tjek adressen, eller prøv et andet netværk."
+    "message": "Den adresse svarede med en webside, ikke API’et: oftest en loginmur eller et netværk, der opsnapper kald. Tjek adressen, eller prøv et andet netværk."
   },
   "byoErrBadBaseUrl": {
-    "message": "API-basen skal være en fuld adresse, der starter med https:// — http:// virker kun til localhost og 127.0.0.1."
+    "message": "API-basen skal være en fuld adresse, der starter med https://; http:// virker kun til localhost og 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "Adressen har en nøgle i sig. Tag den ud af adressen og sæt den ind i feltet til API-nøgle — adressen synkes til din browserkonto, nøglefeltet gør ikke."
+    "message": "Adressen har en nøgle i sig. Tag den ud af adressen og sæt den ind i feltet til API-nøgle: adressen synkes til din browserkonto, nøglefeltet gør ikke."
   },
   "byoErrNoPerm": {
     "message": "Uden tilladelse til at nå den API-vært kan udvidelsen ikke forbinde. Tryk på ”Gem og test” igen og tillad det."
   },
   "byoErrAuth": {
-    "message": "Nøglen blev afvist (401) — tjek at den er kopieret fuldt ud og stadig er aktiv."
+    "message": "Nøglen blev afvist (401): tjek at den er kopieret fuldt ud og stadig er aktiv."
   },
   "byoErrForbiddenLocal": {
     "message": "Serveren på denne computer afviste kaldet (403). Den er højst sandsynligt ikke blevet bedt om at slippe udvidelsen ind: OLLAMA_ORIGINS til Ollama, CORS-kontakten i LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Udbyderen afviste dette kald (403). Som regel er nøglen i orden, og kontoen må bare ikke udføre det — ubetalt saldo, et identitetstjek der venter, en model der ikke er slået til, eller regionen. Tjek kontoen i udbyderens konsol."
+    "message": "Udbyderen afviste dette kald (403). Som regel er nøglen i orden, og kontoen må bare ikke udføre det: ubetalt saldo, et identitetstjek der venter, en model der ikke er slået til, eller regionen. Tjek kontoen i udbyderens konsol."
   },
   "byoErrListAuth": {
     "message": "Denne nøgle må ikke læse listen. Giv den den tilladelse i udbyderens panel, og hent så igen.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Udbyderen begrænser tempoet — sænker farten og prøver igen automatisk."
+    "message": "Udbyderen begrænser tempoet: sænker farten og prøver igen automatisk."
   },
   "byoErrLimitedTest": {
     "message": "Udbyderen begrænser tempoet. Vent et øjeblik og tryk igen."
   },
   "byoErrQuota": {
-    "message": "Denne konto er løbet tør for kredit eller kvote i den aktuelle periode — fyld op i udbyderens konsol for at fortsætte."
+    "message": "Denne konto er løbet tør for kredit eller kvote i den aktuelle periode: fyld op i udbyderens konsol for at fortsætte."
   },
   "byoErrBadRequest": {
-    "message": "Slutpunktet afviste anmodningen — modelnavnet eller basis-URL’en kan være forkert."
+    "message": "Slutpunktet afviste anmodningen: modelnavnet eller basis-URL’en kan være forkert."
   },
   "byoErrBadShape": {
-    "message": "Modellen svarede ikke linje for linje som bedt, og mindre forsøg mislykkedes også — prøv en anden model."
+    "message": "Modellen svarede ikke linje for linje som bedt, og mindre forsøg mislykkedes også: prøv en anden model."
   },
   "byoErrReasoning": {
-    "message": "Den model returnerede kun sin tankekæde og ingen oversættelse — vælg en model uden tænke-tilstand."
+    "message": "Den model returnerede kun sin tankekæde og ingen oversættelse: vælg en model uden tænke-tilstand."
   },
   "byoErrNetfail": {
     "message": "Kan ikke nå det slutpunkt (netværk eller regional begrænsning)."
@@ -452,7 +452,7 @@
     "message": "Kan ikke nå den adresse: enten kører serveren ikke, eller den er ikke blevet bedt om at slippe udvidelsen ind (OLLAMA_ORIGINS til Ollama, CORS-kontakten i LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Denne udbyder kan ikke oversætte til det sprog, du har valgt — skift sprog eller motor."
+    "message": "Denne udbyder kan ikke oversætte til det sprog, du har valgt: skift sprog eller motor."
   },
   "byoErrFailed": {
     "message": "Forbindelsen mislykkedes. Prøv igen om et øjeblik."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "”$MODEL$” står ikke længere på denne udbyders liste — vælg en anden ovenfor.",
+    "message": "”$MODEL$” står ikke længere på denne udbyders liste: vælg en anden ovenfor.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Kunne ikke liste modeller — skriv modelnavnet i stedet."
+    "message": "Kunne ikke liste modeller: skriv modelnavnet i stedet."
   },
   "optModelCustom": {
     "message": "Tilpasset…"
   },
   "optNoModelsYet": {
-    "message": "Ingen modelliste endnu — hent en med din nøgle, eller skriv bare navnet."
+    "message": "Ingen modelliste endnu: hent en med din nøgle, eller skriv bare navnet."
   },
   "optNoModelsYetNoKey": {
-    "message": "Ingen modelliste endnu — hent en, eller skriv bare navnet."
+    "message": "Ingen modelliste endnu: hent en, eller skriv bare navnet."
   },
   "optModelEndpointId": {
-    "message": "Denne udbyder kræver endpoint-ID’et fra sin egen konsol — i det format, der vises ovenfor — og ikke et offentligt modelnavn."
+    "message": "Denne udbyder kræver endpoint-ID’et fra sin egen konsol (i det format, der vises ovenfor) og ikke et offentligt modelnavn."
   },
   "optShowKey": {
     "message": "Vis"
@@ -540,7 +540,7 @@
     "message": "Fire ting. Du behøver ikke at sætte noget op for at bruge det."
   },
   "startS1Title": {
-    "message": "Åbn en video — det er det"
+    "message": "Åbn en video: det er det"
   },
   "startS1Body": {
     "message": "Enhver YouTube-video med undertekster: de to linjer kommer af sig selv."
@@ -573,7 +573,7 @@
     "message": "Sprog i grænsefladen"
   },
   "uiLocaleAuto": {
-    "message": "Auto — følg browseren"
+    "message": "Auto: følg browseren"
   },
   "uiLocaleHint": {
     "message": "Sproget i udvidelsens egne menuer og indstillinger. Nogle etiketter tegnet oven på selve videoen følger stadig browserens sprog. Oversættelsessproget vælges i popuppen; ruden ”Oversættelsessprog” bestemmer kun, hvilke sprog popuppen viser."
@@ -606,7 +606,7 @@
     "message": "Undertekster til eller fra"
   },
   "cmdToggleTts": {
-    "message": "Oplæsning til eller fra"
+    "message": "Talte undertekster til eller fra"
   },
   "cmdToggleTransLine": {
     "message": "Vis eller skjul oversættelseslinjen"
@@ -621,13 +621,13 @@
     "message": "Chrome holder de her taster, ikke udvidelsen. Ingenting er bundet fra start; tre ting kan være det: undertekster til/fra, oplæsning til/fra og vis eller skjul oversættelseslinjen."
   },
   "optShortcutsFallback": {
-    "message": "Chrome ville ikke åbne den side herfra — sæt chrome://extensions/shortcuts ind i adresselinjen."
+    "message": "Chrome ville ikke åbne den side herfra: sæt chrome://extensions/shortcuts ind i adresselinjen."
   },
   "startTargetLabel": {
     "message": "Oversættelsessprog"
   },
   "startTargetHint": {
-    "message": "Gættet ud fra browserens sprogindstillinger, da udvidelsen blev installeret. Skift det her, hvis gættet er forkert — popuppen kan skifte det når som helst."
+    "message": "Gættet ud fra browserens sprogindstillinger, da udvidelsen blev installeret. Skift det her, hvis gættet er forkert: popuppen kan skifte det når som helst."
   },
   "aboutBlurb": {
     "message": "Subtwin viser den originale linje og din oversættelse sammen på YouTube, Netflix og Crunchyroll, med pinyin, en liste over ord du kender og oplæsning, så du lærer, mens du ser. Open source, gratis, ingen reklamer."
@@ -681,7 +681,7 @@
     "message": "Ingen model valgt"
   },
   "exportUsesYouTube": {
-    "message": "Hentningen bruger YouTubes egen oversættelse af hele sporet — gratis, og den bruger ikke din API-nøgle."
+    "message": "Hentningen bruger YouTubes egen oversættelse af hele sporet: gratis, og den bruger ikke din API-nøgle."
   },
   "exportUseByo": {
     "message": "Oversæt med min egen nøgle (tættere, bruger kvote)"
@@ -690,7 +690,7 @@
     "message": "Hele sporet oversættes af din udbyder med din nøgle. Du får et skøn, før noget sendes."
   },
   "exportConfirm": {
-    "message": "Oversæt $N$ undertekstlinjer med $NAME$ — cirka $REQ$ kald mod din egen kvote. Hele sporet forlader browseren til den udbyder; under afspilning sendes kun de dele, du faktisk ser.",
+    "message": "Oversæt $N$ undertekstlinjer med $NAME$: cirka $REQ$ kald mod din egen kvote. Hele sporet forlader browseren til den udbyder; under afspilning sendes kun de dele, du faktisk ser.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Bedøm den i Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Ingen nøgle endnu — denne udbyder kan ikke bruges, før du tilføjer en."
+    "message": "Ingen nøgle endnu: denne udbyder kan ikke bruges, før du tilføjer en."
   },
   "optNeedBase": {
-    "message": "Ingen slutpunktsadresse endnu — denne udbyder kan ikke bruges, før du angiver en."
+    "message": "Ingen slutpunktsadresse endnu: denne udbyder kan ikke bruges, før du angiver en."
   },
   "optBaseHint": {
-    "message": "En basis-URL eller et fuldt slutpunkt virker begge, f.eks. https://example.com/v1 eller https://example.com/v1/chat/completions. En modelserver på denne computer tager den port, den bruger — http://localhost:11434/v1 til Ollama, http://localhost:1234/v1 til LM Studio. Nøglen kan stå tom; http virker kun til loopback-adresser."
+    "message": "En basis-URL eller et fuldt slutpunkt virker begge, f.eks. https://example.com/v1 eller https://example.com/v1/chat/completions. En modelserver på denne computer tager den port, den bruger: http://localhost:11434/v1 til Ollama, http://localhost:1234/v1 til LM Studio. Nøglen kan stå tom; http virker kun til loopback-adresser."
   },
   "startS1Alt": {
     "message": "Afspillerdiagram: en originallinje og en oversat linje sidder nederst i billedet"
@@ -789,19 +789,19 @@
     "message": "Der er en lille menu i afspilleren"
   },
   "startS4Body": {
-    "message": "Den lille pil ved siden af undertekstknappen åbner en menu: undertekster, oplæsning, markér tekst, videoresumé og indstillinger — uden at forlade afspilleren."
+    "message": "Den lille pil ved siden af undertekstknappen åbner en menu: undertekster, oplæsning, markér tekst, videoresumé og indstillinger, uden at forlade afspilleren."
   },
   "startS4Alt": {
     "message": "Afspillerillustration: en lille pil ved siden af undertekstknappen, nederst til højre, åbner en lille menu"
   },
   "menuHintBubble": {
-    "message": "Oplæsning, videoresumé, markér tekst — det hele bag den her lille pil"
+    "message": "Oplæsning, videoresumé, markér tekst: det hele bag den her lille pil"
   },
   "troubleTitle": {
     "message": "Noget er galt"
   },
   "troubleStep1": {
-    "message": "Tjek kontakten i popuppen først — med den slået fra bliver hele undertekstlaget væk."
+    "message": "Tjek kontakten i popuppen først: med den slået fra bliver hele undertekstlaget væk."
   },
   "troubleStep2": {
     "message": "Har denne video overhovedet undertekster? Prøv CC-knappen i afspilleren: uden original er der intet at oversætte."
@@ -810,7 +810,7 @@
     "message": "Prøv en populær video. Hvis alt andet virker, og kun denne ikke gør, er det som regel denne videos undertekstspor."
   },
   "troubleDiagHint": {
-    "message": "Stadig kørt fast? Sæt diagnostikken ind i din mail eller dit issue — den bærer version, motorstatus og hvad den aktuelle fane laver, så du sparer en runde eller to."
+    "message": "Stadig kørt fast? Sæt diagnostikken ind i din mail eller dit issue: den bærer version, motorstatus og hvad den aktuelle fane laver, så du sparer en runde eller to."
   },
   "langManage": {
     "message": "Administrer sprog…"
@@ -819,7 +819,7 @@
     "message": "Oversættelsessprog"
   },
   "optNavReadaloud": {
-    "message": "Læs op"
+    "message": "Talte undertekster"
   },
   "ttsIntro": {
     "message": "Læs den oversatte linje højt. Browserens egne stemmer kræver slet ingen nøgle; cloud-udbyderne sættes op og testes her."
@@ -834,7 +834,7 @@
     "message": "Afspiller…"
   },
   "ttsPreviewFail": {
-    "message": "Kunne ikke afspille — tjek nøglen og prøv Gem og test"
+    "message": "Kunne ikke afspille: tjek nøglen og prøv Gem og test"
   },
   "ttsFetchVoices": {
     "message": "Hent sprogets fulde liste med din nøgle"
@@ -854,10 +854,10 @@
     "message": "Tilbage til hverdagsstemmerne (de følger sproget)"
   },
   "ttsVoicesNone": {
-    "message": "Denne udbyder har ingen ekstra stemmer til dette sprog — de indbyggede virker stadig."
+    "message": "Denne udbyder har ingen ekstra stemmer til dette sprog: de indbyggede virker stadig."
   },
   "ttsVoicesSuggested": {
-    "message": "Hentede $N$ stemmer — de ligger som forslag under feltet ovenfor.",
+    "message": "Hentede $N$ stemmer: de ligger som forslag under feltet ovenfor.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Størstedelen af browserens egne stemmer er installeret på denne computer og siger linjen her. Nogle er det ikke: Chrome tilbyder også onlinestemmer — dem, hvis navne begynder med ”Google” — og for dem sender browseren linjen til producenten. Med en cloud-udbyder går teksten, der skal læses op, kun til den udbyder, du valgte, og nøglen bliver på denne computer."
+    "message": "Størstedelen af browserens egne stemmer er installeret på denne computer og siger linjen her. Nogle er det ikke: Chrome tilbyder også onlinestemmer (dem, hvis navne begynder med ”Google”) og for dem sender browseren linjen til producenten. Med en cloud-udbyder går teksten, der skal læses op, kun til den udbyder, du valgte, og nøglen bliver på denne computer."
   },
   "ttsEnableLabel": {
     "message": "Læs oversættelsen op i videoen"
   },
   "ttsEnableHint": {
-    "message": "Når det er slået til, læses hver underteksts oversættelse op, når den kommer frem; en linje, hvis oversættelse ikke er klar i tide, springes over i stedet for at blive indhentet senere. Mens en linje taler, falder originallyden til det niveau, der er sat nedenfor. En linje, der trækker ud, sænker billedet lidt og låner hullet efter den — både med cloud-stemmer og med browserens egne; kontakten nedenfor holder nedsætningen, så flere linjer bliver færdige."
+    "message": "Når det er slået til, læses hver underteksts oversættelse op, når den kommer frem; en linje, hvis oversættelse ikke er klar i tide, springes over i stedet for at blive indhentet senere. Mens en linje taler, falder originallyden til det niveau, der er sat nedenfor. En linje, der trækker ud, sænker billedet lidt og låner hullet efter den: både med cloud-stemmer og med browserens egne; kontakten nedenfor holder nedsætningen, så flere linjer bliver færdige."
   },
   "langsIntro": {
     "message": "Hvilke oversættelsessprog popuppen tilbyder."
@@ -946,7 +946,7 @@
     "message": "Kinesisk afrundet"
   },
   "ttsVolLabel": {
-    "message": "Oplæsningslydstyrke"
+    "message": "Lydstyrke for talte undertekster"
   },
   "ttsGroupPlayback": {
     "message": "Afspilning"
@@ -961,10 +961,10 @@
     "message": "Taler"
   },
   "ttsStatusOn": {
-    "message": "Oplæsning til"
+    "message": "Talte undertekster til"
   },
   "ttsOpenSettings": {
-    "message": "Indstillinger for oplæsning"
+    "message": "Indstillinger for talte undertekster"
   },
   "ttsStatusCounts": {
     "message": "$N$ linjer denne video · $M$ sprunget over",
@@ -1007,7 +1007,7 @@
     "message": "Denne computer har ingen stemmer at tale med."
   },
   "ttsNoVoiceForLang": {
-    "message": "Denne computer har ingen stemme, der læser $NAME$. Listen nedenfor er andre sprogs stemmer — vælg én, så læses linjen med det sprogs accent.",
+    "message": "Denne computer har ingen stemme, der læser $NAME$. Listen nedenfor er andre sprogs stemmer: vælg én, så læses linjen med det sprogs accent.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Leder efter denne computers stemmer…"
   },
   "ttsErrRefused": {
-    "message": "Udbyderen afviste denne anmodning — prøv en anden stemme."
+    "message": "Udbyderen afviste denne anmodning: prøv en anden stemme."
   },
   "ttsErrNoAudio": {
-    "message": "Lyden kom ikke igennem — prøv igen, eller vælg en anden stemme."
+    "message": "Lyden kom ikke igennem: prøv igen, eller vælg en anden stemme."
   },
   "startPicChop1": {
     "message": "der er to store",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "grunde en er",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Der er to store grunde,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "den første er…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Flere stemmer…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Slå underteksterne til igen for at opsummere — resuméet bygges ud fra undertekstsporet."
+    "message": "Slå underteksterne til igen for at opsummere: resuméet bygges ud fra undertekstsporet."
   },
   "sumNeedKey": {
     "message": "Resuméer kræver en tjeneste af din egen: en hvilken som helst udbyder med din nøgle i oversættelsesruden, eller en lokal model på denne computer. Gratis-motorerne oversætter kun og laver ikke resumé.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Oversættelsesslutpunktet begrænser tempoet — fortsætter om cirka $SECONDS$ s.",
+    "message": "Oversættelsesslutpunktet begrænser tempoet: fortsætter om cirka $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "En basis-URL eller et fuldt slutpunkt virker begge, f.eks. http://localhost:8880/v1 eller http://localhost:8880/v1/audio/speech (lokale taleservere som Kokoro eller openai-edge-tts). Nøglen må stå tom; almindelig http virker kun til loopback-adresser."
   },
   "optTtsNeedUrl": {
-    "message": "Ingen slutpunktsadresse endnu — denne udbyder kan ikke bruges, før du tilføjer en."
+    "message": "Ingen slutpunktsadresse endnu: denne udbyder kan ikke bruges, før du tilføjer en."
   },
   "ttsSkipRefused": {
     "message": "udbyderen afviste de kald"
@@ -1167,7 +1167,7 @@
     "message": "ingen stemme til dette sprog"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ kan ikke tale lige nu. Vælg en anden i rækken ovenfor — browserens egne stemmer står på den liste.",
+    "message": "$NAME$ kan ikke tale lige nu. Vælg en anden i rækken ovenfor: browserens egne stemmer står på den liste.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Undertekstsporet er ikke kommet — prøver igen automatisk. Har du travlt? Opdater siden for at prøve nu."
+    "message": "Undertekstsporet er ikke kommet: prøver igen automatisk. Har du travlt? Opdater siden for at prøve nu."
   },
   "ttsCompleteLabel": {
     "message": "Prøv at læse hver linje færdig (billedet sænkes i tætte partier)"
   },
   "ttsCompleteHint": {
-    "message": "Ved højere hastighed mister lange linjer ofte halen til den næste. Med dette slået til sænkes billedet så meget, linjen har brug for — aldrig under en fjerdedel af den hastighed, du har valgt — og indhenter det i hullerne. Mens billedet er sænket så dybt, falder videoens egen lyd længere ned end det niveau, du har sat, ned til stilhed."
+    "message": "Ved højere hastighed mister lange linjer ofte halen til den næste. Med dette slået til sænkes billedet så meget, linjen har brug for: aldrig under en fjerdedel af den hastighed, du har valgt, og indhenter det i hullerne. Mens billedet er sænket så dybt, falder videoens egen lyd længere ned end det niveau, du har sat, ned til stilhed."
   },
   "ttsCompleteHintText": {
     "message": "En del linjer bliver skåret af ved denne hastighed. Slå det til, så sænkes billedet der, hvor det skal, så flere bliver færdige."
@@ -1326,5 +1326,14 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Støt Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Støt"
+  },
+  "supportBody": {
+    "message": "Subtwin er gratis og forbliver det, uden reklamer og uden konto. Hvis det hjælper dig med at lære, kan du støtte udviklingen med en lille donation."
   }
 }
