@@ -548,7 +548,9 @@
         }
       }
     }
-    applyStateToDom();
+    // Cues are asked for again only when the switch turned on; a RECUE key
+    // asks below, and anything else is style.
+    applyStateToDom("enabled" in changes && !!settings.enabled);
     if (overlay) styleOverlay();   // position/fonts/colors/bg/stroke/sizes apply live
     if ("enabled" in changes) syncCaptions();   // master switch flipped from popup
     // …and switching ON re-arms the still-blank watch, which stops re-arming
@@ -2000,6 +2002,7 @@
     if (settings.ttsEnabled && synth.speaking) return;
     try {
       synth.cancel();
+      synth.resume();               // a paused engine stays paused after cancel()
       const u = new SpeechSynthesisUtterance(word);
       u.lang = lang;
       const v = pickLocalVoice(synth, voiceName || "", lang);
@@ -3685,7 +3688,10 @@
     localStartedAt = 0;
     if (localUtter) {
       localUtter = null;
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_e) { /* ignore */ }
+      // cancel() leaves a paused engine paused (the flag is the engine's, not
+      // the line's): resume too, or every later line is queued into silence.
+      try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } }
+      catch (_e) { /* ignore */ }
     }
     ttsFit = undefined;             // it described the line that just stopped
     ttsAsked = 0;                   // …and so did the rate it asked for
@@ -3713,7 +3719,10 @@
     localStartedAt = 0;
     if (localUtter) {
       localUtter = null;
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_e) { /* ignore */ }
+      // cancel() leaves a paused engine paused (the flag is the engine's, not
+      // the line's): resume too, or every later line is queued into silence.
+      try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } }
+      catch (_e) { /* ignore */ }
     }
     // The debt describes how far behind the line the viewer jumped away from
     // was running. There is no such line any more, and carrying its lateness
@@ -6648,7 +6657,11 @@
     ttsStop();                        // a spoken line belongs to the video it came from
   }
 
-  function applyStateToDom() {
+  // askCues false: a pure style/position change (every slider, drag, toggle
+  // that is not a RECUE key). Re-sending the config there made every adapter
+  // re-produce the whole track on each slider move (and twice when a RECUE
+  // key did change, as that path sends its own).
+  function applyStateToDom(askCues = true) {
     ensureToggleButton(10);            // keep the control-bar toggle present + in sync
     document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
     if (!settings.enabled) {
@@ -6658,7 +6671,7 @@
       // fallback fills it if we end up scraping.
       ensureOverlay();
       if (nocuesFallback) startFallback();
-      sendConfig();
+      if (askCues) sendConfig();
     }
   }
 
@@ -6719,7 +6732,8 @@
     hideNotice();
     teardownAll();
     ensureToggleButton(10);     // control-bar toggle persists across videos
-    if (settings.enabled) {
+    // Off a video page on Netflix/Crunchyroll there is nothing to ask for.
+    if (settings.enabled && (currentVideoId || SITE.navEvent)) {
       ensureOverlay();
       sendConfig();             // ask inject.js for cues on the new video
       syncCaptions();           // auto-turn on YouTube CC so subs actually show
@@ -6747,7 +6761,10 @@
       // something finally threw.
       if (!extensionAlive()) { goOrphan(); return; }
       const v = videoIdFromLocation();
-      if (v && v !== currentVideoId) onNav();
+      // Leaving a Netflix/Crunchyroll watch page for browse (v === "") is a
+      // navigation too: without it the cue loop and Spoken Captions kept
+      // running there. YouTube has its own event for that.
+      if (v !== currentVideoId && (v || !SITE.navEvent)) onNav();
     } catch (_e) { /* ignore */ }
   }, 500);
 

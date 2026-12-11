@@ -3494,14 +3494,23 @@ function wire() {
       return;
     }
     input.hidden = true;
-    state.byoModel = sel.value;
-    chrome.storage.sync.set({ byoModel: state.byoModel });
+    setModelFor(p, sel.value);
   });
 
   $("modelInput").addEventListener("change", (e) => {
-    state.byoModel = e.target.value.trim();
-    chrome.storage.sync.set({ byoModel: state.byoModel });
+    const p = current();
+    if (!p) return;
+    setModelFor(p, e.target.value.trim());
   });
+  // A model picked while looking at a provider that is not the one in use is
+  // that provider's model for later: writing it into byoModel handed the
+  // provider in use a model it does not have (DeepSeek asked for gpt-...).
+  function setModelFor(p, model) {
+    modelsBy[p.id] = model;
+    const put = { byoModelBy: Object.assign({}, modelsBy) };
+    if (p.id === state.byoProvider) { state.byoModel = model; put.byoModel = model; }
+    chrome.storage.sync.set(put);
+  }
 
   $("baseUrl").addEventListener("change", (e) => {
     // Refused before it reaches sync: an address with a key in it would be
@@ -3918,6 +3927,7 @@ function wtSayBrowser(word, lang, voiceName) {
   if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
   try {
     synth.cancel();
+    synth.resume();                 // a paused engine stays paused after cancel()
     const u = new SpeechSynthesisUtterance(word);
     u.lang = lang || "";
     const base = wtBase(lang);
@@ -4034,6 +4044,7 @@ function initKnownList() {
   let selecting = false;        // batch mode: rows carry a checkbox
   const selected = new Set();   // words picked in batch mode
   const open = new Set();       // words whose card is unfolded
+  const building = new Set();   // "l|word" cards being built right now
   // A removal waits UNDO_MS greyed out with an undo arrow before it happens.
   const UNDO_MS = 5000;
   const pending = new Map();    // "list|word" -> { timer, until }
@@ -4193,9 +4204,21 @@ function initKnownList() {
         box.className = "kw-card";
         const card = wcardFor(cards, r);
         if (card) box.innerHTML = wcardHtml(card, r, false) || "";
-        if (!card || !box.innerHTML) {
+        if (card && !box.innerHTML) {
+          // A saved card with nothing to show: building it again would save
+          // it again, and that save repaints this list, which built it again
+          // (a loop that pinned the CPU). Say so and stop.
+          box.textContent = t("wcNone", "No card for this word yet.");
+        } else if (!card) {
           box.textContent = t("wcLoading", "Building the card…");
-          wcardBuild(r).then((c) => { if (!c) box.textContent = t("wcNone", "No card for this word yet."); });
+          const bk = r.l + "|" + r.w;
+          if (!building.has(bk)) {
+            building.add(bk);
+            wcardBuild(r).then((c) => {
+              building.delete(bk);
+              if (!c) box.textContent = t("wcNone", "No card for this word yet.");
+            }, () => { building.delete(bk); });
+          }
         }
         li.appendChild(box);
       }
@@ -4321,7 +4344,14 @@ function initKnownList() {
   const shown = async () => wtRows(await wtLoad(), wtList)
     .filter((r) => !langPick || wtBase(r.l) === wtBase(langPick));
   const fileBase = () => (wtList === "study" ? "words-to-study" : "known-words") + (langPick ? "-" + wtBase(langPick) : "");
-  const csvCell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
+  // A cell that starts like a formula (=, +, -, @, tab, CR) runs as one in
+  // Excel or Calc: subtitle text, dictionary glosses and AI answers all end up
+  // here, so such a cell gets a leading apostrophe and stays text.
+  const csvCell = (v) => {
+    let x = String(v || "");
+    if (/^[=+\-@\t\r]/.test(x)) x = "'" + x;
+    return '"' + x.replace(/"/g, '""') + '"';
+  };
   const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
   // Cards the export needs and does not have yet are built first, two at a
   // time, with a count on screen.
