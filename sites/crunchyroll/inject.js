@@ -86,6 +86,11 @@
   // Dialogue only: typesetting (signs placed with \pos/\move, vector drawings,
   // styles named for signs) is part of the picture, not the speech.
   const SIGN_STYLE = /sign|typeset|^ts\b|title|logo|caption box/i;
+  // "Subtitle", "MainSubtitle", "EN_Subtitles" hold the dialogue, and "Design"
+  // is not a sign: taken out before the test, or every line of such a file
+  // was dropped as a sign.
+  const isSignStyle = (style) => SIGN_STYLE.test(String(style || "").trim()
+    .replace(/sub[\s_-]?titles?/ig, " ").replace(/design/ig, " ").trim());
   function parseAss(text) {
     const lines = String(text).replace(/\r/g, "").split("\n");
     let inEvents = false;
@@ -114,7 +119,7 @@
       const get = (name) => { const k = f.indexOf(name); return k >= 0 ? (parts[k] || "") : ""; };
       const raw = get("text");
       if (/\\(pos|move|p[1-9])\b|\\p[1-9]/.test(raw)) continue;
-      if (SIGN_STYLE.test(get("style").trim())) continue;
+      if (isSignStyle(get("style"))) continue;
       const s = assTime(get("start")), e = assTime(get("end"));
       if (!isFinite(s) || !isFinite(e)) continue;
       const t = cleanLine(raw.replace(/\{[^}]*\}/g, "").replace(/\\[Nn]/g, "\n").replace(/\\h/g, " "));

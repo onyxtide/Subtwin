@@ -883,7 +883,7 @@ async function romanizeWords(words, lang) {
   const readings = {};
   const todo = [];
   for (const w of words) {
-    const word = String(w || "").slice(0, 40);
+    const word = String(w || "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
     if (!word) continue;
     const k = "rm|" + sl + "|" + word;
     if (wordCache.has(k)) { readings[word] = wordCache.get(k); continue; }
@@ -897,15 +897,25 @@ async function romanizeWords(words, lang) {
       return readings;
     }
   }
-  // One request for the whole line: words on their own lines come back as
-  // readings on their own lines.
-  const data = await gtxRaw(todo.join("\n"), sl, "en", ["t", "rm"]);
-  const lines = gtxSourceReading(data).split(/\n/).map((x) => x.trim());
-  if (lines.length === todo.length) {
-    todo.forEach((w, i) => { wordCacheSet("rm|" + sl + "|" + w, lines[i]); readings[w] = lines[i]; });
-  } else if (todo.length === 1) {
-    wordCacheSet("rm|" + sl + "|" + todo[0], lines.join(" ")); readings[todo[0]] = lines.join(" ");
+  // One request for the whole batch: words on their own lines come back as
+  // readings on their own lines. When Google merges or splits lines the
+  // batch is halved and asked again, down to single words, instead of
+  // dropping every word of it.
+  async function batch(list) {
+    const data = await gtxRaw(list.join("\n"), sl, "en", ["t", "rm"]);
+    const lines = gtxSourceReading(data).split(/\n/).map((x) => x.trim());
+    const put = (w, r) => {
+      // Google hands back the word itself when it has no reading: that is "none".
+      const v = r && r !== w ? r : "";
+      wordCacheSet("rm|" + sl + "|" + w, v); readings[w] = v;
+    };
+    if (lines.length === list.length) { list.forEach((w, i) => put(w, lines[i])); return; }
+    if (list.length === 1) { put(list[0], lines.join(" ")); return; }
+    const mid = Math.ceil(list.length / 2);
+    await batch(list.slice(0, mid));
+    await batch(list.slice(mid));
   }
+  await batch(Array.from(new Set(todo)));
   return readings;
 }
 async function wordInfo(word, lang, targetLang) {
@@ -968,9 +978,13 @@ function wiktEtymology(html, section) {
   return noDash(text);
 }
 // One Wiktionary page as HTML ("" when it cannot be had), cached.
+// Raw Wiktionary pages are big (often hundreds of KB): they get their own
+// small cache instead of the 3000-entry word cache, which only keeps what is
+// pulled out of them. A failed fetch is not remembered, so it is tried again.
+const wiktPages = new Map();
 async function wiktHtml(page) {
   const k = "wh|" + page;
-  if (wordCache.has(k)) return wordCache.get(k);
+  if (wiktPages.has(k)) return wiktPages.get(k);
   const url = "https://en.wiktionary.org/w/api.php?action=parse&prop=text&format=json&formatversion=2" +
     "&redirects=1&origin=*&page=" + encodeURIComponent(page);
   let html = "";
@@ -982,7 +996,10 @@ async function wiktHtml(page) {
       html = String((j && j.parse && j.parse.text) || "");
     }
   } catch (_e) { /* nothing then */ }
-  wordCacheSet(k, html);
+  if (html) {
+    wiktPages.set(k, html);
+    if (wiktPages.size > 8) wiktPages.delete(wiktPages.keys().next().value);
+  }
   return html;
 }
 async function wiktRoots(word, l) {
@@ -990,8 +1007,9 @@ async function wiktRoots(word, l) {
   if (!section) return "";
   const k = "wk|" + l + "|" + word;
   if (wordCache.has(k)) return wordCache.get(k);
-  const text = wiktEtymology(await wiktHtml(word), section);
-  wordCacheSet(k, text);
+  const html = await wiktHtml(word);
+  const text = wiktEtymology(html, section);
+  if (html) wordCacheSet(k, text);          // a failed fetch is asked again next time
   return text;
 }
 // The story of one Chinese character (also a kanji): its glyph origin. A
@@ -1013,7 +1031,7 @@ async function charOrigin(ch) {
   }
   if (!text) text = wiktEtymology(html, "Translingual");
   if (text.length > 260) text = text.slice(0, 260).replace(/\s+\S*$/, "") + "…";
-  wordCacheSet(k, text);
+  if (html) wordCacheSet(k, text);
   return text;
 }
 function cardCleanDef(d) {
