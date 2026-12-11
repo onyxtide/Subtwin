@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Subtwin Probe</string>
+    <string name="service_name">Subtwin Probe</string>
+    <string name="service_desc">Test build. Reads on-screen text only inside Netflix, Crunchyroll and YouTube to check whether subtitles can be read. Nothing leaves the phone unless you press Share.</string>
+</resources>
