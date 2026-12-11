@@ -284,7 +284,7 @@ function renderList() {
     // names the panel it opens, and the panel names it back (below). Provider
     // ids are the ASCII slugs in providers.js, so they make legal id values.
     btn.id = "ptab-" + p.id;
-    btn.setAttribute("aria-controls", "detail");
+    btn.setAttribute("aria-controls", listSec === "readaloud" ? "secReadaloud" : "detail");
     if (p.id === openId) openTabId = btn.id;
     btn.appendChild(ICONS.iconFor(p));
 
@@ -335,7 +335,11 @@ function renderList() {
   // is not something to write once at load: it has to be re-pointed here.
   // Drop it rather than let it go stale if nothing is open: an unnamed panel
   // is merely unhelpful, one named after a tab that is gone is a lie.
-  const panel = $("detail");
+  // On the read-aloud pane the tabs open #secReadaloud, so that is the panel
+  // that takes the name, and #detail (hidden there) gives it up.
+  const panel = $(listSec === "readaloud" ? "secReadaloud" : "detail");
+  const other = $(listSec === "readaloud" ? "detail" : "secReadaloud");
+  if (other) other.removeAttribute("aria-labelledby");
   if (panel) {
     if (openTabId) panel.setAttribute("aria-labelledby", openTabId);
     else panel.removeAttribute("aria-labelledby");
@@ -2196,9 +2200,9 @@ function paintTtsVoices(p) {
         sameLang = !sp || sp.matched !== false;
       } catch (_e) { /* keep quiet rather than warn on a broken read */ }
       const info = LANGS.get(voiceLang());
-      showTtsVoiceMsg(sameLang ? "" : tsub("ttsNoVoiceForLang",
-        [(info && info.native) || voiceLang()],
-        "这台电脑没有能读$1$的音色。下面列的是别的语言的音色，选中它，念出来就是那个语言的口音。"),
+      showTtsVoiceMsg(sameLang ? "" : tfill("ttsNoVoiceForLang",
+        "这台电脑没有能读$1的音色。下面列的是别的语言的音色，选中它，念出来就是那个语言的口音。",
+        [(info && info.native) || voiceLang()]),
         sameLang ? null : "warn");
     }
   }
@@ -2442,7 +2446,7 @@ function paintTtsUse() {
       }
     }
     use.classList.toggle("locked", !ready);
-    for (const id of ["ttsEnabled", "ttsVolume", "ttsDuckPct"]) {
+    for (const id of ["ttsEnabled", "ttsVolume", "ttsDuckPct", "ttsFollowSpeed", "ttsComplete"]) {
       const el = $(id);
       if (el) el.disabled = !ready;
     }
@@ -3587,8 +3591,8 @@ function wire() {
     // leaving it up puts two contradictory sentences on one screen.
     showModelMsg("", null);
     showMsg(moved
-      ? tsub("byoKeyClearedMoved", [providerLabel(moved)],
-          "已删除这台电脑上保存的 Key。原来用的是它，现在改用 $1$。")
+      ? tfill("byoKeyClearedMoved",
+          "已删除这台电脑上保存的 Key。原来用的是它，现在改用 $1。", [providerLabel(moved)])
       : t("byoKeyCleared", "已删除这台电脑上保存的 Key。"), null);
     // The button that was pressed leaves with the row it sat in, so focus has
     // to be put somewhere on purpose or it falls to the body and a keyboard
@@ -3888,7 +3892,18 @@ function hoverSave(patch) {
 }
 // Say one word with the word voice: the Thesaurus and the "Hear a word"
 // button both come here.
+// One word voice at a time: a second press stops the first, and its blob URL
+// is released whether it played to the end, failed or was cut off.
+let hoverAudio = null, hoverSaySeq = 0;
+function hoverSayStop() {
+  if (!hoverAudio) return;
+  try { hoverAudio.a.pause(); } catch (_e) { /* ignore */ }
+  URL.revokeObjectURL(hoverAudio.url);
+  hoverAudio = null;
+}
 function hoverSay(word, lang, onDone) {
+  const seq = ++hoverSaySeq;
+  hoverSayStop();
   const mode = hoverMode();
   const browserSay = () => { wtSayBrowser(word, lang); if (onDone) onDone(true); };
   if (hoverState.hoverSpeak === "off" || mode === "browser") { browserSay(); return; }
@@ -3898,12 +3913,17 @@ function hoverSay(word, lang, onDone) {
     chrome.runtime.sendMessage(ask, (resp) => {
       if (chrome.runtime.lastError || !resp || !resp.ok) { browserSay(); if (onDone) onDone(false, resp); return; }
       if (resp.local || !resp.b64) { wtSayBrowser(word, lang, resp.voice); if (onDone) onDone(true); return; }
+      if (seq !== hoverSaySeq) { if (onDone) onDone(true); return; }   // a newer word was asked for
       try {
         const bytes = Uint8Array.from(atob(resp.b64), (c) => c.charCodeAt(0));
         const url = URL.createObjectURL(new Blob([bytes], { type: resp.mime || "audio/mpeg" }));
         const a = new Audio(url);
-        a.onended = () => URL.revokeObjectURL(url);
-        a.play().catch(() => {});
+        hoverSayStop();
+        hoverAudio = { a, url };
+        const done = () => { if (hoverAudio && hoverAudio.a === a) hoverSayStop(); };
+        a.onended = done;
+        a.onerror = done;
+        a.play().catch(done);
         if (onDone) onDone(true);
       } catch (_e) { browserSay(); }
     });
@@ -4179,14 +4199,14 @@ function initKnownList() {
         li.appendChild(cb);
       }
       const hz = document.createElement("button");
-      hz.type = "button"; hz.className = "kw-hz"; hz.textContent = r.w;
+      hz.type = "button"; hz.className = "kw-hz"; hz.textContent = r.w; hz.dir = "auto";
       hz.title = t("wcOpen", "Show the word card");
       hz.setAttribute("aria-expanded", open.has(r.w) ? "true" : "false");
       if (r.l) hz.lang = r.l;
       hz.dir = "auto";
       hz.addEventListener("click", () => { if (open.has(r.w)) open.delete(r.w); else open.add(r.w); paint(); });
       const py = document.createElement("span"); py.className = "kw-py"; py.textContent = r.py;
-      const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr;
+      const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr; tr.dir = "auto";
       if (!langPick && r.l) {
         const chip = document.createElement("span"); chip.className = "kw-lang"; chip.textContent = wtLangName(r.l);
         tr.prepend(chip);
@@ -4222,6 +4242,7 @@ function initKnownList() {
       if (open.has(r.w)) {
         const box = document.createElement("div");
         box.className = "kw-card";
+        box.dir = "auto";
         const card = wcardFor(cards, r);
         if (card) box.innerHTML = wcardHtml(card, r, false) || "";
         if (card && !box.innerHTML) {
@@ -4325,6 +4346,8 @@ function initKnownList() {
     }
   });
   tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; selected.clear(); paint(); }));
+  wireTablistKeys(document.querySelector(".wt-tabs"), ".wt-tab");
+  tabs.forEach((b) => b.setAttribute("aria-controls", "knownList"));
   if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; selected.clear(); paint(); });
   if (filter) filter.addEventListener("input", paint);
   const doAdd = () => {
