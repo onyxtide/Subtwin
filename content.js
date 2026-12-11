@@ -176,7 +176,11 @@
     // page (importAlias): the stored id is unique to this reader and would
     // otherwise sit in the page's inline style for any script to read.
     const id = F.isFont(key) ? F.idOf(key) : "";
-    if (id && importAlias.has(id)) css = css.replace(F.quote(id), F.quote(importAlias.get(id)));
+    if (id && F.isImport(id)) {
+      // Until the face is in (or when it never comes: deleted, or synced from
+      // another computer), the stored id stays out of the page altogether.
+      return importAlias.has(id) ? css.replace(F.quote(id), F.quote(importAlias.get(id))) : F.css("system");
+    }
     return css;
   }
   const importAlias = new Map();
@@ -195,7 +199,14 @@
     if (!F.isImport(id) || importFontsAsked.has(id)) return;
     importFontsAsked.add(id);
     extCall(() => chrome.runtime.sendMessage({ type: "fontBytes", id }, (r) => {
-      if (chrome.runtime.lastError || !r || !r.ok || !r.b64) { importFontsAsked.delete(id); return; }
+      if (chrome.runtime.lastError || !r || !r.ok || !r.b64) {
+        // Ask again later only when it might work then (worker asleep, store
+        // busy). A font that is not on this computer stays missing: asking on
+        // every restyle would ship nothing, forever.
+        const final = r && (r.why === "missing" || r.why === "notImport" || r.why === "sender");
+        if (!final) importFontsAsked.delete(id);
+        return;
+      }
       try {
         // Handed to the browser as a data: URL: it decodes the base64 off
         // this thread, instead of a JS loop over up to 33 MB of text on the
@@ -207,8 +218,8 @@
           document.fonts.add(face);
           importAlias.set(id, alias);
           if (overlay) styleOverlay();
-        }).catch(() => importFontsAsked.delete(id));
-      } catch (_e) { importFontsAsked.delete(id); }
+        }).catch(() => { /* the same bytes would fail again: stay on the system stack */ });
+      } catch (_e) { /* likewise */ }
     }));
   }
 
