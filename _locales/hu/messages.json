@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "A Subtwin ingyenes és az is marad, reklám és fiók nélkül. Ha segít a tanulásban, egy kis adománnyal támogathatod a fejlesztést."
+  },
+  "provGroupFree": {
+    "message": "Ingyenes és helyi"
+  },
+  "provGroupGlobal": {
+    "message": "Nemzetközi szolgáltatók"
+  },
+  "provGroupChina": {
+    "message": "Kínai piac"
+  },
+  "chipFree": {
+    "message": "Ingyenes"
+  },
+  "chipFreeTier": {
+    "message": "Ingyenes keret"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (helyi)"
   }
 }

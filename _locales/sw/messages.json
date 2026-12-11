@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin ni bure na itabaki bure, bila matangazo wala akaunti. Ikikusaidia kujifunza, unaweza kusaidia uendelezaji wake kwa mchango mdogo."
+  },
+  "provGroupFree": {
+    "message": "Bure na za ndani"
+  },
+  "provGroupGlobal": {
+    "message": "Watoa huduma wa kimataifa"
+  },
+  "provGroupChina": {
+    "message": "Soko la China"
+  },
+  "chipFree": {
+    "message": "Bure"
+  },
+  "chipFreeTier": {
+    "message": "Kiwango cha bure"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (ya ndani)"
   }
 }

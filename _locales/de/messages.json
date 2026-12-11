@@ -1331,5 +1331,23 @@
   },
   "supportBody": {
     "message": "Subtwin ist kostenlos und bleibt es, ohne Werbung und ohne Konto. Wenn es dir beim Lernen hilft, kannst du die Entwicklung mit einer kleinen Spende unterstützen."
+  },
+  "provGroupFree": {
+    "message": "Kostenlos und lokal"
+  },
+  "provGroupGlobal": {
+    "message": "Internationale Anbieter"
+  },
+  "provGroupChina": {
+    "message": "Chinesischer Markt"
+  },
+  "chipFree": {
+    "message": "Kostenlos"
+  },
+  "chipFreeTier": {
+    "message": "Gratis-Kontingent"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (lokal)"
   }
 }

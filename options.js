@@ -237,6 +237,12 @@ function listMode() {
   };
 }
 
+const TIER_LABEL = {
+  free: ["provGroupFree", "Free and local"],
+  global: ["provGroupGlobal", "Global providers"],
+  china: ["provGroupChina", "China market"]
+};
+
 function renderList() {
   const ul = $("plist");
   ul.textContent = "";
@@ -244,7 +250,17 @@ function renderList() {
   const mode = listMode();
   const openNow = mode.open();
   const openId = openNow ? openNow.id : "";
+  let lastTier = "";
   for (const p of mode.items) {
+    // Group headings: free and local first, then global, then China market.
+    if (p.tier && p.tier !== lastTier) {
+      lastTier = p.tier;
+      const h = document.createElement("li");
+      h.className = "pgroup";
+      h.setAttribute("role", "presentation");
+      h.textContent = t(TIER_LABEL[p.tier][0], TIER_LABEL[p.tier][1]);
+      ul.appendChild(h);
+    }
     const li = document.createElement("li");
     // The <ul> is the tablist; a tablist owns tabs. Leaving the wrappers as
     // listitems puts a role that is not "tab" between the two, so the tabs
@@ -269,6 +285,17 @@ function renderList() {
     name.className = "pitem-name";
     name.textContent = mode.label(p);
     btn.appendChild(name);
+
+    // What it costs to start: nothing (local, your own server, the browser's
+    // voices) or a free tier on a cloud key.
+    const cost = p.tier === "free" || p.keyless ? ["chipFree", "Free"]
+      : p.freeTier ? ["chipFreeTier", "Free tier"] : null;
+    if (cost && !(p.id === mode.inUse() && mode.usable(p))) {
+      const chip = document.createElement("span");
+      chip.className = "pitem-chip";
+      chip.textContent = t(cost[0], cost[1]);
+      btn.appendChild(chip);
+    }
 
     // Which one the extension is actually translating with: the thing the
     // highlight used to imply and no longer does.
@@ -3587,7 +3614,8 @@ chrome.storage.sync.get(
     // page on first open would be worse. Either way nothing is switched.
     editing = state.byoProvider;
     if (!current()) {
-      const first = providerList()[0];
+      // Gemini: a free tier and nothing to install, the gentlest first page.
+      const first = P.get("gemini") || providerList()[0];
       if (first) editing = first.id;
     }
     chrome.storage.local.get({ byoKeys: {}, byoOk: {}, [CATALOG_STORE]: {} }, (loc) => {

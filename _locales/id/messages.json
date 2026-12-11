@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin gratis dan akan tetap gratis, tanpa iklan dan tanpa akun. Jika membantu Anda belajar, Anda bisa mendukung pengembangannya dengan donasi kecil."
+  },
+  "provGroupFree": {
+    "message": "Gratis dan lokal"
+  },
+  "provGroupGlobal": {
+    "message": "Penyedia global"
+  },
+  "provGroupChina": {
+    "message": "Pasar Tiongkok"
+  },
+  "chipFree": {
+    "message": "Gratis"
+  },
+  "chipFreeTier": {
+    "message": "Kuota gratis"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (lokal)"
   }
 }

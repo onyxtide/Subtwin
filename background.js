@@ -1713,7 +1713,8 @@ function wavFromPcm(pcm, sampleRate) {
 // What the bytes coming out of ttsSynthesize actually are. Everything is mp3
 // except Qwen, which arrives as PCM and leaves here wrapped as a WAV.
 function ttsMime(provider) {
-  return provider && provider.kind === "qwen-tts" ? "audio/wav" : "audio/mpeg";
+  return provider && (provider.kind === "qwen-tts" || provider.kind === "gemini-tts")
+    ? "audio/wav" : "audio/mpeg";
 }
 
 function bytesFromB64(b64) {
@@ -2003,6 +2004,25 @@ async function ttsSynthesize(text, t, targetLang) {
         body: JSON.stringify({ text: text, model_id: t.model || "eleven_multilingual_v2" })
       }
     };
+  } else if (kind === "gemini-tts") {
+    // generateContent with an AUDIO modality. The model detects the language
+    // from the text, so one voice reads every language. "Say:" keeps it from
+    // answering the line instead of reading it.
+    const model = /^[A-Za-z0-9.\-]+$/.test(t.model || "") ? t.model : t.provider.defaultModel;
+    req = {
+      url: t.provider.baseUrl + "/models/" + model + ":generateContent",
+      init: {
+        method: "POST",
+        headers: { "x-goog-api-key": t.key, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: "Say: " + text }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: t.voice } } }
+          }
+        })
+      }
+    };
   } else if (kind === "qwen-tts") {
     if (!QWEN_TTS_LANGS.has(targetLang || "")) {
       throw tag(new Error("qwen-tts has no " + (targetLang || "?")),
@@ -2087,6 +2107,16 @@ async function ttsSynthesize(text, t, targetLang) {
   }
   if (kind === "qwen-tts") {
     return b64FromBuf(wavFromPcm(await qwenPcmFromSse(res), 24000).buffer);
+  }
+  if (kind === "gemini-tts") {
+    let data;
+    try { data = await res.json(); } catch (_e) { data = null; }
+    const parts = (((data && data.candidates) || [])[0] || {}).content;
+    const inline = ((parts && parts.parts) || []).map((x) => x && x.inlineData).find((x) => x && x.data);
+    if (!inline) throw tag(new Error("gemini tts empty audio"), { code: "noAudio" });
+    // audio/L16;codec=pcm;rate=24000: raw 16-bit mono PCM.
+    const rate = Number((/rate=(\d+)/.exec(inline.mimeType || "") || [])[1]) || 24000;
+    return b64FromBuf(wavFromPcm(bytesFromB64(inline.data), rate).buffer);
   }
   const buf = await res.arrayBuffer();
   if (!buf || buf.byteLength === 0) {

@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Libre ang Subtwin at mananatiling libre, walang ads at walang account. Kung nakakatulong ito sa pag-aaral mo, puwede mong suportahan ang pag-develop nito sa maliit na donasyon."
+  },
+  "provGroupFree": {
+    "message": "Libre at lokal"
+  },
+  "provGroupGlobal": {
+    "message": "Mga global na provider"
+  },
+  "provGroupChina": {
+    "message": "Merkado ng China"
+  },
+  "chipFree": {
+    "message": "Libre"
+  },
+  "chipFreeTier": {
+    "message": "Libreng tier"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (lokal)"
   }
 }

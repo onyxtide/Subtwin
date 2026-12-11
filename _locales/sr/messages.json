@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin је бесплатан и такав ће остати, без реклама и без налога. Ако ти помаже у учењу, развој можеш да подржиш малом донацијом."
+  },
+  "provGroupFree": {
+    "message": "Бесплатно и локално"
+  },
+  "provGroupGlobal": {
+    "message": "Глобални пружаоци"
+  },
+  "provGroupChina": {
+    "message": "Кинеско тржиште"
+  },
+  "chipFree": {
+    "message": "Бесплатно"
+  },
+  "chipFreeTier": {
+    "message": "Бесплатна квота"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (локално)"
   }
 }

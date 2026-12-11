@@ -1331,5 +1331,23 @@
   },
   "supportBody": {
     "message": "Subtwin ใช้ฟรีและจะฟรีตลอดไป ไม่มีโฆษณาและไม่ต้องมีบัญชี ถ้ามันช่วยให้คุณเรียนได้ดีขึ้น สนับสนุนการพัฒนาได้ด้วยการบริจาคเล็กน้อย"
+  },
+  "provGroupFree": {
+    "message": "ฟรีและในเครื่อง"
+  },
+  "provGroupGlobal": {
+    "message": "ผู้ให้บริการระดับโลก"
+  },
+  "provGroupChina": {
+    "message": "ตลาดจีน"
+  },
+  "chipFree": {
+    "message": "ฟรี"
+  },
+  "chipFreeTier": {
+    "message": "มีโควตาฟรี"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (ในเครื่อง)"
   }
 }

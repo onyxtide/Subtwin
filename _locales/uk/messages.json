@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin безкоштовний і таким залишиться, без реклами й без облікового запису. Якщо він допомагає вам вчитися, підтримайте розробку невеликим внеском."
+  },
+  "provGroupFree": {
+    "message": "Безкоштовно й локально"
+  },
+  "provGroupGlobal": {
+    "message": "Світові провайдери"
+  },
+  "provGroupChina": {
+    "message": "Китайський ринок"
+  },
+  "chipFree": {
+    "message": "Безкоштовно"
+  },
+  "chipFreeTier": {
+    "message": "Є безкоштовний ліміт"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (локально)"
   }
 }
