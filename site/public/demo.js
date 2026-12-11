@@ -87,3 +87,15 @@
   }
   render("zh");
 })();
+
+// Copy buttons next to the email addresses (mailto does not open for everyone).
+(function () {
+  var btns = document.querySelectorAll(".copy[data-copy]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function (e) {
+      var b = e.currentTarget, text = b.getAttribute("data-copy");
+      var done = function () { b.textContent = "Copied"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    });
+  }
+})();
