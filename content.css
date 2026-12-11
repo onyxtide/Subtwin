@@ -527,7 +527,6 @@ button.ytds-toggle:focus-visible {
 .ytds-wc-parts { font-size: 12px; opacity: .85; padding-left: 2px; }
 .ytds-wc-pz { font-size: 15px; color: #f2766b; }
 .ytds-wc-ety { font-size: 12px; font-style: italic; opacity: .7; padding-left: 2px; }
-.ytds-wc-hint { font-size: 11px; opacity: .55; margin-top: 6px; text-align: center; }
 
 /* ---- floating player button (Netflix, Crunchyroll) ----------------------- */
 /* The YouTube button borrows .ytp-button from YouTube's own bar; these sites

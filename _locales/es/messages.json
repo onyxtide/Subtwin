@@ -1142,7 +1142,7 @@
     "message": "Desactivado"
   },
   "pinyinKnownHint": {
-    "message": "Pasa el cursor sobre una palabra del idioma que aprendes para ver su pronunciación y su significado en tu idioma (pinyin para el chino, romaji para el japonés, letras latinas para árabe, hebreo, ruso, hindi y los demás). Haz clic para marcarla como conocida: su lectura desaparece. Otro clic lo deshace."
+    "message": "Pasa el cursor sobre una palabra del idioma que aprendes para ver su pronunciación y su significado en tu idioma (pinyin para el chino, romaji para el japonés, letras latinas para árabe, hebreo, ruso, hindi y los demás). Pulsa «Conocida» en la ficha cuando ya la sepas: su lectura desaparece. Púlsalo otra vez para deshacer."
   },
   "pinyinKnownClear": {
     "message": "Olvidar palabras conocidas"
@@ -1409,15 +1409,6 @@
   "knownDelete": {
     "message": "Quitar"
   },
-  "knownEmpty": {
-    "message": "Aún no hay palabras. Haz clic en una palabra de un subtítulo chino o añádelas arriba."
-  },
-  "wordCardKnown": {
-    "message": "Conocida. Clic para desmarcar"
-  },
-  "wordCardMark": {
-    "message": "Clic para marcarla como conocida"
-  },
   "wordCardMW": {
     "message": "clasificador",
     "description": "Word card: label before a Chinese measure word (classifier)."
@@ -1599,13 +1590,13 @@
     "message": "Anki: Archivo, Importar, elige el .txt. Anverso: la palabra. Reverso: la ficha entera (lectura, significado, caracteres y sus partes, raíces, un ejemplo)."
   },
   "wtKnownHint": {
-    "message": "Palabras en las que hiciste clic en los subtítulos (o marcaste en la ficha). Su lectura ya no aparece encima."
+    "message": "Palabras que marcaste como «Conocida» en la ficha. Su lectura ya no aparece encima."
   },
   "wtStudyHint": {
     "message": "Palabras que marcaste con la estrella en la ficha. Aparecen subrayadas en los subtítulos hasta que las marques como conocidas."
   },
   "wtEmptyKnown": {
-    "message": "Aún no hay palabras conocidas. Haz clic en una palabra de los subtítulos o añade algunas arriba."
+    "message": "Aún no hay palabras conocidas. Pasa el cursor sobre una palabra de los subtítulos y pulsa «Conocida», o añade algunas arriba."
   },
   "wtEmptyStudy": {
     "message": "Nada por estudiar aún. Pasa el ratón por una palabra y pulsa la estrella de su ficha."

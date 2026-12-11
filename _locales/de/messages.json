@@ -1354,7 +1354,7 @@
     "message": "Aussprache über den Wörtern"
   },
   "pinyinKnownHint": {
-    "message": "Fahre über ein Wort der Sprache, die du lernst, um Aussprache und Bedeutung in deiner Sprache zu sehen (Pinyin für Chinesisch, Romaji für Japanisch, lateinische Buchstaben für Arabisch, Hebräisch, Russisch, Hindi und die übrigen). Klick markiert es als bekannt: seine Lesung verschwindet. Noch ein Klick macht es rückgängig."
+    "message": "Fahre über ein Wort der Sprache, die du lernst, um Aussprache und Bedeutung in deiner Sprache zu sehen (Pinyin für Chinesisch, Romaji für Japanisch, lateinische Buchstaben für Arabisch, Hebräisch, Russisch, Hindi und die übrigen). Drücke auf der Karte „Bekannt“, wenn du das Wort kennst: seine Lesung verschwindet. Noch einmal drücken macht es rückgängig."
   },
   "hoverSpeakLabel": {
     "message": "Wörter beim Überfahren sprechen"
@@ -1420,13 +1420,13 @@
     "message": "Anki: Datei, Importieren, die .txt-Datei wählen. Vorderseite: das Wort. Rückseite: die ganze Wortkarte (Lesung, Bedeutung, Zeichen und ihre Teile, Wurzeln, ein Beispiel)."
   },
   "wtKnownHint": {
-    "message": "Wörter, die du in den Untertiteln angeklickt (oder auf der Wortkarte markiert) hast. Ihre Aussprache wird nicht mehr darüber gezeigt."
+    "message": "Wörter, die du auf der Wortkarte als „Bekannt“ markiert hast. Ihre Aussprache wird nicht mehr darüber gezeigt."
   },
   "wtStudyHint": {
     "message": "Wörter, die du auf der Wortkarte mit einem Stern markiert hast. Sie sind in den Untertiteln unterstrichen, bis du sie als bekannt markierst."
   },
   "wtEmptyKnown": {
-    "message": "Noch keine bekannten Wörter. Klicke ein Wort in den Untertiteln an oder füge oben welche hinzu."
+    "message": "Noch keine bekannten Wörter. Fahre über ein Wort in den Untertiteln und drücke „Bekannt“ oder füge oben welche hinzu."
   },
   "wtEmptyStudy": {
     "message": "Noch nichts zum Lernen. Zeige auf ein Wort in den Untertiteln und drücke den Stern auf seiner Karte."

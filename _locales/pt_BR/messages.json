@@ -1354,7 +1354,7 @@
     "message": "Pronúncia sobre as palavras"
   },
   "pinyinKnownHint": {
-    "message": "Passe o cursor sobre uma palavra do idioma que você aprende para ver a pronúncia e o significado no seu idioma (pinyin para chinês, romaji para japonês, letras latinas para árabe, hebraico, russo, hindi e os demais). Clique para marcar como conhecida: a leitura some. Clique de novo para desfazer."
+    "message": "Passe o cursor sobre uma palavra do idioma que você aprende para ver a pronúncia e o significado no seu idioma (pinyin para chinês, romaji para japonês, letras latinas para árabe, hebraico, russo, hindi e os demais). Toque em \"Conhecida\" no cartão quando já souber: a leitura some. Toque de novo para desfazer."
   },
   "hoverSpeakLabel": {
     "message": "Falar a palavra ao passar o mouse"
@@ -1420,13 +1420,13 @@
     "message": "Anki: Arquivo, Importar, escolha o .txt. Frente: a palavra. Verso: o cartão inteiro (leitura, significado, caracteres e suas partes, raízes, um exemplo)."
   },
   "wtKnownHint": {
-    "message": "Palavras em que você clicou nas legendas (ou marcou no cartão). A leitura não aparece mais acima delas."
+    "message": "Palavras que você marcou como \"Conhecida\" no cartão. A leitura não aparece mais acima delas."
   },
   "wtStudyHint": {
     "message": "Palavras marcadas com estrela no cartão. Ficam sublinhadas nas legendas até você marcá-las como conhecidas."
   },
   "wtEmptyKnown": {
-    "message": "Ainda não há palavras conhecidas. Clique numa palavra das legendas ou adicione acima."
+    "message": "Ainda não há palavras conhecidas. Passe o cursor sobre uma palavra das legendas e toque em \"Conhecida\", ou adicione acima."
   },
   "wtEmptyStudy": {
     "message": "Nada para estudar ainda. Passe o mouse numa palavra e toque na estrela do cartão."

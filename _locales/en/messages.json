@@ -1190,7 +1190,7 @@
     "message": "Off"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
   },
   "pinyinKnownClear": {
     "message": "Forget known words"
@@ -1413,15 +1413,6 @@
   "knownDelete": {
     "message": "Remove"
   },
-  "knownEmpty": {
-    "message": "No words yet. Click a word in a Chinese subtitle, or add some above."
-  },
-  "wordCardKnown": {
-    "message": "Known. Click to unmark"
-  },
-  "wordCardMark": {
-    "message": "Click to mark as known"
-  },
   "wordCardMW": {
     "message": "measure word",
     "description": "Word card: label before a Chinese measure word (classifier)."
@@ -1633,7 +1624,7 @@
     "description": "How to import the Anki file"
   },
   "wtKnownHint": {
-    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.",
+    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them.",
     "description": "Explains the Known list"
   },
   "wtStudyHint": {
@@ -1641,7 +1632,7 @@
     "description": "Explains the To study list"
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Click a word in the subtitles, or add some above.",
+    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above.",
     "description": "Empty Known list"
   },
   "wtEmptyStudy": {
