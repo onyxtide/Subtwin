@@ -1,6 +1,6 @@
 # Privacy Policy: Subtwin
 
-**Effective date:** 8 December 2026
+**Effective date:** 11 December 2026
 **Extension:** Subtwin (Chrome / Chromium browser extension)
 **Developer:** onyxtide · Source code: https://github.com/onyxtide/Subtwin
 
@@ -90,9 +90,11 @@ The use of information received through this extension adheres to the [Chrome We
 
 ---
 
-## Website
+## Website and email
 
-Subtwin has no website yet, and the extension opens no web pages of its own after an update. If a website is added later, this section will say what it collects.
+Subtwin's website is https://subtwin.stream. It is a static page with no cookies, no analytics, no tracking scripts and no forms. It is served by Cloudflare, which, like any web host, handles the technical connection data (such as your IP address) needed to deliver the page, under Cloudflare's own privacy policy: https://www.cloudflare.com/privacypolicy/. The extension opens no web pages of its own after an update.
+
+If you write to an address at `subtwin.stream` (for example bugs@, ideas@ or hello@), your message is forwarded by Cloudflare Email Routing to the developer's personal inbox. Your email address and what you write are used only to read and answer your message and to fix or improve Subtwin. They are not added to any mailing list, not shared with anyone else, and you can ask for the conversation to be deleted at any time.
 
 ## Children's privacy
 
@@ -104,7 +106,7 @@ If this policy changes, the updated version will be posted at this URL with a re
 
 ## Contact
 
-Questions or concerns: please open an issue at https://github.com/onyxtide/Subtwin/issues
+Questions or concerns: write to hello@subtwin.stream.
 
 ---
 
