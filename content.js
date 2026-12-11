@@ -2039,12 +2039,18 @@
   // card needs, so sweeping across a line stays silent. A line Spoken
   // Captions is saying right now is never cut off for a word.
   let wordSpeakTimer = 0, wordAudio = null, wordAudioUrl = "";
+  // Each hover asks once; a reply that comes back after a newer hover (or
+  // after the card closed) is dropped. wordUtter is the browser utterance a
+  // hover started, so a second hover may cut its own word but never a line
+  // Spoken Captions is saying.
+  let wordSpeakSeq = 0, wordUtter = null;
   const WORD_SPEAK_DWELL_MS = 280;
   function wordLangOf(w) {
     if (w.dataset.l) return w.dataset.l;
     return settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN";
   }
   function stopWordAudio() {
+    wordSpeakSeq++;
     if (wordAudio) { try { wordAudio.pause(); } catch (_e) { /* ignore */ } wordAudio = null; }
     if (wordAudioUrl) { URL.revokeObjectURL(wordAudioUrl); wordAudioUrl = ""; }
   }
@@ -2052,11 +2058,13 @@
     const synth = window.speechSynthesis;
     if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
     // Spoken Captions on the browser's voices: its line has the speaker.
-    if (settings.ttsEnabled && synth.speaking) return;
+    if (settings.ttsEnabled && (synth.speaking || synth.pending) && !wordUtter) return;
     try {
       synth.cancel();
       synth.resume();               // a paused engine stays paused after cancel()
       const u = new SpeechSynthesisUtterance(word);
+      wordUtter = u;
+      u.onend = u.onerror = () => { if (wordUtter === u) wordUtter = null; };
       u.lang = lang;
       const v = pickLocalVoice(synth, voiceName || "", lang);
       if (v) u.voice = v;
@@ -2067,6 +2075,9 @@
   }
   function speakWord(word, lang) {
     stopWordAudio();
+    // A cloud line on air has the speaker, same rule as the browser voices.
+    if (settings.ttsEnabled && ttsAudio && !ttsAudio.paused && !ttsAudio.ended) return;
+    const seq = wordSpeakSeq;
     // "voice": the Spoken Captions voice; "own": the word voice chosen on the
     // Word Hovering page. The worker knows which; both arrive as a word.
     if (settings.hoverSpeak !== "voice" && settings.hoverSpeak !== "own") {
@@ -2074,6 +2085,7 @@
     }
     const sent = extCall(() => chrome.runtime.sendMessage(
       { type: "ttsSpeak", text: word, targetLang: lang, urgent: true, word: {} }, (resp) => {
+        if (seq !== wordSpeakSeq || orphaned) { void chrome.runtime.lastError; return; }
         if (chrome.runtime.lastError || !resp || !resp.ok) { speakWordBrowser(word, lang); return; }
         if (resp.local || !resp.b64) { speakWordBrowser(word, lang, resp.voice); return; }
         try {
@@ -3894,7 +3906,9 @@
       const v = getVideo();
       const nx = ttsWindowEnd(idx);
       if (v && !v.paused && !isAdShowing() && nx && nx.start != null) {
-        const gap = nx.start - v.currentTime * 1000;
+        // The gap is on the video's clock; the hold is a wall-clock timer.
+        // At 0.75x a 1s gap lasts 1.33s, and the hold let go before the line.
+        const gap = (nx.start - v.currentTime * 1000) / (v.playbackRate || 1);
         if (gap > -500 && gap < TTS_DUCK_HOLD_MS) {
           clearTimeout(ttsHoldTimer);
           ttsHoldTimer = setTimeout(() => { ttsHoldTimer = 0; ttsDuck(false); },
@@ -4002,7 +4016,9 @@
       if (!o || TTS_STAGE_NOTE.test(o) || o.charAt(0) === "♪") return null;
       // Third language: the line in the reader's own language is a translation
       // of this one; speak it when it is ready, never the source in its voice.
-      if (thirdLangMode()) return nativeCache.get(nativeKey(cue.text)) || null;
+      // Not translated yet is "" (a skip, counted), not null: null means
+      // "nothing to say, ever", and the line was vanishing from the counts.
+      if (thirdLangMode()) return nativeCache.get(nativeKey(cue.text)) || "";
       return o;
     }
     if (cueSameLang) return null;
@@ -4530,7 +4546,12 @@
     // offline: the join with the arm row used to be by-hand (planned-vs-
     // actual, four-way review C1).
     let armWantedMs = 0, armWaitedMs = 0;
+    let takeoverTimer = 0;
     const takeover = () => {
+      takeoverTimer = 0;
+      // Released while it waited (stopped, swept, or its bytes turned out
+      // dead): the blob URL is gone, so there is nothing left to put on air.
+      if (!owned) return;
       if (myEpoch !== ttsEpoch || !ttsClaimStillCurrent(idx)) {
         release();                 // superseded while waiting: never played
         return;
@@ -4612,7 +4633,9 @@
       audio.addEventListener("playing", () => {
         if (myEpoch === ttsEpoch) { ttsSpoken++; ttsFailRun = 0; }
       }, { once: true });
-      audio.play().catch(() => { if (myEpoch === ttsEpoch) ttsDuck(false); });
+      // Only the line still on air may lift the duck: a refused play() that
+      // settles after the next line took over would un-duck under it.
+      audio.play().catch(() => { if (myEpoch === ttsEpoch && ttsAudio === audio) ttsDuck(false); });
     };
     const arm = () => {
       // Let the sounding line finish, and charge the wait to the drift budget.
@@ -4653,7 +4676,7 @@
         late: Math.round(lateNow), wait: Math.round(wait),
         g: wait >= prevLeft && prevLeft > 0 });
       // Under a frame's worth of budget is not a wait, it is a stutter.
-      if (wait > 30) setTimeout(takeover, wait + 30);
+      if (wait > 30) takeoverTimer = setTimeout(takeover, wait + 30);
       else takeover();
     };
     // Audio that cannot be decoded. Two shapes, both silent until now:
@@ -4666,6 +4689,7 @@
     let metaTimer = 0;
     const onDead = () => {
       clearTimeout(metaTimer);
+      clearTimeout(takeoverTimer); takeoverTimer = 0;
       release();
       if (myEpoch !== ttsEpoch) return;
       if (ttsAudio === audio) ttsDuck(false);
