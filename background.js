@@ -290,6 +290,7 @@ async function resolveByo(opts) {
   if ((!opts || opts.needModel !== false) && p.kind === "llm" && !model) {
     throw tag(new Error("no model"), { noKey: true, code: "noModel" });
   }
+  noteSecret(key);
   return { provider: p, endpoint, origin, model, key };
 }
 
@@ -1076,7 +1077,7 @@ function cardSenses(entries, maxReadings, maxDefs) {
   }
   return out;
 }
-const CARD_HAN = /[㐀-鿿豈-﫿]/;
+const CARD_HAN = /[\u3007\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{3134f}]/u;   // with Extension B-G
 function cardScripts(word) {
   const kind = (ch) => /[぀-ゟ]/.test(ch) ? "h" : /[゠-ヿㇰ-ㇿ]/.test(ch) ? "k"
     : CARD_HAN.test(ch) ? "j" : "";
@@ -2102,9 +2103,29 @@ async function deeplTranslate(texts, targetLang, target, context) {
 // carries a key. The translation side had the same exposure and no such rule.
 // Shapes only: nothing here decides whether a string IS a key, it decides that
 // a string shaped like one does not get repeated.
+// Keys this worker has used lately: an error body that echoes the key back
+// (some do, in full or with a prefix no pattern below knows) is cleaned of
+// the exact string, whatever its shape.
+const liveSecrets = new Set();
+function noteSecret(key) {
+  key = String(key || "");
+  if (key.length < 8) return;
+  liveSecrets.delete(key);
+  liveSecrets.add(key);
+  while (liveSecrets.size > 12) liveSecrets.delete(liveSecrets.values().next().value);
+}
 function redactSecrets(text) {
-  return String(text || "")
+  let out = String(text || "");
+  for (const k of liveSecrets) out = out.split(k).join("REDACTED");
+  return out
     .replace(/\b(sk|xi|AIza)[-_A-Za-z0-9]{12,}/g, "$1-REDACTED")
+    // Groq gsk_, xAI xai-, Hugging Face hf_, Replicate r8_, Fish/others: a
+    // known prefix and a long tail.
+    .replace(/\b(gsk_|xai-|hf_|r8_|pplx-|nvapi-)[-_A-Za-z0-9]{12,}/g, "$1REDACTED")
+    // DeepL (a UUID, ":fx" on the free plan) and other UUID-shaped keys.
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:fx)?\b/gi, "REDACTED")
+    // Azure subscription keys: 32 hex characters (or longer base62 ones).
+    .replace(/\b[0-9a-f]{32}\b/gi, "REDACTED")
     .replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi, "$1 REDACTED")
     .replace(/\b(api[-_]?key|authorization|x-goog-api-key|xi-api-key|ocp-apim-subscription-key)\b\s*[:=]\s*"?[A-Za-z0-9._~+/=-]{8,}"?/gi,
       "$1: REDACTED");
@@ -2316,6 +2337,7 @@ async function resolveTts(lang, askedProvider, askedVoice) {
       throw tag(new Error("no azure region"), { noKey: true, code: "noRegion" });
     }
   }
+  noteSecret(key);
   return { hostSuffix: hostSuffix, provider: p, key, voice, baseUrl,
     model: ((cfg.ttsModelBy || {})[p.id] || p.defaultModel || ""), region };
 }
@@ -3508,7 +3530,21 @@ async function uiTableFor() {
   return table;
 }
 
+// Settings-page probes: they test keys, list models and voices, and can spend
+// the reader's account. Only the extension's own pages (popup, settings) ask
+// for them; a tab, even one of our content scripts, never does.
+const PAGE_ONLY = new Set(["guessTargetLang", "byoTest", "byoModels", "ttsTest",
+  "ttsModels", "ttsVoices", "catalogTag"]);
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg && PAGE_ONLY.has(msg.type) && sender && sender.tab) {
+    sendResponse({ ok: false, code: "refused" });
+    return false;
+  }
+  // A word voice named in the message (provider + voice) is a settings-page
+  // preview too; from a tab only the stored choice applies.
+  if (msg && msg.type === "ttsSpeak" && sender && sender.tab && msg.word && typeof msg.word === "object") {
+    msg.word = {};
+  }
   if (msg && msg.type === "uiTable") {
     uiTableFor().then((t) => sendResponse(t || null)).catch(() => sendResponse(null));
     return true;                                            // async reply

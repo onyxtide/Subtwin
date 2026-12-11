@@ -367,7 +367,7 @@
       window.postMessage(Object.assign(
         { source: "ytds-inject", type, videoId: currentVideoId, nonce: reqNonce },
         extra || {}
-      ), "*");
+      ), location.origin);
     } catch (_e) { /* never throw */ }
   }
 
@@ -1211,7 +1211,7 @@
 
   window.addEventListener("message", (evt) => {
     try {
-      if (evt.source !== window) return;
+      if (evt.source !== window || evt.origin !== location.origin) return;
       const d = evt.data;
       if (!d || d.source !== "ytds-content") return;
 
