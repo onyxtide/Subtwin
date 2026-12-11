@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="ui-font.css" />
   <link rel="stylesheet" href="popup.css" />
   <!-- 可选皮肤。样式表跟在自家样式表后面（它要压得过），脚本在**所有脚本之前**跑：
        它同步读一次上次选的皮肤、把 <html> 上的属性定下来。少了这一下，每次打开
@@ -92,6 +93,7 @@
         <select id="hoverSpeak">
           <option value="browser" data-i18n="hoverSpeakBrowser">Browser voice (free)</option>
           <option value="voice" data-i18n="hoverSpeakVoice">Spoken Captions voice</option>
+          <option value="own" data-i18n="hoverSpeakOwn">A voice just for words</option>
           <option value="off" data-i18n="hoverSpeakOff">Off</option>
         </select>
       </div>

@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extName__",
   "short_name": "Subtwin",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "__MSG_extDesc__",
   "minimum_chrome_version": "111",
   "permissions": [
@@ -36,6 +36,10 @@
     "https://texttospeech.googleapis.com/*",
     "https://*.tts.speech.microsoft.com/*",
     "https://api.elevenlabs.io/*",
+    "https://api.speechify.ai/*",
+    "https://api.fish.audio/*",
+    "https://tts-rt.soniox.com/*",
+    "https://api.soniox.com/*",
     "http://localhost/*",
     "http://127.0.0.1/*",
     "https://*.tts.speech.azure.cn/*"

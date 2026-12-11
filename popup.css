@@ -32,7 +32,7 @@ body {
   background: var(--bg);
   color: var(--txt);
   line-break: strict;          /* CJK kinsoku: no line-initial ー / small kana */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+  font-family: "Subtwin UI", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
                "Microsoft YaHei", sans-serif;
   line-height: 1.4;
 }
@@ -768,3 +768,17 @@ select, .seg, .tabs, .tip, .byo { background: var(--surface); }
 .reset { background: transparent; }
 .ficon:hover { background: transparent; border-color: transparent; color: var(--accent); }
 .ft { margin-top: 0; }
+
+/* 1.5 readability: a bundled UI face (Inter, OFL) and fewer tiny labels. */
+.card-title { font-size: 12px; }
+.hd-sub { font-size: 13px; }
+.row > label, .stack > label { font-size: 14px; }
+select { font-size: 15px; }
+.ficon span { font-size: 12.5px; }
+.ft-chk { font-size: 13.5px; }
+.disclaimer { font-size: 12.5px; }
+.engine-hint, .engine-msg, .tts-off, .pos-hint { font-size: 13.5px; }
+.byo-msg, .ver { font-size: 13px; }
+/* Chrome injects body { font-size: 75% } into every extension page, so any
+   text without its own size came out at about 11px. Pin the base here. */
+body { font-size: 14px; }

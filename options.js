@@ -58,6 +58,8 @@ let state = { byoProvider: "", byoModel: "", byoBaseUrl: "", targetLang: "zh-CN"
 // The language read-aloud speaks, which is what the voice pickers list voices
 // for: the learning language by default, the reader's own (targetLang) when
 // "Read aloud" says so or no learning language is set.
+// Word Hovering says words of the language being learned.
+function speakLang() { return state.learnLang || state.targetLang || "en"; }
 function voiceLang() {
   return (state.ttsRead !== "native" && state.learnLang) ? state.learnLang : state.targetLang;
 }
@@ -291,8 +293,12 @@ function renderList() {
 
     // What it costs to start: nothing (local, your own server, the browser's
     // voices) or a free tier on a cloud key.
-    const cost = p.tier === "free" || p.keyless ? ["chipFree", "Free"]
-      : p.freeTier ? ["chipFreeTier", "Free tier"] : null;
+    // Voices carry no cost chip at all (1.5): providers change their free
+    // allowances too often to promise one. Only the browser's own voices,
+    // which never leave the machine, still say Free.
+    const tts = listSec === "readaloud";
+    const cost = p.keyless || (!tts && p.tier === "free") ? ["chipFree", "Free"]
+      : !tts && p.freeTier ? ["chipFreeTier", "Free tier"] : null;
     if (cost && !(p.id === mode.inUse() && mode.usable(p))) {
       const chip = document.createElement("span");
       chip.className = "pitem-chip";
@@ -1141,6 +1147,7 @@ const SECTIONS = {
   start: { el: "secStart", title: "optNavStart", intro: "startIntro" },
   setup: { el: "detail", title: "optTitle", intro: "optIntro" },
   langs: { el: "secLangs", title: "optNavLangs", intro: "langsIntro" },
+  hover: { el: "secHover", title: "optNavHover", intro: "hoverIntro" },
   words: { el: "secWords", title: "optNavWords", intro: "wtIntro" },
   fonts: { el: "secFonts", title: "optNavFonts", intro: "fontsIntro" },
   readaloud: { el: "secReadaloud", title: "optNavReadaloud", intro: "ttsIntro" },
@@ -1158,7 +1165,7 @@ function showSection(name) {
   listSec = sec;
   $("plistWrap").hidden = sec !== "setup" && sec !== "readaloud";
   if (!$("plistWrap").hidden) renderList();
-  if (sec === "readaloud") ttsKeysRefresh();
+  if (sec === "readaloud" || sec === "hover") ttsKeysRefresh();
   // The font list is read (and probed) only once someone opens this pane:
   // the probe measures every installed font, which is not free.
   if (sec === "fonts") wantFonts();
@@ -1929,6 +1936,7 @@ function ttsKeysRefresh() {
   chrome.storage.local.get({ ttsKeys: {} }, (got) => {
     const keys = (got && got.ttsKeys) || {};
     for (const p of P.tts.list) ttsStored[p.id] = !!keys[p.id];
+    if ($("secHover") && $("hoverProvSel") && $("hoverProvSel").options.length) hoverPaint();
     // The custom entry is configured by its ADDRESS, not a key: read it after
     // the loop above so the key sweep cannot clobber the answer.
     chrome.storage.sync.get({ ttsBaseUrl: "" }, (sy) => {
@@ -2587,11 +2595,7 @@ function initReadaloud() {
     chrome.storage.sync.get({ thirdLine: "native" }, (got) => { tl3.value = (got && got.thirdLine) === "original" ? "original" : "native"; });
     tl3.addEventListener("change", () => { chrome.storage.sync.set({ thirdLine: tl3.value }); });
   }
-  const hs = $("hoverSpeak");
-  if (hs) {
-    chrome.storage.sync.get({ hoverSpeak: "browser" }, (got) => { hs.value = (got && got.hoverSpeak) || "browser"; });
-    hs.addEventListener("change", () => { chrome.storage.sync.set({ hoverSpeak: hs.value }); });
-  }
+  initHover();
   const wai = $("wordAi");
   if (wai) {
     chrome.storage.sync.get({ wordAi: false }, (got) => { wai.checked = !!(got && got.wordAi); });
@@ -3773,7 +3777,141 @@ async function wtAddWords(list, raw, langPick) {
     wtSave(cur);
   }
 }
-function wtSay(word, lang) {
+// ---- Word Hovering ----------------------------------------------------------
+// hoverSpeak: "off" | "browser" | "voice" (the Spoken Captions voice) | "own"
+// (hoverTtsProvider + hoverTtsVoice). hoverSpeakMode remembers the last voice
+// choice so switching the sound off and on again keeps it.
+const HOVER_MODES = ["browser", "voice", "own"];
+let hoverState = { hoverSpeak: "browser", hoverSpeakMode: "browser",
+  hoverTtsProvider: "", hoverTtsVoice: "" };
+function hoverMode() {
+  return HOVER_MODES.includes(hoverState.hoverSpeak) ? hoverState.hoverSpeak
+    : (HOVER_MODES.includes(hoverState.hoverSpeakMode) ? hoverState.hoverSpeakMode : "browser");
+}
+function hoverSample(lang) {
+  const b = String(lang || "").split("-")[0];
+  return ({ zh: "你好", ja: "こんにちは", ko: "안녕하세요", es: "hola", el: "γεια", fr: "bonjour",
+    de: "hallo", it: "ciao", pt: "olá", ru: "привет", ar: "مرحبا", he: "שלום", hi: "नमस्ते",
+    th: "สวัสดี", tr: "merhaba", vi: "xin chào", uk: "привіт", pl: "cześć", nl: "hallo",
+    sv: "hej", id: "halo", fa: "سلام", bn: "নমস্কার", ur: "سلام" })[b] || "hello";
+}
+function hoverPaint() {
+  const on = hoverState.hoverSpeak !== "off";
+  const mode = hoverMode();
+  $("hoverSpeakOn").checked = on;
+  $("hoverVoiceMode").value = mode;
+  $("hoverVoiceMode").disabled = !on;
+  $("hoverOwn").hidden = !on || mode !== "own";
+  $("hoverTry").disabled = !on;
+  const fw = $("ttsForWords");
+  if (fw) fw.checked = hoverState.hoverSpeak === "voice";
+  // Provider list: every voice provider; the key is the one saved for it on
+  // the Spoken Captions page.
+  const ps = $("hoverProvSel");
+  if (!ps.options.length) {
+    for (const p of P.tts.list) {
+      if (p.custom) continue;
+      const o = document.createElement("option");
+      o.value = p.id;
+      o.textContent = p.nameKey ? t(p.nameKey, p.name) : p.name;
+      ps.appendChild(o);
+    }
+  }
+  const prov = P.tts.get(hoverState.hoverTtsProvider) || P.tts.get("local-speech");
+  ps.value = prov.id;
+  const vs = $("hoverVoiceSel");
+  vs.textContent = "";
+  const lang = speakLang();
+  let voices = prov.localVoices ? localVoicesFor(lang) : (prov.voices || []).slice();
+  if (!voices.length && prov.localVoices) voices = [""];
+  for (const v of voices) {
+    const o = document.createElement("option");
+    o.value = v;
+    o.textContent = v ? voiceLabel(v) : t("hoverVoiceAuto", "Automatic for the language");
+    vs.appendChild(o);
+  }
+  const want = hoverState.hoverTtsVoice;
+  vs.value = voices.includes(want) ? want : (prov.defaultVoice && voices.includes(prov.defaultVoice) ? prov.defaultVoice : (voices[0] || ""));
+  const km = $("hoverKeyMsg");
+  const needKey = !prov.keyless && !ttsStored[prov.id];
+  km.hidden = !(mode === "own" && on && needKey);
+  km.textContent = t("hoverNeedKey", "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word.");
+}
+function hoverSave(patch) {
+  Object.assign(hoverState, patch);
+  if (HOVER_MODES.includes(hoverState.hoverSpeak)) hoverState.hoverSpeakMode = hoverState.hoverSpeak;
+  chrome.storage.sync.set({
+    hoverSpeak: hoverState.hoverSpeak, hoverSpeakMode: hoverState.hoverSpeakMode,
+    hoverTtsProvider: hoverState.hoverTtsProvider, hoverTtsVoice: hoverState.hoverTtsVoice
+  });
+  hoverPaint();
+}
+// Say one word with the word voice: the Thesaurus and the "Hear a word"
+// button both come here.
+function hoverSay(word, lang, onDone) {
+  const mode = hoverMode();
+  const browserSay = () => { wtSayBrowser(word, lang); if (onDone) onDone(true); };
+  if (hoverState.hoverSpeak === "off" || mode === "browser") { browserSay(); return; }
+  const ask = { type: "ttsSpeak", text: word, targetLang: lang, urgent: true, word: {} };
+  if (mode === "own") ask.word = { provider: hoverState.hoverTtsProvider || "local-speech", voice: hoverState.hoverTtsVoice };
+  try {
+    chrome.runtime.sendMessage(ask, (resp) => {
+      if (chrome.runtime.lastError || !resp || !resp.ok) { browserSay(); if (onDone) onDone(false, resp); return; }
+      if (resp.local || !resp.b64) { wtSayBrowser(word, lang, resp.voice); if (onDone) onDone(true); return; }
+      try {
+        const bytes = Uint8Array.from(atob(resp.b64), (c) => c.charCodeAt(0));
+        const url = URL.createObjectURL(new Blob([bytes], { type: resp.mime || "audio/mpeg" }));
+        const a = new Audio(url);
+        a.onended = () => URL.revokeObjectURL(url);
+        a.play().catch(() => {});
+        if (onDone) onDone(true);
+      } catch (_e) { browserSay(); }
+    });
+  } catch (_e) { browserSay(); }
+}
+function initHover() {
+  if (!$("secHover")) return;
+  chrome.storage.sync.get({ hoverSpeak: "browser", hoverSpeakMode: "", hoverTtsProvider: "",
+    hoverTtsVoice: "" }, (got) => {
+    hoverState = Object.assign(hoverState, got || {});
+    if (!hoverState.hoverSpeakMode) hoverState.hoverSpeakMode = HOVER_MODES.includes(hoverState.hoverSpeak) ? hoverState.hoverSpeak : "browser";
+    hoverPaint();
+  });
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area !== "sync") return;
+    let hit = false;
+    for (const k of ["hoverSpeak", "hoverSpeakMode", "hoverTtsProvider", "hoverTtsVoice"]) {
+      if (k in ch) { hoverState[k] = ch[k].newValue == null ? hoverState[k] : ch[k].newValue; hit = true; }
+    }
+    if (hit || "learnLang" in ch || "targetLang" in ch) hoverPaint();
+  });
+  $("hoverSpeakOn").addEventListener("change", (e) => {
+    hoverSave({ hoverSpeak: e.target.checked ? hoverMode() : "off" });
+  });
+  $("hoverVoiceMode").addEventListener("change", (e) => hoverSave({ hoverSpeak: e.target.value }));
+  $("hoverProvSel").addEventListener("change", (e) => {
+    const p = P.tts.get(e.target.value);
+    hoverSave({ hoverTtsProvider: e.target.value, hoverTtsVoice: (p && p.defaultVoice) || "" });
+  });
+  $("hoverVoiceSel").addEventListener("change", (e) => hoverSave({ hoverTtsVoice: e.target.value }));
+  const fw = $("ttsForWords");
+  if (fw) fw.addEventListener("change", () => {
+    hoverSave({ hoverSpeak: fw.checked ? "voice" : (hoverState.hoverSpeakMode === "voice" ? "browser" : hoverState.hoverSpeakMode) });
+  });
+  if (window.speechSynthesis) window.speechSynthesis.addEventListener("voiceschanged", () => hoverPaint());
+  $("hoverTry").addEventListener("click", () => {
+    const lang = speakLang();
+    const msg = $("hoverTryMsg");
+    msg.textContent = "";
+    hoverSay(hoverSample(lang), lang, (ok, resp) => {
+      msg.textContent = ok ? "" : t("hoverTryFail", "That voice did not answer, so the browser voice spoke instead.") +
+        (resp && resp.code ? " (" + resp.code + ")" : "");
+    });
+  });
+}
+
+function wtSay(word, lang) { hoverSay(word, lang); }
+function wtSayBrowser(word, lang, voiceName) {
   const synth = self.speechSynthesis;
   if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
   try {
@@ -3782,7 +3920,9 @@ function wtSay(word, lang) {
     u.lang = lang || "";
     const base = wtBase(lang);
     const v = (synth.getVoices() || []).filter((x) => wtBase(x.lang) === base);
-    if (v.length) u.voice = v.find((x) => x.localService) || v[0];
+    const named = voiceName ? (synth.getVoices() || []).find((x) => x.name === voiceName) : null;
+    if (named) u.voice = named;
+    else if (v.length) u.voice = v.find((x) => x.localService) || v[0];
     u.rate = 0.9;
     synth.speak(u);
   } catch (_e) { /* no voice for this language */ }

@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Parole al passaggio"
+  },
+  "hoverIntro": {
+    "message": "Cosa succede quando lasci il puntatore su una parola dei sottotitoli: lettura, scheda e suono."
+  },
+  "hoverSecCard": {
+    "message": "Scheda e lettura"
+  },
+  "hoverSecSpeak": {
+    "message": "Pronuncia la parola"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Pronuncia ogni parola al passaggio del puntatore"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Spegnilo se vuoi solo leggere: la scheda mostra comunque lettura e significato."
+  },
+  "hoverVoiceLabel": {
+    "message": "Voce per le parole"
+  },
+  "hoverSpeakOwn": {
+    "message": "Una voce solo per le parole"
+  },
+  "hoverProvLabel": {
+    "message": "Fornitore"
+  },
+  "hoverVoiceAuto": {
+    "message": "Automatica per la lingua"
+  },
+  "hoverNeedKey": {
+    "message": "Aggiungi prima la chiave di questo fornitore nella pagina Spoken Captions. Nel frattempo parla la voce del browser."
+  },
+  "hoverTry": {
+    "message": "Ascolta una parola"
+  },
+  "hoverTryFail": {
+    "message": "Quella voce non ha risposto, quindi ha parlato la voce del browser."
+  },
+  "hoverThesaurusHint": {
+    "message": "Il Word Thesaurus pronuncia le sue parole con questa stessa voce."
+  },
+  "ttsForWordsLabel": {
+    "message": "Usa questa voce anche per le parole al passaggio"
   }
 }

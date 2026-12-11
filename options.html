@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="ui-font.css" />
   <link rel="stylesheet" href="options.css" />
   <!-- 可选皮肤。样式表跟在自家样式表后面（它要压得过），脚本在**所有脚本之前**跑：
        它同步读一次上次选的皮肤、把 <html> 上的属性定下来。少了这一下，每次打开
@@ -44,6 +45,7 @@
         <button type="button" class="onav-item" data-sec="start" data-i18n="optNavStart">新手入门</button>
         <button type="button" class="onav-item on" data-sec="setup" data-i18n="optNavSetup">翻译服务</button>
         <button type="button" class="onav-item" data-sec="langs" data-i18n="optNavLangs">译文语言列表</button>
+        <button type="button" class="onav-item" data-sec="hover" data-i18n="optNavHover">Word Hovering</button>
         <button type="button" class="onav-item" data-sec="words" data-i18n="optNavWords">Word Thesaurus</button>
         <button type="button" class="onav-item" data-sec="fonts" data-i18n="optNavFonts">字幕字体</button>
         <button type="button" class="onav-item" data-sec="readaloud" data-i18n="optNavReadaloud">朗读</button>
@@ -399,6 +401,17 @@
         </select>
       </div>
       <p class="ohint" data-i18n="thirdLineHint">For example only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English.</p>
+      <p class="ohint" data-i18n="learnLangHint">在 Netflix 和 Crunchyroll 上，原文那一行用这个语言的官方字幕。选「与音频相同」时跟随视频的原声语言。</p>
+      <p class="omsg" id="langMsg" role="status" aria-live="polite" hidden></p>
+      <button type="button" class="obtn ghost" id="langReset" data-i18n="langsReset">恢复默认</button>
+    </section>
+    <!-- ------------------------------ word hovering ----------------------- -->
+    <!-- Everything that happens when the pointer rests on a word in the
+         subtitles: the reading over it, the word card, and the word said
+         aloud. The voice for words is its own choice (hoverSpeak:
+         browser | voice | own | off); the Word Thesaurus uses it too. -->
+    <section class="odetail" id="secHover" hidden>
+      <h2 class="olabel" data-i18n="hoverSecCard">Word card and reading</h2>
       <div class="orow">
         <label for="pinyinMode"><span data-i18n="pinyinModeLabel">Pronunciation over words</span></label>
         <select id="pinyinMode">
@@ -410,21 +423,40 @@
       <p class="ohint"><span data-i18n="pinyinKnownHint">点字幕里的词，把它标为「认识」，拼音就不再显示；再点一次取消。</span>
         <b id="knownCount"></b></p>
       <div class="orow">
-        <label for="hoverSpeak"><span data-i18n="hoverSpeakLabel">Say words on hover</span></label>
-        <select id="hoverSpeak">
-          <option value="browser" data-i18n="hoverSpeakBrowser">Browser voice (free)</option>
-          <option value="voice" data-i18n="hoverSpeakVoice">Spoken Captions voice</option>
-          <option value="off" data-i18n="hoverSpeakOff">Off</option>
-        </select>
-      </div>
-      <div class="orow">
         <label class="ochk"><input type="checkbox" id="wordAi" />
           <span data-i18n="wordAiLabel">Use my AI model for word cards and pronunciation</span></label>
       </div>
       <p class="ohint" data-i18n="wordAiHint">Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request.</p>
-      <p class="ohint" data-i18n="learnLangHint">在 Netflix 和 Crunchyroll 上，原文那一行用这个语言的官方字幕。选「与音频相同」时跟随视频的原声语言。</p>
-      <p class="omsg" id="langMsg" role="status" aria-live="polite" hidden></p>
-      <button type="button" class="obtn ghost" id="langReset" data-i18n="langsReset">恢复默认</button>
+      <h2 class="olabel olabel-gap" data-i18n="hoverSecSpeak">Say the word aloud</h2>
+      <div class="orow">
+        <label class="ochk ochk-primary"><input type="checkbox" id="hoverSpeakOn" />
+          <span data-i18n="hoverSpeakOnLabel">Say each word when I hover over it</span></label>
+      </div>
+      <p class="ohint" data-i18n="hoverSpeakOnHint">Off by choice if you only want to read: the card still shows the reading and meaning.</p>
+      <div class="orow" id="hoverVoiceRow">
+        <label for="hoverVoiceMode"><span data-i18n="hoverVoiceLabel">Voice for words</span></label>
+        <select id="hoverVoiceMode">
+          <option value="browser" data-i18n="hoverSpeakBrowser">Browser voice (free)</option>
+          <option value="voice" data-i18n="hoverSpeakVoice">Same voice as Spoken Captions</option>
+          <option value="own" data-i18n="hoverSpeakOwn">A voice just for words</option>
+        </select>
+      </div>
+      <div class="ohover-own" id="hoverOwn" hidden>
+        <div class="orow">
+          <label for="hoverProvSel"><span data-i18n="hoverProvLabel">Provider</span></label>
+          <select id="hoverProvSel"></select>
+        </div>
+        <div class="orow">
+          <label for="hoverVoiceSel"><span data-i18n="ttsVoiceLabel">Voice</span></label>
+          <select id="hoverVoiceSel"></select>
+        </div>
+        <p class="ohint warn" id="hoverKeyMsg" hidden></p>
+      </div>
+      <div class="orow" id="hoverTryRow">
+        <button type="button" class="obtn ghost" id="hoverTry" data-i18n="hoverTry">Hear a word</button>
+        <span class="ohint" id="hoverTryMsg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="ohint" data-i18n="hoverThesaurusHint">The Word Thesaurus says its words with this same voice.</p>
     </section>
     <!-- ------------------------------ word thesaurus ---------------------- -->
     <!-- Two lists of words collected in the player, local to this computer
@@ -647,6 +679,10 @@
                   data-i18n="ttsBackToFamily">换回常用音色（自动跟随语言）</button>
         </div>
         <p class="ohint" id="ttsVoiceMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="orow">
+        <label class="ochk"><input type="checkbox" id="ttsForWords" />
+          <span data-i18n="ttsForWordsLabel">Use this voice for word hovering too</span></label>
       </div>
       <button type="button" class="obtn primary" id="ttsTestBtn" data-i18n="byoTest">保存并测通</button>
       <p class="omsg" id="ttsMsg" role="status" aria-live="polite" hidden></p>

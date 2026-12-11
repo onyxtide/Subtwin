@@ -13,7 +13,20 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 </div>
 
 > [!NOTE]
-> Subtwin 还处于早期开发阶段（1.0.0 版），尚未上架 Chrome 网上应用店。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
+> Subtwin 还处于早期开发阶段（1.5.0 版），尚未上架 Chrome 网上应用店。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
+
+## 🆕 1.5 版新功能
+
+- 🖱️ **“悬停取词”独立标签页**：词上的读音、生词卡和单词朗读，都集中在设置里的一个页面。
+- 🔇 **单词朗读可开可关**：不想每个词都听发音，就关掉，生词卡照样显示读音和释义。
+- 🗣️ **单词专用声音**：可以用浏览器自带的声音、与“朗读字幕”相同的声音，或任选一家服务商的单独声音。“朗读字幕”页也有对应开关：“单词悬停也用这个声音”。
+- 📚 **词库朗读同一个声音**：Word Thesaurus 里的词用你选的单词声音来读。
+- 🎙️ **更多语音服务**：新增 Speechify、Fish Audio、Soniox。
+- 🔤 **更易读**：界面内置 Inter 字体，字号整体加大。
+
+<p align="center">
+  <img src="docs/screenshot-word-hovering.png" width="720" alt="“悬停取词”设置页">
+</p>
 
 ## ✨ 功能
 
