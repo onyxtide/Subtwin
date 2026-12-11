@@ -480,7 +480,7 @@
                  data-i18n-ph="wtAddPh" placeholder="Add words, separated by spaces" aria-labelledby="knownAddBtn" />
           <button type="button" class="obtn" id="knownAddBtn" data-i18n="knownAddBtn">Add</button>
           <input type="text" id="knownFilter" spellcheck="false" autocomplete="off"
-                 data-i18n-ph="knownFilterPh" placeholder="Search" aria-label="Search" />
+                 data-i18n-ph="knownFilterPh" data-i18n-aria="knownFilterPh" placeholder="Search" aria-label="Search" />
         </div>
         <ul class="oknown-list wt-list" id="knownList"></ul>
         <div class="oknown-bar">
@@ -551,7 +551,7 @@
     </section>
     <!-- --------------------------------- about ---------------------------- -->
     <!-- ------------------------------- read-aloud -------------------------- -->
-    <section class="odetail" id="secReadaloud" hidden>
+    <section class="odetail" id="secReadaloud" role="tabpanel" hidden>
       <!-- Two groups on purpose (HCI audit §5): the one-time setup half and the
            playback half people come back for. The playback half stays locked
            until the STORED provider has its key: a switch that cannot sound

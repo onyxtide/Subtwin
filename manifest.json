@@ -42,6 +42,7 @@
     "https://api.soniox.com/*",
     "http://localhost/*",
     "http://127.0.0.1/*",
+    "http://[::1]/*",
     "https://*.tts.speech.azure.cn/*"
   ],
   "background": {

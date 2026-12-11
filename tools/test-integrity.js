@@ -48,6 +48,63 @@ const entry = { message: "Saved $WORD$ for $$1", placeholders: { word: { content
 eq("subst single string", subst(entry, "hola"), "Saved hola for $1");
 eq("subst dollar in value", subst(entry, ["a$&b"]), "Saved a$&b for $1");
 
+
+// ---- every language has its tables: font probe, writing system, preview
+// line and font sample; and the ruler fonts carry every probe letter
+const L = load("languages.js").YTDS_LANGS;
+const F = load("fonts.js").YTDS_FONTS;
+const localeDirs = new Set(fs.readdirSync(loc).map((d) => d.replace("_", "-")));
+const LATIN_RE = /^[\u0000-\u02AF\u02BB\u0300-\u036F\u1E00-\u1EFF\s.,!?:;'"()\-]*$/;
+const noProbe = [], noScript = [], noSample = [], noFontSample = [];
+for (const l of L.all()) {
+  const c = l.code;
+  if (!F.PROBE[c]) { noProbe.push(c); continue; }
+  if (!LATIN_RE.test(F.PROBE[c]) && !F.SCRIPT[c]) noScript.push(c);
+  if (L.sample(c) === L.sample("en") && c !== "en") noSample.push(c);
+  const hasLocale = localeDirs.has(c) || localeDirs.has(c.split("-")[0]) || c === "pt" || c === "iw";
+  if (!hasLocale && !F.SAMPLE[c]) noFontSample.push(c);
+}
+eq("languages without a font probe", noProbe, []);
+eq("non-Latin languages without a writing-system group", noScript, []);
+eq("languages without a voice preview line", noSample, []);
+eq("languages without a font sample", noFontSample, []);
+const noOrder = Object.values(F.SCRIPT).filter((g, i, a) => a.indexOf(g) === i && !F.DEFAULT_ORDER[g]);
+eq("writing systems without a default font order", noOrder, []);
+
+function cmapOf(file) {
+  const b = fs.readFileSync(file);
+  const n = b.readUInt16BE(4);
+  let cmap = -1;
+  for (let i = 0; i < n; i++) if (b.toString("latin1", 12 + i * 16, 16 + i * 16) === "cmap") cmap = b.readUInt32BE(12 + i * 16 + 8);
+  const set = new Set();
+  const subs = b.readUInt16BE(cmap + 2);
+  for (let i = 0; i < subs; i++) {
+    const off = cmap + b.readUInt32BE(cmap + 4 + i * 8 + 4);
+    const fmt = b.readUInt16BE(off);
+    if (fmt === 4) {
+      const segX2 = b.readUInt16BE(off + 6);
+      const ends = off + 14, starts = ends + segX2 + 2;
+      for (let s = 0; s < segX2 / 2; s++) {
+        const e = b.readUInt16BE(ends + s * 2), st = b.readUInt16BE(starts + s * 2);
+        if (st !== 0xFFFF) for (let cp = st; cp <= e; cp++) set.add(cp);
+      }
+    } else if (fmt === 12) {
+      const groups = b.readUInt32BE(off + 12);
+      for (let g = 0; g < groups; g++) {
+        const st = b.readUInt32BE(off + 16 + g * 12), e = b.readUInt32BE(off + 20 + g * 12);
+        for (let cp = st; cp <= e; cp++) set.add(cp);
+      }
+    }
+  }
+  return set;
+}
+for (const r of ["wide", "narrow"]) {
+  const have = cmapOf(path.join(root, "fonts", "anchor-" + r + ".ttf"));
+  const miss = new Set();
+  for (const k in F.PROBE) for (const ch of F.PROBE[k]) if (!have.has(ch.codePointAt(0))) miss.add(k);
+  eq("ruler " + r + " lacks letters of (run tools/build-anchor-fonts.py)", [...miss], []);
+}
+
 // ---- bug reports name the site and the video, nothing else
 const D = load("diag.js", { URL }).YTDS_DIAG;
 eq("diag youtube", D.diagPageRef("https://www.youtube.com/watch?v=abcdefghijk&t=3"), "youtube watch abcdefghijk");

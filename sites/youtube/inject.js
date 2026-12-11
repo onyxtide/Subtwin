@@ -28,7 +28,7 @@
   // a brand-new source, which would otherwise re-trigger produceCues in a loop.
   let sourceKey = "";
 
-  let currentVideoId = videoIdFromLocation();
+  let currentVideoId = videoIdNow();   // a hoisted function declaration below
 
   // pending config from content.js (set once popup config arrives)
   let cfg = null;            // { targetLang, mode: "auto"|"tlang"|"gtx" }
@@ -66,6 +66,21 @@
     } catch (_e) {
       return "";
     }
+  }
+
+  // The video of this page: the address when it names one, else (a playlist
+  // embed, /embed/videoseries?list=…, names none) the embed player's own
+  // answer. Never a hover preview's: only embed pages ask the player.
+  function videoIdNow() {
+    const v = videoIdFromLocation();
+    if (v) return v;
+    try {
+      if (!/^\/embed\//.test(location.pathname)) return "";
+      const p = document.getElementById("movie_player");
+      const d = p && typeof p.getVideoData === "function" ? p.getVideoData() : null;
+      const id = d && typeof d.video_id === "string" ? d.video_id : "";
+      return /^[A-Za-z0-9_-]{6,}$/.test(id) ? id : "";
+    } catch (_e) { return ""; }
   }
 
   function isShortsPage() {
@@ -110,6 +125,10 @@
       u.searchParams.delete("fmt");
       u.searchParams.delete("tlang");
       u.searchParams.delete("pot");
+      // Signed-URL parameters that rotate on the same track: the expiry, the
+      // signature and the xor* tokens. Kept, each refresh read as a new
+      // source, wiped the cache and stopped read-aloud mid-sentence.
+      for (const k of ["expire", "sig", "signature", "xorb", "xobt", "xovt"]) u.searchParams.delete(k);
       return u.toString();
     } catch (_e) {
       return url;
@@ -168,9 +187,9 @@
   function vidOfUrl(url) {
     try {
       const u = new URL(url, location.href);
-      return u.searchParams.get("v") || videoIdFromLocation();
+      return u.searchParams.get("v") || videoIdNow();
     } catch (_e) {
-      return videoIdFromLocation();
+      return videoIdNow();
     }
   }
 
@@ -266,7 +285,7 @@
   // page-context fetch: same-origin youtube.com so pot/signature stay valid.
   async function fetchJson3(url) {
     selfUrls.set(url, (selfUrls.get(url) || 0) + 1);
-    let res;
+    let res, txt;
     try {
       // An upper bound, for the same reason the worker's synthesis fetch has
       // one: a request that opens and then goes quiet leaves the `finally`
@@ -277,18 +296,21 @@
       res = await fetch(url, {
         method: "GET", credentials: "include", signal: AbortSignal.timeout(TT_FETCH_TIMEOUT_MS)
       });
+      if (!res.ok) {
+        const err = new Error("timedtext http " + res.status);
+        err.status = res.status;        // lets the retry tell a 429 from a 404
+        throw err;
+      }
+      txt = await res.text();
     } finally {
+      // The linger starts once the BODY is in: the observer reports the
+      // request when its body finishes, so a clock started at the headers
+      // could run out first on a slow track.
       setTimeout(() => {
         const n = (selfUrls.get(url) || 1) - 1;
         if (n > 0) selfUrls.set(url, n); else selfUrls.delete(url);
       }, SELF_URL_LINGER_MS);
     }
-    if (!res.ok) {
-      const err = new Error("timedtext http " + res.status);
-      err.status = res.status;        // lets the retry tell a 429 from a 404
-      throw err;
-    }
-    const txt = await res.text();
     if (!txt) throw new Error("timedtext empty body");
     return JSON.parse(txt);
   }
@@ -553,9 +575,12 @@
       return;
     }
     const vid = currentVideoId;
+    // Pinned: a capture for the next video can replace sourceUrl while the
+    // first fetch is out, and the translation leg must use the same track.
+    const src = sourceUrl;
     let transStatus = 0;
     try {
-      const origJson = await fetchJson3Retry(buildUrl(sourceUrl, null), vid, true);
+      const origJson = await fetchJson3Retry(buildUrl(src, null), vid, true);
       const cues = parseJson3(origJson);
       if (!cues.length) { post("exportdata", { ok: false, exportId }); return; }
 
@@ -565,7 +590,7 @@
         try {
           // Unlike playback, an export has no sentence path to fall back on and
           // a person waiting for a file, so a rate limit is worth the retries.
-          const transJson = await fetchJson3Retry(buildUrl(sourceUrl, mapTlang(targetLang)), vid, true);
+          const transJson = await fetchJson3Retry(buildUrl(src, mapTlang(targetLang)), vid, true);
           tcues = parseJson3(transJson);
           aligned = cues.length === tcues.length;
           if (aligned) {
@@ -581,6 +606,8 @@
 
       // transStatus rides along so the popup can say "rate limited, try again in
       // a moment" instead of "try another language", which is not the problem.
+      // Navigated away while fetching: this file belongs to the video before.
+      if (vid !== currentVideoId) { post("exportdata", { ok: false, exportId }); return; }
       post("exportdata", { ok: true, cues, tcues, aligned, transStatus, exportId });
     } catch (_e) {
       post("exportdata", { ok: false, exportId });
@@ -682,8 +709,10 @@
       // another player on the page, fetches its own track through the same
       // hook; letting it replace the source made exports fail and language
       // changes fall into the scrape path for the rest of the video (D156).
-      const vidHere = videoIdFromLocation();
-      if (vidHere && vidOfUrl(url) !== vidHere) return;
+      // No video on this page (home, search, a channel): every capture is a
+      // preview's, and none may become the source.
+      const vidHere = videoIdNow();
+      if (!vidHere || vidOfUrl(url) !== vidHere) return;
       if (hasTlang(url)) {
         // The player's selected track can be one of YouTube's OWN
         // auto-translate tracks ("Russian (auto-generated) >> English"):
@@ -793,7 +822,7 @@
   // Returns true if a change was detected and state was reset.
   function checkVideoChange() {
     try {
-      const v = videoIdFromLocation();
+      const v = videoIdNow();
       if (v && v !== currentVideoId) {
         currentVideoId = v;
         // The new video's track can be on the wire BEFORE its address shows
@@ -899,12 +928,17 @@
   let earlyRearmedFor = "";
   let earlyRearmPending = false;
 
-  function scheduleEarlyNudge(triesLeft) {
+  // One chain at a time: each config starts a fresh one (gen), and a chain
+  // from an older config stops at its next step instead of running beside it.
+  let earlyGen = 0;
+  function scheduleEarlyNudge(triesLeft, gen) {
+    if (gen === undefined) gen = ++earlyGen;
     if (!isShortsPage() || triesLeft <= 0) return;
     const vid = currentVideoId;
     setTimeout(() => {
+      if (gen !== earlyGen) return;                      // a newer chain owns this
       if (vid !== currentVideoId || sourceUrl) return;   // navigated / already flowing
-      if (earlyRearmPending) { scheduleEarlyNudge(triesLeft - 1); return; }
+      if (earlyRearmPending) { scheduleEarlyNudge(triesLeft - 1, gen); return; }
       let done = false;
       try {
         const p = activePlayer();
@@ -924,7 +958,8 @@
               earlyRearmedFor = vid;
               earlyRearmPending = true;
               const lang = cur.languageCode;
-              p.setOption("captions", "track", {});
+              try { p.setOption("captions", "track", {}); }
+              catch (e) { earlyRearmPending = false; throw e; }   // never left stuck
               setTimeout(() => {
                 earlyRearmPending = false;
                 try {
@@ -947,7 +982,7 @@
           }
         }
       } catch (_e) { /* ignore */ }
-      if (!done) scheduleEarlyNudge(triesLeft - 1);
+      if (!done) scheduleEarlyNudge(triesLeft - 1, gen);
     }, 500);
   }
 
@@ -1231,7 +1266,7 @@
         // contamination window: produceCues will only run for a sourceUrl
         // captured for the now-current video.
         checkVideoChange();
-        currentVideoId = videoIdFromLocation();
+        currentVideoId = videoIdNow();
         cfg = {
           targetLang: d.targetLang,
           learnLang: d.learnLang || "",
@@ -1257,7 +1292,7 @@
         // Sync video state first so a just-navigated tab can't export the
         // previous video's captured URL.
         checkVideoChange();
-        currentVideoId = videoIdFromLocation();
+        currentVideoId = videoIdNow();
         produceExport(d.targetLang, d.exportId);
       } else if (d.type === "ttsDuck") {
         duck(!!d.on, d.pct, d.fit, !!d.nav);
@@ -1272,7 +1307,8 @@
     const origSend = XHR.send;
 
     XHR.open = function (method, url) {
-      try { this.__ytdsUrl = url; } catch (_e) { /* ignore */ }
+      // A URL object is legal here too; keep its text.
+      try { this.__ytdsUrl = url == null ? "" : String(url); } catch (_e) { /* ignore */ }
       return origOpen.apply(this, arguments);
     };
 
@@ -1290,6 +1326,7 @@
         try {
           let url = "";
           if (typeof input === "string") url = input;
+          else if (input instanceof URL) url = input.href;
           else if (input && typeof input.url === "string") url = input.url;
           noteTimedtext(url);
         } catch (_e) { /* ignore */ }

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Source of site/public/og.png, the link preview image (1200x630).
+     Render with: cd site && node og/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg: #120e26; --surface: #1c1638; --text: #f3f0ff; --muted: #b3acd6;
+    --coral: #f2766b; --teal: #5cc8c8; --gold: #ffd166; --line: rgba(255,255,255,.10); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: var(--bg); color: var(--text);
+    font-family: Inter, "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: 500px 1fr; gap: 40px; height: 100%; padding: 58px 60px 54px; }
+  .left { display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 800; letter-spacing: -.01em; }
+  .brand svg { width: 64px; height: 64px; }
+  h1 { font-size: 54px; line-height: 1.06; letter-spacing: -.03em; font-weight: 800; margin: 46px 0 0; }
+  h1 .t { color: var(--teal); }
+  .sub { font-size: 24px; line-height: 1.35; color: var(--muted); margin: 22px 0 0; font-weight: 500; }
+  .foot { margin-top: auto; display: flex; gap: 18px; white-space: nowrap; align-items: center; font-size: 21px; color: var(--muted); font-weight: 500; }
+  .foot b { color: var(--gold); font-weight: 700; }
+  .foot .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); }
+
+  .screen { position: relative; align-self: center; height: 100%; border-radius: 22px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: 0 30px 70px -20px rgba(0,0,0,.7); }
+  .scene { position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 55% at 72% 28%, rgba(255,209,102,.30), transparent 60%),
+      radial-gradient(50% 60% at 18% 82%, rgba(92,200,200,.24), transparent 60%),
+      linear-gradient(160deg, #2b2058 0%, #19122f 55%, #0c0a18 100%); }
+  .scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
+    background: linear-gradient(to top, rgba(0,0,0,.6), transparent); }
+  .bar { position: absolute; left: 22px; right: 22px; bottom: 18px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); }
+  .bar i { display: block; width: 38%; height: 100%; border-radius: 3px; background: var(--coral); }
+  .subs { position: absolute; left: 0; right: 0; bottom: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .line { background: rgba(10,8,22,.82); border-radius: 10px; padding: 6px 16px; }
+  .orig { font-family: "Noto Sans SC", Inter, sans-serif; font-size: 40px; font-weight: 700; display: flex; align-items: flex-end; }
+  .tok { display: inline-flex; flex-direction: column; align-items: center; }
+  .rd { font-family: Inter, sans-serif; font-size: 18px; font-weight: 500; color: #d9d3ff; line-height: 1.2; }
+  .rd.none { visibility: hidden; }
+  .hl { background: rgba(92,200,200,.28); border-radius: 6px; }
+  .tr { font-size: 28px; font-weight: 700; color: var(--gold); }
+  .card { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); width: 360px;
+    background: #0f0b20; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 18px 22px;
+    box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+  .card-head { display: flex; align-items: baseline; gap: 14px; }
+  .card-word { font-family: "Noto Sans SC", sans-serif; font-size: 40px; font-weight: 800; }
+  .card-read { color: var(--gold); font-size: 24px; font-weight: 600; }
+  .card-mean { color: var(--teal); font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .card-btns { display: flex; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .card-btns span { font-size: 17px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; }
+  .card-btns span.on { color: var(--bg); background: var(--teal); border-color: var(--teal); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#1B1140"/><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M30 58V44a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v14" stroke="#F2766B"/><path d="M47 52h34" stroke="#F2766B"/><path d="M47 72h34" stroke="#5CC8C8"/><path d="M30 70v12a12 12 0 0 0 12 12h20l8 12 6-12h10a12 12 0 0 0 12-12V70" stroke="#5CC8C8"/></g></svg>
+      Subtwin
+    </div>
+    <h1>Learn a language from <span class="t">what you watch</span></h1>
+    <p class="sub">Dual subtitles on Netflix, YouTube and Crunchyroll, with readings and word cards.</p>
+    <div class="foot"><b>Free</b><span class="dot"></span>Chrome extension<span class="dot"></span>subtwin.stream</div>
+  </div>
+  <div class="screen">
+    <div class="scene"></div>
+    <div class="card">
+      <div class="card-head"><span class="card-word">好看</span><span class="card-read">hǎokàn</span></div>
+      <div class="card-mean">nice to watch; good-looking</div>
+      <div class="card-btns"><span>Known</span><span class="on">To study</span></div>
+    </div>
+    <div class="subs">
+      <div class="line orig">
+        <span class="tok"><span class="rd none">x</span>这个</span>
+        <span class="tok"><span class="rd">diànyǐng</span>电影</span>
+        <span class="tok"><span class="rd none">x</span>很</span>
+        <span class="tok"><span class="rd">hǎokàn</span><span class="hl">好看</span></span>
+        <span class="tok"><span class="rd none">x</span>。</span>
+      </div>
+      <div class="line tr">This movie is really good.</div>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+</body>
+</html>

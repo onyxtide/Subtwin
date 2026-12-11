@@ -19,6 +19,7 @@
   --screen-lo: #0b0818;        /* 屏幕的底 */
   --screen-hi: #2a2350;        /* 顶上那点光 */
   --accent-dim: rgba(242, 118, 107, 0.16);
+  --on-accent: #ffffff;         /* a thumb or mark drawn on top of --accent */
   --radius: 14px;
   font-size: 15px;
 }
@@ -129,7 +130,7 @@ a:focus-visible,
   display: flex; align-items: center; gap: 8px;
   margin: 9px 15px 0; padding: 8px 11px;
   background: var(--accent-dim);
-  border: 1px solid rgba(242, 118, 107, 0.35);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: 8px;
   color: var(--accent); font-size: 13px; font-weight: 600;
   text-decoration: none;
@@ -372,7 +373,7 @@ select:focus { border-color: var(--accent); }
   flex: 1; min-width: 0;
   appearance: none;
   font: inherit; font-size: 13px;
-  color: var(--ink, #fff);
+  color: var(--txt);
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 8px;
@@ -385,7 +386,7 @@ select:focus { border-color: var(--accent); }
   background-repeat: no-repeat;
 }
 .byo-pick:hover { border-color: rgba(255, 255, 255, .3); }
-.byo-pick option { background: #1c1638; color: #fff; }
+.byo-pick option { background: var(--surface); color: var(--txt); }
 /* The model opens a menu from the row it is already on. Deliberately NOT the
    twin of .byo-pick beside it: quiet text and a chevron rather than a filled
    field, because "which provider" and "which model" are two questions, and a
@@ -520,7 +521,7 @@ select:focus { border-color: var(--accent); }
   color: var(--accent); background: var(--accent-dim);
   border: 1px solid var(--accent); border-radius: 8px; cursor: pointer;
 }
-.sum-btn:hover { background: rgba(242, 118, 107, 0.24); }
+.sum-btn:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 .sum-btn[hidden] { display: none; }
 
 /* ranges */
@@ -616,6 +617,7 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .export-msg.ok { color: #5fd38a; }
 .export-msg.err { color: #ff8a8a; }
+.export-msg.warn { color: #ffd88a; }
 .export-chk { font-size: 13.5px; }
 .export-chk[hidden] { display: none; }
 .engine-hint.warn { color: #ffd88a; }
@@ -755,10 +757,10 @@ select, .seg, .tabs, .tip, .byo { background: var(--surface); }
 }
 .chk:hover input:not(:checked) { background: var(--line-hi); }
 .chk input:checked { background: var(--accent); }
-.chk input:checked::before { transform: translateX(14px); background: #fff; }
+.chk input:checked::before { transform: translateX(14px); background: var(--on-accent); }
 .chk input:checked::after { content: none; }
 .switch input:checked + .switch-track { background: var(--accent); }
-.switch input:checked + .switch-track .switch-thumb { background: #fff; }
+.switch input:checked + .switch-track .switch-thumb { background: var(--on-accent); }
 
 /* One coral thing per screen: the big buttons go quiet until pointed at. */
 .export-btn {

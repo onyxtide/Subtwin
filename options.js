@@ -284,7 +284,7 @@ function renderList() {
     // names the panel it opens, and the panel names it back (below). Provider
     // ids are the ASCII slugs in providers.js, so they make legal id values.
     btn.id = "ptab-" + p.id;
-    btn.setAttribute("aria-controls", "detail");
+    btn.setAttribute("aria-controls", listSec === "readaloud" ? "secReadaloud" : "detail");
     if (p.id === openId) openTabId = btn.id;
     btn.appendChild(ICONS.iconFor(p));
 
@@ -335,7 +335,11 @@ function renderList() {
   // is not something to write once at load: it has to be re-pointed here.
   // Drop it rather than let it go stale if nothing is open: an unnamed panel
   // is merely unhelpful, one named after a tab that is gone is a lie.
-  const panel = $("detail");
+  // On the read-aloud pane the tabs open #secReadaloud, so that is the panel
+  // that takes the name, and #detail (hidden there) gives it up.
+  const panel = $(listSec === "readaloud" ? "secReadaloud" : "detail");
+  const other = $(listSec === "readaloud" ? "detail" : "secReadaloud");
+  if (other) other.removeAttribute("aria-labelledby");
   if (panel) {
     if (openTabId) panel.setAttribute("aria-labelledby", openTabId);
     else panel.removeAttribute("aria-labelledby");
@@ -2196,9 +2200,9 @@ function paintTtsVoices(p) {
         sameLang = !sp || sp.matched !== false;
       } catch (_e) { /* keep quiet rather than warn on a broken read */ }
       const info = LANGS.get(voiceLang());
-      showTtsVoiceMsg(sameLang ? "" : tsub("ttsNoVoiceForLang",
-        [(info && info.native) || voiceLang()],
-        "这台电脑没有能读$1$的音色。下面列的是别的语言的音色，选中它，念出来就是那个语言的口音。"),
+      showTtsVoiceMsg(sameLang ? "" : tfill("ttsNoVoiceForLang",
+        "这台电脑没有能读$1的音色。下面列的是别的语言的音色，选中它，念出来就是那个语言的口音。",
+        [(info && info.native) || voiceLang()]),
         sameLang ? null : "warn");
     }
   }
@@ -2442,7 +2446,7 @@ function paintTtsUse() {
       }
     }
     use.classList.toggle("locked", !ready);
-    for (const id of ["ttsEnabled", "ttsVolume", "ttsDuckPct"]) {
+    for (const id of ["ttsEnabled", "ttsVolume", "ttsDuckPct", "ttsFollowSpeed", "ttsComplete"]) {
       const el = $(id);
       if (el) el.disabled = !ready;
     }
@@ -2668,6 +2672,9 @@ function initReadaloud() {
   const cur = P.tts.get(state.ttsProvider) || P.tts.list[0];
   sel.value = cur.id;
   paintTtsHead(cur);
+  // The platform row (Qwen's mainland/global, say) has to be there on first
+  // paint too, not only after the dropdown is touched.
+  renderSiteRow(cur, "tts");
   paintTtsKeyField(cur);
   paintTtsVoices(cur);
   paintTtsModel(cur);
@@ -2870,12 +2877,38 @@ function initReadaloud() {
     if (!typedNow && !ttsStored[p.id] && !p.keyless) {
       showTtsMsg(errText("noKey"), "err"); return;
     }
+    // A custom server is asked at the address typed NOW, which the worker
+    // only knows once it is stored; read synchronously, like Save and test,
+    // because the permission request below must stay inside the click.
+    let customBase = null;
+    if (p.custom) {
+      if (P.urlCarriesSecret($("ttsBaseUrl").value)) { showTtsMsg(errText("urlHasKey"), "err"); return; }
+      customBase = P.parseCustomBase($("ttsBaseUrl").value);
+      if (!customBase) { showTtsMsg(errText("badBaseUrl"), "err"); return; }
+    }
     const btn = $("ttsFetchVoices");
     const label = t("ttsFetchVoices", "用你的 Key 拉取这个语言的完整音色清单");
     btn.disabled = true;
     btn.textContent = t("ttsFetching", "拉取中…");
     const done = () => { btn.disabled = false; btn.textContent = label; };
     showTtsVoiceMsg("", null);
+    // The list is fetched from the provider's host, which is an optional
+    // permission: without asking here the first fetch on a fresh install
+    // failed with a permission error the reader had no way to answer.
+    const askOrigins = p.keyless ? [] : P.originsFor(p, customBase && customBase.origin, siteBy[p.id]);
+    const permReady = askOrigins.length
+      ? new Promise((resolve) => {
+          try {
+            chrome.permissions.request({ origins: askOrigins }, (granted) => {
+              // A custom origin may be unrequestable by design; CORS decides.
+              resolve(!!(granted && !chrome.runtime.lastError) || !!p.custom);
+            });
+          } catch (_e) { resolve(!!p.custom); }
+        })
+      : Promise.resolve(true);
+    const urlReady = customBase
+      ? new Promise((r) => chrome.storage.sync.set({ ttsBaseUrl: $("ttsBaseUrl").value.trim() }, r))
+      : Promise.resolve();
     // A key typed but not yet saved has to reach storage before the worker can
     // use it: the same bargain the translation pane's fetch strikes. It does
     // NOT adopt the provider: asking a provider what it offers is a question,
@@ -2889,7 +2922,10 @@ function initReadaloud() {
       : Promise.resolve();
     // Which provider and which language, same as the two probe buttons: this
     // button had the same two races and got neither fix at the time.
-    keyReady.then(() =>
+    permReady.then((ok) => {
+      if (!ok) { const e = new Error("noPerm"); e.code = "noPerm"; throw e; }
+      return Promise.all([keyReady, urlReady]);
+    }).then(() =>
       sendToBackground({ type: "ttsVoices", provider: p.id, targetLang: voiceLang() }))
       .then((resp) => {
         if (!resp || !resp.ok) {
@@ -3057,7 +3093,9 @@ function initReadaloud() {
       // origin may be unrequestable by design (a tunnel domain the manifest
       // cannot name); refusal there downgrades to "let CORS decide", exactly
       // as the translation pane's custom flow does.
-      const askOrigins = customBase ? [customBase.origin + "/*"] : [p.origin + "/*"];
+      // The host about to be used: the platform picked above (Qwen Global is
+      // a different domain from the mainland one), or the typed address.
+      const askOrigins = P.originsFor(p, customBase && customBase.origin, siteBy[p.id]);
       chrome.permissions.request({ origins: askOrigins }, (granted) => {
         if ((chrome.runtime.lastError || !granted) && !p.custom) { done(); showTtsMsg(errText("noPerm"), "err"); return; }
         const writeUrl = customBase
@@ -3587,8 +3625,8 @@ function wire() {
     // leaving it up puts two contradictory sentences on one screen.
     showModelMsg("", null);
     showMsg(moved
-      ? tsub("byoKeyClearedMoved", [providerLabel(moved)],
-          "已删除这台电脑上保存的 Key。原来用的是它，现在改用 $1$。")
+      ? tfill("byoKeyClearedMoved",
+          "已删除这台电脑上保存的 Key。原来用的是它，现在改用 $1。", [providerLabel(moved)])
       : t("byoKeyCleared", "已删除这台电脑上保存的 Key。"), null);
     // The button that was pressed leaves with the row it sat in, so focus has
     // to be put somewhere on purpose or it falls to the body and a keyboard
@@ -3888,7 +3926,18 @@ function hoverSave(patch) {
 }
 // Say one word with the word voice: the Thesaurus and the "Hear a word"
 // button both come here.
+// One word voice at a time: a second press stops the first, and its blob URL
+// is released whether it played to the end, failed or was cut off.
+let hoverAudio = null, hoverSaySeq = 0;
+function hoverSayStop() {
+  if (!hoverAudio) return;
+  try { hoverAudio.a.pause(); } catch (_e) { /* ignore */ }
+  URL.revokeObjectURL(hoverAudio.url);
+  hoverAudio = null;
+}
 function hoverSay(word, lang, onDone) {
+  const seq = ++hoverSaySeq;
+  hoverSayStop();
   const mode = hoverMode();
   const browserSay = () => { wtSayBrowser(word, lang); if (onDone) onDone(true); };
   if (hoverState.hoverSpeak === "off" || mode === "browser") { browserSay(); return; }
@@ -3898,12 +3947,17 @@ function hoverSay(word, lang, onDone) {
     chrome.runtime.sendMessage(ask, (resp) => {
       if (chrome.runtime.lastError || !resp || !resp.ok) { browserSay(); if (onDone) onDone(false, resp); return; }
       if (resp.local || !resp.b64) { wtSayBrowser(word, lang, resp.voice); if (onDone) onDone(true); return; }
+      if (seq !== hoverSaySeq) { if (onDone) onDone(true); return; }   // a newer word was asked for
       try {
         const bytes = Uint8Array.from(atob(resp.b64), (c) => c.charCodeAt(0));
         const url = URL.createObjectURL(new Blob([bytes], { type: resp.mime || "audio/mpeg" }));
         const a = new Audio(url);
-        a.onended = () => URL.revokeObjectURL(url);
-        a.play().catch(() => {});
+        hoverSayStop();
+        hoverAudio = { a, url };
+        const done = () => { if (hoverAudio && hoverAudio.a === a) hoverSayStop(); };
+        a.onended = done;
+        a.onerror = done;
+        a.play().catch(done);
         if (onDone) onDone(true);
       } catch (_e) { browserSay(); }
     });
@@ -4179,14 +4233,14 @@ function initKnownList() {
         li.appendChild(cb);
       }
       const hz = document.createElement("button");
-      hz.type = "button"; hz.className = "kw-hz"; hz.textContent = r.w;
+      hz.type = "button"; hz.className = "kw-hz"; hz.textContent = r.w; hz.dir = "auto";
       hz.title = t("wcOpen", "Show the word card");
       hz.setAttribute("aria-expanded", open.has(r.w) ? "true" : "false");
       if (r.l) hz.lang = r.l;
       hz.dir = "auto";
       hz.addEventListener("click", () => { if (open.has(r.w)) open.delete(r.w); else open.add(r.w); paint(); });
       const py = document.createElement("span"); py.className = "kw-py"; py.textContent = r.py;
-      const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr;
+      const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr; tr.dir = "auto";
       if (!langPick && r.l) {
         const chip = document.createElement("span"); chip.className = "kw-lang"; chip.textContent = wtLangName(r.l);
         tr.prepend(chip);
@@ -4222,6 +4276,7 @@ function initKnownList() {
       if (open.has(r.w)) {
         const box = document.createElement("div");
         box.className = "kw-card";
+        box.dir = "auto";
         const card = wcardFor(cards, r);
         if (card) box.innerHTML = wcardHtml(card, r, false) || "";
         if (card && !box.innerHTML) {
@@ -4325,6 +4380,8 @@ function initKnownList() {
     }
   });
   tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; selected.clear(); paint(); }));
+  wireTablistKeys(document.querySelector(".wt-tabs"), ".wt-tab");
+  tabs.forEach((b) => b.setAttribute("aria-controls", "knownList"));
   if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; selected.clear(); paint(); });
   if (filter) filter.addEventListener("input", paint);
   const doAdd = () => {

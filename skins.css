@@ -37,6 +37,12 @@
  * 正文、次要文字、强调色压在三种底上，全部 ≥ 4.5:1。
  * =========================================================================== */
 
+/* Every skin: what sits ON the accent (a switch thumb, a check) is the page
+   colour, not white. White on these accents measured 1.5:1 (neon cyan) to
+   2.6:1 (mocha), under the 3:1 a control needs; the page colour on them is
+   6.7:1 or more. */
+html[data-skin] { --on-accent: var(--bg); }
+
 /* ember: "Ember" / 余烬
  * 暖夜灯。给觉得默认偏冷、霓虹太亮，夜里盯着字幕的人。
  * 琥珀特意往红拨过一点（#e8a05a → #ec9e5d）：原来那支离警告黄只有 ΔE 23.5，
@@ -228,9 +234,11 @@ html[data-skin="neon"] .sum-btn {
   font-family: var(--mono); letter-spacing: .6px;
   box-shadow: inset 0 0 24px -14px var(--accent);
 }
+/* .export-btn has a real 1px border since the quiet-studio pass, so it takes
+   the border colour like these two; an inset ring on top drew a 2px edge. */
 html[data-skin="neon"] .confirm-go,
-html[data-skin="neon"] .sum-btn { border-color: var(--accent); }
-html[data-skin="neon"] .export-btn,
+html[data-skin="neon"] .sum-btn,
+html[data-skin="neon"] .export-btn { border-color: var(--accent); }
 html[data-skin="neon"] .obtn.primary {
   box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 24px -14px var(--accent);
 }
