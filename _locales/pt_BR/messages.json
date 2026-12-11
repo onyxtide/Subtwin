@@ -1349,5 +1349,11 @@
   },
   "provLmStudio": {
     "message": "LM Studio (local)"
+  },
+  "pinyinModeLabel": {
+    "message": "Pronúncia sobre as palavras"
+  },
+  "pinyinKnownHint": {
+    "message": "Passe o cursor sobre uma palavra do idioma que você aprende para ver a pronúncia e o significado no seu idioma (pinyin para chinês, romaji para japonês, letras latinas para árabe, hebraico, russo, hindi e os demais). Clique para marcar como conhecida: a leitura some. Clique de novo para desfazer."
   }
 }

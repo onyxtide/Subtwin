@@ -67,6 +67,7 @@
         "fonts.js",
         "sites/youtube/site.js",
         "vendor/pinyin-pro.js",
+        "translit.js",
         "pinyin.js",
         "subparse.js",
         "content.js"
@@ -97,6 +98,7 @@
         "fonts.js",
         "sites/netflix/site.js",
         "vendor/pinyin-pro.js",
+        "translit.js",
         "pinyin.js",
         "subparse.js",
         "content.js"
@@ -128,6 +130,7 @@
         "fonts.js",
         "sites/crunchyroll/site.js",
         "vendor/pinyin-pro.js",
+        "translit.js",
         "pinyin.js",
         "subparse.js",
         "content.js"
