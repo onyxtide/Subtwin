@@ -1376,5 +1376,62 @@
   },
   "wordAiHint": {
     "message": "オフ：無料の辞書が答えます。オン：翻訳に使っているチャットモデル（翻訳サービス）が読み、意味、例文を返します。新しい単語ごとに小さなリクエストが発生します。"
+  },
+  "optNavWords": {
+    "message": "単語帳"
+  },
+  "wtKnown": {
+    "message": "知っている"
+  },
+  "wtStudy": {
+    "message": "学習する"
+  },
+  "wtLangLabel": {
+    "message": "言語"
+  },
+  "wtAllLangs": {
+    "message": "すべての言語"
+  },
+  "wtClear": {
+    "message": "このリストを空にする"
+  },
+  "wtMoveStudy": {
+    "message": "学習するへ移動"
+  },
+  "wtMoveKnown": {
+    "message": "知っているにする"
+  },
+  "wordCardSay": {
+    "message": "読み上げ"
+  },
+  "wordCardStudy": {
+    "message": "学習する"
+  },
+  "wordCardKnownBtn": {
+    "message": "知っている"
+  },
+  "wtIntro": {
+    "message": "視聴中に集めた単語を2つのリストに。読みとあなたの言語での意味つき。"
+  },
+  "wtAddPh": {
+    "message": "単語を追加（スペース区切り）"
+  },
+  "wtAnkiHint": {
+    "message": "Anki：ファイル、インポートで .txt を選択。表は単語、裏は読みと意味。"
+  },
+  "wtKnownHint": {
+    "message": "字幕でクリックした（または単語カードで印をつけた）単語。上に読みは表示されなくなります。"
+  },
+  "wtStudyHint": {
+    "message": "単語カードで星をつけた単語。知っているにするまで字幕で下線が引かれます。"
+  },
+  "wtEmptyKnown": {
+    "message": "知っている単語はまだありません。字幕の単語をクリックするか、上で追加してください。"
+  },
+  "wtEmptyStudy": {
+    "message": "学習する単語はまだありません。字幕の単語にマウスを乗せ、カードの星を押してください。"
+  },
+  "wtClearStudyConfirm": {
+    "message": "学習するの単語をすべて削除しますか？"
   }
 }

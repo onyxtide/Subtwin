@@ -1376,5 +1376,62 @@
   },
   "wordAiHint": {
     "message": "Disattivato: risponde un dizionario gratuito. Attivato: il modello di chat con cui traduci (Servizio di traduzione) dà lettura, significato e una frase d'esempio. Ogni parola nuova costa una piccola richiesta."
+  },
+  "optNavWords": {
+    "message": "Lessico"
+  },
+  "wtKnown": {
+    "message": "Conosciute"
+  },
+  "wtStudy": {
+    "message": "Da studiare"
+  },
+  "wtLangLabel": {
+    "message": "Lingua"
+  },
+  "wtAllLangs": {
+    "message": "Tutte le lingue"
+  },
+  "wtClear": {
+    "message": "Svuota l'elenco"
+  },
+  "wtMoveStudy": {
+    "message": "Sposta in Da studiare"
+  },
+  "wtMoveKnown": {
+    "message": "Segna come conosciuta"
+  },
+  "wordCardSay": {
+    "message": "Ascolta"
+  },
+  "wordCardStudy": {
+    "message": "Da studiare"
+  },
+  "wordCardKnownBtn": {
+    "message": "Conosciuta"
+  },
+  "wtIntro": {
+    "message": "Le parole che raccogli mentre guardi, in due elenchi, con lettura e significato nella tua lingua."
+  },
+  "wtAddPh": {
+    "message": "Aggiungi parole separate da spazi"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Importa, scegli il file .txt. Fronte: la parola. Retro: lettura e significato."
+  },
+  "wtKnownHint": {
+    "message": "Parole cliccate nei sottotitoli (o segnate sulla scheda). La loro lettura non appare più sopra."
+  },
+  "wtStudyHint": {
+    "message": "Parole segnate con la stella sulla scheda. Restano sottolineate nei sottotitoli finché non le segni come conosciute."
+  },
+  "wtEmptyKnown": {
+    "message": "Ancora nessuna parola conosciuta. Clicca una parola nei sottotitoli o aggiungine sopra."
+  },
+  "wtEmptyStudy": {
+    "message": "Ancora niente da studiare. Passa sopra una parola e premi la stella sulla sua scheda."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Rimuovere tutte le parole da Da studiare?"
   }
 }

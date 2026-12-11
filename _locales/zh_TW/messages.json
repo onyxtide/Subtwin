@@ -1549,5 +1549,62 @@
   },
   "wordAiHint": {
     "message": "關閉：由免費詞典提供。開啟：由你用來翻譯的聊天模型（翻譯服務）給出讀音、釋義和例句。每個新詞會產生一次小請求。"
+  },
+  "optNavWords": {
+    "message": "詞庫"
+  },
+  "wtKnown": {
+    "message": "已認識"
+  },
+  "wtStudy": {
+    "message": "待學習"
+  },
+  "wtLangLabel": {
+    "message": "語言"
+  },
+  "wtAllLangs": {
+    "message": "所有語言"
+  },
+  "wtClear": {
+    "message": "清空此列表"
+  },
+  "wtMoveStudy": {
+    "message": "移到待學習"
+  },
+  "wtMoveKnown": {
+    "message": "標為認識"
+  },
+  "wordCardSay": {
+    "message": "朗讀"
+  },
+  "wordCardStudy": {
+    "message": "待學習"
+  },
+  "wordCardKnownBtn": {
+    "message": "認識"
+  },
+  "wtIntro": {
+    "message": "邊看邊收集的詞，分成兩個列表，附讀音和你語言裡的釋義。"
+  },
+  "wtAddPh": {
+    "message": "加詞，用空格分開"
+  },
+  "wtAnkiHint": {
+    "message": "Anki：檔案，匯入，選這個 .txt 檔案。正面是詞，背面是讀音和釋義。"
+  },
+  "wtKnownHint": {
+    "message": "你在字幕裡點過的詞（或在詞卡上標記的）。它們上方不再顯示讀音。"
+  },
+  "wtStudyHint": {
+    "message": "你在詞卡上加星的詞。標為認識之前，它們在字幕裡帶底線。"
+  },
+  "wtEmptyKnown": {
+    "message": "還沒有認識的詞。點字幕裡的詞，或在上面新增。"
+  },
+  "wtEmptyStudy": {
+    "message": "還沒有待學習的詞。把指標停在字幕的詞上，點詞卡上的星。"
+  },
+  "wtClearStudyConfirm": {
+    "message": "清空待學習的所有詞？"
   }
 }

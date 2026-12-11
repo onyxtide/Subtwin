@@ -1376,5 +1376,62 @@
   },
   "wordAiHint": {
     "message": "Aus: ein kostenloses Wörterbuch antwortet. An: das Chatmodell, mit dem du übersetzt (Übersetzungsdienst), liefert Aussprache, Bedeutung und einen Beispielsatz. Jedes neue Wort kostet eine kleine Anfrage."
+  },
+  "optNavWords": {
+    "message": "Wortschatz"
+  },
+  "wtKnown": {
+    "message": "Bekannt"
+  },
+  "wtStudy": {
+    "message": "Zum Lernen"
+  },
+  "wtLangLabel": {
+    "message": "Sprache"
+  },
+  "wtAllLangs": {
+    "message": "Alle Sprachen"
+  },
+  "wtClear": {
+    "message": "Liste leeren"
+  },
+  "wtMoveStudy": {
+    "message": "Zu Zum Lernen verschieben"
+  },
+  "wtMoveKnown": {
+    "message": "Als bekannt markieren"
+  },
+  "wordCardSay": {
+    "message": "Anhören"
+  },
+  "wordCardStudy": {
+    "message": "Zum Lernen"
+  },
+  "wordCardKnownBtn": {
+    "message": "Bekannt"
+  },
+  "wtIntro": {
+    "message": "Die Wörter, die du beim Schauen sammelst, in zwei Listen, mit Aussprache und Bedeutung in deiner Sprache."
+  },
+  "wtAddPh": {
+    "message": "Wörter hinzufügen, durch Leerzeichen getrennt"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: Datei, Importieren, die .txt-Datei wählen. Vorderseite: das Wort. Rückseite: Aussprache und Bedeutung."
+  },
+  "wtKnownHint": {
+    "message": "Wörter, die du in den Untertiteln angeklickt (oder auf der Wortkarte markiert) hast. Ihre Aussprache wird nicht mehr darüber gezeigt."
+  },
+  "wtStudyHint": {
+    "message": "Wörter, die du auf der Wortkarte mit einem Stern markiert hast. Sie sind in den Untertiteln unterstrichen, bis du sie als bekannt markierst."
+  },
+  "wtEmptyKnown": {
+    "message": "Noch keine bekannten Wörter. Klicke ein Wort in den Untertiteln an oder füge oben welche hinzu."
+  },
+  "wtEmptyStudy": {
+    "message": "Noch nichts zum Lernen. Zeige auf ein Wort in den Untertiteln und drücke den Stern auf seiner Karte."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Alle Wörter aus Zum Lernen entfernen?"
   }
 }

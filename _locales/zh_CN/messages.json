@@ -1550,5 +1550,62 @@
   },
   "wordAiHint": {
     "message": "关闭：由免费词典提供。开启：由你用来翻译的聊天模型（翻译服务）给出读音、释义和例句。每个新词会产生一次小请求。"
+  },
+  "optNavWords": {
+    "message": "词库"
+  },
+  "wtKnown": {
+    "message": "已认识"
+  },
+  "wtStudy": {
+    "message": "待学习"
+  },
+  "wtLangLabel": {
+    "message": "语言"
+  },
+  "wtAllLangs": {
+    "message": "所有语言"
+  },
+  "wtClear": {
+    "message": "清空此列表"
+  },
+  "wtMoveStudy": {
+    "message": "移到待学习"
+  },
+  "wtMoveKnown": {
+    "message": "标为认识"
+  },
+  "wordCardSay": {
+    "message": "朗读"
+  },
+  "wordCardStudy": {
+    "message": "待学习"
+  },
+  "wordCardKnownBtn": {
+    "message": "认识"
+  },
+  "wtIntro": {
+    "message": "边看边收集的词，分成两个列表，附读音和你语言里的释义。"
+  },
+  "wtAddPh": {
+    "message": "加词，用空格分开"
+  },
+  "wtAnkiHint": {
+    "message": "Anki：文件，导入，选这个 .txt 文件。正面是词，背面是读音和释义。"
+  },
+  "wtKnownHint": {
+    "message": "你在字幕里点过的词（或在词卡上标记的）。它们上方不再显示读音。"
+  },
+  "wtStudyHint": {
+    "message": "你在词卡上加星的词。标为认识之前，它们在字幕里带下划线。"
+  },
+  "wtEmptyKnown": {
+    "message": "还没有认识的词。点字幕里的词，或在上面添加。"
+  },
+  "wtEmptyStudy": {
+    "message": "还没有待学习的词。把指针停在字幕的词上，点词卡上的星。"
+  },
+  "wtClearStudyConfirm": {
+    "message": "清空待学习的所有词？"
   }
 }

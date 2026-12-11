@@ -1138,6 +1138,7 @@ const SECTIONS = {
   start: { el: "secStart", title: "optNavStart", intro: "startIntro" },
   setup: { el: "detail", title: "optTitle", intro: "optIntro" },
   langs: { el: "secLangs", title: "optNavLangs", intro: "langsIntro" },
+  words: { el: "secWords", title: "optNavWords", intro: "wtIntro" },
   fonts: { el: "secFonts", title: "optNavFonts", intro: "fontsIntro" },
   readaloud: { el: "secReadaloud", title: "optNavReadaloud", intro: "ttsIntro" },
   about: { el: "secAbout", title: "optNavAbout", intro: "aboutIntro" }
@@ -2586,21 +2587,15 @@ function initReadaloud() {
     chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });
     pm.addEventListener("change", () => { chrome.storage.sync.set({ pinyinMode: pm.value }); });
   }
-  const kc = $("knownCount"), kclear = $("knownClear");
+  const kc = $("knownCount");
   const paintKnown = () => chrome.storage.local.get({ knownWords: [] }, (got) => {
     const n = ((got && got.knownWords) || []).length;
     if (kc) kc.textContent = tsub("pinyinKnownCount", [String(n)], n + " known words");
-    if (kclear) kclear.disabled = n === 0;
   });
-  if (kc || kclear) {
+  if (kc) {
     paintKnown();
     chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.knownWords) paintKnown(); });
   }
-  if (kclear) kclear.addEventListener("click", () => {
-    if (window.confirm(t("pinyinKnownClearConfirm", "Forget every word marked as known?"))) {
-      chrome.storage.local.set({ knownWords: [], knownInfo: {} });
-    }
-  });
   initKnownList();
   const follow = $("ttsFollowSpeed");
   if (follow) {
@@ -3652,53 +3647,130 @@ chrome.storage.sync.get(
 });                                // ← self.YTDS_I18N.init() gate around boot
 
 
-// ---- known words: the list, add, delete, export ---------------------------
-// Words marked as known in the player live in storage.local: knownWords (the
-// set the player reads) and knownInfo (pinyin, meaning, when). This list is
-// the reader's view of both: delete one, add some by hand, export them as a
-// spreadsheet or as an Anki deck.
+// ---- Word Thesaurus: Known and To study ------------------------------------
+// Words collected in the player live in storage.local: knownWords (the set the
+// player reads) + knownInfo, and studyInfo (starred on the word card). Each
+// entry: {py: reading, tr: meaning in "My language", lang: that language,
+// l: the word's own language, t: when}. This pane is the reader's view of both
+// lists: filter by language, add by hand, move a word between the lists,
+// hear it, delete it, export it as a spreadsheet or an Anki deck.
+const WT_HAN = /[㐀-鿿豈-﫿]/;
+const WT_KANA = /[぀-ヿ]/;
+const WT_HANGUL = /[가-힯]/;
+let wtList = "known";
 function knownPinyin(w) {
   try { return self.pinyinPro ? self.pinyinPro.pinyin(w, { toneType: "symbol" }) : ""; }
   catch (_e) { return ""; }
 }
-function knownLoad() {
-  return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {} }, (got) => {
-    res({ words: (got && got.knownWords) || [], info: (got && got.knownInfo) || {} });
+function wtBase(l) { return String(l || "").toLowerCase().split(/[-_]/)[0]; }
+// Older entries carry no language: Chinese was the only one that could be
+// marked then, so a word in Han characters is Chinese.
+function wtLangOf(w, i) {
+  if (i && i.l) return i.l;
+  if (WT_KANA.test(w)) return "ja";
+  if (WT_HANGUL.test(w)) return "ko";
+  if (WT_HAN.test(w)) return "zh-CN";
+  return "";
+}
+function wtReading(w, l) {
+  if (WT_HAN.test(w) && !/^(ja|ko)/.test(l || "")) return knownPinyin(w);
+  return self.DS_TRANSLIT ? self.DS_TRANSLIT.romanize(w, l) : "";
+}
+function wtKey(w) {
+  return /[A-Za-zÀ-ɏͰ-ϿЀ-ӿ԰-֏Ⴀ-ჿ]/.test(w) ? w.toLowerCase() : w;
+}
+function wtLoad() {
+  return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {}, studyInfo: {} }, (got) => {
+    got = got || {};
+    res({ words: got.knownWords || [], info: got.knownInfo || {}, study: got.studyInfo || {} });
   }));
 }
-function knownRows(data) {
-  return data.words.map((w) => {
-    const i = data.info[w] || {};
-    return { w, py: i.py || knownPinyin(w), tr: i.tr || "", t: i.t || 0 };
-  }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w, "zh"));
+function wtRows(d, list) {
+  const src = list === "study" ? Object.keys(d.study) : d.words;
+  const info = list === "study" ? d.study : d.info;
+  return src.map((w) => {
+    const i = info[w] || {};
+    const l = wtLangOf(w, i);
+    return { w, l, py: i.py || wtReading(w, l), tr: i.tr || "", t: i.t || 0 };
+  }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w));
 }
-async function knownRemove(word) {
-  const d = await knownLoad();
-  delete d.info[word];
-  chrome.storage.local.set({ knownWords: d.words.filter((x) => x !== word), knownInfo: d.info });
+function wtLangName(code) {
+  const L = self.YTDS_LANGS;
+  const e = L && (L.get(code) || L.all().find((x) => wtBase(x.code) === wtBase(code)));
+  return e ? e.native : code;
 }
-async function knownAddWords(list) {
-  const d = await knownLoad();
-  const have = new Set(d.words);
+function wtSave(d) {
+  chrome.storage.local.set({ knownWords: d.words, knownInfo: d.info, studyInfo: d.study });
+}
+async function wtRemove(list, word) {
+  const d = await wtLoad();
+  if (list === "study") delete d.study[word];
+  else { delete d.info[word]; d.words = d.words.filter((x) => x !== word); }
+  wtSave(d);
+}
+async function wtMove(from, word) {
+  const d = await wtLoad();
+  if (from === "known") {
+    d.study[word] = Object.assign({}, d.info[word] || {}, { t: Date.now() });
+    delete d.info[word];
+    d.words = d.words.filter((x) => x !== word);
+  } else {
+    d.info[word] = Object.assign({}, d.study[word] || {}, { t: Date.now() });
+    if (!d.words.includes(word)) d.words.push(word);
+    delete d.study[word];
+  }
+  wtSave(d);
+}
+async function wtAddWords(list, raw, langPick) {
+  const d = await wtLoad();
   const fresh = [];
-  for (const w of list) {
-    if (!w || have.has(w)) continue;
-    have.add(w);
-    fresh.push(w);
-    d.info[w] = { py: knownPinyin(w), tr: "", lang: state.targetLang, t: Date.now() };
+  for (const w0 of raw) {
+    const w = wtKey(w0);
+    if (!w) continue;
+    const l = langPick || wtLangOf(w, null) || state.learnLang || "";
+    const has = list === "study" ? !!d.study[w] : d.words.includes(w);
+    if (has) continue;
+    const entry = { py: wtReading(w, l), tr: "", lang: state.targetLang, l, t: Date.now() };
+    if (list === "study") { d.study[w] = entry; }
+    else { d.words.push(w); d.info[w] = entry; }
+    // A word is on one list at a time.
+    if (list === "study" && d.words.includes(w)) { d.words = d.words.filter((x) => x !== w); delete d.info[w]; }
+    if (list === "known") delete d.study[w];
+    fresh.push([w, l]);
   }
   if (!fresh.length) return;
-  chrome.storage.local.set({ knownWords: Array.from(have), knownInfo: d.info });
-  // Meanings in "My language", one request per word, filled in as they come.
-  for (const w of fresh) {
-    const resp = await sendToBackground({ type: "translate", text: w, targetLang: state.targetLang });
-    const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
-    if (!tr || tr === w) continue;
-    const cur = await knownLoad();
-    if (!cur.words.includes(w)) continue;
-    cur.info[w] = Object.assign({}, cur.info[w], { tr, lang: state.targetLang });
-    chrome.storage.local.set({ knownInfo: cur.info });
+  wtSave(d);
+  // Meaning (and a reading the page cannot work out) filled in as they come.
+  for (const [w, l] of fresh) {
+    let tr = "", py = "";
+    if (l && !WT_HAN.test(w)) {
+      const r = await sendToBackground({ type: "wordInfo", word: w, lang: l, targetLang: state.targetLang });
+      if (r && r.ok) { tr = r.tr || ""; py = r.roman || ""; }
+    } else {
+      const r = await sendToBackground({ type: "translate", text: w, targetLang: state.targetLang });
+      tr = r && r.ok && r.translated ? String(r.translated).trim() : "";
+    }
+    if ((!tr || tr === w) && !py) continue;
+    const cur = await wtLoad();
+    const box = list === "study" ? cur.study : cur.info;
+    if (!box[w]) continue;
+    box[w] = Object.assign({}, box[w], tr && tr !== w ? { tr, lang: state.targetLang } : {}, !box[w].py && py ? { py } : {});
+    wtSave(cur);
   }
+}
+function wtSay(word, lang) {
+  const synth = self.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
+  try {
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = lang || "";
+    const base = wtBase(lang);
+    const v = (synth.getVoices() || []).filter((x) => wtBase(x.lang) === base);
+    if (v.length) u.voice = v.find((x) => x.localService) || v[0];
+    u.rate = 0.9;
+    synth.speak(u);
+  } catch (_e) { /* no voice for this language */ }
 }
 function knownDownload(name, text, mime) {
   const a = document.createElement("a");
@@ -3708,64 +3780,150 @@ function knownDownload(name, text, mime) {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
+const WT_SVG = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const WT_ICON = {
+  say: '<svg ' + WT_SVG + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
+  star: '<svg ' + WT_SVG + '><path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/></svg>',
+  known: '<svg ' + WT_SVG + '><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  del: '<svg ' + WT_SVG + '><path d="M7 7l10 10M17 7L7 17"/></svg>'
+};
 function initKnownList() {
   const list = $("knownList");
   if (!list) return;
   const filter = $("knownFilter"), add = $("knownAdd"), addBtn = $("knownAddBtn");
+  const langSel = $("wtLang"), hint = $("wtHint");
+  const tabs = [...document.querySelectorAll(".wt-tab")];
+  let langPick = "";            // "" = all languages
+  const iconBtn = (cls, icon, label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-act " + cls;
+    b.innerHTML = icon;
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    return b;
+  };
   const paint = async () => {
-    const rows = knownRows(await knownLoad());
+    const d = await wtLoad();
+    const all = { known: wtRows(d, "known"), study: wtRows(d, "study") };
+    $("wtKnownN").textContent = String(all.known.length);
+    $("wtStudyN").textContent = String(all.study.length);
+    // The language filter offers the languages that have words, plus the one
+    // being learned.
+    const langs = new Map();
+    for (const r of all.known.concat(all.study)) if (r.l) langs.set(wtBase(r.l), r.l);
+    if (state.learnLang && !langs.has(wtBase(state.learnLang))) langs.set(wtBase(state.learnLang), state.learnLang);
+    if (langSel) {
+      langSel.textContent = "";
+      const o0 = document.createElement("option");
+      o0.value = ""; o0.textContent = t("wtAllLangs", "All languages");
+      langSel.appendChild(o0);
+      for (const code of [...langs.values()].sort((a, b) => wtLangName(a).localeCompare(wtLangName(b)))) {
+        const o = document.createElement("option");
+        o.value = code; o.textContent = wtLangName(code);
+        langSel.appendChild(o);
+      }
+      if (langPick && ![...langs.values()].includes(langPick)) langPick = "";
+      langSel.value = langPick;
+    }
+    tabs.forEach((b) => {
+      const on = b.dataset.list === wtList;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (hint) hint.textContent = wtList === "study"
+      ? t("wtStudyHint", "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.")
+      : t("wtKnownHint", "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.");
     const q = String((filter && filter.value) || "").trim().toLowerCase();
     list.textContent = "";
-    for (const r of rows) {
-      if (q && !(r.w.includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
+    const other = wtList === "study" ? "known" : "study";
+    for (const r of all[wtList]) {
+      if (langPick && wtBase(r.l) !== wtBase(langPick)) continue;
+      if (q && !(r.w.toLowerCase().includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
       const li = document.createElement("li");
-      const hz = document.createElement("span"); hz.className = "kw-hz"; hz.lang = "zh"; hz.textContent = r.w;
+      const hz = document.createElement("span"); hz.className = "kw-hz"; hz.textContent = r.w;
+      if (r.l) hz.lang = r.l;
+      hz.dir = "auto";
       const py = document.createElement("span"); py.className = "kw-py"; py.textContent = r.py;
       const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr;
-      const del = document.createElement("button");
-      del.type = "button"; del.className = "kw-del"; del.textContent = "×";
-      del.title = t("knownDelete", "Remove"); del.setAttribute("aria-label", t("knownDelete", "Remove") + " " + r.w);
-      del.addEventListener("click", () => knownRemove(r.w));
-      li.append(hz, py, tr, del);
+      if (!langPick && r.l) {
+        const chip = document.createElement("span"); chip.className = "kw-lang"; chip.textContent = wtLangName(r.l);
+        tr.prepend(chip);
+      }
+      const acts = document.createElement("span"); acts.className = "kw-acts";
+      const say = iconBtn("kw-say", WT_ICON.say, t("wordCardSay", "Say it") + " " + r.w);
+      say.addEventListener("click", () => wtSay(r.w, r.l));
+      const mv = other === "study"
+        ? iconBtn("kw-move", WT_ICON.star, t("wtMoveStudy", "Move to To study"))
+        : iconBtn("kw-move", WT_ICON.known, t("wtMoveKnown", "Mark as known"));
+      mv.addEventListener("click", () => wtMove(wtList, r.w));
+      const del = iconBtn("kw-del", WT_ICON.del, t("knownDelete", "Remove") + " " + r.w);
+      del.addEventListener("click", () => wtRemove(wtList, r.w));
+      acts.append(say, mv, del);
+      li.append(hz, py, tr, acts);
       list.appendChild(li);
     }
     if (!list.children.length) {
       const li = document.createElement("li");
       li.className = "kw-empty";
-      li.textContent = t("knownEmpty", "No words yet. Click a word in a Chinese subtitle, or add some above.");
+      li.textContent = wtList === "study"
+        ? t("wtEmptyStudy", "Nothing to study yet. Hover a word in the subtitles and press the star on its card.")
+        : t("wtEmptyKnown", "No known words yet. Click a word in the subtitles, or add some above.");
       list.appendChild(li);
     }
+    const clr = $("wtClear");
+    if (clr) clr.disabled = !all[wtList].length;
   };
   paint();
   chrome.storage.onChanged.addListener((ch, area) => {
-    if (area === "local" && (ch.knownWords || ch.knownInfo)) paint();
+    if (area === "local" && (ch.knownWords || ch.knownInfo || ch.studyInfo)) paint();
   });
+  tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; paint(); }));
+  if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; paint(); });
   if (filter) filter.addEventListener("input", paint);
   const doAdd = () => {
     const words = String(add.value || "").split(/[\s,，、;；\/]+/).map((x) => x.trim()).filter(Boolean);
     add.value = "";
-    knownAddWords(words);
+    wtAddWords(wtList, words, langPick);
   };
   if (addBtn) addBtn.addEventListener("click", doAdd);
   if (add) add.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doAdd(); } });
+  const clr = $("wtClear");
+  if (clr) clr.addEventListener("click", async () => {
+    const msg = wtList === "study"
+      ? t("wtClearStudyConfirm", "Remove every word from To study?")
+      : t("pinyinKnownClearConfirm", "Forget every word marked as known?");
+    if (!window.confirm(msg)) return;
+    const d = await wtLoad();
+    const hit = (w, i) => !langPick || wtBase(wtLangOf(w, i)) === wtBase(langPick);
+    if (wtList === "study") { for (const w of Object.keys(d.study)) if (hit(w, d.study[w])) delete d.study[w]; }
+    else {
+      d.words = d.words.filter((w) => !hit(w, d.info[w]));
+      for (const w of Object.keys(d.info)) if (!d.words.includes(w)) delete d.info[w];
+    }
+    wtSave(d);
+  });
+  const shown = async () => wtRows(await wtLoad(), wtList)
+    .filter((r) => !langPick || wtBase(r.l) === wtBase(langPick));
+  const fileBase = () => (wtList === "study" ? "words-to-study" : "known-words") + (langPick ? "-" + wtBase(langPick) : "");
   const csvCell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
   const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
   const csv = $("knownCsv"), anki = $("knownAnki");
   if (csv) csv.addEventListener("click", async () => {
-    const rows = knownRows(await knownLoad());
-    const lines = ["word,pinyin,meaning,added"].concat(rows.map((r) =>
-      [r.w, r.py, r.tr, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",")));
-    // BOM so Excel opens the Chinese as UTF-8.
-    knownDownload("known-words.csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+    const rows = await shown();
+    const lines = ["word,reading,meaning,language,added"].concat(rows.map((r) =>
+      [r.w, r.py, r.tr, r.l, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",")));
+    // BOM so Excel opens every script as UTF-8.
+    knownDownload(fileBase() + ".csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
   });
   if (anki) anki.addEventListener("click", async () => {
-    const rows = knownRows(await knownLoad());
+    const rows = await shown();
     // Anki's text import (File > Import) reads these header lines: tab
     // separated, HTML allowed, Basic note type, one deck. Front is the word,
-    // back is the pinyin over the meaning.
-    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:Subtwin known words",
-      "#columns:Front\tBack"];
+    // back is its reading over the meaning.
+    const deck = wtList === "study" ? "Subtwin words to study" : "Subtwin known words";
+    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:" + deck, "#columns:Front\tBack"];
     const body = rows.map((r) => ankiCell(r.w) + "\t" + ankiCell(r.py) + (r.tr ? "<br>" + ankiCell(r.tr) : ""));
-    knownDownload("known-words-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
+    knownDownload(fileBase() + "-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
   });
 }
