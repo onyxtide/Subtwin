@@ -27,6 +27,14 @@
     const v = getVideo();
     return v ? (v.closest("[data-uia*='player']") || v.parentElement) : null;
   }
+  // Caption text without ruby readings (<rt>, <rp>): 東京 over とうきょう
+  // reads 東京, not 東京とうきょう.
+  function textNoRuby(el) {
+    if (!el.querySelector || !el.querySelector("rt, rp")) return el.textContent || "";
+    const c = el.cloneNode(true);
+    c.querySelectorAll("rt, rp").forEach((n) => n.remove());
+    return c.textContent || "";
+  }
   // Netflix's own subtitle layer: hidden by site.css while we are active, but
   // still in the DOM, so the fallback can read it.
   function readNativeCaption() {
@@ -35,7 +43,7 @@
     const spans = box.querySelectorAll(".player-timedtext-text-container");
     const parts = [];
     (spans.length ? spans : [box]).forEach((s) => {
-      const t = (s.innerText || s.textContent || "").replace(/\s+/g, " ").trim();
+      const t = textNoRuby(s).replace(/\s+/g, " ").trim();
       if (t) parts.push(t);
     });
     return parts.join(" ").trim();
@@ -63,7 +71,7 @@
   // player API seeks safely, and only the page world can reach it.
   function seek(sec) {
     try {
-      window.postMessage({ source: "ytds-content", type: "seek", ms: Math.round(sec * 1000) }, "*");
+      window.postMessage({ source: "ytds-content", type: "seek", ms: Math.round(sec * 1000) }, location.origin);
     } catch (_e) { /* ignore */ }
   }
 

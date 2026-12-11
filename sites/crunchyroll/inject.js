@@ -37,117 +37,27 @@
       window.postMessage(Object.assign(
         { source: "ytds-inject", type, videoId: currentVideoId, nonce: reqNonce },
         extra || {}
-      ), "*");
+      ), location.origin);
     } catch (_e) { /* never throw */ }
   }
 
+  // Language matching and the subtitle readers: sites/common/subtext.js
+  // (loaded first), the same code the other sites and the reader's own
+  // files use.
+  const T = window.__dsSubText;
+  const isSameLang = T.isSameLang;
   // Which language the second line is translated INTO, for a track in
   // trackL. The learning language is always on screen: subtitles already in
-  // it get the reader's own language underneath; any other track gets the
-  // learning language. With no learning language set, the old single target.
+  // it (any script of it) get the reader's own language underneath; any other
+  // track gets the learning language. With no learning language set, the old
+  // single target.
   function forLangFor(trackL) {
     const learn = cfg && cfg.learnLang;
-    if (learn && trackL && !isSameLang(trackL, learn)) return learn;
-    return cfg.targetLang;
+    if (learn && trackL && !T.isLangOf(trackL, learn)) return learn;
+    return cfg && cfg.targetLang;
   }
-  function isSameLang(track, target) {
-    const norm = (c) => {
-      c = String(c || "").toLowerCase();
-      if (c === "zh-cn" || c === "zh-sg" || c === "zh-hans") return "zh-hans";
-      if (c === "zh-tw" || c === "zh-hk" || c === "zh-hant") return "zh-hant";
-      return c;
-    };
-    const a = norm(track), b = norm(target);
-    if (!a || !b) return false;
-    if (a === b) return true;
-    const ab = a.split("-")[0], bb = b.split("-")[0];
-    if (ab !== bb) return false;
-    if (ab === "zh") return false;
-    return true;
-  }
-
-  // ---- parsers -------------------------------------------------------------
-  const CJK = /[　-ヿ㐀-鿿豈-﫿＀-￯]/;
-  function joinText(a, b) {
-    if (!a) return b;
-    if (!b) return a;
-    if (CJK.test(a.slice(-1)) && CJK.test(b.charAt(0))) return a + b;
-    return a + " " + b;
-  }
-  function cleanLine(raw) {
-    return raw.split("\n").map((s) => s.replace(/\s+/g, " ").trim())
-      .filter(Boolean).reduce(joinText, "");
-  }
-  function assTime(s) {
-    const m = /^(\d+):(\d{1,2}):(\d{1,2})(?:[.:](\d+))?/.exec(String(s || "").trim());
-    if (!m) return NaN;
-    return ((+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? parseFloat("0." + m[4]) : 0)) * 1000;
-  }
-  // Dialogue only: typesetting (signs placed with \pos/\move, vector drawings,
-  // styles named for signs) is part of the picture, not the speech.
-  const SIGN_STYLE = /sign|typeset|^ts\b|title|logo|caption box/i;
-  function parseAss(text) {
-    const lines = String(text).replace(/\r/g, "").split("\n");
-    let inEvents = false;
-    let fmt = null;
-    const byTime = new Map();
-    const order = [];
-    for (const line of lines) {
-      const sec = /^\s*\[(.+)\]\s*$/.exec(line);
-      if (sec) { inEvents = /events/i.test(sec[1]); fmt = null; continue; }
-      if (!inEvents) continue;
-      if (/^Format:/i.test(line)) {
-        fmt = line.slice(line.indexOf(":") + 1).split(",").map((s) => s.trim().toLowerCase());
-        continue;
-      }
-      if (!/^Dialogue:/i.test(line)) continue;
-      const f = fmt || ["layer", "start", "end", "style", "name", "marginl", "marginr", "marginv", "effect", "text"];
-      const body = line.slice(line.indexOf(":") + 1);
-      const parts = [];
-      let i = 0;
-      for (let k = 0; k < f.length - 1; k++) {
-        const j = body.indexOf(",", i);
-        if (j < 0) break;
-        parts.push(body.slice(i, j)); i = j + 1;
-      }
-      parts.push(body.slice(i));
-      const get = (name) => { const k = f.indexOf(name); return k >= 0 ? (parts[k] || "") : ""; };
-      const raw = get("text");
-      if (/\\(pos|move|p[1-9])\b|\\p[1-9]/.test(raw)) continue;
-      if (SIGN_STYLE.test(get("style").trim())) continue;
-      const s = assTime(get("start")), e = assTime(get("end"));
-      if (!isFinite(s) || !isFinite(e)) continue;
-      const t = cleanLine(raw.replace(/\{[^}]*\}/g, "").replace(/\\[Nn]/g, "\n").replace(/\\h/g, " "));
-      if (!t) continue;
-      const key = Math.round(s) + "|" + Math.round(e);
-      if (byTime.has(key)) {
-        const c = byTime.get(key);
-        if (c.text.indexOf(t) < 0) c.text = joinText(c.text, t);
-      } else { const c = { s, e, text: t }; byTime.set(key, c); order.push(c); }
-    }
-    order.sort((a, b) => a.s - b.s);
-    return order.map((c) => ({ start: Math.round(c.s), dur: Math.max(0, Math.round(c.e - c.s)), text: c.text, lastOff: Math.round(c.s) }));
-  }
-  function vttTime(v) {
-    const m = /^(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})/.exec(String(v).trim());
-    if (!m) return NaN;
-    return ((+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3])) * 1000 + (+m[4]);
-  }
-  function parseVtt(text) {
-    const out = [];
-    for (const blk of String(text).replace(/\r/g, "").split(/\n\n+/)) {
-      const lines = blk.split("\n");
-      const i = lines.findIndex((l) => l.indexOf("-->") >= 0);
-      if (i < 0) continue;
-      const [a, b] = lines[i].split("-->");
-      const s = vttTime(a), e = vttTime(b);
-      if (!isFinite(s) || !isFinite(e)) continue;
-      const t = cleanLine(lines.slice(i + 1).join("\n").replace(/<[^>]+>/g, "")
-        .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " "));
-      if (t) out.push({ start: Math.round(s), dur: Math.max(0, Math.round(e - s)), text: t, lastOff: Math.round(s) });
-    }
-    return out;
-  }
+  const parseVtt = T.parseTimed;
+  const parseAss = T.parseAss;
   function parseAny(text, format) {
     const h = String(text || "").replace(/^﻿/, "").trimStart();
     if (format === "vtt" || /^WEBVTT/.test(h)) return parseVtt(h);
@@ -155,8 +65,13 @@
   }
 
   // ---- tracks from the playback answer -------------------------------------
-  // play: { guid, videoIds (its guid + the page it arrived on), tracks: [{lang, kind, format, url}], audio }
+  // play: { guid, videoIds (its guid, + the page it arrived on when it is
+  // that page's answer), tracks: [{lang, kind, format, url}], audio }
   let play = null;
+  // Every answer seen, by guid: the player asks for the NEXT episode near the
+  // end of this one, and that answer must wait for its own page rather than
+  // replace this one's.
+  const plays = new Map();
   let shown = null;             // { videoId, url, lang }
   const textCache = new Map();  // url -> text
 
@@ -173,8 +88,18 @@
     // The answer belongs to its own guid, and to the page it arrived on: an
     // audio switch loads the dub as another episode, and the address can
     // change before or after its answer arrives.
-    play = { guid, videoIds: [guid, videoIdFromLocation()], tracks, audio: json.audioLocale || "" };
-    produce(false);
+    const here = videoIdFromLocation();
+    const audio = json.audioLocale || "";
+    const cur = play && playIsFor(here) ? play : null;
+    // Another guid answered on this page. With a different audio it is the
+    // dub the viewer switched to (loaded as its own episode): it becomes this
+    // page's answer. With the same audio it is a prefetch of the next
+    // episode: kept for that page only.
+    const forHere = guid === here || !cur || cur.guid === guid || (cur.audio !== audio);
+    const entry = { guid, videoIds: forHere ? [guid, here] : [guid], tracks, audio };
+    plays.set(guid, entry);
+    while (plays.size > 6) plays.delete(plays.keys().next().value);
+    if (forHere) { play = entry; produce(false); }
   }
 
   function pickTrack() {
@@ -184,51 +109,84 @@
     const all = subs.concat(ccs);
     const want = cfg && cfg.learnLang;
     return (want && all.find((t) => isSameLang(t.lang, want))) ||
+      (want && all.find((t) => T.isLangOf(t.lang, want))) ||
       (want && all.find((t) => isSameLang(t.lang, cfg.targetLang))) ||
       (play.audio && all.find((t) => isSameLang(t.lang, play.audio))) ||
       all.find((t) => /^en/i.test(t.lang)) || all[0];
   }
 
   function playIsFor(vid) { return !!play && !!vid && play.videoIds.indexOf(vid) >= 0; }
+  // On arriving at a page, an answer that came earlier for it (a prefetch).
+  function adoptPlayFor(vid) {
+    if (!vid || playIsFor(vid)) return;
+    const p = plays.get(vid);
+    if (p) play = p;
+  }
 
+  // "Nothing to show" for the episode and request it was meant for only.
+  function postNocues(vid, nonce, extra) {
+    if (videoIdFromLocation() === vid && nonce === reqNonce && cfg) post("nocues", extra);
+  }
+  async function fetchText(url) {
+    let text = textCache.get(url);
+    if (text != null) return text;
+    const r = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    text = await r.text();
+    textCache.set(url, text);
+    while (textCache.size > 6) textCache.delete(textCache.keys().next().value);
+    return text;
+  }
   async function produce(force) {
     if (!cfg || !play) return;
     const vid = videoIdFromLocation();
     // An answer for the page we were on before a navigation is not this one.
     if (!playIsFor(vid)) return;
     const tr = pickTrack();
+    const nonce = reqNonce;
     // No subtitle file at all in this version (dubs usually have none): say
     // so, so the reader is told instead of shown an empty box.
-    if (!tr) { post("nocues", play.tracks.length ? {} : { reason: "notracks" }); return; }
+    if (!tr) { postNocues(vid, nonce, play.tracks.length ? {} : { reason: "notracks" }); return; }
     if (!force && shown && shown.videoId === vid && shown.url === tr.url) return;
-    const nonce = reqNonce;
-    let text = textCache.get(tr.url);
-    if (text == null) {
-      try {
-        const r = await fetch(tr.url, { credentials: "omit" });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        text = await r.text();
-        textCache.set(tr.url, text);
-        while (textCache.size > 6) textCache.delete(textCache.keys().next().value);
-      } catch (_e) {
-        if (videoIdFromLocation() === vid) post("nocues");
-        return;
-      }
+    clearNocuesTimer();
+    // A "sub" track of a dub often holds only the signs: no dialogue at all.
+    // Then the [CC] track in the same language is the one to read.
+    const tries = [tr].concat(tr.kind === "sub"
+      ? play.tracks.filter((t) => t.kind === "cc" && T.isLangOf(t.lang, tr.lang)) : []);
+    let cues = [], used = tr;
+    for (const t of tries) {
+      let text;
+      try { text = await fetchText(t.url); } catch (_e) { postNocues(vid, nonce); return; }
+      if (!cfg || videoIdFromLocation() !== vid || nonce !== reqNonce) return;
+      cues = parseAny(text, t.format);
+      used = t;
+      if (cues.length) break;
     }
-    if (videoIdFromLocation() !== vid || nonce !== reqNonce) return;
-    const cues = parseAny(text, tr.format);
-    if (!cues.length) { post("nocues"); return; }
-    shown = { videoId: vid, url: tr.url, lang: tr.lang };
+    if (!cues.length) { postNocues(vid, nonce); return; }
+    shown = { videoId: vid, url: used.url, lang: used.lang, format: used.format };
     currentVideoId = vid;
     post("cues", {
       cues, tcues: null, aligned: null, trackKind: "manual",
-      sameLang: isSameLang(tr.lang, forLangFor(tr.lang)),
-      forLang: forLangFor(tr.lang),
+      sameLang: isSameLang(used.lang, forLangFor(used.lang)),
+      forLang: forLangFor(used.lang),
       tlangStatus: 0,
-      trackId: "cr:" + vid + ":" + tr.kind + "|" + tr.lang,
+      trackId: "cr:" + vid + ":" + used.kind + "|" + used.lang,
       audioLang: (play && play.audio) || "",
       nonce: reqNonce,
     });
+  }
+
+  // No answer for this page after a while: say so (once, for this request).
+  let nocuesTimer = 0;
+  function clearNocuesTimer() { if (nocuesTimer) { clearTimeout(nocuesTimer); nocuesTimer = 0; } }
+  function armNocuesTimer() {
+    clearNocuesTimer();
+    const vid = videoIdFromLocation(), nonce = reqNonce;
+    if (!vid) return;
+    nocuesTimer = setTimeout(() => {
+      nocuesTimer = 0;
+      if (!shown || shown.videoId !== vid) postNocues(vid, nonce);
+    }, 15000);
   }
 
   // ---- native subtitle layer: hidden while active ----------------------------
@@ -259,29 +217,39 @@
       const vid = videoIdFromLocation();
       if (vid !== currentVideoId) {
         currentVideoId = vid; shown = null;
+        clearNocuesTimer();
+        adoptPlayFor(vid);
         if (cfg && playIsFor(vid)) produce(false);   // its answer came first
+        else if (cfg && vid) armNocuesTimer();
       }
       syncNativeHidden();
     } catch (_e) { /* never throw */ }
   }, 500);
 
-  const duck = window.__dsMakeDuck(post, () => window.__dsVideoShim());
+  // Taken now, at document_start, before any page script could replace them.
+  const shim = window.__dsVideoShim;
+  const duck = window.__dsMakeDuck(post, () => shim());
 
   window.addEventListener("message", (evt) => {
     try {
-      if (evt.source !== window) return;
+      if (evt.source !== window || evt.origin !== location.origin) return;
       const d = evt.data;
       if (!d || d.source !== "ytds-content") return;
-      if (d.type === "bye") { cfg = null; syncNativeHidden(); return; }
+      if (d.type === "bye") {
+        cfg = null; clearNocuesTimer(); syncNativeHidden();
+        try { duck(false); } catch (_e) { /* ignore */ }
+        return;
+      }
       if (d.type === "config") {
         cfg = { targetLang: d.targetLang, learnLang: d.learnLang || "" };
         if (typeof d.nonce === "number") reqNonce = d.nonce;
         currentVideoId = videoIdFromLocation();
+        adoptPlayFor(currentVideoId);
         if (playIsFor(currentVideoId)) produce(true);
-        else setTimeout(() => { if (!shown && cfg) post("nocues"); }, 15000);
+        else armNocuesTimer();
       } else if (d.type === "export-request") {
         const text = shown && textCache.get(shown.url);
-        const cues = text ? parseAny(text) : [];
+        const cues = text ? parseAny(text, shown.format) : [];
         post("exportdata", cues.length
           ? { ok: true, cues, tcues: null, aligned: null, transStatus: 0, exportId: d.exportId }
           : { ok: false, exportId: d.exportId });
@@ -292,7 +260,10 @@
   }, false);
 
   // ---- hooks: read the playback answer from the page's own request -----------
-  const sameOrigin = (url) => /^\/(?!\/)/.test(url) || url.indexOf(location.origin + "/") === 0;
+  // The site's own requests: relative, or to crunchyroll.com and its
+  // subdomains (the API host is not always www).
+  const sameOrigin = (url) => /^\/(?!\/)/.test(url) ||
+    /^https:\/\/(?:[a-z0-9-]+\.)*crunchyroll\.com\//i.test(url);
   try {
     const rawFetch = window.fetch;
     window.fetch = function (res) {
@@ -311,9 +282,11 @@
       try {
         const u = String(url || "");
         const m = sameOrigin(u) && PLAY_RE.exec(u);
-        if (m) {
+        if (m && !this.__dsPlayHooked) {
+          this.__dsPlayHooked = true;
           this.addEventListener("load", () => {
             try {
+              if (this.status < 200 || this.status >= 300) return;   // error JSON is no answer
               onPlay(this.responseType === "json" ? this.response : JSON.parse(this.responseText), m[1]);
             } catch (_e) { /* ignore */ }
           });
@@ -323,5 +296,4 @@
     };
   } catch (_e) { /* never throw */ }
 
-  window.__dsCrunchyParse = parseAny;   // for the test page only
 })();

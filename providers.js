@@ -767,6 +767,20 @@
   // Our fifty target codes onto the Azure locale whose voices speak them. Only
   // needed to narrow the "list every voice" response: synthesis itself needs no
   // locale, because the multilingual family follows the text.
+  // The language a line is read in can come as any tag (a word line's
+  // "en-US", "ja-JP", "zh-Hans", "he", "nb", "yue-HK"), while the tables here
+  // and in background.js are keyed by the extension's own language codes
+  // ("en", "ja", "zh-CN", "zh-TW", "iw", "no", "fil"). This maps one onto the
+  // other; an exact lookup missed every regional or alias tag and answered
+  // "unsupported language" for a language that was supported.
+  function ttsLangKey(code) {
+    const l = String(code || "").trim().replace(/_/g, "-").toLowerCase();
+    if (!l) return "";
+    if (/^(?:zh|cmn)(?:-|$)/.test(l)) return /hant|-tw|-hk|-mo/.test(l) ? "zh-TW" : "zh-CN";
+    const base = l.split("-")[0];
+    const alias = { he: "iw", nb: "no", nn: "no", tl: "fil", in: "id", ji: "yi" };
+    return alias[base] || base;
+  }
   const AZURE_TTS_LOCALE = {
     "zh-CN": "zh-CN", "zh-TW": "zh-TW", "en": "en-US", "ja": "ja-JP",
     "ko": "ko-KR", "es": "es-ES", "fr": "fr-FR", "de": "de-DE", "ru": "ru-RU",
@@ -823,8 +837,8 @@
     if ((p.voices || []).indexOf(voice) >= 0) return true;
     const carried = /^([a-z]{2,3}-[A-Z]{2})-/.exec(voice);
     if (!carried) return true;
-    const want = p.kind === "google-tts" ? GOOGLE_TTS_LANG[targetLang || ""]
-      : p.kind === "azure-speech" ? AZURE_TTS_LOCALE[targetLang || ""] : "";
+    const want = p.kind === "google-tts" ? GOOGLE_TTS_LANG[ttsLangKey(targetLang)]
+      : p.kind === "azure-speech" ? AZURE_TTS_LOCALE[ttsLangKey(targetLang)] : "";
     return !want || carried[1] === want;
   }
 
@@ -1304,6 +1318,7 @@
       mergeFetched: ttsMergeFetched,
       voiceAppliesTo: ttsVoiceAppliesTo,
       localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE },
+      langKey: ttsLangKey,
       maiVoiceFor
     }
   };

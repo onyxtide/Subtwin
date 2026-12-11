@@ -34,13 +34,20 @@
   let uiTable = null;
   function uiSubst(entry, subs) {
     let msg = String(entry.message || "");
+    // A single value is one substitution, not a list of its characters.
+    if (subs != null && !Array.isArray(subs)) subs = [subs];
+    // "$$" is a literal dollar sign in the messages format: set aside first,
+    // so neither a placeholder nor a substituted value is affected.
+    msg = msg.replace(/\$\$/g, "\u0000");
     const ph = entry.placeholders || {};
     for (const name of Object.keys(ph)) {
       const idx = parseInt(String(ph[name].content || "").slice(1), 10);
       const val = subs && subs[idx - 1] != null ? String(subs[idx - 1]) : "";
-      msg = msg.replace(new RegExp("\\$" + name + "\\$", "gi"), val);
+      // A function, so a "$" in the value (a title, a price) is not read as
+      // a replacement pattern.
+      msg = msg.replace(new RegExp("\\$" + name + "\\$", "gi"), () => val);
     }
-    return msg;
+    return msg.replace(/\u0000/g, "$");
   }
   function loadUiTable() {
     try {
@@ -332,21 +339,12 @@
     return settings.targetLang;
   }
   function transLang() { return cueTransLang || effTransLang(trackLang()); }
+  // "Is this the same language?" for the learning-language question: the two
+  // Chinese scripts count as Chinese, and alias codes (iw/he, in/id, no/nb,
+  // fil/tl, zh-Hant-TW style tags) match. One rule, shared with the site
+  // adapters: sites/common/subtext.js.
   function sameLangCode(a, b) {
-    const norm = (c) => {
-      c = String(c || "").toLowerCase().replace(/_/g, "-");
-      if (/^zh-(cn|sg|my|hans)/.test(c)) return "zh-hans";
-      if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-hant";
-      if (c === "in") return "id";
-      if (c === "iw") return "he";
-      return c;
-    };
-    const x = norm(a), y = norm(b);
-    if (!x || !y) return false;
-    if (x === y) return true;
-    // zh-hans vs zh-hant are different scripts, but both are Chinese for the
-    // question "is this the language being learned".
-    return x.split("-")[0] === y.split("-")[0];
+    return globalThis.__dsSubText.isLangOf(a, b);
   }
   // Read-aloud speaks the line in the chosen language: the learning language
   // (default) or the reader's own. When that line is the ORIGINAL subtitle
@@ -465,7 +463,7 @@
     } catch (_e) { /* no engine here: nothing to hand back */ }
     // inject.js keeps producing cues for a config it still holds; tell it the
     // listener is gone (plain postMessage: chrome.* is dead by now).
-    try { window.postMessage({ source: "ytds-content", type: "bye" }, "*"); } catch (_e) { /* ignore */ }
+    try { window.postMessage({ source: "ytds-content", type: "bye" }, location.origin); } catch (_e) { /* ignore */ }
     // A connected observer is not idle: it runs its callback on every mutation
     // YouTube makes to the bar, and holds this whole dead scope alive doing it.
     // Timers were being cleared here; this was not.
@@ -548,7 +546,9 @@
         }
       }
     }
-    applyStateToDom();
+    // Cues are asked for again only when the switch turned on; a RECUE key
+    // asks below, and anything else is style.
+    applyStateToDom("enabled" in changes && !!settings.enabled);
     if (overlay) styleOverlay();   // position/fonts/colors/bg/stroke/sizes apply live
     if ("enabled" in changes) syncCaptions();   // master switch flipped from popup
     // …and switching ON re-arms the still-blank watch, which stops re-arming
@@ -732,8 +732,14 @@
   // pointer-events:auto child; all drag listeners are attached to it (plus
   // pointer capture), so removing the overlay removes every listener with no
   // document-level leaks across SPA navigation.
+  // Clicks on our own controls are ours: bubbling on, a click paused the
+  // player and a double click took it fullscreen.
+  function swallowClicks(el) {
+    for (const ev of ["click", "dblclick"]) el.addEventListener(ev, (e) => e.stopPropagation());
+  }
   function buildHandle() {
     handleEl = document.createElement("div");
+    swallowClicks(handleEl);
     handleEl.className = "ytds-handle";
     handleEl.title = t("handleTitle", "拖动移动字幕 · 双击复位");
     handleEl.setAttribute("aria-label", t("handleAria", "拖动移动字幕，双击复位"));
@@ -766,6 +772,7 @@
       g.addEventListener("pointermove", onResizeMove);
       g.addEventListener("pointerup", onResizeUp);
       g.addEventListener("pointercancel", onResizeUp);
+      swallowClicks(g);
       overlay.appendChild(g);
     }
   }
@@ -1352,6 +1359,12 @@
     if (liftObserver) { liftObserver.disconnect(); liftObserver = null; }
     if (liftRaf) { cancelAnimationFrame(liftRaf); liftRaf = 0; }
     controlsLift = 0;
+    // An open word card, its voice and a half-done resize belong to this
+    // overlay: left standing, wordCardHover stayed true across a navigation
+    // and the next card never closed.
+    try { hideWordCard(); } catch (_e) { /* not built yet */ }
+    try { if (typeof stopWordAudio === "function") stopWordAudio(); } catch (_e) { /* ignore */ }
+    resizing = null;
     if (overlay) { overlay.remove(); overlay = null; } // removes handle + its listeners
     origEl = null;
     transEl = null;
@@ -1408,7 +1421,9 @@
     if (wordCardFor && el.contains(wordCardFor)) {
       // A press on the card (to study, known) redraws the same line: the card
       // stays on the word it was opened for. A new line closes it.
-      if (wordCardHover && el.__dsRaw === text) keepIdx = [...el.querySelectorAll(".ytds-w")].indexOf(wordCardFor);
+      // The same text redrawn (a reading arriving, a word marked, a press on
+      // the card) keeps the card on its word; a new line closes it.
+      if (el.__dsRaw === text) keepIdx = [...el.querySelectorAll(".ytds-w")].indexOf(wordCardFor);
       if (keepIdx < 0) hideWordCard();
     }
     el.__dsMode = modeKey;
@@ -1672,6 +1687,12 @@
   // the same translation engine the subtitles use. Its buttons say the word
   // and mark it "to study" or known (a plain click on the word does nothing).
   let wordCardEl = null, wordCardTimer = 0, wordCardFor = null;
+  // One number per opened card. Lookups answer the card they were asked for
+  // by this number, not by the word's element: a line rewritten under an open
+  // card (a reading arriving, a word marked) puts a new element in place of
+  // the old one, and every answer checked against the old element was thrown
+  // away, leaving "…" on the card for good.
+  let wordCardSeq = 0;
   const wordTrCache = new Map();               // "word|lang" -> translation
   function wordTranslate(word, cb) {
     const lang = settings.targetLang;
@@ -1690,6 +1711,7 @@
     if (!sent) cb("");
   }
   function onWordOver(e) {
+    if (selectGesture) return;               // selecting text, not reading a word
     const w = wordAt(e);
     if (w) clearTimeout(wordCardHideTimer);
     if (!w || w === wordCardFor) return;
@@ -1794,6 +1816,7 @@
     wordCardHover = false;
     clearTimeout(wordSpeakTimer);
     wordCardFor = null;
+    wordCardSeq++;
     if (wordCardEl) wordCardEl.remove();
   }
   // Dictionary side of the card (bundled CC-CEDICT + Make Me a Hanzi, looked
@@ -1949,8 +1972,12 @@
   }
   function showWordCardGeneric(w) {
     const word = w.dataset.w, lang = w.dataset.l;
+    const seq = ++wordCardSeq;
+    const live = () => seq === wordCardSeq && !!wordCardFor;
     wordCardEl.textContent = "";
-    wordCardEl.dir = "auto";
+    // A right-to-left language reads right-to-left even when the word starts
+    // with a digit or a Latin letter ("auto" would then pick left-to-right).
+    wordCardEl.dir = globalThis.DS_TRANSLIT && DS_TRANSLIT.isRtl && DS_TRANSLIT.isRtl(lang) ? "rtl" : "auto";
     const top = wcEl("div", "ytds-wc-top");
     const hz = wcEl("span", "ytds-wc-hz ytds-wc-word", word);
     hz.lang = lang;
@@ -1964,8 +1991,8 @@
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordInfoFor(word, lang, (info) => {
-      if (wordCardFor !== w) return;
-      if (!info) { tr.textContent = ""; placeWordCard(w); return; }
+      if (!live()) return;
+      if (!info) { tr.textContent = ""; placeWordCard(wordCardFor); return; }
       if (!py.textContent && info.roman && info.roman !== word) py.textContent = info.roman;
       tr.textContent = info.tr && info.tr.toLowerCase() !== word.toLowerCase() ? info.tr : "";
       dict.textContent = "";
@@ -1976,7 +2003,7 @@
       }
       if (info.example) dict.appendChild(wcEl("div", "ytds-wc-ety", info.example));
       if (info.tr) wordTrCache.set(word + "|" + settings.targetLang, info.tr);
-      placeWordCard(w);
+      placeWordCard(wordCardFor);
     });
   }
   // ---- hover pronunciation ---------------------------------------------------
@@ -2000,6 +2027,7 @@
     if (settings.ttsEnabled && synth.speaking) return;
     try {
       synth.cancel();
+      synth.resume();               // a paused engine stays paused after cancel()
       const u = new SpeechSynthesisUtterance(word);
       u.lang = lang;
       const v = pickLocalVoice(synth, voiceName || "", lang);
@@ -2050,6 +2078,8 @@
     }
     if (wordCardEl) wordCardEl.removeAttribute("dir");
     wordCardFor = w;
+    const seq = ++wordCardSeq;
+    const live = () => seq === wordCardSeq && !!wordCardFor;
     if (!wordCardEl) wordCardEl = makeWordCard();
     wordCardEl.textContent = "";
     const top = wcEl("div", "ytds-wc-top");
@@ -2064,24 +2094,30 @@
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordTranslate(word, (text) => {
-      if (wordCardFor !== w) return;
+      if (!live()) return;
       tr.textContent = text && text !== word ? text : "";
-      placeWordCard(w);
+      placeWordCard(wordCardFor);
     });
     wordDict(word, (d) => {
-      if (wordCardFor !== w) return;
+      if (!live()) return;
       wcRenderDict(dict, d, word, py.textContent);
-      placeWordCard(w);
+      placeWordCard(wordCardFor);
       // With the AI model on, an example sentence joins the dictionary.
       if (settings.wordAi) wordInfoFor(word, wordLangOf(w), (info) => {
-        if (wordCardFor !== w || !info || !info.example) return;
+        if (!live() || !info || !info.example) return;
         dict.appendChild(wcEl("div", "ytds-wc-ety", info.example));
-        placeWordCard(w);
+        placeWordCard(wordCardFor);
       });
     });
   }
   function onLineMouseDown(e) {
-    if (wordAt(e)) { e.stopPropagation(); return; }
+    if (wordAt(e)) {
+      e.stopPropagation();
+      // With select-and-copy on, a press on a word can start a selection
+      // too: it is a selection gesture, and the word card stays out of it.
+      if (!settings.selectText || e.button !== 0) return;
+      hideWordCard();
+    }
     if (!settings.selectText || e.button !== 0) return;
     selectGesture = true;
     strayClickArmed = false;
@@ -2188,6 +2224,7 @@
     if (!sumEl || !sumEl.isConnected) {
       sumEl = sumNode("div", "ytds-sum");
       sumEl.addEventListener("mousedown", (e) => e.stopPropagation());
+      swallowClicks(sumEl);
       // The panel opens INSIDE the player, so focus stayed on the player and
       // its buttons were a long tab away. It takes focus itself: the panel,
       // not a button in it: the export dialog can put focus on its confirm key
@@ -2801,6 +2838,7 @@
     // Presses inside the menu are the menu's business: they must neither
     // close it (the document listener below) nor pause the player.
     menuEl.addEventListener("mousedown", (e) => e.stopPropagation());
+    swallowClicks(menuEl);
     // Arrow keys walk the rows, Home/End jump to the ends, and both wrap. The
     // popup's two menus have done this since they were written; this one was
     // reachable only by Tab, which also walks straight out of the menu and
@@ -3685,7 +3723,10 @@
     localStartedAt = 0;
     if (localUtter) {
       localUtter = null;
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_e) { /* ignore */ }
+      // cancel() leaves a paused engine paused (the flag is the engine's, not
+      // the line's): resume too, or every later line is queued into silence.
+      try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } }
+      catch (_e) { /* ignore */ }
     }
     ttsFit = undefined;             // it described the line that just stopped
     ttsAsked = 0;                   // …and so did the rate it asked for
@@ -3696,7 +3737,7 @@
     ttsCruiseTight = 0; ttsCruiseLoose = 0; ttsCruising = false;
     ttsDebtMs = 0;                   // nothing is owed for a line nobody heard
     for (const rel of Array.from(ttsPendingRelease.values())) rel();
-    try { window.postMessage({ source: "ytds-content", type: "ttsDuck", on: false, nav: !!navigated }, "*"); }
+    try { window.postMessage({ source: "ytds-content", type: "ttsDuck", on: false, nav: !!navigated }, location.origin); }
     catch (_e) { /* ignore */ }
   }
 
@@ -3713,7 +3754,10 @@
     localStartedAt = 0;
     if (localUtter) {
       localUtter = null;
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_e) { /* ignore */ }
+      // cancel() leaves a paused engine paused (the flag is the engine's, not
+      // the line's): resume too, or every later line is queued into silence.
+      try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } }
+      catch (_e) { /* ignore */ }
     }
     // The debt describes how far behind the line the viewer jumped away from
     // was running. There is no such line any more, and carrying its lateness
@@ -3853,7 +3897,7 @@
     }
     ttsDuckZero = !!(on && pct === 0 && typeof fit === "number");
     try { window.postMessage({ source: "ytds-content", type: "ttsDuck", on: !!on,
-      pct: pct, fit: fit }, "*"); }
+      pct: pct, fit: fit }, location.origin); }
     catch (_e) { /* ignore */ }
   }
 
@@ -6002,7 +6046,7 @@
       try {
         window.postMessage(
           { source: "ytds-content", type: "export-request", targetLang, exportId },
-          "*"
+          location.origin
         );
       } catch (_e) {
         clearTimeout(timer);
@@ -6096,13 +6140,17 @@
 
   function videoTitle() { return SITE.videoTitle(); }
 
+  // The translation line's language is the one on screen (transLang): the
+  // learning language under a track in another language, the reader's own
+  // under a track in the learning language. The export translated into the
+  // reader's own language every time, so the file did not match the screen.
   function srtFilename(variant) {
     const vid = cueVideoId || currentVideoId || "";
     let title = videoTitle() || vid || SITE.id;
     title = title.replace(/[\\/:*?"<>|\n\r\t]+/g, "_").replace(/\s+/g, " ").trim().slice(0, 80);
     const tag = variant === "orig" ? "orig"
-              : variant === "trans" ? settings.targetLang
-              : settings.targetLang + "+orig";
+              : variant === "trans" ? transLang()
+              : transLang() + "+orig";
     return title + (vid ? " [" + vid + "]" : "") + "." + tag + ".srt";
   }
 
@@ -6229,7 +6277,7 @@
     const lines = chunks.reduce((n, c) => n + c.reduce((k, g) => k + g.length, 0), 0);
     exportPlan = {
       videoId: cueVideoId || currentVideoId,
-      targetLang: settings.targetLang,
+      targetLang: transLang(),
       cues, chunks, lines
     };
     return { ok: true, cues: cues.length, lines, requests: chunks.length };
@@ -6238,13 +6286,13 @@
   function planIsFresh() {
     return !!exportPlan &&
       exportPlan.videoId === (cueVideoId || currentVideoId) &&
-      exportPlan.targetLang === settings.targetLang;
+      exportPlan.targetLang === transLang();
   }
 
   function sendExportChunk(groups) {
     return new Promise((resolve) => {
       const sent = extCall(() => chrome.runtime.sendMessage(
-        { type: "exportTranslate", groups, targetLang: settings.targetLang },
+        { type: "exportTranslate", groups, targetLang: transLang() },
         (resp) => {
           if (chrome.runtime.lastError) { resolve({ ok: false, code: "worker" }); return; }
           resolve(resp || { ok: false, code: "worker" });
@@ -6380,7 +6428,7 @@
   let exportTransLimited = false;
 
   async function exportCues() {
-    const data = await requestExportData(settings.targetLang);
+    const data = await requestExportData(transLang());
     exportTransLimited = !!(data && data.transStatus === 429);
     // The export leg is allowed through the gate (someone is waiting for a
     // file), but what it LEARNS belongs to the gate like every other 429:
@@ -6531,7 +6579,9 @@
     // Late cues from inject.js would restart the whole cue loop: a 120ms timer
     // ticking forever in a tab whose extension is gone.
     if (orphaned) return;
-    if (evt.source !== window) return;
+    // Only this page's own window and origin (never a frame, never a page
+    // that navigated away under us).
+    if (evt.source !== window || evt.origin !== location.origin) return;
     const d = evt.data;
     if (!d || d.source !== "ytds-inject") return;
     // Export replies are handled even when the overlay is disabled (they are a
@@ -6614,7 +6664,7 @@
         mode: injectMode(),
         learnLang: settings.learnLang || "",
         nonce
-      }, "*");
+      }, location.origin);
     } catch (_e) { /* ignore */ }
   }
 
@@ -6648,7 +6698,11 @@
     ttsStop();                        // a spoken line belongs to the video it came from
   }
 
-  function applyStateToDom() {
+  // askCues false: a pure style/position change (every slider, drag, toggle
+  // that is not a RECUE key). Re-sending the config there made every adapter
+  // re-produce the whole track on each slider move (and twice when a RECUE
+  // key did change, as that path sends its own).
+  function applyStateToDom(askCues = true) {
     ensureToggleButton(10);            // keep the control-bar toggle present + in sync
     document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
     if (!settings.enabled) {
@@ -6658,7 +6712,7 @@
       // fallback fills it if we end up scraping.
       ensureOverlay();
       if (nocuesFallback) startFallback();
-      sendConfig();
+      if (askCues) sendConfig();
     }
   }
 
@@ -6719,7 +6773,8 @@
     hideNotice();
     teardownAll();
     ensureToggleButton(10);     // control-bar toggle persists across videos
-    if (settings.enabled) {
+    // Off a video page on Netflix/Crunchyroll there is nothing to ask for.
+    if (settings.enabled && (currentVideoId || SITE.navEvent)) {
       ensureOverlay();
       sendConfig();             // ask inject.js for cues on the new video
       syncCaptions();           // auto-turn on YouTube CC so subs actually show
@@ -6747,7 +6802,10 @@
       // something finally threw.
       if (!extensionAlive()) { goOrphan(); return; }
       const v = videoIdFromLocation();
-      if (v && v !== currentVideoId) onNav();
+      // Leaving a Netflix/Crunchyroll watch page for browse (v === "") is a
+      // navigation too: without it the cue loop and Spoken Captions kept
+      // running there. YouTube has its own event for that.
+      if (v !== currentVideoId && (v || !SITE.navEvent)) onNav();
     } catch (_e) { /* ignore */ }
   }, 500);
 

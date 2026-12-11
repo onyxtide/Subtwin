@@ -3494,14 +3494,23 @@ function wire() {
       return;
     }
     input.hidden = true;
-    state.byoModel = sel.value;
-    chrome.storage.sync.set({ byoModel: state.byoModel });
+    setModelFor(p, sel.value);
   });
 
   $("modelInput").addEventListener("change", (e) => {
-    state.byoModel = e.target.value.trim();
-    chrome.storage.sync.set({ byoModel: state.byoModel });
+    const p = current();
+    if (!p) return;
+    setModelFor(p, e.target.value.trim());
   });
+  // A model picked while looking at a provider that is not the one in use is
+  // that provider's model for later: writing it into byoModel handed the
+  // provider in use a model it does not have (DeepSeek asked for gpt-...).
+  function setModelFor(p, model) {
+    modelsBy[p.id] = model;
+    const put = { byoModelBy: Object.assign({}, modelsBy) };
+    if (p.id === state.byoProvider) { state.byoModel = model; put.byoModel = model; }
+    chrome.storage.sync.set(put);
+  }
 
   $("baseUrl").addEventListener("change", (e) => {
     // Refused before it reaches sync: an address with a key in it would be
@@ -3694,16 +3703,20 @@ function wtLangOf(w, i) {
   return "";
 }
 function wtReading(w, l) {
-  if (WT_HAN.test(w) && !/^(ja|ko)/.test(l || "")) return knownPinyin(w);
+  if (WT_HAN.test(w) && !/^(ja|ko|yue)/.test(l || "")) return knownPinyin(w);
   return self.DS_TRANSLIT ? self.DS_TRANSLIT.romanize(w, l) : "";
 }
 function wtKey(w) {
-  return /[A-Za-zÀ-ɏͰ-ϿЀ-ӿ԰-֏Ⴀ-ჿ]/.test(w) ? w.toLowerCase() : w;
+  // Same rule as keyOf in pinyin.js: scripts with capitals are kept lower-case.
+  return /[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u10a0-\u10ff\u1c90-\u1cbf\u1e00-\u1eff\u1f00-\u1fff]/.test(w) ? w.toLowerCase() : w;
 }
 function wtLoad() {
   return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {}, studyInfo: {} }, (got) => {
     got = got || {};
-    res({ words: got.knownWords || [], info: got.knownInfo || {}, study: got.studyInfo || {} });
+    const d = { words: got.knownWords || [], info: got.knownInfo || {}, study: got.studyInfo || {} };
+    // What was read, to send back only what this page changed (wtSave).
+    Object.defineProperty(d, "orig", { value: JSON.parse(JSON.stringify(d)), enumerable: false, configurable: true });
+    res(d);
   }));
 }
 function wtRows(d, list) {
@@ -3720,8 +3733,33 @@ function wtLangName(code) {
   const e = L && (L.get(code) || L.all().find((x) => wtBase(x.code) === wtBase(code)));
   return e ? e.native : code;
 }
-function wtSave(d) {
-  chrome.storage.local.set({ knownWords: d.words, knownInfo: d.info, studyInfo: d.study });
+// Only the words this page changed go out, as edits the extension's worker
+// applies in turn (background.js vocabEdit). Writing back the whole lists from
+// the snapshot read a moment earlier undid a word marked in the player, or a
+// meaning filled in by the other loop, in between.
+function wtDiff(d) {
+  const ops = [];
+  const o = d.orig || { words: [], info: {}, study: {} };
+  const own = (x, k) => Object.prototype.hasOwnProperty.call(x, k);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const knownNow = new Set(d.words), knownWas = new Set(o.words);
+  for (const w of knownWas) if (!knownNow.has(w)) ops.push({ list: "known", word: w, entry: null });
+  for (const w of knownNow) {
+    const e = own(d.info, w) ? d.info[w] : {};
+    if (!knownWas.has(w) || !same(e, own(o.info, w) ? o.info[w] : {})) ops.push({ list: "known", word: w, entry: e });
+  }
+  for (const w of Object.keys(o.study)) if (!own(d.study, w)) ops.push({ list: "study", word: w, entry: null });
+  for (const w of Object.keys(d.study)) {
+    if (!own(o.study, w) || !same(d.study[w], o.study[w])) ops.push({ list: "study", word: w, entry: d.study[w] || {} });
+  }
+  return ops;
+}
+function wtSave(d, extra) {
+  const ops = wtDiff(d);
+  if (!ops.length && !extra) return Promise.resolve();
+  // The next save from this snapshot sends only what changes after this one.
+  Object.defineProperty(d, "orig", { value: JSON.parse(JSON.stringify(d)), enumerable: false, configurable: true });
+  return sendToBackground(Object.assign({ type: "vocabEdit", ops }, extra || {}));
 }
 async function wtRemove(list, word) {
   const d = await wtLoad();
@@ -3793,7 +3831,7 @@ function hoverMode() {
 function hoverSample(lang) {
   const b = String(lang || "").split("-")[0];
   return ({ zh: "你好", ja: "こんにちは", ko: "안녕하세요", es: "hola", el: "γεια", fr: "bonjour",
-    de: "hallo", it: "ciao", pt: "olá", ru: "привет", ar: "مرحبا", he: "שלום", hi: "नमस्ते",
+    de: "hallo", it: "ciao", pt: "olá", ru: "привет", ar: "مرحبا", he: "שלום", iw: "שלום", hi: "नमस्ते",
     th: "สวัสดี", tr: "merhaba", vi: "xin chào", uk: "привіт", pl: "cześć", nl: "hallo",
     sv: "hej", id: "halo", fa: "سلام", bn: "নমস্কার", ur: "سلام" })[b] || "hello";
 }
@@ -3918,6 +3956,7 @@ function wtSayBrowser(word, lang, voiceName) {
   if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
   try {
     synth.cancel();
+    synth.resume();                 // a paused engine stays paused after cancel()
     const u = new SpeechSynthesisUtterance(word);
     u.lang = lang || "";
     const base = wtBase(lang);
@@ -4034,6 +4073,7 @@ function initKnownList() {
   let selecting = false;        // batch mode: rows carry a checkbox
   const selected = new Set();   // words picked in batch mode
   const open = new Set();       // words whose card is unfolded
+  const building = new Set();   // "l|word" cards being built right now
   // A removal waits UNDO_MS greyed out with an undo arrow before it happens.
   const UNDO_MS = 5000;
   const pending = new Map();    // "list|word" -> { timer, until }
@@ -4056,19 +4096,10 @@ function initKnownList() {
   // Removing for real, after the undo window. Cards go too once a word is on
   // neither list.
   const purge = async (items) => {
-    const d = await wtLoad();
-    for (const { list: l, w } of items) {
-      if (l === "study") delete d.study[w];
-      else { delete d.info[w]; d.words = d.words.filter((x) => x !== w); }
-    }
-    wtSave(d);
-    const cards = await wcardLoad();
-    let changed = false;
-    for (const k of Object.keys(cards)) {
-      const w = cards[k] && cards[k].w;
-      if (w && !d.words.includes(w) && !d.study[w]) { delete cards[k]; changed = true; }
-    }
-    if (changed) chrome.storage.local.set({ wordCards: cards });
+    // One edit for the batch; the worker also forgets the cards of words that
+    // end up on neither list.
+    await sendToBackground({ type: "vocabEdit", cardsDropOrphans: true,
+      ops: items.map(({ list: l, w }) => ({ list: l === "study" ? "study" : "known", word: w, entry: null })) });
   };
   const schedule = (items) => {
     const until = Date.now() + UNDO_MS;
@@ -4193,9 +4224,21 @@ function initKnownList() {
         box.className = "kw-card";
         const card = wcardFor(cards, r);
         if (card) box.innerHTML = wcardHtml(card, r, false) || "";
-        if (!card || !box.innerHTML) {
+        if (card && !box.innerHTML) {
+          // A saved card with nothing to show: building it again would save
+          // it again, and that save repaints this list, which built it again
+          // (a loop that pinned the CPU). Say so and stop.
+          box.textContent = t("wcNone", "No card for this word yet.");
+        } else if (!card) {
           box.textContent = t("wcLoading", "Building the card…");
-          wcardBuild(r).then((c) => { if (!c) box.textContent = t("wcNone", "No card for this word yet."); });
+          const bk = r.l + "|" + r.w;
+          if (!building.has(bk)) {
+            building.add(bk);
+            wcardBuild(r).then((c) => {
+              building.delete(bk);
+              if (!c) box.textContent = t("wcNone", "No card for this word yet.");
+            }, () => { building.delete(bk); });
+          }
         }
         li.appendChild(box);
       }
@@ -4321,7 +4364,14 @@ function initKnownList() {
   const shown = async () => wtRows(await wtLoad(), wtList)
     .filter((r) => !langPick || wtBase(r.l) === wtBase(langPick));
   const fileBase = () => (wtList === "study" ? "words-to-study" : "known-words") + (langPick ? "-" + wtBase(langPick) : "");
-  const csvCell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
+  // A cell that starts like a formula (=, +, -, @, tab, CR) runs as one in
+  // Excel or Calc: subtitle text, dictionary glosses and AI answers all end up
+  // here, so such a cell gets a leading apostrophe and stays text.
+  const csvCell = (v) => {
+    let x = String(v || "");
+    if (/^[=+\-@\t\r]/.test(x)) x = "'" + x;
+    return '"' + x.replace(/"/g, '""') + '"';
+  };
   const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
   // Cards the export needs and does not have yet are built first, two at a
   // time, with a count on screen.

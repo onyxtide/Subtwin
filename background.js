@@ -62,14 +62,23 @@ const cfg = {
   // voice below (the key is the one saved for that provider), "off" = silent.
   hoverSpeak: "browser",
   hoverTtsProvider: "",
-  hoverTtsVoice: ""
+  hoverTtsVoice: "",
+  // The model picked for each translate provider, by id: what a probe of a
+  // provider that is not the active one asks for (resolveByo "asked").
+  byoModelBy: {}
 };
+// What a removed key falls back to (Reset all settings removes keys).
+const CFG_DEFAULT = Object.freeze({
+  engine: "auto", byoProvider: "", byoModel: "", byoBaseUrl: "",
+  ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", ttsBaseUrl: "",
+  hoverSpeak: "browser", hoverTtsProvider: "", hoverTtsVoice: "",
+});
 
 const cfgReady = new Promise((resolve) => {
   chrome.storage.sync.get(
     { engine: "auto", backend: "tlang", byoProvider: "", byoModel: "", byoBaseUrl: "",
       ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", ttsBaseUrl: "",
-      ttsModelBy: {}, byoSiteBy: {},
+      ttsModelBy: {}, byoSiteBy: {}, byoModelBy: {},
       hoverSpeak: "browser", hoverTtsProvider: "", hoverTtsVoice: "" },
     (got) => {
       got = got || {};
@@ -101,6 +110,8 @@ const cfgReady = new Promise((resolve) => {
       // speech side, and no amount of re-picking the site could fix it.
       cfg.byoSiteBy = (got.byoSiteBy && typeof got.byoSiteBy === "object")
         ? got.byoSiteBy : {};
+      cfg.byoModelBy = (got.byoModelBy && typeof got.byoModelBy === "object")
+        ? got.byoModelBy : {};
       resolve();
     }
   );
@@ -122,11 +133,14 @@ function cfgRefresh() {
         byoBaseUrl: cfg.byoBaseUrl, ttsProvider: cfg.ttsProvider,
         ttsVoice: cfg.ttsVoice, ttsRegion: cfg.ttsRegion,
         ttsBaseUrl: cfg.ttsBaseUrl, ttsModelBy: cfg.ttsModelBy,
-        byoSiteBy: cfg.byoSiteBy },
+        byoSiteBy: cfg.byoSiteBy, byoModelBy: cfg.byoModelBy, engine: cfg.engine,
+        hoverSpeak: cfg.hoverSpeak, hoverTtsProvider: cfg.hoverTtsProvider,
+        hoverTtsVoice: cfg.hoverTtsVoice },
       (got) => {
         got = got || {};
         for (const k of ["byoProvider", "byoModel", "byoBaseUrl",
-          "ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl"]) {
+          "ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl",
+          "hoverSpeak", "hoverTtsProvider", "hoverTtsVoice"]) {
           if (typeof got[k] === "string") cfg[k] = got[k];
         }
         if (got.ttsModelBy && typeof got.ttsModelBy === "object") {
@@ -134,6 +148,12 @@ function cfgRefresh() {
         }
         if (got.byoSiteBy && typeof got.byoSiteBy === "object") {
           cfg.byoSiteBy = got.byoSiteBy;
+        }
+        if (got.byoModelBy && typeof got.byoModelBy === "object") {
+          cfg.byoModelBy = got.byoModelBy;
+        }
+        if (got.engine === "auto" || got.engine === "tlang" || got.engine === "gtx" || got.engine === "byo") {
+          cfg.engine = got.engine;
         }
         resolve();
       }
@@ -149,7 +169,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   for (const k of ["engine", "byoProvider", "byoModel", "byoBaseUrl"]) {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
-    cfg[k] = typeof v === "string" ? v : cfg[k];
+    cfg[k] = typeof v === "string" ? v : CFG_DEFAULT[k];
     if (k !== "engine") byoChanged = true;
   }
   // Read-aloud settings ride the same listener but must NOT flush the
@@ -158,7 +178,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
     "hoverSpeak", "hoverTtsProvider", "hoverTtsVoice"]) {
     if (!(k in changes)) continue;
     const v = changes[k].newValue;
-    cfg[k] = typeof v === "string" ? v : cfg[k];
+    cfg[k] = typeof v === "string" ? v : CFG_DEFAULT[k];
+  }
+  if ("byoModelBy" in changes) {
+    const v = changes.byoModelBy.newValue;
+    cfg.byoModelBy = (v && typeof v === "object") ? v : {};
   }
   if ("ttsModelBy" in changes) {
     const v = changes.ttsModelBy.newValue;
@@ -266,6 +290,7 @@ async function resolveByo(opts) {
   if ((!opts || opts.needModel !== false) && p.kind === "llm" && !model) {
     throw tag(new Error("no model"), { noKey: true, code: "noModel" });
   }
+  noteSecret(key);
   return { provider: p, endpoint, origin, model, key };
 }
 
@@ -883,7 +908,7 @@ async function romanizeWords(words, lang) {
   const readings = {};
   const todo = [];
   for (const w of words) {
-    const word = String(w || "").slice(0, 40);
+    const word = String(w || "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
     if (!word) continue;
     const k = "rm|" + sl + "|" + word;
     if (wordCache.has(k)) { readings[word] = wordCache.get(k); continue; }
@@ -897,15 +922,25 @@ async function romanizeWords(words, lang) {
       return readings;
     }
   }
-  // One request for the whole line: words on their own lines come back as
-  // readings on their own lines.
-  const data = await gtxRaw(todo.join("\n"), sl, "en", ["t", "rm"]);
-  const lines = gtxSourceReading(data).split(/\n/).map((x) => x.trim());
-  if (lines.length === todo.length) {
-    todo.forEach((w, i) => { wordCacheSet("rm|" + sl + "|" + w, lines[i]); readings[w] = lines[i]; });
-  } else if (todo.length === 1) {
-    wordCacheSet("rm|" + sl + "|" + todo[0], lines.join(" ")); readings[todo[0]] = lines.join(" ");
+  // One request for the whole batch: words on their own lines come back as
+  // readings on their own lines. When Google merges or splits lines the
+  // batch is halved and asked again, down to single words, instead of
+  // dropping every word of it.
+  async function batch(list) {
+    const data = await gtxRaw(list.join("\n"), sl, "en", ["t", "rm"]);
+    const lines = gtxSourceReading(data).split(/\n/).map((x) => x.trim());
+    const put = (w, r) => {
+      // Google hands back the word itself when it has no reading: that is "none".
+      const v = r && r !== w ? r : "";
+      wordCacheSet("rm|" + sl + "|" + w, v); readings[w] = v;
+    };
+    if (lines.length === list.length) { list.forEach((w, i) => put(w, lines[i])); return; }
+    if (list.length === 1) { put(list[0], lines.join(" ")); return; }
+    const mid = Math.ceil(list.length / 2);
+    await batch(list.slice(0, mid));
+    await batch(list.slice(mid));
   }
+  await batch(Array.from(new Set(todo)));
   return readings;
 }
 async function wordInfo(word, lang, targetLang) {
@@ -968,9 +1003,13 @@ function wiktEtymology(html, section) {
   return noDash(text);
 }
 // One Wiktionary page as HTML ("" when it cannot be had), cached.
+// Raw Wiktionary pages are big (often hundreds of KB): they get their own
+// small cache instead of the 3000-entry word cache, which only keeps what is
+// pulled out of them. A failed fetch is not remembered, so it is tried again.
+const wiktPages = new Map();
 async function wiktHtml(page) {
   const k = "wh|" + page;
-  if (wordCache.has(k)) return wordCache.get(k);
+  if (wiktPages.has(k)) return wiktPages.get(k);
   const url = "https://en.wiktionary.org/w/api.php?action=parse&prop=text&format=json&formatversion=2" +
     "&redirects=1&origin=*&page=" + encodeURIComponent(page);
   let html = "";
@@ -982,7 +1021,10 @@ async function wiktHtml(page) {
       html = String((j && j.parse && j.parse.text) || "");
     }
   } catch (_e) { /* nothing then */ }
-  wordCacheSet(k, html);
+  if (html) {
+    wiktPages.set(k, html);
+    if (wiktPages.size > 8) wiktPages.delete(wiktPages.keys().next().value);
+  }
   return html;
 }
 async function wiktRoots(word, l) {
@@ -990,8 +1032,9 @@ async function wiktRoots(word, l) {
   if (!section) return "";
   const k = "wk|" + l + "|" + word;
   if (wordCache.has(k)) return wordCache.get(k);
-  const text = wiktEtymology(await wiktHtml(word), section);
-  wordCacheSet(k, text);
+  const html = await wiktHtml(word);
+  const text = wiktEtymology(html, section);
+  if (html) wordCacheSet(k, text);          // a failed fetch is asked again next time
   return text;
 }
 // The story of one Chinese character (also a kanji): its glyph origin. A
@@ -1013,7 +1056,7 @@ async function charOrigin(ch) {
   }
   if (!text) text = wiktEtymology(html, "Translingual");
   if (text.length > 260) text = text.slice(0, 260).replace(/\s+\S*$/, "") + "…";
-  wordCacheSet(k, text);
+  if (html) wordCacheSet(k, text);
   return text;
 }
 function cardCleanDef(d) {
@@ -1034,7 +1077,7 @@ function cardSenses(entries, maxReadings, maxDefs) {
   }
   return out;
 }
-const CARD_HAN = /[㐀-鿿豈-﫿]/;
+const CARD_HAN = /[\u3007\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{3134f}]/u;   // with Extension B-G
 function cardScripts(word) {
   const kind = (ch) => /[぀-ゟ]/.test(ch) ? "h" : /[゠-ヿㇰ-ㇿ]/.test(ch) ? "k"
     : CARD_HAN.test(ch) ? "j" : "";
@@ -1105,18 +1148,28 @@ async function tatoebaExample(word, l, tl) {
 }
 // HSK 3.0 level of a Chinese word (vendor/hsk, from complete-hsk-vocabulary,
 // MIT): 1 to 6, or 7 for the 7-9 band. Loaded once, on the first card.
-let hskMap = null;
-async function hskLevel(word) {
-  if (!hskMap) {
-    hskMap = new Map();
-    try {
-      const j = await (await fetch(chrome.runtime.getURL("vendor/hsk/hsk3.json"))).json();
+// One load, shared: concurrent callers wait for it (an empty Map handed out
+// while the file was still loading read as "no level" for good), and a failed
+// load is retried next time instead of caching nothing.
+let hskPromise = null;
+function hskMapReady() {
+  if (!hskPromise) {
+    hskPromise = (async () => {
+      const r = await fetch(chrome.runtime.getURL("vendor/hsk/hsk3.json"));
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const m = new Map();
       for (const lv of Object.keys(j)) {
-        for (const w of String(j[lv]).split(" ")) if (w && !hskMap.has(w)) hskMap.set(w, Number(lv));
+        for (const w of String(j[lv]).split(" ")) if (w && !m.has(w)) m.set(w, Number(lv));
       }
-    } catch (_e) { /* no levels then */ }
+      return m;
+    })();
+    hskPromise.catch(() => { hskPromise = null; });
   }
-  return hskMap.get(word) || 0;
+  return hskPromise;
+}
+async function hskLevel(word) {
+  try { return (await hskMapReady()).get(word) || 0; } catch (_e) { return 0; }
 }
 
 async function buildWordCard(word, l, tl, py) {
@@ -1235,11 +1288,84 @@ async function buildWordCard(word, l, tl, py) {
 async function saveWordCard(word, l, tl, py) {
   const card = await buildWordCard(word, l, tl, py);
   const key = l + "|" + word;
-  const got = await new Promise((r) => chrome.storage.local.get({ wordCards: {} }, r));
-  const cards = (got && got.wordCards) || {};
-  cards[key] = card;
-  await new Promise((r) => chrome.storage.local.set({ wordCards: cards }, r));
+  await vocabLocked(async () => {
+    const got = await localGet({ wordCards: {} });
+    const cards = (got && got.wordCards) || {};
+    cards[key] = card;
+    await localSet({ wordCards: cards });
+  });
   return card;
+}
+
+// ---- vocabulary writes, one at a time ---------------------------------------
+// The two word lists (knownWords + knownInfo, studyInfo) and the saved word
+// cards are each ONE storage value that several places change: the player
+// (hover card buttons), the Word Thesaurus page, and the card builder here.
+// Each change was read, modify, write, from wherever it happened, so two of
+// them close together lost one: a word marked known right after another was
+// gone again, a card built in parallel with another vanished. Every change now
+// comes here and runs after the one before it.
+let vocabChain = Promise.resolve();
+function vocabLocked(fn) {
+  const run = vocabChain.then(fn, fn);
+  vocabChain = run.catch(() => {});
+  return run;
+}
+function localGet(keys) {
+  return new Promise((res) => chrome.storage.local.get(keys, (got) => res(got || {})));
+}
+function localSet(obj) {
+  return new Promise((res, rej) => chrome.storage.local.set(obj, () => {
+    const err = chrome.runtime.lastError;
+    if (err) rej(new Error(err.message || "storage")); else res();
+  }));
+}
+// ops: [{ list: "known"|"study", word, entry }] where entry null removes the
+// word, and merge:true lays the entry over what is stored (keeping its time
+// and reading; pyFallback fills a reading only when none is stored).
+// cardsDrop: card keys ("l|word") to forget. cardsDropOrphans: forget cards
+// of words that are on neither list once the ops are done.
+function vocabEdit(ops, opts) {
+  opts = opts || {};
+  return vocabLocked(async () => {
+    const got = await localGet({ knownWords: [], knownInfo: {}, studyInfo: {} });
+    let words = Array.isArray(got.knownWords) ? got.knownWords.slice() : [];
+    const info = (got.knownInfo && typeof got.knownInfo === "object") ? Object.assign({}, got.knownInfo) : {};
+    const study = (got.studyInfo && typeof got.studyInfo === "object") ? Object.assign({}, got.studyInfo) : {};
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    for (const op of ops || []) {
+      const w = String((op && op.word) || "").slice(0, 80);
+      if (!w) continue;
+      const box = op.list === "study" ? study : info;
+      if (op.entry == null) {
+        delete box[w];
+        if (op.list !== "study") words = words.filter((x) => x !== w);
+        continue;
+      }
+      const prev = has(box, w) ? box[w] : {};
+      let next = op.merge
+        ? Object.assign({ t: Date.now() }, prev, op.entry, { py: op.entry.py || prev.py || op.pyFallback || "" })
+        : Object.assign({}, op.entry);
+      if (!next.t) next.t = Date.now();
+      box[w] = next;
+      if (op.list !== "study" && words.indexOf(w) < 0) words.push(w);
+    }
+    await localSet({ knownWords: words, knownInfo: info, studyInfo: study });
+    const drop = new Set(opts.cardsDrop || []);
+    if (drop.size || opts.cardsDropOrphans) {
+      const c = await localGet({ wordCards: {} });
+      const cards = c.wordCards || {};
+      let changed = false;
+      for (const k of Object.keys(cards)) {
+        const w = cards[k] && cards[k].w;
+        if (drop.has(k) || (opts.cardsDropOrphans && w && words.indexOf(w) < 0 && !has(study, w))) {
+          delete cards[k]; changed = true;
+        }
+      }
+      if (changed) await localSet({ wordCards: cards });
+    }
+    return { words: words.length, study: Object.keys(study).length };
+  });
 }
 
 // Optional AI for words: when the reader turns "Use my AI model for words" on
@@ -1436,6 +1562,18 @@ function packNumbered(texts) {
   return texts.map((s, i) => (i + 1) + "|" + String(s).replace(/\s*\n\s*/g, " ")).join("\n");
 }
 
+// Reasoning models that think out loud put it in the answer itself, as a
+// <think>...</think> block (DeepSeek R1 and its distills, Qwen3, models served
+// through Ollama and OpenRouter). That block is not the answer: without this
+// it landed in the subtitles and in video summaries. An unclosed block means
+// the answer never came.
+function stripThinking(text) {
+  let t = String(text || "");
+  t = t.replace(/<(think|thinking|reasoning)>[\s\S]*?<\/\1>/gi, "");
+  t = t.replace(/^\s*<(think|thinking|reasoning)>[\s\S]*$/i, "");
+  return t.trim() ? t.replace(/^\s+/, "") : "";
+}
+
 // Returns an array of n translations, or null when the shape is off (missing,
 // duplicated, extra or empty lines): the caller then splits and retries.
 function unpackNumbered(raw, n) {
@@ -1448,7 +1586,11 @@ function unpackNumbered(raw, n) {
     const m = /^\s*[>*\-\s]*(\d+)\s*\|(.*)$/.exec(line);
     if (!m) continue;
     const id = Number(m[1]);
-    if (!(id >= 1 && id <= n) || found.has(id)) continue;
+    // A label outside 1..n is not this batch's answer: the shape is off.
+    if (!(id >= 1 && id <= n)) return null;
+    // A label seen twice: the model first echoed the numbered input (or a
+    // draft) and then answered. The LAST one is the answer; keeping the first
+    // showed the original line where its translation belonged.
     found.set(id, m[2].trim());
   }
   if (found.size !== n) return null;
@@ -1579,11 +1721,12 @@ async function llmOnce(texts, targetLang, target, opts) {
   }
   const choice = data && data.choices && data.choices[0];
   const msg = (choice && choice.message) || null;
-  const content = (msg && msg.content) || "";
+  const content = stripThinking((msg && msg.content) || "");
   // A reasoning model can spend the whole answer on its chain of thought and
   // hand back an empty content field. Splitting the batch cannot fix that:
   // it is a model choice, so say which problem it is and stop.
-  if (!content.trim() && msg && msg.reasoning_content) {
+  if (!content.trim() && msg && (msg.reasoning_content || msg.reasoning ||
+      /<think(?:ing)?>/i.test(String(msg.content || "")))) {
     throw tag(new Error("llm answered with reasoning only"), {
       badShape: true, code: "reasoning"
     });
@@ -1595,7 +1738,8 @@ async function llmOnce(texts, targetLang, target, opts) {
   // Single line, unnumbered answer: the most common harmless deviation.
   if (bareOk && texts.length === 1) {
     const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
-    if (bare) return [bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim()];
+    const line = bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim();
+    if (line) return [line];
   }
   return null;
 }
@@ -1641,7 +1785,8 @@ function exportMessages(groups, targetLang) {
     "- Output exactly " + n + " line(s), one per input line, same order, each as G.K|translation\n" +
     "- Repeat every G.K label exactly. Never merge, split, reorder or drop lines.\n" +
     "- Every line must be non-empty. No notes, no markdown.\n" +
-    "- Keep names, numbers and code as-is. Natural spoken register.";
+    "- Keep names, numbers and code as-is. Natural spoken register.\n" +
+    NO_DASH_RULE;
   return [
     { role: "system", content: system },
     { role: "user", content: packGrouped(groups) }
@@ -1958,9 +2103,29 @@ async function deeplTranslate(texts, targetLang, target, context) {
 // carries a key. The translation side had the same exposure and no such rule.
 // Shapes only: nothing here decides whether a string IS a key, it decides that
 // a string shaped like one does not get repeated.
+// Keys this worker has used lately: an error body that echoes the key back
+// (some do, in full or with a prefix no pattern below knows) is cleaned of
+// the exact string, whatever its shape.
+const liveSecrets = new Set();
+function noteSecret(key) {
+  key = String(key || "");
+  if (key.length < 8) return;
+  liveSecrets.delete(key);
+  liveSecrets.add(key);
+  while (liveSecrets.size > 12) liveSecrets.delete(liveSecrets.values().next().value);
+}
 function redactSecrets(text) {
-  return String(text || "")
+  let out = String(text || "");
+  for (const k of liveSecrets) out = out.split(k).join("REDACTED");
+  return out
     .replace(/\b(sk|xi|AIza)[-_A-Za-z0-9]{12,}/g, "$1-REDACTED")
+    // Groq gsk_, xAI xai-, Hugging Face hf_, Replicate r8_, Fish/others: a
+    // known prefix and a long tail.
+    .replace(/\b(gsk_|xai-|hf_|r8_|pplx-|nvapi-)[-_A-Za-z0-9]{12,}/g, "$1REDACTED")
+    // DeepL (a UUID, ":fx" on the free plan) and other UUID-shaped keys.
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:fx)?\b/gi, "REDACTED")
+    // Azure subscription keys: 32 hex characters (or longer base62 ones).
+    .replace(/\b[0-9a-f]{32}\b/gi, "REDACTED")
     .replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi, "$1 REDACTED")
     .replace(/\b(api[-_]?key|authorization|x-goog-api-key|xi-api-key|ocp-apim-subscription-key)\b\s*[:=]\s*"?[A-Za-z0-9._~+/=-]{8,}"?/gi,
       "$1: REDACTED");
@@ -2172,6 +2337,7 @@ async function resolveTts(lang, askedProvider, askedVoice) {
       throw tag(new Error("no azure region"), { noKey: true, code: "noRegion" });
     }
   }
+  noteSecret(key);
   return { hostSuffix: hostSuffix, provider: p, key, voice, baseUrl,
     model: ((cfg.ttsModelBy || {})[p.id] || p.defaultModel || ""), region };
 }
@@ -2474,7 +2640,7 @@ async function ttsSynthesize(text, t, targetLang) {
       }
     };
   } else if (kind === "google-tts") {
-    const lang = PROVIDERS.tts.localeFor.google[targetLang || ""];
+    const lang = PROVIDERS.tts.localeFor.google[PROVIDERS.tts.langKey(targetLang)];
     if (!lang) {
       throw tag(new Error("chirp has no " + (targetLang || "?")),
         { unsupportedTarget: true, code: "unsupportedTarget" });
@@ -2521,7 +2687,7 @@ async function ttsSynthesize(text, t, targetLang) {
   } else if (kind === "speechify") {
     // Speechify answers JSON with base64 audio_data (read below). simba-3.5
     // speaks 48 languages under one voice, routed by `language`.
-    const loc = PROVIDERS.tts.localeFor.azure[targetLang || ""] || "";
+    const loc = PROVIDERS.tts.localeFor.azure[PROVIDERS.tts.langKey(targetLang)] || "";
     const body = { input: text, voice_id: t.voice, model: t.model || t.provider.defaultModel,
       audio_format: "mp3" };
     if (loc) body.language = loc;
@@ -2534,7 +2700,7 @@ async function ttsSynthesize(text, t, targetLang) {
   } else if (kind === "soniox") {
     // Soniox: every voice speaks every one of its 60+ languages, but the
     // language of the text is required. Raw mp3 back.
-    const lang = String(targetLang || "en").split("-")[0].toLowerCase();
+    const lang = isoLang(targetLang || "en");
     req = {
       url: t.provider.baseUrl + "/tts",
       init: { method: "POST",
@@ -2560,7 +2726,7 @@ async function ttsSynthesize(text, t, targetLang) {
       }
     };
   } else if (kind === "qwen-tts") {
-    if (!QWEN_TTS_LANGS.has(targetLang || "")) {
+    if (!QWEN_TTS_LANGS.has(PROVIDERS.tts.langKey(targetLang))) {
       throw tag(new Error("qwen-tts has no " + (targetLang || "?")),
         { unsupportedTarget: true, code: "unsupportedTarget" });
     }
@@ -2779,8 +2945,14 @@ function b64FromBuf(buf) {
 function wordVoiceChoice(asked) {
   const a = asked || {};
   if (a.provider) return { provider: String(a.provider), voice: String(a.voice || "") };
-  if (cfg.hoverSpeak === "own" && PROVIDERS.tts.get(cfg.hoverTtsProvider)) {
-    return { provider: cfg.hoverTtsProvider, voice: cfg.hoverTtsVoice };
+  if (cfg.hoverSpeak === "own") {
+    // "Own voice" with no provider stored yet is the browser's voice, which
+    // is what the settings page shows as picked. Falling through to null
+    // spoke hovered words with the (paid) Spoken Captions voice instead.
+    if (PROVIDERS.tts.get(cfg.hoverTtsProvider)) {
+      return { provider: cfg.hoverTtsProvider, voice: cfg.hoverTtsVoice };
+    }
+    return { provider: "local-speech", voice: "" };
   }
   return null;
 }
@@ -2975,7 +3147,7 @@ async function ttsVoices(asked) {
   });
   let res;
   if (p.kind === "google-tts") {
-    const lang = PROVIDERS.tts.localeFor.google[targetLang || ""];
+    const lang = PROVIDERS.tts.localeFor.google[PROVIDERS.tts.langKey(targetLang)];
     if (!lang) {
       throw tag(new Error("chirp has no " + targetLang),
         { unsupportedTarget: true, code: "unsupportedTarget" });
@@ -3074,7 +3246,7 @@ async function ttsVoices(asked) {
   }
   await ttsThrowForStatus(res);
   const data = await res.json().catch(() => null);
-  const want = PROVIDERS.tts.localeFor.azure[targetLang || ""] || "";
+  const want = PROVIDERS.tts.localeFor.azure[PROVIDERS.tts.langKey(targetLang)] || "";
   const names = ((data && Array.isArray(data)) ? data : [])
     // Only neural voices, and only the language being read: the raw list is
     // several hundred long and most of it cannot say a word of it.
@@ -3088,8 +3260,16 @@ async function ttsVoices(asked) {
 // Voice lists for the providers added in 1.5 (Speechify, Fish Audio,
 // Soniox): one page of the voices that can read the language being read,
 // with their display names.
+// The ISO 639-1 base of a language tag, as speech services spell it: the
+// extension's own "iw" is Hebrew "he" to them, and the Norwegian written forms
+// (no, nb, nn) all count as Norwegian. "iw" filtered Speechify's voice list
+// down to nothing and was refused by Soniox.
+function isoLang(code) {
+  const b = String(code || "").trim().split(/[-_]/)[0].toLowerCase();
+  return ({ iw: "he", in: "id", ji: "yi", nb: "no", nn: "no" })[b] || b;
+}
 async function ttsVoicesSimple(p, t, targetLang) {
-  const base = String(targetLang || "").split("-")[0].toLowerCase();
+  const base = isoLang(targetLang);
   let url;
   if (p.kind === "speechify") url = p.baseUrl + "/v1/voices?limit=200";
   else if (p.kind === "fish-audio") {
@@ -3117,7 +3297,7 @@ async function ttsVoicesSimple(p, t, targetLang) {
       if (!v || !v.id) continue;
       const langs = [String(v.locale || "")].concat(((v.models || []).flatMap((m) =>
         (m.languages || []).map((l) => String(l.locale || "")))));
-      if (base && !langs.some((l) => l.split("-")[0].toLowerCase() === base)) continue;
+      if (base && !langs.some((l) => isoLang(l) === base)) continue;
       add(v.id, v.display_name);
     }
   } else if (p.kind === "fish-audio") {
@@ -3350,7 +3530,21 @@ async function uiTableFor() {
   return table;
 }
 
+// Settings-page probes: they test keys, list models and voices, and can spend
+// the reader's account. Only the extension's own pages (popup, settings) ask
+// for them; a tab, even one of our content scripts, never does.
+const PAGE_ONLY = new Set(["guessTargetLang", "byoTest", "byoModels", "ttsTest",
+  "ttsModels", "ttsVoices", "catalogTag"]);
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg && PAGE_ONLY.has(msg.type) && sender && sender.tab) {
+    sendResponse({ ok: false, code: "refused" });
+    return false;
+  }
+  // A word voice named in the message (provider + voice) is a settings-page
+  // preview too; from a tab only the stored choice applies.
+  if (msg && msg.type === "ttsSpeak" && sender && sender.tab && msg.word && typeof msg.word === "object") {
+    msg.word = {};
+  }
   if (msg && msg.type === "uiTable") {
     uiTableFor().then((t) => sendResponse(t || null)).catch(() => sendResponse(null));
     return true;                                            // async reply
@@ -3457,6 +3651,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     wordInfo(String(msg.word || "").slice(0, 80), String(msg.lang || ""), String(msg.targetLang || ""))
       .then((info) => sendResponse(Object.assign({ ok: true }, info)))
       .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "vocabEdit") {
+    vocabEdit(Array.isArray(msg.ops) ? msg.ops : [], {
+      cardsDrop: Array.isArray(msg.cardsDrop) ? msg.cardsDrop : [],
+      cardsDropOrphans: !!msg.cardsDropOrphans,
+    }).then((r) => sendResponse(Object.assign({ ok: true }, r)))
+      .catch((e) => sendResponse({ ok: false, error: String((e && e.message) || e) }));
     return true;
   }
   if (msg && msg.type === "wordCardSave") {
