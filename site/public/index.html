@@ -3,15 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subtwin: dual subtitles for learning languages</title>
-<meta name="description" content="Subtwin is a free browser extension that shows the original subtitle line and your translation together on YouTube, Netflix and Crunchyroll, with pinyin, word cards and read-aloud.">
+<title>Subtwin: Dual Subtitles for Netflix, YouTube and Crunchyroll</title>
+<meta name="description" content="Free extension for learning languages: the original subtitle and your own language together on Netflix, YouTube and Crunchyroll, with pinyin and word cards.">
+<link rel="canonical" href="https://subtwin.stream/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#120e26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon128.png">
-<meta property="og:title" content="Subtwin: dual subtitles for learning languages">
-<meta property="og:description" content="The original line and your translation together, on YouTube, Netflix and Crunchyroll. Free, private, bring your own AI.">
-<meta property="og:image" content="https://subtwin.stream/icon128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Subtwin">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Subtwin: Dual Subtitles for Netflix, YouTube and Crunchyroll">
+<meta property="og:description" content="The original line and your own language together, with pinyin, word cards and spoken captions. Free, private, bring your own AI.">
 <meta property="og:url" content="https://subtwin.stream/">
+<meta property="og:image" content="https://subtwin.stream/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Subtwin shows a Chinese subtitle line with pinyin above an English translation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subtwin: Dual Subtitles for Netflix, YouTube and Crunchyroll">
+<meta name="twitter:description" content="The original line and your own language together, with pinyin, word cards and spoken captions. Free and private.">
+<meta name="twitter:image" content="https://subtwin.stream/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://subtwin.stream/#website",
+      "url": "https://subtwin.stream/",
+      "name": "Subtwin",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://subtwin.stream/#app",
+      "name": "Subtwin",
+      "url": "https://subtwin.stream/",
+      "description": "Free browser extension that shows dual subtitles, the original line and your own language together, on Netflix, YouTube and Crunchyroll, with pinyin, word cards and spoken captions for language learning.",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Browser extension",
+      "operatingSystem": "Chrome, Microsoft Edge, Chromium-based browsers",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "image": "https://subtwin.stream/og.png",
+      "sameAs": ["https://github.com/onyxtide/Subtwin"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://subtwin.stream/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Subtwin free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin is completely free, with no paid tier, no ads and no account. The built-in translation engines need no API key." } },
+        { "@type": "Question", "name": "Which streaming sites does Subtwin work on?", "acceptedAnswer": { "@type": "Answer", "text": "Netflix, YouTube and Crunchyroll, in Chrome, Microsoft Edge and other Chromium-based browsers. You can also load your own SRT or VTT subtitle file." } },
+        { "@type": "Question", "name": "Can I learn Chinese with Netflix using Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin shows the Chinese line with pinyin above the words you have not learned yet, your own language underneath, and a word card with reading, meaning and character parts when you hover a word." } },
+        { "@type": "Question", "name": "Do I need my own AI or API key?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free engines work without a key. If you prefer, you can add your own translation and voice providers, such as DeepSeek, Gemini, DeepL or ElevenLabs, and switch between them at any time." } },
+        { "@type": "Question", "name": "How do I install Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Subtwin is in early access and not on the Chrome Web Store yet. Download it from the GitHub repository and load it as an unpacked extension in Chrome or Edge." } }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -24,6 +75,7 @@
   <nav>
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
     <a class="pill" href="#support">Support</a>
   </nav>
@@ -34,12 +86,12 @@
 <section class="hero">
   <div class="hero-text">
     <h1><span class="nw">Watch what you love.</span><br><span class="u-coral">Learn</span> the <span class="u-teal">language</span> while you do.</h1>
-    <p class="lede">Subtwin shows the original subtitle line and your own language together, on <strong>YouTube</strong>, <strong>Netflix</strong> and <strong>Crunchyroll</strong>. Pinyin over the words you do not know yet, word cards on hover, and a voice that reads each line at the speed of the video.</p>
+    <p class="lede">Subtwin adds dual subtitles to <strong>Netflix</strong>, <strong>YouTube</strong> and <strong>Crunchyroll</strong>: the original line and your own language together. Pinyin over the words you do not know yet, word cards on hover, and a voice that reads each line at the speed of the video.</p>
     <div class="cta">
-      <a class="btn primary" href="#contact">Get early access</a>
+      <a class="btn primary" href="https://github.com/onyxtide/Subtwin" rel="noopener">Get early access</a>
       <a class="textlink" href="#features">or see what it does</a>
     </div>
-    <p class="fine">Free. In personal beta, not on the Chrome Web Store yet. Works in Chrome, Edge and other Chromium browsers.</p>
+    <p class="fine">Free and open source on GitHub. Not on the Chrome Web Store yet. Works in Chrome, Edge and other Chromium browsers.</p>
   </div>
 
   <figure class="demo" aria-label="Example of Subtwin dual subtitles">
@@ -105,25 +157,57 @@
   <p>There is no Subtwin server, so your subtitles, your word list and your API keys never reach me. Caption text goes only to the translation or voice service you picked, and keys stay on your own computer. <a href="/privacy">Read the privacy policy</a>.</p>
 </section>
 
+<section id="faq" class="faq">
+  <div class="sec-head">
+    <h2>Questions</h2>
+    <p>Short answers. Anything else, write to hello@subtwin.stream.</p>
+  </div>
+  <div class="qa">
+    <details open>
+      <summary>Is Subtwin free?</summary>
+      <p>Yes. Completely free, with no paid tier, no ads and no account. The built-in translation engines need no API key.</p>
+    </details>
+    <details>
+      <summary>Which streaming sites does it work on?</summary>
+      <p>Netflix, YouTube and Crunchyroll, in Chrome, Microsoft Edge and other Chromium-based browsers. You can also load your own SRT or VTT subtitle file.</p>
+    </details>
+    <details>
+      <summary>Can I learn Chinese with Netflix using Subtwin?</summary>
+      <p>Yes. You get the Chinese line with pinyin above the words you have not learned yet, your own language underneath, and a word card with reading, meaning and character parts when you hover a word.</p>
+    </details>
+    <details>
+      <summary>Do I need my own AI or API key?</summary>
+      <p>No. The free engines work without a key. If you prefer, add your own translation and voice providers, such as DeepSeek, Gemini, DeepL or ElevenLabs, and switch between them at any time.</p>
+    </details>
+    <details>
+      <summary>How do I install it?</summary>
+      <p>Subtwin is in early access and not on the Chrome Web Store yet. Download it from <a href="https://github.com/onyxtide/Subtwin" rel="noopener">the GitHub repository</a> and load it as an unpacked extension in Chrome or Edge.</p>
+    </details>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="sec-head">
     <h2>Write to me</h2>
     <p>Any address at subtwin.stream reaches me. These three help me sort things faster.</p>
   </div>
-  <dl class="addresses">
-    <div>
-      <dt><a href="mailto:bugs@subtwin.stream?subject=Bug%20report&amp;body=Site%20(YouTube%2C%20Netflix%2C%20Crunchyroll)%3A%0ALink%20to%20the%20video%3A%0AWhat%20happened%3A%0AWhat%20you%20expected%3A%0ABrowser%20and%20version%3A%0A">bugs@subtwin.stream</a></dt>
-      <dd>Something broke or looks wrong. A link to the video and a screenshot help a lot.</dd>
-    </div>
-    <div>
-      <dt><a href="mailto:ideas@subtwin.stream?subject=Idea%20for%20Subtwin">ideas@subtwin.stream</a></dt>
-      <dd>A feature, a language, or a site you would like supported.</dd>
-    </div>
-    <div>
-      <dt><a href="mailto:hello@subtwin.stream?subject=Hello">hello@subtwin.stream</a></dt>
-      <dd>Feedback, early access, or just what you are learning at the moment.</dd>
-    </div>
-  </dl>
+  <ul class="addresses">
+    <li class="a-bug">
+      <a class="addr" href="mailto:bugs@subtwin.stream?subject=Bug%20report&amp;body=Site%20(YouTube%2C%20Netflix%2C%20Crunchyroll)%3A%0ALink%20to%20the%20video%3A%0AWhat%20happened%3A%0AWhat%20you%20expected%3A%0ABrowser%20and%20version%3A%0A"><span class="local">bugs</span><span class="at">@subtwin.stream</span></a>
+      <span class="what">Something broke or looks wrong. A link to the video and a screenshot help a lot.</span>
+      <button type="button" class="copy" data-copy="bugs@subtwin.stream">Copy</button>
+    </li>
+    <li class="a-idea">
+      <a class="addr" href="mailto:ideas@subtwin.stream?subject=Idea%20for%20Subtwin"><span class="local">ideas</span><span class="at">@subtwin.stream</span></a>
+      <span class="what">A feature, a language, or a site you would like supported.</span>
+      <button type="button" class="copy" data-copy="ideas@subtwin.stream">Copy</button>
+    </li>
+    <li class="a-hello">
+      <a class="addr" href="mailto:hello@subtwin.stream?subject=Hello"><span class="local">hello</span><span class="at">@subtwin.stream</span></a>
+      <span class="what">Feedback, early access, or just what you are learning at the moment.</span>
+      <button type="button" class="copy" data-copy="hello@subtwin.stream">Copy</button>
+    </li>
+  </ul>
 </section>
 
 <section id="support" class="support">

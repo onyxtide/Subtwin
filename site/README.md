@@ -22,3 +22,11 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler deploy
 - DNS: MX, SPF and DKIM records from Email Routing, plus `_dmarc` with `p=none`.
 - Always Use HTTPS is on.
 - A configuration rule turns off Cloudflare Web Analytics (RUM) and Zaraz for the whole zone, because the site promises no analytics.
+
+## Search engines
+
+- `robots.txt` allows everything and points to `sitemap.xml`. Update `<lastmod>` there when a page changes.
+- The home page has a canonical URL, Open Graph and Twitter tags (`og.png`, 1200x630), and JSON-LD for WebSite, SoftwareApplication and the FAQ. The FAQ JSON-LD must match the visible FAQ text.
+- IndexNow: the key file `public/<key>.txt` lets us ping Bing, Yandex and others after a change:
+  `curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"subtwin.stream","key":"<key>","urlList":["https://subtwin.stream/"]}'`
+- Google Search Console needs the owner's Google account: add a Domain property for `subtwin.stream`, put its `google-site-verification` TXT record in Cloudflare DNS, then submit `https://subtwin.stream/sitemap.xml`.
