@@ -37,7 +37,7 @@
       window.postMessage(Object.assign(
         { source: "ytds-inject", type, videoId: currentVideoId, nonce: reqNonce },
         extra || {}
-      ), "*");
+      ), location.origin);
     } catch (_e) { /* never throw */ }
   }
 
@@ -226,11 +226,13 @@
     } catch (_e) { /* never throw */ }
   }, 500);
 
-  const duck = window.__dsMakeDuck(post, () => window.__dsVideoShim());
+  // Taken now, at document_start, before any page script could replace them.
+  const shim = window.__dsVideoShim;
+  const duck = window.__dsMakeDuck(post, () => shim());
 
   window.addEventListener("message", (evt) => {
     try {
-      if (evt.source !== window) return;
+      if (evt.source !== window || evt.origin !== location.origin) return;
       const d = evt.data;
       if (!d || d.source !== "ytds-content") return;
       if (d.type === "bye") {
@@ -294,5 +296,4 @@
     };
   } catch (_e) { /* never throw */ }
 
-  window.__dsCrunchyParse = parseAny;   // for the test page only
 })();

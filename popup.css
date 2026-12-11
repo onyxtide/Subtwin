@@ -1,5 +1,6 @@
 /* popup.css: modern dark theme tuned to YouTube */
 :root {
+  color-scheme: dark;                /* native controls and scrollbars match */
   --bg: #120e26;
   --surface: #1c1638;
   --surface-2: #241d47;

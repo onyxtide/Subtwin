@@ -2593,6 +2593,7 @@ function wire() {
     if (e.key !== "Escape") return;
     const tip = $("backendTip");
     if (!tip || tip.hidden) return;
+    e.preventDefault();               // Escape closes the tip, not the whole popup
     tip.hidden = true;
     $("backendInfo").setAttribute("aria-expanded", "false");
     $("backendInfo").focus();
@@ -2661,6 +2662,7 @@ function wire() {
   document.addEventListener("keydown", (e) => {
     if (!voiceMenuIsOpen()) return;
     if (e.key === "Escape") {
+      e.preventDefault();             // the menu, not the whole popup
       closeVoiceMenu();
       if (voiceBtn) voiceBtn.focus();
       return;
@@ -2686,6 +2688,7 @@ function wire() {
   document.addEventListener("keydown", (e) => {
     if (!modelMenuIsOpen()) return;
     if (e.key === "Escape") {
+      e.preventDefault();             // the menu, not the whole popup
       closeModelMenu();
       if (modelBtn) modelBtn.focus();
       return;
