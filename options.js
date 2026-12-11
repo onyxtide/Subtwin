@@ -2545,8 +2545,17 @@ function initReadaloud() {
       learn.appendChild(o);
     }
     chrome.storage.sync.get({ learnLang: "" }, (got) => { learn.value = (got && got.learnLang) || ""; });
-    learn.addEventListener("change", () => { chrome.storage.sync.set({ learnLang: learn.value }); });
+    learn.addEventListener("change", () => {
+      state.learnLang = learn.value;
+      chrome.storage.sync.set({ learnLang: learn.value });
+    });
+    chrome.storage.onChanged.addListener((c, area) => {
+      if (area === "sync" && c.learnLang && learn.value !== (c.learnLang.newValue || "")) {
+        learn.value = c.learnLang.newValue || "";
+      }
+    });
   }
+  initPairs();
   // "My language" is the existing translation-language setting (targetLang),
   // offered here beside the learning language so the pair reads as one.
   const nat = $("nativeLang");
@@ -3932,4 +3941,65 @@ function initKnownList() {
     const body = rows.map((r) => ankiCell(r.w) + "\t" + ankiCell(r.py) + (r.tr ? "<br>" + ankiCell(r.tr) : ""));
     knownDownload(fileBase() + "-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
   });
+}
+
+// ---- saved language pairs ---------------------------------------------------
+// langPairs (sync): [{learn, native}], at most 8. The popup and the player
+// menu switch between them; pairAuto lets a video in a saved learning
+// language pick its pair (content.js, once per video).
+function initPairs() {
+  const box = $("optPairs");
+  if (!box) return;
+  const MAX = 8;
+  let pairs = [], cur = { learn: "", native: "" };
+  const name = (c) => { const e = self.YTDS_LANGS && self.YTDS_LANGS.get(c); return e ? e.native : c; };
+  const paint = () => {
+    box.textContent = "";
+    for (const p of pairs) {
+      const on = p.learn === cur.learn && p.native === cur.native;
+      const chip = document.createElement("span");
+      chip.className = "pair" + (on ? " on" : "");
+      const go = document.createElement("button");
+      go.type = "button"; go.className = "pair-go";
+      go.setAttribute("aria-pressed", on ? "true" : "false");
+      go.textContent = name(p.learn) + " \u2192 " + name(p.native);
+      go.addEventListener("click", () => chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native }));
+      const x = document.createElement("button");
+      x.type = "button"; x.className = "pair-x"; x.textContent = "\u00d7";
+      const rm = t("pairRemove", "Remove pair");
+      x.title = rm; x.setAttribute("aria-label", rm + " " + go.textContent);
+      x.addEventListener("click", () => chrome.storage.sync.set({ langPairs: pairs.filter((q) => q !== p) }));
+      chip.append(go, x);
+      box.appendChild(chip);
+    }
+    const saved = pairs.some((p) => p.learn === cur.learn && p.native === cur.native);
+    if (cur.learn && cur.learn !== cur.native && !saved && pairs.length < MAX) {
+      const add = document.createElement("button");
+      add.type = "button"; add.className = "pair-add";
+      add.textContent = "+ " + t("pairSave", "Save this pair");
+      add.addEventListener("click", () => chrome.storage.sync.set({ langPairs: pairs.concat([{ learn: cur.learn, native: cur.native }]) }));
+      box.appendChild(add);
+    }
+    if (!box.children.length) {
+      const e = document.createElement("span");
+      e.className = "odim";
+      e.textContent = t("pairsEmpty", "Choose a language you are learning above, then save the pair.");
+      box.appendChild(e);
+    }
+  };
+  const load = () => chrome.storage.sync.get({ langPairs: [], learnLang: "", targetLang: "zh-CN" }, (got) => {
+    got = got || {};
+    pairs = (Array.isArray(got.langPairs) ? got.langPairs : []).filter((p) => p && p.learn && p.native).slice(0, MAX);
+    cur = { learn: got.learnLang || "", native: got.targetLang || "" };
+    paint();
+  });
+  load();
+  chrome.storage.onChanged.addListener((c, area) => {
+    if (area === "sync" && (c.langPairs || c.learnLang || c.targetLang)) load();
+  });
+  const auto = $("pairAuto");
+  if (auto) {
+    chrome.storage.sync.get({ pairAuto: true }, (got) => { auto.checked = !(got && got.pairAuto === false); });
+    auto.addEventListener("change", () => chrome.storage.sync.set({ pairAuto: auto.checked }));
+  }
 }

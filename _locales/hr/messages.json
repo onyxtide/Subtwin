@@ -1440,5 +1440,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Pravila o privatnosti"
+  },
+  "pairsLabel": {
+    "message": "Jezični parovi"
+  },
+  "pairSave": {
+    "message": "Spremi par"
+  },
+  "pairRemove": {
+    "message": "Ukloni par"
+  },
+  "pairAutoLabel": {
+    "message": "Odaberi par prema jeziku videa"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Prebačeno na $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

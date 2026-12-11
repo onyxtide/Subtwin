@@ -692,3 +692,24 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .reset:hover { color: var(--txt); border-color: var(--muted); }
 .ver { margin: 0; font-size: 12.5px; color: var(--muted); flex: none; }
+
+/* Saved language pairs: chips, the current one lit. */
+.pairs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pair {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); overflow: hidden;
+}
+.pair.on { border-color: var(--accent); background: var(--accent-dim); }
+.pair-go, .pair-x, .pair-add {
+  border: 0; background: transparent; color: var(--txt);
+  font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.pair-go { padding: 5px 4px 5px 11px; }
+.pair-x { padding: 0 9px 0 5px; color: var(--muted-2); font-size: 15px; line-height: 1; }
+.pair-x:hover { color: var(--txt); }
+.pair-go:hover { color: #fff; }
+.pair-add {
+  padding: 5px 11px; border: 1px dashed var(--line-hi); border-radius: 999px; color: var(--muted);
+}
+.pair-add:hover { color: var(--txt); border-color: var(--accent); }

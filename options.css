@@ -781,3 +781,14 @@ input[hidden] { display: none; }
 .wt-list .kw-act svg { width: 16px; height: 16px; }
 .wt-list .kw-act:hover { background: var(--surface-2); color: var(--txt); }
 .wt-list .kw-move:hover { color: #ffd166; }
+
+/* Saved language pairs (same chips as the popup). */
+.pairs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pair { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.pair.on { border-color: var(--accent); background: var(--accent-dim); }
+.pair-go, .pair-x, .pair-add { border: 0; background: transparent; color: var(--txt); font: inherit; font-size: 13px; cursor: pointer; }
+.pair-go { padding: 6px 4px 6px 12px; }
+.pair-x { padding: 0 10px 0 5px; color: var(--muted-2); font-size: 16px; line-height: 1; }
+.pair-x:hover { color: var(--txt); }
+.pair-add { padding: 6px 12px; border: 1px dashed var(--line-hi); border-radius: 999px; color: var(--muted); }
+.pair-add:hover { color: var(--txt); border-color: var(--accent); }

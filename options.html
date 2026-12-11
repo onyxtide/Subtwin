@@ -374,6 +374,16 @@
         <label for="nativeLang"><span data-i18n="nativeLangLabel">我的语言</span></label>
         <select id="nativeLang"></select>
       </div>
+      <!-- Saved language pairs: learning language + my language together. -->
+      <div class="orow">
+        <label id="optPairsLabel"><span data-i18n="pairsLabel">Language pairs</span></label>
+        <div class="pairs" id="optPairs" role="group" aria-labelledby="optPairsLabel"></div>
+      </div>
+      <div class="orow">
+        <label class="ochk"><input type="checkbox" id="pairAuto" />
+          <span data-i18n="pairAutoLabel">Pick the pair by the video's language</span></label>
+      </div>
+      <p class="ohint" data-i18n="pairsHint">Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself.</p>
       <div class="orow">
         <label for="ttsRead"><span data-i18n="ttsReadLabel">朗读</span></label>
         <select id="ttsRead">

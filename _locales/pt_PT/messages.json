@@ -1436,5 +1436,32 @@
   },
   "aboutPrivacyLink": {
     "message": "Política de privacidade"
+  },
+  "pairsLabel": {
+    "message": "Pares de idiomas"
+  },
+  "pairSave": {
+    "message": "Guardar este par"
+  },
+  "pairRemove": {
+    "message": "Remover par"
+  },
+  "pairAutoLabel": {
+    "message": "Escolher o par pelo idioma do vídeo"
+  },
+  "pairsHint": {
+    "message": "Guarde cada idioma que aprende junto com o seu, por exemplo árabe e chinês para quem fala russo. Um clique no popup ou no menu do leitor troca os dois. Com a caixa assinalada, um vídeo falado num idioma guardado escolhe o próprio par."
+  },
+  "pairsEmpty": {
+    "message": "Escolha acima um idioma que está a aprender e guarde o par."
+  },
+  "pairSwitched": {
+    "message": "Mudou para $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

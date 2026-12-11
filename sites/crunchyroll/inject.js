@@ -226,6 +226,7 @@
       forLang: forLangFor(tr.lang),
       tlangStatus: 0,
       trackId: "cr:" + vid + ":" + tr.kind + "|" + tr.lang,
+      audioLang: (play && play.audio) || "",
       nonce: reqNonce,
     });
   }

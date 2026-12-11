@@ -16,6 +16,8 @@ const DEFAULTS = {
   learnLang: "",               // the language being learned ("" = none set)
   ttsRead: "learn",            // read aloud the "learn" line or the "native" one
   hoverSpeak: "browser",       // say a hovered word: "off" | "browser" | "voice"
+  langPairs: [],               // saved [{learn, native}] pairs, switched in one click
+  pairAuto: true,              // a video in a pair's learning language picks that pair
   wordAi: false,               // word readings and cards from the reader's AI model
   uiLocale: "auto",            // interface language; "auto" = follow the browser
   uiSkin: "default",           // optional skin; "default" = the stylesheets as written
@@ -369,6 +371,68 @@ function paintLearn() {
   if (hs) hs.value = ["off", "browser", "voice"].includes(state.hoverSpeak) ? state.hoverSpeak : "browser";
   const hsRow = $("hoverSpeakRow");
   if (hsRow) hsRow.hidden = !state.learnLang;
+  paintPairs();
+}
+
+// ---- saved language pairs ----------------------------------------------------
+const PAIRS_MAX = 8;
+function pairsNow() {
+  return (Array.isArray(state.langPairs) ? state.langPairs : [])
+    .filter((p) => p && p.learn && p.native).slice(0, PAIRS_MAX);
+}
+function pairName(code) {
+  const L = self.YTDS_LANGS;
+  const e = L && L.get(code);
+  return e ? e.native : code;
+}
+function pairIsCurrent(p) { return p.learn === state.learnLang && p.native === state.targetLang; }
+function paintPairs() {
+  const row = $("pairRow"), box = $("pairs");
+  if (!row || !box) return;
+  const pairs = pairsNow();
+  row.hidden = !state.learnLang && !pairs.length;
+  box.textContent = "";
+  for (const p of pairs) {
+    const chip = document.createElement("span");
+    chip.className = "pair" + (pairIsCurrent(p) ? " on" : "");
+    const go = document.createElement("button");
+    go.type = "button";
+    go.className = "pair-go";
+    go.setAttribute("aria-pressed", pairIsCurrent(p) ? "true" : "false");
+    go.textContent = pairName(p.learn) + " \u2192 " + pairName(p.native);
+    go.addEventListener("click", () => {
+      state.learnLang = p.learn;
+      state.targetLang = p.native;
+      chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native });
+      paintLangs();
+      paintTtsCard();
+    });
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "pair-x";
+    x.textContent = "\u00d7";
+    const rm = t("pairRemove", "Remove pair");
+    x.title = rm;
+    x.setAttribute("aria-label", rm + " " + go.textContent);
+    x.addEventListener("click", () => {
+      setKey("langPairs", pairsNow().filter((q) => q !== p));
+      paintPairs();
+    });
+    chip.append(go, x);
+    box.appendChild(chip);
+  }
+  const saved = pairs.some(pairIsCurrent);
+  if (state.learnLang && state.learnLang !== state.targetLang && !saved && pairs.length < PAIRS_MAX) {
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "pair-add";
+    add.textContent = "+ " + t("pairSave", "Save this pair");
+    add.addEventListener("click", () => {
+      setKey("langPairs", pairsNow().concat([{ learn: state.learnLang, native: state.targetLang }]));
+      paintPairs();
+    });
+    box.appendChild(add);
+  }
 }
 
 function paintLangs() {
@@ -2481,6 +2545,7 @@ function wire() {
       return;
     }
     setKey("targetLang", e.target.value);
+    paintPairs();
     probeFonts().then(paintFontOptions);   // the translation line's language just changed
   });
   guardArrows($("targetLang"));
