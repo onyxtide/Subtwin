@@ -313,6 +313,7 @@
   const transInflight = new Set(); // in-flight gtx dedupe: cue idx (number) or "g"+gIdx (string)
   const PREFETCH_AHEAD = 12;    // warm this many upcoming cues' gtx translations
   const ZERO_DUR_FLOOR_MS = 1000; // min visible window for a trailing zero-dur cue
+  const ZERO_DUR_MAX_MS = 7000;   // longest a zero-dur cue holds before a gap
 
   // sentence groups: gtx "smart sentences" mode. ASR cues are time slices, not
   // sentences; translating them one by one is broken BY INPUT (word sense and
@@ -485,6 +486,19 @@
     }
     if (navPollTimer) { clearInterval(navPollTimer); navPollTimer = null; }
     if (blankWatchTimer) { clearTimeout(blankWatchTimer); blankWatchTimer = null; }
+    // The rest of what this instance hung on the page: the player watch on
+    // Netflix and Crunchyroll, the page-wide listeners, the hidden file
+    // input, a notice still showing and a word still being said.
+    try { if (playerWatchTimer) { clearInterval(playerWatchTimer); playerWatchTimer = 0; } } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("resize", scheduleLift); } catch (_e) { /* ignore */ }
+    try { if (SITE.navEvent) window.removeEventListener(SITE.navEvent, onNav, true); } catch (_e) { /* ignore */ }
+    try { document.removeEventListener("fullscreenchange", onFullscreenChange, true); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("message", onInjectMessage, false); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("pageshow", onPageShow); } catch (_e) { /* ignore */ }
+    try { document.removeEventListener("visibilitychange", onVisibilityForBlank); } catch (_e) { /* ignore */ }
+    try { if (subFileInput) { subFileInput.remove(); subFileInput = null; } } catch (_e) { /* ignore */ }
+    try { hideNotice(); } catch (_e) { /* ignore */ }
+    try { stopWordAudio(); } catch (_e) { /* ignore */ }
   }
 
   // The single door for every chrome.* call in this file. After invalidation
@@ -1250,7 +1264,9 @@
     if (!settings.pairAuto || fileActive()) return false;
     const vid = currentVideoId;
     if (!vid || autoPairFor === vid) return false;
-    const spoken = String((data && data.audioLang) || trackLang() || "");
+    // The track these cues came with: maybeAutoPair runs before onCues adopts
+    // data.trackId, so the stored id still names the previous track here.
+    const spoken = String((data && data.audioLang) || trackLang((data && data.trackId) || "") || "");
     if (!spoken) return false;
     autoPairFor = vid;
     const pairs = pairList();
@@ -1267,12 +1283,13 @@
     return true;
   }
 
-  function trackLang() {
-    if (cueTrackId.indexOf("file:") === 0) {
-      return langTag(cueTrackId.slice(cueTrackId.lastIndexOf("|") + 1));
+  function trackLang(id) {
+    const tid = typeof id === "string" ? id : cueTrackId;
+    if (tid.indexOf("file:") === 0) {
+      return langTag(tid.slice(tid.lastIndexOf("|") + 1));
     }
     try {
-      return langTag(SITE.trackLang(cueTrackId));
+      return langTag(SITE.trackLang(tid));
     } catch (_e) { return ""; }
   }
 
@@ -2552,13 +2569,17 @@
   }
   function guessTextLang(text, cb) {
     const sample = String(text || "").slice(0, 4000);
-    const fallback = /[\u3400-\u9fff]/.test(sample) ? "zh-Hans" : "en";
+    // Kana or Hangul settle it before the detector: Japanese is written with
+    // kanji too, and a kanji-heavy file used to come back as Chinese.
+    const kana = /[\u3040-\u30ff]/.test(sample), hangul = /[\uac00-\ud7af]/.test(sample);
+    const fallback = kana ? "ja" : hangul ? "ko" : /[\u3400-\u9fff]/.test(sample) ? "zh-Hans" : "en";
     try {
       chrome.i18n.detectLanguage(sample, (r) => {
         void chrome.runtime.lastError;
         const top = r && r.languages && r.languages[0];
         let code = top && top.language && top.language !== "und" ? top.language : "";
-        if (/^zh/i.test(code) || (!code && fallback === "zh-Hans")) {
+        if (kana && (!code || /^zh/i.test(code))) code = "ja";
+        else if (/^zh/i.test(code) || (!code && fallback === "zh-Hans")) {
           // Script decides the variant: traditional-only characters are rare
           // in simplified text and common in traditional.
           code = /[們這個說來對時會為與國學後見話]/.test(sample) ? "zh-Hant" : "zh-Hans";
@@ -2595,6 +2616,14 @@
     }));
     const forLang = effTransLang(fileSubs.lang);
     const id = "file:" + fileSubs.name + "|" + fileSubs.lang;
+    // A uniform shift keeps every gap, so the sentence groups and the cached
+    // translations stay valid. Cues pushed before 0 are the exception: they
+    // pile up at 0 and regroup, so when that set changes the cache goes too.
+    const clamped = fileSubs.cues.reduce((n, c) => n + (c.start + off < 0 ? 1 : 0), 0);
+    if (cueTrackId === id && clamped !== (fileSubs.clamped || 0)) {
+      transCache.clear(); transInflight.clear(); ttsStop();
+    }
+    fileSubs.clamped = clamped;
     if (cueTrackId === id) activeCueIdx = -1;    // same track, new timing: redraw
     onCues({
       cues, tcues: null, aligned: null, trackKind: "manual",
@@ -3145,8 +3174,9 @@
   // went with the old player and nothing put it back, since the observer
   // above watches the bar itself. A slow check puts the button, and the
   // overlay, back into whatever player is on the page now.
+  let playerWatchTimer = 0;
   if (SITE.id !== "youtube") {
-    setInterval(() => {
+    playerWatchTimer = setInterval(() => {
       if (orphaned || document.hidden || !isVideoPage()) return;
       if (!toggleBtn || !toggleBtn.isConnected) {
         toggleBtn = null;
@@ -3166,7 +3196,7 @@
   let weEnabledCC = false;
 
   function ensureCaptionsOn(retries) {
-    if (!settings.enabled) return;
+    if (orphaned || !settings.enabled) return;
     // Scope to the ACTIVE player: a shorts page keeps a hidden #movie_player
     // whose CC button must not be clicked (it toggles the wrong player). The
     // chromeless shorts player has no CC button at all: retries simply lapse
@@ -4986,6 +5016,11 @@
   function ttsOnCue(idx, cue, enteredAtMs) {
     if (!settings.ttsEnabled || orphaned) return;
     if (idx === ttsSpokenIdx) return;
+    // An EARLIER line coming back while playing forward is an overlap (a long
+    // cue still open under a short one that just ended), not a new line: it
+    // was read already. A seek back clears ttsSpokenIdx, so re-reading after
+    // a jump still works.
+    if (ttsSpokenIdx >= 0 && idx < ttsSpokenIdx) return;
     const text = cueSpeechText(idx);
     // Claim this line's audio BEFORE the window slides past it: the fill
     // drops everything at or behind the cue on air, this one included.
@@ -5433,7 +5468,9 @@
       const c = list[i];
       let end = c.start + (c.dur > 0 ? c.dur : 0);
       if (c.dur <= 0) {
-        if (i + 1 < list.length) end = list[i + 1].start;
+        // To the next cue, but not across a long silence: a zero-length line
+        // followed by a minute of music stayed on screen for that minute.
+        if (i + 1 < list.length) end = Math.min(list[i + 1].start, c.start + ZERO_DUR_MAX_MS);
         else end = c.start + ZERO_DUR_FLOOR_MS;
         // guard against a non-positive window if the next cue shares the start
         if (end <= c.start) end = c.start + ZERO_DUR_FLOOR_MS;
@@ -6796,9 +6833,10 @@
   if (SITE.navEvent) window.addEventListener(SITE.navEvent, onNav, true);
   // Entering or leaving fullscreen can change which element the adapter
   // mounts into (Crunchyroll fullscreens a wrapper, not the video's parent).
-  document.addEventListener("fullscreenchange", () => {
-    if (overlay && settings.enabled) setTimeout(() => { if (overlay) ensureOverlay(); }, 50);
-  }, true);
+  function onFullscreenChange() {
+    if (overlay && settings.enabled) setTimeout(() => { if (overlay && !orphaned) ensureOverlay(); }, 50);
+  }
+  document.addEventListener("fullscreenchange", onFullscreenChange, true);
   window.addEventListener("message", onInjectMessage, false);
 
   // Belt-and-braces nav watcher (mirrors inject.js): shorts swipes change the
@@ -6845,6 +6883,7 @@
     if (cc.getAttribute("aria-pressed") !== "true") return false;   // not our case
     cc.click();                                                     // off
     setTimeout(() => {
+      if (orphaned) return;                                         // a dead instance clicks nothing
       const p2 = getPlayer();
       const cc2 = SITE.ccButton(p2);
       if (cc2 && cc2.getAttribute("aria-pressed") !== "true") cc2.click();   // on
@@ -6864,6 +6903,15 @@
     // "cues" in hand is exactly the restored-tab disease.
     if (cueList && cueList.length &&
         !(overlay && overlay.classList.contains("ytds-empty"))) return;
+    // An empty overlay with THIS video's cues in hand is usually just a
+    // pause between lines, a paused video or an advert, and pressing CC off
+    // and on through every silence was its own bug. Only an empty overlay
+    // while a cue should be on screen means the lines are stuck.
+    if (cueList && cueList.length && cueVideoId === videoIdFromLocation()) {
+      if (isAdShowing()) return;
+      const v = getVideo();
+      if (!v || activeCueIdxAt(v.currentTime * 1000) < 0) return;
+    }
     if (dragging) return;                             // don't fight a gesture
     // The budget used to be a lifetime three, twenty seconds apart, and a
     // YouTube-side limit window outlives all three (measured 2026-08-31: three
@@ -6909,7 +6957,9 @@
     }, blankDelayMs());
   }
 
-  window.addEventListener("pageshow", (e) => {
+  window.addEventListener("pageshow", onPageShow);
+  function onPageShow(e) {
+    if (orphaned) return;
     if (e && e.persisted) {
       // Back/forward cache. The heap comes back frozen-as-left: overlay blank,
       // CC reading "pressed", and the player never re-requests the caption
@@ -6923,10 +6973,11 @@
       recoverIfBlank("bfcache");
       setTimeout(() => recoverIfBlank("bfcache-late"), 1200);
     } else armBlankWatch();
-  });
-  document.addEventListener("visibilitychange", () => {
+  }
+  function onVisibilityForBlank() {
     if (document.visibilityState === "visible") recoverIfBlank("visible");
-  });
+  }
+  document.addEventListener("visibilitychange", onVisibilityForBlank);
   armBlankWatch();
 
   // ---- boot ----------------------------------------------------------------
