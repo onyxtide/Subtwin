@@ -1832,5 +1832,16 @@
   },
   "wcOrigin": {
     "message": "Προέλευση"
+  },
+  "wtRemovingN": {
+    "message": "Αφαίρεση $N$ λέξεων σε $S$ δ",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

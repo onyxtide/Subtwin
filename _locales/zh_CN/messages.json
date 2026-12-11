@@ -1823,5 +1823,16 @@
   },
   "wcOrigin": {
     "message": "字源"
+  },
+  "wtRemovingN": {
+    "message": "$S$ 秒后删除 $N$ 个词",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

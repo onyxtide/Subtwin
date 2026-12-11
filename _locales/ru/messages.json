@@ -1649,5 +1649,16 @@
   },
   "wcOrigin": {
     "message": "Происхождение"
+  },
+  "wtRemovingN": {
+    "message": "Удаление слов ($N$) через $S$ с",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

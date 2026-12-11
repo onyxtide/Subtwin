@@ -1822,5 +1822,16 @@
   },
   "wcOrigin": {
     "message": "字源"
+  },
+  "wtRemovingN": {
+    "message": "$S$ 秒後刪除 $N$ 個詞",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }
