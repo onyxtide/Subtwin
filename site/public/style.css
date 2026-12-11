@@ -98,7 +98,10 @@ rt, .rd { font-size: .5em; font-weight: 500; color: #d9d3ff; letter-spacing: .02
 .card-read { color: var(--gold); font-size: 17px; }
 .card-mean { color: var(--teal); margin-top: 2px; font-weight: 600; }
 .card-extra { color: var(--muted); margin-top: 6px; font-size: 13px; white-space: pre-wrap; }
-.card-hint { color: #8b84b3; font-size: 12px; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; text-align: center; }
+.card-hint { display: flex; gap: 8px; justify-content: center; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.card-btn { font: inherit; font-size: 12px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 3px 10px; cursor: pointer; }
+.card-btn:hover { color: var(--teal); border-color: var(--teal); }
+.card-btn.on { color: var(--bg); background: var(--teal); border-color: var(--teal); }
 .speed { position: absolute; left: 12px; top: 12px; font-size: 12px; color: var(--muted); background: rgba(10, 8, 22, .7); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 .speed span { color: var(--gold); font-weight: 700; }
 .switch { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
@@ -195,3 +198,5 @@ footer p { margin: 4px 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+.tok.known .rd { visibility: hidden; }
+.tok.study .b { text-decoration: underline dashed var(--coral); text-underline-offset: 4px; }
