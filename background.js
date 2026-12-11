@@ -133,6 +133,8 @@ function cfgRefresh() {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "sync") return;
+  // Word readings and cards come from another source now: forget the old ones.
+  if ("wordAi" in changes || "byoProvider" in changes || "byoModel" in changes) wordCache.clear();
   let byoChanged = false;
   for (const k of ["engine", "byoProvider", "byoModel", "byoBaseUrl"]) {
     if (!(k in changes)) continue;
@@ -909,12 +911,73 @@ async function wordInfo(word, lang, targetLang) {
   wordCacheSet(k, info);
   return info;
 }
-// The AI path for words arrives with the next change; until then the free
-// endpoint answers.
-const AI_WORDS_OK = false;
-async function wordsUseAi() { return false; }
-async function aiRomanize() { return null; }
-async function aiWordInfo() { return null; }
+// Optional AI for words: when the reader turns "Use my AI model for words" on
+// and the translation provider is a chat model, readings and word cards come
+// from that model instead of the free endpoint. Any failure falls back to the
+// free endpoint, so a word card never stays empty because a key ran out.
+const AI_WORDS_OK = true;
+async function wordsUseAi() {
+  const got = await new Promise((r) => chrome.storage.sync.get({ wordAi: false }, r));
+  if (!got || !got.wordAi) return false;
+  await cfgRefresh();
+  const p = PROVIDERS.get(cfg.byoProvider);
+  return !!(p && p.kind === "llm");
+}
+function romanSystemFor(sl) {
+  const lang = LANG_NAMES[sl] || sl;
+  return "You give the pronunciation of " + lang + " words in Latin letters, the way a " +
+    "learner's dictionary does (pinyin with tone marks for Chinese, Jyutping for Cantonese, " +
+    "Hepburn romaji for Japanese, Revised Romanization for Korean, standard scholarly " +
+    "transliteration with vowels for Arabic, Hebrew, Persian and the rest).";
+}
+async function aiRomanize(words, sl) {
+  const target = await resolveByo({});
+  if (target.provider.kind !== "llm") return null;
+  const messages = [
+    { role: "system", content: romanSystemFor(sl) + "\n" +
+      "Rules:\n" +
+      "- Output exactly " + words.length + " line(s), one per input line, as N|reading\n" +
+      "- Read each word as it is pronounced in context-free speech. Only the reading, no meaning.\n" +
+      NO_DASH_RULE },
+    { role: "user", content: packNumbered(words) }
+  ];
+  const out = await llmOnce(words, "", target, { messages });
+  if (!out || out.length !== words.length) return null;
+  const map = {};
+  words.forEach((w, i) => { map[w] = noDash(String(out[i] || "").trim()); });
+  return map;
+}
+async function aiWordInfo(word, sl, tl) {
+  const target = await resolveByo({});
+  if (target.provider.kind !== "llm") return null;
+  const from = LANG_NAMES[sl] || sl, to = LANG_NAMES[tl] || tl;
+  const messages = [
+    { role: "system", content: romanSystemFor(sl) + "\n" +
+      "For the " + from + " word you get, answer with ONLY a JSON object, no markdown:\n" +
+      '{"roman": reading in Latin letters, "tr": the most common meaning in ' + to +
+      ' (1 to 4 words), "senses": [{"pos": part of speech in ' + to + ', "terms": [up to 4 meanings in ' +
+      to + ']}] (at most 3), "example": one short ' + from + " example sentence with its " + to +
+      ' translation in parentheses}\n' + NO_DASH_RULE },
+    { role: "user", content: word }
+  ];
+  const out = await llmOnce([word], "", target, {
+    messages,
+    unpack: (raw) => {
+      const m = String(raw || "").match(/\{[\s\S]*\}/);
+      if (!m) return null;
+      try { return [JSON.parse(m[0])]; } catch (_e) { return null; }
+    }
+  });
+  const j = out && out[0];
+  if (!j || typeof j !== "object") return null;
+  const str = (v, n) => noDash(String(v == null ? "" : v)).trim().slice(0, n);
+  const senses = Array.isArray(j.senses) ? j.senses.slice(0, 3).map((s) => ({
+    pos: str(s && s.pos, 40),
+    terms: (Array.isArray(s && s.terms) ? s.terms : []).slice(0, 4).map((x) => str(x, 60)).filter(Boolean)
+  })).filter((s) => s.terms.length) : [];
+  const info = { roman: str(j.roman, 120), tr: str(j.tr, 120), senses, example: str(j.example, 240), source: "ai" };
+  return info.tr || info.roman ? info : null;
+}
 
 // ---------------------------------------------------------------------------
 // adapter: byo (llm / deepl)

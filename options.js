@@ -158,7 +158,7 @@ function applyI18n() {
     if (s) el.setAttribute("title", s);
   });
   const title = t("optTitle", "翻译服务设置");
-  if (title) document.title = title + ": " + t("extName", "Subtwin");
+  if (title) document.title = title + " · " + t("extName", "Subtwin");
 }
 
 // ---- provider helpers ------------------------------------------------------
@@ -1170,7 +1170,7 @@ function showSection(name) {
   // "Translation service setup" whichever pane you were on. The heading and
   // the title come from the same key, so they cannot disagree.
   const heading = $("pageTitle").textContent;
-  if (heading) document.title = heading + ": " + t("extName", "Subtwin");
+  if (heading) document.title = heading + " · " + t("extName", "Subtwin");
   // The footer's privacy/trademark lines show per pane (options.css keys off
   // this attribute); the feedback link stays on every pane.
   const oft = $("oft");
@@ -1887,7 +1887,7 @@ function initAbout() {
   const lang = uiLang();
   let ver = "";
   try { ver = chrome.runtime.getManifest().version; } catch (_e) { /* ignore */ }
-  $("aboutVer").textContent = ver || ": ";
+  $("aboutVer").textContent = ver || "";
   initUiLocale();
   initUiSkin();
   wireTablistKeys($("plist"), ".pitem");
@@ -2570,6 +2570,16 @@ function initReadaloud() {
   if (tl3) {
     chrome.storage.sync.get({ thirdLine: "native" }, (got) => { tl3.value = (got && got.thirdLine) === "original" ? "original" : "native"; });
     tl3.addEventListener("change", () => { chrome.storage.sync.set({ thirdLine: tl3.value }); });
+  }
+  const hs = $("hoverSpeak");
+  if (hs) {
+    chrome.storage.sync.get({ hoverSpeak: "browser" }, (got) => { hs.value = (got && got.hoverSpeak) || "browser"; });
+    hs.addEventListener("change", () => { chrome.storage.sync.set({ hoverSpeak: hs.value }); });
+  }
+  const wai = $("wordAi");
+  if (wai) {
+    chrome.storage.sync.get({ wordAi: false }, (got) => { wai.checked = !!(got && got.wordAi); });
+    wai.addEventListener("change", () => { chrome.storage.sync.set({ wordAi: wai.checked }); });
   }
   const pm = $("pinyinMode");
   if (pm) {

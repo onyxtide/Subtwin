@@ -1359,5 +1359,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "होवर पर शब्द बोलें"
+  },
+  "menuHoverSpeak": {
+    "message": "शब्द बोलें"
+  },
+  "hoverSpeakBrowser": {
+    "message": "ब्राउज़र की आवाज़ (मुफ़्त)"
+  },
+  "hoverSpeakVoice": {
+    "message": "बोले जाने वाले कैप्शन की आवाज़"
+  },
+  "hoverSpeakOff": {
+    "message": "बंद"
+  },
+  "wordAiLabel": {
+    "message": "शब्द कार्ड और उच्चारण के लिए मेरा AI मॉडल इस्तेमाल करें"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
   }
 }

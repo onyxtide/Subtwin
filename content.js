@@ -100,6 +100,13 @@
     // Pinyin over Chinese lines: "unknown" = only words not marked as known
     // (click a word to mark it), "all", or "off".
     pinyinMode: "unknown",
+    // Hovering a word of the learning language says it out loud: "browser" =
+    // the browser's own voices (free, nothing leaves the machine), "voice" =
+    // the Spoken Captions provider, "off" = silent.
+    hoverSpeak: "browser",
+    // Readings and word cards from the reader's own AI model (the translation
+    // provider) instead of the free endpoint. Off by default: it costs tokens.
+    wordAi: false,
     engine: "auto",              // "auto" | "tlang" | "gtx" | "byo" (source of
                                  // truth since 3.4; "byo" = own key, since 3.6)
     backend: "tlang",            // legacy pre-3.4 key ("tlang" | "gtx"); kept as a
@@ -649,7 +656,11 @@
         cueList && cueList[activeCueIdx]) {
       setOriginal(cueList[activeCueIdx].text);
     }
-    if (area === "sync" && "pinyinMode" in changes) rewriteLines();
+    if (area === "sync" && ("wordAi" in changes || "byoProvider" in changes || "byoModel" in changes)) {
+      wordInfoCache.clear();
+      if (globalThis.DS_PINYIN && DS_PINYIN.clearReadings) DS_PINYIN.clearReadings();
+      rewriteLines();
+    } else if (area === "sync" && "pinyinMode" in changes) rewriteLines();
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
 
@@ -1547,6 +1558,7 @@
   }
   function hideWordCard() {
     clearTimeout(wordCardTimer);
+    clearTimeout(wordSpeakTimer);
     wordCardFor = null;
     if (wordCardEl) wordCardEl.remove();
   }
@@ -1736,9 +1748,65 @@
       placeWordCard(w);
     });
   }
+  // ---- hover pronunciation ---------------------------------------------------
+  // The word is said once the pointer rests on it a little longer than the
+  // card needs, so sweeping across a line stays silent. A line Spoken
+  // Captions is saying right now is never cut off for a word.
+  let wordSpeakTimer = 0, wordAudio = null, wordAudioUrl = "";
+  const WORD_SPEAK_DWELL_MS = 280;
+  function wordLangOf(w) {
+    if (w.dataset.l) return w.dataset.l;
+    return settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN";
+  }
+  function stopWordAudio() {
+    if (wordAudio) { try { wordAudio.pause(); } catch (_e) { /* ignore */ } wordAudio = null; }
+    if (wordAudioUrl) { URL.revokeObjectURL(wordAudioUrl); wordAudioUrl = ""; }
+  }
+  function speakWordBrowser(word, lang) {
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
+    // Spoken Captions on the browser's voices: its line has the speaker.
+    if (settings.ttsEnabled && synth.speaking) return;
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = lang;
+      const v = pickLocalVoice(synth, "", lang);
+      if (v) u.voice = v;
+      u.rate = 0.9;
+      u.volume = Math.max(0, Math.min(1, (settings.ttsVolume == null ? 100 : settings.ttsVolume) / 100));
+      synth.speak(u);
+    } catch (_e) { /* no voice for this language: stay silent */ }
+  }
+  function speakWord(word, lang) {
+    stopWordAudio();
+    if (settings.hoverSpeak !== "voice") { speakWordBrowser(word, lang); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "ttsSpeak", text: word, targetLang: lang, urgent: true }, (resp) => {
+        if (chrome.runtime.lastError || !resp || !resp.ok) { speakWordBrowser(word, lang); return; }
+        if (resp.local || !resp.b64) { speakWordBrowser(word, lang); return; }
+        try {
+          const d = ttsDecode(resp.b64, resp.mime);
+          stopWordAudio();
+          wordAudio = d.audio; wordAudioUrl = d.url;
+          d.audio.volume = Math.max(0, Math.min(1, (settings.ttsVolume == null ? 100 : settings.ttsVolume) / 100));
+          d.audio.play().catch(() => {});
+        } catch (_e) { speakWordBrowser(word, lang); }
+      }));
+    if (!sent) speakWordBrowser(word, lang);
+  }
+  function armWordSpeak(w) {
+    clearTimeout(wordSpeakTimer);
+    if (!settings.hoverSpeak || settings.hoverSpeak === "off") return;
+    wordSpeakTimer = setTimeout(() => {
+      if (wordCardFor !== w || !w.isConnected) return;
+      speakWord(w.dataset.w, wordLangOf(w));
+    }, WORD_SPEAK_DWELL_MS);
+  }
   function showWordCard(w) {
     if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
     const word = w.dataset.w;
+    armWordSpeak(w);
     if (w.dataset.l) {
       wordCardFor = w;
       if (!wordCardEl) { wordCardEl = document.createElement("div"); wordCardEl.className = "ytds-wordcard"; }
@@ -1768,13 +1836,19 @@
     placeWordCard(w);
     wordTranslate(word, (text) => {
       if (wordCardFor !== w) return;
-      tr.textContent = text && text !== word ? text : ", ";
+      tr.textContent = text && text !== word ? text : "";
       placeWordCard(w);
     });
     wordDict(word, (d) => {
       if (wordCardFor !== w) return;
       wcRenderDict(dict, d, word, py.textContent);
       placeWordCard(w);
+      // With the AI model on, an example sentence joins the dictionary.
+      if (settings.wordAi) wordInfoFor(word, wordLangOf(w), (info) => {
+        if (wordCardFor !== w || !info || !info.example) return;
+        dict.appendChild(wcEl("div", "ytds-wc-ety", info.example));
+        placeWordCard(w);
+      });
     });
   }
   function onLineMouseDown(e) {
@@ -2154,6 +2228,7 @@
   const MENU_ICONS = {
     enabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M6.5 12.2h6.5M6.5 15.4h9.5"/></svg>',
     ttsEnabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
+    hoverSpeak: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 17l3.6-10h.8L12 17M5.4 13.4h5.2"/><path d="M15 9.8a3 3 0 0 1 0 4.4M17.6 7.6a6.2 6.2 0 0 1 0 8.8"/></svg>',
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
     subFile: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 13h6M9.5 16.5h4"/></svg>',
@@ -2371,6 +2446,14 @@
     // Its own SHORT key, not the popup checkbox's sentence: a menu row is a
     // name, and the sentence wrapped to two lines and read as an action.
     { key: "selectText", label: () => ct("menuSelectText", "选中复制") },
+    // Not a boolean: off / the browser's voices / the Spoken Captions voice.
+    // The row switches it off and back on to the voice it had.
+    { key: "hoverSpeak", label: () => ct("menuHoverSpeak", "Say words on hover"),
+      get: () => !!settings.hoverSpeak && settings.hoverSpeak !== "off",
+      set: (on) => {
+        if (!on && settings.hoverSpeak !== "off") hoverSpeakLast = settings.hoverSpeak;
+        return on ? (hoverSpeakLast || "browser") : "off";
+      } },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
     { key: "subFile", label: () => ct("menuSubFile", "Load subtitle file (SRT/VTT)"), action: true,
@@ -2385,6 +2468,8 @@
       run: () => extCall(() => chrome.runtime.sendMessage({ type: "openOptions" })) }
   ];
 
+  let hoverSpeakLast = "";
+  function menuRowOn(row) { return row.get ? row.get() : !!settings[row.key]; }
   function closeMenu() {
     if (menuEl) { try { menuEl.remove(); } catch (_e) { /* ignore */ } menuEl = null; }
     // Paired with the "true" openMenu sets. Left standing, a screen reader goes
@@ -2400,7 +2485,7 @@
       const k = el.getAttribute("data-key");
       const def = MENU_ROWS.find((r) => r.key === k);
       if (!def || def.action) continue;                    // action rows, not switches
-      el.setAttribute("aria-pressed", settings[k] ? "true" : "false");
+      el.setAttribute("aria-pressed", menuRowOn(def) ? "true" : "false");
     }
   }
 
@@ -2468,7 +2553,7 @@
         '<span class="ytds-mi-label"></span>' +
         (row.action ? (row.keep ? "" : MENU_GO_SVG) : MENU_STATE_SVG);
       b.querySelector(".ytds-mi-label").textContent = row.label();
-      if (!row.action) b.setAttribute("aria-pressed", settings[row.key] ? "true" : "false");
+      if (!row.action) b.setAttribute("aria-pressed", menuRowOn(row) ? "true" : "false");
       b.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -2480,6 +2565,13 @@
           if (row.run) row.run();
           if (row.keep) { paintSourceInfo(); return; }   // timing nudges stay open
           closeMenu();
+          return;
+        }
+        if (row.set) {
+          const val = row.set(!menuRowOn(row));
+          settings[row.key] = val;
+          paintMenuRows();
+          extCall(() => chrome.storage.sync.set({ [row.key]: val }));
           return;
         }
         const next = !settings[row.key];

@@ -1547,5 +1547,33 @@
   "provLmStudio": {
     "message": "LM Studio (local)",
     "description": "Provider name: LM Studio's local server."
+  },
+  "hoverSpeakLabel": {
+    "message": "Say words on hover",
+    "description": "Setting: say a word aloud when the pointer rests on it"
+  },
+  "menuHoverSpeak": {
+    "message": "Say words on hover",
+    "description": "Player menu switch: say a word aloud on hover (short)"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Browser voice (free)",
+    "description": "Option: use the browser's own voices (free)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Spoken Captions voice",
+    "description": "Option: use the voice chosen for Spoken Captions"
+  },
+  "hoverSpeakOff": {
+    "message": "Off",
+    "description": "Option: off"
+  },
+  "wordAiLabel": {
+    "message": "Use my AI model for word cards and pronunciation",
+    "description": "Checkbox: word cards and pronunciation from the user's AI model"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request.",
+    "description": "Explains the AI option for word cards"
   }
 }

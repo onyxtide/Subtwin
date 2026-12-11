@@ -71,6 +71,15 @@
         <label for="learnLang" data-i18n="learnLangShort">我在学</label>
         <select id="learnLang"></select>
       </div>
+      <!-- A hovered word of the learning language is said out loud. -->
+      <div class="row" id="hoverSpeakRow" hidden>
+        <label for="hoverSpeak" data-i18n="hoverSpeakLabel">Say words on hover</label>
+        <select id="hoverSpeak">
+          <option value="browser" data-i18n="hoverSpeakBrowser">Browser voice (free)</option>
+          <option value="voice" data-i18n="hoverSpeakVoice">Spoken Captions voice</option>
+          <option value="off" data-i18n="hoverSpeakOff">Off</option>
+        </select>
+      </div>
 
       <div class="row">
         <label for="targetLang" data-i18n="targetLang">译文语言</label>

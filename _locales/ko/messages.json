@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "배우는 언어의 단어에 마우스를 올리면 발음과 내 언어로 된 뜻이 보입니다(중국어는 병음, 일본어는 로마자, 아랍어·히브리어·러시아어·힌디어 등은 라틴 문자). 클릭하면 아는 단어로 표시되어 발음이 사라집니다. 다시 클릭하면 취소됩니다."
+  },
+  "hoverSpeakLabel": {
+    "message": "마우스를 올린 단어 읽기"
+  },
+  "menuHoverSpeak": {
+    "message": "단어 읽기"
+  },
+  "hoverSpeakBrowser": {
+    "message": "브라우저 음성(무료)"
+  },
+  "hoverSpeakVoice": {
+    "message": "음성 자막 목소리"
+  },
+  "hoverSpeakOff": {
+    "message": "끄기"
+  },
+  "wordAiLabel": {
+    "message": "단어 카드와 발음에 내 AI 모델 사용"
+  },
+  "wordAiHint": {
+    "message": "끄기: 무료 사전이 답합니다. 켜기: 번역에 쓰는 채팅 모델(번역 서비스)이 발음, 뜻, 예문을 줍니다. 새 단어마다 작은 요청이 하나씩 듭니다."
   }
 }

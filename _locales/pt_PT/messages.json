@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Dizer a palavra ao passar o rato"
+  },
+  "menuHoverSpeak": {
+    "message": "Dizer palavras"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voz do navegador (grátis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voz das legendas faladas"
+  },
+  "hoverSpeakOff": {
+    "message": "Desligado"
+  },
+  "wordAiLabel": {
+    "message": "Usar o meu modelo de IA nos cartões de palavras e na pronúncia"
+  },
+  "wordAiHint": {
+    "message": "Desligado: responde um dicionário gratuito. Ligado: o modelo de chat com que traduz (Serviço de tradução) dá a leitura, o significado e uma frase de exemplo. Cada palavra nova custa um pequeno pedido."
   }
 }

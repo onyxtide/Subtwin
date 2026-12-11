@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Đọc từ khi rê chuột"
+  },
+  "menuHoverSpeak": {
+    "message": "Đọc từ"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Giọng trình duyệt (miễn phí)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Giọng phụ đề đọc"
+  },
+  "hoverSpeakOff": {
+    "message": "Tắt"
+  },
+  "wordAiLabel": {
+    "message": "Dùng mô hình AI của tôi cho thẻ từ và cách đọc"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
   }
 }

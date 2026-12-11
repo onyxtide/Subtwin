@@ -1355,5 +1355,26 @@
   },
   "pinyinKnownHint": {
     "message": "Passa sopra una parola della lingua che studi per vederne la pronuncia e il significato nella tua lingua (pinyin per il cinese, romaji per il giapponese, lettere latine per arabo, ebraico, russo, hindi e le altre). Un clic la segna come conosciuta: la lettura sparisce. Un altro clic annulla."
+  },
+  "hoverSpeakLabel": {
+    "message": "Pronuncia la parola al passaggio"
+  },
+  "menuHoverSpeak": {
+    "message": "Pronuncia parole"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voce del browser (gratis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voce dei sottotitoli parlati"
+  },
+  "hoverSpeakOff": {
+    "message": "Disattivato"
+  },
+  "wordAiLabel": {
+    "message": "Usa il mio modello IA per schede parola e pronuncia"
+  },
+  "wordAiHint": {
+    "message": "Disattivato: risponde un dizionario gratuito. Attivato: il modello di chat con cui traduci (Servizio di traduzione) dà lettura, significato e una frase d'esempio. Ogni parola nuova costa una piccola richiesta."
   }
 }
