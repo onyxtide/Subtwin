@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Wörter beim Zeigen"
+  },
+  "hoverIntro": {
+    "message": "Was passiert, wenn der Zeiger auf einem Wort im Untertitel ruht: Aussprache, Wortkarte und Ton."
+  },
+  "hoverSecCard": {
+    "message": "Wortkarte und Aussprache"
+  },
+  "hoverSecSpeak": {
+    "message": "Wort vorlesen"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Jedes Wort beim Darüberfahren vorlesen"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Aus, wenn Sie nur lesen möchten: Die Karte zeigt weiter Aussprache und Bedeutung."
+  },
+  "hoverVoiceLabel": {
+    "message": "Stimme für Wörter"
+  },
+  "hoverSpeakOwn": {
+    "message": "Eine eigene Stimme für Wörter"
+  },
+  "hoverProvLabel": {
+    "message": "Anbieter"
+  },
+  "hoverVoiceAuto": {
+    "message": "Automatisch je nach Sprache"
+  },
+  "hoverNeedKey": {
+    "message": "Hinterlegen Sie zuerst den Schlüssel dieses Anbieters auf der Seite Spoken Captions. Bis dahin spricht die Browserstimme."
+  },
+  "hoverTry": {
+    "message": "Wort anhören"
+  },
+  "hoverTryFail": {
+    "message": "Diese Stimme hat nicht geantwortet, daher sprach die Browserstimme."
+  },
+  "hoverThesaurusHint": {
+    "message": "Der Word Thesaurus spricht seine Wörter mit derselben Stimme."
+  },
+  "ttsForWordsLabel": {
+    "message": "Diese Stimme auch für Wörter beim Zeigen verwenden"
   }
 }

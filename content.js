@@ -104,6 +104,7 @@
     // the browser's own voices (free, nothing leaves the machine), "voice" =
     // the Spoken Captions provider, "off" = silent.
     hoverSpeak: "browser",
+    hoverSpeakMode: "browser",
     // Saved language pairs [{learn, native}] and whether a video in one of
     // their learning languages switches to that pair on its own.
     langPairs: [],
@@ -1907,7 +1908,7 @@
     if (wordAudio) { try { wordAudio.pause(); } catch (_e) { /* ignore */ } wordAudio = null; }
     if (wordAudioUrl) { URL.revokeObjectURL(wordAudioUrl); wordAudioUrl = ""; }
   }
-  function speakWordBrowser(word, lang) {
+  function speakWordBrowser(word, lang, voiceName) {
     const synth = window.speechSynthesis;
     if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
     // Spoken Captions on the browser's voices: its line has the speaker.
@@ -1916,7 +1917,7 @@
       synth.cancel();
       const u = new SpeechSynthesisUtterance(word);
       u.lang = lang;
-      const v = pickLocalVoice(synth, "", lang);
+      const v = pickLocalVoice(synth, voiceName || "", lang);
       if (v) u.voice = v;
       u.rate = 0.9;
       u.volume = Math.max(0, Math.min(1, (settings.ttsVolume == null ? 100 : settings.ttsVolume) / 100));
@@ -1925,11 +1926,15 @@
   }
   function speakWord(word, lang) {
     stopWordAudio();
-    if (settings.hoverSpeak !== "voice") { speakWordBrowser(word, lang); return; }
+    // "voice": the Spoken Captions voice; "own": the word voice chosen on the
+    // Word Hovering page. The worker knows which; both arrive as a word.
+    if (settings.hoverSpeak !== "voice" && settings.hoverSpeak !== "own") {
+      speakWordBrowser(word, lang); return;
+    }
     const sent = extCall(() => chrome.runtime.sendMessage(
-      { type: "ttsSpeak", text: word, targetLang: lang, urgent: true }, (resp) => {
+      { type: "ttsSpeak", text: word, targetLang: lang, urgent: true, word: {} }, (resp) => {
         if (chrome.runtime.lastError || !resp || !resp.ok) { speakWordBrowser(word, lang); return; }
-        if (resp.local || !resp.b64) { speakWordBrowser(word, lang); return; }
+        if (resp.local || !resp.b64) { speakWordBrowser(word, lang, resp.voice); return; }
         try {
           const d = ttsDecode(resp.b64, resp.mime);
           stopWordAudio();
@@ -2595,7 +2600,7 @@
       get: () => !!settings.hoverSpeak && settings.hoverSpeak !== "off",
       set: (on) => {
         if (!on && settings.hoverSpeak !== "off") hoverSpeakLast = settings.hoverSpeak;
-        return on ? (hoverSpeakLast || "browser") : "off";
+        return on ? (hoverSpeakLast || settings.hoverSpeakMode || "browser") : "off";
       } },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },

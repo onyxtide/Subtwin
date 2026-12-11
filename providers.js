@@ -541,6 +541,9 @@
   // exactly what an opaque id looks like when the row beside it says Achernar.
   const ELEVEN_NAMES = {
     "21m00Tcm4TlvDq8ikWAM": ["Rachel", "f"],
+    // Fish Audio's two documented example voices.
+    "ca3007f96ae7499ab87d27ea3599956a": ["E-Girl", "f"],
+    "9a9cf47702da476aa4629e2506d4a857": ["Energetic Male", "m"],
     "AZnzlk1XvdvUeBnXmlld": ["Domi", "f"],
     "EXAVITQu4vr4xnSDxMaL": ["Bella", "f"],
     "ErXwobaYiN019PkySvjV": ["Antoni", "m"],
@@ -553,6 +556,11 @@
 
   function ttsVoiceLabel(voiceId, langNativeName, genderWord) {
     const id = String(voiceId || "");
+    const mai = /^(Harper|Grant):MAI-Voice-(2\.1)(-Flash)?$/.exec(id);
+    if (mai) {
+      const g = genderWord ? genderWord(mai[1] === "Harper" ? "f" : "m") : "";
+      return mai[1] + " · MAI-Voice " + mai[2] + (mai[3] ? " Flash" : "") + (g ? " · " + g : "");
+    }
     const el = ELEVEN_NAMES[id];
     if (el) {
       const g = genderWord ? genderWord(el[1]) : "";
@@ -700,6 +708,9 @@
     // ElevenLabs ids are opaque 20-character tokens; anything else did not come
     // from its list and must not be pasted into a URL path.
     if (p.kind === "elevenlabs") return /^[A-Za-z0-9]{16,32}$/.test(voice);
+    // These three carry the voice in a JSON field, never a URL.
+    if (p.kind === "fish-audio") return /^[a-f0-9]{24,40}$/.test(voice);
+    if (p.kind === "speechify" || p.kind === "soniox") return /^[A-Za-z0-9_\-]{2,64}$/.test(voice);
     return false;
   }
 
@@ -769,6 +780,30 @@
     "fil": "fil-PH", "sw": "sw-KE", "af": "af-ZA", "ca": "ca-ES", "eu": "eu-ES",
     "is": "is-IS"
   };
+
+  // MAI-Voice 2.1 (Azure, public preview): the locales that have both Harper
+  // and Grant, per learn.microsoft.com/azure/ai-services/speech-service/mai-voices
+  // (checked 2026-12-11). Spain has no Harper/Grant, so Spanish uses es-MX.
+  // Not listed (Greek, Japanese, Arabic, Hebrew and the rest): the Multilingual
+  // default speaks instead.
+  const MAI_LOCALE = {
+    "zh-CN": "zh-CN", "zh-TW": "zh-CN", "en": "en-US", "es": "es-MX", "fr": "fr-FR",
+    "de": "de-DE", "ru": "ru-RU", "pt": "pt-BR", "it": "it-IT", "hi": "hi-IN",
+    "id": "id-ID", "th": "th-TH", "vi": "vi-VN", "nl": "nl-NL", "pl": "pl-PL",
+    "tr": "tr-TR", "sv": "sv-SE", "da": "da-DK", "no": "nb-NO", "fi": "fi-FI",
+    "cs": "cs-CZ", "hu": "hu-HU", "ro": "ro-RO", "ko": "ko-KR"
+  };
+  const MAI_RE = /^(Harper|Grant):(MAI-Voice-2\.1(?:-Flash)?)$/;
+  // "Harper:MAI-Voice-2.1-Flash" + "ru" -> { name: "ru-RU-Harper:MAI-Voice-2.1-Flash",
+  // locale: "ru-RU" }; null when it is not a MAI voice, { name: "" } when the
+  // language has no MAI voice.
+  function maiVoiceFor(voice, targetLang) {
+    const m = MAI_RE.exec(String(voice || ""));
+    if (!m) return null;
+    const tl = String(targetLang || "");
+    const loc = MAI_LOCALE[tl] || MAI_LOCALE[tl.split(/[-_]/)[0]] || "";
+    return loc ? { name: loc + "-" + m[1] + ":" + m[2], locale: loc } : { name: "", locale: "" };
+  }
 
   // Does this voice apply to the language being read RIGHT NOW? A short family
   // name always does: that is what "follows the reader" means. A fetched name
@@ -878,7 +913,7 @@
       // a free tier, and one voice that speaks every language it reads
       // (the language is detected from the text). Interactions API; the worker
       // also understands the older generateContent answer (raw 24 kHz PCM).
-      id: "gemini-tts", freeTier: true, name: "Gemini TTS", short: "Gemini", kind: "gemini-tts",
+      id: "gemini-tts", name: "Gemini TTS", short: "Gemini", kind: "gemini-tts",
       baseUrl: "https://generativelanguage.googleapis.com/v1beta",
       origin: "https://generativelanguage.googleapis.com",
       // Flash-Lite TTS: the cheapest, free tier, 100+ languages (2026-12).
@@ -919,7 +954,7 @@
       tint: "#10A37F", initials: "AI"
     },
     {
-      id: "google-tts", freeTier: true, name: "Google Cloud TTS", short: "Google", kind: "google-tts",
+      id: "google-tts", name: "Google Cloud TTS", short: "Google", kind: "google-tts",
       baseUrl: "https://texttospeech.googleapis.com",
       origin: "https://texttospeech.googleapis.com",
       defaultModel: "",
@@ -1050,7 +1085,7 @@
       tint: "#000000", initials: "11"
     },
     {
-      id: "azure-speech", freeTier: true, name: "Azure Speech", short: "Azure", kind: "azure-speech",
+      id: "azure-speech", name: "Azure Speech", short: "Azure", kind: "azure-speech",
       // The real endpoint is region-scoped: https://<region>.tts.speech…;
       // the region comes from settings (needsRegion below), baseUrl is unused.
       baseUrl: "",
@@ -1081,7 +1116,12 @@
         "en-US-AvaMultilingualNeural", "en-US-AndrewMultilingualNeural",
         "en-US-EmmaMultilingualNeural", "en-US-BrianMultilingualNeural",
         "de-DE-SeraphinaMultilingualNeural", "fr-FR-VivienneMultilingualNeural",
-        "es-ES-ArabellaMultilingualNeural", "it-IT-IsabellaMultilingualNeural"
+        "es-ES-ArabellaMultilingualNeural", "it-IT-IsabellaMultilingualNeural",
+        // Microsoft's MAI-Voice models (public preview), through the same key
+        // and endpoint. Harper and Grant exist in every MAI locale, so the
+        // persona follows the reader: the engine adds the locale (maiVoiceFor).
+        "Harper:MAI-Voice-2.1-Flash", "Grant:MAI-Voice-2.1-Flash",
+        "Harper:MAI-Voice-2.1", "Grant:MAI-Voice-2.1"
       ],
       defaultVoice: "en-US-AvaMultilingualNeural",
       // Azure lists every voice it has, with no language filter: the worker
@@ -1091,6 +1131,62 @@
       keyUrl: "https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices",
       pricingUrl: "https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/",
       tint: "#0078D4", initials: "Az"
+    },
+    {
+      // Speechify (added in 1.5). simba-3.5 speaks 48 languages under one
+      // voice id; the language rides in the request. Answers base64 JSON.
+      id: "speechify", name: "Speechify", short: "Speechify", kind: "speechify",
+      baseUrl: "https://api.speechify.ai",
+      origin: "https://api.speechify.ai",
+      defaultModel: "simba-3.5",
+      models: ["simba-3.5", "simba-3.2", "simba-3.0"],
+      // The voices Speechify's own quickstart names; "Fetch voices" lists the
+      // whole catalogue for the language being read.
+      voices: ["geffen_32", "george", "henry", "carly", "sabrina"],
+      defaultVoice: "geffen_32",
+      listVoices: true,
+      keyHint: "",
+      keyUrl: "https://platform.speechify.ai/api-keys",
+      pricingUrl: "https://speechify.ai/text-to-speech-api",
+      tint: "#2F43FA", initials: "Sp"
+    },
+    {
+      // Fish Audio (added in 1.5): a large community voice library. The voice
+      // is a library model id (reference_id).
+      id: "fish-audio", name: "Fish Audio", short: "Fish Audio", kind: "fish-audio",
+      baseUrl: "https://api.fish.audio",
+      origin: "https://api.fish.audio",
+      defaultModel: "s3-pro",
+      models: ["s3-pro", "s2.1-pro", "s2-pro", "s1"],
+      // Fish's two documented example voices; "Fetch voices" lists the
+      // library's voices for the language being read.
+      voices: ["9a9cf47702da476aa4629e2506d4a857", "ca3007f96ae7499ab87d27ea3599956a"],
+      defaultVoice: "9a9cf47702da476aa4629e2506d4a857",
+      listVoices: true,
+      keyHint: "",
+      keyUrl: "https://fish.audio/app/api-keys/",
+      pricingUrl: "https://fish.audio/plan/",
+      tint: "#111827", initials: "Fi"
+    },
+    {
+      // Soniox (added in 1.5): known for speech recognition, now also speech
+      // synthesis. Every voice speaks every one of its 60+ languages.
+      id: "soniox", name: "Soniox", short: "Soniox", kind: "soniox",
+      baseUrl: "https://tts-rt.soniox.com",
+      origin: "https://tts-rt.soniox.com",
+      altOrigins: ["https://api.soniox.com"],
+      defaultModel: "tts-rt-v2",
+      models: ["tts-rt-v2"],
+      voices: ["Maya", "Daniel", "Noah", "Nina", "Emma", "Jack", "Adrian", "Claire",
+               "Grace", "Owen", "Mina", "Kenji", "Rafael", "Mateo", "Lucia", "Sofia",
+               "Oliver", "Arthur", "Isla", "Victoria", "Cooper", "Mason", "Ruby",
+               "Elise", "Arjun", "Rohan", "Priya", "Meera"],
+      defaultVoice: "Maya",
+      listVoices: true,
+      keyHint: "",
+      keyUrl: "https://console.soniox.com",
+      pricingUrl: "https://soniox.com/pricing",
+      tint: "#0E7C66", initials: "So"
     },
     {
       // The read-aloud twin of the translation pane's "custom": a local TTS
@@ -1126,7 +1222,8 @@
   ];
   const TTS_TIERS = {
     free: ["local-speech", "custom-speech"],
-    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "elevenlabs"],
+    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "elevenlabs",
+             "speechify", "fish-audio", "soniox"],
     china: ["qwen-tts"]
   };
   const TTS_ORDER = [].concat(TTS_TIERS.free, TTS_TIERS.global, TTS_TIERS.china);
@@ -1206,7 +1303,8 @@
       voiceTier: ttsVoiceTier,
       mergeFetched: ttsMergeFetched,
       voiceAppliesTo: ttsVoiceAppliesTo,
-      localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE }
+      localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE },
+      maiVoiceFor
     }
   };
 })(typeof self !== "undefined" ? self : this);

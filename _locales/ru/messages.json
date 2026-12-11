@@ -1463,5 +1463,50 @@
         "example": "العربية → Русский"
       }
     }
+  },
+  "optNavHover": {
+    "message": "Слова под курсором"
+  },
+  "hoverIntro": {
+    "message": "Что происходит, когда курсор задерживается на слове в субтитрах: чтение, карточка и звук."
+  },
+  "hoverSecCard": {
+    "message": "Карточка и чтение"
+  },
+  "hoverSecSpeak": {
+    "message": "Произносить слово"
+  },
+  "hoverSpeakOnLabel": {
+    "message": "Произносить слово при наведении"
+  },
+  "hoverSpeakOnHint": {
+    "message": "Выключите, если хотите только читать: карточка всё равно покажет чтение и значение."
+  },
+  "hoverVoiceLabel": {
+    "message": "Голос для слов"
+  },
+  "hoverSpeakOwn": {
+    "message": "Отдельный голос для слов"
+  },
+  "hoverProvLabel": {
+    "message": "Сервис"
+  },
+  "hoverVoiceAuto": {
+    "message": "Автоматически по языку"
+  },
+  "hoverNeedKey": {
+    "message": "Сначала добавьте ключ этого сервиса на странице Spoken Captions. До тех пор слово произносит голос браузера."
+  },
+  "hoverTry": {
+    "message": "Прослушать слово"
+  },
+  "hoverTryFail": {
+    "message": "Этот голос не ответил, поэтому сказал голос браузера."
+  },
+  "hoverThesaurusHint": {
+    "message": "Word Thesaurus произносит слова этим же голосом."
+  },
+  "ttsForWordsLabel": {
+    "message": "Использовать этот голос и для слов под курсором"
   }
 }
