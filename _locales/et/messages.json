@@ -1331,5 +1331,23 @@
   },
   "supportBody": {
     "message": "Subtwin on tasuta ja jääb tasuta, ilma reklaamide ja kontota. Kui see aitab sul õppida, saad arendust toetada väikese annetusega."
+  },
+  "provGroupFree": {
+    "message": "Tasuta ja kohalik"
+  },
+  "provGroupGlobal": {
+    "message": "Ülemaailmsed teenusepakkujad"
+  },
+  "provGroupChina": {
+    "message": "Hiina turg"
+  },
+  "chipFree": {
+    "message": "Tasuta"
+  },
+  "chipFreeTier": {
+    "message": "Tasuta limiit"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (kohalik)"
   }
 }

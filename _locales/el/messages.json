@@ -1520,5 +1520,23 @@
   },
   "supportBody": {
     "message": "Το Subtwin είναι δωρεάν και θα μείνει δωρεάν, χωρίς διαφημίσεις και χωρίς λογαριασμό. Αν σε βοηθάει να μαθαίνεις, μπορείς να στηρίξεις την ανάπτυξή του με μια μικρή δωρεά."
+  },
+  "provGroupFree": {
+    "message": "Δωρεάν και τοπικά"
+  },
+  "provGroupGlobal": {
+    "message": "Διεθνείς πάροχοι"
+  },
+  "provGroupChina": {
+    "message": "Κινεζική αγορά"
+  },
+  "chipFree": {
+    "message": "Δωρεάν"
+  },
+  "chipFreeTier": {
+    "message": "Δωρεάν όριο"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (τοπικά)"
   }
 }

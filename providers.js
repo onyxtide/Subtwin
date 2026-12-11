@@ -54,7 +54,7 @@
       tint: "#10A37F", initials: "AI"
     },
     {
-      id: "gemini", name: "Google Gemini", short: "Gemini", kind: "llm",
+      id: "gemini", freeTier: true, name: "Google Gemini", short: "Gemini", kind: "llm",
       // Gemini speaks OpenAI's shape on this sub-path only.
       baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
       origin: "https://generativelanguage.googleapis.com",
@@ -210,7 +210,29 @@
       tint: "#6E56CF", initials: "SF"
     },
     {
-      id: "openrouter", name: "OpenRouter", short: "OpenRouter", kind: "llm",
+      id: "mistral", name: "Mistral AI", short: "Mistral", kind: "llm",
+      baseUrl: "https://api.mistral.ai/v1",
+      origin: "https://api.mistral.ai",
+      defaultModel: "mistral-small-latest",
+      models: ["mistral-small-latest", "mistral-medium-latest", "ministral-8b-latest"],
+      keyUrl: "https://console.mistral.ai/api-keys",
+      pricingUrl: "https://mistral.ai/pricing#api-pricing",
+      tint: "#FA520F", initials: "M"
+    },
+    {
+      // Groq serves open models (Llama, Qwen, GPT-OSS) very fast on its own
+      // chips, with a free tier that is enough for subtitles.
+      id: "groq", freeTier: true, name: "Groq", short: "Groq", kind: "llm",
+      baseUrl: "https://api.groq.com/openai/v1",
+      origin: "https://api.groq.com",
+      defaultModel: "llama-3.3-70b-versatile",
+      models: ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"],
+      keyUrl: "https://console.groq.com/keys",
+      pricingUrl: "https://groq.com/pricing",
+      tint: "#F55036", initials: "GQ"
+    },
+    {
+      id: "openrouter", freeTier: true, name: "OpenRouter", short: "OpenRouter", kind: "llm",
       baseUrl: "https://openrouter.ai/api/v1",
       origin: "https://openrouter.ai",
       defaultModel: "",
@@ -261,6 +283,21 @@
       tint: "#1F2937", initials: "OL"
     },
     {
+      // Ollama's sibling: LM Studio's local server speaks the same OpenAI
+      // dialect on port 1234 once "Start server" is pressed in the app.
+      id: "lmstudio", name: "LM Studio (local)", nameKey: "provLmStudio", short: "LM Studio", kind: "llm",
+      guideAnchor: "local",
+      baseUrl: "http://localhost:1234/v1",
+      origin: "http://localhost:1234",
+      noKey: true,
+      localServer: true,
+      defaultModel: "",
+      models: [],
+      keyUrl: "",
+      pricingUrl: "",
+      tint: "#4338CA", initials: "LM"
+    },
+    {
       id: "custom", name: "Custom (OpenAI-compatible)", nameKey: "byoCustom",
       kind: "llm",
       custom: true,
@@ -276,6 +313,21 @@
       tint: "#5C6B7A", initials: "…"
     }
   ];
+
+  // The order every list shows, in three groups: free first (your own
+  // server or a local model), then the global providers, then the ones built
+  // for the Chinese market. Inside a group, best value for subtitles first
+  // (price and translation quality as of 2026-12; see docs/providers.md).
+  const TIERS = {
+    free: ["custom", "ollama", "lmstudio"],
+    global: ["gemini", "openai", "claude", "mistral", "groq", "deepl", "grok", "openrouter"],
+    china: ["deepseek", "qwen", "kimi", "glm", "doubao", "siliconflow"]
+  };
+  const ORDER = [].concat(TIERS.free, TIERS.global, TIERS.china);
+  for (const p of PROVIDERS) {
+    p.tier = Object.keys(TIERS).find((k) => TIERS[k].includes(p.id)) || "global";
+  }
+  PROVIDERS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
   const BY_ID = Object.create(null);
   for (const p of PROVIDERS) BY_ID[p.id] = p;
@@ -817,6 +869,29 @@
   // the same change or nothing).
   const TTS_PROVIDERS = [
     {
+      // Gemini's own speech models: the same Gemini API key as translation,
+      // a free tier, and one voice that speaks every language it reads
+      // (the language is detected from the text). Answers raw 24 kHz PCM,
+      // which the worker wraps as WAV.
+      id: "gemini-tts", freeTier: true, name: "Gemini TTS", short: "Gemini", kind: "gemini-tts",
+      baseUrl: "https://generativelanguage.googleapis.com/v1beta",
+      origin: "https://generativelanguage.googleapis.com",
+      defaultModel: "gemini-2.5-flash-preview-tts",
+      models: ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"],
+      voices: [
+        "Kore", "Puck", "Zephyr", "Charon", "Aoede", "Leda", "Orus", "Fenrir",
+        "Callirrhoe", "Autonoe", "Enceladus", "Iapetus", "Umbriel", "Algieba",
+        "Despina", "Erinome", "Algenib", "Rasalgethi", "Laomedeia", "Achernar",
+        "Alnilam", "Schedar", "Gacrux", "Pulcherrima", "Achird",
+        "Zubenelgenubi", "Vindemiatrix", "Sadachbia", "Sadaltager", "Sulafat"
+      ],
+      defaultVoice: "Kore",
+      keyHint: "AIza…",
+      keyUrl: "https://aistudio.google.com/apikey",
+      pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+      tint: "#4285F4", initials: "G"
+    },
+    {
       id: "openai-tts", name: "OpenAI TTS", short: "OpenAI", kind: "openai-speech",
       listModels: true,
       baseUrl: "https://api.openai.com/v1",
@@ -1043,6 +1118,17 @@
       tint: "#5C6B7A", initials: "…"
     }
   ];
+  const TTS_TIERS = {
+    free: ["local-speech", "custom-speech"],
+    global: ["gemini-tts", "openai-tts", "google-tts", "azure-speech", "elevenlabs"],
+    china: ["qwen-tts"]
+  };
+  const TTS_ORDER = [].concat(TTS_TIERS.free, TTS_TIERS.global, TTS_TIERS.china);
+  for (const p of TTS_PROVIDERS) {
+    p.tier = Object.keys(TTS_TIERS).find((k) => TTS_TIERS[k].includes(p.id)) || "global";
+  }
+  TTS_PROVIDERS.sort((a, b) => TTS_ORDER.indexOf(a.id) - TTS_ORDER.indexOf(b.id));
+
   const TTS_BY_ID = Object.create(null);
   for (const p of TTS_PROVIDERS) TTS_BY_ID[p.id] = p;
 

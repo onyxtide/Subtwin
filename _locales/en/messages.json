@@ -1523,5 +1523,29 @@
   "supportBody": {
     "message": "Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support its development with a small donation.",
     "description": "About page: why the donation links are there."
+  },
+  "provGroupFree": {
+    "message": "Free and local",
+    "description": "Provider list group heading: no cost (local model, your own server, browser voices)."
+  },
+  "provGroupGlobal": {
+    "message": "Global providers",
+    "description": "Provider list group heading: the well-known international AI providers."
+  },
+  "provGroupChina": {
+    "message": "China market",
+    "description": "Provider list group heading: providers built for the Chinese market."
+  },
+  "chipFree": {
+    "message": "Free",
+    "description": "Small badge on a provider row: costs nothing."
+  },
+  "chipFreeTier": {
+    "message": "Free tier",
+    "description": "Small badge on a provider row: the cloud key has a free usage tier."
+  },
+  "provLmStudio": {
+    "message": "LM Studio (local)",
+    "description": "Provider name: LM Studio's local server."
   }
 }

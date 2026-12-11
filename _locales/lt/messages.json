@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin nemokamas ir toks liks, be reklamų ir be paskyros. Jei jis padeda mokytis, kūrimą galite paremti nedidele auka."
+  },
+  "provGroupFree": {
+    "message": "Nemokami ir vietiniai"
+  },
+  "provGroupGlobal": {
+    "message": "Pasauliniai teikėjai"
+  },
+  "provGroupChina": {
+    "message": "Kinijos rinka"
+  },
+  "chipFree": {
+    "message": "Nemokama"
+  },
+  "chipFreeTier": {
+    "message": "Nemokamas limitas"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (vietinis)"
   }
 }

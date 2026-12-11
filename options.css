@@ -746,3 +746,10 @@ input[hidden] { display: none; }
   background: var(--surface-2); color: var(--txt); font-weight: 600; font-size: 13px; }
 .osupport-btn svg { width: 16px; height: 16px; }
 .osupport-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Provider list groups (free and local, global, China market). */
+.pgroup { list-style: none; margin: 10px 4px 4px; font-size: 10.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pgroup:first-child { margin-top: 2px; }
+.pitem-chip { flex: none; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+  color: #5fd38a; background: rgba(95, 211, 138, .12); white-space: nowrap; }

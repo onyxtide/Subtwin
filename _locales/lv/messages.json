@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin ir bez maksas un tāds paliks, bez reklāmām un bez konta. Ja tas palīdz mācīties, vari atbalstīt izstrādi ar nelielu ziedojumu."
+  },
+  "provGroupFree": {
+    "message": "Bezmaksas un lokāli"
+  },
+  "provGroupGlobal": {
+    "message": "Globālie pakalpojumu sniedzēji"
+  },
+  "provGroupChina": {
+    "message": "Ķīnas tirgus"
+  },
+  "chipFree": {
+    "message": "Bezmaksas"
+  },
+  "chipFreeTier": {
+    "message": "Bezmaksas limits"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (vietējais)"
   }
 }

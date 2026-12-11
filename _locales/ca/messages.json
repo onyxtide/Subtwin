@@ -1335,5 +1335,23 @@
   },
   "supportBody": {
     "message": "Subtwin és gratuït i ho continuarà sent, sense anuncis i sense compte. Si t'ajuda a aprendre, pots donar suport al desenvolupament amb un petit donatiu."
+  },
+  "provGroupFree": {
+    "message": "Gratuïts i locals"
+  },
+  "provGroupGlobal": {
+    "message": "Proveïdors globals"
+  },
+  "provGroupChina": {
+    "message": "Mercat xinès"
+  },
+  "chipFree": {
+    "message": "Gratis"
+  },
+  "chipFreeTier": {
+    "message": "Nivell gratuït"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (local)"
   }
 }
