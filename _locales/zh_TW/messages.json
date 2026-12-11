@@ -1185,7 +1185,7 @@
     "message": "關閉"
   },
   "pinyinKnownHint": {
-    "message": "把滑鼠停在你在學的語言的詞上，就能看到它的讀音和在你語言裡的意思（中文是拼音，日語是羅馬音，阿拉伯語、希伯來語、俄語、印地語等是拉丁字母）。點一下標為「認識」，讀音就不再顯示；再點一次取消。"
+    "message": "把滑鼠停在你在學的語言的詞上，就能看到它的讀音和在你語言裡的意思（中文是拼音，日語是羅馬音，阿拉伯語、希伯來語、俄語、印地語等是拉丁字母）。認識這個詞就點詞卡上的「認識」，讀音就不再顯示；再點一次取消。"
   },
   "pinyinKnownClear": {
     "message": "清空認識的詞"
@@ -1403,15 +1403,6 @@
   "knownDelete": {
     "message": "刪除"
   },
-  "knownEmpty": {
-    "message": "還沒有詞。點中文字幕裡的詞，或在上面新增。"
-  },
-  "wordCardKnown": {
-    "message": "已認識，點擊取消"
-  },
-  "wordCardMark": {
-    "message": "點擊標為認識"
-  },
   "wordCardMW": {
     "message": "量詞",
     "description": "Word card: label before a Chinese measure word (classifier)."
@@ -1593,13 +1584,13 @@
     "message": "Anki：檔案，匯入，選擇 .txt 檔。正面：詞。背面：完整詞卡（讀音、釋義、漢字及其部件、詞源、例句）。"
   },
   "wtKnownHint": {
-    "message": "你在字幕裡點過的詞（或在詞卡上標記的）。它們上方不再顯示讀音。"
+    "message": "你在詞卡上點了「認識」的詞。它們上方不再顯示讀音。"
   },
   "wtStudyHint": {
     "message": "你在詞卡上加星的詞。標為認識之前，它們在字幕裡帶底線。"
   },
   "wtEmptyKnown": {
-    "message": "還沒有認識的詞。點字幕裡的詞，或在上面新增。"
+    "message": "還沒有認識的詞。把滑鼠停在字幕裡的詞上點「認識」，或在上面新增。"
   },
   "wtEmptyStudy": {
     "message": "還沒有待學習的詞。把指標停在字幕的詞上，點詞卡上的星。"
@@ -1822,5 +1813,16 @@
   },
   "wcOrigin": {
     "message": "字源"
+  },
+  "wtRemovingN": {
+    "message": "$S$ 秒後刪除 $N$ 個詞",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

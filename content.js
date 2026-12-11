@@ -98,7 +98,7 @@
     // subtitle, or "original" = the subtitle text itself.
     thirdLine: "native",
     // Pinyin over Chinese lines: "unknown" = only words not marked as known
-    // (click a word to mark it), "all", or "off".
+    // (marked with the Known button on the word card), "all", or "off".
     pinyinMode: "unknown",
     // Hovering a word of the learning language says it out loud: "browser" =
     // the browser's own voices (free, nothing leaves the machine), "voice" =
@@ -1651,36 +1651,26 @@
   // strayClickArmed for exactly that click.
   let selectGesture = false;
   let strayClickArmed = false;
-  // A Chinese word (pinyin.js wraps each in .ytds-w) is clickable: a click
-  // marks it known (its pinyin goes) or, on a known word, unmarks it. The
-  // click is the word's alone and must not reach the player (play/pause).
+  // A Chinese word (pinyin.js wraps each in .ytds-w) no longer reacts to a
+  // plain click: marking it known (or "to study") happens only through the
+  // buttons on its hover card, so a stray click while watching changes
+  // nothing. The click is still the word's alone and must not reach the
+  // player (play/pause).
   function wordAt(e) {
     if (!settings.pinyinMode || settings.pinyinMode === "off") return null;
     const w = e.target && e.target.closest && e.target.closest(".ytds-w");
     return w && overlay && overlay.contains(w) ? w : null;
   }
   function onWordClick(e) {
-    const w = wordAt(e);
-    if (!w || !globalThis.DS_PINYIN) return;
+    if (!wordAt(e)) return;
     e.stopPropagation();
     e.preventDefault();
-    const word = w.dataset.w;
-    const nowKnown = !DS_PINYIN.isKnown(word);
-    const tr = wordTrCache.get(word + "|" + settings.targetLang) || "";
-    const wl = w.dataset.l || (settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN");
-    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang, l: wl, py: w.dataset.py || "" } : null);
-    if (nowKnown) saveWordCard(word, wl, w.dataset.py || "");
-    if (nowKnown && !tr) {
-      // Fill the list's translation in when it arrives, without blocking.
-      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang, l: wl }); });
-    }
-    hideWordCard();
   }
   // ---- word card ------------------------------------------------------------
   // Hovering a word of a Chinese line shows it large with its pinyin and its
   // meaning in the reader's OWN language (targetLang, "My language"), through
-  // the same translation engine the subtitles use. Display only: the card
-  // never takes the pointer; a click on the word still marks it known.
+  // the same translation engine the subtitles use. Its buttons say the word
+  // and mark it "to study" or known (a plain click on the word does nothing).
   let wordCardEl = null, wordCardTimer = 0, wordCardFor = null;
   const wordTrCache = new Map();               // "word|lang" -> translation
   function wordTranslate(word, cb) {
@@ -1970,10 +1960,7 @@
     top.append(hz, py);
     const tr = wcEl("div", "ytds-wc-tr", "…");
     const dict = wcEl("div", "ytds-wc-dict");
-    const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
-      ? t("wordCardKnown", "Known. Click to unmark")
-      : t("wordCardMark", "Click to mark as known"));
-    wordCardEl.append(top, tr, dict, wcActions(w), hint);
+    wordCardEl.append(top, tr, dict, wcActions(w));
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordInfoFor(word, lang, (info) => {
@@ -2073,10 +2060,7 @@
     top.append(hz, py);
     const tr = wcEl("div", "ytds-wc-tr", "…");
     const dict = wcEl("div", "ytds-wc-dict");
-    const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
-      ? t("wordCardKnown", "Known. Click to unmark")
-      : t("wordCardMark", "Click to mark as known"));
-    wordCardEl.append(top, tr, dict, wcActions(w), hint);
+    wordCardEl.append(top, tr, dict, wcActions(w));
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordTranslate(word, (text) => {

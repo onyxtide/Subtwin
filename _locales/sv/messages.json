@@ -1358,7 +1358,7 @@
     "message": "Uttal ovanför orden"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
   },
   "hoverSpeakLabel": {
     "message": "Säg ordet när du pekar på det"
@@ -1424,13 +1424,13 @@
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
   },
   "wtStudyHint": {
     "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Click a word in the subtitles, or add some above."
+    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
   },
   "wtEmptyStudy": {
     "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
@@ -1653,5 +1653,16 @@
   },
   "wcOrigin": {
     "message": "Origin"
+  },
+  "wtRemovingN": {
+    "message": "Removing $N$ words in $S$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

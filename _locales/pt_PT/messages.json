@@ -1354,7 +1354,7 @@
     "message": "Pronúncia sobre as palavras"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+    "message": "Passe o cursor sobre uma palavra da língua que está a aprender para ver a pronúncia e o significado na sua língua (pinyin para chinês, romaji para japonês, letras latinas para árabe, hebraico, russo, hindi e as restantes). Carregue em \"Conhecida\" no cartão quando já a souber: a leitura desaparece. Carregue de novo para anular."
   },
   "hoverSpeakLabel": {
     "message": "Dizer a palavra ao passar o rato"
@@ -1420,13 +1420,13 @@
     "message": "Anki: Ficheiro, Importar, escolha o .txt. Frente: a palavra. Verso: o cartão inteiro (leitura, significado, caracteres e as suas partes, raízes, um exemplo)."
   },
   "wtKnownHint": {
-    "message": "Palavras em que clicou nas legendas (ou marcou no cartão). A leitura deixa de aparecer por cima."
+    "message": "Palavras que marcou como \"Conhecida\" no cartão. A leitura deixa de aparecer por cima."
   },
   "wtStudyHint": {
     "message": "Palavras marcadas com estrela no cartão. Ficam sublinhadas nas legendas até as marcar como conhecidas."
   },
   "wtEmptyKnown": {
-    "message": "Ainda não há palavras conhecidas. Clique numa palavra das legendas ou adicione acima."
+    "message": "Ainda não há palavras conhecidas. Passe o cursor sobre uma palavra das legendas e carregue em \"Conhecida\", ou adicione acima."
   },
   "wtEmptyStudy": {
     "message": "Nada para estudar ainda. Passe o rato numa palavra e carregue na estrela do cartão."
@@ -1649,5 +1649,16 @@
   },
   "wcOrigin": {
     "message": "Origem"
+  },
+  "wtRemovingN": {
+    "message": "A remover $N$ palavras em $S$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

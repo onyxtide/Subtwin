@@ -1354,7 +1354,7 @@
     "message": "Pronuncia sopra le parole"
   },
   "pinyinKnownHint": {
-    "message": "Passa sopra una parola della lingua che studi per vederne la pronuncia e il significato nella tua lingua (pinyin per il cinese, romaji per il giapponese, lettere latine per arabo, ebraico, russo, hindi e le altre). Un clic la segna come conosciuta: la lettura sparisce. Un altro clic annulla."
+    "message": "Passa sopra una parola della lingua che studi per vederne la pronuncia e il significato nella tua lingua (pinyin per il cinese, romaji per il giapponese, lettere latine per arabo, ebraico, russo, hindi e le altre). Premi «Conosciuta» sulla scheda quando la conosci: la lettura sparisce. Premi di nuovo per annullare."
   },
   "hoverSpeakLabel": {
     "message": "Pronuncia la parola al passaggio"
@@ -1420,13 +1420,13 @@
     "message": "Anki: File, Importa, scegli il .txt. Fronte: la parola. Retro: tutta la scheda (lettura, significato, caratteri e loro parti, radici, un esempio)."
   },
   "wtKnownHint": {
-    "message": "Parole cliccate nei sottotitoli (o segnate sulla scheda). La loro lettura non appare più sopra."
+    "message": "Parole segnate come «Conosciuta» sulla scheda. La loro lettura non appare più sopra."
   },
   "wtStudyHint": {
     "message": "Parole segnate con la stella sulla scheda. Restano sottolineate nei sottotitoli finché non le segni come conosciute."
   },
   "wtEmptyKnown": {
-    "message": "Ancora nessuna parola conosciuta. Clicca una parola nei sottotitoli o aggiungine sopra."
+    "message": "Ancora nessuna parola conosciuta. Passa sopra una parola nei sottotitoli e premi «Conosciuta», o aggiungine sopra."
   },
   "wtEmptyStudy": {
     "message": "Ancora niente da studiare. Passa sopra una parola e premi la stella sulla sua scheda."
@@ -1649,5 +1649,16 @@
   },
   "wcOrigin": {
     "message": "Origine"
+  },
+  "wtRemovingN": {
+    "message": "Rimozione di $N$ parole tra $S$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "s": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -4126,7 +4126,7 @@ function initKnownList() {
     });
     if (hint) hint.textContent = wtList === "study"
       ? t("wtStudyHint", "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.")
-      : t("wtKnownHint", "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.");
+      : t("wtKnownHint", "Words you marked with Known on the word card. Their reading is no longer shown over them.");
     const q = String((filter && filter.value) || "").trim().toLowerCase();
     list.textContent = "";
     list.classList.toggle("wt-selecting", selecting);
@@ -4206,7 +4206,7 @@ function initKnownList() {
       li.className = "kw-empty";
       li.textContent = wtList === "study"
         ? t("wtEmptyStudy", "Nothing to study yet. Hover a word in the subtitles and press the star on its card.")
-        : t("wtEmptyKnown", "No known words yet. Click a word in the subtitles, or add some above.");
+        : t("wtEmptyKnown", "No known words yet. Hover a word in the subtitles and press Known, or add some above.");
       list.appendChild(li);
     }
     lastVisible = visible;
@@ -4220,9 +4220,50 @@ function initKnownList() {
     paintBatch();
   };
   let lastVisible = [];
+  // Many words at once (Clear, Remove selected): the same two steps as one
+  // word, in a strip under the buttons. First "are you sure", then five
+  // seconds with a countdown and one undo arrow for all of them.
+  let bulk = null;              // { phase: "ask", msg, items } | { phase: "wait", key, n }
+  const paintBulk = () => {
+    const box = $("wtBulk");
+    if (!box) return;
+    if (bulk && bulk.phase === "wait" && !pending.has(bulk.key)) bulk = null;
+    box.textContent = "";
+    box.hidden = !bulk;
+    if (!bulk) return;
+    const note = document.createElement("span");
+    note.className = "kw-note";
+    box.appendChild(note);
+    if (bulk.phase === "ask") {
+      note.textContent = bulk.msg;
+      const yes = textBtn("kw-yes", t("wtYes", "Remove"));
+      const no = textBtn("kw-no", t("wtNo", "Keep"));
+      yes.addEventListener("click", () => {
+        const items = bulk.items;
+        bulk = { phase: "wait", key: items[0].list + "|" + items[0].w, n: items.length };
+        if (selecting) { selecting = false; selected.clear(); }
+        schedule(items);
+      });
+      no.addEventListener("click", () => { bulk = null; paint(); });
+      box.append(yes, no);
+    } else {
+      const p = pending.get(bulk.key);
+      const left = Math.max(0, Math.ceil((p.until - Date.now()) / 1000));
+      note.textContent = tfill("wtRemovingN", "Removing $1 words in $2 s", [String(bulk.n), String(left)]);
+      const back = iconBtn("kw-undo", WT_ICON.undo, t("wtUndo", "Undo"));
+      back.addEventListener("click", () => { const k = bulk.key; bulk = null; undo(k); });
+      box.appendChild(back);
+    }
+  };
+  const askBulk = (items, msg) => {
+    if (!items.length) return;
+    bulk = { phase: "ask", items, msg };
+    paintBulk();
+  };
   const paintBatch = () => {
     const sel = $("wtSelect"), delSel = $("wtDelSel");
-    if (sel) sel.textContent = selecting ? t("wtSelectDone", "Done") : t("wtSelect", "Select");
+    if (sel) sel.checked = selecting;
+    paintBulk();
     if (delSel) {
       delSel.hidden = !selecting;
       delSel.disabled = !selected.size;
@@ -4253,7 +4294,7 @@ function initKnownList() {
   // Batch: pick words with checkboxes, or remove every word of the language
   // (or list) shown. Both ask first and both wait 5 seconds with an undo.
   const selBtn = $("wtSelect");
-  if (selBtn) selBtn.addEventListener("click", () => { selecting = !selecting; selected.clear(); paint(); });
+  if (selBtn) selBtn.addEventListener("change", () => { selecting = selBtn.checked; selected.clear(); paint(); });
   const selAll = $("wtSelAll");
   if (selAll) selAll.addEventListener("click", () => {
     const every = lastVisible.every((r) => selected.has(r.w));
@@ -4264,10 +4305,7 @@ function initKnownList() {
   if (delSel) delSel.addEventListener("click", () => {
     if (!selected.size) return;
     const n = selected.size;
-    if (!window.confirm(tfill("wtDelSelConfirm", "Remove $1 words?", [String(n)]))) return;
-    const items = [...selected].map((w) => ({ list: wtList, w }));
-    selected.clear(); selecting = false;
-    schedule(items);
+    askBulk([...selected].map((w) => ({ list: wtList, w })), tfill("wtDelSelConfirm", "Remove $1 words?", [String(n)]));
   });
   const clr = $("wtClear");
   if (clr) clr.addEventListener("click", () => {
@@ -4278,8 +4316,7 @@ function initKnownList() {
       : (wtList === "study"
         ? t("wtClearStudyConfirm", "Remove every word from To study?")
         : t("pinyinKnownClearConfirm", "Forget every word marked as known?"));
-    if (!window.confirm(msg)) return;
-    schedule(rows.map((r) => ({ list: wtList, w: r.w })));
+    askBulk(rows.map((r) => ({ list: wtList, w: r.w })), msg);
   });
   const shown = async () => wtRows(await wtLoad(), wtList)
     .filter((r) => !langPick || wtBase(r.l) === wtBase(langPick));
