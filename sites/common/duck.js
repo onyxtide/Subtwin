@@ -60,7 +60,9 @@
         duckRampTimer = 0;
         let cur;
         try { cur = p.getVolume(); } catch (_e) { return; }
-        if (cur !== duckLastWrote && cur !== from) return;   // user grabbed it
+        // Stop if the user grabbed it. Their starting value only counts before our first
+        // step: after it, a slider dragged back to exactly that value is theirs.
+        if (cur !== duckLastWrote && (step > 0 || cur !== from)) return;
         step++;
         const v = step >= DUCK_RAMP_STEPS ? target
           : Math.round(from + (target - from) * step / DUCK_RAMP_STEPS);
@@ -126,6 +128,12 @@
         if (p.getVolume() === duckLastWrote) {
           duckRestoreTo = giveBack;
           duckRampTo(p, giveBack, () => { duckLastWrote = -1; duckRestoreTo = -1; });
+        } else {
+          // The user moved the volume mid-ramp: theirs now. Stop the ramp,
+          // which would otherwise keep walking it down to the duck depth
+          // with nothing left to give it back.
+          duckRampClear();
+          duckLastWrote = -1; duckRestoreTo = -1;
         }
         duckSavedVol = -1; duckSetVol = -1;
       }

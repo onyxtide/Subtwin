@@ -1660,5 +1660,157 @@
         "content": "$2"
       }
     }
+  },
+  "pinyinModeUnknown": {
+    "message": "Only new words"
+  },
+  "pinyinModeAll": {
+    "message": "Every word"
+  },
+  "pinyinModeOff": {
+    "message": "Off"
+  },
+  "pinyinKnownClear": {
+    "message": "Forget known words"
+  },
+  "pinyinKnownCount": {
+    "message": "$N$ known words",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinyinKnownClearConfirm": {
+    "message": "Forget every word marked as known?"
+  },
+  "learnLangLabel": {
+    "message": "Language I'm learning"
+  },
+  "learnLangHint": {
+    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+  },
+  "learnLangAudio": {
+    "message": "Same as the audio"
+  },
+  "ttsFollowSpeedLabel": {
+    "message": "Voice speed = video speed, exactly"
+  },
+  "ttsFollowSpeedHint": {
+    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+  },
+  "learnLangShort": {
+    "message": "I'm learning"
+  },
+  "learnLangNone": {
+    "message": "Not set"
+  },
+  "nativeLangLabel": {
+    "message": "My language"
+  },
+  "ttsReadLabel": {
+    "message": "Voice speaks"
+  },
+  "ttsReadLearn": {
+    "message": "The language I'm learning"
+  },
+  "ttsReadNative": {
+    "message": "My language"
+  },
+  "resizeTitle": {
+    "message": "Drag to make the subtitles bigger or smaller"
+  },
+  "knownAddPh": {
+    "message": "Add words: 你好 谢谢"
+  },
+  "knownAddBtn": {
+    "message": "Add"
+  },
+  "knownFilterPh": {
+    "message": "Search"
+  },
+  "knownExportCsv": {
+    "message": "Export CSV"
+  },
+  "knownExportAnki": {
+    "message": "Export for Anki"
+  },
+  "knownAnkiHint": {
+    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+  },
+  "knownDelete": {
+    "message": "Remove"
+  },
+  "wordCardMW": {
+    "message": "measure word"
+  },
+  "wordCardMeaning": {
+    "message": "meaning"
+  },
+  "wordCardSound": {
+    "message": "sound"
+  },
+  "menuSubFile": {
+    "message": "Load subtitle file (SRT/VTT)"
+  },
+  "menuSubEarlier": {
+    "message": "Subtitles earlier (−0.5 s)"
+  },
+  "menuSubLater": {
+    "message": "Subtitles later (+0.5 s)"
+  },
+  "menuSubRemove": {
+    "message": "Remove subtitle file"
+  },
+  "subFileFailed": {
+    "message": "Could not read subtitles from this file."
+  },
+  "subFilePromptText": {
+    "message": "Choose the subtitle file for this video:"
+  },
+  "noSubsNotice": {
+    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+  },
+  "menuSrcNone": {
+    "message": "Source: no subtitles found"
+  },
+  "thirdLineLabel": {
+    "message": "Subtitles in another language"
+  },
+  "thirdLineNative": {
+    "message": "Show my language (translated)"
+  },
+  "thirdLineOriginal": {
+    "message": "Show the original subtitles"
+  },
+  "thirdLineHint": {
+    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+  },
+  "menuSrcPlatform": {
+    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuSrcFile": {
+    "message": "Source: file $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSrcLines": {
+    "message": "Showing: $LANGS$",
+    "placeholders": {
+      "langs": {
+        "content": "$1"
+      }
+    }
   }
 }

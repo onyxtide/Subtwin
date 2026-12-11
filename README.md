@@ -28,6 +28,17 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 | ⚡ **Faster third-language lines** | Your own-language line is now fetched a dozen lines at a time in one request, so both lines arrive together instead of one lagging behind. |
 | 🧭 **Tidier settings** | The sidebar now follows the order you set things up: Getting started, Translation languages, Translation service, Spoken Captions, Word Hovering, Word Thesaurus, Subtitle fonts, About. |
 
+### 🔧 Reliability fixes (after an outside review of 1.6)
+
+| | |
+|---|---|
+| 🀄 **Chinese words split right** | Pinyin follows real word boundaries (你 好 恶毒, not 你好 恶 毒), rare characters no longer shift the readings of a whole line, and Chinese-language videos only get pinyin when Chinese is what you are learning. |
+| 🔤 **Better readings for other scripts** | Korean, Japanese, Greek, Hindi and other Indic scripts, Arabic, Hebrew, Amharic and Armenian are romanized more accurately, and Japanese verbs keep their endings (食べ, not 食 + べ). |
+| 💬 **Cleaner subtitle text** | Furigana and other ruby readings no longer run into the line (東京, not 東京とうきょう), two people speaking at once stay two lines, Thai, Khmer, Lao and Burmese lines no longer get stray spaces, and WebVTT comments, HTML entities and lines like "x < 5" read as written. |
+| 📺 **Episode changes** | Netflix and Crunchyroll no longer show the previous episode's subtitles (or the next episode's, fetched early) on the one you are watching. Subtitles that only hold signs fall back to the full captions. |
+| 🗂️ **Word lists that keep every change** | Marking words quickly, or in the player and the Thesaurus at the same time, no longer loses one of them. |
+| 🔊 **Volume and voices** | The video volume always comes back after a line is read aloud, browser voices no longer go silent after a pause, Hebrew and Norwegian voices list properly, and reasoning models' hidden thinking never shows up in subtitles. |
+
 <details>
 <summary>New in 1.5</summary>
 
@@ -102,10 +113,12 @@ Plain JavaScript and CSS, with no build step.
 | `sites/<site>/site.js` | Site adapter for YouTube, Netflix and Crunchyroll: finds the player and the subtitle tracks |
 | `sites/<site>/inject.js` | Page script that reads the site's own subtitle data |
 | `sites/common/duck.js` | Lowers the video volume while a line is read aloud |
+| `sites/common/subtext.js` | Shared subtitle text rules: language codes, WebVTT/SRT and ASS readers, ruby and line joining |
 | `content.js` / `content.css` | Overlay, cue engine, drag and resize, player button and menu |
 | `background.js` | Service worker: translation, voices, dictionary lookups |
 | `pinyin.js`, `translit.js`, `zhdict.js` | Word readings (pinyin and romanization of other scripts) and the word card |
-| `subparse.js` | Parser for SRT, WebVTT and ASS/SSA files |
+| `subparse.js` | Opens your own SRT, WebVTT and ASS/SSA files |
+| `tools/test-*.js` | Checks for pinyin, romanization and the subtitle readers (`node tools/test-parsers.js`), run in CI |
 | `popup.*`, `options.*` | Popup and settings page |
 | `providers.js` | Translation and voice providers |
 | `_locales/` | Interface text in 44 languages |

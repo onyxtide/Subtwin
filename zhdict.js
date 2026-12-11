@@ -23,8 +23,8 @@
       return p;
     }
     const p = fetch(chrome.runtime.getURL("vendor/zhdict/" + n + ".json"))
-      .then((r) => r.json())
-      .catch(() => { cache.delete(n); return { w: {}, c: {} }; });
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(() => { cache.delete(n); return { w: {}, c: {}, failed: true }; });
     cache.set(n, p);
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
     return p;
@@ -38,9 +38,13 @@
     let rows = s.w[word];
     let simp = word;
     if (typeof rows === "string") {
-      simp = rows;
-      s = await shard(simp);
-      rows = s.w[simp];
+      // 841 pointers in the data lead to a simplified form that has no entry
+      // of its own (一塊兒 -> 一块儿): then the word is looked up as itself
+      // (and the caller's prefix search finds 一塊), not reported as the
+      // missing form.
+      const s2 = await shard(rows);
+      if (Array.isArray(s2.w[rows])) { simp = rows; rows = s2.w[rows]; }
+      else rows = null;
     }
     if (!Array.isArray(rows)) return { entries: [], simp };
     const entries = rows.map((r) => ({ py: r[0], defs: String(r[1]).split("/") }));
@@ -61,12 +65,22 @@
     };
   }
 
+  // A CC-CEDICT gloss as a component's meaning: without its markup
+  // ("CL:個|个[ge4]", "surname X", "門|门[men2]" cross-references).
+  function cleanGloss(def) {
+    let d = String(def || "");
+    if (/^(CL:|surname\b|variant of\b|old variant of\b|used in\b)/i.test(d)) return "";
+    d = d.replace(/[^\s|]+\|([^\s[]+)\[[^\]]*\]/g, "$1").replace(/\[[a-z0-9 ]+\]/gi, "");
+    return d.trim();
+  }
   function shortDef(def) {
     return String(def || "").split(/[;,]/)[0].trim();
   }
 
   async function lookup(word) {
-    word = String(word || "").trim().slice(0, 24);
+    // Code points, not UTF-16 halves: a word ending in an Extension B-G
+    // character was cut in the middle of it.
+    word = [...String(word || "").trim()].slice(0, 24).join("");
     const chars = [...new Set([...word].filter(isHan))].slice(0, 6);
     if (!chars.length) return { word, entries: [], chars: [] };
     let whole = await wordEntries(word);
@@ -92,11 +106,13 @@
         }
       }
       const partInfo = await Promise.all(parts.map(async (p) => {
-        const [pi, pe] = await Promise.all([charInfo(p), wordEntries(p)]);
+        const [pi0, pe] = await Promise.all([charInfo(p), wordEntries(p)]);
+        // A traditional component's meaning often lives under its simplified twin.
+        const pi = pi0 || (pe.simp && pe.simp !== p ? await charInfo(pe.simp) : null);
         return {
           c: p,
           py: pe.entries[0] ? pe.entries[0].py.toLowerCase() : "",
-          def: shortDef((pi && pi.def) || (pe.entries[0] && pe.entries[0].defs[0]) || "")
+          def: shortDef((pi && pi.def) || cleanGloss(pe.entries[0] && pe.entries[0].defs[0]) || "")
         };
       }));
       return { c, readings: we.entries, info: ci, parts: partInfo };
