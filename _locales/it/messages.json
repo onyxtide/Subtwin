@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Rimuovere tutte le parole da Da studiare?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Informativa sulla privacy"
   }
 }

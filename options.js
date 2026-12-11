@@ -22,6 +22,9 @@ const ICONS = self.YTDS_ICONS;
 // site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
 // repository, or are hidden where GitHub has nothing equivalent.
 const REPO_URL = "https://github.com/onyxtide/Subtwin";
+// Subtwin's own site and inbox (live since 2026-12-11).
+const SITE_URL = "https://subtwin.stream";
+const FEEDBACK_URL = "mailto:bugs@subtwin.stream";
 
 // Switched on for local model servers (issue #4): the manifest now declares
 // the two loopback hosts, so http://localhost / http://127.0.0.1 endpoints are
@@ -1895,11 +1898,14 @@ function initAbout() {
   nameSkipLinks();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   const hide = (id) => { const el = $(id); if (el) el.hidden = true; };
-  hide("aboutSite");
+  set("aboutSite", SITE_URL);
+  const siteA = $("aboutSite");
+  if (siteA) siteA.hidden = false;
+  set("aboutPrivacyLink", SITE_URL + "/privacy");
   set("aboutGithub", REPO_URL);
   set("aboutChangelog", REPO_URL + "/commits/main");
   hide("aboutRoadmap");
-  set("troubleFeedback", REPO_URL + "/issues/new");
+  set("troubleFeedback", FEEDBACK_URL);
   const diag = $("aboutDiag");
   if (diag) diag.addEventListener("click", onDiagCopy);
   const keys = $("optShortcuts");
@@ -3582,7 +3588,7 @@ function wire() {
 // i18n first: the override (if any) must be loaded before any string paints.
 self.YTDS_I18N.init().then(() => {
 applyI18n();
-$("feedbackLink").href = REPO_URL + "/issues/new";
+$("feedbackLink").href = FEEDBACK_URL;
 initAbout();
 showSection(location.hash.slice(1));
 

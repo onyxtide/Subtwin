@@ -2885,6 +2885,9 @@ function showVersion() {
 // site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
 // repository, or are hidden where GitHub has nothing equivalent.
 const REPO_URL = "https://github.com/onyxtide/Subtwin";
+// Subtwin's own site and inbox (live since 2026-12-11).
+const SITE_URL = "https://subtwin.stream";
+const FEEDBACK_URL = "mailto:bugs@subtwin.stream";
 
 function popupLang() {
   try {
@@ -2904,9 +2907,9 @@ function initFooterLinks() {
   const lang = popupLang();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   const site = $("lnkSite");
-  if (site) site.hidden = true;
+  if (site) { site.href = SITE_URL; site.hidden = false; }
   set("lnkGithub", REPO_URL);
-  set("lnkFeedback", REPO_URL + "/issues/new");
+  set("lnkFeedback", FEEDBACK_URL);
   // Donations live on the settings page's About card (Ko-fi and PayPal).
   set("lnkSupport", chrome.runtime.getURL("options.html#about"));
   // STORE_URL is still the upstream listing: until Subtwin has its own, the

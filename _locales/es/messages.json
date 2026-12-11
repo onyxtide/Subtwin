@@ -1612,5 +1612,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "¿Quitar todas las palabras de Por estudiar?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Política de privacidad"
   }
 }

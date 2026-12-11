@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "Remove every word from To study?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Privaatsuspoliitika"
   }
 }

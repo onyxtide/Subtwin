@@ -1606,5 +1606,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "清空待學習的所有詞？"
+  },
+  "aboutPrivacyLink": {
+    "message": "隱私權政策"
   }
 }

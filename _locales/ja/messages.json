@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "学習するの単語をすべて削除しますか？"
+  },
+  "aboutPrivacyLink": {
+    "message": "プライバシーポリシー"
   }
 }

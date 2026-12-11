@@ -1433,5 +1433,8 @@
   },
   "wtClearStudyConfirm": {
     "message": "공부할 단어를 모두 삭제할까요?"
+  },
+  "aboutPrivacyLink": {
+    "message": "개인정보처리방침"
   }
 }
