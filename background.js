@@ -2005,21 +2005,19 @@ async function ttsSynthesize(text, t, targetLang) {
       }
     };
   } else if (kind === "gemini-tts") {
-    // generateContent with an AUDIO modality. The model detects the language
-    // from the text, so one voice reads every language. "Say:" keeps it from
-    // answering the line instead of reading it.
+    // Gemini's Interactions API. The model detects the language from the
+    // text, so one voice reads every language.
     const model = /^[A-Za-z0-9.\-]+$/.test(t.model || "") ? t.model : t.provider.defaultModel;
     req = {
-      url: t.provider.baseUrl + "/models/" + model + ":generateContent",
+      url: t.provider.baseUrl + "/interactions",
       init: {
         method: "POST",
         headers: { "x-goog-api-key": t.key, "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: "Say: " + text }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: t.voice } } }
-          }
+          model: model,
+          input: [{ type: "user_input", content: [{ type: "text", text: text }] }],
+          response_format: { type: "audio", mime_type: "audio/wav" },
+          generation_config: { speech_config: [{ voice: t.voice }] }
         })
       }
     };
@@ -2108,21 +2106,40 @@ async function ttsSynthesize(text, t, targetLang) {
   if (kind === "qwen-tts") {
     return b64FromBuf(wavFromPcm(await qwenPcmFromSse(res), 24000).buffer);
   }
-  if (kind === "gemini-tts") {
-    let data;
-    try { data = await res.json(); } catch (_e) { data = null; }
-    const parts = (((data && data.candidates) || [])[0] || {}).content;
-    const inline = ((parts && parts.parts) || []).map((x) => x && x.inlineData).find((x) => x && x.data);
-    if (!inline) throw tag(new Error("gemini tts empty audio"), { code: "noAudio" });
-    // audio/L16;codec=pcm;rate=24000: raw 16-bit mono PCM.
-    const rate = Number((/rate=(\d+)/.exec(inline.mimeType || "") || [])[1]) || 24000;
-    return b64FromBuf(wavFromPcm(bytesFromB64(inline.data), rate).buffer);
-  }
+  if (kind === "gemini-tts") return geminiTtsAudio(res);
   const buf = await res.arrayBuffer();
   if (!buf || buf.byteLength === 0) {
     throw tag(new Error("tts empty audio"), { code: "noAudio" });
   }
   return b64FromBuf(buf);
+}
+
+// Gemini TTS answers WAV bytes, or JSON carrying base64 audio (WAV, or raw
+// 16-bit PCM for the older generateContent shape). Find the audio either way.
+async function geminiTtsAudio(res) {
+  const type = (res.headers.get("content-type") || "").toLowerCase();
+  if (type.indexOf("audio/") === 0) {
+    const buf = await res.arrayBuffer();
+    if (!buf || !buf.byteLength) throw tag(new Error("gemini tts empty audio"), { code: "noAudio" });
+    return b64FromBuf(buf);
+  }
+  let data;
+  try { data = await res.json(); } catch (_e) { data = null; }
+  let found = null;
+  const walk = (o, depth) => {
+    if (found || !o || typeof o !== "object" || depth > 8) return;
+    const b64 = typeof o.data === "string" && o.data.length > 100 ? o.data : "";
+    const mime = String(o.mimeType || o.mime_type || "");
+    if (b64 && (mime.indexOf("audio") === 0 || !mime)) { found = { b64, mime }; return; }
+    for (const k of Object.keys(o)) walk(o[k], depth + 1);
+  };
+  walk(data, 0);
+  if (!found) throw tag(new Error("gemini tts empty audio"), { code: "noAudio" });
+  const bytes = bytesFromB64(found.b64);
+  const isWav = bytes.length > 12 && String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) === "RIFF";
+  if (isWav) return found.b64;
+  const rate = Number((/rate=(\d+)/.exec(found.mime) || [])[1]) || 24000;
+  return b64FromBuf(wavFromPcm(bytes, rate).buffer);
 }
 
 // The language a settings-page message names, if it is one we offer: shape
