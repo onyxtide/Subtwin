@@ -903,22 +903,28 @@ function gtxDictionary(data) {
   }
   return out;
 }
-async function romanizeWords(words, lang) {
+// context: the subtitle line the words are in. The AI model reads them in
+// it (今日 is kyō in 今日は暑い, konnichi in 今日の日本), and the reading is
+// cached for that line only. The free endpoint reads words on their own.
+async function romanizeWords(words, lang, context) {
   const sl = LANG_CODE_RE.test(lang) ? lang : "auto";
+  const ctx = String(context || "").replace(/[\r\n]+/g, " ").trim().slice(0, 300);
+  const useAi = AI_WORDS_OK && await wordsUseAi();
+  const ctxKey = ctx && useAi ? "|" + ctxHash(ctx) : "";
   const readings = {};
   const todo = [];
   for (const w of words) {
     const word = String(w || "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
     if (!word) continue;
-    const k = "rm|" + sl + "|" + word;
+    const k = "rm|" + sl + ctxKey + "|" + word;
     if (wordCache.has(k)) { readings[word] = wordCache.get(k); continue; }
     todo.push(word);
   }
   if (!todo.length) return readings;
-  if (AI_WORDS_OK && await wordsUseAi()) {
-    const ai = await aiRomanize(todo, sl).catch(() => null);
+  if (useAi) {
+    const ai = await aiRomanize(todo, sl, ctxKey ? ctx : "").catch(() => null);
     if (ai) {
-      for (const w of todo) { const r = noDash(ai[w] || ""); wordCacheSet("rm|" + sl + "|" + w, r); readings[w] = r; }
+      for (const w of todo) { const r = noDash(ai[w] || ""); wordCacheSet("rm|" + sl + ctxKey + "|" + w, r); readings[w] = r; }
       return readings;
     }
   }
@@ -1175,6 +1181,9 @@ async function hskLevel(word) {
 async function buildWordCard(word, l, tl, py) {
   const base = String(l || "").split(/[-_]/)[0];
   const zh = /^(zh|yue)/.test(l) || (!base && CARD_HAN.test(word));
+  // CC-CEDICT reads in Mandarin: for Cantonese its senses and characters
+  // help, its pinyin and HSK level do not (the card's reading is Jyutping).
+  const mandarin = zh && base !== "yue";
   const card = { v: 1, w: word, l, tl, py: py || "", tr: "", senses: [], chars: [], scripts: [],
     ex: "", roots: "", rootsSrc: "", t: Date.now() };
   const [info, dict, roots] = await Promise.all([
@@ -1194,7 +1203,7 @@ async function buildWordCard(word, l, tl, py) {
     if (!zh) card.senses = (info.senses || []).slice(0, 3).map((s) => ({ k: s.pos, text: s.terms.join(", ") }));
   }
   if (dict) {
-    if (zh) card.senses = cardSenses(dict.entries || [], 3, 4);
+    if (zh) card.senses = cardSenses(dict.entries || [], 3, 4).map((sn) => mandarin ? sn : Object.assign(sn, { k: "" }));
     for (const c of dict.chars || []) {
       const cs = cardSenses(c.readings || [], 1, 3)[0];
       const et = c.info && c.info.etym;
@@ -1202,18 +1211,18 @@ async function buildWordCard(word, l, tl, py) {
         c: c.c,
         // Pinyin and CC-CEDICT glosses are Chinese readings: a kanji keeps
         // its meaning and parts, not a Mandarin sound.
-        py: zh && cs ? cs.k : "",
+        py: mandarin && cs ? cs.k : "",
         gloss: (cs ? cs.text : (c.info && c.info.def) || "").split("; ").slice(0, 3).join("; "),
         parts: (c.parts || []).map((p) => ({
           c: p.c, gloss: p.def || "",
           role: et && et.type === "pictophonetic" ? (p.c === et.semantic ? "m" : p.c === et.phonetic ? "s" : "") : "",
-          py: zh ? p.py || "" : ""
+          py: mandarin ? p.py || "" : ""
         })),
         hint: et && et.hint && et.type !== "pictophonetic" ? et.hint : ""
       });
     }
   }
-  if (zh) {
+  if (mandarin) {
     const lv = await hskLevel(word);
     if (lv) card.hsk = lv;
   }
@@ -1387,14 +1396,23 @@ function romanSystemFor(sl) {
     "Hepburn romaji for Japanese, Revised Romanization for Korean, standard scholarly " +
     "transliteration with vowels for Arabic, Hebrew, Persian and the rest).";
 }
-async function aiRomanize(words, sl) {
+function ctxHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36) + "." + s.length;
+}
+async function aiRomanize(words, sl, context) {
   const target = await resolveByo({});
   if (target.provider.kind !== "llm") return null;
+  const how = context
+    ? "- Every word comes from this sentence: " + JSON.stringify(context) + "\n" +
+      "- Read each word as it is pronounced IN that sentence (the right reading for its meaning there). Only the reading, no meaning.\n"
+    : "- Read each word as it is pronounced in context-free speech. Only the reading, no meaning.\n";
   const messages = [
     { role: "system", content: romanSystemFor(sl) + "\n" +
       "Rules:\n" +
       "- Output exactly " + words.length + " line(s), one per input line, as N|reading\n" +
-      "- Read each word as it is pronounced in context-free speech. Only the reading, no meaning.\n" +
+      how +
       NO_DASH_RULE },
     { role: "user", content: packNumbered(words) }
   ];
@@ -3641,7 +3659,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "romanize") {
     // Readings for subtitle words the page cannot read on its own (kanji,
     // unvowelled Arabic and Hebrew, Thai, Khmer…). Free endpoint, cached.
-    romanizeWords(Array.isArray(msg.words) ? msg.words.slice(0, 40) : [], String(msg.lang || ""))
+    romanizeWords(Array.isArray(msg.words) ? msg.words.slice(0, 40) : [], String(msg.lang || ""),
+      typeof msg.context === "string" ? msg.context : "")
       .then((readings) => sendResponse({ ok: true, readings }))
       .catch(() => sendResponse({ ok: false, readings: {} }));
     return true;
