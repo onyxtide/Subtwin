@@ -792,3 +792,74 @@ input[hidden] { display: none; }
 .pair-x:hover { color: var(--txt); }
 .pair-add { padding: 6px 12px; border: 1px dashed var(--line-hi); border-radius: 999px; color: var(--muted); }
 .pair-add:hover { color: var(--txt); border-color: var(--accent); }
+
+/* ======================= QUIET STUDIO (2026-12) =======================
+   Direction A, picked to match the logo: today's colours with the boxes taken
+   away. The section list is plain text with a coral mark on the open one, the
+   panels sit on the page split by hairlines, and on/off settings are switches.
+   A layer over the rules above, written only in palette variables so every
+   skin keeps working. */
+.owrap { gap: 36px; }
+.ohd { padding-bottom: 26px; }
+
+/* Section nav and provider list: text on the page, no card around them. */
+.onav, .plist { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.onav { gap: 0; }
+.onav-item {
+  border-radius: 0; padding: 9px 12px;
+  border-left: 2px solid transparent;
+}
+.onav-item:hover { background: transparent; color: var(--txt); }
+.onav-item.on { background: transparent; color: var(--accent); border-left-color: var(--accent); }
+.pitem { border-radius: 8px; padding: 8px 8px; }
+.pitem:hover { background: var(--surface); }
+.pitem.on { background: transparent; box-shadow: inset 2px 0 0 var(--accent); border-radius: 0 8px 8px 0; }
+.pitem.on .pitem-inuse { background: rgba(95, 211, 138, 0.16); color: #5fd38a; }
+.pgroup { margin-left: 8px; color: var(--muted-2); }
+
+/* Panels: no card. Groups inside a panel are split by a hairline instead. */
+.odetail {
+  background: transparent; border: 0; border-radius: 0;
+  padding: 4px 0 0; gap: 18px;
+}
+.oplain > .odetail + .odetail { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 4px; }
+.oplain { gap: 22px; }
+.odetail-head h2 { font-size: 20px; letter-spacing: -.01em; }
+.otgt, .ostep {
+  background: transparent; border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--line); padding: 4px 0 22px; margin-bottom: 22px;
+}
+.ostep:last-child { border-bottom: 0; }
+
+/* Fields keep a soft fill so they still read as fields on the bare page. */
+input[type="text"], input[type="url"], input[type="password"], select,
+.ofont-hd input[type="search"] { background: var(--surface); }
+.obtn.ghost { background: transparent; }
+.olang-list, .oknown-list { background: transparent; }
+.olang-btn:hover { background: transparent; }
+.onote, .okeyheld { background: var(--surface); }
+.wt-tabs { background: transparent; }
+.wt-tab.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pair, .osupport-btn { background: transparent; }
+.pair.on { background: var(--accent-dim); }
+
+/* The primary button goes quiet: outlined coral, filled only under the pointer. */
+.obtn.primary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.obtn.primary:hover:not(:disabled) { background: var(--accent-dim); filter: none; }
+
+/* Checkboxes become small switches. */
+.ochk { gap: 10px; }
+.ochk input {
+  width: 32px; height: 18px; border-radius: 999px;
+  background: var(--line); border: 0; position: relative; display: inline-block;
+  transition: background .15s ease;
+}
+.ochk input::before {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--muted); transition: transform .15s ease, background .15s ease;
+}
+.ochk:hover input:not(:checked) { border-color: transparent; background: var(--line-hi); }
+.ochk input:checked { background: var(--accent); }
+.ochk input:checked::before { transform: translateX(14px); background: #fff; }
+.ochk input:checked::after { content: none; }
