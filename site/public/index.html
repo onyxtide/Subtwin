@@ -44,7 +44,7 @@
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Chrome, Microsoft Edge, Chromium-based browsers",
-      "softwareVersion": "1.5",
+      "softwareVersion": "1.6",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "image": "https://subtwin.stream/og.png",
@@ -153,29 +153,34 @@
     </li>
     <li>
       <span class="n">06</span>
-      <h3>Word Thesaurus</h3>
-      <p>Every word you mark is kept in one place to review, hear again and export to CSV or Anki.</p>
+      <h3>Word cards that stay <span class="new">New in 1.6</span></h3>
+      <p>Every word you mark as known or star keeps its card in the Word Thesaurus: reading, meaning in your own language, the characters and their parts, the roots and an example sentence. Click a word to open its card. Anki export puts the whole card on the back, with one sub-deck per language. Removing a word asks first and can be undone.</p>
     </li>
     <li>
       <span class="n">07</span>
+      <h3>Where words come from <span class="new">New in 1.6</span></h3>
+      <p>Etymology from Wiktionary for every language, so a Greek word shows its Ancient Greek roots. Kanji readings and meanings for Japanese. For Chinese, each character's origin with its oracle-bone and Shuowen forms, and the word's HSK 3.0 level. Example sentences from Tatoeba.</p>
+    </li>
+    <li>
+      <span class="n">08</span>
       <h3>Spoken Captions</h3>
       <p>Each line can be read aloud while the video's own sound ducks underneath. Watch at 0.75× and the voice slows down with it.</p>
     </li>
     <li>
-      <span class="n">08</span>
+      <span class="n">09</span>
       <h3>Your AI, your keys</h3>
-      <p>The free translation engines need no key. Or plug in your own: DeepSeek, Gemini, DeepL and more for translation, and ElevenLabs, OpenAI, Google Cloud, Azure, Gemini TTS, Qwen-TTS, Speechify, Fish Audio or Soniox for voices. Switch whenever you like.</p>
+      <p>The free translation engines need no key. Or plug in your own: DeepSeek, Gemini, DeepL and more for translation, and ElevenLabs, OpenAI, Google Cloud, Azure, Gemini TTS, Qwen-TTS, Speechify, Fish Audio or Soniox for voices. If a show's subtitles are in a third language, Subtwin tells you each line needs two translations and offers a one-click switch.</p>
     </li>
   </ol>
   <figure class="shot">
-    <img src="/word-hovering.webp" width="1400" height="975" loading="lazy" alt="Subtwin settings, Word Hovering page: pronunciation over new words only, say each word when hovering, and a separate Fish Audio voice for words">
-    <figcaption>The Word Hovering settings page in Subtwin 1.5. The interface now uses Inter at a larger, easier to read size.</figcaption>
+    <img src="/thesaurus-card.webp" width="1250" height="1450" loading="lazy" alt="Subtwin Word Thesaurus with the card for the Chinese word 何故 opened: HSK 7-9 level, meaning in Greek, each character with its parts and origin, a Wiktionary credit and a Tatoeba example sentence">
+    <figcaption>A saved word card in the Word Thesaurus, Subtwin 1.6. Here the reader's own language is Greek.</figcaption>
   </figure>
 </section>
 
 <section id="privacy" class="privacy">
   <h2 class="statement">No accounts. No analytics.<br>No tracking. No ads.</h2>
-  <p>There is no Subtwin server, so your subtitles, your word list and your API keys never reach me. Caption text goes only to the translation or voice service you picked, and keys stay on your own computer. <a href="/privacy">Read the privacy policy</a>.</p>
+  <p>There is no Subtwin server, so your subtitles, your word list and your API keys never reach me. Caption text goes only to the translation or voice service you picked, and keys stay on your own computer. When a word card is saved, only that one word is looked up in Wiktionary, kanjiapi.dev and Tatoeba. <a href="/privacy">Read the privacy policy</a>.</p>
 </section>
 
 <section id="faq" class="faq">
@@ -244,6 +249,7 @@
 
 <footer>
   <p>© 2026 Subtwin · <a href="/privacy">Privacy</a> · <a href="mailto:hello@subtwin.stream">hello@subtwin.stream</a></p>
+  <p class="fine">Word data: <a href="https://en.wiktionary.org/" rel="noopener">Wiktionary</a> (CC BY-SA 4.0), <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a> by EDRDG (CC BY-SA 4.0, via <a href="https://kanjiapi.dev/" rel="noopener">kanjiapi.dev</a>), <a href="https://tatoeba.org/" rel="noopener">Tatoeba</a> (CC BY 2.0 FR) and <a href="https://github.com/drkameleon/complete-hsk-vocabulary" rel="noopener">Complete HSK Vocabulary</a> (MIT).</p>
   <p class="fine">Subtwin started as a fork of the MIT-licensed <a href="https://github.com/Gythiro/yt-dual-subs" rel="noopener">Dual Subtitles for YouTube</a> by Gythiro. It is an independent project and is not affiliated with YouTube, Netflix, Crunchyroll or Google.</p>
 </footer>
 

@@ -117,7 +117,7 @@ h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; margin: 0; line-
 .feats h3 { margin: 0; font-size: 19px; letter-spacing: -.01em; font-weight: 700; }
 .feats p { margin: 0; color: var(--muted); }
 .new { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--coral); border: 1px solid rgba(242, 118, 107, .45); border-radius: 6px; padding: 1px 7px; letter-spacing: .01em; }
-.shot { margin: 36px 0 0; }
+.shot { margin: 40px auto 0; max-width: 720px; }
 .shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; }
 .shot figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .feats ruby { color: var(--text); font-weight: 600; }
