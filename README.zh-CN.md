@@ -21,7 +21,7 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 - 🔇 **单词朗读可开可关**：不想每个词都听发音，就关掉，生词卡照样显示读音和释义。
 - 🗣️ **单词专用声音**：可以用浏览器自带的声音、与“朗读字幕”相同的声音，或任选一家服务商的单独声音。“朗读字幕”页也有对应开关：“单词悬停也用这个声音”。
 - 📚 **词库朗读同一个声音**：Word Thesaurus 里的词用你选的单词声音来读。
-- 🎙️ **更多语音服务**：新增 Speechify、Fish Audio、Soniox。
+- 🎙️ **更多语音服务**：新增 Speechify、Fish Audio、Soniox，以及通过 Azure 语音使用的微软 MAI-Voice 2.1。
 - 🔤 **更易读**：界面内置 Inter 字体，字号整体加大。
 
 <p align="center">
