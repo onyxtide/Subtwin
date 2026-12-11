@@ -43,12 +43,12 @@
            sees is the three-step page, not an API key form. -->
       <nav class="onav" id="onav" aria-label="设置分区" data-i18n-aria="optSections">
         <button type="button" class="onav-item" data-sec="start" data-i18n="optNavStart">新手入门</button>
-        <button type="button" class="onav-item on" data-sec="setup" data-i18n="optNavSetup">翻译服务</button>
         <button type="button" class="onav-item" data-sec="langs" data-i18n="optNavLangs">译文语言列表</button>
+        <button type="button" class="onav-item on" data-sec="setup" data-i18n="optNavSetup">翻译服务</button>
+        <button type="button" class="onav-item" data-sec="readaloud" data-i18n="optNavReadaloud">朗读</button>
         <button type="button" class="onav-item" data-sec="hover" data-i18n="optNavHover">Word Hovering</button>
         <button type="button" class="onav-item" data-sec="words" data-i18n="optNavWords">Word Thesaurus</button>
         <button type="button" class="onav-item" data-sec="fonts" data-i18n="optNavFonts">字幕字体</button>
-        <button type="button" class="onav-item" data-sec="readaloud" data-i18n="optNavReadaloud">朗读</button>
         <button type="button" class="onav-item" data-sec="about" data-i18n="optNavAbout">关于</button>
       </nav>
 
@@ -486,9 +486,13 @@
         <div class="oknown-bar">
           <button type="button" class="obtn ghost" id="knownCsv" data-i18n="knownExportCsv">Export CSV</button>
           <button type="button" class="obtn ghost" id="knownAnki" data-i18n="knownExportAnki">Export for Anki</button>
+          <button type="button" class="obtn ghost" id="wtSelect" data-i18n="wtSelect">Select</button>
+          <button type="button" class="obtn ghost" id="wtSelAll" data-i18n="wtSelAll" hidden>Select all</button>
+          <button type="button" class="obtn ghost" id="wtDelSel" hidden>Remove selected</button>
           <button type="button" class="obtn ghost" id="wtClear" data-i18n="wtClear">Clear this list</button>
         </div>
-        <p class="ohint" data-i18n="wtAnkiHint">Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning.</p>
+        <p class="ohint" id="wtStatus" role="status" aria-live="polite" hidden></p>
+        <p class="ohint" data-i18n="wtAnkiHint">Anki: File, Import, pick the .txt file. Front: the word. Back: the whole word card (reading, meaning, characters and their parts, roots, an example).</p>
       </div>
     </section>
     <!-- --------------------------------- fonts ---------------------------- -->

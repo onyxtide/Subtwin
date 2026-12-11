@@ -1417,7 +1417,7 @@
     "message": "単語を追加（スペース区切り）"
   },
   "wtAnkiHint": {
-    "message": "Anki：ファイル、インポートで .txt を選択。表は単語、裏は読みと意味。"
+    "message": "Anki: ファイル、インポートで .txt を選択。表: 単語。裏: 単語カード全体 (読み、意味、漢字とその部品、語源、例文)。"
   },
   "wtKnownHint": {
     "message": "字幕でクリックした（または単語カードで印をつけた）単語。上に読みは表示されなくなります。"
@@ -1508,5 +1508,146 @@
   },
   "ttsForWordsLabel": {
     "message": "単語ホバーにもこの声を使う"
+  },
+  "wcScript_h": {
+    "message": "ひらがな"
+  },
+  "wcScript_k": {
+    "message": "カタカナ"
+  },
+  "wcScript_j": {
+    "message": "漢字"
+  },
+  "wcRoots": {
+    "message": "語源"
+  },
+  "wcOpen": {
+    "message": "単語カードを表示"
+  },
+  "wcLoading": {
+    "message": "カードを作成中…"
+  },
+  "wcNone": {
+    "message": "この単語のカードはまだありません。"
+  },
+  "wcBuilding": {
+    "message": "カードを作成中: $TOTAL$ 件中 $N$ 件",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "$N$ 秒後に削除",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "元に戻す"
+  },
+  "wtSure": {
+    "message": "この単語を削除しますか？"
+  },
+  "wtYes": {
+    "message": "削除"
+  },
+  "wtNo": {
+    "message": "残す"
+  },
+  "wtClearLang": {
+    "message": "$LANG$の単語をすべて削除",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "このリストから$LANG$の単語 $N$ 件をすべて削除しますか？",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "選択"
+  },
+  "wtSelectDone": {
+    "message": "完了"
+  },
+  "wtSelAll": {
+    "message": "すべて選択"
+  },
+  "wtDelSel": {
+    "message": "選択を削除 ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "$N$ 語を削除しますか？",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "この字幕は$S$で、$L$でも$N$でもありません。各行を2回 ($L$と$N$へ) 翻訳するため、AI モデルへのリクエストが2倍になり、下の行が遅れることがあります。ヒント: プレーヤーに$L$の字幕があれば選んでください。",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "この字幕は$S$で、$L$でも$N$でもありません。各行を2回 ($L$と$N$へ) 翻訳するため、下の行が少し遅れることがあります。ヒント: プレーヤーに$L$の字幕があれば選んでください。",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "代わりに$S$を表示 (翻訳は1回)",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "翻訳の到着が遅れています。各行を2つの言語に翻訳しているためです。追いつきます。待ち時間を半分にするには、下の行に元の字幕を表示してください (オプション、翻訳言語の一覧)。"
+  },
+  "slowNotice": {
+    "message": "翻訳の到着が遅れています。追いつきます。よく起こる場合は、翻訳サービスが混雑しているか、リクエストを制限している可能性があります (オプション、翻訳サービス)。"
+  },
+  "wcOrigin": {
+    "message": "字源"
   }
 }

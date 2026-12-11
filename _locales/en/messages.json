@@ -1629,7 +1629,7 @@
     "description": "Placeholder: add words by hand"
   },
   "wtAnkiHint": {
-    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning.",
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: the whole word card (reading, meaning, characters and their parts, roots, an example).",
     "description": "How to import the Anki file"
   },
   "wtKnownHint": {
@@ -1749,5 +1749,152 @@
   "ttsForWordsLabel": {
     "message": "Use this voice for word hovering too",
     "description": "Spoken Captions checkbox"
+  },
+  "wcScript_h": {
+    "message": "hiragana"
+  },
+  "wcScript_k": {
+    "message": "katakana"
+  },
+  "wcScript_j": {
+    "message": "kanji"
+  },
+  "wcRoots": {
+    "message": "Roots"
+  },
+  "wcOpen": {
+    "message": "Show the word card"
+  },
+  "wcLoading": {
+    "message": "Building the card…"
+  },
+  "wcNone": {
+    "message": "No card for this word yet."
+  },
+  "wcBuilding": {
+    "message": "Building cards: $N$ of $TOTAL$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "Removing in $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "Undo"
+  },
+  "wtSure": {
+    "message": "Remove this word?"
+  },
+  "wtYes": {
+    "message": "Remove"
+  },
+  "wtNo": {
+    "message": "Keep"
+  },
+  "wtClearLang": {
+    "message": "Remove all $LANG$ words",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "Remove all $N$ $LANG$ words from this list?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "Select"
+  },
+  "wtSelectDone": {
+    "message": "Done"
+  },
+  "wtSelAll": {
+    "message": "Select all"
+  },
+  "wtDelSel": {
+    "message": "Remove selected ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "Remove $N$ words?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "description": "Player notice: subtitles in a third language, own AI model.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "description": "Player notice: subtitles in a third language, free engine.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "Show $S$ instead (one translation)",
+    "description": "Button on that notice: show the subtitle text on the lower line.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages).",
+    "description": "Player notice: translations slow, two languages."
+  },
+  "slowNotice": {
+    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service).",
+    "description": "Player notice: translations slow."
+  },
+  "wcOrigin": {
+    "message": "Origin",
+    "description": "Word card: label before a character's glyph origin."
   }
 }

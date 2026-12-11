@@ -1417,7 +1417,7 @@
     "message": "Wörter hinzufügen, durch Leerzeichen getrennt"
   },
   "wtAnkiHint": {
-    "message": "Anki: Datei, Importieren, die .txt-Datei wählen. Vorderseite: das Wort. Rückseite: Aussprache und Bedeutung."
+    "message": "Anki: Datei, Importieren, die .txt-Datei wählen. Vorderseite: das Wort. Rückseite: die ganze Wortkarte (Lesung, Bedeutung, Zeichen und ihre Teile, Wurzeln, ein Beispiel)."
   },
   "wtKnownHint": {
     "message": "Wörter, die du in den Untertiteln angeklickt (oder auf der Wortkarte markiert) hast. Ihre Aussprache wird nicht mehr darüber gezeigt."
@@ -1508,5 +1508,146 @@
   },
   "ttsForWordsLabel": {
     "message": "Diese Stimme auch für Wörter beim Zeigen verwenden"
+  },
+  "wcScript_h": {
+    "message": "Hiragana"
+  },
+  "wcScript_k": {
+    "message": "Katakana"
+  },
+  "wcScript_j": {
+    "message": "Kanji"
+  },
+  "wcRoots": {
+    "message": "Wurzeln"
+  },
+  "wcOpen": {
+    "message": "Wortkarte zeigen"
+  },
+  "wcLoading": {
+    "message": "Karte wird erstellt…"
+  },
+  "wcNone": {
+    "message": "Noch keine Karte für dieses Wort."
+  },
+  "wcBuilding": {
+    "message": "Karten werden erstellt: $N$ von $TOTAL$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "Wird in $N$ s entfernt",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "Rückgängig"
+  },
+  "wtSure": {
+    "message": "Dieses Wort entfernen?"
+  },
+  "wtYes": {
+    "message": "Entfernen"
+  },
+  "wtNo": {
+    "message": "Behalten"
+  },
+  "wtClearLang": {
+    "message": "Alle Wörter auf $LANG$ entfernen",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "Alle $N$ Wörter auf $LANG$ aus dieser Liste entfernen?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "Auswählen"
+  },
+  "wtSelectDone": {
+    "message": "Fertig"
+  },
+  "wtSelAll": {
+    "message": "Alle auswählen"
+  },
+  "wtDelSel": {
+    "message": "Auswahl entfernen ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "$N$ Wörter entfernen?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "Diese Untertitel sind auf $S$, weder $L$ noch $N$. Jede Zeile wird zweimal übersetzt (ins $L$ und ins $N$), dein KI-Modell bekommt also doppelt so viele Anfragen und die untere Zeile kann nachhinken. Tipp: Wähle im Player $L$ Untertitel, falls vorhanden.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "Diese Untertitel sind auf $S$, weder $L$ noch $N$. Jede Zeile wird zweimal übersetzt (ins $L$ und ins $N$), die untere Zeile kann also etwas nachhinken. Tipp: Wähle im Player $L$ Untertitel, falls vorhanden.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "Stattdessen $S$ zeigen (eine Übersetzung)",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "Übersetzungen kommen langsam: jede Zeile wird in zwei Sprachen übersetzt. Sie holen auf. Um die Wartezeit zu halbieren, zeige unten die Original-Untertitel (Optionen, Übersetzungssprachen)."
+  },
+  "slowNotice": {
+    "message": "Übersetzungen kommen langsam. Sie holen auf. Wenn das öfter passiert, ist dein Übersetzungsdienst vielleicht ausgelastet oder begrenzt Anfragen (Optionen, Übersetzungsdienst)."
+  },
+  "wcOrigin": {
+    "message": "Herkunft"
   }
 }
