@@ -12,3 +12,4 @@ jobs:
           node-version: 20
       - run: node tools/check-text.js
       - run: node tools/test-pinyin.js
+      - run: node tools/test-translit.js
