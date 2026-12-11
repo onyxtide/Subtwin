@@ -2129,6 +2129,11 @@ async function ttsSynthesize(text, t, targetLang) {
   const kind = t.provider.kind;
   let req;
   if (kind === "azure-speech") {
+    // MAI-Voice personas get the reader's locale; a language MAI does not
+    // speak falls back to the Multilingual default rather than staying silent.
+    const mai = PROVIDERS.tts.maiVoiceFor(t.voice, targetLang);
+    const voiceName = mai ? (mai.name || t.provider.defaultVoice) : t.voice;
+    const docLang = mai && mai.locale ? mai.locale : "en-US";
     req = {
       url: "https://" + t.region + "." + t.hostSuffix + "/cognitiveservices/v1",
       init: {
@@ -2140,7 +2145,7 @@ async function ttsSynthesize(text, t, targetLang) {
         },
         // xml:lang names the DOCUMENT language; the Multilingual voice family
         // detects and follows the language of the text itself.
-        body: "<speak version='1.0' xml:lang='en-US'><voice name='" + t.voice + "'>" +
+        body: "<speak version='1.0' xml:lang='" + docLang + "'><voice name='" + voiceName + "'>" +
           escapeXml(text) + "</voice></speak>"
       }
     };

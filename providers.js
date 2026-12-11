@@ -556,6 +556,11 @@
 
   function ttsVoiceLabel(voiceId, langNativeName, genderWord) {
     const id = String(voiceId || "");
+    const mai = /^(Harper|Grant):MAI-Voice-(2\.1)(-Flash)?$/.exec(id);
+    if (mai) {
+      const g = genderWord ? genderWord(mai[1] === "Harper" ? "f" : "m") : "";
+      return mai[1] + " · MAI-Voice " + mai[2] + (mai[3] ? " Flash" : "") + (g ? " · " + g : "");
+    }
     const el = ELEVEN_NAMES[id];
     if (el) {
       const g = genderWord ? genderWord(el[1]) : "";
@@ -775,6 +780,30 @@
     "fil": "fil-PH", "sw": "sw-KE", "af": "af-ZA", "ca": "ca-ES", "eu": "eu-ES",
     "is": "is-IS"
   };
+
+  // MAI-Voice 2.1 (Azure, public preview): the locales that have both Harper
+  // and Grant, per learn.microsoft.com/azure/ai-services/speech-service/mai-voices
+  // (checked 2026-12-11). Spain has no Harper/Grant, so Spanish uses es-MX.
+  // Not listed (Greek, Japanese, Arabic, Hebrew and the rest): the Multilingual
+  // default speaks instead.
+  const MAI_LOCALE = {
+    "zh-CN": "zh-CN", "zh-TW": "zh-CN", "en": "en-US", "es": "es-MX", "fr": "fr-FR",
+    "de": "de-DE", "ru": "ru-RU", "pt": "pt-BR", "it": "it-IT", "hi": "hi-IN",
+    "id": "id-ID", "th": "th-TH", "vi": "vi-VN", "nl": "nl-NL", "pl": "pl-PL",
+    "tr": "tr-TR", "sv": "sv-SE", "da": "da-DK", "no": "nb-NO", "fi": "fi-FI",
+    "cs": "cs-CZ", "hu": "hu-HU", "ro": "ro-RO", "ko": "ko-KR"
+  };
+  const MAI_RE = /^(Harper|Grant):(MAI-Voice-2\.1(?:-Flash)?)$/;
+  // "Harper:MAI-Voice-2.1-Flash" + "ru" -> { name: "ru-RU-Harper:MAI-Voice-2.1-Flash",
+  // locale: "ru-RU" }; null when it is not a MAI voice, { name: "" } when the
+  // language has no MAI voice.
+  function maiVoiceFor(voice, targetLang) {
+    const m = MAI_RE.exec(String(voice || ""));
+    if (!m) return null;
+    const tl = String(targetLang || "");
+    const loc = MAI_LOCALE[tl] || MAI_LOCALE[tl.split(/[-_]/)[0]] || "";
+    return loc ? { name: loc + "-" + m[1] + ":" + m[2], locale: loc } : { name: "", locale: "" };
+  }
 
   // Does this voice apply to the language being read RIGHT NOW? A short family
   // name always does: that is what "follows the reader" means. A fetched name
@@ -1087,7 +1116,12 @@
         "en-US-AvaMultilingualNeural", "en-US-AndrewMultilingualNeural",
         "en-US-EmmaMultilingualNeural", "en-US-BrianMultilingualNeural",
         "de-DE-SeraphinaMultilingualNeural", "fr-FR-VivienneMultilingualNeural",
-        "es-ES-ArabellaMultilingualNeural", "it-IT-IsabellaMultilingualNeural"
+        "es-ES-ArabellaMultilingualNeural", "it-IT-IsabellaMultilingualNeural",
+        // Microsoft's MAI-Voice models (public preview), through the same key
+        // and endpoint. Harper and Grant exist in every MAI locale, so the
+        // persona follows the reader: the engine adds the locale (maiVoiceFor).
+        "Harper:MAI-Voice-2.1-Flash", "Grant:MAI-Voice-2.1-Flash",
+        "Harper:MAI-Voice-2.1", "Grant:MAI-Voice-2.1"
       ],
       defaultVoice: "en-US-AvaMultilingualNeural",
       // Azure lists every voice it has, with no language filter: the worker
@@ -1269,7 +1303,8 @@
       voiceTier: ttsVoiceTier,
       mergeFetched: ttsMergeFetched,
       voiceAppliesTo: ttsVoiceAppliesTo,
-      localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE }
+      localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE },
+      maiVoiceFor
     }
   };
 })(typeof self !== "undefined" ? self : this);

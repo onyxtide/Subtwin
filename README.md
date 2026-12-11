@@ -23,7 +23,7 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 | 🔇 **Word sound on or off** | Say each word on hover, or keep it silent and just read the card. One switch, also in the popup. |
 | 🗣️ **A voice for words** | Words can use your browser's voice, the same voice as Spoken Captions, or a voice just for words from any provider you set up. Spoken Captions has a matching switch: *Use this voice for word hovering too*. |
 | 📚 **Thesaurus speaks the same way** | The Word Thesaurus says its words with the word voice you picked. |
-| 🎙️ **More voices** | Speechify, Fish Audio and Soniox join Gemini TTS, Google Cloud, Azure, OpenAI, ElevenLabs, Qwen-TTS and custom endpoints. |
+| 🎙️ **More voices** | Speechify, Fish Audio and Soniox, plus Microsoft's MAI-Voice 2.1 through Azure Speech, join Gemini TTS, Google Cloud, OpenAI, ElevenLabs, Qwen-TTS and custom endpoints. |
 | 🔤 **Easier to read** | A bundled UI font (Inter) and larger text across the popup and settings. |
 
 <p align="center">
@@ -45,7 +45,7 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 
 **Bring your own AI**
 - **Translation**: free by default (the site's own track or Google Translate), or your own key for DeepSeek, OpenAI, Gemini, Claude, Grok, Kimi, GLM, Qwen, Doubao, SiliconFlow, OpenRouter or DeepL. Local models through Ollama or any OpenAI-compatible endpoint also work.
-- **Voices**: your browser's own voices with no key, or Gemini TTS, Google Cloud, Azure Speech, OpenAI, ElevenLabs, Speechify, Fish Audio, Soniox, Qwen-TTS or a custom endpoint. Spoken Captions and word hovering can use different voices. See [docs/providers.md](docs/providers.md).
+- **Voices**: your browser's own voices with no key, or Gemini TTS, Google Cloud, Azure Speech (with MAI-Voice), OpenAI, ElevenLabs, Speechify, Fish Audio, Soniox, Qwen-TTS or a custom endpoint. Spoken Captions and word hovering can use different voices. See [docs/providers.md](docs/providers.md).
 - Switch provider any time. Keys stay on your computer (see [Privacy](#-privacy)).
 
 **Everywhere you watch**
