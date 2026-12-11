@@ -1,19 +1,19 @@
-// i18n-runtime.js — one lookup for every string the popup and the options page
+// i18n-runtime.js: one lookup for every string the popup and the options page
 // show, honouring the user's interface-language override.
 //
 // chrome.i18n picks the locale from the browser's UI language and offers no way
 // to override it at runtime. That is right for most people and wrong for an
-// important minority — the measured user base is largely Chinese-reading people
+// important minority: the measured user base is largely Chinese-reading people
 // on English-UI browsers. So: `uiLocale` in chrome.storage.sync ("auto" or a
 // _locales id). On "auto" every lookup is plain chrome.i18n.getMessage. On a
 // concrete locale the packed _locales/<id>/messages.json is fetched once (an
 // extension page may fetch its own packaged files; no extra permission) and
-// lookups resolve there first, chrome.i18n second — so a key missing from a
+// lookups resolve there first, chrome.i18n second, so a key missing from a
 // stale table still renders instead of going blank.
 //
 // The content script is NOT routed through this: it shows four short strings
 // (drag-handle tips, toggle title, the auto-dub toast) and follows the browser
-// locale under an override. Known, accepted, recorded in the design spec —
+// locale under an override. Known, accepted, recorded in the design spec:
 // wiring it through the background was not worth the orphan-lifecycle surface.
 (() => {
   "use strict";

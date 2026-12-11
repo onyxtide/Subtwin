@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "用双语字幕学外语：原文与译文同屏显示，支持拼音和朗读。"
+    "message": "用双语字幕学外语：原文与译文同屏显示，支持拼音和语音字幕。"
   },
   "headerSub": {
     "message": "双语字幕，学外语"
@@ -92,7 +92,7 @@
     "message": "自带 Key（LLM / DeepL）"
   },
   "backendTipHtml": {
-    "message": "<b>自动</b>：优先使用 YouTube 整轨翻译，视频不支持时自动切换到智能整句。<br><b>整轨翻译</b>：YouTube 自带的整轨翻译，逐条对齐。重度使用时 YouTube 可能短暂限流——扩展会等一会儿再要一次。<br><b>智能整句</b>：先把碎片字幕拼回完整句子，再调用 Google 免费接口翻译——轨道乱时比整轨翻译通顺；重度使用同样可能被限流，扩展会自动放慢重试。<br><b>自带 Key</b>：把拼好的整句发给你配置的服务商。"
+    "message": "<b>自动</b>：优先使用 YouTube 整轨翻译，视频不支持时自动切换到智能整句。<br><b>整轨翻译</b>：YouTube 自带的整轨翻译，逐条对齐。重度使用时 YouTube 可能短暂限流，扩展会等一会儿再要一次。<br><b>智能整句</b>：先把碎片字幕拼回完整句子，再调用 Google 免费接口翻译，轨道乱时比整轨翻译通顺；重度使用同样可能被限流，扩展会自动放慢重试。<br><b>自带 Key</b>：把拼好的整句发给你配置的服务商。"
   },
   "backendGtxHint": {
     "message": "使用 Google 免费接口，重度使用可能被短暂限流；扩展会自动放慢并重试。"
@@ -110,10 +110,10 @@
     "message": "复制诊断信息"
   },
   "diagCopied": {
-    "message": "已复制 — 直接粘贴进邮件或 issue"
+    "message": "已复制，直接粘贴进邮件或 issue"
   },
   "diagCopyFail": {
-    "message": "复制失败 — 请改用截图"
+    "message": "复制失败，请改用截图"
   },
   "backendStatusSame": {
     "message": "本视频字幕已是译文语言，无需翻译。"
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "保留我的设置",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "确定重置",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "关闭双语字幕"
@@ -319,7 +319,7 @@
     "message": "站点"
   },
   "byoSiteHint": {
-    "message": "按你注册账号的那个网站选——两边是各自独立的平台，Key 不通用。"
+    "message": "按你注册账号的那个网站选，两边是各自独立的平台，Key 不通用。"
   },
   "byoSiteGlobal": {
     "message": "国际"
@@ -388,7 +388,7 @@
     "message": "还不会配？看教程"
   },
   "byoLocalHint": {
-    "message": "Key 存在这台电脑的浏览器里，不会同步到你的账号。它只去一个地方：你选的那家服务商，作为每次请求的认证头——字幕文本也只去那里。"
+    "message": "Key 存在这台电脑的浏览器里，不会同步到你的账号。它只去一个地方：你选的那家服务商，作为每次请求的认证头，字幕文本也只去那里。"
   },
   "byoErrNoProvider": {
     "message": "先选一个服务商。"
@@ -397,19 +397,19 @@
     "message": "先填 API Key，再点「保存并测通」。"
   },
   "byoErrNoModel": {
-    "message": "先选一个模型——从清单里挑一个，或者按「用我的 Key 拉取模型」。"
+    "message": "先选一个模型，从清单里挑一个，或者按「用我的 Key 拉取模型」。"
   },
   "byoErrNoModelEmpty": {
     "message": "这家没有内置清单。先拉一次可用模型，或者直接手填模型名。"
   },
   "byoErrNotApi": {
-    "message": "那个地址回的是一个网页，不是接口——多半是登录页或网络在中间拦截。检查地址，或者换个网络。"
+    "message": "那个地址回的是一个网页，不是接口，多半是登录页或网络在中间拦截。检查地址，或者换个网络。"
   },
   "byoErrBadBaseUrl": {
-    "message": "接口地址要填完整，https:// 开头——http:// 只有 localhost 和 127.0.0.1 能用。"
+    "message": "接口地址要填完整，https:// 开头，http:// 只有 localhost 和 127.0.0.1 能用。"
   },
   "byoErrUrlHasKey": {
-    "message": "地址里带着 Key。把它从地址里去掉，填进下面的 API Key 栏——地址会随浏览器账号同步，Key 栏不会。"
+    "message": "地址里带着 Key。把它从地址里去掉，填进下面的 API Key 栏，地址会随浏览器账号同步，Key 栏不会。"
   },
   "byoErrNoPerm": {
     "message": "没有授权访问这个接口域名，无法连接。再点一次「保存并测通」，在弹出的窗口里允许。"
@@ -421,7 +421,7 @@
     "message": "这台电脑上的服务拒绝了这次调用（403）。多半是它还没被允许接受扩展的请求：Ollama 用 OLLAMA_ORIGINS，LM Studio 开 CORS 开关。"
   },
   "byoErrForbidden": {
-    "message": "服务商拒绝了这次调用（403）。通常不是 Key 写错了，而是这个账号不被允许这样调用——余额不足、实名认证还没做、这个模型没开通，或者所在地区受限。去服务商后台看看账号状态。"
+    "message": "服务商拒绝了这次调用（403）。通常不是 Key 写错了，而是这个账号不被允许这样调用，余额不足、实名认证还没做、这个模型没开通，或者所在地区受限。去服务商后台看看账号状态。"
   },
   "byoErrListAuth": {
     "message": "这把 Key 没有读取清单的权限。去服务商后台给它加上，再拉一次。",
@@ -434,16 +434,16 @@
     "message": "服务商正在限流。等一会儿再按一次。"
   },
   "byoErrQuota": {
-    "message": "这个账号本期的余额或额度已经用完——去服务商后台充值或等下个周期。"
+    "message": "这个账号本期的余额或额度已经用完，去服务商后台充值或等下个周期。"
   },
   "byoErrBadRequest": {
     "message": "接口拒绝了请求：模型名或接口地址可能不对。"
   },
   "byoErrBadShape": {
-    "message": "模型没按要求逐行返回，自动拆小重试也失败了——换个模型试试。"
+    "message": "模型没按要求逐行返回，自动拆小重试也失败了，换个模型试试。"
   },
   "byoErrReasoning": {
-    "message": "这个模型只输出了思考过程、没给译文——换一个非推理(non-thinking)模型。"
+    "message": "这个模型只输出了思考过程、没给译文，换一个非推理(non-thinking)模型。"
   },
   "byoErrNetfail": {
     "message": "连不上这个接口(网络或区域限制)。"
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "「$MODEL$」已经不在这家的清单里了——从上面重新选一个。",
+    "message": "「$MODEL$」已经不在这家的清单里了，从上面重新选一个。",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,16 +492,16 @@
     }
   },
   "optModelsFailed": {
-    "message": "拉取失败——可以直接手填模型名。"
+    "message": "拉取失败，可以直接手填模型名。"
   },
   "optModelCustom": {
     "message": "自定义…"
   },
   "optNoModelsYet": {
-    "message": "还没有模型列表——用你的 Key 拉一份，或者直接手填。"
+    "message": "还没有模型列表，用你的 Key 拉一份，或者直接手填。"
   },
   "optNoModelsYetNoKey": {
-    "message": "还没有模型列表——拉一份，或者直接手填。"
+    "message": "还没有模型列表，拉一份，或者直接手填。"
   },
   "optModelEndpointId": {
     "message": "这一家要填的是它自己控制台里的接入点 ID，就是上面那个样子，不是公开的模型名。"
@@ -606,7 +606,7 @@
     "message": "开关字幕"
   },
   "cmdToggleTts": {
-    "message": "开关朗读"
+    "message": "开关语音字幕"
   },
   "cmdToggleTransLine": {
     "message": "开关译文行（只留原文）"
@@ -618,7 +618,7 @@
     "message": "设置快捷键"
   },
   "optShortcutsHint": {
-    "message": "快捷键由 Chrome 管，不在这个扩展里。默认一个都没绑；能绑的有三件：开关字幕、开关朗读、开关译文行。"
+    "message": "快捷键由 Chrome 管，不在这个扩展里。默认一个都没绑；能绑的有三件：开关字幕、开关语音字幕、开关译文行。"
   },
   "optShortcutsFallback": {
     "message": "这一页从这里打不开。把 chrome://extensions/shortcuts 粘到地址栏。"
@@ -630,10 +630,10 @@
     "message": "装好时按你浏览器的语言偏好猜了一个。不对就在这里换，之后也随时能在弹窗里改。"
   },
   "aboutBlurb": {
-    "message": "Subtwin 在 YouTube、Netflix 和 Crunchyroll 上同时显示原文和译文，并提供拼音、已掌握词汇表和朗读，边看边学。开源、免费、无广告。"
+    "message": "Subtwin 在 YouTube、Netflix 和 Crunchyroll 上同时显示原文和译文，并提供拼音、已掌握词汇表和语音字幕，边看边学。开源、免费、无广告。"
   },
   "aboutPrivacy": {
-    "message": "扩展没有我们的服务器，也不做任何统计。字幕文本只发往你选的服务：你选的翻译服务，以及在你开启时，朗读用的语音服务商和你为总结配置的那一家。用自带 Key 时，Key 只保存在这台电脑上。"
+    "message": "扩展没有我们的服务器，也不做任何统计。字幕文本只发往你选的服务：你选的翻译服务，以及在你开启时，语音字幕用的语音服务商和你为总结配置的那一家。用自带 Key 时，Key 只保存在这台电脑上。"
   },
   "aboutChangelog": {
     "message": "更新日志"
@@ -681,7 +681,7 @@
     "message": "未选模型"
   },
   "exportUsesYouTube": {
-    "message": "导出用的是 YouTube 自带的整轨翻译——免费，不消耗你的 API。"
+    "message": "导出用的是 YouTube 自带的整轨翻译，免费，不消耗你的 API。"
   },
   "exportUseByo": {
     "message": "用自带 Key 翻译（更贴合，消耗额度）"
@@ -690,7 +690,7 @@
     "message": "整片字幕会交给你的服务商、用你的 Key 翻译，消耗额度；点导出后会先给出预估。"
   },
   "exportConfirm": {
-    "message": "将用「$NAME$」翻译 $N$ 条字幕，约 $REQ$ 次请求，消耗你自己的额度。整片字幕会离开浏览器发给该服务商——播放时只发送你看过的片段。",
+    "message": "将用「$NAME$」翻译 $N$ 条字幕，约 $REQ$ 次请求，消耗你自己的额度。整片字幕会离开浏览器发给该服务商，播放时只发送你看过的片段。",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -765,7 +765,7 @@
     "message": "还没填接口地址，这个服务商暂时用不了。"
   },
   "optBaseHint": {
-    "message": "填 Base URL 或完整接口地址都行，例如 https://example.com/v1 或 https://example.com/v1/chat/completions。本机跑的模型服务器要填它自己的端口——Ollama 是 http://localhost:11434/v1，LM Studio 是 http://localhost:1234/v1。Key 可以留空；http 只有本机回环地址能用。"
+    "message": "填 Base URL 或完整接口地址都行，例如 https://example.com/v1 或 https://example.com/v1/chat/completions。本机跑的模型服务器要填它自己的端口，Ollama 是 http://localhost:11434/v1，LM Studio 是 http://localhost:1234/v1。Key 可以留空；http 只有本机回环地址能用。"
   },
   "startS1Alt": {
     "message": "播放器示意图：画面下方是一行原文和一行译文"
@@ -789,19 +789,19 @@
     "message": "播放器里还有个小菜单"
   },
   "startS4Body": {
-    "message": "字幕开关旁的小箭头展开菜单：字幕、朗读、选中复制、总结和设置，不用离开播放器。"
+    "message": "字幕开关旁的小箭头展开菜单：字幕、语音字幕、选中复制、总结和设置，不用离开播放器。"
   },
   "startS4Alt": {
     "message": "播放器示意图：右下角字幕开关旁有一个小箭头，点开是一个小菜单"
   },
   "menuHintBubble": {
-    "message": "朗读、总结、选中复制——都在这个小箭头菜单里"
+    "message": "语音字幕、总结、选中复制，都在这个小箭头菜单里"
   },
   "troubleTitle": {
     "message": "遇到问题"
   },
   "troubleStep1": {
-    "message": "先看弹窗里的开关是不是开着——关掉时整层字幕都不出现。"
+    "message": "先看弹窗里的开关是不是开着，关掉时整层字幕都不出现。"
   },
   "troubleStep2": {
     "message": "这个视频本身有没有字幕？点播放器右下角的 CC 看看，没有原文就加不出译文。"
@@ -810,7 +810,7 @@
     "message": "换一个热门视频试试。别的正常、只有这条不行，多半是这条片子的字幕轨。"
   },
   "troubleDiagHint": {
-    "message": "还是不行的话，把诊断信息贴进邮件或 issue——里面有版本、引擎状态和当前标签页在做什么，能少来回几轮。"
+    "message": "还是不行的话，把诊断信息贴进邮件或 issue，里面有版本、引擎状态和当前标签页在做什么，能少来回几轮。"
   },
   "langManage": {
     "message": "管理语言…"
@@ -819,7 +819,7 @@
     "message": "译文语言列表"
   },
   "optNavReadaloud": {
-    "message": "朗读"
+    "message": "语音字幕"
   },
   "ttsIntro": {
     "message": "把译文念出来。用浏览器自带的音色不需要任何 Key；下面的云服务商在这里配置和测试。"
@@ -834,7 +834,7 @@
     "message": "播放中…"
   },
   "ttsPreviewFail": {
-    "message": "播不出来——检查 Key，或先「保存并测通」"
+    "message": "播不出来，检查 Key，或先「保存并测通」"
   },
   "ttsFetchVoices": {
     "message": "用你的 Key 拉取这个语言的完整音色清单"
@@ -854,7 +854,7 @@
     "message": "换回常用音色（自动跟随语言）"
   },
   "ttsVoicesNone": {
-    "message": "这家在这个语言下没有额外音色——内置的那些照样能用。"
+    "message": "这家在这个语言下没有额外音色，内置的那些照样能用。"
   },
   "ttsVoicesSuggested": {
     "message": "拉到 $N$ 个音色，已作为上面输入框的候选。",
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "浏览器自带的音色，多数装在你这台电脑上，由它自己念。也有几个不是：Chrome 还提供联网音色——名字以「Google」开头的那几个——用它们时，浏览器会把这句话发给它的制造商。用云服务商时，要朗读的文本只发给你选择的那一家，Key 只存在本机。"
+    "message": "浏览器自带的音色，多数装在你这台电脑上，由它自己念。也有几个不是：Chrome 还提供联网音色，名字以「Google」开头的那几个，用它们时，浏览器会把这句话发给它的制造商。用云服务商时，要朗读的文本只发给你选择的那一家，Key 只存在本机。"
   },
   "ttsEnableLabel": {
     "message": "在视频里朗读字幕"
   },
   "ttsEnableHint": {
-    "message": "开着时，每句字幕出现就朗读它的译文；来不及翻译的句子会被跳过，之后也不会补读。朗读期间，原声会降到下面设定的档位。句子长到读不完时，画面会稍微放慢、借用后面的空隙——云端音色和浏览器自带的音色都这样；想让更多句子读完，开下面那个开关。"
+    "message": "开着时，每句字幕出现就朗读它的译文；来不及翻译的句子会被跳过，之后也不会补读。朗读期间，原声会降到下面设定的档位。句子长到读不完时，画面会稍微放慢、借用后面的空隙，云端音色和浏览器自带的音色都这样；想让更多句子读完，开下面那个开关。"
   },
   "langsIntro": {
     "message": "弹窗里可以选哪些译文语言。"
@@ -946,7 +946,7 @@
     "message": "中文圆体"
   },
   "ttsVolLabel": {
-    "message": "朗读音量"
+    "message": "语音字幕音量"
   },
   "ttsGroupPlayback": {
     "message": "播放"
@@ -961,10 +961,10 @@
     "message": "朗读中"
   },
   "ttsStatusOn": {
-    "message": "朗读已开"
+    "message": "语音字幕已开"
   },
   "ttsOpenSettings": {
-    "message": "朗读设置"
+    "message": "语音字幕设置"
   },
   "ttsStatusCounts": {
     "message": "本视频 $N$ 句 · 跳过 $M$ 句",
@@ -1007,7 +1007,7 @@
     "message": "这台电脑没有可用的朗读音色。"
   },
   "ttsNoVoiceForLang": {
-    "message": "这台电脑没有能读$NAME$的音色。下面列的是别的语言的音色——选中它，念出来就是那个语言的口音。",
+    "message": "这台电脑没有能读$NAME$的音色。下面列的是别的语言的音色，选中它，念出来就是那个语言的口音。",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,10 +1018,10 @@
     "message": "正在读取这台电脑的音色…"
   },
   "ttsErrRefused": {
-    "message": "服务商拒绝了这次请求——换一个音色试试。"
+    "message": "服务商拒绝了这次请求，换一个音色试试。"
   },
   "ttsErrNoAudio": {
-    "message": "没有取到声音——再试一次，或者换一个音色。"
+    "message": "没有取到声音，再试一次，或者换一个音色。"
   },
   "startPicChop1": {
     "message": "有两个大的"
@@ -1070,7 +1070,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "先把字幕打开再总结——总结是照着字幕轨做的。"
+    "message": "先把字幕打开再总结，总结是照着字幕轨做的。"
   },
   "sumNeedKey": {
     "message": "总结需要你自己的翻译服务（填过 Key 的任何一家，或本机跑的模型）。免费引擎只翻译，不总结。",
@@ -1163,7 +1163,7 @@
     "message": "这家没有这门语言的音色"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ 现在读不出声。在上面那一行换一家——浏览器自带的音色也在里面。",
+    "message": "$NAME$ 现在读不出声。在上面那一行换一家，浏览器自带的音色也在里面。",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1174,7 +1174,7 @@
     "message": "字幕轨没拿到，正在自动重试；急的话刷新页面立即重来。"
   },
   "pinyinModeLabel": {
-    "message": "中文字幕上的拼音"
+    "message": "词语上方标注读音"
   },
   "pinyinModeUnknown": {
     "message": "只给生词"
@@ -1186,7 +1186,7 @@
     "message": "关闭"
   },
   "pinyinKnownHint": {
-    "message": "鼠标停在中文字幕的词上，可以看到拼音和你的语言的释义。点一下标为「认识」，拼音就不再显示；再点一次取消。"
+    "message": "把鼠标停在你在学的语言的词上，就能看到它的读音和在你语言里的意思（中文是拼音，日语是罗马音，阿拉伯语、希伯来语、俄语、印地语等是拉丁字母）。点一下标为「认识」，读音就不再显示；再点一次取消。"
   },
   "pinyinKnownClear": {
     "message": "清空认识的词"
@@ -1500,6 +1500,141 @@
     "placeholders": {
       "langs": {
         "content": "$1"
+      }
+    }
+  },
+  "supportTitle": {
+    "message": "支持 Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "支持"
+  },
+  "supportBody": {
+    "message": "Subtwin 免费，并将一直免费，没有广告，也不需要账号。如果它帮你学习，可以小额捐助支持后续开发。"
+  },
+  "provGroupFree": {
+    "message": "免费与本机"
+  },
+  "provGroupGlobal": {
+    "message": "国际服务商"
+  },
+  "provGroupChina": {
+    "message": "中国市场"
+  },
+  "chipFree": {
+    "message": "免费"
+  },
+  "chipFreeTier": {
+    "message": "有免费额度"
+  },
+  "provLmStudio": {
+    "message": "LM Studio（本机）"
+  },
+  "hoverSpeakLabel": {
+    "message": "悬停时朗读词语"
+  },
+  "menuHoverSpeak": {
+    "message": "悬停朗读"
+  },
+  "hoverSpeakBrowser": {
+    "message": "浏览器语音（免费）"
+  },
+  "hoverSpeakVoice": {
+    "message": "语音字幕的声音"
+  },
+  "hoverSpeakOff": {
+    "message": "关闭"
+  },
+  "wordAiLabel": {
+    "message": "用我的 AI 模型生成词卡和读音"
+  },
+  "wordAiHint": {
+    "message": "关闭：由免费词典提供。开启：由你用来翻译的聊天模型（翻译服务）给出读音、释义和例句。每个新词会产生一次小请求。"
+  },
+  "optNavWords": {
+    "message": "词库"
+  },
+  "wtKnown": {
+    "message": "已认识"
+  },
+  "wtStudy": {
+    "message": "待学习"
+  },
+  "wtLangLabel": {
+    "message": "语言"
+  },
+  "wtAllLangs": {
+    "message": "所有语言"
+  },
+  "wtClear": {
+    "message": "清空此列表"
+  },
+  "wtMoveStudy": {
+    "message": "移到待学习"
+  },
+  "wtMoveKnown": {
+    "message": "标为认识"
+  },
+  "wordCardSay": {
+    "message": "朗读"
+  },
+  "wordCardStudy": {
+    "message": "待学习"
+  },
+  "wordCardKnownBtn": {
+    "message": "认识"
+  },
+  "wtIntro": {
+    "message": "边看边收集的词，分成两个列表，附读音和你语言里的释义。"
+  },
+  "wtAddPh": {
+    "message": "加词，用空格分开"
+  },
+  "wtAnkiHint": {
+    "message": "Anki：文件，导入，选这个 .txt 文件。正面是词，背面是读音和释义。"
+  },
+  "wtKnownHint": {
+    "message": "你在字幕里点过的词（或在词卡上标记的）。它们上方不再显示读音。"
+  },
+  "wtStudyHint": {
+    "message": "你在词卡上加星的词。标为认识之前，它们在字幕里带下划线。"
+  },
+  "wtEmptyKnown": {
+    "message": "还没有认识的词。点字幕里的词，或在上面添加。"
+  },
+  "wtEmptyStudy": {
+    "message": "还没有待学习的词。把指针停在字幕的词上，点词卡上的星。"
+  },
+  "wtClearStudyConfirm": {
+    "message": "清空待学习的所有词？"
+  },
+  "aboutPrivacyLink": {
+    "message": "隐私政策"
+  },
+  "pairsLabel": {
+    "message": "语言组合"
+  },
+  "pairSave": {
+    "message": "保存此组合"
+  },
+  "pairRemove": {
+    "message": "删除组合"
+  },
+  "pairAutoLabel": {
+    "message": "按视频语言自动选择组合"
+  },
+  "pairsHint": {
+    "message": "把每个在学的语言和你的语言保存成组合，比如说俄语的人学阿拉伯语和中文。在弹窗或播放器菜单里点一下就同时切换两者。勾选后，用已保存学习语言说话的视频会自动选择对应组合。"
+  },
+  "pairsEmpty": {
+    "message": "先在上面选择在学的语言，再保存组合。"
+  },
+  "pairSwitched": {
+    "message": "已切换到 $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
       }
     }
   }

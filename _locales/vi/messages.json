@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Học ngoại ngữ với phụ đề kép: bản gốc và bản dịch cùng lúc, có pinyin và đọc to."
+    "message": "Học ngoại ngữ với phụ đề kép: bản gốc và bản dịch cùng lúc, có pinyin và phụ đề giọng nói."
   },
   "headerSub": {
     "message": "Phụ đề kép để học ngoại ngữ"
@@ -89,10 +89,10 @@
     "message": "Khóa của bạn (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Tự động</b>: dùng bản dịch toàn phụ đề của YouTube khi video hỗ trợ, và chuyển sang câu thông minh khi không hỗ trợ.<br><b>Toàn phụ đề</b>: bản dịch của chính YouTube; khớp từng dòng. Dùng nhiều có thể khiến YouTube giới hạn tạm thời — tiện ích sẽ chờ rồi thử lại.<br><b>Câu thông minh</b>: ghép phụ đề rời rạc thành câu hoàn chỉnh, rồi dịch qua endpoint miễn phí của Google — lời văn hay hơn toàn phụ đề khi phụ đề gốc lộn xộn, nhưng dùng nhiều cũng có thể bị giới hạn; tiện ích sẽ chậm lại và thử lại.<br><b>Khóa của bạn</b>: gửi câu đã ghép tới nhà cung cấp bạn đã cấu hình."
+    "message": "<b>Tự động</b>: dùng bản dịch toàn phụ đề của YouTube khi video hỗ trợ, và chuyển sang câu thông minh khi không hỗ trợ.<br><b>Toàn phụ đề</b>: bản dịch của chính YouTube; khớp từng dòng. Dùng nhiều có thể khiến YouTube giới hạn tạm thời: tiện ích sẽ chờ rồi thử lại.<br><b>Câu thông minh</b>: ghép phụ đề rời rạc thành câu hoàn chỉnh, rồi dịch qua endpoint miễn phí của Google, lời văn hay hơn toàn phụ đề khi phụ đề gốc lộn xộn, nhưng dùng nhiều cũng có thể bị giới hạn; tiện ích sẽ chậm lại và thử lại.<br><b>Khóa của bạn</b>: gửi câu đã ghép tới nhà cung cấp bạn đã cấu hình."
   },
   "backendGtxHint": {
-    "message": "Dùng endpoint miễn phí của Google — dùng nhiều có thể bị giới hạn tạm thời; tiện ích tự điều tiết và thử lại."
+    "message": "Dùng endpoint miễn phí của Google: dùng nhiều có thể bị giới hạn tạm thời; tiện ích tự điều tiết và thử lại."
   },
   "backendStatusTlang": {
     "message": "Video này: dịch toàn phụ đề (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Video này: câu thông minh (Google)"
   },
   "backendStatusLimited": {
-    "message": "Đang bị endpoint dịch giới hạn tốc độ — tự chậm lại và thử lại. Các dòng đã dịch vẫn hoạt động."
+    "message": "Đang bị endpoint dịch giới hạn tốc độ: tự chậm lại và thử lại. Các dòng đã dịch vẫn hoạt động."
   },
   "backendStatusSame": {
-    "message": "Phụ đề video này đã đúng ngôn ngữ dịch — không cần dịch."
+    "message": "Phụ đề video này đã đúng ngôn ngữ dịch: không cần dịch."
   },
   "secLayout": {
     "message": "Bố cục"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Giữ cài đặt",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Đặt lại tất cả",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Tắt phụ đề song ngữ"
@@ -248,19 +248,19 @@
     "message": "Đã tải phụ đề"
   },
   "exportNoTrans": {
-    "message": "Không có bản dịch cho video này — thử công cụ Toàn phụ đề hoặc ngôn ngữ dịch khác."
+    "message": "Không có bản dịch cho video này: thử công cụ Toàn phụ đề hoặc ngôn ngữ dịch khác."
   },
   "exportLimited": {
-    "message": "YouTube đang giới hạn tốc độ dịch toàn bộ phụ đề — thử lại sau một phút. Khi chuyển Công cụ sang Khóa của bạn, thẻ xuất sẽ có ô chọn để vượt qua giới hạn này."
+    "message": "YouTube đang giới hạn tốc độ dịch toàn bộ phụ đề: thử lại sau một phút. Khi chuyển Công cụ sang Khóa của bạn, thẻ xuất sẽ có ô chọn để vượt qua giới hạn này."
   },
   "exportNoCues": {
-    "message": "Không có phụ đề để tải — phát vài giây để phụ đề tải xong, rồi thử lại."
+    "message": "Không có phụ đề để tải: phát vài giây để phụ đề tải xong, rồi thử lại."
   },
   "exportNotYoutube": {
     "message": "Mở trang video YouTube để xuất."
   },
   "exportFailed": {
-    "message": "Xuất thất bại — tải lại trang rồi thử lại."
+    "message": "Xuất thất bại: tải lại trang rồi thử lại."
   },
   "updateNotesLabel": {
     "message": "Mở ghi chú phát hành sau khi cập nhật"
@@ -294,7 +294,7 @@
     "message": "Nền tảng"
   },
   "byoSiteHint": {
-    "message": "Chọn trang bạn đã đăng ký — hai nền tảng này tách biệt và khóa của bên này không được bên kia chấp nhận."
+    "message": "Chọn trang bạn đã đăng ký: hai nền tảng này tách biệt và khóa của bên này không được bên kia chấp nhận."
   },
   "byoSiteGlobal": {
     "message": "Quốc tế"
@@ -355,7 +355,7 @@
     "message": "Cần trợ giúp thiết lập?"
   },
   "byoLocalHint": {
-    "message": "Khóa API được giữ trong trình duyệt này, trên máy này và không đồng bộ hóa với tài khoản của bạn. Khóa chỉ đi đến một nơi: nhà cung cấp bạn đã chọn, dưới dạng tiêu đề uỷ quyền trên mỗi yêu cầu — và văn bản phụ đề cũng vậy."
+    "message": "Khóa API được giữ trong trình duyệt này, trên máy này và không đồng bộ hóa với tài khoản của bạn. Khóa chỉ đi đến một nơi: nhà cung cấp bạn đã chọn, dưới dạng tiêu đề uỷ quyền trên mỗi yêu cầu, và văn bản phụ đề cũng vậy."
   },
   "byoErrNoProvider": {
     "message": "Hãy chọn nhà cung cấp trước."
@@ -364,50 +364,50 @@
     "message": "Nhập khóa API trước, rồi nhấn Lưu và kiểm tra."
   },
   "byoErrNoModel": {
-    "message": "Chọn mô hình trước — chọn một mục trong danh sách, hoặc nhấn “Liệt kê mô hình bằng khóa của tôi”."
+    "message": "Chọn mô hình trước: chọn một mục trong danh sách, hoặc nhấn “Liệt kê mô hình bằng khóa của tôi”."
   },
   "byoErrNoModelEmpty": {
     "message": "Nhà cung cấp này không có danh sách. Tải các mô hình có sẵn trước, hoặc tự nhập tên mô hình."
   },
   "byoErrNotApi": {
-    "message": "Địa chỉ đó trả về một trang web, không phải API — thường là tường đăng nhập hoặc mạng chặn yêu cầu. Kiểm tra địa chỉ, hoặc thử mạng khác."
+    "message": "Địa chỉ đó trả về một trang web, không phải API: thường là tường đăng nhập hoặc mạng chặn yêu cầu. Kiểm tra địa chỉ, hoặc thử mạng khác."
   },
   "byoErrBadBaseUrl": {
-    "message": "URL gốc của API phải là địa chỉ đầy đủ bắt đầu bằng https:// — http:// chỉ dùng được cho localhost và 127.0.0.1."
+    "message": "URL gốc của API phải là địa chỉ đầy đủ bắt đầu bằng https://; http:// chỉ dùng được cho localhost và 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Không có quyền truy cập máy chủ API đó thì tiện ích không thể kết nối. Nhấn “Lưu và kiểm tra” lần nữa và cho phép truy cập."
   },
   "byoErrAuth": {
-    "message": "Khóa bị từ chối (401) — kiểm tra đã sao chép đầy đủ và vẫn còn hiệu lực."
+    "message": "Khóa bị từ chối (401): kiểm tra đã sao chép đầy đủ và vẫn còn hiệu lực."
   },
   "byoErrForbiddenLocal": {
     "message": "Máy chủ trên máy này từ chối yêu cầu (403). Rất có thể chưa được cấu hình để cho phép tiện ích: OLLAMA_ORIGINS với Ollama, công tắc CORS trong LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Nhà cung cấp từ chối yêu cầu này (403). Thường khóa vẫn ổn, tài khoản không được phép thực hiện — số dư chưa thanh toán, xác minh danh tính còn chờ, mô hình chưa bật, hoặc khu vực. Kiểm tra tài khoản trong bảng điều khiển của nhà cung cấp."
+    "message": "Nhà cung cấp từ chối yêu cầu này (403). Thường khóa vẫn ổn, tài khoản không được phép thực hiện: số dư chưa thanh toán, xác minh danh tính còn chờ, mô hình chưa bật, hoặc khu vực. Kiểm tra tài khoản trong bảng điều khiển của nhà cung cấp."
   },
   "byoErrListAuth": {
     "message": "Khoá này không có quyền đọc danh sách. Hãy cấp quyền đó trong trang quản lý của nhà cung cấp rồi lấy lại.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Nhà cung cấp đang giới hạn tốc độ — đang chậm lại và tự động thử lại."
+    "message": "Nhà cung cấp đang giới hạn tốc độ: đang chậm lại và tự động thử lại."
   },
   "byoErrLimitedTest": {
     "message": "Nhà cung cấp đang giới hạn tốc độ. Đợi một chút rồi nhấn lại."
   },
   "byoErrQuota": {
-    "message": "Tài khoản này đã hết số dư hoặc hạn mức cho kỳ hiện tại — nạp thêm trong bảng điều khiển của nhà cung cấp để tiếp tục."
+    "message": "Tài khoản này đã hết số dư hoặc hạn mức cho kỳ hiện tại: nạp thêm trong bảng điều khiển của nhà cung cấp để tiếp tục."
   },
   "byoErrBadRequest": {
-    "message": "Endpoint từ chối yêu cầu — tên mô hình hoặc URL gốc có thể sai."
+    "message": "Endpoint từ chối yêu cầu: tên mô hình hoặc URL gốc có thể sai."
   },
   "byoErrBadShape": {
-    "message": "Mô hình không trả lời từng dòng như yêu cầu, và các lần thử lại nhỏ hơn cũng thất bại — hãy thử mô hình khác."
+    "message": "Mô hình không trả lời từng dòng như yêu cầu, và các lần thử lại nhỏ hơn cũng thất bại: hãy thử mô hình khác."
   },
   "byoErrReasoning": {
-    "message": "Mô hình đó chỉ trả về chuỗi suy nghĩ, không có bản dịch — hãy chọn mô hình không suy luận."
+    "message": "Mô hình đó chỉ trả về chuỗi suy nghĩ, không có bản dịch: hãy chọn mô hình không suy luận."
   },
   "byoErrNetfail": {
     "message": "Không thể kết nối endpoint đó (mạng hoặc hạn chế khu vực)."
@@ -416,7 +416,7 @@
     "message": "Không kết nối được tới địa chỉ này: hoặc máy chủ chưa chạy, hoặc nó chưa cho phép tiện ích truy cập (Ollama dùng OLLAMA_ORIGINS, LM Studio bật CORS)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Nhà cung cấp này không hỗ trợ ngôn ngữ bạn đã chọn — hãy đổi ngôn ngữ hoặc công cụ."
+    "message": "Nhà cung cấp này không hỗ trợ ngôn ngữ bạn đã chọn: hãy đổi ngôn ngữ hoặc công cụ."
   },
   "byoErrFailed": {
     "message": "Kết nối thất bại. Hãy thử lại sau giây lát."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” không còn trong danh sách của nhà cung cấp này — hãy chọn cái khác phía trên.",
+    "message": "“$MODEL$” không còn trong danh sách của nhà cung cấp này: hãy chọn cái khác phía trên.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Không liệt kê được mô hình — hãy nhập tên mô hình."
+    "message": "Không liệt kê được mô hình: hãy nhập tên mô hình."
   },
   "optModelCustom": {
     "message": "Tùy chỉnh…"
   },
   "optNoModelsYet": {
-    "message": "Chưa có danh sách mô hình — lấy bằng khóa của bạn, hoặc nhập tên."
+    "message": "Chưa có danh sách mô hình: lấy bằng khóa của bạn, hoặc nhập tên."
   },
   "optNoModelsYetNoKey": {
-    "message": "Chưa có danh sách mô hình — lấy danh sách, hoặc nhập tên."
+    "message": "Chưa có danh sách mô hình: lấy danh sách, hoặc nhập tên."
   },
   "optModelEndpointId": {
-    "message": "Nhà cung cấp này yêu cầu ID endpoint từ bảng điều khiển của riêng họ — giống định dạng hiển thị ở trên — chứ không phải tên mô hình công khai."
+    "message": "Nhà cung cấp này yêu cầu ID endpoint từ bảng điều khiển của riêng họ (giống định dạng hiển thị ở trên) chứ không phải tên mô hình công khai."
   },
   "optShowKey": {
     "message": "Hiện"
@@ -504,7 +504,7 @@
     "message": "Bốn điều. Bạn không cần thiết lập gì để dùng."
   },
   "startS1Title": {
-    "message": "Mở một video — thế thôi"
+    "message": "Mở một video: thế thôi"
   },
   "startS1Body": {
     "message": "Mọi video YouTube có phụ đề: hai dòng tự hiện ra."
@@ -534,10 +534,10 @@
     "message": "Phiên bản"
   },
   "aboutBlurb": {
-    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix và Crunchyroll, kèm pinyin, danh sách từ bạn đã biết và đọc to, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
+    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix và Crunchyroll, kèm pinyin, danh sách từ bạn đã biết và phụ đề giọng nói, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
   },
   "aboutPrivacy": {
-    "message": "Tiện ích không có máy chủ của chúng tôi và không thu thập thống kê. Văn bản phụ đề chỉ được gửi tới các dịch vụ bạn chọn: dịch vụ dịch bạn chọn và, nếu bật, nhà cung cấp giọng nói cho đọc to cùng nhà cung cấp bạn thiết lập cho tóm tắt. Khi dùng khóa của riêng bạn, khóa chỉ được lưu trên máy tính này."
+    "message": "Tiện ích không có máy chủ của chúng tôi và không thu thập thống kê. Văn bản phụ đề chỉ được gửi tới các dịch vụ bạn chọn: dịch vụ dịch bạn chọn và, nếu bật, nhà cung cấp giọng nói cho phụ đề giọng nói cùng nhà cung cấp bạn thiết lập cho tóm tắt. Khi dùng khóa của riêng bạn, khóa chỉ được lưu trên máy tính này."
   },
   "aboutChangelog": {
     "message": "Nhật ký thay đổi"
@@ -581,7 +581,7 @@
     "message": "Chưa chọn mô hình"
   },
   "exportUsesYouTube": {
-    "message": "Bản tải về dùng bản dịch toàn bộ của chính YouTube — miễn phí, không tốn khóa API của bạn."
+    "message": "Bản tải về dùng bản dịch toàn bộ của chính YouTube: miễn phí, không tốn khóa API của bạn."
   },
   "exportUseByo": {
     "message": "Dịch bằng khóa của tôi (sát nghĩa hơn, tốn hạn mức)"
@@ -590,7 +590,7 @@
     "message": "Toàn bộ phụ đề sẽ được nhà cung cấp dịch bằng khóa của bạn. Bạn sẽ thấy ước tính trước khi gửi bất cứ gì."
   },
   "exportConfirm": {
-    "message": "Dịch $N$ dòng phụ đề bằng $NAME$ — khoảng $REQ$ yêu cầu tính vào hạn mức của bạn. Toàn bộ phụ đề rời trình duyệt tới nhà cung cấp đó; khi phát, chỉ những phần bạn thực sự xem mới được gửi.",
+    "message": "Dịch $N$ dòng phụ đề bằng $NAME$: khoảng $REQ$ yêu cầu tính vào hạn mức của bạn. Toàn bộ phụ đề rời trình duyệt tới nhà cung cấp đó; khi phát, chỉ những phần bạn thực sự xem mới được gửi.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Đánh giá trên Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Chưa có khóa — chưa dùng được nhà cung cấp này cho đến khi bạn thêm khóa."
+    "message": "Chưa có khóa: chưa dùng được nhà cung cấp này cho đến khi bạn thêm khóa."
   },
   "optNeedBase": {
-    "message": "Chưa có địa chỉ endpoint — chưa dùng được nhà cung cấp này cho đến khi bạn nhập địa chỉ."
+    "message": "Chưa có địa chỉ endpoint: chưa dùng được nhà cung cấp này cho đến khi bạn nhập địa chỉ."
   },
   "optBaseHint": {
-    "message": "Điền base URL hay endpoint đầy đủ đều được, ví dụ https://example.com/v1 hoặc https://example.com/v1/chat/completions. Máy chủ mô hình trên máy này dùng cổng riêng của nó — http://localhost:11434/v1 cho Ollama, http://localhost:1234/v1 cho LM Studio. Khóa để trống cũng được; http chỉ dùng cho địa chỉ loopback."
+    "message": "Điền base URL hay endpoint đầy đủ đều được, ví dụ https://example.com/v1 hoặc https://example.com/v1/chat/completions. Máy chủ mô hình trên máy này dùng cổng riêng của nó: http://localhost:11434/v1 cho Ollama, http://localhost:1234/v1 cho LM Studio. Khóa để trống cũng được; http chỉ dùng cho địa chỉ loopback."
   },
   "startS1Alt": {
     "message": "Sơ đồ trình phát: một dòng gốc và một dòng dịch nằm gần đáy hình"
@@ -689,13 +689,13 @@
     "message": "Trong trình phát có một menu nhỏ"
   },
   "startS4Body": {
-    "message": "Mũi tên nhỏ cạnh nút phụ đề mở menu: phụ đề, đọc to, chọn văn bản, tóm tắt video và cài đặt — không cần rời khỏi trình phát."
+    "message": "Mũi tên nhỏ cạnh nút phụ đề mở menu: phụ đề, phụ đề giọng nói, chọn văn bản, tóm tắt video và cài đặt, không cần rời khỏi trình phát."
   },
   "startS4Alt": {
     "message": "Hình minh họa trình phát: mũi tên nhỏ cạnh nút phụ đề ở góc dưới bên phải mở ra một menu nhỏ"
   },
   "menuHintBubble": {
-    "message": "Đọc to, tóm tắt video, chọn văn bản — tất cả nằm sau mũi tên nhỏ này"
+    "message": "Phụ đề giọng nói, tóm tắt video, chọn văn bản: tất cả nằm sau mũi tên nhỏ này"
   },
   "langManage": {
     "message": "Quản lý ngôn ngữ…"
@@ -762,7 +762,7 @@
     "message": "Ngôn ngữ giao diện"
   },
   "uiLocaleAuto": {
-    "message": "Tự động — theo trình duyệt"
+    "message": "Tự động: theo trình duyệt"
   },
   "uiLocaleHint": {
     "message": "Ngôn ngữ menu và cài đặt của tiện ích này. Một số nhãn hiện trên video vẫn theo ngôn ngữ trình duyệt. Ngôn ngữ dịch của phụ đề chọn trong cửa sổ pop-up; mục “Danh sách ngôn ngữ dịch” chỉ quyết định pop-up liệt kê những ngôn ngữ nào."
@@ -795,7 +795,7 @@
     "message": "Bật hoặc tắt phụ đề"
   },
   "cmdToggleTts": {
-    "message": "Bật hoặc tắt đọc to"
+    "message": "Bật hoặc tắt phụ đề giọng nói"
   },
   "cmdToggleTransLine": {
     "message": "Hiện hoặc ẩn dòng dịch"
@@ -807,28 +807,28 @@
     "message": "Đặt phím tắt"
   },
   "optShortcutsHint": {
-    "message": "Chrome giữ các phím này, không phải tiện ích. Ban đầu chưa gán gì; có thể gán ba thao tác: bật/tắt phụ đề, bật/tắt đọc to, và hiện hoặc ẩn dòng dịch."
+    "message": "Chrome giữ các phím này, không phải tiện ích. Ban đầu chưa gán gì; có thể gán ba thao tác: bật/tắt phụ đề, bật/tắt phụ đề giọng nói, và hiện hoặc ẩn dòng dịch."
   },
   "optShortcutsFallback": {
-    "message": "Trang đó không mở được từ đây — dán chrome://extensions/shortcuts vào thanh địa chỉ."
+    "message": "Trang đó không mở được từ đây: dán chrome://extensions/shortcuts vào thanh địa chỉ."
   },
   "startTargetLabel": {
     "message": "Ngôn ngữ dịch"
   },
   "startTargetHint": {
-    "message": "Được đoán từ tùy chọn ngôn ngữ trình duyệt khi tiện ích được cài đặt. Đổi tại đây nếu đoán sai — bạn có thể đổi trong popup bất cứ lúc nào."
+    "message": "Được đoán từ tùy chọn ngôn ngữ trình duyệt khi tiện ích được cài đặt. Đổi tại đây nếu đoán sai: bạn có thể đổi trong popup bất cứ lúc nào."
   },
   "diagCopy": {
     "message": "Sao chép thông tin chẩn đoán"
   },
   "diagCopied": {
-    "message": "Đã sao chép — dán vào email hoặc issue"
+    "message": "Đã sao chép: dán vào email hoặc issue"
   },
   "diagCopyFail": {
-    "message": "Sao chép thất bại — hãy chụp màn hình thay thế"
+    "message": "Sao chép thất bại: hãy chụp màn hình thay thế"
   },
   "optNavReadaloud": {
-    "message": "Đọc to"
+    "message": "Phụ đề giọng nói"
   },
   "ttsIntro": {
     "message": "Đọc to dòng đã dịch. Giọng của trình duyệt không cần khóa; các nhà cung cấp đám mây được thiết lập và kiểm tra tại đây."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Hầu hết giọng nói sẵn có của trình duyệt được cài trên máy tính này và đọc câu ngay tại đây. Một số thì không: Chrome cũng cung cấp giọng trực tuyến — những giọng có tên bắt đầu bằng \"Google\" — và với những giọng đó trình duyệt gửi câu đến nhà sản xuất. Với nhà cung cấp đám mây, văn bản cần đọc chỉ được gửi đến nhà cung cấp bạn đã chọn, còn khóa vẫn ở trên máy này."
+    "message": "Hầu hết giọng nói sẵn có của trình duyệt được cài trên máy tính này và đọc câu ngay tại đây. Một số thì không: Chrome cũng cung cấp giọng trực tuyến (những giọng có tên bắt đầu bằng \"Google\") và với những giọng đó trình duyệt gửi câu đến nhà sản xuất. Với nhà cung cấp đám mây, văn bản cần đọc chỉ được gửi đến nhà cung cấp bạn đã chọn, còn khóa vẫn ở trên máy này."
   },
   "ttsEnableLabel": {
     "message": "Đọc to bản dịch trong video"
   },
   "ttsVolLabel": {
-    "message": "Âm lượng đọc to"
+    "message": "Âm lượng phụ đề giọng nói"
   },
   "ttsDuckLabel": {
     "message": "Âm gốc khi đang nói"
@@ -863,7 +863,7 @@
     "message": "Đang nói"
   },
   "ttsStatusOn": {
-    "message": "Đọc to đang bật"
+    "message": "Phụ đề giọng nói đang bật"
   },
   "ttsStatusCounts": {
     "message": "$N$ dòng video này · $M$ đã bỏ qua",
@@ -897,7 +897,7 @@
     "message": "không phát ra tiếng"
   },
   "ttsEnableHint": {
-    "message": "Khi bật, bản dịch mỗi phụ đề được đọc ngay khi xuất hiện; dòng chưa kịp dịch sẽ bị bỏ qua, không đọc bù sau. Trong lúc đọc, âm gốc hạ xuống mức đã đặt bên dưới. Dòng đọc dài sẽ làm chậm hình một chút và mượn khoảng trống phía sau — cả giọng đám mây lẫn giọng của trình duyệt; công tắc bên dưới tiếp tục làm chậm để nhiều dòng đọc xong hơn."
+    "message": "Khi bật, bản dịch mỗi phụ đề được đọc ngay khi xuất hiện; dòng chưa kịp dịch sẽ bị bỏ qua, không đọc bù sau. Trong lúc đọc, âm gốc hạ xuống mức đã đặt bên dưới. Dòng đọc dài sẽ làm chậm hình một chút và mượn khoảng trống phía sau: cả giọng đám mây lẫn giọng của trình duyệt; công tắc bên dưới tiếp tục làm chậm để nhiều dòng đọc xong hơn."
   },
   "ttsRegionLabel": {
     "message": "Khu vực dịch vụ"
@@ -927,7 +927,7 @@
     "message": "Kiểu dòng"
   },
   "ttsOpenSettings": {
-    "message": "Cài đặt đọc to"
+    "message": "Cài đặt phụ đề giọng nói"
   },
   "ttsGroupPlayback": {
     "message": "Phát"
@@ -942,7 +942,7 @@
     "message": "Có sự cố"
   },
   "troubleStep1": {
-    "message": "Hãy kiểm tra công tắc trên popup trước — khi tắt, toàn bộ lớp phụ đề sẽ không hiện."
+    "message": "Hãy kiểm tra công tắc trên popup trước: khi tắt, toàn bộ lớp phụ đề sẽ không hiện."
   },
   "troubleStep2": {
     "message": "Video này có phụ đề không? Thử nút CC trên trình phát: không có bản gốc thì không có gì để dịch."
@@ -951,7 +951,7 @@
     "message": "Thử một video phổ biến. Nếu mọi thứ khác đều ổn mà chỉ video này không, thường là do luồng phụ đề của video."
   },
   "troubleDiagHint": {
-    "message": "Vẫn chưa được? Dán thông tin chẩn đoán vào email hoặc issue — gồm phiên bản, trạng thái engine và tab hiện tại đang làm gì, giúp tiết kiệm vài vòng hỏi đáp."
+    "message": "Vẫn chưa được? Dán thông tin chẩn đoán vào email hoặc issue: gồm phiên bản, trạng thái engine và tab hiện tại đang làm gì, giúp tiết kiệm vài vòng hỏi đáp."
   },
   "ttsPreview": {
     "message": "Nghe thử"
@@ -960,7 +960,7 @@
     "message": "Đang phát…"
   },
   "ttsPreviewFail": {
-    "message": "Không phát được — kiểm tra khóa rồi thử Lưu và kiểm tra"
+    "message": "Không phát được: kiểm tra khóa rồi thử Lưu và kiểm tra"
   },
   "ttsFetchVoices": {
     "message": "Tải danh sách đầy đủ ngôn ngữ này bằng khóa của bạn"
@@ -980,10 +980,10 @@
     "message": "Quay lại giọng thường dùng (tự theo ngôn ngữ)"
   },
   "ttsVoicesNone": {
-    "message": "Nhà cung cấp này không có giọng bổ sung cho ngôn ngữ này — giọng có sẵn vẫn dùng được."
+    "message": "Nhà cung cấp này không có giọng bổ sung cho ngôn ngữ này: giọng có sẵn vẫn dùng được."
   },
   "ttsVoicesSuggested": {
-    "message": "Đã tải $N$ giọng nói — đây là gợi ý dưới trường phía trên.",
+    "message": "Đã tải $N$ giọng nói: đây là gợi ý dưới trường phía trên.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Giọng nói có sẵn trên trình duyệt (miễn phí)"
   },
   "ttsErrRefused": {
-    "message": "Nhà cung cấp từ chối yêu cầu này — hãy thử giọng khác."
+    "message": "Nhà cung cấp từ chối yêu cầu này: hãy thử giọng khác."
   },
   "ttsErrNoAudio": {
-    "message": "Không nhận được âm thanh — thử lại, hoặc chọn giọng khác."
+    "message": "Không nhận được âm thanh: thử lại, hoặc chọn giọng khác."
   },
   "popupVoiceMore": {
     "message": "Giọng khác…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Hãy bật phụ đề lên trước để tóm tắt — bản tóm tắt được lấy từ chính phụ đề."
+    "message": "Hãy bật phụ đề lên trước để tóm tắt: bản tóm tắt được lấy từ chính phụ đề."
   },
   "sumNeedKey": {
     "message": "Tóm tắt cần dịch vụ của riêng bạn: một nhà cung cấp có khóa của bạn, hoặc mô hình chạy trên máy này. Công cụ miễn phí chỉ dịch, không tóm tắt.",
@@ -1058,7 +1058,7 @@
     "message": "Tóm tắt lại"
   },
   "sumFail": {
-    "message": "Tóm tắt thất bại — thử lại sau.",
+    "message": "Tóm tắt thất bại: thử lại sau.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Endpoint dịch đang giới hạn tốc độ — sẽ tiếp tục sau khoảng $SECONDS$ s.",
+    "message": "Endpoint dịch đang giới hạn tốc độ: sẽ tiếp tục sau khoảng $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Điền Base URL hoặc địa chỉ endpoint đầy đủ đều được, ví dụ http://localhost:8880/v1 hoặc http://localhost:8880/v1/audio/speech (máy chủ đọc cục bộ như Kokoro hay openai-edge-tts). Khóa có thể để trống; http thường chỉ dùng được với địa chỉ loopback."
   },
   "optTtsNeedUrl": {
-    "message": "Chưa điền địa chỉ endpoint — phải thêm vào thì mới dùng được nhà cung cấp này."
+    "message": "Chưa điền địa chỉ endpoint: phải thêm vào thì mới dùng được nhà cung cấp này."
   },
   "ttsSkipRefused": {
     "message": "nhà cung cấp đã từ chối các yêu cầu đó"
@@ -1127,13 +1127,13 @@
     "message": "không thể kết nối với nhà cung cấp"
   },
   "statusTrackRetry": {
-    "message": "Chưa nhận được luồng phụ đề — đang tự động thử lại. Vội thì tải lại trang để thử ngay."
+    "message": "Chưa nhận được luồng phụ đề: đang tự động thử lại. Vội thì tải lại trang để thử ngay."
   },
   "ttsCompleteLabel": {
     "message": "Cố gắng đọc hết mỗi dòng (hình chậm lại khi dày chữ)"
   },
   "ttsCompleteHint": {
-    "message": "Ở tốc độ cao, dòng dài thường bị cắt đuôi sang dòng sau. Bật tùy chọn này thì hình chậm lại đúng mức dòng cần — không thấp hơn một phần tư tốc độ bạn chọn — rồi bắt kịp ở chỗ trống. Khi hình chậm sâu như vậy, âm thanh gốc của video giảm thấp hơn mức bạn chọn, xuống tới im lặng."
+    "message": "Ở tốc độ cao, dòng dài thường bị cắt đuôi sang dòng sau. Bật tùy chọn này thì hình chậm lại đúng mức dòng cần (không thấp hơn một phần tư tốc độ bạn chọn) rồi bắt kịp ở chỗ trống. Khi hình chậm sâu như vậy, âm thanh gốc của video giảm thấp hơn mức bạn chọn, xuống tới im lặng."
   },
   "ttsCompleteHintText": {
     "message": "Ở tốc độ này khá nhiều câu bị cắt ngang. Bật tùy chọn này thì hình sẽ chậm lại khi cần để đọc trọn được nhiều câu hơn."
@@ -1162,7 +1162,7 @@
     "message": "không có giọng cho ngôn ngữ này"
   },
   "ttsNoVoiceForLang": {
-    "message": "Máy tính này không có giọng đọc $NAME$. Danh sách bên dưới là giọng của các ngôn ngữ khác — chọn một giọng, dòng sẽ được đọc với giọng của ngôn ngữ đó.",
+    "message": "Máy tính này không có giọng đọc $NAME$. Danh sách bên dưới là giọng của các ngôn ngữ khác: chọn một giọng, dòng sẽ được đọc với giọng của ngôn ngữ đó.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ hiện không thể nói. Chọn nhà cung cấp khác ở hàng trên — danh sách có cả giọng của trình duyệt.",
+    "message": "$NAME$ hiện không thể nói. Chọn nhà cung cấp khác ở hàng trên: danh sách có cả giọng của trình duyệt.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Địa chỉ chứa khóa. Hãy lấy khóa ra khỏi địa chỉ rồi dán vào trường khóa API — địa chỉ được đồng bộ với tài khoản trình duyệt của bạn, trường khóa thì không."
+    "message": "Địa chỉ chứa khóa. Hãy lấy khóa ra khỏi địa chỉ rồi dán vào trường khóa API: địa chỉ được đồng bộ với tài khoản trình duyệt của bạn, trường khóa thì không."
   },
   "backendStatusNoTrack": {
     "message": "Không tìm thấy bản phụ đề cho video này nên không có gì để hiển thị.",
@@ -1322,5 +1322,146 @@
   "popupSummarize": {
     "message": "Tóm tắt video này",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Ủng hộ Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Ủng hộ"
+  },
+  "supportBody": {
+    "message": "Subtwin miễn phí và sẽ luôn miễn phí, không quảng cáo, không cần tài khoản. Nếu nó giúp bạn học, bạn có thể ủng hộ việc phát triển bằng một khoản nhỏ."
+  },
+  "provGroupFree": {
+    "message": "Miễn phí và cục bộ"
+  },
+  "provGroupGlobal": {
+    "message": "Nhà cung cấp quốc tế"
+  },
+  "provGroupChina": {
+    "message": "Thị trường Trung Quốc"
+  },
+  "chipFree": {
+    "message": "Miễn phí"
+  },
+  "chipFreeTier": {
+    "message": "Có hạn mức miễn phí"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (trên máy này)"
+  },
+  "pinyinModeLabel": {
+    "message": "Phát âm trên từ"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Đọc từ khi rê chuột"
+  },
+  "menuHoverSpeak": {
+    "message": "Đọc từ"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Giọng trình duyệt (miễn phí)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Giọng phụ đề đọc"
+  },
+  "hoverSpeakOff": {
+    "message": "Tắt"
+  },
+  "wordAiLabel": {
+    "message": "Dùng mô hình AI của tôi cho thẻ từ và cách đọc"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+  },
+  "optNavWords": {
+    "message": "Kho từ"
+  },
+  "wtKnown": {
+    "message": "Đã biết"
+  },
+  "wtStudy": {
+    "message": "Cần học"
+  },
+  "wtLangLabel": {
+    "message": "Ngôn ngữ"
+  },
+  "wtAllLangs": {
+    "message": "Tất cả ngôn ngữ"
+  },
+  "wtClear": {
+    "message": "Xóa danh sách"
+  },
+  "wtMoveStudy": {
+    "message": "Chuyển sang Cần học"
+  },
+  "wtMoveKnown": {
+    "message": "Đánh dấu đã biết"
+  },
+  "wordCardSay": {
+    "message": "Nghe"
+  },
+  "wordCardStudy": {
+    "message": "Cần học"
+  },
+  "wordCardKnownBtn": {
+    "message": "Đã biết"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above."
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "pairsLabel": {
+    "message": "Cặp ngôn ngữ"
+  },
+  "pairSave": {
+    "message": "Lưu cặp này"
+  },
+  "pairRemove": {
+    "message": "Xóa cặp"
+  },
+  "pairAutoLabel": {
+    "message": "Chọn cặp theo ngôn ngữ của video"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Đã chuyển sang $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

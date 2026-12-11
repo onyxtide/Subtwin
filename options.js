@@ -1,10 +1,10 @@
-// options.js — the BYO-key setup page (chrome.runtime.openOptionsPage()).
+// options.js: the BYO-key setup page (chrome.runtime.openOptionsPage()).
 //
 // Why this is a page and not part of the popup:
 //   1. a 360px popup cannot hold an icon list + model presets + doc links;
 //   2. chrome.permissions.request() from a popup can dismiss the popup when the
 //      permission dialog takes focus, and the callback then has nowhere to
-//      render — a normal tab has no such problem;
+//      render: a normal tab has no such problem;
 //   3. the key pages and pricing pages want real estate next to the fields.
 //
 // Contract with the rest of the extension:
@@ -22,11 +22,14 @@ const ICONS = self.YTDS_ICONS;
 // site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
 // repository, or are hidden where GitHub has nothing equivalent.
 const REPO_URL = "https://github.com/onyxtide/Subtwin";
+// Subtwin's own site and inbox (live since 2026-12-11).
+const SITE_URL = "https://subtwin.stream";
+const FEEDBACK_URL = "mailto:bugs@subtwin.stream";
 
 // Switched on for local model servers (issue #4): the manifest now declares
 // the two loopback hosts, so http://localhost / http://127.0.0.1 endpoints are
 // requestable; any other custom origin is unrequestable by design and runs
-// under CORS instead (the server must allow this extension — Ollama's
+// under CORS instead (the server must allow this extension: Ollama's
 // OLLAMA_ORIGINS, LM Studio's CORS toggle). Keep in step with popup.js.
 const ALLOW_CUSTOM_ENDPOINT = true;
 
@@ -60,14 +63,14 @@ function voiceLang() {
 }
 // Which provider's panel is on screen. Deliberately NOT state.byoProvider:
 // clicking a name in the list means "let me set this one up", and it used to
-// switch the whole extension over to it on the spot — even with no key saved,
+// switch the whole extension over to it on the spot: even with no key saved,
 // which quietly broke translation until the user noticed. Nothing is switched
 // until a key actually goes through (see persist), or the user picks a
 // configured provider from the popup.
 let editing = "";
 const storedKeys = Object.create(null);     // providerId -> true (never the value)
 // providerId -> true once a Save-and-test passed (mirror of storage.local
-// byoOk). For a keyless preset (Ollama) this is the only proof it is set up —
+// byoOk). For a keyless preset (Ollama) this is the only proof it is set up:
 // keys alone left a tested Ollama with no ✓ in the list, ever.
 const verifiedOk = Object.create(null);
 const fetchedModels = Object.create(null);  // providerId -> [model ids]
@@ -80,7 +83,7 @@ const fetchedModels = Object.create(null);  // providerId -> [model ids]
 //
 // storage.LOCAL, never sync: a custom endpoint can answer with a hundred model
 // names, sync caps an item at 8KB and the whole area at 100KB, and a list is
-// in any case a property of THIS machine's key and endpoint — the model the
+// in any case a property of THIS machine's key and endpoint: the model the
 // reader picked is what deserves to travel, and that already syncs.
 //
 // The cache key carries everything the list depends on: the provider, the
@@ -91,7 +94,7 @@ const fetchedModels = Object.create(null);  // providerId -> [model ids]
 //
 // No expiry. A model catalogue is not a price feed, and a list that vanished
 // on a timer would be the same complaint again. The fetch button is the only
-// thing that writes — which is also what stops us from spending someone's
+// thing that writes, which is also what stops us from spending someone's
 // quota on a page load.
 const CATALOG_STORE = "byoCatalogs";
 // Which platform each provider is set to. Mirrors modelsBy: read once at boot,
@@ -100,7 +103,7 @@ let siteBy = Object.create(null);
 let catalogs = Object.create(null);
 
 // The key, the normalisation and the "which stored list belongs to the key and
-// endpoint in force" decision all live in providers.js now — the popup reads
+// endpoint in force" decision all live in providers.js now: the popup reads
 // these same entries to fill its model menu, and a key spelled differently on
 // the two sides is a cache the reader can see on one page and not the other.
 const catalogKey = (kind, providerId, forBase, forKey) =>
@@ -108,7 +111,7 @@ const catalogKey = (kind, providerId, forBase, forKey) =>
 
 // Bring back what this provider's key and endpoint fetched last time. Asks
 // the worker which endpoint and key are in force (as a fingerprint), then
-// looks for a catalogue stored under exactly that combination — so a swapped
+// looks for a catalogue stored under exactly that combination, so a swapped
 // server or a swapped key restores nothing rather than something misleading.
 // Silent by design: a miss just means the fetch button is still there.
 async function catalogRestore(kind, providerId, apply) {
@@ -158,7 +161,7 @@ function applyI18n() {
     if (s) el.setAttribute("title", s);
   });
   const title = t("optTitle", "翻译服务设置");
-  if (title) document.title = title + " — " + t("extName", "Subtwin");
+  if (title) document.title = title + " · " + t("extName", "Subtwin");
 }
 
 // ---- provider helpers ------------------------------------------------------
@@ -237,6 +240,12 @@ function listMode() {
   };
 }
 
+const TIER_LABEL = {
+  free: ["provGroupFree", "Free and local"],
+  global: ["provGroupGlobal", "Global providers"],
+  china: ["provGroupChina", "China market"]
+};
+
 function renderList() {
   const ul = $("plist");
   ul.textContent = "";
@@ -244,7 +253,17 @@ function renderList() {
   const mode = listMode();
   const openNow = mode.open();
   const openId = openNow ? openNow.id : "";
+  let lastTier = "";
   for (const p of mode.items) {
+    // Group headings: free and local first, then global, then China market.
+    if (p.tier && p.tier !== lastTier) {
+      lastTier = p.tier;
+      const h = document.createElement("li");
+      h.className = "pgroup";
+      h.setAttribute("role", "presentation");
+      h.textContent = t(TIER_LABEL[p.tier][0], TIER_LABEL[p.tier][1]);
+      ul.appendChild(h);
+    }
     const li = document.createElement("li");
     // The <ul> is the tablist; a tablist owns tabs. Leaving the wrappers as
     // listitems puts a role that is not "tab" between the two, so the tabs
@@ -270,7 +289,18 @@ function renderList() {
     name.textContent = mode.label(p);
     btn.appendChild(name);
 
-    // Which one the extension is actually translating with — the thing the
+    // What it costs to start: nothing (local, your own server, the browser's
+    // voices) or a free tier on a cloud key.
+    const cost = p.tier === "free" || p.keyless ? ["chipFree", "Free"]
+      : p.freeTier ? ["chipFreeTier", "Free tier"] : null;
+    if (cost && !(p.id === mode.inUse() && mode.usable(p))) {
+      const chip = document.createElement("span");
+      chip.className = "pitem-chip";
+      chip.textContent = t(cost[0], cost[1]);
+      btn.appendChild(chip);
+    }
+
+    // Which one the extension is actually translating with: the thing the
     // highlight used to imply and no longer does.
     if (p.id === mode.inUse() && mode.usable(p)) {
       const inUse = document.createElement("span");
@@ -294,7 +324,7 @@ function renderList() {
     ul.appendChild(li);
   }
   // renderList() rebuilds the whole list on every switch, so the panel's name
-  // is not something to write once at load — it has to be re-pointed here.
+  // is not something to write once at load: it has to be re-pointed here.
   // Drop it rather than let it go stale if nothing is open: an unnamed panel
   // is merely unhelpful, one named after a tab that is gone is a lie.
   const panel = $("detail");
@@ -364,8 +394,8 @@ function renderModelField(p) {
     showModelMsg(p.modelIsEndpointId
       ? t("optModelEndpointId", "这一家要填的是它自己控制台里的接入点 ID，就是上面那个样子，不是公开的模型名。")
       : p.noKey
-        ? t("optNoModelsYetNoKey", "还没有模型列表——拉一份，或者直接手填。")
-        : t("optNoModelsYet", "还没有模型列表——用你的 Key 拉一份，或者直接手填。"), null);
+        ? t("optNoModelsYetNoKey", "还没有模型列表，拉一份，或者直接手填。")
+        : t("optNoModelsYet", "还没有模型列表，用你的 Key 拉一份，或者直接手填。"), null);
   }
 }
 
@@ -380,7 +410,7 @@ function showModelMsg(text, kind) {
 }
 
 // The first-run nag names the thing actually missing: a key for the named
-// providers, the endpoint address for the custom one — custom has no key to
+// providers, the endpoint address for the custom one: custom has no key to
 // miss (Ollama / LM Studio ignore auth; resolveByo sends none), so nagging it
 // about a key is false in both directions.
 function paintNeedBanner(p, hasKey) {
@@ -419,7 +449,7 @@ function paintShowKey(inputId, wrapId) {
 // "When you are done here, switch the popup's engine over" is a to-do. Once the
 // popup IS on the own-key engine it has been done, and a permanent line under
 // the primary button is telling the reader to do something they already did.
-// Read only — writing `engine` from this page was ruled out (HCI audit §五).
+// Read only: writing `engine` from this page was ruled out (HCI audit §五).
 function paintAfterSetupNote(engine) {
   const el = $("optAfterSetup");
   if (el) el.hidden = engine === "byo";
@@ -477,7 +507,7 @@ const replacing = Object.create(null);
 // Both panes hold a key the same way, so they paint it with one function.
 // Before this, a saved key showed as an EMPTY password box whose placeholder
 // read "saved ····1234", and a link called "Clear" beside it. Two readers in a
-// row misread that — one of them the person who wrote it — because "clear"
+// row misread that (one of them the person who wrote it) because "clear"
 // means "empty this box" and the box was already empty, while the action was
 // "delete the key". A placeholder is also not in the accessibility tree: with
 // a screen reader, a saved key and no key sounded identical.
@@ -497,7 +527,7 @@ function paintHeldKey(o) {
     if (o.onKey) o.onKey(!!key);
     if (!key || replacing[o.id]) return;
     // Every DeepL Free key ends in ":fx", so masking to those four characters
-    // would tell the user nothing — mask the last four before the suffix.
+    // would tell the user nothing: mask the last four before the suffix.
     const last4 = key.replace(/:fx$/, "").slice(-4);
     $(o.heldText).textContent = tsub("byoKeySaved", [last4], "已保存 ····" + last4);
     held.hidden = false;
@@ -512,7 +542,7 @@ function paintHeldKey(o) {
 }
 
 function paintKeyField(p) {
-  // Ollama authenticates nothing — the worker sends no Authorization header for
+  // Ollama authenticates nothing: the worker sends no Authorization header for
   // it at all. An API-key box on that panel asks the reader for something that
   // does not exist, and anything typed into it would be stored and sent to
   // their own machine for no reason. The read-aloud pane has hidden this row
@@ -594,7 +624,7 @@ function renderDetail() {
   // The guide's sections are named after the provider, except the custom one:
   // there is no #custom section and never was, so choosing it and pressing
   // "see the guide" landed at the top of the page. What that reader wants is
-  // the local-model walkthrough — which is what a custom endpoint is for in
+  // the local-model walkthrough, which is what a custom endpoint is for in
   // nine cases out of ten, and which is where the CORS line everybody trips
   // over is written down.
   // No Subtwin guide yet; the upstream guide belongs to another product.
@@ -611,7 +641,7 @@ function renderDetail() {
 
 // `detail` is the provider's own sentence, already redacted and capped in the
 // worker. It goes on its own line under ours, in the muted colour, because it
-// is evidence rather than instruction — and because it arrives in whatever
+// is evidence rather than instruction, and because it arrives in whatever
 // language the provider answers in, which is not necessarily the reader's.
 function showMsg(text, kind, detail) {
   const el = $("msg");
@@ -646,7 +676,7 @@ function errText(code, provider) {
 }
 
 // The same 401 means two different things depending on when it arrives.
-// Saving a key: it is probably mistyped or not active yet — what byoErrAuth
+// Saving a key: it is probably mistyped or not active yet, what byoErrAuth
 // says. Fetching a LIST after the key already synthesised a sample: the key
 // works, so the refusal is about what this key is allowed to read. ElevenLabs
 // keys are per-endpoint (a key can hold "Text to Speech: Access" and "Voices:
@@ -705,7 +735,7 @@ function persistForProvider(pl) {
   modelsBy[pl.provider.id] = pl.model;
   // Resolve only when the write has COMMITTED (the set callback), not when it
   // was fired. The probe that follows this promise reads storage in the
-  // worker; a fire-and-forget set let that read land on yesterday's model —
+  // worker; a fire-and-forget set let that read land on yesterday's model:
   // the first Save-and-test after a switch failed, the second passed
   // (reported 2026-09-01 with an Ollama 404).
   return new Promise((resolve) =>
@@ -716,7 +746,7 @@ function persistForProvider(pl) {
 // …and the decision itself. Kept separate because it used to be inseparable:
 // "fetch this provider's models" ran the whole of this, so opening a provider
 // you were curious about and asking what it offers switched the extension over
-// to it — a different account's quota, and a host permission prompt, for a
+// to it: a different account's quota, and a host permission prompt, for a
 // question. The invariant at the top of this file said nothing switches until a
 // key goes through; this is what made that true again.
 function persist(pl) {
@@ -724,7 +754,7 @@ function persist(pl) {
   state.byoModel = pl.model;
   state.byoBaseUrl = pl.baseUrl;
   modelsBy[pl.provider.id] = pl.model;
-  // One set() so content.js re-cues once instead of three times — and awaited
+  // One set() so content.js re-cues once instead of three times, and awaited
   // to its callback, so the caller's .then() means "on disk", not "requested"
   // (same commit-before-probe bargain as persistForProvider above).
   return new Promise((resolve) =>
@@ -780,19 +810,19 @@ function sendToBackground(msg) {
 //
 // The button goes to its busy label BEFORE the permission request, so a click
 // always changes something on screen. Without that, a permission prompt the user
-// dismisses (its callback never fires) looks exactly like a dead button — which
+// dismisses (its callback never fires) looks exactly like a dead button, which
 // is what happened on the real machine.
 // `adopt` says whether finishing this makes the provider the one in use. Saving
 // and testing a key does; asking a provider what models it has does not.
 // Takes the busy label already resolved, not a key and a fallback as two loose
-// arguments. That shape was only ever legal to the leak scanner by accident —
+// arguments. That shape was only ever legal to the leak scanner by accident:
 // it inherits legality from a t() still open in its lookback window, so adding
 // an unrelated function nearby turned two long-standing strings into findings.
 // A string that has to be near something else to be correct is not correct.
 // What the extension is translating with at the moment Save-and-test is
 // pressed. The configuration has to be written before the worker can probe it,
 // so a refusal used to leave the reader pointed at the provider that just
-// refused them — subtitles stop on the video they were watching, and nothing
+// refused them: subtitles stop on the video they were watching, and nothing
 // on screen connects the two. The read-aloud pane has put the engine back
 // since it shipped; this is the same bargain on this side. The key stays
 // saved either way: someone who switches back should not have to paste it.
@@ -816,12 +846,12 @@ function restoreByoAfterFailedTest(pl) {
 function withSetup(btn, busyLabel, onError, run, adopt) {
   const pl = plan();
   if (pl.error) { onError(pl.error); return; }
-  // A custom endpoint is allowed to have no key at all — Ollama and LM Studio
+  // A custom endpoint is allowed to have no key at all: Ollama and LM Studio
   // ignore auth; the worker sends no Authorization header for an empty key.
   if (!pl.typedKey && !storedKeys[pl.provider.id] &&
       !pl.provider.custom && !pl.provider.noKey) { onError("noKey"); return; }
   // A model name is required by every llm provider, and nine of the twelve ship
-  // no default — so "no model yet" is the state most people land in. It used to
+  // no default, so "no model yet" is the state most people land in. It used to
   // be caught in the worker, one round trip later, AFTER persist() had already
   // written byoProvider and stored the key: a test that could not pass left the
   // extension switched to a provider that cannot translate, wearing the "in
@@ -862,7 +892,7 @@ function withSetup(btn, busyLabel, onError, run, adopt) {
   };
 
   // A custom origin outside the manifest's declared list (a tunnel domain)
-  // cannot be granted, ever — Chrome refuses the request, sometimes by
+  // cannot be granted, ever: Chrome refuses the request, sometimes by
   // throwing before the callback exists. That must not dead-end the flow: the
   // worker will still try the fetch under CORS (the server's own consent).
   // Loopback origins ARE declared, so a named provider's refusal still counts.
@@ -918,7 +948,7 @@ async function runFetchModels(pl) {
     } else {
       showModelMsg(resp && resp.code
         ? listErrText(resp.code, pl.provider)
-        : t("optModelsFailed", "拉取失败——可以直接手填模型名。"), "err");
+        : t("optModelsFailed", "拉取失败，可以直接手填模型名。"), "err");
     }
   } finally {
     paintKeyField(pl.provider);
@@ -927,14 +957,14 @@ async function runFetchModels(pl) {
 
 // The model names we ship go stale on their own: some are aliases that always
 // point at the current model (deepseek-chat, gemini-flash-latest, qwen-flash)
-// and cannot rot, but the rest carry a version in the name — qwen3.7-flash,
-// deepseek-v4-flash, eleven_multilingual_v2 — and one day the provider retires
+// and cannot rot, but the rest carry a version in the name: qwen3.7-flash,
+// deepseek-v4-flash, eleven_multilingual_v2, and one day the provider retires
 // them. Nothing here would ever notice.
 //
 // So after a test that PASSED, ask the provider what it actually offers. The
 // key has just proved it works, which is the whole point of doing it here
 // rather than when the key is saved: a refusal now cannot be mistaken for
-// "the key is bad". And it is enrichment, never a gate — a key that is not
+// "the key is bad". And it is enrichment, never a gate: a key that is not
 // allowed to read the list (byoErrListAuth exists for exactly that) still has
 // a working default, so this failing must cost nothing and say nothing.
 //
@@ -955,7 +985,7 @@ function freshenModels(p) {
       // provider's list any more. That is the shape a retired model takes.
       if (chosen && resp.models.indexOf(chosen) === -1) {
         showModelMsg(tsub("optModelRetired", [chosen],
-          "「" + chosen + "」已经不在这家的清单里了——从上面重新选一个。"), "warn");
+          "「" + chosen + "」已经不在这家的清单里了，从上面重新选一个。"), "warn");
       }
     })
     .catch(() => { /* enrichment only */ });
@@ -963,8 +993,8 @@ function freshenModels(p) {
 
 // ---- target languages ------------------------------------------------------
 // Two lists: the ones the popup offers, and everything else. The popup keeps a
-// native <select>, which cannot hold a remove button inside an <option> — the
-// same limitation that put provider setup on this page — so the arranging
+// native <select>, which cannot hold a remove button inside an <option>: the
+// same limitation that put provider setup on this page, so the arranging
 // happens here and the popup just renders the result.
 const LANGS = self.YTDS_LANGS;
 let langKept = null;              // array of codes; null until storage is read
@@ -979,11 +1009,11 @@ function showLangMsg(text, kind) {
 }
 
 // Intl.DisplayNames has been in Chrome since 81 and the manifest floor is 111,
-// but a Chromium fork could still lack it — fall back to the English name
+// but a Chromium fork could still lack it: fall back to the English name
 // rather than dropping the label.
 // Built on first use, not at load: the interface-language override is only
 // known once YTDS_I18N.init() has run, and this used to ask the browser at
-// load time — so a German reader on an English Chrome got "Deutsch  German"
+// load time, so a German reader on an English Chrome got "Deutsch  German"
 // down the whole list, the one column on the page that ignored their choice.
 let displayNames;      // undefined = not tried; null = unavailable
 function getDisplayNames() {
@@ -1018,7 +1048,7 @@ function langRow(info, kept) {
   // Second label in the READER's language, not always English: "Nederlands
   // Dutch" is no help to someone running the Chinese UI. The browser already
   // knows every one of these names in every locale, so nothing is maintained
-  // here — the table's English name is only the fallback.
+  // here: the table's English name is only the fallback.
   const second = localName(info);
   if (second && second !== info.native) {
     const el = document.createElement("span");
@@ -1111,6 +1141,7 @@ const SECTIONS = {
   start: { el: "secStart", title: "optNavStart", intro: "startIntro" },
   setup: { el: "detail", title: "optTitle", intro: "optIntro" },
   langs: { el: "secLangs", title: "optNavLangs", intro: "langsIntro" },
+  words: { el: "secWords", title: "optNavWords", intro: "wtIntro" },
   fonts: { el: "secFonts", title: "optNavFonts", intro: "fontsIntro" },
   readaloud: { el: "secReadaloud", title: "optNavReadaloud", intro: "ttsIntro" },
   about: { el: "secAbout", title: "optNavAbout", intro: "aboutIntro" }
@@ -1122,13 +1153,13 @@ function showSection(name) {
     const el = $(def.el);
     if (el) el.hidden = key !== sec;
   }
-  // The list serves both panes that choose a provider — it is their
+  // The list serves both panes that choose a provider: it is their
   // navigation, not the page's, so the other three panes still hide it.
   listSec = sec;
   $("plistWrap").hidden = sec !== "setup" && sec !== "readaloud";
   if (!$("plistWrap").hidden) renderList();
   if (sec === "readaloud") ttsKeysRefresh();
-  // The font list is read (and probed) only once someone opens this pane —
+  // The font list is read (and probed) only once someone opens this pane:
   // the probe measures every installed font, which is not free.
   if (sec === "fonts") wantFonts();
   document.querySelectorAll(".onav-item").forEach((b) => {
@@ -1143,7 +1174,7 @@ function showSection(name) {
   // "Translation service setup" whichever pane you were on. The heading and
   // the title come from the same key, so they cannot disagree.
   const heading = $("pageTitle").textContent;
-  if (heading) document.title = heading + " — " + t("extName", "Subtwin");
+  if (heading) document.title = heading + " · " + t("extName", "Subtwin");
   // The footer's privacy/trademark lines show per pane (options.css keys off
   // this attribute); the feedback link stays on every pane.
   const oft = $("oft");
@@ -1157,14 +1188,14 @@ function showSection(name) {
 // ---- subtitle fonts ---------------------------------------------------------
 // Same shape as the language list: what the popup shows (kept) and the rest,
 // with + and ×. The names come from this computer (chrome.fontSettings through
-// fonts.js) and the kept list lives in storage.local — per machine, because
+// fonts.js) and the kept list lives in storage.local: per machine, because
 // two computers share almost no fonts (the reference Mac and Windows had 22
 // in common), so a synced list would be mostly grey on the other one.
 // A row shows its name in its own font, and pressing the name previews it on
 // the strip above at real subtitle size. The probe (fonts.js) says which of
 // the fonts can draw the translation language; that drives the count line,
 // the "only fonts that can draw…" switch, and the order of the rest (able
-// first). Nothing here decides for a line — the popup does that per line.
+// first). Nothing here decides for a line: the popup does that per line.
 let fontsInstalled = null;   // [{id, name}] or null while unread / unavailable
 let fontImports = [];        // [{id, name, size, kind}] the reader imported (fonts.js)
 let fontKept = null;         // ids; null = this computer's defaults
@@ -1183,7 +1214,7 @@ function fontLangName(code) {
   const info = LANGS && LANGS.get(code);
   return info ? info.native : String(code || "");
 }
-// The pane looks at ONE language at a time — the dropdown under the mirror.
+// The pane looks at ONE language at a time: the dropdown under the mirror.
 // It starts on the language of the videos the reader watches (the most
 // recent original language; English when none is known), and the mirror's
 // white line, the switch and the count all follow it. One control, one
@@ -1195,7 +1226,7 @@ function recentLang() {
 function checkLang() { return fontCheckLang || recentLang() || "en"; }
 function whiteLang() { return checkLang(); }
 
-// Installed fonts, then the imported ones (tagged), in one list — the
+// Installed fonts, then the imported ones (tagged), in one list: the
 // pickers do not care where a font came from, only that it is here.
 // The installed list may be unavailable (the browser refused fontSettings):
 // the pane then says so and still lists the reader's imports, which need
@@ -1217,7 +1248,7 @@ function keptFontIds() {
     try { ui = self.YTDS_I18N.effectiveLang().replace("_", "-"); } catch (_e) { /* ignore */ }
     ids = fontsInstalled ? F.defaults(fontsInstalled, [fontTargetLang(), ui, "en"]) : [];
   }
-  // An imported font is in the popup's list for as long as it exists —
+  // An imported font is in the popup's list for as long as it exists:
   // whoever imported it meant to use it; taking it out is deleting it.
   for (const f of fontImports) if (ids.indexOf(f.id) < 0) ids.push(f.id);
   return ids;
@@ -1239,7 +1270,7 @@ function showFontMsg(text, kind) {
 // Which fonts can draw `lang`. NOT run on entry: browsing, searching and
 // + / × need no measurement, and the full list costs about a second on a
 // Mac and five on Windows. It runs when the reader asks a question that
-// needs it — ticks "only fonts that can draw…" or picks a language — in
+// needs it (ticks "only fonts that can draw…" or picks a language) in
 // slices that hand the frame back, with the count line showing progress.
 // Cached in storage.local under the list's signature, so the second time is
 // free; a run the rulers could not serve (null) is not cached.
@@ -1260,7 +1291,7 @@ async function probeFontsNow(lang, only) {
   // A font's verdict for a language does not depend on what else is
   // installed, so verdicts are kept per id: a list that changed (an import
   // added or removed, a font installed) costs measuring the new ids only,
-  // and the rows already judged keep their state meanwhile — no flash of
+  // and the rows already judged keep their state meanwhile: no flash of
   // the whole list while one font is measured.
   const known = fontCov[lang] || Object.create(null);
   if (!fontCov[lang]) {
@@ -1334,7 +1365,7 @@ function sizeText(bytes) {
 }
 
 // A row: the name in its own font (the list previews itself; the id is the
-// CSS name, the label the display name — they differ on a Chinese Windows,
+// CSS name, the label the display name: they differ on a Chinese Windows,
 // and only the label is shown) and one control: + to keep, × to stop
 // keeping, or, for a font the reader imported, delete (the copy goes with
 // it). One shape for every row, as in the language list above.
@@ -1415,7 +1446,7 @@ function renderFonts() {
   const fonts = allFonts();
   // The switch is the question that needs the measurement. Until every
   // font has its verdict, the ones without one stay listed.
-  // (a run that came back empty — no rulers — schedules its own retries,
+  // (a run that came back empty (no rulers) schedules its own retries,
   // a few; this only asks the first time, or again after a press)
   if (only && fonts.some((f) => !cov || !(f.id in cov)) && fontProbing !== lang && !(fontProbeTries[lang] > 0)) {
     probeFontsFor(lang).then(renderFonts);
@@ -1433,7 +1464,7 @@ function renderFonts() {
     if (f && fontMatches(f, q)) keptEl.appendChild(fontRow(f, true));
   }
   // Emptied to nothing is allowed (the popup still has System default);
-  // say so, as the language list says "all added" on its side — unless it
+  // say so, as the language list says "all added" on its side, unless it
   // is the search that left nothing.
   if (!keptEl.childElementCount) {
     const li = document.createElement("li");
@@ -1453,7 +1484,7 @@ function renderFonts() {
     const li = document.createElement("li");
     li.className = "olang-empty";
     // The switch is a filter like the search box: nothing left is "no
-    // match", not "all added" — and nothing yet, while measuring.
+    // match", not "all added", and nothing yet, while measuring.
     li.textContent = measuring ? t("fontsCounting", "检查中…")
       : (q || only) ? t("fontsNoMatch", "没有匹配的字体。") : t("fontsAllAdded", "全部字体都已加入。");
     moreEl.appendChild(li);
@@ -1516,7 +1547,7 @@ function paintFontOnlyLabel() { /* the switch's label is static now */ }
 
 // The language dropdown: the translation language first, then the original
 // languages of recently watched videos, then everything else. Names come
-// from the language table — the same ones the popup shows.
+// from the language table: the same ones the popup shows.
 function paintFontLangSel() {
   const sel = $("fontLang");
   if (!sel || !LANGS) return;
@@ -1553,7 +1584,7 @@ function onFontLangChange() {
   if (fontPreviewId) probeFontsFor(checkLang(), [fontPreviewId]).then(paintFontNotes);
 }
 
-// Pressing a name tries it in the mirror — on the lines whose language is
+// Pressing a name tries it in the mirror: on the lines whose language is
 // the one being looked at, and only those. The white line is always that
 // language, so it always changes; the yellow line is the translation
 // language, so it changes only when that is the language picked. A
@@ -1717,7 +1748,7 @@ function removeFont(id) {
   const removedName = F0 ? F0.label(F0.valueOf(id), allFonts(), t) : id;
   // The list may be empty: "System default" is always there, so the popup's
   // dropdown never runs dry. A font in use stays in force and the popup keeps
-  // naming it — removing it here only stops offering it.
+  // naming it: removing it here only stops offering it.
   fontKept = keptFontIds().filter((c) => c !== id);
   persistFonts();
   fontFlashId = id;
@@ -1725,8 +1756,8 @@ function removeFont(id) {
   showFontMsg(tsub("fontsRemoved", [removedName], "已移出「" + removedName + "」"), "ok");
 }
 
-// Another window wrote the per-machine font state — the subtitle layer
-// noting a video's language, or this page open in a second tab — and this
+// Another window wrote the per-machine font state: the subtitle layer
+// noting a video's language, or this page open in a second tab, and this
 // page follows it. Its own writes come back here too and are no-ops.
 async function fontsLocalChanged(c) {
   const F = self.YTDS_FONTS;
@@ -1791,8 +1822,8 @@ async function buildDiagnostics() {
   return self.YTDS_DIAG.build(state);
 }
 
-// Collecting takes up to the tab-query deadline, and the answer — success or
-// failure — is a label swap. Three things were missing around that:
+// Collecting takes up to the tab-query deadline, and the answer: success or
+// failure: is a label swap. Three things were missing around that:
 // the button stayed live while collecting, so a second press started a second
 // collection and the two restore timers then fought over the label; the
 // restore text was read off the button rather than from its key; and the
@@ -1819,12 +1850,12 @@ async function onDiagCopy() {
     await navigator.clipboard.writeText(text);
     if (btn) {
       btn.classList.add("ok");
-      btn.textContent = t("diagCopied", "已复制 — 直接粘贴进邮件或 issue");
+      btn.textContent = t("diagCopied", "已复制，直接粘贴进邮件或 issue");
       restoreIn(2200);
     }
   } catch (_e) {
     if (btn) {
-      btn.textContent = t("diagCopyFail", "复制失败 — 请改用截图");
+      btn.textContent = t("diagCopyFail", "复制失败，请改用截图");
       restoreIn(2200);
     }
   } finally {
@@ -1834,7 +1865,7 @@ async function onDiagCopy() {
 }
 
 // Chrome's own shortcuts page. A plain <a href> to a chrome:// URL is refused
-// by the browser, so the door has to be a button that asks tabs.create — and
+// by the browser, so the door has to be a button that asks tabs.create, and
 // because that route is the browser's to allow, the button says so when it is
 // turned away instead of looking like a dead control. Nothing else on this
 // page can open it, so the address is spelled out in that message: it is the
@@ -1860,18 +1891,21 @@ function initAbout() {
   const lang = uiLang();
   let ver = "";
   try { ver = chrome.runtime.getManifest().version; } catch (_e) { /* ignore */ }
-  $("aboutVer").textContent = ver || "—";
+  $("aboutVer").textContent = ver || "";
   initUiLocale();
   initUiSkin();
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   const hide = (id) => { const el = $(id); if (el) el.hidden = true; };
-  hide("aboutSite");
+  set("aboutSite", SITE_URL);
+  const siteA = $("aboutSite");
+  if (siteA) siteA.hidden = false;
+  set("aboutPrivacyLink", SITE_URL + "/privacy");
   set("aboutGithub", REPO_URL);
   set("aboutChangelog", REPO_URL + "/commits/main");
   hide("aboutRoadmap");
-  set("troubleFeedback", REPO_URL + "/issues/new");
+  set("troubleFeedback", FEEDBACK_URL);
   const diag = $("aboutDiag");
   if (diag) diag.addEventListener("click", onDiagCopy);
   const keys = $("optShortcuts");
@@ -1881,7 +1915,7 @@ function initAbout() {
 // ---- wiring ----------------------------------------------------------------
 // ---- read-aloud (TTS) setup -------------------------------------------------
 // The pipeline's user half: pick a provider, store a key (masked ever after),
-// pick a voice, save-and-test. Mirrors the translation setup's discipline —
+// pick a voice, save-and-test. Mirrors the translation setup's discipline:
 // permissions.request is the FIRST thing in the click handler (any await ahead
 // of it silently spends the user gesture), the key never rides back into the
 // DOM, and the test exercises the stored configuration, not the draft.
@@ -1889,13 +1923,13 @@ const ttsStored = Object.create(null);      // providerId -> true (never the key
 
 // Every read-aloud provider's key state in one read. paintTtsKeyField only
 // ever learned about the provider it was painting, so the list's ticks
-// appeared one at a time as rows were clicked — a list that tells you what is
+// appeared one at a time as rows were clicked: a list that tells you what is
 // configured only after you have visited each row tells you nothing.
 function ttsKeysRefresh() {
   chrome.storage.local.get({ ttsKeys: {} }, (got) => {
     const keys = (got && got.ttsKeys) || {};
     for (const p of P.tts.list) ttsStored[p.id] = !!keys[p.id];
-    // The custom entry is configured by its ADDRESS, not a key — read it after
+    // The custom entry is configured by its ADDRESS, not a key: read it after
     // the loop above so the key sweep cannot clobber the answer.
     chrome.storage.sync.get({ ttsBaseUrl: "" }, (sy) => {
       ttsStored["custom-speech"] = ttsStored["custom-speech"] ||
@@ -1915,7 +1949,7 @@ function showTtsMsg(text, kind, detail) {
   el.textContent = text || "";
   el.className = "omsg" + (kind ? " " + kind : "");
   // The provider's own sentence under ours, the same way showMsg does it on
-  // the translate side — a refusal's specific half ("voice not found") is the
+  // the translate side: a refusal's specific half ("voice not found") is the
   // half that tells the reader what to change.
   if (text && detail) {
     const line = document.createElement("span");
@@ -1926,7 +1960,7 @@ function showTtsMsg(text, kind, detail) {
   el.hidden = !text;
 }
 
-// Whose page this is, and where its key comes from — the same three answers
+// Whose page this is, and where its key comes from: the same three answers
 // the translation pane puts at the top of its column.
 function paintTtsHead(p) {
   const slot = $("ttsIcon");
@@ -1981,7 +2015,7 @@ function paintTtsKeyField(p) {
   }
 }
 
-// Who the voice is and which language it grew up speaking — the accent it
+// Who the voice is and which language it grew up speaking: the accent it
 // carries into all the others. The raw id says neither.
 // Names a provider gave us for ids that carry none of their own. ElevenLabs
 // ids are twenty opaque characters; the service knows them as Rachel and Josh,
@@ -2007,7 +2041,7 @@ const fetchedVoices = Object.create(null);   // providerId -> [voice id]
 // Two catalogues, never one list. The family a provider ships FOLLOWS the
 // reader across all fifty target languages; what "fetch this language's voices"
 // returns is PINNED to the language it was fetched for. Merging them produced a
-// menu where the two behaved differently and nothing said so — and, for Google,
+// menu where the two behaved differently and nothing said so, and, for Google,
 // where thirty of the thirty-eight fetched entries were the family list again
 // under longer names. So fetching switches which catalogue is on screen rather
 // than appending to it, and there is a way back.
@@ -2046,7 +2080,7 @@ function paintTtsVoices(p) {
   const sel = $("ttsVoiceSel");
   sel.textContent = "";
   // A custom server rarely publishes a voice list, so the menu gives way to a
-  // typed name — the user's word is the authority there (ttsVoiceOwned says
+  // typed name: the user's word is the authority there (ttsVoiceOwned says
   // the same). The select never paints for it, and everything below that
   // dresses the select is skipped.
   const typedInp = $("ttsVoiceInput");
@@ -2069,7 +2103,7 @@ function paintTtsVoices(p) {
     // state.ttsVoice is whatever the provider IN USE is speaking with, which
     // is only this server's voice when this server is the one in use. Filling
     // the box from it while looking at a different provider handed Azure's
-    // "en-US-AvaMultilingualNeural" to a custom endpoint — and typing then
+    // "en-US-AvaMultilingualNeural" to a custom endpoint, and typing then
     // appended to it, so the name that went out was a splice of the two.
     if (typedInp && document.activeElement !== typedInp && !typedInp.value &&
         state.ttsProvider === p.id) {
@@ -2086,7 +2120,7 @@ function paintTtsVoices(p) {
     const testBtn = $("ttsTestBtn");
     if (testBtn) testBtn.hidden = false;
     // Last, so nothing above can undo it. This branch returns before the code
-    // that dresses the select, and the fetch row lives down there — so it is
+    // that dresses the select, and the fetch row lives down there, so it is
     // decided here, and decided by the capability rather than set true and
     // forgotten. (A line further up used to hide this row unconditionally,
     // from the days when a custom server was assumed to publish no voices.)
@@ -2102,7 +2136,7 @@ function paintTtsVoices(p) {
     ? localVoicesFor(voiceLang()) : ttsVoiceChoices(p);
   // An empty list for the browser's own voices is almost never the truth. It
   // means Chrome has not built its voice table YET: getVoices() answers with
-  // an empty array until it has, and announces it with voiceschanged — but
+  // an empty array until it has, and announces it with voiceschanged, but
   // only if the table was not ALREADY built when we asked. Open this page with
   // the default provider selected and the event never comes: measured on a
   // real machine, 0 voices at load and 199 a moment later, with the menu still
@@ -2128,12 +2162,12 @@ function paintTtsVoices(p) {
       if (now && now.localVoices) paintTtsVoices(now);
     }, 120 * localVoiceRetry);
     // …and say so. An empty dropdown on the engine that needs no key at all is
-    // read as "this is broken" — the comment above says as much, and until now
+    // read as "this is broken": the comment above says as much, and until now
     // nothing on screen said otherwise.
     showTtsVoiceMsg(t("ttsVoicesLoading", "正在读取这台电脑的音色…"), null);
   } else if (p.localVoices && !choices.length) {
     // Out of tries: this machine really has none. Do NOT let Preview run into
-    // its own failure text, which talks about keys this engine never had — and
+    // its own failure text, which talks about keys this engine never had, and
     // do not leave the switch below looking ready, because turning it on would
     // buy silence with no explanation.
     showTtsVoiceMsg(t("ttsNoSynth", "这台电脑没有可用的朗读音色。"), "warn");
@@ -2144,7 +2178,7 @@ function paintTtsVoices(p) {
       // A machine can have plenty of voices and none that read the language
       // being translated into. The list falls back to all of them so there is
       // still something to choose, but silence about it is how an English
-      // voice ends up reading Swahili — chosen by us, unremarked by either
+      // voice ends up reading Swahili: chosen by us, unremarked by either
       // surface.
       let sameLang = true;
       try {
@@ -2154,7 +2188,7 @@ function paintTtsVoices(p) {
       const info = LANGS.get(voiceLang());
       showTtsVoiceMsg(sameLang ? "" : tsub("ttsNoVoiceForLang",
         [(info && info.native) || voiceLang()],
-        "这台电脑没有能读$1$的音色。下面列的是别的语言的音色——选中它，念出来就是那个语言的口音。"),
+        "这台电脑没有能读$1$的音色。下面列的是别的语言的音色，选中它，念出来就是那个语言的口音。"),
         sameLang ? null : "warn");
     }
   }
@@ -2182,7 +2216,7 @@ function paintTtsVoices(p) {
     const grouped = tiers.filter(Boolean).length > 1;
     for (const tier of tiers) {
       // An untiered id has nothing to head a group with, and one group is a
-      // heading over the whole list — neither earns a label it would have to
+      // heading over the whole list: neither earns a label it would have to
       // be given in twenty languages.
       if (!tier || !grouped) { byTier[tier].forEach((v) => add(sel, v)); continue; }
       const g = document.createElement("optgroup");
@@ -2192,7 +2226,7 @@ function paintTtsVoices(p) {
     }
   } else if (p.localVoices) {
     // Ordinary voices in the open, the machine packs at the bottom under
-    // their own heading — the maintainer's call; single source in providers.js so the
+    // their own heading: the maintainer's call; single source in providers.js so the
     // popup renders the identical shape.
     const split = P.tts.localVoiceSplit(window.speechSynthesis, voiceLang());
     split.normal.forEach((v) => add(sel, v));
@@ -2208,18 +2242,18 @@ function paintTtsVoices(p) {
   const want = state.ttsVoice || p.defaultVoice || "";
   // A voice fetched on an earlier visit is one the engine honours but that is
   // not in the family we ship, and the fetched catalogue does not outlive this
-  // page. Leaving it out of the menu never stopped it from speaking — it only
+  // page. Leaving it out of the menu never stopped it from speaking: it only
   // stopped the menu from admitting which voice that was, and then the next
   // save wrote the family's first entry down in its place. Same branch the
   // popup grew for the same reason.
   // Not for the browser's own voices: their names are whatever THIS machine
   // has installed, ttsVoice rides storage.sync between machines, and
-  // voiceOwned cannot check them (providers.js says so) — so a voice picked on
+  // voiceOwned cannot check them (providers.js says so), so a voice picked on
   // another machine would be listed and selected here without existing, and
   // the engine would quietly speak in the default voice instead.
   // Only into the family menu. The fetched catalogue is PINNED to the language
-  // it was fetched for, so a name from outside it — the family default among
-  // them — does not belong in that list.
+  // it was fetched for, so a name from outside it: the family default among
+  // them: does not belong in that list.
   if (want && !inLanguage && !p.localVoices && !choices.includes(want) &&
       P.tts.voiceOwned(p, want) &&
       P.tts.voiceAppliesTo(p, want, voiceLang())) {
@@ -2271,17 +2305,17 @@ function persistTts(p, typedKey) {
 // What "save" should write down for the voice. Not simply what the dropdown
 // shows: the dropdown cannot always show the stored voice. Fetching a
 // language's voices REPLACES the menu with a list pinned to that language, and
-// a name from outside it — the family default, or a voice fetched for another
-// language — has no place in that list. The menu then shows its first entry
+// a name from outside it: the family default, or a voice fetched for another
+// language: has no place in that list. The menu then shows its first entry
 // while the engine goes on using the stored one, and writing down what the
 // menu shows loses a voice the reader never touched.
 //
-// So: if the menu is offering the stored voice, the menu is the answer — the
+// So: if the menu is offering the stored voice, the menu is the answer, the
 // reader may have just changed it. If it is not, and the stored voice is still
 // one this provider will honour, it stays. Only a stored voice this provider
 // would not accept is replaced.
 function voiceToSave(p) {
-  // The typed name IS the choice for a custom server — there is no menu to
+  // The typed name IS the choice for a custom server: there is no menu to
   // disagree with it.
   if (p && p.custom) {
     const inp = $("ttsVoiceInput");
@@ -2290,8 +2324,8 @@ function voiceToSave(p) {
   const sel = $("ttsVoiceSel");
   const stored = state.ttsVoice || "";
   const offered = Array.prototype.some.call(sel.options, (o) => o.value === stored);
-  // The same two questions the menu above asked. Asking only the first — does
-  // this provider own the name — kept a voice that no longer applies to the
+  // The same two questions the menu above asked. Asking only the first: does
+  // this provider own the name: kept a voice that no longer applies to the
   // language being read: the menu correctly refused to list it, and save wrote
   // it back anyway, so the page disagreed with itself and the engine replaced
   // the voice on every line.
@@ -2303,14 +2337,14 @@ function voiceToSave(p) {
 }
 
 // The playback half only unlocks once the STORED provider can actually sound
-// (registry hit, and a key unless the provider is keyless — the same predicate
+// (registry hit, and a key unless the provider is keyless: the same predicate
 // the popup's card uses). The dropdown draft does not count: switching it
 // without saving changes nothing about what the engine plays with.
-// Mirrors popup.js's ttsUsable — the two must not drift, or one page offers a
+// Mirrors popup.js's ttsUsable: the two must not drift, or one page offers a
 // switch the other knows cannot sound.
 const TTS_REGION_OK = /^[a-z0-9]{1,42}$/;      // mirrors background.js resolveTts
 // Not a boolean any more: three different things lock this half, and the banner
-// above it was telling all three "no key yet" — including Azure, where the key
+// above it was telling all three "no key yet": including Azure, where the key
 // IS there and the region is not, and the browser's own engine, where there is
 // no key field to fill in the first place. Returns "" when nothing is wrong.
 // Set by the voice painter once its retries are spent on an empty machine, and
@@ -2323,7 +2357,7 @@ function ttsLock() {
   const p = P.tts.get(state.ttsProvider || "");
   if (!p) return Promise.resolve("noKey");
   // Mirrors popup.js ttsUsable: a browser without speechSynthesis cannot be
-  // offered the engine that depends on it — and a browser that has it but no
+  // offered the engine that depends on it, and a browser that has it but no
   // voices installed cannot either.
   if (p.localVoices) {
     if (typeof speechSynthesis === "undefined") return Promise.resolve("noSynth");
@@ -2332,7 +2366,7 @@ function ttsLock() {
   return new Promise((res) => {
     chrome.storage.sync.get({ ttsRegion: "" }, (sy) => {
       // Azure's key is bound to a region that becomes the request host, and the
-      // key is stored before the test runs — so "has a key" can still mean
+      // key is stored before the test runs, so "has a key" can still mean
       // "cannot speak a single line". That is the case the banner used to
       // answer with "no key yet".
       if (p.needsRegion &&
@@ -2364,7 +2398,7 @@ const TTS_LOCK_KEYS = {
 
 // Which paint is the latest. ttsLock reads storage twice, so two quick
 // switches (or a popup write arriving mid-read) can resolve out of order and
-// leave the older answer on screen — a ready provider shown as locked, or the
+// leave the older answer on screen: a ready provider shown as locked, or the
 // other way round.
 let ttsUseGen = 0;
 
@@ -2378,7 +2412,7 @@ function paintTtsUse() {
     const banner = $("ttsNeedKey");
     if (banner) {
       banner.hidden = ready;
-      // Say which of the three it is. Whatever is missing, this names it — the
+      // Say which of the three it is. Whatever is missing, this names it: the
       // reader was previously sent looking for a key field that either already
       // held a key or did not exist.
       if (!ready) {
@@ -2388,7 +2422,7 @@ function paintTtsUse() {
         // and those are deliberately not the same thing. With a cloud key
         // deleted and the browser's own voices on screen, "this provider has
         // no key yet" sat over a provider with no key field at all. Named only
-        // when they differ — on its own panel the heading already says it.
+        // when they differ: on its own panel the heading already says it.
         const about = P.tts.get(state.ttsProvider || "");
         const shown = ttsProvider();
         const named = about && shown && about.id !== shown.id
@@ -2409,8 +2443,8 @@ function paintTtsUse() {
 // than one speech model. The stored override lives per provider (ttsModelBy,
 // the byoModelBy shape) so switching providers never bleeds a model across.
 // The same thing the translation pane does, on this side. The lists shipped
-// here carry versions in their names — qwen3-tts-flash, tts-1,
-// eleven_multilingual_v2 — so one day each is retired and the dropdown would
+// here carry versions in their names: qwen3-tts-flash, tts-1,
+// eleven_multilingual_v2, so one day each is retired and the dropdown would
 // go on offering it with nothing to notice. After a test that PASSED, ask.
 // Enrichment, never a gate: a key that may not read the list keeps its working
 // default and hears nothing about it.
@@ -2428,7 +2462,7 @@ function freshenTtsModels(p) {
       const chosen = $("ttsModelSel") ? $("ttsModelSel").value : "";
       if (chosen && resp.models.indexOf(chosen) === -1) {
         showTtsMsg(tsub("optModelRetired", [chosen],
-          "「" + chosen + "」已经不在这家的清单里了——从上面重新选一个。"), "warn");
+          "「" + chosen + "」已经不在这家的清单里了，从上面重新选一个。"), "warn");
       }
     })
     .catch(() => { /* enrichment only */ });
@@ -2468,7 +2502,7 @@ function writeTtsModel(p, m) {
   chrome.storage.sync.get({ ttsModelBy: {} }, (got) => {
     const map = Object.assign({}, (got && got.ttsModelBy) || {});
     const v = String(m || "").trim();
-    // The default needs no entry — an empty map is the "never touched" state,
+    // The default needs no entry: an empty map is the "never touched" state,
     // and stale overrides are what this delete is for.
     if (!v || v === p.defaultModel) delete map[p.id];
     else map[p.id] = v;
@@ -2511,8 +2545,17 @@ function initReadaloud() {
       learn.appendChild(o);
     }
     chrome.storage.sync.get({ learnLang: "" }, (got) => { learn.value = (got && got.learnLang) || ""; });
-    learn.addEventListener("change", () => { chrome.storage.sync.set({ learnLang: learn.value }); });
+    learn.addEventListener("change", () => {
+      state.learnLang = learn.value;
+      chrome.storage.sync.set({ learnLang: learn.value });
+    });
+    chrome.storage.onChanged.addListener((c, area) => {
+      if (area === "sync" && c.learnLang && learn.value !== (c.learnLang.newValue || "")) {
+        learn.value = c.learnLang.newValue || "";
+      }
+    });
   }
+  initPairs();
   // "My language" is the existing translation-language setting (targetLang),
   // offered here beside the learning language so the pair reads as one.
   const nat = $("nativeLang");
@@ -2544,26 +2587,30 @@ function initReadaloud() {
     chrome.storage.sync.get({ thirdLine: "native" }, (got) => { tl3.value = (got && got.thirdLine) === "original" ? "original" : "native"; });
     tl3.addEventListener("change", () => { chrome.storage.sync.set({ thirdLine: tl3.value }); });
   }
+  const hs = $("hoverSpeak");
+  if (hs) {
+    chrome.storage.sync.get({ hoverSpeak: "browser" }, (got) => { hs.value = (got && got.hoverSpeak) || "browser"; });
+    hs.addEventListener("change", () => { chrome.storage.sync.set({ hoverSpeak: hs.value }); });
+  }
+  const wai = $("wordAi");
+  if (wai) {
+    chrome.storage.sync.get({ wordAi: false }, (got) => { wai.checked = !!(got && got.wordAi); });
+    wai.addEventListener("change", () => { chrome.storage.sync.set({ wordAi: wai.checked }); });
+  }
   const pm = $("pinyinMode");
   if (pm) {
     chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });
     pm.addEventListener("change", () => { chrome.storage.sync.set({ pinyinMode: pm.value }); });
   }
-  const kc = $("knownCount"), kclear = $("knownClear");
+  const kc = $("knownCount");
   const paintKnown = () => chrome.storage.local.get({ knownWords: [] }, (got) => {
     const n = ((got && got.knownWords) || []).length;
     if (kc) kc.textContent = tsub("pinyinKnownCount", [String(n)], n + " known words");
-    if (kclear) kclear.disabled = n === 0;
   });
-  if (kc || kclear) {
+  if (kc) {
     paintKnown();
     chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.knownWords) paintKnown(); });
   }
-  if (kclear) kclear.addEventListener("click", () => {
-    if (window.confirm(t("pinyinKnownClearConfirm", "Forget every word marked as known?"))) {
-      chrome.storage.local.set({ knownWords: [], knownInfo: {} });
-    }
-  });
   initKnownList();
   const follow = $("ttsFollowSpeed");
   if (follow) {
@@ -2605,7 +2652,7 @@ function initReadaloud() {
     const o = document.createElement("option");
     o.value = p.id;
     // The one voice family Chinese listeners rate above the global engines
-    // says so — but only when Chinese is what is being READ (the target
+    // says so, but only when Chinese is what is being READ (the target
     // language, never the UI locale: an English UI reading zh still wants it).
     o.textContent = (p.id === "qwen-tts" && /^zh\b/i.test(voiceLang() || ""))
       ? p.name + " · " + t("provTtsZhReco", "中文推荐")
@@ -2623,7 +2670,7 @@ function initReadaloud() {
 
   // Put back the language catalogue this key fetched last time, if it was for
   // the language in force now. The built-in family paints first and stays if
-  // there is nothing stored — so this can only ever add, never blank a list.
+  // there is nothing stored, so this can only ever add, never blank a list.
   // (The machine's own voices are excluded on purpose: they come from the OS
   // and are asked for fresh every time, being both free to read and liable to
   // change under us.)
@@ -2641,11 +2688,11 @@ function initReadaloud() {
   // The machine's voice table is not ready when this page paints: the first
   // synchronous getVoices() returns an empty array in every Chrome, and the
   // list announces itself afterwards. Painting once left the DEFAULT engine
-  // with an empty picker — the one screen where "no voices" reads as "this
+  // with an empty picker: the one screen where "no voices" reads as "this
   // feature is broken" rather than "this provider has none".
   const synth = window.speechSynthesis;
   // Listening is not enough. Chrome answers getVoices() with an empty array
-  // until its table is built and announces it with voiceschanged — but ONLY if
+  // until its table is built and announces it with voiceschanged, but ONLY if
   // the table was not already built when we asked. Open this page a second
   // time, or open it after anything else has warmed the engine, and the event
   // never comes: the picker for the engine everybody starts on stays empty and
@@ -2726,7 +2773,7 @@ function initReadaloud() {
       });
     });
   });
-  // The local engine previews without a round trip — same sentence, same
+  // The local engine previews without a round trip: same sentence, same
   // language, spoken by the machine.
   function speakLocalSample(voiceName) {
     const synth = window.speechSynthesis;
@@ -2736,7 +2783,7 @@ function initReadaloud() {
     // computer has nothing to speak with.
     if (!synth) { showTtsMsg(t("ttsNoSynth", "这台电脑没有可用的朗读音色。"), "err"); return; }
     try { synth.cancel(); } catch (_e) { /* ignore */ }
-    // cancel() does not clear the paused flag — it lives on speechSynthesis
+    // cancel() does not clear the paused flag: it lives on speechSynthesis
     // itself and outlives whoever set it (a content script torn down mid-pause
     // is the usual way). Without this the Preview button is silent, and
     // nothing on this page can explain why.
@@ -2757,10 +2804,10 @@ function initReadaloud() {
   let previewAudio = null;
 
   // Stopping the line that is playing BECAUSE a new one is starting is not a
-  // failure — but play()'s promise cannot tell the two apart: pausing an
+  // failure, but play()'s promise cannot tell the two apart: pausing an
   // element mid-play rejects it with AbortError, exactly as a codec fault
   // would. So the second press of Preview (or of Save-and-test, which plays a
-  // sample too) printed "couldn't play it — check the key" about the FIRST
+  // sample too) printed "couldn't play it: check the key" about the FIRST
   // line, over a key that had just passed the test. Mark the element we stop
   // on purpose and let its rejection go quietly.
   function stopPreview() {
@@ -2791,7 +2838,7 @@ function initReadaloud() {
       };
       const failed = () => {
         if (el.ytdsSuperseded) { finish(true); return; }
-        showTtsMsg(t("ttsPreviewFail", "播不出来——检查 Key，或先「保存并测通」"), "err");
+        showTtsMsg(t("ttsPreviewFail", "播不出来，检查 Key，或先「保存并测通」"), "err");
         finish(false);
       };
       el.addEventListener("ended", () => finish(false));
@@ -2800,7 +2847,7 @@ function initReadaloud() {
     } catch (_e) { done(); }
   }
 
-  // Preview: hear the SELECTED voice — saved or not — speak a line in the
+  // Preview: hear the SELECTED voice (saved or not) speak a line in the
   // language being read. Nothing is written; the audio comes back with the
   // probe the worker already had to run, so this costs one synthesis and no
   // extra plumbing. Permissions are not requested here: only a provider whose
@@ -2824,7 +2871,7 @@ function initReadaloud() {
     const done = () => { btn.disabled = false; btn.textContent = label; };
     showTtsVoiceMsg("", null);
     // A key typed but not yet saved has to reach storage before the worker can
-    // use it — the same bargain the translation pane's fetch strikes. It does
+    // use it: the same bargain the translation pane's fetch strikes. It does
     // NOT adopt the provider: asking a provider what it offers is a question,
     // not a decision.
     const keyReady = typedNow
@@ -2847,12 +2894,12 @@ function initReadaloud() {
           return;
         }
         // Exact-string filtering kept "cmn-CN-Chirp3-HD-Achernar" alongside the
-        // "Achernar" already on offer — the same voice twice, thirty times over.
+        // "Achernar" already on offer: the same voice twice, thirty times over.
         const extra = P.tts.mergeFetched(p, resp.voices);
         for (const k in (resp.names || {})) fetchedVoiceNames[k] = resp.names[k];
         fetchedVoices[p.id] = extra;
         // Pinned to the LANGUAGE it was fetched for, so that rides in the key
-        // too — a Chinese catalogue must not be handed back for Japanese.
+        // too: a Chinese catalogue must not be handed back for Japanese.
         catalogSave("v " + (voiceLang() || ""), p.id, resp, extra, resp.names);
         if (extra.length) voiceCatalogue = "language";
         paintTtsVoices(p);
@@ -2864,7 +2911,7 @@ function initReadaloud() {
           showTtsVoiceMsg(extra.length
             ? tsub("ttsVoicesSuggested", [String(extra.length)],
                 "拉到 " + extra.length + " 个音色，已作为上面输入框的候选。")
-            : t("ttsVoicesNone", "这家在这个语言下没有额外音色——内置的那些照样能用。"),
+            : t("ttsVoicesNone", "这家在这个语言下没有额外音色，内置的那些照样能用。"),
             extra.length ? "ok" : null);
           done();
           return;
@@ -2872,7 +2919,7 @@ function initReadaloud() {
         showTtsVoiceMsg(extra.length
           ? tsub("ttsVoicesSwitched", [String(extra.length)],
             "这是你的 Key 在当前语言下的全部 " + extra.length + " 个音色,只对这个语言生效;点上面那行换回常用音色。")
-          : t("ttsVoicesNone", "这家在这个语言下没有额外音色——内置的那些照样能用。"), extra.length ? "ok" : null);
+          : t("ttsVoicesNone", "这家在这个语言下没有额外音色，内置的那些照样能用。"), extra.length ? "ok" : null);
         done();
       })
       .catch((err) => { showTtsVoiceMsg(listErrText((err && err.code) || "failed"), "err"); done(); });
@@ -2886,7 +2933,7 @@ function initReadaloud() {
     paintTtsVoices(p);
   });
 
-  // Picking a voice IS the decision — there is nothing else to confirm. It used
+  // Picking a voice IS the decision: there is nothing else to confirm. It used
   // to be written down only by "save and test", which this page hides for a
   // keyless provider: the browser's own engine is keyless and is the one every
   // reader starts on, so its voice could not be chosen from this page at all.
@@ -2895,10 +2942,10 @@ function initReadaloud() {
     const p = ttsProvider();
     if (!p) return;
     const inUse = p.id === state.ttsProvider;
-    // The dropdown on this page means "the one I am setting up" — a draft the
+    // The dropdown on this page means "the one I am setting up": a draft the
     // reader browses with (initCrossPageSync says so, and refuses to drag it).
     // So a voice picked while looking at ANOTHER provider is part of setting
-    // that one up, not a decision about the one in use — and writing ttsVoice
+    // that one up, not a decision about the one in use, and writing ttsVoice
     // alone would file it under the id of the provider in use, whose engine
     // does not recognise it, silently replacing a voice nobody touched.
     // Save-and-test is what commits that pair, together.
@@ -2936,7 +2983,7 @@ function initReadaloud() {
     // Say WHICH provider and WHICH language, rather than letting the worker
     // read them back out of storage. The provider dropdown does not write on
     // change at all, and the language one writes on a different async path
-    // from this message — so the worker used to answer about a provider that
+    // from this message, so the worker used to answer about a provider that
     // was not the one on screen. When that was the browser's own engine its
     // honest "nothing to synthesize" arrived here as a bare no-audio reply and
     // was painted "connection failed", for a request that never left the
@@ -2952,14 +2999,14 @@ function initReadaloud() {
         if (resp.local) {
           // Unreachable today, kept as a stated fallback: the localVoices
           // branch above returns before any message is sent, and the worker
-          // resolves the provider this page names — so a local answer cannot
+          // resolves the provider this page names, so a local answer cannot
           // come back on this path unless one of those two facts changes.
           // If it ever does, speaking the sample here is still the right
           // behaviour, and cheaper than rediscovering the "connection failed"
           // lie this block was written against.
           // Nothing failed and nothing was fetched: the resolved provider has
           // no endpoint. Speak it here, which is what this button means for
-          // that engine — never an error message about a network that was
+          // that engine, never an error message about a network that was
           // never asked.
           speakLocalSample($("ttsVoiceSel").value);
           done();
@@ -2975,7 +3022,7 @@ function initReadaloud() {
     const p = ttsProvider();
     // Which provider was actually speaking before this press. persistTts writes
     // ttsProvider BEFORE the probe runs, so a test that fails used to leave the
-    // extension pointed at the provider that just refused — the pane showed it
+    // extension pointed at the provider that just refused: the pane showed it
     // as "in use" and every spoken line failed afterwards. Saving the key is
     // still right (the reader typed it, and the next thing they fix may be the
     // region or the voice); adopting a provider that could not answer is not.
@@ -2983,7 +3030,7 @@ function initReadaloud() {
     if (!p) { showTtsMsg(errText("noProvider"), "err"); return; }
     const typed = $("ttsKey").value.trim();
     // An empty key is a valid custom configuration (no Authorization header)
-    // — the same bargain the translation pane's custom entry strikes.
+    // - the same bargain the translation pane's custom entry strikes.
     if (!typed && !ttsStored[p.id] && !p.custom) { showTtsMsg(errText("noKey"), "err"); return; }
     // The address is read synchronously: permissions.request() below must be
     // reached inside the click gesture, so nothing may await before it.
@@ -3000,7 +3047,7 @@ function initReadaloud() {
     const done = () => { btn.disabled = false; btn.textContent = label; };
     showTtsMsg("", null);
     try {
-      // First statement inside the gesture — see the header comment. A custom
+      // First statement inside the gesture: see the header comment. A custom
       // origin may be unrequestable by design (a tunnel domain the manifest
       // cannot name); refusal there downgrades to "let CORS decide", exactly
       // as the translation pane's custom flow does.
@@ -3014,10 +3061,10 @@ function initReadaloud() {
         writeUrl.then(() => persistTts(p, typed))
           // Named here too. persistTts resolves when the WRITE lands; the
           // worker's cfg is refreshed by a storage.onChanged listener, which
-          // is a separate async path — so "save, then test" could still be
+          // is a separate async path, so "save, then test" could still be
           // tested against the previous provider.
           // …and the voice. cfg.ttsVoice refreshes on the same other path,
-          // so "save, then test" could sample the PREVIOUS provider's voice —
+          // so "save, then test" could sample the PREVIOUS provider's voice:
           // voiceOwned then fails and the probe quietly plays the new
           // family's default instead of the one on the menu.
           .then(() => sendToBackground({ type: "ttsTest", provider: p.id,
@@ -3056,7 +3103,7 @@ function initReadaloud() {
 }
 
 // ---- cross-page sync ---------------------------------------------------------
-// This page is a long-lived tab and the popup writes the same sync keys — a
+// This page is a long-lived tab and the popup writes the same sync keys: a
 // switch flipped in the popup must not leave a stale one here (it did). One
 // listener, per-key dispatch; a control already holding the new value is left
 // alone, which also swallows the echo of this page's own writes. An unsaved
@@ -3067,7 +3114,7 @@ function initCrossPageSync() {
       if (area === "local") {
         // The translate pane's copy of "which providers have a key" and "which
         // have proved one" is read once at boot, and the popup can empty both
-        // from another window — Reset all settings does exactly that. Without
+        // from another window: Reset all settings does exactly that. Without
         // this the pane went on showing "saved ····1234" and a configured tick
         // for a key that is gone, and the next Save-and-test failed on a key
         // this page believed it still had. Same treatment the read-aloud half
@@ -3084,7 +3131,7 @@ function initCrossPageSync() {
             for (const id of Object.keys(ok)) verifiedOk[id] = true;
           }
           // A draft the reader is in the middle of typing is never repainted
-          // away — the same bargain the read-aloud side strikes below.
+          // away: the same bargain the read-aloud side strikes below.
           const cur = current();
           if (cur && $("key") && !$("key").value) paintKeyField(cur);
           if (listSec === "setup") renderList();
@@ -3151,7 +3198,7 @@ function initCrossPageSync() {
       if (c.ttsProvider || c.ttsVoice) {
         if (c.ttsProvider) state.ttsProvider = String(c.ttsProvider.newValue || "");
         if (c.ttsVoice) state.ttsVoice = String(c.ttsVoice.newValue || "");
-        // The dropdown means "the one I am setting up" — never drag it to the
+        // The dropdown means "the one I am setting up", never drag it to the
         // one now in use. Doing that would strand a half-typed key under
         // another provider's name, and Save-and-test would store it there.
         const sel = $("ttsProviderSel");
@@ -3177,21 +3224,21 @@ function initCrossPageSync() {
         // language: one fetched for Chinese stops applying the moment the
         // reader moves to Japanese, and the popup can move it while this page
         // is open. Updating only the dropdown left `state` on the old
-        // language, so this page went on offering — and saving — a voice the
+        // language, so this page went on offering (and saving) a voice the
         // engine had already stopped using.
         if (v) state.targetLang = v;
         fontsTargetChanged();
       }
       if (voiceLang() !== voiceWas) {
         // The fetched catalogue is pinned to the language it was fetched FOR
-        // — the message under the menu says so. Keeping it on screen across a
+        // - the message under the menu says so. Keeping it on screen across a
         // language change made the menu lie: long ids the engine would now
         // refuse, listed as if choosable. Back to the family, which is the
         // catalogue that follows the reader; fetching again is one click.
         if (voiceCatalogue === "language") {
           voiceCatalogue = "family";
           for (const k in fetchedVoices) delete fetchedVoices[k];
-          // The message element directly — showTtsVoiceMsg is a local of the
+          // The message element directly: showTtsVoiceMsg is a local of the
           // wiring function, not reachable from this listener. Calling it
           // here threw a ReferenceError that the listener swallowed, the
           // repaint below never ran, and the voided catalogue stayed on
@@ -3220,7 +3267,7 @@ function initCrossPageSync() {
 
 // The start page's translation-target confirmation. The install hook guessed a
 // target from the browser's preferred languages; this is where the guess is
-// visible and one click from corrected. Full 50-language list — the popup's
+// visible and one click from corrected. Full 50-language list: the popup's
 // trimmed dropdown would hide exactly the language a mis-guessed user needs.
 function initStartTarget() {
   const sel = $("startTargetSel");
@@ -3229,14 +3276,14 @@ function initStartTarget() {
   for (const info of LANGS.all()) {
     const o = document.createElement("option");
     o.value = info.code;
-    // The language's own name, same source as the popup's dropdown — one
+    // The language's own name, same source as the popup's dropdown: one
     // setting must not have two names ("中文（简体）" here, not Intl's
     // country-flavored "中文（中国）").
     o.textContent = info.native || localName(info);
     sel.appendChild(o);
   }
-  // A stored target this build has never heard of — a newer copy on another
-  // machine picked one and sync brought the code over — is not in the list
+  // A stored target this build has never heard of: a newer copy on another
+  // machine picked one and sync brought the code over: is not in the list
   // above, and assigning it to a select that lacks it leaves the value empty.
   // Falling back to zh-CN there made this block state, in a sentence about what
   // the reader is going to get, a language that is not the one configured. It
@@ -3262,17 +3309,17 @@ function initStartTarget() {
 // The interface-language picker. "auto" follows the browser; a concrete choice
 // names each language in itself (Deutsch, 日本語…) so someone stranded in the
 // wrong language can still find their own. Applying a change re-reads every
-// string on the page — a reload is the one honest way to do that everywhere.
+// string on the page: a reload is the one honest way to do that everywhere.
 // The skin picker. Same card as the interface language, for the same reason
 // (design spec §5: a setting nobody touches twice a year does not belong in the
-// popup) — but unlike the language it does NOT reload. Skins are paint: the
+// popup), but unlike the language it does NOT reload. Skins are paint: the
 // attribute changes and this page repaints under you, which is the only preview
 // worth having. A drawn-to-scale fake popup would be a second model of a
 // surface that has nine states and twenty locales, and it would go stale.
 //
 // The popup is not repainted alongside it because by then it is gone: the gear
 // that brought you here called window.close() on it. Next time it opens it
-// wears the new skin — skins.js sets the attribute before the first paint.
+// wears the new skin: skins.js sets the attribute before the first paint.
 // 一组 role="tablist" 的键盘约定：Tab 进出这一组，方向键在组内走，
 // Home / End 跳两端。声明了 role 却不接键，是对读屏许一个做不到的承诺：
 // 它会念「这是一组标签」，而方向键什么都不会发生。
@@ -3302,7 +3349,7 @@ function wireTablistKeys(listEl, tabSelector) {
   });
 }
 
-// 一页上可以有好几条「跳过这份名单」。可见文案相同是对的 —— 它就在那一列
+// 一页上可以有好几条「跳过这份名单」。可见文案相同是对的，它就在那一列
 // 下面，位置本身说明了跳过的是哪一份。但读屏只念名字，两条一样就分不清。
 // 这里给每条拼一个可访问名：文案 + 它要去的地方已有的名字。不开新键。
 function nameSkipLinks() {
@@ -3311,7 +3358,7 @@ function nameSkipLinks() {
     if (!to) continue;
     const where = (to.getAttribute("placeholder") || to.textContent || "").trim().slice(0, 40);
     if (!where) continue;
-    a.setAttribute("aria-label", a.textContent.trim() + " — " + where);
+    a.setAttribute("aria-label", a.textContent.trim() + ": " + where);
   }
 }
 
@@ -3369,7 +3416,7 @@ function initUiSkin() {
 
   chrome.storage.sync.get({ [S.KEY]: S.DEFAULT }, (got) => paint(S.get(got && got[S.KEY]).id));
   // Changed elsewhere (a second settings tab, or a reset from the popup):
-  // skins.js has already repainted the page — this only keeps the radio from
+  // skins.js has already repainted the page: this only keeps the radio from
   // disagreeing with what the reader is looking at.
   try {
     chrome.storage.onChanged.addListener((ch, area) => {
@@ -3491,13 +3538,13 @@ function wire() {
   // Deleting the key of the provider the extension is TRANSLATING with used to
   // change nothing except the key: this list went on calling it "in use", the
   // popup called it "not set up · Configure…", and a second provider with a
-  // working key sat one row away, never offered — the popup's picker only
+  // working key sat one row away, never offered: the popup's picker only
   // appears once two are set up. The translation-language pane has answered
   // this shape for a long time: take away the one in use and it moves to
   // another and says which. Same act, same answer.
   function successorFor(p) {
-    // The same predicate this list uses for its ✓: a stored key, or — for the
-    // one that needs none — a Save-and-test that actually answered. Without
+    // The same predicate this list uses for its ✓: a stored key, or, for the
+    // one that needs none: a Save-and-test that actually answered. Without
     // that second half the handover walked people onto a local Ollama they may
     // never have run, which is a worse dead end than the one being fixed.
     const pool = providerList().filter((q) =>
@@ -3550,13 +3597,13 @@ function wire() {
 // i18n first: the override (if any) must be loaded before any string paints.
 self.YTDS_I18N.init().then(() => {
 applyI18n();
-$("feedbackLink").href = REPO_URL + "/issues/new";
+$("feedbackLink").href = FEEDBACK_URL;
 initAbout();
 showSection(location.hash.slice(1));
 
 // Wired BEFORE the storage reads: the buttons are in the DOM from the first
 // frame, and a click landing in the gap between paint and boot used to do
-// nothing at all — no message, no state change. Handlers work off `state`, which
+// nothing at all: no message, no state change. Handlers work off `state`, which
 // starts empty, so an early click reports "pick a provider" instead of dying.
 wire();
 
@@ -3571,7 +3618,7 @@ chrome.storage.sync.get(
     paintAfterSetupNote(state.engine);
     modelsBy = Object.assign(Object.create(null), (got && got.byoModelBy) || {});
     siteBy = Object.assign(Object.create(null), (got && got.byoSiteBy) || {});
-    // The active provider's model is authoritative for it — older profiles have
+    // The active provider's model is authoritative for it: older profiles have
     // byoModel but no byoModelBy yet.
     if (state.byoProvider && state.byoModel && !modelsBy[state.byoProvider]) {
       modelsBy[state.byoProvider] = state.byoModel;
@@ -3583,11 +3630,12 @@ chrome.storage.sync.get(
     if (fontsWanted) initFonts();
     initStartTarget();
     initReadaloud();
-    // Open on whatever is in use; failing that, the first preset — an empty
+    // Open on whatever is in use; failing that, the first preset: an empty
     // page on first open would be worse. Either way nothing is switched.
     editing = state.byoProvider;
     if (!current()) {
-      const first = providerList()[0];
+      // Gemini: a free tier and nothing to install, the gentlest first page.
+      const first = P.get("gemini") || providerList()[0];
       if (first) editing = first.id;
     }
     chrome.storage.local.get({ byoKeys: {}, byoOk: {}, [CATALOG_STORE]: {} }, (loc) => {
@@ -3614,53 +3662,130 @@ chrome.storage.sync.get(
 });                                // ← self.YTDS_I18N.init() gate around boot
 
 
-// ---- known words: the list, add, delete, export ---------------------------
-// Words marked as known in the player live in storage.local: knownWords (the
-// set the player reads) and knownInfo (pinyin, meaning, when). This list is
-// the reader's view of both: delete one, add some by hand, export them as a
-// spreadsheet or as an Anki deck.
+// ---- Word Thesaurus: Known and To study ------------------------------------
+// Words collected in the player live in storage.local: knownWords (the set the
+// player reads) + knownInfo, and studyInfo (starred on the word card). Each
+// entry: {py: reading, tr: meaning in "My language", lang: that language,
+// l: the word's own language, t: when}. This pane is the reader's view of both
+// lists: filter by language, add by hand, move a word between the lists,
+// hear it, delete it, export it as a spreadsheet or an Anki deck.
+const WT_HAN = /[㐀-鿿豈-﫿]/;
+const WT_KANA = /[぀-ヿ]/;
+const WT_HANGUL = /[가-힯]/;
+let wtList = "known";
 function knownPinyin(w) {
   try { return self.pinyinPro ? self.pinyinPro.pinyin(w, { toneType: "symbol" }) : ""; }
   catch (_e) { return ""; }
 }
-function knownLoad() {
-  return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {} }, (got) => {
-    res({ words: (got && got.knownWords) || [], info: (got && got.knownInfo) || {} });
+function wtBase(l) { return String(l || "").toLowerCase().split(/[-_]/)[0]; }
+// Older entries carry no language: Chinese was the only one that could be
+// marked then, so a word in Han characters is Chinese.
+function wtLangOf(w, i) {
+  if (i && i.l) return i.l;
+  if (WT_KANA.test(w)) return "ja";
+  if (WT_HANGUL.test(w)) return "ko";
+  if (WT_HAN.test(w)) return "zh-CN";
+  return "";
+}
+function wtReading(w, l) {
+  if (WT_HAN.test(w) && !/^(ja|ko)/.test(l || "")) return knownPinyin(w);
+  return self.DS_TRANSLIT ? self.DS_TRANSLIT.romanize(w, l) : "";
+}
+function wtKey(w) {
+  return /[A-Za-zÀ-ɏͰ-ϿЀ-ӿ԰-֏Ⴀ-ჿ]/.test(w) ? w.toLowerCase() : w;
+}
+function wtLoad() {
+  return new Promise((res) => chrome.storage.local.get({ knownWords: [], knownInfo: {}, studyInfo: {} }, (got) => {
+    got = got || {};
+    res({ words: got.knownWords || [], info: got.knownInfo || {}, study: got.studyInfo || {} });
   }));
 }
-function knownRows(data) {
-  return data.words.map((w) => {
-    const i = data.info[w] || {};
-    return { w, py: i.py || knownPinyin(w), tr: i.tr || "", t: i.t || 0 };
-  }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w, "zh"));
+function wtRows(d, list) {
+  const src = list === "study" ? Object.keys(d.study) : d.words;
+  const info = list === "study" ? d.study : d.info;
+  return src.map((w) => {
+    const i = info[w] || {};
+    const l = wtLangOf(w, i);
+    return { w, l, py: i.py || wtReading(w, l), tr: i.tr || "", t: i.t || 0 };
+  }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w));
 }
-async function knownRemove(word) {
-  const d = await knownLoad();
-  delete d.info[word];
-  chrome.storage.local.set({ knownWords: d.words.filter((x) => x !== word), knownInfo: d.info });
+function wtLangName(code) {
+  const L = self.YTDS_LANGS;
+  const e = L && (L.get(code) || L.all().find((x) => wtBase(x.code) === wtBase(code)));
+  return e ? e.native : code;
 }
-async function knownAddWords(list) {
-  const d = await knownLoad();
-  const have = new Set(d.words);
+function wtSave(d) {
+  chrome.storage.local.set({ knownWords: d.words, knownInfo: d.info, studyInfo: d.study });
+}
+async function wtRemove(list, word) {
+  const d = await wtLoad();
+  if (list === "study") delete d.study[word];
+  else { delete d.info[word]; d.words = d.words.filter((x) => x !== word); }
+  wtSave(d);
+}
+async function wtMove(from, word) {
+  const d = await wtLoad();
+  if (from === "known") {
+    d.study[word] = Object.assign({}, d.info[word] || {}, { t: Date.now() });
+    delete d.info[word];
+    d.words = d.words.filter((x) => x !== word);
+  } else {
+    d.info[word] = Object.assign({}, d.study[word] || {}, { t: Date.now() });
+    if (!d.words.includes(word)) d.words.push(word);
+    delete d.study[word];
+  }
+  wtSave(d);
+}
+async function wtAddWords(list, raw, langPick) {
+  const d = await wtLoad();
   const fresh = [];
-  for (const w of list) {
-    if (!w || have.has(w)) continue;
-    have.add(w);
-    fresh.push(w);
-    d.info[w] = { py: knownPinyin(w), tr: "", lang: state.targetLang, t: Date.now() };
+  for (const w0 of raw) {
+    const w = wtKey(w0);
+    if (!w) continue;
+    const l = langPick || wtLangOf(w, null) || state.learnLang || "";
+    const has = list === "study" ? !!d.study[w] : d.words.includes(w);
+    if (has) continue;
+    const entry = { py: wtReading(w, l), tr: "", lang: state.targetLang, l, t: Date.now() };
+    if (list === "study") { d.study[w] = entry; }
+    else { d.words.push(w); d.info[w] = entry; }
+    // A word is on one list at a time.
+    if (list === "study" && d.words.includes(w)) { d.words = d.words.filter((x) => x !== w); delete d.info[w]; }
+    if (list === "known") delete d.study[w];
+    fresh.push([w, l]);
   }
   if (!fresh.length) return;
-  chrome.storage.local.set({ knownWords: Array.from(have), knownInfo: d.info });
-  // Meanings in "My language", one request per word, filled in as they come.
-  for (const w of fresh) {
-    const resp = await sendToBackground({ type: "translate", text: w, targetLang: state.targetLang });
-    const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
-    if (!tr || tr === w) continue;
-    const cur = await knownLoad();
-    if (!cur.words.includes(w)) continue;
-    cur.info[w] = Object.assign({}, cur.info[w], { tr, lang: state.targetLang });
-    chrome.storage.local.set({ knownInfo: cur.info });
+  wtSave(d);
+  // Meaning (and a reading the page cannot work out) filled in as they come.
+  for (const [w, l] of fresh) {
+    let tr = "", py = "";
+    if (l && !WT_HAN.test(w)) {
+      const r = await sendToBackground({ type: "wordInfo", word: w, lang: l, targetLang: state.targetLang });
+      if (r && r.ok) { tr = r.tr || ""; py = r.roman || ""; }
+    } else {
+      const r = await sendToBackground({ type: "translate", text: w, targetLang: state.targetLang });
+      tr = r && r.ok && r.translated ? String(r.translated).trim() : "";
+    }
+    if ((!tr || tr === w) && !py) continue;
+    const cur = await wtLoad();
+    const box = list === "study" ? cur.study : cur.info;
+    if (!box[w]) continue;
+    box[w] = Object.assign({}, box[w], tr && tr !== w ? { tr, lang: state.targetLang } : {}, !box[w].py && py ? { py } : {});
+    wtSave(cur);
   }
+}
+function wtSay(word, lang) {
+  const synth = self.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
+  try {
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = lang || "";
+    const base = wtBase(lang);
+    const v = (synth.getVoices() || []).filter((x) => wtBase(x.lang) === base);
+    if (v.length) u.voice = v.find((x) => x.localService) || v[0];
+    u.rate = 0.9;
+    synth.speak(u);
+  } catch (_e) { /* no voice for this language */ }
 }
 function knownDownload(name, text, mime) {
   const a = document.createElement("a");
@@ -3670,64 +3795,211 @@ function knownDownload(name, text, mime) {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
+const WT_SVG = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const WT_ICON = {
+  say: '<svg ' + WT_SVG + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
+  star: '<svg ' + WT_SVG + '><path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/></svg>',
+  known: '<svg ' + WT_SVG + '><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  del: '<svg ' + WT_SVG + '><path d="M7 7l10 10M17 7L7 17"/></svg>'
+};
 function initKnownList() {
   const list = $("knownList");
   if (!list) return;
   const filter = $("knownFilter"), add = $("knownAdd"), addBtn = $("knownAddBtn");
+  const langSel = $("wtLang"), hint = $("wtHint");
+  const tabs = [...document.querySelectorAll(".wt-tab")];
+  let langPick = "";            // "" = all languages
+  const iconBtn = (cls, icon, label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-act " + cls;
+    b.innerHTML = icon;
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    return b;
+  };
   const paint = async () => {
-    const rows = knownRows(await knownLoad());
+    const d = await wtLoad();
+    const all = { known: wtRows(d, "known"), study: wtRows(d, "study") };
+    $("wtKnownN").textContent = String(all.known.length);
+    $("wtStudyN").textContent = String(all.study.length);
+    // The language filter offers the languages that have words, plus the one
+    // being learned.
+    const langs = new Map();
+    for (const r of all.known.concat(all.study)) if (r.l) langs.set(wtBase(r.l), r.l);
+    if (state.learnLang && !langs.has(wtBase(state.learnLang))) langs.set(wtBase(state.learnLang), state.learnLang);
+    if (langSel) {
+      langSel.textContent = "";
+      const o0 = document.createElement("option");
+      o0.value = ""; o0.textContent = t("wtAllLangs", "All languages");
+      langSel.appendChild(o0);
+      for (const code of [...langs.values()].sort((a, b) => wtLangName(a).localeCompare(wtLangName(b)))) {
+        const o = document.createElement("option");
+        o.value = code; o.textContent = wtLangName(code);
+        langSel.appendChild(o);
+      }
+      if (langPick && ![...langs.values()].includes(langPick)) langPick = "";
+      langSel.value = langPick;
+    }
+    tabs.forEach((b) => {
+      const on = b.dataset.list === wtList;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (hint) hint.textContent = wtList === "study"
+      ? t("wtStudyHint", "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.")
+      : t("wtKnownHint", "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.");
     const q = String((filter && filter.value) || "").trim().toLowerCase();
     list.textContent = "";
-    for (const r of rows) {
-      if (q && !(r.w.includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
+    const other = wtList === "study" ? "known" : "study";
+    for (const r of all[wtList]) {
+      if (langPick && wtBase(r.l) !== wtBase(langPick)) continue;
+      if (q && !(r.w.toLowerCase().includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
       const li = document.createElement("li");
-      const hz = document.createElement("span"); hz.className = "kw-hz"; hz.lang = "zh"; hz.textContent = r.w;
+      const hz = document.createElement("span"); hz.className = "kw-hz"; hz.textContent = r.w;
+      if (r.l) hz.lang = r.l;
+      hz.dir = "auto";
       const py = document.createElement("span"); py.className = "kw-py"; py.textContent = r.py;
       const tr = document.createElement("span"); tr.className = "kw-tr"; tr.textContent = r.tr;
-      const del = document.createElement("button");
-      del.type = "button"; del.className = "kw-del"; del.textContent = "×";
-      del.title = t("knownDelete", "Remove"); del.setAttribute("aria-label", t("knownDelete", "Remove") + " " + r.w);
-      del.addEventListener("click", () => knownRemove(r.w));
-      li.append(hz, py, tr, del);
+      if (!langPick && r.l) {
+        const chip = document.createElement("span"); chip.className = "kw-lang"; chip.textContent = wtLangName(r.l);
+        tr.prepend(chip);
+      }
+      const acts = document.createElement("span"); acts.className = "kw-acts";
+      const say = iconBtn("kw-say", WT_ICON.say, t("wordCardSay", "Say it") + " " + r.w);
+      say.addEventListener("click", () => wtSay(r.w, r.l));
+      const mv = other === "study"
+        ? iconBtn("kw-move", WT_ICON.star, t("wtMoveStudy", "Move to To study"))
+        : iconBtn("kw-move", WT_ICON.known, t("wtMoveKnown", "Mark as known"));
+      mv.addEventListener("click", () => wtMove(wtList, r.w));
+      const del = iconBtn("kw-del", WT_ICON.del, t("knownDelete", "Remove") + " " + r.w);
+      del.addEventListener("click", () => wtRemove(wtList, r.w));
+      acts.append(say, mv, del);
+      li.append(hz, py, tr, acts);
       list.appendChild(li);
     }
     if (!list.children.length) {
       const li = document.createElement("li");
       li.className = "kw-empty";
-      li.textContent = t("knownEmpty", "No words yet. Click a word in a Chinese subtitle, or add some above.");
+      li.textContent = wtList === "study"
+        ? t("wtEmptyStudy", "Nothing to study yet. Hover a word in the subtitles and press the star on its card.")
+        : t("wtEmptyKnown", "No known words yet. Click a word in the subtitles, or add some above.");
       list.appendChild(li);
     }
+    const clr = $("wtClear");
+    if (clr) clr.disabled = !all[wtList].length;
   };
   paint();
   chrome.storage.onChanged.addListener((ch, area) => {
-    if (area === "local" && (ch.knownWords || ch.knownInfo)) paint();
+    if (area === "local" && (ch.knownWords || ch.knownInfo || ch.studyInfo)) paint();
   });
+  tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; paint(); }));
+  if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; paint(); });
   if (filter) filter.addEventListener("input", paint);
   const doAdd = () => {
     const words = String(add.value || "").split(/[\s,，、;；\/]+/).map((x) => x.trim()).filter(Boolean);
     add.value = "";
-    knownAddWords(words);
+    wtAddWords(wtList, words, langPick);
   };
   if (addBtn) addBtn.addEventListener("click", doAdd);
   if (add) add.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doAdd(); } });
+  const clr = $("wtClear");
+  if (clr) clr.addEventListener("click", async () => {
+    const msg = wtList === "study"
+      ? t("wtClearStudyConfirm", "Remove every word from To study?")
+      : t("pinyinKnownClearConfirm", "Forget every word marked as known?");
+    if (!window.confirm(msg)) return;
+    const d = await wtLoad();
+    const hit = (w, i) => !langPick || wtBase(wtLangOf(w, i)) === wtBase(langPick);
+    if (wtList === "study") { for (const w of Object.keys(d.study)) if (hit(w, d.study[w])) delete d.study[w]; }
+    else {
+      d.words = d.words.filter((w) => !hit(w, d.info[w]));
+      for (const w of Object.keys(d.info)) if (!d.words.includes(w)) delete d.info[w];
+    }
+    wtSave(d);
+  });
+  const shown = async () => wtRows(await wtLoad(), wtList)
+    .filter((r) => !langPick || wtBase(r.l) === wtBase(langPick));
+  const fileBase = () => (wtList === "study" ? "words-to-study" : "known-words") + (langPick ? "-" + wtBase(langPick) : "");
   const csvCell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
   const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
   const csv = $("knownCsv"), anki = $("knownAnki");
   if (csv) csv.addEventListener("click", async () => {
-    const rows = knownRows(await knownLoad());
-    const lines = ["word,pinyin,meaning,added"].concat(rows.map((r) =>
-      [r.w, r.py, r.tr, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",")));
-    // BOM so Excel opens the Chinese as UTF-8.
-    knownDownload("known-words.csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+    const rows = await shown();
+    const lines = ["word,reading,meaning,language,added"].concat(rows.map((r) =>
+      [r.w, r.py, r.tr, r.l, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",")));
+    // BOM so Excel opens every script as UTF-8.
+    knownDownload(fileBase() + ".csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
   });
   if (anki) anki.addEventListener("click", async () => {
-    const rows = knownRows(await knownLoad());
+    const rows = await shown();
     // Anki's text import (File > Import) reads these header lines: tab
     // separated, HTML allowed, Basic note type, one deck. Front is the word,
-    // back is the pinyin over the meaning.
-    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:Subtwin known words",
-      "#columns:Front\tBack"];
+    // back is its reading over the meaning.
+    const deck = wtList === "study" ? "Subtwin words to study" : "Subtwin known words";
+    const head = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:" + deck, "#columns:Front\tBack"];
     const body = rows.map((r) => ankiCell(r.w) + "\t" + ankiCell(r.py) + (r.tr ? "<br>" + ankiCell(r.tr) : ""));
-    knownDownload("known-words-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
+    knownDownload(fileBase() + "-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
   });
+}
+
+// ---- saved language pairs ---------------------------------------------------
+// langPairs (sync): [{learn, native}], at most 8. The popup and the player
+// menu switch between them; pairAuto lets a video in a saved learning
+// language pick its pair (content.js, once per video).
+function initPairs() {
+  const box = $("optPairs");
+  if (!box) return;
+  const MAX = 8;
+  let pairs = [], cur = { learn: "", native: "" };
+  const name = (c) => { const e = self.YTDS_LANGS && self.YTDS_LANGS.get(c); return e ? e.native : c; };
+  const paint = () => {
+    box.textContent = "";
+    for (const p of pairs) {
+      const on = p.learn === cur.learn && p.native === cur.native;
+      const chip = document.createElement("span");
+      chip.className = "pair" + (on ? " on" : "");
+      const go = document.createElement("button");
+      go.type = "button"; go.className = "pair-go";
+      go.setAttribute("aria-pressed", on ? "true" : "false");
+      go.textContent = name(p.learn) + " \u2192 " + name(p.native);
+      go.addEventListener("click", () => chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native }));
+      const x = document.createElement("button");
+      x.type = "button"; x.className = "pair-x"; x.textContent = "\u00d7";
+      const rm = t("pairRemove", "Remove pair");
+      x.title = rm; x.setAttribute("aria-label", rm + " " + go.textContent);
+      x.addEventListener("click", () => chrome.storage.sync.set({ langPairs: pairs.filter((q) => q !== p) }));
+      chip.append(go, x);
+      box.appendChild(chip);
+    }
+    const saved = pairs.some((p) => p.learn === cur.learn && p.native === cur.native);
+    if (cur.learn && cur.learn !== cur.native && !saved && pairs.length < MAX) {
+      const add = document.createElement("button");
+      add.type = "button"; add.className = "pair-add";
+      add.textContent = "+ " + t("pairSave", "Save this pair");
+      add.addEventListener("click", () => chrome.storage.sync.set({ langPairs: pairs.concat([{ learn: cur.learn, native: cur.native }]) }));
+      box.appendChild(add);
+    }
+    if (!box.children.length) {
+      const e = document.createElement("span");
+      e.className = "odim";
+      e.textContent = t("pairsEmpty", "Choose a language you are learning above, then save the pair.");
+      box.appendChild(e);
+    }
+  };
+  const load = () => chrome.storage.sync.get({ langPairs: [], learnLang: "", targetLang: "zh-CN" }, (got) => {
+    got = got || {};
+    pairs = (Array.isArray(got.langPairs) ? got.langPairs : []).filter((p) => p && p.learn && p.native).slice(0, MAX);
+    cur = { learn: got.learnLang || "", native: got.targetLang || "" };
+    paint();
+  });
+  load();
+  chrome.storage.onChanged.addListener((c, area) => {
+    if (area === "sync" && (c.langPairs || c.learnLang || c.targetLang)) load();
+  });
+  const auto = $("pairAuto");
+  if (auto) {
+    chrome.storage.sync.get({ pairAuto: true }, (got) => { auto.checked = !(got && got.pairAuto === false); });
+    auto.addEventListener("change", () => chrome.storage.sync.set({ pairAuto: auto.checked }));
+  }
 }

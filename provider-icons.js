@@ -1,9 +1,9 @@
-// provider-icons.js — the little square in front of each provider in the
+// provider-icons.js: the little square in front of each provider in the
 // options list. Loaded by options.html only (the popup shows a text summary and
 // does not need this file).
 //
 // A strict CSP applies to extension pages, so a brand mark has to be INLINE SVG
-// in MARKS below — no remote URLs, no <img src> to a CDN. Until a mark is added
+// in MARKS below: no remote URLs, no <img src> to a CDN. Until a mark is added
 // for a provider, iconFor() renders a tinted monogram from providers.js
 // (tint + initials), so the list always looks finished.
 //
@@ -16,7 +16,7 @@
 
   // provider id -> single SVG path (24x24 viewBox), drawn in white on the
   // provider's tint. Sourced from Simple Icons (CC0 collection; the marks
-  // themselves remain their owners' trademarks) and generated — do not hand-edit
+  // themselves remain their owners' trademarks) and generated: do not hand-edit
   // between the markers.
   //
   // Not in Simple Icons, so they keep the monogram tile: 智谱 GLM, SiliconFlow,
@@ -51,8 +51,8 @@
   // <<< MARKS
 
   // Hand-drawn, not from Simple Icons (kept outside the generated markers):
-  // the custom endpoint is anyone's OpenAI-compatible server — most often a
-  // box of the user's own (Ollama, LM Studio) — so it wears a server stack.
+  // the custom endpoint is anyone's OpenAI-compatible server: most often a
+  // box of the user's own (Ollama, LM Studio), so it wears a server stack.
   // No status light: an LED nothing drives would always be lying (the icon
   // review, 2026-08-28). The vent slots are holes, so they take the tint.
   PATHS.custom =
@@ -90,7 +90,7 @@
     const box = document.createElement("span");
     box.className = "pico pico-mark";
     // Same tinted tile as the monogram, so a list mixing the two still reads as
-    // one set — the glyph is just drawn in white on top.
+    // one set: the glyph is just drawn in white on top.
     box.style.background = (provider && provider.tint) || "#3a3a3a";
     box.setAttribute("aria-hidden", "true");
     box.appendChild(document.importNode(svg, true));
@@ -100,7 +100,7 @@
   // A read-aloud family from the same company wears the same mark: OpenAI TTS
   // is OpenAI, and Qwen-TTS is 百炼. The rest (Google Cloud TTS, Azure, the
   // browser's own, ElevenLabs) have no mark of ours to borrow and keep their
-  // monogram — a Gemini spark on Google Cloud TTS would be the wrong badge on
+  // monogram: a Gemini spark on Google Cloud TTS would be the wrong badge on
   // the right company.
   const SAME_HOUSE = { "openai-tts": "openai", "qwen-tts": "qwen" };
 

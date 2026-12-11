@@ -92,10 +92,10 @@
     "message": "Vlastiti ključ (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automatski</b>: koristi YouTubeov prijevod cijele trake kad video to podržava, a kad ne, prebacuje se na pametne rečenice.<br><b>Cijela traka</b>: YouTubeov vlastiti prijevod; poravnat titl po titl. Pri čestom korištenju YouTube to može nakratko ograničiti — proširenje pričeka i pita ponovno.<br><b>Pametne rečenice</b>: od iscjepkanih titlova slaže cijele rečenice pa ih prevodi preko Googleova besplatnog endpointa — jasniji tekst od cijele trake na razbacanim zapisima, ali i tu često korištenje može naići na ograničenje; proširenje uspori i pokuša ponovno.<br><b>Vlastiti ključ</b>: sastavljenu rečenicu šalje pružatelju kojeg odabereš."
+    "message": "<b>Automatski</b>: koristi YouTubeov prijevod cijele trake kad video to podržava, a kad ne, prebacuje se na pametne rečenice.<br><b>Cijela traka</b>: YouTubeov vlastiti prijevod; poravnat titl po titl. Pri čestom korištenju YouTube to može nakratko ograničiti: proširenje pričeka i pita ponovno.<br><b>Pametne rečenice</b>: od iscjepkanih titlova slaže cijele rečenice pa ih prevodi preko Googleova besplatnog endpointa, jasniji tekst od cijele trake na razbacanim zapisima, ali i tu često korištenje može naići na ograničenje; proširenje uspori i pokuša ponovno.<br><b>Vlastiti ključ</b>: sastavljenu rečenicu šalje pružatelju kojeg odabereš."
   },
   "backendGtxHint": {
-    "message": "Koristi Googleov besplatni endpoint — pri čestom korištenju može nakratko ograničiti zahtjeve; proširenje samo uspori tempo i pokuša ponovno."
+    "message": "Koristi Googleov besplatni endpoint: pri čestom korištenju može nakratko ograničiti zahtjeve; proširenje samo uspori tempo i pokuša ponovno."
   },
   "backendStatusTlang": {
     "message": "Ovaj video: prijevod cijele trake (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Ovaj video: pametne rečenice (Google)"
   },
   "backendStatusLimited": {
-    "message": "Endpoint za prijevod ograničava zahtjeve — usporavam i automatski pokušavam ponovno. Već prevedeni retci i dalje rade."
+    "message": "Endpoint za prijevod ograničava zahtjeve: usporavam i automatski pokušavam ponovno. Već prevedeni retci i dalje rade."
   },
   "diagCopy": {
     "message": "Kopiraj dijagnostiku"
   },
   "diagCopied": {
-    "message": "Kopirano — zalijepi u e-poštu ili prijavu"
+    "message": "Kopirano: zalijepi u e-poštu ili prijavu"
   },
   "diagCopyFail": {
-    "message": "Kopiranje nije uspjelo — umjesto toga snimi zaslon"
+    "message": "Kopiranje nije uspjelo: umjesto toga snimi zaslon"
   },
   "backendStatusSame": {
-    "message": "Titlovi ovog videa već su na jeziku prijevoda — nema što prevoditi."
+    "message": "Titlovi ovog videa već su na jeziku prijevoda: nema što prevoditi."
   },
   "backendStatusNoTrack": {
     "message": "Za ovaj video nije pronađena traka titlova, pa nema što prikazati.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Zadrži postavke",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Vrati sve",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Isključi dvojezične titlove"
@@ -273,19 +273,19 @@
     "message": "Titlovi preuzeti"
   },
   "exportNoTrans": {
-    "message": "Za ovaj video nema prijevoda — pokušaj mehanizam Cijela traka ili drugi jezik prijevoda."
+    "message": "Za ovaj video nema prijevoda: pokušaj mehanizam Cijela traka ili drugi jezik prijevoda."
   },
   "exportLimited": {
-    "message": "YouTube trenutačno ograničava prijevod cijele trake — pokušaj za minutu. Prebaci „Mehanizam” na „Vlastiti ključ” i kartica izvoza nudi kvačicu koja to zaobilazi."
+    "message": "YouTube trenutačno ograničava prijevod cijele trake: pokušaj za minutu. Prebaci „Mehanizam” na „Vlastiti ključ” i kartica izvoza nudi kvačicu koja to zaobilazi."
   },
   "exportNoCues": {
-    "message": "Nema titlova za preuzimanje — pusti par sekundi da se titlovi učitaju, pa pokušaj ponovno."
+    "message": "Nema titlova za preuzimanje: pusti par sekundi da se titlovi učitaju, pa pokušaj ponovno."
   },
   "exportNotYoutube": {
     "message": "Za izvoz otvori stranicu YouTube videa."
   },
   "exportFailed": {
-    "message": "Izvoz nije uspio — osvježi stranicu i pokušaj ponovno."
+    "message": "Izvoz nije uspio: osvježi stranicu i pokušaj ponovno."
   },
   "updateNotesLabel": {
     "message": "Nakon ažuriranja otvori bilješke o izdanju"
@@ -319,7 +319,7 @@
     "message": "Stranica"
   },
   "byoSiteHint": {
-    "message": "Odaberi stranicu na kojoj imaš račun — to su dvije odvojene platforme i ključ s jedne druga ne prima."
+    "message": "Odaberi stranicu na kojoj imaš račun: to su dvije odvojene platforme i ključ s jedne druga ne prima."
   },
   "byoSiteGlobal": {
     "message": "Međunarodno"
@@ -388,7 +388,7 @@
     "message": "Trebaš pomoć pri postavljanju?"
   },
   "byoLocalHint": {
-    "message": "API ključ ostaje u ovom pregledniku, na ovom računalu, i ne sinkronizira se s tvojim računom. Ide samo na jedno mjesto: pružatelju kojeg odabereš, kao autorizacijsko zaglavlje u svakom zahtjevu — baš kao i tekst titlova."
+    "message": "API ključ ostaje u ovom pregledniku, na ovom računalu, i ne sinkronizira se s tvojim računom. Ide samo na jedno mjesto: pružatelju kojeg odabereš, kao autorizacijsko zaglavlje u svakom zahtjevu, baš kao i tekst titlova."
   },
   "byoErrNoProvider": {
     "message": "Prvo odaberi pružatelja."
@@ -397,53 +397,53 @@
     "message": "Prvo unesi API ključ, pa pritisni Spremi i testiraj."
   },
   "byoErrNoModel": {
-    "message": "Prvo odaberi model — uzmi jedan s popisa ili pritisni „Ispiši modele mojim ključem“."
+    "message": "Prvo odaberi model: uzmi jedan s popisa ili pritisni „Ispiši modele mojim ključem“."
   },
   "byoErrNoModelEmpty": {
     "message": "Ovaj pružatelj ne nudi popis. Prvo dohvati dostupne modele ili sam upiši naziv modela."
   },
   "byoErrNotApi": {
-    "message": "Ta adresa je odgovorila web-stranicom, ne API-jem — obično zid za prijavu ili mreža koja presreće zahtjeve. Provjeri adresu ili pokušaj drugu mrežu."
+    "message": "Ta adresa je odgovorila web-stranicom, ne API-jem: obično zid za prijavu ili mreža koja presreće zahtjeve. Provjeri adresu ili pokušaj drugu mrežu."
   },
   "byoErrBadBaseUrl": {
-    "message": "Osnovni URL API-ja mora biti puna adresa koja počinje s https:// — http:// radi samo za localhost i 127.0.0.1."
+    "message": "Osnovni URL API-ja mora biti puna adresa koja počinje s https://; http:// radi samo za localhost i 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "U adresi je ključ. Izvadi ga iz adrese i zalijepi u polje API ključa — adresa se sinkronizira s računom preglednika, polje ključa ne."
+    "message": "U adresi je ključ. Izvadi ga iz adrese i zalijepi u polje API ključa: adresa se sinkronizira s računom preglednika, polje ključa ne."
   },
   "byoErrNoPerm": {
     "message": "Bez dozvole za taj API host proširenje se ne može spojiti. Ponovno pritisni „Spremi i testiraj“ i dopusti pristup."
   },
   "byoErrAuth": {
-    "message": "Ključ je odbijen (401) — provjeri da je kopiran cijeli i da je još aktivan."
+    "message": "Ključ je odbijen (401): provjeri da je kopiran cijeli i da je još aktivan."
   },
   "byoErrForbiddenLocal": {
     "message": "Poslužitelj na ovom računalu odbio je poziv (403). Vjerojatno mu nije rečeno da dopusti proširenje: OLLAMA_ORIGINS za Ollama, prekidač CORS u LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Pružatelj je odbio ovaj poziv (403). Ključ je obično u redu, a račun nema dopuštenje — neplaćeni saldo, provjera identiteta na čekanju, model koji nije uključen ili regija. Provjeri račun u konzoli pružatelja."
+    "message": "Pružatelj je odbio ovaj poziv (403). Ključ je obično u redu, a račun nema dopuštenje: neplaćeni saldo, provjera identiteta na čekanju, model koji nije uključen ili regija. Provjeri račun u konzoli pružatelja."
   },
   "byoErrListAuth": {
     "message": "Ovaj ključ nema dopuštenje za čitanje popisa. Daj mu ga u nadzornoj ploči pružatelja, pa dohvati ponovno.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Pružatelj ograničava zahtjeve — usporavam i automatski pokušavam ponovno."
+    "message": "Pružatelj ograničava zahtjeve: usporavam i automatski pokušavam ponovno."
   },
   "byoErrLimitedTest": {
     "message": "Pružatelj ograničava zahtjeve. Pričekaj trenutak i pritisni ponovno."
   },
   "byoErrQuota": {
-    "message": "Ovaj račun je ostao bez kredita ili kvote za trenutno razdoblje — nadoplati ga u konzoli pružatelja da nastaviš."
+    "message": "Ovaj račun je ostao bez kredita ili kvote za trenutno razdoblje: nadoplati ga u konzoli pružatelja da nastaviš."
   },
   "byoErrBadRequest": {
-    "message": "Endpoint je odbio zahtjev — naziv modela ili osnovni URL možda nisu točni."
+    "message": "Endpoint je odbio zahtjev: naziv modela ili osnovni URL možda nisu točni."
   },
   "byoErrBadShape": {
-    "message": "Model nije odgovorio redak po redak kako je traženo, a ni manji ponovni pokušaji nisu uspjeli — pokušaj drugi model."
+    "message": "Model nije odgovorio redak po redak kako je traženo, a ni manji ponovni pokušaji nisu uspjeli: pokušaj drugi model."
   },
   "byoErrReasoning": {
-    "message": "Taj model je vratio samo lanac razmišljanja, bez prijevoda — odaberi model bez razmišljanja."
+    "message": "Taj model je vratio samo lanac razmišljanja, bez prijevoda: odaberi model bez razmišljanja."
   },
   "byoErrNetfail": {
     "message": "Ne mogu dohvatiti taj endpoint (mreža ili regionalno ograničenje)."
@@ -452,7 +452,7 @@
     "message": "Ne mogu dohvatiti tu adresu: poslužitelj nije pokrenut ili mu nije rečeno da dopusti proširenje (OLLAMA_ORIGINS za Ollama, prekidač CORS u LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Ovaj pružatelj ne može prevesti na odabrani jezik — promijeni jezik ili mehanizam."
+    "message": "Ovaj pružatelj ne može prevesti na odabrani jezik: promijeni jezik ili mehanizam."
   },
   "byoErrFailed": {
     "message": "Veza nije uspjela. Pokušaj za trenutak ponovno."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "„$MODEL$“ više nije na popisu ovog pružatelja — odaberi drugi gore.",
+    "message": "„$MODEL$“ više nije na popisu ovog pružatelja: odaberi drugi gore.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Modele nije bilo moguće ispisati — upiši naziv modela ručno."
+    "message": "Modele nije bilo moguće ispisati: upiši naziv modela ručno."
   },
   "optModelCustom": {
     "message": "Prilagođeno…"
   },
   "optNoModelsYet": {
-    "message": "Još nema popisa modela — dohvati ga ključem ili samo upiši naziv."
+    "message": "Još nema popisa modela: dohvati ga ključem ili samo upiši naziv."
   },
   "optNoModelsYetNoKey": {
-    "message": "Još nema popisa modela — dohvati ga ili samo upiši naziv."
+    "message": "Još nema popisa modela: dohvati ga ili samo upiši naziv."
   },
   "optModelEndpointId": {
-    "message": "Ovaj pružatelj traži ID krajnje točke iz vlastite konzole — u obliku prikazanom gore — a ne javni naziv modela."
+    "message": "Ovaj pružatelj traži ID krajnje točke iz vlastite konzole (u obliku prikazanom gore) a ne javni naziv modela."
   },
   "optShowKey": {
     "message": "Prikaži"
@@ -540,7 +540,7 @@
     "message": "Četiri stvari. Za korištenje ne moraš ništa postavljati."
   },
   "startS1Title": {
-    "message": "Otvori video — to je to"
+    "message": "Otvori video: to je to"
   },
   "startS1Body": {
     "message": "Bilo koji YouTube video koji ima titlove: oba retka pojave se sama."
@@ -573,7 +573,7 @@
     "message": "Jezik sučelja"
   },
   "uiLocaleAuto": {
-    "message": "Automatski — prema pregledniku"
+    "message": "Automatski: prema pregledniku"
   },
   "uiLocaleHint": {
     "message": "Jezik izbornika i postavki ovog proširenja. Poneka oznaka nacrtana na samom videu i dalje prati jezik preglednika. Jezik prijevoda bira se u prozorčiću; ploča „Jezici prijevoda“ samo odlučuje koje jezike prozorčić nudi."
@@ -606,7 +606,7 @@
     "message": "Titlovi uklj./isklj."
   },
   "cmdToggleTts": {
-    "message": "Čitanje naglas uklj./isklj."
+    "message": "Izgovoreni titlovi uklj./isklj."
   },
   "cmdToggleTransLine": {
     "message": "Prikaži ili sakrij redak prijevoda"
@@ -621,13 +621,13 @@
     "message": "Ove tipke drži Chrome, ne proširenje. Na početku ništa nije dodijeljeno; mogu se vezati tri stvari: titlovi uklj./isklj., čitanje naglas uklj./isklj. i prikaz ili sakrivanje retka prijevoda."
   },
   "optShortcutsFallback": {
-    "message": "Chrome tu stranicu odavde nije otvorio — zalijepi chrome://extensions/shortcuts u adresnu traku."
+    "message": "Chrome tu stranicu odavde nije otvorio: zalijepi chrome://extensions/shortcuts u adresnu traku."
   },
   "startTargetLabel": {
     "message": "Jezik prijevoda"
   },
   "startTargetHint": {
-    "message": "Pogođen iz jezičnih postavki preglednika pri instalaciji proširenja. Promijeni ovdje ako pogodak nije točan — u prozorčiću ga možeš mijenjati bilo kada."
+    "message": "Pogođen iz jezičnih postavki preglednika pri instalaciji proširenja. Promijeni ovdje ako pogodak nije točan: u prozorčiću ga možeš mijenjati bilo kada."
   },
   "aboutBlurb": {
     "message": "Subtwin prikazuje izvorni redak i vaš prijevod zajedno na YouTubeu, Netflixu i Crunchyrollu, uz pinyin, popis riječi koje znate i čitanje naglas, pa učite dok gledate. Otvoreni kod, besplatno, bez oglasa."
@@ -681,7 +681,7 @@
     "message": "Model nije odabran"
   },
   "exportUsesYouTube": {
-    "message": "Preuzimanje koristi YouTubeov vlastiti prijevod cijele trake — besplatno i ne troši tvoj API ključ."
+    "message": "Preuzimanje koristi YouTubeov vlastiti prijevod cijele trake: besplatno i ne troši tvoj API ključ."
   },
   "exportUseByo": {
     "message": "Prevedi vlastitim ključem (vjernije, troši kvotu)"
@@ -690,7 +690,7 @@
     "message": "Cijelu traku prevest će tvoj pružatelj tvojim ključem. Prije slanja ičega vidjet ćeš procjenu."
   },
   "exportConfirm": {
-    "message": "Prevesti $N$ redaka titlova s $NAME$ — otprilike $REQ$ zahtjeva na tvoju kvotu. Cijela traka napušta preglednik prema tom pružatelju; tijekom reprodukcije šalju se samo dijelovi koje stvarno gledaš.",
+    "message": "Prevesti $N$ redaka titlova s $NAME$: otprilike $REQ$ zahtjeva na tvoju kvotu. Cijela traka napušta preglednik prema tom pružatelju; tijekom reprodukcije šalju se samo dijelovi koje stvarno gledaš.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Ocijeni u Chrome Web Storeu"
   },
   "optNeedKey": {
-    "message": "Još nema ključa — ovog pružatelja ne možeš koristiti dok ga ne dodaš."
+    "message": "Još nema ključa: ovog pružatelja ne možeš koristiti dok ga ne dodaš."
   },
   "optNeedBase": {
-    "message": "Još nema adrese endpointa — ovog pružatelja ne možeš koristiti dok je ne uneseš."
+    "message": "Još nema adrese endpointa: ovog pružatelja ne možeš koristiti dok je ne uneseš."
   },
   "optBaseHint": {
-    "message": "Radi i osnovni URL i puni endpoint, npr. https://example.com/v1 ili https://example.com/v1/chat/completions. Server modela na ovom računalu uzima svoj port — http://localhost:11434/v1 za Ollama, http://localhost:1234/v1 za LM Studio. Ključ može ostati prazan; http radi samo za loopback adrese."
+    "message": "Radi i osnovni URL i puni endpoint, npr. https://example.com/v1 ili https://example.com/v1/chat/completions. Server modela na ovom računalu uzima svoj port: http://localhost:11434/v1 za Ollama, http://localhost:1234/v1 za LM Studio. Ključ može ostati prazan; http radi samo za loopback adrese."
   },
   "startS1Alt": {
     "message": "Shema reproduktora: izvorni redak i prevedeni redak pri dnu slike"
@@ -789,19 +789,19 @@
     "message": "U reproduktoru je mali izbornik"
   },
   "startS4Body": {
-    "message": "Mala strelica pokraj gumba za titlove otvara izbornik: titlovi, čitanje naglas, odabir teksta, sažetak videa i postavke — bez izlaska iz reproduktora."
+    "message": "Mala strelica pokraj gumba za titlove otvara izbornik: titlovi, čitanje naglas, odabir teksta, sažetak videa i postavke, bez izlaska iz reproduktora."
   },
   "startS4Alt": {
     "message": "Ilustracija reproduktora: mala strelica pokraj gumba za titlove, dolje desno, otvara mali izbornik"
   },
   "menuHintBubble": {
-    "message": "Čitanje naglas, sažetak videa, odabir teksta — sve iza ove male strelice"
+    "message": "Čitanje naglas, sažetak videa, odabir teksta: sve iza ove male strelice"
   },
   "troubleTitle": {
     "message": "Nešto nije u redu"
   },
   "troubleStep1": {
-    "message": "Prvo provjeri prekidač u prozorčiću — kad je isključen, cijeli sloj titlova ostaje sakriven."
+    "message": "Prvo provjeri prekidač u prozorčiću: kad je isključen, cijeli sloj titlova ostaje sakriven."
   },
   "troubleStep2": {
     "message": "Ima li ovaj video uopće titlove? Pokušaj gumb CC u reproduktoru: bez izvornika nema što prevoditi."
@@ -810,7 +810,7 @@
     "message": "Pokušaj popularan video. Ako sve ostalo radi, a samo ovaj ne, obično je u pitanju traka titlova ovog videa."
   },
   "troubleDiagHint": {
-    "message": "Još zapelo? Zalijepi dijagnostičke podatke u e-poštu ili prijavu — nose verziju, stanje mehanizma i što trenutna kartica radi, pa uštediš krug-dva dopisivanja."
+    "message": "Još zapelo? Zalijepi dijagnostičke podatke u e-poštu ili prijavu: nose verziju, stanje mehanizma i što trenutna kartica radi, pa uštediš krug-dva dopisivanja."
   },
   "langManage": {
     "message": "Upravljaj jezicima…"
@@ -819,7 +819,7 @@
     "message": "Jezici prijevoda"
   },
   "optNavReadaloud": {
-    "message": "Čitaj naglas"
+    "message": "Izgovoreni titlovi"
   },
   "ttsIntro": {
     "message": "Pročitaj prevedeni redak naglas. Vlastiti glasovi preglednika ne trebaju nikakav ključ; usluge u oblaku postavljaš i testiraš ovdje."
@@ -834,7 +834,7 @@
     "message": "Reprodukcija…"
   },
   "ttsPreviewFail": {
-    "message": "Reprodukcija nije uspjela — provjeri ključ i pokušaj Spremi i testiraj"
+    "message": "Reprodukcija nije uspjela: provjeri ključ i pokušaj Spremi i testiraj"
   },
   "ttsFetchVoices": {
     "message": "Dohvati puni popis ovog jezika svojim ključem"
@@ -854,10 +854,10 @@
     "message": "Natrag na svakodnevne glasove (prate jezik)"
   },
   "ttsVoicesNone": {
-    "message": "Ovaj pružatelj nema dodatnih glasova za ovaj jezik — ugrađeni i dalje rade."
+    "message": "Ovaj pružatelj nema dodatnih glasova za ovaj jezik: ugrađeni i dalje rade."
   },
   "ttsVoicesSuggested": {
-    "message": "Dohvaćeno $N$ glasova — to su prijedlozi ispod polja iznad.",
+    "message": "Dohvaćeno $N$ glasova: to su prijedlozi ispod polja iznad.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Većina vlastitih glasova preglednika instalirana je na ovom računalu i izgovara redak ovdje. Poneki nisu: Chrome nudi i mrežne glasove — one čija imena počinju s „Google“ — i za njih preglednik šalje redak proizvođaču. Kod pružatelja u oblaku tekst za izgovor ide samo pružatelju kojeg odabereš, a ključ ostaje na ovom računalu."
+    "message": "Većina vlastitih glasova preglednika instalirana je na ovom računalu i izgovara redak ovdje. Poneki nisu: Chrome nudi i mrežne glasove (one čija imena počinju s „Google“) i za njih preglednik šalje redak proizvođaču. Kod pružatelja u oblaku tekst za izgovor ide samo pružatelju kojeg odabereš, a ključ ostaje na ovom računalu."
   },
   "ttsEnableLabel": {
     "message": "Čitaj prijevod naglas u videu"
   },
   "ttsEnableHint": {
-    "message": "Kad je uključeno, prijevod svakog titla izgovara se čim se pojavi; redak čiji prijevod nije stigao na vrijeme preskače se, a ne nadoknađuje kasnije. Dok se redak izgovara, izvorni zvuk padne na razinu postavljenu dolje. Redak koji traje predugo malo uspori sliku i posudi prazninu iza sebe — i s glasovima u oblaku i s vlastitim glasovima preglednika; prekidač dolje drži usporavanje kako bi više redaka završilo."
+    "message": "Kad je uključeno, prijevod svakog titla izgovara se čim se pojavi; redak čiji prijevod nije stigao na vrijeme preskače se, a ne nadoknađuje kasnije. Dok se redak izgovara, izvorni zvuk padne na razinu postavljenu dolje. Redak koji traje predugo malo uspori sliku i posudi prazninu iza sebe: i s glasovima u oblaku i s vlastitim glasovima preglednika; prekidač dolje drži usporavanje kako bi više redaka završilo."
   },
   "langsIntro": {
     "message": "Koje jezike prijevoda nudi prozorčić."
@@ -946,7 +946,7 @@
     "message": "Kineski zaobljeni"
   },
   "ttsVolLabel": {
-    "message": "Glasnoća čitanja naglas"
+    "message": "Glasnoća izgovorenih titlova"
   },
   "ttsGroupPlayback": {
     "message": "Reprodukcija"
@@ -961,10 +961,10 @@
     "message": "Govori"
   },
   "ttsStatusOn": {
-    "message": "Čitanje naglas uklj."
+    "message": "Izgovoreni titlovi uklj."
   },
   "ttsOpenSettings": {
-    "message": "Postavke čitanja naglas"
+    "message": "Postavke izgovorenih titlova"
   },
   "ttsStatusCounts": {
     "message": "$N$ redaka ovaj video · $M$ preskočeno",
@@ -1007,7 +1007,7 @@
     "message": "Ovo računalo nema glasova za govor."
   },
   "ttsNoVoiceForLang": {
-    "message": "Ovo računalo nema glas koji čita $NAME$. Popis dolje su glasovi drugih jezika — odaberi jedan i redak će se pročitati s naglaskom tog jezika.",
+    "message": "Ovo računalo nema glas koji čita $NAME$. Popis dolje su glasovi drugih jezika: odaberi jedan i redak će se pročitati s naglaskom tog jezika.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Tražim glasove ovog računala…"
   },
   "ttsErrRefused": {
-    "message": "Pružatelj je odbio ovaj zahtjev — pokušaj drugi glas."
+    "message": "Pružatelj je odbio ovaj zahtjev: pokušaj drugi glas."
   },
   "ttsErrNoAudio": {
-    "message": "Zvuk nije stigao — pokušaj ponovno ili odaberi drugi glas."
+    "message": "Zvuk nije stigao: pokušaj ponovno ili odaberi drugi glas."
   },
   "startPicChop1": {
     "message": "ima dva velika",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "razloga jedan je",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Ima dva velika razloga,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "prvi je…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Više glasova…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Uključi titlove pa sažmi — sažetak se radi po traci titlova."
+    "message": "Uključi titlove pa sažmi: sažetak se radi po traci titlova."
   },
   "sumNeedKey": {
     "message": "Sažeci trebaju tvoju uslugu: bilo kojeg pružatelja s tvojim ključem u odjeljku prijevoda ili lokalni model na ovom računalu. Besplatni mehanizmi samo prevode. Ne sažimaju.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Endpoint za prijevod ograničava zahtjeve — nastavak za otprilike $SECONDS$ s.",
+    "message": "Endpoint za prijevod ograničava zahtjeve: nastavak za otprilike $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "Radi i osnovni URL i puni endpoint, npr. http://localhost:8880/v1 ili http://localhost:8880/v1/audio/speech (lokalni govorni poslužitelji kao Kokoro ili openai-edge-tts). Ključ može ostati prazan; obični http radi samo za loopback adrese."
   },
   "optTtsNeedUrl": {
-    "message": "Još nema adrese endpointa — ovog pružatelja ne možeš koristiti dok je ne dodaš."
+    "message": "Još nema adrese endpointa: ovog pružatelja ne možeš koristiti dok je ne dodaš."
   },
   "ttsSkipRefused": {
     "message": "pružatelj je odbio te zahtjeve"
@@ -1167,7 +1167,7 @@
     "message": "nema glasa za ovaj jezik"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ trenutačno ne može govoriti. Odaberi drugi u redu iznad — vlastiti glasovi preglednika su na tom popisu.",
+    "message": "$NAME$ trenutačno ne može govoriti. Odaberi drugi u redu iznad: vlastiti glasovi preglednika su na tom popisu.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Traka titlova nije stigla — automatski pokušavam ponovno. Žuriš? Osvježi stranicu da pokušaš odmah."
+    "message": "Traka titlova nije stigla: automatski pokušavam ponovno. Žuriš? Osvježi stranicu da pokušaš odmah."
   },
   "ttsCompleteLabel": {
     "message": "Pokušaj dovršiti svaki redak (slika uspori u gustim dijelovima)"
   },
   "ttsCompleteHint": {
-    "message": "Na većim brzinama dugi retci često izgube kraj zbog sljedećeg. Kad je ovo uključeno, slika uspori koliko retku treba — nikad ispod četvrtine odabrane brzine — i u prazninama se sustigne. Dok je slika toliko usporena, vlastiti zvuk videa padne niže od razine koju odabereš, sve do tišine."
+    "message": "Na većim brzinama dugi retci često izgube kraj zbog sljedećeg. Kad je ovo uključeno, slika uspori koliko retku treba (nikad ispod četvrtine odabrane brzine) i u prazninama se sustigne. Dok je slika toliko usporena, vlastiti zvuk videa padne niže od razine koju odabereš, sve do tišine."
   },
   "ttsCompleteHintText": {
     "message": "Na ovoj se brzini prilično retaka skraćuje. Uključi to i slika uspori gdje treba, pa ih više stigne do kraja."
@@ -1324,6 +1324,147 @@
     "placeholders": {
       "n": {
         "content": "$1"
+      }
+    }
+  },
+  "supportTitle": {
+    "message": "Podrži Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Podrži"
+  },
+  "supportBody": {
+    "message": "Subtwin je besplatan i takav će ostati, bez oglasa i bez računa. Ako ti pomaže u učenju, razvoj možeš podržati malom donacijom."
+  },
+  "provGroupFree": {
+    "message": "Besplatno i lokalno"
+  },
+  "provGroupGlobal": {
+    "message": "Globalni pružatelji"
+  },
+  "provGroupChina": {
+    "message": "Kinesko tržište"
+  },
+  "chipFree": {
+    "message": "Besplatno"
+  },
+  "chipFreeTier": {
+    "message": "Besplatna kvota"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (lokalno)"
+  },
+  "pinyinModeLabel": {
+    "message": "Izgovor iznad riječi"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Izgovori riječ pri prelasku mišem"
+  },
+  "menuHoverSpeak": {
+    "message": "Izgovaraj riječi"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Glas preglednika (besplatno)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Glas izgovorenih titlova"
+  },
+  "hoverSpeakOff": {
+    "message": "Isključeno"
+  },
+  "wordAiLabel": {
+    "message": "Koristi moj AI model za kartice riječi i izgovor"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+  },
+  "optNavWords": {
+    "message": "Rječnik"
+  },
+  "wtKnown": {
+    "message": "Poznate"
+  },
+  "wtStudy": {
+    "message": "Za učenje"
+  },
+  "wtLangLabel": {
+    "message": "Jezik"
+  },
+  "wtAllLangs": {
+    "message": "Svi jezici"
+  },
+  "wtClear": {
+    "message": "Isprazni popis"
+  },
+  "wtMoveStudy": {
+    "message": "Premjesti u Za učenje"
+  },
+  "wtMoveKnown": {
+    "message": "Označi kao poznato"
+  },
+  "wordCardSay": {
+    "message": "Izgovori"
+  },
+  "wordCardStudy": {
+    "message": "Za učenje"
+  },
+  "wordCardKnownBtn": {
+    "message": "Poznato"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above."
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Pravila o privatnosti"
+  },
+  "pairsLabel": {
+    "message": "Jezični parovi"
+  },
+  "pairSave": {
+    "message": "Spremi par"
+  },
+  "pairRemove": {
+    "message": "Ukloni par"
+  },
+  "pairAutoLabel": {
+    "message": "Odaberi par prema jeziku videa"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Prebačeno na $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
       }
     }
   }

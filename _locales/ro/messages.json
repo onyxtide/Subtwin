@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Învață limbi cu subtitrări duble: original și traducere împreună, cu pinyin și citire cu voce tare."
+    "message": "Învață limbi cu subtitrări duble: original și traducere împreună, cu pinyin și subtitrări vorbite tare."
   },
   "headerSub": {
     "message": "Subtitrări duble pentru învățarea limbilor"
@@ -89,10 +89,10 @@
     "message": "Cheia ta (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automat</b>: folosește traducerea pe pistă întreagă de la YouTube când videoclipul o suportă și trece la propoziții inteligente când nu.<br><b>Pistă întreagă</b>: traducerea proprie YouTube, aliniată linie cu linie. Folosirea intensă poate face ca YouTube să o limiteze temporar — extensia așteaptă și reîncearcă.<br><b>Propoziții inteligente</b>: reconstituie subtitrările fragmentate în propoziții complete, apoi le traduce prin endpointul gratuit Google — formulare mai bună decât pista întreagă pe piste dezordonate, dar folosirea intensă poate fi limitată și aici; extensia încetinește și reîncearcă.<br><b>Cheia ta</b>: trimite propoziția asamblată către furnizorul configurat."
+    "message": "<b>Automat</b>: folosește traducerea pe pistă întreagă de la YouTube când videoclipul o suportă și trece la propoziții inteligente când nu.<br><b>Pistă întreagă</b>: traducerea proprie YouTube, aliniată linie cu linie. Folosirea intensă poate face ca YouTube să o limiteze temporar: extensia așteaptă și reîncearcă.<br><b>Propoziții inteligente</b>: reconstituie subtitrările fragmentate în propoziții complete, apoi le traduce prin endpointul gratuit Google, formulare mai bună decât pista întreagă pe piste dezordonate, dar folosirea intensă poate fi limitată și aici; extensia încetinește și reîncearcă.<br><b>Cheia ta</b>: trimite propoziția asamblată către furnizorul configurat."
   },
   "backendGtxHint": {
-    "message": "Folosește endpointul gratuit Google — folosirea intensă poate fi limitată temporar; extensia își reglează ritmul și reîncearcă automat."
+    "message": "Folosește endpointul gratuit Google: folosirea intensă poate fi limitată temporar; extensia își reglează ritmul și reîncearcă automat."
   },
   "backendStatusTlang": {
     "message": "Acest videoclip: traducere pe pistă întreagă (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Acest videoclip: propoziții inteligente (Google)"
   },
   "backendStatusLimited": {
-    "message": "Limitat de endpointul de traducere — se încetinește și se reîncearcă automat. Liniile deja traduse rămân funcționale."
+    "message": "Limitat de endpointul de traducere: se încetinește și se reîncearcă automat. Liniile deja traduse rămân funcționale."
   },
   "backendStatusSame": {
-    "message": "Subtitrările acestui videoclip sunt deja în limba de traducere — nu e nimic de tradus."
+    "message": "Subtitrările acestui videoclip sunt deja în limba de traducere: nu e nimic de tradus."
   },
   "secLayout": {
     "message": "Aspect"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Păstrează setările",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Resetează tot",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Dezactivează subtitrările bilingve"
@@ -248,19 +248,19 @@
     "message": "Subtitrări descărcate"
   },
   "exportNoTrans": {
-    "message": "Nu există traducere pentru acest videoclip — încearcă motorul Pistă întreagă sau altă limbă de traducere."
+    "message": "Nu există traducere pentru acest videoclip: încearcă motorul Pistă întreagă sau altă limbă de traducere."
   },
   "exportLimited": {
-    "message": "YouTube limitează momentan traducerea întregii piste — încearcă din nou peste un minut. După ce schimbi Motor la Cheia ta, cardul de export va oferi o bifă care ocolește limita."
+    "message": "YouTube limitează momentan traducerea întregii piste: încearcă din nou peste un minut. După ce schimbi Motor la Cheia ta, cardul de export va oferi o bifă care ocolește limita."
   },
   "exportNoCues": {
-    "message": "Nu există subtitrări de descărcat — redă câteva secunde ca să se încarce, apoi reîncearcă."
+    "message": "Nu există subtitrări de descărcat: redă câteva secunde ca să se încarce, apoi reîncearcă."
   },
   "exportNotYoutube": {
     "message": "Deschide o pagină de videoclip YouTube pentru a exporta."
   },
   "exportFailed": {
-    "message": "Exportul a eșuat — reîncarcă pagina și reîncearcă."
+    "message": "Exportul a eșuat: reîncarcă pagina și reîncearcă."
   },
   "updateNotesLabel": {
     "message": "Deschide notele de lansare după actualizări"
@@ -294,7 +294,7 @@
     "message": "Site"
   },
   "byoSiteHint": {
-    "message": "Alege site-ul pe care te-ai înregistrat — cele două sunt platforme separate și o cheie de pe una nu e acceptată de cealaltă."
+    "message": "Alege site-ul pe care te-ai înregistrat: cele două sunt platforme separate și o cheie de pe una nu e acceptată de cealaltă."
   },
   "byoSiteGlobal": {
     "message": "Internațional"
@@ -355,7 +355,7 @@
     "message": "Ai nevoie de ajutor la configurare?"
   },
   "byoLocalHint": {
-    "message": "Cheia API rămâne în acest browser, pe acest computer, și nu este sincronizată cu contul tău. Merge într-un singur loc: la furnizorul pe care l-ai ales, ca antet de autorizare la fiecare cerere — la fel ca textul subtitrărilor."
+    "message": "Cheia API rămâne în acest browser, pe acest computer, și nu este sincronizată cu contul tău. Merge într-un singur loc: la furnizorul pe care l-ai ales, ca antet de autorizare la fiecare cerere, la fel ca textul subtitrărilor."
   },
   "byoErrNoProvider": {
     "message": "Alege mai întâi un furnizor."
@@ -364,50 +364,50 @@
     "message": "Introdu mai întâi o cheie API, apoi apasă Salvează și testează."
   },
   "byoErrNoModel": {
-    "message": "Alege mai întâi un model — alege unul din listă sau apasă „Listează modelele cu cheia mea”."
+    "message": "Alege mai întâi un model: alege unul din listă sau apasă „Listează modelele cu cheia mea”."
   },
   "byoErrNoModelEmpty": {
     "message": "Acest furnizor nu oferă nicio listă. Preia mai întâi modelele disponibile sau introdu tu numele modelului."
   },
   "byoErrNotApi": {
-    "message": "Acea adresă a răspuns cu o pagină web, nu cu API — de obicei un ecran de autentificare sau o rețea care interceptează cererile. Verifică adresa sau încearcă o altă rețea."
+    "message": "Acea adresă a răspuns cu o pagină web, nu cu API: de obicei un ecran de autentificare sau o rețea care interceptează cererile. Verifică adresa sau încearcă o altă rețea."
   },
   "byoErrBadBaseUrl": {
-    "message": "URL-ul de bază al API-ului trebuie să fie o adresă completă care începe cu https:// — http:// merge doar pentru localhost și 127.0.0.1."
+    "message": "URL-ul de bază al API-ului trebuie să fie o adresă completă care începe cu https://; http:// merge doar pentru localhost și 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Fără permisiunea de a accesa acel host API, extensia nu se poate conecta. Apasă din nou „Salvează și testează” și acordă accesul."
   },
   "byoErrAuth": {
-    "message": "Cheia a fost respinsă (401) — verifică dacă a fost copiată integral și e încă activă."
+    "message": "Cheia a fost respinsă (401): verifică dacă a fost copiată integral și e încă activă."
   },
   "byoErrForbiddenLocal": {
     "message": "Serverul de pe acest calculator a refuzat apelul (403). Cel mai probabil nu a fost configurat să permită extensia: OLLAMA_ORIGINS pentru Ollama, comutatorul CORS din LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Furnizorul a refuzat apelul (403). De obicei cheia e în regulă, dar contul nu are permisiunea — sold neachitat, o verificare de identitate încă în așteptare, un model neactivat sau regiunea. Verifică contul în consola furnizorului."
+    "message": "Furnizorul a refuzat apelul (403). De obicei cheia e în regulă, dar contul nu are permisiunea: sold neachitat, o verificare de identitate încă în așteptare, un model neactivat sau regiunea. Verifică contul în consola furnizorului."
   },
   "byoErrListAuth": {
     "message": "Cheia aceasta nu are dreptul să citească lista. Acordă-i permisiunea în panoul furnizorului și încearcă din nou.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Furnizorul limitează rata — încetinim și reîncercăm automat."
+    "message": "Furnizorul limitează rata: încetinim și reîncercăm automat."
   },
   "byoErrLimitedTest": {
     "message": "Furnizorul limitează cererile. Așteaptă un moment și apasă din nou."
   },
   "byoErrQuota": {
-    "message": "Contul nu mai are credit sau cotă pentru perioada curentă — reîncarcă-l din consola furnizorului ca să continui."
+    "message": "Contul nu mai are credit sau cotă pentru perioada curentă: reîncarcă-l din consola furnizorului ca să continui."
   },
   "byoErrBadRequest": {
-    "message": "Endpointul a refuzat cererea — numele modelului sau URL-ul de bază ar putea fi greșite."
+    "message": "Endpointul a refuzat cererea: numele modelului sau URL-ul de bază ar putea fi greșite."
   },
   "byoErrBadShape": {
-    "message": "Modelul nu a răspuns linie cu linie, iar reîncercările mai mici au eșuat și ele — încearcă alt model."
+    "message": "Modelul nu a răspuns linie cu linie, iar reîncercările mai mici au eșuat și ele: încearcă alt model."
   },
   "byoErrReasoning": {
-    "message": "Modelul a returnat doar lanțul de gândire, fără traducere — alege un model fără raționament intern."
+    "message": "Modelul a returnat doar lanțul de gândire, fără traducere: alege un model fără raționament intern."
   },
   "byoErrNetfail": {
     "message": "Nu se poate ajunge la acel endpoint (rețea sau restricție regională)."
@@ -416,7 +416,7 @@
     "message": "Nu se poate ajunge la această adresă: fie serverul nu rulează, fie încă nu permite accesul extensiei (OLLAMA_ORIGINS la Ollama, comutatorul CORS în LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Acest furnizor nu oferă limba aleasă — schimbă limba sau motorul."
+    "message": "Acest furnizor nu oferă limba aleasă: schimbă limba sau motorul."
   },
   "byoErrFailed": {
     "message": "Conexiunea a eșuat. Încearcă din nou imediat."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” nu mai este pe lista acestui furnizor — alege altul mai sus.",
+    "message": "“$MODEL$” nu mai este pe lista acestui furnizor: alege altul mai sus.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Nu s-au putut lista modelele — tastează numele modelului."
+    "message": "Nu s-au putut lista modelele: tastează numele modelului."
   },
   "optModelCustom": {
     "message": "Personalizat…"
   },
   "optNoModelsYet": {
-    "message": "Nicio listă de modele încă — obține una cu cheia ta sau tastează numele."
+    "message": "Nicio listă de modele încă: obține una cu cheia ta sau tastează numele."
   },
   "optNoModelsYetNoKey": {
-    "message": "Nicio listă de modele încă — obține una sau tastează numele."
+    "message": "Nicio listă de modele încă: obține una sau tastează numele."
   },
   "optModelEndpointId": {
-    "message": "Acest furnizor cere ID-ul endpoint-ului din propria consolă — în formatul arătat mai sus — nu un nume de model public."
+    "message": "Acest furnizor cere ID-ul endpoint-ului din propria consolă (în formatul arătat mai sus) nu un nume de model public."
   },
   "optShowKey": {
     "message": "Arată"
@@ -504,7 +504,7 @@
     "message": "Patru lucruri. Nu trebuie să configurezi nimic ca s-o folosești."
   },
   "startS1Title": {
-    "message": "Deschide un video — gata"
+    "message": "Deschide un video: gata"
   },
   "startS1Body": {
     "message": "Orice video YouTube cu subtitrări: cele două linii apar de la sine."
@@ -534,7 +534,7 @@
     "message": "Versiune"
   },
   "aboutBlurb": {
-    "message": "Subtwin afișează împreună rândul original și traducerea ta pe YouTube, Netflix și Crunchyroll, cu pinyin, o listă a cuvintelor pe care le știi și citire cu voce tare, ca să înveți în timp ce te uiți. Cod deschis, gratuit, fără reclame."
+    "message": "Subtwin afișează împreună rândul original și traducerea ta pe YouTube, Netflix și Crunchyroll, cu pinyin, o listă a cuvintelor pe care le știi și subtitrări vorbite tare, ca să înveți în timp ce te uiți. Cod deschis, gratuit, fără reclame."
   },
   "aboutPrivacy": {
     "message": "Extensia nu are un server al nostru și nu colectează statistici. Textul subtitrărilor ajunge doar la serviciile pe care le-ați ales: serviciul de traducere pe care îl selectați și, dacă le activați, furnizorul de vorbire pentru citirea cu voce tare și furnizorul configurat pentru rezumate. Cu propria cheie, cheia este stocată doar pe acest computer."
@@ -581,7 +581,7 @@
     "message": "Niciun model ales"
   },
   "exportUsesYouTube": {
-    "message": "Descărcarea folosește traducerea YouTube a întregii piste — gratuită și nu consumă cheia API."
+    "message": "Descărcarea folosește traducerea YouTube a întregii piste: gratuită și nu consumă cheia API."
   },
   "exportUseByo": {
     "message": "Traducere cu cheia mea (mai fidelă, consumă cotă)"
@@ -590,7 +590,7 @@
     "message": "Întreaga pistă va fi tradusă de furnizorul tău cu cheia ta. Vei vedea o estimare înainte de a se trimite ceva."
   },
   "exportConfirm": {
-    "message": "Traduci $N$ linii de subtitrare cu $NAME$ — aproximativ $REQ$ cereri din cota ta. Întreaga pistă părăsește browserul către acel furnizor; în timpul redării se trimit doar părțile pe care le vizionezi efectiv.",
+    "message": "Traduci $N$ linii de subtitrare cu $NAME$: aproximativ $REQ$ cereri din cota ta. Întreaga pistă părăsește browserul către acel furnizor; în timpul redării se trimit doar părțile pe care le vizionezi efectiv.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Evaluează-o în Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Nicio cheie încă — acest furnizor nu poate fi folosit până nu adaugi una."
+    "message": "Nicio cheie încă: acest furnizor nu poate fi folosit până nu adaugi una."
   },
   "optNeedBase": {
-    "message": "Nicio adresă de endpoint încă — acest furnizor nu poate fi folosit până nu introduci una."
+    "message": "Nicio adresă de endpoint încă: acest furnizor nu poate fi folosit până nu introduci una."
   },
   "optBaseHint": {
-    "message": "Merge și un base URL, și un endpoint complet, de ex. https://example.com/v1 sau https://example.com/v1/chat/completions. Un server de model pe acest calculator ia portul pe care îl folosește — http://localhost:11434/v1 pentru Ollama, http://localhost:1234/v1 pentru LM Studio. Cheia poate rămâne goală; http merge doar pentru adrese de loopback."
+    "message": "Merge și un base URL, și un endpoint complet, de ex. https://example.com/v1 sau https://example.com/v1/chat/completions. Un server de model pe acest calculator ia portul pe care îl folosește: http://localhost:11434/v1 pentru Ollama, http://localhost:1234/v1 pentru LM Studio. Cheia poate rămâne goală; http merge doar pentru adrese de loopback."
   },
   "startS1Alt": {
     "message": "Diagramă player: o linie originală și una tradusă, aproape de baza imaginii"
@@ -689,13 +689,13 @@
     "message": "Playerul ascunde un mic meniu"
   },
   "startS4Body": {
-    "message": "Săgeata mică de lângă butonul de subtitrări deschide un meniu: subtitrări, citire cu voce, selectare text, rezumat video și setări — fără a părăsi playerul."
+    "message": "Săgeata mică de lângă butonul de subtitrări deschide un meniu: subtitrări, subtitrări vorbite, selectare text, rezumat video și setări, fără a părăsi playerul."
   },
   "startS4Alt": {
     "message": "Ilustrația playerului: o săgeată mică lângă butonul de subtitrări, dreapta jos, deschide un mic meniu"
   },
   "menuHintBubble": {
-    "message": "Citire cu voce, rezumatul videoclipului, selectare text — totul e în spatele acestei săgeți"
+    "message": "Subtitrări vorbite, rezumatul videoclipului, selectare text: totul e în spatele acestei săgeți"
   },
   "langManage": {
     "message": "Gestionează limbile…"
@@ -762,7 +762,7 @@
     "message": "Limba interfeței"
   },
   "uiLocaleAuto": {
-    "message": "Automat — urmează browserul"
+    "message": "Automat: urmează browserul"
   },
   "uiLocaleHint": {
     "message": "Limba meniurilor și a setărilor extensiei. Câteva etichete desenate pe video urmează în continuare limba browserului. Limba de traducere a subtitrărilor se alege în fereastra extensiei; panoul „Limbi de traducere” decide doar ce limbi apar acolo."
@@ -795,7 +795,7 @@
     "message": "Activează sau dezactivează subtitrările"
   },
   "cmdToggleTts": {
-    "message": "Activează sau dezactivează citirea cu voce"
+    "message": "Activează sau dezactivează subtitrările vorbite"
   },
   "cmdToggleTransLine": {
     "message": "Afișează sau ascunde linia de traducere"
@@ -807,28 +807,28 @@
     "message": "Setează scurtăturile"
   },
   "optShortcutsHint": {
-    "message": "Chrome păstrează aceste taste, nu extensia. La început nu e asociat nimic; se pot asocia trei lucruri: subtitrări pornit/oprit, citire cu voce tare pornit/oprit și afișarea sau ascunderea liniei de traducere."
+    "message": "Chrome păstrează aceste taste, nu extensia. La început nu e asociat nimic; se pot asocia trei lucruri: subtitrări pornit/oprit, subtitrări vorbite tare pornit/oprit și afișarea sau ascunderea liniei de traducere."
   },
   "optShortcutsFallback": {
-    "message": "De aici pagina nu s-a deschis — lipește chrome://extensions/shortcuts în bara de adrese."
+    "message": "De aici pagina nu s-a deschis: lipește chrome://extensions/shortcuts în bara de adrese."
   },
   "startTargetLabel": {
     "message": "Limba de traducere"
   },
   "startTargetHint": {
-    "message": "Detectată din preferințele de limbă ale browserului la instalarea extensiei. Schimbă-o aici dacă e greșită — poți modifica oricând din popup."
+    "message": "Detectată din preferințele de limbă ale browserului la instalarea extensiei. Schimbă-o aici dacă e greșită: poți modifica oricând din popup."
   },
   "diagCopy": {
     "message": "Copiază info de diagnostic"
   },
   "diagCopied": {
-    "message": "Copiat — lipește-le într-un e-mail sau o problemă"
+    "message": "Copiat: lipește-le într-un e-mail sau o problemă"
   },
   "diagCopyFail": {
-    "message": "Copierea a eșuat — fă o captură de ecran"
+    "message": "Copierea a eșuat: fă o captură de ecran"
   },
   "optNavReadaloud": {
-    "message": "Citire cu voce"
+    "message": "Subtitrări vorbite"
   },
   "ttsIntro": {
     "message": "Citește linia tradusă cu voce tare. Vocile browserului nu au nevoie de nicio cheie; furnizorii cloud se configurează și se testează aici."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Majoritatea vocilor proprii ale browserului sunt instalate pe acest computer și citesc linia aici. Câteva nu sunt: Chrome oferă și voci online — cele ale căror nume încep cu „Google” — iar pentru acestea browserul trimite linia către producător. Cu un furnizor cloud, textul de rostit ajunge doar la furnizorul pe care l-ai ales, iar cheia rămâne pe acest dispozitiv."
+    "message": "Majoritatea vocilor proprii ale browserului sunt instalate pe acest computer și citesc linia aici. Câteva nu sunt: Chrome oferă și voci online (cele ale căror nume încep cu „Google”) iar pentru acestea browserul trimite linia către producător. Cu un furnizor cloud, textul de rostit ajunge doar la furnizorul pe care l-ai ales, iar cheia rămâne pe acest dispozitiv."
   },
   "ttsEnableLabel": {
     "message": "Citește traducerea cu voce tare în video"
   },
   "ttsVolLabel": {
-    "message": "Volum citire vocală"
+    "message": "Volumul subtitrărilor vorbite"
   },
   "ttsDuckLabel": {
     "message": "Audio original în timpul vorbirii"
@@ -863,7 +863,7 @@
     "message": "Vorbește"
   },
   "ttsStatusOn": {
-    "message": "Citire vocală pornită"
+    "message": "Subtitrări vorbite pornite"
   },
   "ttsStatusCounts": {
     "message": "$N$ linii acest video · $M$ omise",
@@ -897,7 +897,7 @@
     "message": "nu s-a auzit niciun sunet"
   },
   "ttsEnableHint": {
-    "message": "Când e activat, traducerea fiecărei linii e rostită pe măsură ce apare; o linie a cărei traducere nu e gata la timp e omisă, nu recuperată mai târziu. Cât timp se citește o linie, audio original scade la nivelul setat mai jos. O linie prea lungă încetinește puțin imaginea și împrumută pauza de după — atât cu vocile din cloud, cât și cu cea a browserului; comutatorul de mai jos menține încetinirea pentru a se termina mai multe linii."
+    "message": "Când e activat, traducerea fiecărei linii e rostită pe măsură ce apare; o linie a cărei traducere nu e gata la timp e omisă, nu recuperată mai târziu. Cât timp se citește o linie, audio original scade la nivelul setat mai jos. O linie prea lungă încetinește puțin imaginea și împrumută pauza de după: atât cu vocile din cloud, cât și cu cea a browserului; comutatorul de mai jos menține încetinirea pentru a se termina mai multe linii."
   },
   "ttsRegionLabel": {
     "message": "Regiune serviciu"
@@ -927,7 +927,7 @@
     "message": "Stil linie"
   },
   "ttsOpenSettings": {
-    "message": "Setări citire vocală"
+    "message": "Setări pentru subtitrările vorbite"
   },
   "ttsGroupPlayback": {
     "message": "Redare"
@@ -942,7 +942,7 @@
     "message": "Ceva nu merge"
   },
   "troubleStep1": {
-    "message": "Verifică mai întâi comutatorul din popup — dacă e oprit, tot stratul de subtitrări rămâne ascuns."
+    "message": "Verifică mai întâi comutatorul din popup: dacă e oprit, tot stratul de subtitrări rămâne ascuns."
   },
   "troubleStep2": {
     "message": "Are acest videoclip subtitrări deloc? Încearcă butonul CC din player: fără un original nu există nimic de tradus."
@@ -951,7 +951,7 @@
     "message": "Încearcă un videoclip popular. Dacă tot restul merge și doar acesta nu, de obicei e pista de subtitrări a videoclipului."
   },
   "troubleDiagHint": {
-    "message": "Tot nu merge? Lipește informațiile de diagnostic în e-mail sau în issue — conțin versiunea, starea motorului și ce face fila curentă, economisind un schimb de mesaje sau două."
+    "message": "Tot nu merge? Lipește informațiile de diagnostic în e-mail sau în issue: conțin versiunea, starea motorului și ce face fila curentă, economisind un schimb de mesaje sau două."
   },
   "ttsPreview": {
     "message": "Previzualizare"
@@ -960,7 +960,7 @@
     "message": "Se redă…"
   },
   "ttsPreviewFail": {
-    "message": "Nu s-a putut reda — verifică cheia, apoi apasă „Salvează și testează”"
+    "message": "Nu s-a putut reda: verifică cheia, apoi apasă „Salvează și testează”"
   },
   "ttsFetchVoices": {
     "message": "Preia lista completă a acestei limbi cu cheia ta"
@@ -980,10 +980,10 @@
     "message": "Înapoi la vocile obișnuite (urmează limba)"
   },
   "ttsVoicesNone": {
-    "message": "Acest furnizor nu are voci suplimentare pentru această limbă — cele integrate funcționează în continuare."
+    "message": "Acest furnizor nu are voci suplimentare pentru această limbă: cele integrate funcționează în continuare."
   },
   "ttsVoicesSuggested": {
-    "message": "S-au preluat $N$ voci — sunt sugestii sub câmpul de mai sus.",
+    "message": "S-au preluat $N$ voci: sunt sugestii sub câmpul de mai sus.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Vocile proprii ale browserului (gratuit)"
   },
   "ttsErrRefused": {
-    "message": "Furnizorul a refuzat cererea — încearcă o altă voce."
+    "message": "Furnizorul a refuzat cererea: încearcă o altă voce."
   },
   "ttsErrNoAudio": {
-    "message": "Audio-ul nu a ajuns — încearcă din nou sau alege altă voce."
+    "message": "Audio-ul nu a ajuns: încearcă din nou sau alege altă voce."
   },
   "popupVoiceMore": {
     "message": "Mai multe voci…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Activează mai întâi subtitrările pentru a face rezumatul — rezumatul este creat pe baza pistei de subtitrări."
+    "message": "Activează mai întâi subtitrările pentru a face rezumatul: rezumatul este creat pe baza pistei de subtitrări."
   },
   "sumNeedKey": {
     "message": "Rezumatul are nevoie de un serviciu al tău: un furnizor cu cheia ta, sau un model local pe acest calculator. Motoarele gratuite doar traduc, nu rezumă.",
@@ -1058,7 +1058,7 @@
     "message": "Rezumă din nou"
   },
   "sumFail": {
-    "message": "Rezumatul a eșuat — încearcă din nou mai târziu.",
+    "message": "Rezumatul a eșuat: încearcă din nou mai târziu.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Endpoint-ul de traducere limitează rata — se reia în aproximativ $SECONDS$ s.",
+    "message": "Endpoint-ul de traducere limitează rata: se reia în aproximativ $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Merge atât un URL de bază, cât și un endpoint complet, de ex. http://localhost:8880/v1 sau http://localhost:8880/v1/audio/speech (servere vocale locale precum Kokoro sau openai-edge-tts). Cheia poate rămâne goală; http simplu funcționează doar pentru adrese de loopback."
   },
   "optTtsNeedUrl": {
-    "message": "Încă nu există adresa endpointului — acest furnizor nu poate fi folosit până nu adaugi una."
+    "message": "Încă nu există adresa endpointului: acest furnizor nu poate fi folosit până nu adaugi una."
   },
   "ttsSkipRefused": {
     "message": "furnizorul a refuzat acele cereri"
@@ -1127,13 +1127,13 @@
     "message": "nu s-a putut contacta furnizorul"
   },
   "statusTrackRetry": {
-    "message": "Pista de subtitrări nu a sosit — se reîncearcă automat. Grăbit? Reîncarcă pagina ca să încerci imediat."
+    "message": "Pista de subtitrări nu a sosit: se reîncearcă automat. Grăbit? Reîncarcă pagina ca să încerci imediat."
   },
   "ttsCompleteLabel": {
     "message": "Încearcă să termini fiecare linie (imaginea încetinește în pasajele dense)"
   },
   "ttsCompleteHint": {
-    "message": "La viteze mai mari, liniile lungi își pierd adesea finalul în următoarea. Cu această opțiune, imaginea încetinește cât are nevoie linia — niciodată sub un sfert din viteza aleasă — și recuperează în goluri. Cât timp imaginea e încetinită atât de mult, sunetul original al videoclipului scade și mai jos decât nivelul setat de tine, până la tăcere."
+    "message": "La viteze mai mari, liniile lungi își pierd adesea finalul în următoarea. Cu această opțiune, imaginea încetinește cât are nevoie linia (niciodată sub un sfert din viteza aleasă) și recuperează în goluri. Cât timp imaginea e încetinită atât de mult, sunetul original al videoclipului scade și mai jos decât nivelul setat de tine, până la tăcere."
   },
   "ttsCompleteHintText": {
     "message": "La această viteză destule rânduri sunt tăiate. Cu această opțiune, imaginea încetinește cât e nevoie, astfel încât mai multe rânduri să fie citite întregi."
@@ -1162,7 +1162,7 @@
     "message": "nicio voce pentru această limbă"
   },
   "ttsNoVoiceForLang": {
-    "message": "Acest computer nu are o voce care să citească $NAME$. Lista de mai jos conține voci din alte limbi — alege una și linia va fi citită cu accentul acelei limbi.",
+    "message": "Acest computer nu are o voce care să citească $NAME$. Lista de mai jos conține voci din alte limbi: alege una și linia va fi citită cu accentul acelei limbi.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ nu poate vorbi acum. Alege altul din rândul de deasupra — vocile browserului tău sunt în acea listă.",
+    "message": "$NAME$ nu poate vorbi acum. Alege altul din rândul de deasupra: vocile browserului tău sunt în acea listă.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Adresa conține o cheie. Scoate-o din adresă și lipește-o în câmpul cheii API — adresa se sincronizează cu contul tău de browser, câmpul cheii nu."
+    "message": "Adresa conține o cheie. Scoate-o din adresă și lipește-o în câmpul cheii API: adresa se sincronizează cu contul tău de browser, câmpul cheii nu."
   },
   "backendStatusNoTrack": {
     "message": "Nu s-a găsit nicio pistă de subtitrare pentru acest videoclip, deci nu este nimic de afișat.",
@@ -1322,5 +1322,146 @@
   "popupSummarize": {
     "message": "Rezumă acest videoclip",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Susține Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Susține"
+  },
+  "supportBody": {
+    "message": "Subtwin este gratuit și va rămâne așa, fără reclame și fără cont. Dacă te ajută să înveți, poți susține dezvoltarea cu o mică donație."
+  },
+  "provGroupFree": {
+    "message": "Gratuite și locale"
+  },
+  "provGroupGlobal": {
+    "message": "Furnizori globali"
+  },
+  "provGroupChina": {
+    "message": "Piața chineză"
+  },
+  "chipFree": {
+    "message": "Gratuit"
+  },
+  "chipFreeTier": {
+    "message": "Nivel gratuit"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (local)"
+  },
+  "pinyinModeLabel": {
+    "message": "Pronunția deasupra cuvintelor"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Rostește cuvântul la trecerea mouse-ului"
+  },
+  "menuHoverSpeak": {
+    "message": "Rostește cuvintele"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Vocea browserului (gratuit)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Vocea subtitrărilor vorbite"
+  },
+  "hoverSpeakOff": {
+    "message": "Oprit"
+  },
+  "wordAiLabel": {
+    "message": "Folosește modelul meu AI pentru fișele de cuvinte și pronunție"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+  },
+  "optNavWords": {
+    "message": "Vocabular"
+  },
+  "wtKnown": {
+    "message": "Cunoscute"
+  },
+  "wtStudy": {
+    "message": "De studiat"
+  },
+  "wtLangLabel": {
+    "message": "Limbă"
+  },
+  "wtAllLangs": {
+    "message": "Toate limbile"
+  },
+  "wtClear": {
+    "message": "Golește lista"
+  },
+  "wtMoveStudy": {
+    "message": "Mută la De studiat"
+  },
+  "wtMoveKnown": {
+    "message": "Marchează ca cunoscut"
+  },
+  "wordCardSay": {
+    "message": "Ascultă"
+  },
+  "wordCardStudy": {
+    "message": "De studiat"
+  },
+  "wordCardKnownBtn": {
+    "message": "Cunoscut"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above."
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Politica de confidențialitate"
+  },
+  "pairsLabel": {
+    "message": "Perechi de limbi"
+  },
+  "pairSave": {
+    "message": "Salvează perechea"
+  },
+  "pairRemove": {
+    "message": "Elimină perechea"
+  },
+  "pairAutoLabel": {
+    "message": "Alege perechea după limba videoclipului"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Comutat la $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

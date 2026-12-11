@@ -8,13 +8,17 @@
 // also holds the popup-only picker state (ttsProvider / ttsVoice / ttsRegion /
 // ttsBaseUrl / langShown), and content.js holds ttsComplete, ttsFollowSpeed and learnLang, which only the
 // player side reads. Anything outside the overlap is written straight to sync
-// by whoever owns it — so a reset here has to name those keys explicitly rather
+// by whoever owns it, so a reset here has to name those keys explicitly rather
 // than trust set(DEFAULTS) to cover them.
 const DEFAULTS = {
   enabled: true,
   targetLang: "zh-CN",         // the reader's own language
   learnLang: "",               // the language being learned ("" = none set)
   ttsRead: "learn",            // read aloud the "learn" line or the "native" one
+  hoverSpeak: "browser",       // say a hovered word: "off" | "browser" | "voice"
+  langPairs: [],               // saved [{learn, native}] pairs, switched in one click
+  pairAuto: true,              // a video in a pair's learning language picks that pair
+  wordAi: false,               // word readings and cards from the reader's AI model
   uiLocale: "auto",            // interface language; "auto" = follow the browser
   uiSkin: "default",           // optional skin; "default" = the stylesheets as written
   ttsEnabled: false,           // read the translation line aloud (own key)
@@ -114,7 +118,7 @@ function outlineShadow(strokeHex, strokeOpacity) {
 const $ = (id) => document.getElementById(id);
 let state = { ...DEFAULTS };
 
-// v3.4 engine migration — READ-side only (mirrors content.js normalizeEngine).
+// v3.4 engine migration: READ-side only (mirrors content.js normalizeEngine).
 // "engine" wins when stored; otherwise an explicitly stored gtx survives and
 // everything else lands on "auto". Never written back on its own.
 function normalizeEngine(got) {
@@ -185,7 +189,7 @@ const LINE = {
 // ---- persistence ---------------------------------------------------------
 // One drag is one setting change. Writing on every `input` event turned a
 // single slider pull into tens of chrome.storage.sync writes, and Chrome
-// refuses them past 120 a minute — silently, since nothing read lastError.
+// refuses them past 120 a minute: silently, since nothing read lastError.
 // storage.onChanged then never fired either, so the preview here kept moving
 // while the subtitles on the video stopped: the worst shape a failure can take.
 // The value reaches `state` and the preview immediately; only the write waits.
@@ -223,7 +227,7 @@ function setKey(key, val) {
 // ---- live preview (mirrors content.js styleOverlay) ----------------------
 // English as the target is its own case: the original line IS English, so the
 // translation line shows the original's words rather than a translation of
-// them — which is exactly what the overlay shows on such a track, and what
+// them, which is exactly what the overlay shows on such a track, and what
 // stops the dropdown and the preview disagreeing. (Named here, above
 // paintPreview, because `t` is an element inside it.)
 // Which packaged locale holds a language's own strings. Target codes and
@@ -238,7 +242,7 @@ function sampleLocaleFor(lang) {
 }
 // The demo translation, in the language being translated INTO. It used to be
 // in the INTERFACE language, so an English interface previewing Chinese
-// subtitles showed a Spanish line — the reader had just picked Chinese from
+// subtitles showed a Spanish line: the reader had just picked Chinese from
 // the dropdown directly above it, and reasonably read that as "the choice did
 // not take". The line is fetched from the locale file for the target when we
 // ship one (an extension page may read its own packaged files, no permission
@@ -340,8 +344,8 @@ function paintSegs() {
 // ---- target language dropdown ---------------------------------------------
 // Only the languages this user keeps, in the order they arranged them, plus a
 // last entry into the manager. The full table is fifty long, and an <option>
-// cannot carry a remove button — the same wall that moved provider setup onto
-// the options page — so add/remove lives there too.
+// cannot carry a remove button: the same wall that moved provider setup onto
+// the options page, so add/remove lives there too.
 const MANAGE = "__manage__";
 
 function paintLearn() {
@@ -350,7 +354,7 @@ function paintLearn() {
   sel.textContent = "";
   const none = document.createElement("option");
   none.value = "";
-  none.textContent = t("learnLangNone", "—");
+  none.textContent = t("learnLangNone", "Not set");
   sel.appendChild(none);
   for (const l of self.YTDS_LANGS.all()) {
     const o = document.createElement("option");
@@ -363,6 +367,72 @@ function paintLearn() {
   if (rd) rd.value = state.ttsRead === "native" ? "native" : "learn";
   const row = $("ttsReadRow");
   if (row) row.hidden = !state.learnLang;
+  const hs = $("hoverSpeak");
+  if (hs) hs.value = ["off", "browser", "voice"].includes(state.hoverSpeak) ? state.hoverSpeak : "browser";
+  const hsRow = $("hoverSpeakRow");
+  if (hsRow) hsRow.hidden = !state.learnLang;
+  paintPairs();
+}
+
+// ---- saved language pairs ----------------------------------------------------
+const PAIRS_MAX = 8;
+function pairsNow() {
+  return (Array.isArray(state.langPairs) ? state.langPairs : [])
+    .filter((p) => p && p.learn && p.native).slice(0, PAIRS_MAX);
+}
+function pairName(code) {
+  const L = self.YTDS_LANGS;
+  const e = L && L.get(code);
+  return e ? e.native : code;
+}
+function pairIsCurrent(p) { return p.learn === state.learnLang && p.native === state.targetLang; }
+function paintPairs() {
+  const row = $("pairRow"), box = $("pairs");
+  if (!row || !box) return;
+  const pairs = pairsNow();
+  row.hidden = !state.learnLang && !pairs.length;
+  box.textContent = "";
+  for (const p of pairs) {
+    const chip = document.createElement("span");
+    chip.className = "pair" + (pairIsCurrent(p) ? " on" : "");
+    const go = document.createElement("button");
+    go.type = "button";
+    go.className = "pair-go";
+    go.setAttribute("aria-pressed", pairIsCurrent(p) ? "true" : "false");
+    go.textContent = pairName(p.learn) + " \u2192 " + pairName(p.native);
+    go.addEventListener("click", () => {
+      state.learnLang = p.learn;
+      state.targetLang = p.native;
+      chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native });
+      paintLangs();
+      paintTtsCard();
+    });
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "pair-x";
+    x.textContent = "\u00d7";
+    const rm = t("pairRemove", "Remove pair");
+    x.title = rm;
+    x.setAttribute("aria-label", rm + " " + go.textContent);
+    x.addEventListener("click", () => {
+      setKey("langPairs", pairsNow().filter((q) => q !== p));
+      paintPairs();
+    });
+    chip.append(go, x);
+    box.appendChild(chip);
+  }
+  const saved = pairs.some(pairIsCurrent);
+  if (state.learnLang && state.learnLang !== state.targetLang && !saved && pairs.length < PAIRS_MAX) {
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "pair-add";
+    add.textContent = "+ " + t("pairSave", "Save this pair");
+    add.addEventListener("click", () => {
+      setKey("langPairs", pairsNow().concat([{ learn: state.learnLang, native: state.targetLang }]));
+      paintPairs();
+    });
+    box.appendChild(add);
+  }
 }
 
 function paintLangs() {
@@ -379,7 +449,7 @@ function paintLangs() {
     const info = L.get(code);
     const o = document.createElement("option");
     o.value = code;
-    // Only one entry can be missing from the table — the stored target, kept
+    // Only one entry can be missing from the table: the stored target, kept
     // above precisely so it stays selectable. Skipping it made the dropdown go
     // blank instead: the reader could not see what they were translating into,
     // and the setting underneath was unchanged. A code this build does not
@@ -402,7 +472,7 @@ function paintExportSeg() {
   });
 }
 
-// Active tab id only — the tab id needs no "tabs" permission. We avoid reading
+// Active tab id only: the tab id needs no "tabs" permission. We avoid reading
 // tab.url (which would) and instead detect a non-YouTube page by a null reply
 // from sendToTab (no content script there to answer).
 function getActiveTab() {
@@ -418,7 +488,7 @@ function getActiveTab() {
 
 // `waitMs` bounds the wait. A content script that is alive but busy never calls
 // back and never sets lastError, so without a deadline this promise can simply
-// never settle — which is survivable while the caller only paints a line, and
+// never settle, which is survivable while the caller only paints a line, and
 // is not once a caller disables a button until it resolves. The settings page
 // has always bounded its equivalent at 800ms; this is the same number.
 function sendToTab(tabId, msg, waitMs) {
@@ -443,7 +513,7 @@ function sendToTab(tabId, msg, waitMs) {
 // The diagnostics button rides the engine status line and appears only when
 // that line is a complaint: beside a warning it reads as "copy THIS fault",
 // which is what a support reply needs. The permanent, tell-people-about-it
-// entry is on the settings page (About) — the commonest report, "no subtitles
+// entry is on the settings page (About): the commonest report, "no subtitles
 // at all", raises no warning for this to hang off.
 function paintDiagBtn() {
   const btn = $("diagCopy");
@@ -460,13 +530,13 @@ async function refreshEngineStatus() {
 
 // Codes that mean "not set up yet". The byo panel already says so ("not
 // configured · Configure…"), and the sentence the settings page uses for them
-// names a key field and a Save-and-test button the popup does not have — so
+// names a key field and a Save-and-test button the popup does not have, so
 // the status line stays out of it rather than pointing at controls that are
 // not here.
 const BYO_SETUP_CODES = new Set(["noKey", "noProvider"]);
 
 // The next ones over: their sentence is right, and it names something to press
-// — "Save and test", "List models with my key", the API base URL field — that
+// - "Save and test", "List models with my key", the API base URL field: that
 // lives on the settings page. Saying so here and offering no way there is the
 // same fault the repo has now fixed five times in other words, so the line
 // carries the door it is talking about. Codes NOT in this set are answered
@@ -477,8 +547,8 @@ const BYO_FIX_ON_SETUP = new Set([
 ]);
 
 // The summary button appears only where its panel can open: a page with a
-// player. Everything else about "can this be summarised" — a free engine, no
-// key, a video with no caption track — is answered by the panel itself, in the
+// player. Everything else about "can this be summarised": a free engine, no
+// key, a video with no caption track: is answered by the panel itself, in the
 // player, so there is exactly one predicate and it lives with the feature.
 function paintSumBtn(r) {
   const btn = $("sumOpen");
@@ -494,7 +564,7 @@ async function paintEngineStatus() {
   el.classList.remove("warn");
 
   // Ask the page what it is BEFORE the status line's early returns. The
-  // summary button answers one question — "does this page have a player" —
+  // summary button answers one question: "does this page have a player":
   // and that answer has nothing to do with how translation is going, but it
   // was being painted at the bottom of this function, past two returns. A
   // rate-limited engine or a failing own-key engine therefore made the button
@@ -502,8 +572,8 @@ async function paintEngineStatus() {
   // someone reaches for it.
   const tab = await getActiveTab();
   // With a deadline. This ask now runs BEFORE the two lines that used to
-  // return early, so a content script that is alive but busy — which never
-  // calls back and never sets lastError — would hold the whole status line,
+  // return early, so a content script that is alive but busy, which never
+  // calls back and never sets lastError: would hold the whole status line,
   // and the rate-limit warning that used to be painted without asking anyone
   // would stop appearing at all. 900ms: a tab that has not answered by then
   // has nothing to say that is worth the silence.
@@ -526,7 +596,7 @@ async function paintEngineStatus() {
       const st = onByo && got && got.ytdsByoStatus;
       if (st && st.code) byoCode = st.code;
     }
-  } catch (_e) { /* session storage unavailable — skip the limit line */ }
+  } catch (_e) { /* session storage unavailable: skip the limit line */ }
   if (limited) {
     el.textContent = t("backendStatusLimited",
       "翻译接口暂时限流，已自动放慢重试；已翻译的句子还在。");
@@ -557,7 +627,7 @@ async function paintEngineStatus() {
 
   if (!tab || tab.id == null) return;
   // Nothing answered, or a YouTube page with no player: the home page, search
-  // results, a channel — and, right after an installation, a video tab that
+  // results, a channel, and, right after an installation, a video tab that
   // was already open when the extension arrived. The popup used to say
   // nothing at all here, so someone who opened it on the wrong tab got a full
   // screen of settings and no hint that the thing they came for lives on a
@@ -574,16 +644,16 @@ async function paintEngineStatus() {
   }
 
   // Own-key is chosen and there is nothing behind it yet. The panel below says
-  // "DeepSeek — not set up · Configure…", which reads as a label on a setting;
+  // "DeepSeek, not set up · Configure…", which reads as a label on a setting;
   // what it does not say is that the setting is in force right now and nothing
   // will be translated while it stands. Own-key mode is not auto mode, so every
   // sentence below this point was skipped and the line simply went quiet on a
-  // video — three real-machine walks picked this out of the dropdown to see
+  // video: three real-machine walks picked this out of the dropdown to see
   // what it was and went back to the video waiting for subtitles.
   // After the wrong-tab sentence and before everything about THIS video:
   // someone standing on a channel page needs to be told where the subtitles
   // live first, and after that nothing below is true anyway while the engine
-  // has nothing behind it. Not a warning, either — an empty field the reader
+  // has nothing behind it. Not a warning, either: an empty field the reader
   // fills in one click is not a fault to file diagnostics about.
   if (onByo) {
     let keys = {}, okMap = {};
@@ -621,10 +691,10 @@ async function paintEngineStatus() {
     return;
   }
   // "Smart sentences (Google)" with no explanation reads as a bug when the
-  // user had YouTube's own translation yesterday — reported live in exactly
+  // user had YouTube's own translation yesterday: reported live in exactly
   // those words. When the reason is the rate limit on YouTube's endpoint, say
   // so. AFTER the same-language check: a video that needs no translation has
-  // nothing "filled in", whatever the gate says. And not only for auto — the
+  // nothing "filled in", whatever the gate says. And not only for auto: the
   // user who explicitly chose YouTube's translation and is silently getting
   // Google instead is the one who most deserves the explanation.
   if (r.tlangLimited && r.engine === "gtx" &&
@@ -636,7 +706,7 @@ async function paintEngineStatus() {
     return;
   }
 
-  // Own-key mode names the provider that is answering — the whole point of
+  // Own-key mode names the provider that is answering: the whole point of
   // choosing it is knowing it is in use.
   if (r.engine === "byo") {
     const p = self.YTDS_PROVIDERS && self.YTDS_PROVIDERS.get(r.provider);
@@ -648,7 +718,7 @@ async function paintEngineStatus() {
   if (state.engine !== "auto") return;      // manual choice: stay quiet
   // The page waited for a track, re-pressed CC, and found no caption text on
   // screen either: say so, with a door to the About pane's "Something not working"
-  // card. Not a warning — the diagnostics button is for faults, and a video
+  // card. Not a warning: the diagnostics button is for faults, and a video
   // without captions is not one.
   if (!r.engine && r.noTrack && !r.trackWait) {
     el.textContent = t("backendStatusNoTrack", "这个视频没有找到字幕轨，所以什么都显示不了。") + " ";
@@ -670,11 +740,11 @@ async function paintEngineStatus() {
 
 // ---- read-aloud status line --------------------------------------------------
 // One quiet line under the engine status, only while the options-page switch is
-// on: is a line sounding right now, which voice, and how this video went —
+// on: is a line sounding right now, which voice, and how this video went:
 // skipped lines are the answer to "why did some stay silent". One snapshot per
 // popup open; the counts are a hint, not a ledger.
 async function refreshTtsStatus() {
-  // The hint is (re)evaluated on every paint INCLUDING the early returns — a
+  // The hint is (re)evaluated on every paint INCLUDING the early returns: a
   // hint left standing after the status row hid is the stale-row bug class.
   // Null hides it until fresh engine data proves it should show.
   paintCompleteHint(null);
@@ -696,13 +766,13 @@ async function refreshTtsStatus() {
     // The engine falls back when a stored voice is not this provider's, so the
     // line must name the voice that will actually speak. When we cannot say
     // which that is, it names none: the family default is a guess, and for the
-    // browser's own voices there is not even one to guess with — the engine
+    // browser's own voices there is not even one to guess with: the engine
     // hands the line to whatever the system has picked, and no name here is
     // truer than the wrong name.
     const stored = state.ttsVoice || "";
     voice = ttsVoiceUsableHere(p, stored) ? stored : (p ? (p.defaultVoice || "") : stored);
   } catch (_e) { /* no voice shown, the line still counts */ }
-  // A bare "skipped 2" reads as a fault. Most of the time it is not one — the
+  // A bare "skipped 2" reads as a fault. Most of the time it is not one: the
   // translation simply had not arrived for those lines yet, which is the
   // engine catching up, not failing. Say which it was; the reason took two
   // rounds of guessing to establish when the number stood alone.
@@ -723,13 +793,13 @@ async function refreshTtsStatus() {
     // …but keep the counts once anything has been read. The reason used to
     // appear only when NOTHING had ever spoken, so it could stand alone;
     // now it also covers a provider that worked and then stopped, and on that
-    // video the lines that did play are still true — and one may be sounding
+    // video the lines that did play are still true, and one may be sounding
     // while the message is on screen. Dropping the counts there leaves a card
     // that says only "refused" over audio the reader can hear.
     // …and say where. The sentence names a button ("press Save and test")
     // that lives on the settings page; in this popup a reader looks around for
-    // it and does not find it. The line has always BEEN the door — its title
-    // and its chevron said so — but only to someone who already knew.
+    // it and does not find it. The line has always BEEN the door: its title
+    // and its chevron said so, but only to someone who already knew.
     const door = t("ttsOpenSettings", "朗读设置");
     el.textContent = (r.tts.spoken ? byoErrText(r.tts.err) + " · " + counts
       : byoErrText(r.tts.err)) + (door ? " · " + door : "");
@@ -741,7 +811,7 @@ async function refreshTtsStatus() {
   // would have used is the one belonging to the key that was just deleted:
   // the card said "Google cannot speak" at the top and "reading with Kore" at
   // the bottom, of the same provider, at the same moment. Only the counts are
-  // still true there — and they are worth keeping, because they carry the
+  // still true there, and they are worth keeping, because they carry the
   // reason (see skipWhyText).
   if (!ttsCardSpeaks) {
     if (!r.tts.spoken && !r.tts.skipped) return;   // nothing true left to say
@@ -761,9 +831,9 @@ async function refreshTtsStatus() {
 
 // The completeness switch's door. Shows only when THIS video at THIS speed is
 // audibly cutting tails (over/spoken >= 15%, at least 6 cuts, 12 lines heard,
-// rate >= 1.25) and the switch is off — the case where the reader does not
+// rate >= 1.25) and the switch is off: the case where the reader does not
 // know the cure exists (four-way review Q2, 4/4: hint over default-change; the panel
-// put the bar anywhere in 15-25%). It shipped at 25% — a number from BEFORE
+// put the bar anywhere in 15-25%). It shipped at 25%: a number from BEFORE
 // the speech-rate slope landed beside it: post-slope a 2x video runs ~20-25%
 // cut (measured 2026-09-01, 84% -> 25% on the same clip), so the door never
 // opened and the owner reported exactly that. One tap flips the real setting;
@@ -801,7 +871,7 @@ function initCompleteHint() {
 // Will the engine actually find this voice on THIS machine? For every provider
 // but one that is a question about the name's shape and the language it
 // carries. For the browser's own voices it is a question about the machine:
-// ttsVoiceOwned says yes to any of them (providers.js explains why — the worker
+// ttsVoiceOwned says yes to any of them (providers.js explains why: the worker
 // has no voice table), while ttsVoice rides storage.sync between machines, so
 // the name may be one that only the other machine has. content.js looks it up
 // for real and falls back to the system default when it is not there.
@@ -824,7 +894,7 @@ function ttsVoiceUsableHere(p, name) {
 }
 
 // The button carries a static aria-label ("read-aloud settings"), and an
-// aria-label WINS over the text inside — so a screen reader announced the
+// aria-label WINS over the text inside, so a screen reader announced the
 // destination and never the status itself. Fold both together: what it says,
 // then where it goes.
 // Why lines were skipped, in words. Only two answers are worth a viewer's
@@ -840,7 +910,7 @@ function skipWhyText(code) {
   }
   // …and these never reached a provider at all: the extension stopped at its
   // own door. No key stored, no endpoint typed, no host permission, no model
-  // — nothing left this machine, so "the provider refused those requests" is
+  // - nothing left this machine, so "the provider refused those requests" is
   // a statement about someone else's server for a request that was never
   // sent. It is the same shape as the privacy sentence next door: an
   // assertion about a system we did not talk to. Measured 2026-09-03 with the
@@ -854,12 +924,12 @@ function skipWhyText(code) {
   // provider has no voice for the language being read (Chirp 3 and Qwen-TTS
   // each speak a short list). Saying "not set up" would send someone to fix a
   // key that is fine, and saying the provider refused would be the same lie as
-  // above — the request was never made.
+  // above: the request was never made.
   if (code === "unsupportedTarget") {
     return t("ttsSkipNoVoice", "这家没有这门语言的音色");
   }
   // One step further out than the two above: the request DID leave, and
-  // nothing came back — no route, a blocked network, a local speech server
+  // nothing came back: no route, a blocked network, a local speech server
   // that is not listening, or the fifteen-second timeout on synthesis. Nobody
   // refused anything; there was no one on the other end to refuse. Reading
   // "the provider refused those requests" here sends someone to check a key
@@ -867,7 +937,7 @@ function skipWhyText(code) {
   if (code === "netfail") return t("ttsSkipNoNet", "连不上这家服务商");
   // Everything else is a provider's own refusal code (429, quota, auth…).
   // These used to map to the empty string, so the reader saw a bare
-  // "skipped 40" with nothing to act on — reported in exactly those words
+  // "skipped 40" with nothing to act on: reported in exactly those words
   // ("明明跳过了很多 它却不显示", 2026-08-31).
   if (code) return t("ttsSkipRefused", "服务商拒绝了请求");
   return "";
@@ -888,7 +958,7 @@ function ttsStatusA11y(el) {
 // page? A stored key is NOT enough: the key is saved before the test runs, so
 // Azure can hold a key and still be missing the region that becomes its
 // request host. Offering it would hand the user a switch that only produces
-// silence. Same predicate as options.js's ttsReady — they must not drift.
+// silence. Same predicate as options.js's ttsReady: they must not drift.
 // ("keyless" is the hook for the built-in speechSynthesis engine.)
 const TTS_REGION_OK = /^[a-z0-9]{1,42}$/;      // mirrors background.js resolveTts
 function ttsUsable(p, keys, region) {
@@ -897,7 +967,7 @@ function ttsUsable(p, keys, region) {
   // actually can: no speechSynthesis, no offer.
   if (p.localVoices && !(typeof speechSynthesis !== "undefined")) return false;
   // The custom server is configured by its ADDRESS; an empty key is a valid
-  // setup there (no Authorization header) — mirrors resolveTts. It has to be
+  // setup there (no Authorization header): mirrors resolveTts. It has to be
   // an address the WORKER will accept, not merely a non-empty string: that is
   // the gate resolveTts and the settings page both apply, and asking a looser
   // question here painted the card as ready to speak over an address the
@@ -920,7 +990,7 @@ let ttsPaintGen = 0;
 let ttsCardReady = false;
 // …and whether the STORED provider can sound. The card's own line already
 // explains a provider that cannot (see #ttsBroken); the engine's reply would
-// otherwise add a second, differently worded explanation of the same thing —
+// otherwise add a second, differently worded explanation of the same thing:
 // and byoErrNoKey's is "enter an API key first, then press Save and test",
 // naming a button that lives on the settings page, not here.
 let ttsCardSpeaks = true;
@@ -947,7 +1017,7 @@ async function paintTtsCard() {
     if (reg) {
       // A stored key is not a provider that can be reached. The host is an
       // OPTIONAL permission, and the reader can take it back from Chrome's own
-      // settings at any moment — after which every line fails with a
+      // settings at any moment: after which every line fails with a
       // permission error this card never saw coming, while the menu goes on
       // offering the provider as if it were ready. Keyless providers ask for
       // no host, so there is nothing to have lost.
@@ -959,7 +1029,7 @@ async function paintTtsCard() {
         try {
           // Chrome answers by callback or by promise depending on how it was
           // called; take whichever comes, and if neither can be had, keep the
-          // provider — hiding a working one is the worse mistake.
+          // provider: hiding a working one is the worse mistake.
           const r = chrome.permissions.contains({ origins: [p.origin + "/*"] },
             (ok) => fin(!chrome.runtime.lastError && !!ok));
           if (r && typeof r.then === "function") r.then((ok) => fin(!!ok), () => fin(true));
@@ -969,7 +1039,7 @@ async function paintTtsCard() {
       if (gen !== ttsPaintGen) return;  // the extra round trip is a newer paint's chance
       usable = withHost.filter(Boolean);
       current = reg.get(got && got.ttsProvider);
-      // The stored provider may have stopped being usable — a key cleared on
+      // The stored provider may have stopped being usable: a key cleared on
       // the settings page, an Azure region never filled in, or a machine that
       // simply never had the key (they live in storage.local; the provider
       // lives in sync, so a second computer arrives in exactly this state
@@ -978,11 +1048,11 @@ async function paintTtsCard() {
       // This card used to paint a keyless substitute in its place. Nothing
       // else agreed: resolveTts asks for the STORED provider and throws
       // noKey, the settings page locks its playback half, and the engine's
-      // own reply reached this same card as "enter an API key first" — under
+      // own reply reached this same card as "enter an API key first": under
       // a line naming the browser's voices. Three faces, one of them a
       // promise nothing would keep. So the card names the provider the engine
       // will actually use, says it cannot speak, and offers the picker as the
-      // fix — one hop, no page change, and the switch keeps meaning "I want
+      // fix: one hop, no page change, and the switch keeps meaning "I want
       // to hear this" rather than "this is available".
       speaks = !!current && usable.includes(current);
       // Azure with a key saved but no region is one field away from working;
@@ -1028,7 +1098,7 @@ async function paintTtsCard() {
         ? t("ttsErrNoRegion", "先填你 Azure Key 所在的服务区域（如 eastus）再测通。") + " "
         : tsub("ttsProviderMute", [(current.shortKey && t(current.shortKey, current.short)) ||
             current.short || current.name],
-          "$1$ 现在读不出声。在上面那一行换一家——浏览器自带的音色也在里面。");
+          "$1$ 现在读不出声。在上面那一行换一家，浏览器自带的音色也在里面。");
     if (say && muteWhy === "noRegion") {
       // The field is on the settings page: hang the same door on it that the
       // status line carries, rather than telling the reader to go find it.
@@ -1051,7 +1121,7 @@ async function paintTtsCard() {
 }
 
 // One dropdown, both dimensions: every voice of every provider that has its
-// key, grouped per provider once there is more than one — choosing a voice is
+// key, grouped per provider once there is more than one: choosing a voice is
 // choosing its provider (values are "providerId|voice", never bare: voice
 // names can repeat across providers).
 function ttsVoiceLabel(v) {
@@ -1069,7 +1139,7 @@ let ttsPick = { usable: [], current: null, voice: "", recents: [] };
 
 // The voice this family is actually speaking with. A stored voice can belong
 // to another machine (the choice syncs, the machine's voice list does not) or
-// to a provider that stopped offering it — in both cases the family's own
+// to a provider that stopped offering it: in both cases the family's own
 // first voice is what will be heard, so it is what the row must name.
 function voiceInUse(p, storedVoice, have) {
   if (!p) return "";
@@ -1096,7 +1166,7 @@ function familyVoices(p) {
 // empty until Chrome has built its table, and "voiceschanged" does not fire if
 // the table was already built when we asked (D67 refuted the poll shape on the
 // settings page for the same reason). So heal the paint rather than time the
-// machine — whenever this row draws an empty local list, draw it again shortly.
+// machine: whenever this row draws an empty local list, draw it again shortly.
 function localVoiceLate() {
   if (localVoiceRetry >= 8) return;
   localVoiceRetry++;
@@ -1104,7 +1174,7 @@ function localVoiceLate() {
   localVoiceTimer = setTimeout(paintTtsCard, 120 * localVoiceRetry);
 }
 
-// The row: mark, provider, voice — the shape the translation row has had all
+// The row: mark, provider, voice, the shape the translation row has had all
 // along. It carried both dimensions in a single dropdown until 2026-08-30,
 // which meant every configured family's voices in one list and no way to
 // browse ONE family without going to the settings page. Picking a voice still
@@ -1126,7 +1196,7 @@ function paintTtsVoicePick(usable, current, storedVoice, recents, speaks) {
     if (self.YTDS_ICONS) slot.appendChild(self.YTDS_ICONS.iconFor(current));
   }
   const label = (p) => (p.shortKey && t(p.shortKey, p.short)) || p.short || p.name;
-  // One family that can speak is not a choice to offer — the translation row
+  // One family that can speak is not a choice to offer: the translation row
   // hides its picker the same way and says the name instead.
   // …but a provider that CANNOT speak needs the picker whatever the count:
   // it is the fix, and hiding it behind "there is only one other" leaves the
@@ -1137,8 +1207,8 @@ function paintTtsVoicePick(usable, current, storedVoice, recents, speaks) {
     nameEl.hidden = many;
     if (!many && current) { nameEl.textContent = label(current); nameEl.title = nameEl.textContent; }
   }
-  // Rebuilt every paint, hidden or not: a family that stopped being usable —
-  // a key cleared, a host permission taken back — must not be left behind in
+  // Rebuilt every paint, hidden or not: a family that stopped being usable:
+  // a key cleared, a host permission taken back: must not be left behind in
   // the list as an option nobody can hear.
   sel.textContent = "";
   {
@@ -1157,7 +1227,7 @@ function paintTtsVoicePick(usable, current, storedVoice, recents, speaks) {
       if (p === dead) o.disabled = true;
       // Name only. The "best for Chinese" tag rides along on the settings
       // page and in the voice list, where there is room for it; in a picker
-      // capped at half a 360px row it is what gets clipped — measured, and it
+      // capped at half a 360px row it is what gets clipped: measured, and it
       // clips mid-word ("中文推"), which reads as a bug rather than a hint.
       o.textContent = label(p);
       sel.appendChild(o);
@@ -1173,7 +1243,7 @@ function paintTtsVoicePick(usable, current, storedVoice, recents, speaks) {
 }
 
 // The settings page can pull the ground out from under this card while it is
-// open — clearing the key of the provider in use, or filling in the region that
+// open: clearing the key of the provider in use, or filling in the region that
 // was missing. Without this the popup keeps offering a switch that can only
 // produce silence (or keeps hiding one that would now work).
 function initTtsWatch() {
@@ -1206,7 +1276,7 @@ function initTtsWatch() {
     });
   } catch (_e) { /* without it the card is simply as stale as it used to be */ }
   // The browser's own engine is the default, and its voice table arrives
-  // AFTER this page paints — the first synchronous getVoices() is empty in
+  // AFTER this page paints: the first synchronous getVoices() is empty in
   // every Chrome. Same reason as the settings page: without this the shipped
   // default has an empty voice menu here too.
   try {
@@ -1214,7 +1284,7 @@ function initTtsWatch() {
     if (synth && typeof synth.addEventListener === "function") {
       synth.addEventListener("voiceschanged", () => { paintTtsCard(); });
     }
-    // The event alone is not enough — it only comes if the table was NOT
+    // The event alone is not enough: it only comes if the table was NOT
     // already built when we asked. That half is handled where the list is
     // actually drawn (see the self-healing retry at the end of paintTtsVoices).
   } catch (_e) { /* an engine without the event simply paints once */ }
@@ -1222,11 +1292,11 @@ function initTtsWatch() {
 
 // ---- font picker -----------------------------------------------------------
 // What the font dropdown offers: "System default", then the fonts the reader
-// keeps (settings page, storage.local — per machine, because two computers
+// keeps (settings page, storage.local: per machine, because two computers
 // share almost no fonts: the reference Mac and Windows had 22 in common), and
 // the stored value itself when it is neither. Every offered font is installed
 // on THIS computer (chrome.fontSettings, read through fonts.js), and one that
-// cannot draw the line it is being picked for is listed but disabled — the
+// cannot draw the line it is being picked for is listed but disabled: the
 // reader's rule: what can be picked must really draw this line. The
 // original line's language comes from the tab (engineStatus.lang), the
 // translation line's from the target language.
@@ -1280,7 +1350,7 @@ async function probeFontsNow() {
   const langs = [tabLang, String(state.targetLang || "")].filter(Boolean);
   // A verdict is per font and language and does not go stale: the ones the
   // settings page (or an earlier open) already has are reused, and only
-  // the rest are measured — seconds on a Windows machine otherwise.
+  // the rest are measured: seconds on a Windows machine otherwise.
   const cached = await new Promise((res) => {
     try { chrome.storage.local.get({ fontCov: null }, (g) => res(g && g.fontCov)); } catch (_e) { res(null); }
   });
@@ -1295,7 +1365,7 @@ async function probeFontsNow() {
     }
   }
   if (need.length) {
-    // An imported font is measured like the rest — the rule "cannot draw
+    // An imported font is measured like the rest: the rule "cannot draw
     // this line, cannot be picked" has to hold for it too.
     const got = await Promise.all(need.filter((id) => F.isImport(id)).map((id) => F.ensureImported(document, id).then((ok) => [id, ok])));
     for (const [id, ok] of got) if (!ok) fontGone.add(id); else fontGone.delete(id);
@@ -1379,7 +1449,7 @@ function paintFontOptions() {
   };
   add("system", t("fontSystem", "系统默认"), "", false);
   const ids = keptFontIds();
-  // A font that cannot draw THIS line is not offered on this line — the
+  // A font that cannot draw THIS line is not offered on this line: the
   // kept list serves both lines, and the Latin faces kept for English
   // originals are only noise on a Chinese translation. Two exceptions: the
   // value in force stays visible (disabled, with the reason), and one
@@ -1388,7 +1458,7 @@ function paintFontOptions() {
   let hidden = 0;
   for (const id of ids) {
     const value = F.valueOf(id);
-    // An import whose copy is gone is not on this computer any more — said
+    // An import whose copy is gone is not on this computer any more: said
     // so, rather than "cannot draw", which would send the reader looking
     // for another font when the file is what went missing.
     if (fontGone.has(id)) {
@@ -1408,7 +1478,7 @@ function paintFontOptions() {
     sel.removeAttribute("aria-description");
   }
   if (cur !== "system" && !(F.isFont(cur) && ids.indexOf(F.idOf(cur)) >= 0)) {
-    // The stored value is not on offer — one of the keys that shipped through
+    // The stored value is not on offer: one of the keys that shipped through
     // 3.6, or a font synced from a computer that has it. It stays selected
     // and labelled as itself, so the dropdown shows what is really in force.
     // …and it is judged like the others: not on this computer, or unable
@@ -1485,12 +1555,12 @@ function initFontWatch() {
 }
 
 // ---- line-style card fold ----------------------------------------------------
-// Folded by default; opening it sticks (storage.local, per machine — screen
+// Folded by default; opening it sticks (storage.local, per machine: screen
 // habits are not preferences worth syncing). The ten controls then only occupy
 // the popup for people actually styling their lines.
 // A closed <select> changes value on every arrow key (Windows, Linux): a
-// keyboard user stepping down the list would fall off its last row — the
-// "manage…" row — straight into the settings page. While an arrow key is
+// keyboard user stepping down the list would fall off its last row: the
+// "manage…" row: straight into the settings page. While an arrow key is
 // down, that row is put back without leaving; picking it from the open
 // list (Enter) or with the mouse still goes.
 function guardArrows(sel) {
@@ -1523,19 +1593,19 @@ function initLineFold() {
 // ---- diagnostics ------------------------------------------------------------
 // One click, one plain-text bundle: exactly the facts a "translations don't
 // show up" report needs and that no user ever types by hand (store reviews
-// prove it). Field names stay English — the reader is the developer; values
+// prove it). Field names stay English: the reader is the developer; values
 // may be anything. Nothing here needs a new permission: version and UA are
 // local, gates come from session storage, and the page names itself through
 // the content script because the popup deliberately cannot read tab.url.
 // The bundle itself is built in diag.js, shared with the settings page. This
-// file used to carry its own older copy — the one behind the button that only
+// file used to carry its own older copy: the one behind the button that only
 // shows up when something is already wrong.
 async function buildDiagnostics() {
   return self.YTDS_DIAG.build(state);
 }
 
-// Collecting takes up to the tab-query deadline, and the answer — success or
-// failure — is a label swap. Three things were missing around that:
+// Collecting takes up to the tab-query deadline, and the answer: success or
+// failure: is a label swap. Three things were missing around that:
 // the button stayed live while collecting, so a second press started a second
 // collection and the two restore timers then fought over the label; the
 // restore text was read off the button rather than from its key; and the
@@ -1562,12 +1632,12 @@ async function onDiagCopy() {
     await navigator.clipboard.writeText(text);
     if (btn) {
       btn.classList.add("ok");
-      btn.textContent = t("diagCopied", "已复制 — 直接粘贴进邮件或 issue");
+      btn.textContent = t("diagCopied", "已复制，直接粘贴进邮件或 issue");
       restoreIn(2200);
     }
   } catch (_e) {
     if (btn) {
-      btn.textContent = t("diagCopyFail", "复制失败 — 请改用截图");
+      btn.textContent = t("diagCopyFail", "复制失败，请改用截图");
       restoreIn(2200);
     }
   } finally {
@@ -1578,7 +1648,7 @@ async function onDiagCopy() {
 
 // ---- BYO-key engine row ---------------------------------------------------
 // Everything configurable about an own-key engine lives on the options page
-// (options.js explains why — in short, a permission prompt can dismiss a popup
+// (options.js explains why: in short, a permission prompt can dismiss a popup
 // and take the callback with it). The popup only reports what is set up and
 // links there; it never reads or writes the key itself.
 const P = self.YTDS_PROVIDERS;
@@ -1592,11 +1662,11 @@ function activeProvider() {
   return (P && P.get(state.byoProvider)) || null;
 }
 
-// "Set up" means a saved key — except the custom endpoint, whose whole
+// "Set up" means a saved key: except the custom endpoint, whose whole
 // configuration may be just a base URL (a keyless local server), and the
 // keyless presets (Ollama), where the only proof there is anything at that
 // address is a passed Save-and-test (byoOk). Keys alone answered this until
-// 2026-09-01: a tested Ollama was then offered nowhere — the menu skipped it,
+// 2026-09-01: a tested Ollama was then offered nowhere, the menu skipped it,
 // the panel row called it unconfigured, and the picker sat empty at full CSS
 // width because its value matched no option.
 // One function because two surfaces ask: the panel row says WHETHER, the status
@@ -1636,7 +1706,7 @@ function paintByoPanel() {
     sum.textContent = notSet;
     sum.hidden = false;
     if (pick) pick.hidden = true;
-    // No provider chosen at all — the factory state, and the state a reset
+    // No provider chosen at all: the factory state, and the state a reset
     // returns to. This return used to skip paintModelBtn, so a panel that had
     // once been configured kept the model button and its hidden 配置…: after a
     // reset the row said "not set up" and offered no way in. The status line
@@ -1651,7 +1721,7 @@ function paintByoPanel() {
   // Two different questions: which providers are set up (a saved key), and
   // which of those have actually answered a request (byoOk, written by the
   // settings page when a test passes). With more than one set up, switching
-  // between them is a popup-sized job — going to the settings page to click a
+  // between them is a popup-sized job: going to the settings page to click a
   // name was both slower and, until this release, a way to end up on a
   // provider with no key at all.
   chrome.storage.local.get({ byoKeys: {}, byoOk: {} }, (got) => {
@@ -1661,10 +1731,10 @@ function paintByoPanel() {
     const configured = (P ? P.list : []).filter(isSetUp);
     const model = state.byoModel || p.defaultModel || "";
     // The model used to be half of this line's text. It is now the row's own
-    // control, because it is the part that changes — and the part a reader
+    // control, because it is the part that changes, and the part a reader
     // compares against a bill or a doc.
     // Only an LLM has a model to name. DeepL is a translation API with one
-    // endpoint and nothing to choose, and the row offered it "未选模型" —
+    // endpoint and nothing to choose, and the row offered it "未选模型":
     // a control for a question that provider does not have. The settings page
     // has always guarded this (paintModelRow returns for kind !== "llm"); the
     // popup did not.
@@ -1674,9 +1744,9 @@ function paintByoPanel() {
       if (pick) pick.hidden = true;
       sum.hidden = false;
       // "Untested" is said in the dropdown when two or more are configured, and
-      // was silent for the reader with exactly one — who is the likeliest to be
+      // was silent for the reader with exactly one: who is the likeliest to be
       // looking at a key that has never answered anything.
-      sum.textContent = !isSetUp(p) ? label + " — " + notSet
+      sum.textContent = !isSetUp(p) ? label + ": " + notSet
         : okMap[p.id] ? label
         : label + " · " + t("popupByoUntested", "未验证");
       sum.title = sum.textContent;
@@ -1702,7 +1772,7 @@ function paintByoPanel() {
 
 // A native select is as wide as its WIDEST option, not the one it is showing.
 // With "SiliconFlow · 未验证" in the list, "DeepL" sat in a box twice the width
-// of the word — reported from the real machine with a screenshot. So the box
+// of the word: reported from the real machine with a screenshot. So the box
 // asks for what is on screen; the CSS cap on half the row still applies, and a
 // longer name simply hits it.
 function fitPickWidth(sel) {
@@ -1729,7 +1799,7 @@ function onPickProvider() {
   if (!id || id === state.byoProvider) return;
   // Whatever is on screen belongs to the provider being left. The select can be
   // changed from the keyboard, which fires no click for the outside-click
-  // handler to catch, so an open menu would otherwise stay — offering the old
+  // handler to catch, so an open menu would otherwise stay: offering the old
   // family's models under the new family's name.
   closeModelMenu();
   chrome.storage.sync.get({ byoModelBy: {} }, (got) => {
@@ -1757,7 +1827,7 @@ function paintModelBtn(model) {
       const b = document.createElement("b");
       b.textContent = name;
       btn.appendChild(b);
-      // Long ids — deepseek-v4-flash, an Ollama tag — ellipsize on a 360px row.
+      // Long ids (deepseek-v4-flash, an Ollama tag) ellipsize on a 360px row.
       btn.title = name;
     }
   }
@@ -1770,7 +1840,7 @@ function paintModelBtn(model) {
 }
 
 // ---- recent picks ----------------------------------------------------------
-// Newest first, at most five, in storage.LOCAL — never sync. A recent entry
+// Newest first, at most five, in storage.LOCAL, never sync. A recent entry
 // names a provider whose key lives on THIS machine, so a synced list would
 // offer the other machine models it has no key for. What deserves to travel is
 // the choice in force, and that already rides sync.
@@ -1804,7 +1874,7 @@ function recentsPush(store, providerId, id) {
 // ---- the model menu --------------------------------------------------------
 // Read-only by design. Everything it offers is already on this machine: the
 // short list we ship, whatever the settings page fetched with this key, and
-// what was picked recently. The popup never fetches — a request from a window
+// what was picked recently. The popup never fetches: a request from a window
 // that dies the moment focus leaves it reads as a broken extension, and a
 // catalogue call on a paid key is not something to spend on a glance.
 const MENU_MAX = 8;
@@ -1819,7 +1889,7 @@ function askWorker(msg) {
 }
 
 // Which stored catalogue belongs to the endpoint and key in force. The worker
-// answers with the endpoint and a one-way fingerprint of the key — this window,
+// answers with the endpoint and a one-way fingerprint of the key: this window,
 // like the settings page, never holds a key value.
 async function cachedCatalog(kind, providerId) {
   const tag = await askWorker({ type: "catalogTag",
@@ -1841,7 +1911,7 @@ async function modelMenuItems(p) {
   const add = (id) => { if (id && !seen.has(id)) { seen.add(id); out.push(id); } };
   // The one in use goes first and is never left out. It may have been typed on
   // the settings page, fetched by a key this machine no longer has, or chosen
-  // on another machine — the choice syncs, the catalogue does not — and a menu
+  // on another machine (the choice syncs, the catalogue does not) and a menu
   // that dropped it would read as the model having been unset.
   add(current);
   for (const r of await recentsRead(RECENT_MODELS)) if (r.p === p.id) add(r.id);
@@ -1913,7 +1983,7 @@ async function openModelMenu() {
 
 // Storage first, screen after: a click that lands outside an extension popup
 // can close the whole window with it, and a switch that only reached the screen
-// is a switch that did not happen. Both keys in one write — byoModel is what
+// is a switch that did not happen. Both keys in one write: byoModel is what
 // the worker reads next, byoModelBy is what brings this model back after a hop
 // to another provider and back.
 async function onPickModel(id) {
@@ -1932,7 +2002,7 @@ async function onPickModel(id) {
   });
   // The provider picker is one click away from this menu, and this read has
   // just been to storage and back. If the reader switched providers in that
-  // window, byoModel now belongs to the other one — writing ours over it would
+  // window, byoModel now belongs to the other one: writing ours over it would
   // leave the row naming a model that provider cannot use. The per-provider
   // memory is still worth keeping, so it is written either way, below.
   const stillOurs = state.byoProvider === p.id;
@@ -1958,7 +2028,7 @@ async function onPickModel(id) {
 // ---- the voice menu -------------------------------------------------------
 // Twin of the model menu, and for the same reason: one family at a time. The
 // voice in use first, then what was picked lately, then the rest of that
-// family — and the last row is the settings page, which is the only place that
+// family, and the last row is the settings page, which is the only place that
 // can fetch a language's full catalogue and play it before you commit.
 //
 // Not capped the way models are: a family's voices ARE this control's subject,
@@ -1979,7 +2049,7 @@ async function voiceMenuItems(p) {
   }
   familyVoices(p).forEach(add);
   // What this key fetched on the settings page. The machine's own voices are
-  // never cached — they are asked for fresh, and they belong to this machine.
+  // never cached: they are asked for fresh, and they belong to this machine.
   if (!p.localVoices) {
     const hit = await cachedCatalog("v " + (voiceLang() || ""), p.id);
     if (hit) {
@@ -2132,7 +2202,7 @@ function showExportMsg(text, kind) {
   el.classList.remove("ok", "err");
   if (kind) el.classList.add(kind);
   el.hidden = !text;
-  // 成功和失败是转折，念。进度和倒计时的 kind 是 null —— 它们一分钟来八十次，
+  // 成功和失败是转折，念。进度和倒计时的 kind 是 null，它们一分钟来八十次，
   // 正是不能念的那一类。
   if (kind === "ok" || kind === "err") announceExport(text);
 }
@@ -2142,7 +2212,7 @@ function showExportMsg(text, kind) {
 // and it sends the WHOLE track to their provider (playback only ever sends the
 // sentences actually watched). Both are said out loud before anything is sent,
 // and the run can be stopped while it works.
-let exportByo = false;           // transient, like exportVariant — never stored
+let exportByo = false;           // transient, like exportVariant, never stored
 let exportPoll = null;           // progress poll while a download runs
 
 function byoExportOffered() {
@@ -2154,21 +2224,21 @@ function paintExportEngine() {
   const note = $("exportEngineNote");
   if (!row || !note) return;
   const offered = byoExportOffered();
-  // "Original only" has nothing to translate — the choice would be a no-op.
+  // "Original only" has nothing to translate: the choice would be a no-op.
   if (!offered) exportByo = false;
   row.hidden = !offered;
   $("exportByo").checked = exportByo;
   note.hidden = !offered;
   note.textContent = exportByo
     ? t("exportByoNote", "整片字幕会交给你的服务商、用你的 Key 翻译，消耗额度；点导出后会先给出预估。")
-    : t("exportUsesYouTube", "导出用的是 YouTube 自带的整轨翻译——免费，不消耗你的 API。");
+    : t("exportUsesYouTube", "导出用的是 YouTube 自带的整轨翻译，免费，不消耗你的 API。");
   note.classList.toggle("warn", exportByo);
 }
 
 // The one panel whose whole job is to tell you what something will cost before
 // you agree to it. It used to appear with no role, no name and no focus move:
 // a keyboard user pressed Download, focus stayed on the button, and the
-// estimate was announced to nobody. Escape now cancels it too — there was no
+// estimate was announced to nobody. Escape now cancels it too: there was no
 // keydown handler anywhere in this popup.
 // The two opacity sliders run 0..1 and their badges read as a percentage, so
 // a screen reader announced "0.6" beside a label that says 60%. One helper
@@ -2187,13 +2257,13 @@ function showConfirm(text) {
   const go = $("exportGo");
   if (go) { try { go.focus(); } catch (_e) { /* ignore */ } }
 }
-// dismissed: the READER closed this — Escape, or the back link. Then focus
+// dismissed: the READER closed this, Escape, or the back link. Then focus
 // belongs on the control that opened it, rather than falling to the top of the
 // document. Most callers are not that: they close the panel because the
 // estimate on it went stale (the engine changed, the variant changed, the
 // own-key box was ticked), and the reader is still on the control they just
 // used. Moving them off it mid-thought is the opposite of what putting focus
-// back is for. The export path is not a dismissal either — it focuses the
+// back is for. The export path is not a dismissal either: it focuses the
 // button it is about to disable, which drops focus to the body.
 // Same contract as hideConfirm: dismissed = the reader backed out, so focus
 // returns to the button that opened it.
@@ -2239,7 +2309,7 @@ function startPoll(tabId) {
     const s = await sendToTab(tabId, { type: "exportStatus" });
     if (!s || !s.ok) return;
     if (!s.running) { stopPoll(); return; }
-    // Rate-limit waits get a live countdown — a frozen "generating…" over a
+    // Rate-limit waits get a live countdown: a frozen "generating…" over a
     // 2-minute gate reads as a hang (reported from the real machine). The seconds come from the
     // run's own waitUntil (whole-track gate) or the BYO lane's session gate.
     const waitUntil = Number(s.waitUntil) || 0;
@@ -2339,7 +2409,7 @@ async function onExportClick() {
     showConfirm(tsub("exportConfirm",
       [name, String(plan.lines), String(plan.requests)],
       "将用「" + name + "」翻译 " + plan.lines + " 条字幕，约 " + plan.requests +
-      " 次请求，消耗你的 API 额度。整片字幕会离开浏览器发给该服务商——播放时只发送你看过的片段。"));
+      " 次请求，消耗你的 API 额度。整片字幕会离开浏览器发给该服务商，播放时只发送你看过的片段。"));
   } catch (_e) {
     showExportMsg(t("exportFailed", "导出失败，刷新页面后重试。"), "err");
   } finally {
@@ -2475,6 +2545,7 @@ function wire() {
       return;
     }
     setKey("targetLang", e.target.value);
+    paintPairs();
     probeFonts().then(paintFontOptions);   // the translation line's language just changed
   });
   guardArrows($("targetLang"));
@@ -2488,6 +2559,8 @@ function wire() {
     setKey("ttsRead", e.target.value);
     paintTtsCard();
   });
+  $("hoverSpeak").addEventListener("change", (e) => setKey("hoverSpeak", e.target.value));
+  guardArrows($("hoverSpeak"));
 
   $("subFileOpen").addEventListener("click", async () => {
     const tab = await getActiveTab();
@@ -2536,7 +2609,7 @@ function wire() {
     // The export card is derived from the engine too, and it was drawn once at
     // boot. Switching engines inside the popup therefore left it describing the
     // engine that used to be selected: the own-key download unreachable after
-    // switching to it, and — worse — a warning about spending your own quota
+    // switching to it, and (worse) a warning about spending your own quota
     // standing over a download that had just become free. A note about money
     // and about where the whole track gets sent is the last thing that may go
     // stale while the user is looking at it.
@@ -2552,7 +2625,7 @@ function wire() {
   // only appears once the own-key engine is chosen, which used to leave Getting
   // started and About unreachable for everyone on the default engine.
   // The opener lives at module level (openOptionsAt) because four painters
-  // outside this function build doors of their own — the About door on the
+  // outside this function build doors of their own: the About door on the
   // no-track line, the read-aloud pane's, the model menu's last row. There
   // used to be a `toOptions` alias declared here and called from all of them:
   // inside this function it worked, and every button written elsewhere threw
@@ -2562,7 +2635,7 @@ function wire() {
   // for a hash.
   $("openOptions").addEventListener("click", () => openOptionsAt());
   // …and this one names its pane. Without the hash it calls openOptionsPage(),
-  // which FOCUSES a settings tab that is already open — leaving the reader on
+  // which FOCUSES a settings tab that is already open: leaving the reader on
   // whichever pane they last used (fonts, About) after pressing Configure on
   // the translation card.
   $("byoConfigure").addEventListener("click", () => openOptionsAt("#setup"));
@@ -2683,7 +2756,7 @@ function wire() {
   });
 
   // "try dragging": flash the grip on the page. Answering with the label itself
-  // when there is no YouTube tab — a dead-feeling button is what we just spent a
+  // when there is no YouTube tab: a dead-feeling button is what we just spent a
   // whole round fixing elsewhere.
   $("tryDrag").addEventListener("click", async () => {
     const tab = await getActiveTab();
@@ -2696,8 +2769,8 @@ function wire() {
     const hint = $("posHintText");
     // Restore from the key, not from whatever is on screen. Read back inside
     // the 2.6s window, "what was there" is the previous ANSWER, so a second
-    // press — which is exactly what someone does when they miss a reply this
-    // quiet — wrote the answer back permanently and the line never returned to
+    // press, which is exactly what someone does when they miss a reply this
+    // quiet: wrote the answer back permanently and the line never returned to
     // being an explanation. Clearing the pending timer stops the two from
     // racing as well.
     clearTimeout(posHintTimer);
@@ -2709,7 +2782,7 @@ function wire() {
 
   // A popup can be dismissed the moment a gesture ends, taking any pending
   // timer with it. `change` fires on release for range and colour inputs and
-  // on the click itself for checkboxes — for all of them it IS the end of the
+  // on the click itself for checkboxes: for all of them it IS the end of the
   // gesture, so flush there and the last value is written even if the
   // debounce never fires. Checkboxes were missing from this list: tick one,
   // close the popup inside 180ms, and the tick silently never happened.
@@ -2772,7 +2845,7 @@ function wire() {
   $("exportBack").addEventListener("click", () => hideConfirm(true));
   // Escape cancels the spend confirmation. There was no keydown handler in
   // this popup at all, so the only way out of that panel was to find the
-  // Cancel button — which is also the only place the estimate is announced.
+  // Cancel button, which is also the only place the estimate is announced.
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     // Whichever panel holds the focus closes first; with neither focused, the
@@ -2787,7 +2860,7 @@ function wire() {
   });
   $("exportStop").addEventListener("click", onExportStop);
 
-  // reset all — behind an inline confirm. A native confirm() closes the popup
+  // reset all: behind an inline confirm. A native confirm() closes the popup
   // (设计规范 §二; the export card's panel is the precedent), and the text says
   // what goes: every setting, the keys on this machine, and the per-provider
   // model/voice memory, which used to vanish without a word. Focus lands on
@@ -2806,7 +2879,7 @@ function wire() {
     state = { ...DEFAULTS };
     chrome.storage.sync.set(DEFAULTS);   // engine:"auto" + backend:"tlang" mirror included
     // Reset means reset: don't leave orphan API keys on the machine. Both
-    // stores, not just the translation one — read-aloud keys were surviving a
+    // stores, not just the translation one: read-aloud keys were surviving a
     // reset that had already switched the feature off, so turning it back on
     // silently resumed spending an account the user thought they had cleared.
     // The panels also have their own "clear" buttons for doing this alone.
@@ -2826,11 +2899,11 @@ function wire() {
         "fontLangsSeen",                 // the last five videos' original languages: what was watched
         // The five most recent models and voices, which the menus offer at the
         // top. The dialog promises "the model and voice remembered for each
-        // provider" — these are remembered models and voices, so a reset that
+        // provider": these are remembered models and voices, so a reset that
         // left them re-opened the menu with the old choices still listed.
         "byoModelRecents", "ttsVoiceRecents",
         "uiLineOpen"]);                  // the line-style card's open/closed memory
-      // "Back to how it was when first installed" — so the first-run hints come
+      // "Back to how it was when first installed", so the first-run hints come
       // back too: the drag grip's and the corner arrow's budgets are re-seeded
       // exactly as background.js seeds them on install.
       chrome.storage.local.set({ handleHintsLeft: 3, menuHintsLeft: 3 });
@@ -2877,6 +2950,9 @@ function showVersion() {
 // site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
 // repository, or are hidden where GitHub has nothing equivalent.
 const REPO_URL = "https://github.com/onyxtide/Subtwin";
+// Subtwin's own site and inbox (live since 2026-12-11).
+const SITE_URL = "https://subtwin.stream";
+const FEEDBACK_URL = "mailto:bugs@subtwin.stream";
 
 function popupLang() {
   try {
@@ -2896,9 +2972,11 @@ function initFooterLinks() {
   const lang = popupLang();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   const site = $("lnkSite");
-  if (site) site.hidden = true;
+  if (site) { site.href = SITE_URL; site.hidden = false; }
   set("lnkGithub", REPO_URL);
-  set("lnkFeedback", REPO_URL + "/issues/new");
+  set("lnkFeedback", FEEDBACK_URL);
+  // Donations live on the settings page's About card (Ko-fi and PayPal).
+  set("lnkSupport", chrome.runtime.getURL("options.html#about"));
   // STORE_URL is still the upstream listing: until Subtwin has its own, the
   // "rate us" link would send reviews to another product, so it stays hidden.
   const review = $("lnkReview");
@@ -2928,7 +3006,7 @@ function initWhatsNew() {
 }
 
 // ---- boot ----------------------------------------------------------------
-// The i18n override has to be known before anything paints text — one storage
+// The i18n override has to be known before anything paints text: one storage
 // read (and, only under an override, one fetch of a packaged file).
 self.YTDS_I18N.init().then(() => {
   applyI18n();                     // localize static markup before first paint

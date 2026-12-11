@@ -89,10 +89,10 @@
     "message": "A sua chave (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automático</b>: usa a tradução da faixa completa do YouTube sempre que o vídeo a suporta e passa para frases inteligentes quando não a suporta.<br><b>Faixa completa</b>: tradução do próprio YouTube; alinhada legenda a legenda. O uso intensivo pode fazer o YouTube limitar temporariamente os pedidos — a extensão espera e volta a pedir.<br><b>Frases inteligentes</b>: recompõe as legendas fragmentadas em frases completas e traduz-as através do endpoint gratuito da Google — melhor formulação do que a faixa completa em faixas desorganizadas, mas o uso intensivo também pode ser limitado; a extensão abranda e tenta novamente.<br><b>A sua chave</b>: envia a frase montada para o fornecedor que configurou."
+    "message": "<b>Automático</b>: usa a tradução da faixa completa do YouTube sempre que o vídeo a suporta e passa para frases inteligentes quando não a suporta.<br><b>Faixa completa</b>: tradução do próprio YouTube; alinhada legenda a legenda. O uso intensivo pode fazer o YouTube limitar temporariamente os pedidos: a extensão espera e volta a pedir.<br><b>Frases inteligentes</b>: recompõe as legendas fragmentadas em frases completas e traduz-as através do endpoint gratuito da Google, melhor formulação do que a faixa completa em faixas desorganizadas, mas o uso intensivo também pode ser limitado; a extensão abranda e tenta novamente.<br><b>A sua chave</b>: envia a frase montada para o fornecedor que configurou."
   },
   "backendGtxHint": {
-    "message": "Usa o endpoint gratuito da Google — o uso intensivo pode ser limitado temporariamente; a extensão regula o ritmo e tenta novamente automaticamente."
+    "message": "Usa o endpoint gratuito da Google: o uso intensivo pode ser limitado temporariamente; a extensão regula o ritmo e tenta novamente automaticamente."
   },
   "backendStatusTlang": {
     "message": "Este vídeo: tradução da faixa completa (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Este vídeo: frases inteligentes (Google)"
   },
   "backendStatusLimited": {
-    "message": "Limitado pelo endpoint de tradução — a abrandar e a tentar novamente automaticamente. As linhas já traduzidas continuam a funcionar."
+    "message": "Limitado pelo endpoint de tradução: a abrandar e a tentar novamente automaticamente. As linhas já traduzidas continuam a funcionar."
   },
   "backendStatusSame": {
-    "message": "As legendas deste vídeo já estão no idioma da tradução — nada a traduzir."
+    "message": "As legendas deste vídeo já estão no idioma da tradução: nada a traduzir."
   },
   "secLayout": {
     "message": "Disposição"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Manter definições",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Repor tudo",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Desativar legendas duplas"
@@ -248,19 +248,19 @@
     "message": "Legendas descarregadas"
   },
   "exportNoTrans": {
-    "message": "Não há tradução disponível para este vídeo — experimente o motor Faixa completa ou outro idioma de tradução."
+    "message": "Não há tradução disponível para este vídeo: experimente o motor Faixa completa ou outro idioma de tradução."
   },
   "exportLimited": {
-    "message": "O YouTube está a limitar a tradução da faixa completa neste momento — tente novamente daqui a um minuto. Se mudar Motor para A sua chave, o cartão de exportação oferece um visto que a contorna."
+    "message": "O YouTube está a limitar a tradução da faixa completa neste momento: tente novamente daqui a um minuto. Se mudar Motor para A sua chave, o cartão de exportação oferece um visto que a contorna."
   },
   "exportNoCues": {
-    "message": "Não há legendas para descarregar — reproduza alguns segundos para as legendas carregarem e tente novamente."
+    "message": "Não há legendas para descarregar: reproduza alguns segundos para as legendas carregarem e tente novamente."
   },
   "exportNotYoutube": {
     "message": "Abra uma página de vídeo do YouTube para exportar."
   },
   "exportFailed": {
-    "message": "A exportação falhou — atualize a página e tente novamente."
+    "message": "A exportação falhou: atualize a página e tente novamente."
   },
   "updateNotesLabel": {
     "message": "Abrir as notas de versão após atualizações"
@@ -294,7 +294,7 @@
     "message": "Sítio"
   },
   "byoSiteHint": {
-    "message": "Escolha o site em que se registou — as duas são plataformas distintas e uma chave de uma não é aceite pela outra."
+    "message": "Escolha o site em que se registou: as duas são plataformas distintas e uma chave de uma não é aceite pela outra."
   },
   "byoSiteGlobal": {
     "message": "Internacional"
@@ -355,7 +355,7 @@
     "message": "Precisa de ajuda para configurar?"
   },
   "byoLocalHint": {
-    "message": "A chave da API fica neste navegador, neste computador, e não é sincronizada com a sua conta. Vai apenas para um lugar: o fornecedor que escolheu, como cabeçalho de autorização em cada pedido — assim como o texto das legendas."
+    "message": "A chave da API fica neste navegador, neste computador, e não é sincronizada com a sua conta. Vai apenas para um lugar: o fornecedor que escolheu, como cabeçalho de autorização em cada pedido, assim como o texto das legendas."
   },
   "byoErrNoProvider": {
     "message": "Escolha primeiro um fornecedor."
@@ -364,50 +364,50 @@
     "message": "Introduza primeiro uma chave de API e, depois, prima Guardar e testar."
   },
   "byoErrNoModel": {
-    "message": "Escolha primeiro um modelo — selecione um da lista ou clique em “Listar modelos com a minha chave”."
+    "message": "Escolha primeiro um modelo: selecione um da lista ou clique em “Listar modelos com a minha chave”."
   },
   "byoErrNoModelEmpty": {
     "message": "Este fornecedor não disponibiliza uma lista. Obtenha primeiro os modelos disponíveis ou escreva o nome do modelo."
   },
   "byoErrNotApi": {
-    "message": "Esse endereço devolveu uma página web, não a API — costuma ser um ecrã de início de sessão ou uma rede que intercepta pedidos. Verifique o endereço ou experimente outra rede."
+    "message": "Esse endereço devolveu uma página web, não a API: costuma ser um ecrã de início de sessão ou uma rede que intercepta pedidos. Verifique o endereço ou experimente outra rede."
   },
   "byoErrBadBaseUrl": {
-    "message": "O URL de base da API tem de ser um endereço completo a começar por https:// — http:// só funciona para localhost e 127.0.0.1."
+    "message": "O URL de base da API tem de ser um endereço completo a começar por https://; http:// só funciona para localhost e 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Sem permissão para aceder a esse servidor da API, a extensão não consegue ligar-se. Prima “Guardar e testar” de novo e conceda o acesso."
   },
   "byoErrAuth": {
-    "message": "A chave foi rejeitada (401) — confirme que foi copiada na íntegra e que ainda está ativa."
+    "message": "A chave foi rejeitada (401): confirme que foi copiada na íntegra e que ainda está ativa."
   },
   "byoErrForbiddenLocal": {
     "message": "O servidor nesta máquina recusou o pedido (403). Muito provavelmente ainda não foi configurado para permitir a extensão: OLLAMA_ORIGINS no Ollama, o interruptor CORS no LM Studio."
   },
   "byoErrForbidden": {
-    "message": "O fornecedor recusou este pedido (403). Normalmente a chave está correta e a conta é que não tem permissão para o fazer — saldo em dívida, verificação de identidade ainda pendente, um modelo não ativado, ou a região. Verifique a conta na consola do fornecedor."
+    "message": "O fornecedor recusou este pedido (403). Normalmente a chave está correta e a conta é que não tem permissão para o fazer: saldo em dívida, verificação de identidade ainda pendente, um modelo não ativado, ou a região. Verifique a conta na consola do fornecedor."
   },
   "byoErrListAuth": {
     "message": "Esta chave não tem permissão para ler a lista. Conceda essa permissão no painel do fornecedor e obtenha de novo.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "O fornecedor está a limitar o ritmo — a abrandar e a tentar de novo automaticamente."
+    "message": "O fornecedor está a limitar o ritmo: a abrandar e a tentar de novo automaticamente."
   },
   "byoErrLimitedTest": {
     "message": "O fornecedor está a limitar os pedidos. Aguarde um momento e prima novamente."
   },
   "byoErrQuota": {
-    "message": "Esta conta está sem crédito ou quota para o período atual — recarregue na consola do fornecedor para continuar."
+    "message": "Esta conta está sem crédito ou quota para o período atual: recarregue na consola do fornecedor para continuar."
   },
   "byoErrBadRequest": {
-    "message": "O endpoint recusou o pedido — o nome do modelo ou o URL de base podem estar errados."
+    "message": "O endpoint recusou o pedido: o nome do modelo ou o URL de base podem estar errados."
   },
   "byoErrBadShape": {
-    "message": "O modelo não respondeu linha a linha como pedido e as tentativas mais curtas também falharam — experimente outro modelo."
+    "message": "O modelo não respondeu linha a linha como pedido e as tentativas mais curtas também falharam: experimente outro modelo."
   },
   "byoErrReasoning": {
-    "message": "Esse modelo devolveu apenas o raciocínio e nenhuma tradução — escolha um modelo sem raciocínio."
+    "message": "Esse modelo devolveu apenas o raciocínio e nenhuma tradução: escolha um modelo sem raciocínio."
   },
   "byoErrNetfail": {
     "message": "Não é possível contactar esse endpoint (rede ou restrição regional)."
@@ -416,7 +416,7 @@
     "message": "Não foi possível aceder a esse endereço: ou o servidor não está a correr, ou ainda não permite o acesso da extensão (OLLAMA_ORIGINS no Ollama, o interruptor CORS no LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Este fornecedor não consegue traduzir para o idioma escolhido — mude o idioma ou o motor."
+    "message": "Este fornecedor não consegue traduzir para o idioma escolhido: mude o idioma ou o motor."
   },
   "byoErrFailed": {
     "message": "A ligação falhou. Tente novamente dentro de momentos."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” já não está na lista deste fornecedor — escolha outro acima.",
+    "message": "“$MODEL$” já não está na lista deste fornecedor: escolha outro acima.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Não foi possível listar os modelos — escreva o nome do modelo."
+    "message": "Não foi possível listar os modelos: escreva o nome do modelo."
   },
   "optModelCustom": {
     "message": "Personalizado…"
   },
   "optNoModelsYet": {
-    "message": "Ainda sem lista de modelos — obtenha uma com a sua chave ou escreva o nome."
+    "message": "Ainda sem lista de modelos: obtenha uma com a sua chave ou escreva o nome."
   },
   "optNoModelsYetNoKey": {
-    "message": "Ainda sem lista de modelos — obtenha uma ou escreva o nome."
+    "message": "Ainda sem lista de modelos: obtenha uma ou escreva o nome."
   },
   "optModelEndpointId": {
-    "message": "Este fornecedor exige o ID do endpoint da sua própria consola — no formato mostrado acima — e não um nome de modelo público."
+    "message": "Este fornecedor exige o ID do endpoint da sua própria consola (no formato mostrado acima) e não um nome de modelo público."
   },
   "optShowKey": {
     "message": "Mostrar"
@@ -504,7 +504,7 @@
     "message": "Quatro coisas. Não precisa de configurar nada para o usar."
   },
   "startS1Title": {
-    "message": "Abra um vídeo — e pronto"
+    "message": "Abra um vídeo: e pronto"
   },
   "startS1Body": {
     "message": "Qualquer vídeo do YouTube com legendas: as duas linhas aparecem sozinhas."
@@ -581,7 +581,7 @@
     "message": "Nenhum modelo escolhido"
   },
   "exportUsesYouTube": {
-    "message": "A transferência usa a tradução da faixa completa do próprio YouTube — é gratuita e não gasta a sua chave API."
+    "message": "A transferência usa a tradução da faixa completa do próprio YouTube: é gratuita e não gasta a sua chave API."
   },
   "exportUseByo": {
     "message": "Traduzir com a minha chave (mais fiel, gasta quota)"
@@ -590,7 +590,7 @@
     "message": "A faixa completa será traduzida pelo seu fornecedor com a sua chave. Verá uma estimativa antes de ser enviado qualquer conteúdo."
   },
   "exportConfirm": {
-    "message": "Traduzir $N$ linhas de legendas com $NAME$ — cerca de $REQ$ pedidos na sua quota. A faixa completa sai do navegador para esse fornecedor; durante a reprodução só são enviadas as partes que realmente vê.",
+    "message": "Traduzir $N$ linhas de legendas com $NAME$: cerca de $REQ$ pedidos na sua quota. A faixa completa sai do navegador para esse fornecedor; durante a reprodução só são enviadas as partes que realmente vê.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Avalie na Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Ainda sem chave — este fornecedor não pode ser usado até adicionar uma."
+    "message": "Ainda sem chave: este fornecedor não pode ser usado até adicionar uma."
   },
   "optNeedBase": {
-    "message": "Ainda sem endereço do endpoint — este fornecedor não pode ser usado até indicar um."
+    "message": "Ainda sem endereço do endpoint: este fornecedor não pode ser usado até indicar um."
   },
   "optBaseHint": {
-    "message": "Tanto uma base URL como um endpoint completo funcionam, ex.: https://example.com/v1 ou https://example.com/v1/chat/completions. Um servidor de modelo nesta máquina usa a sua própria porta — http://localhost:11434/v1 para Ollama, http://localhost:1234/v1 para LM Studio. A chave pode ficar vazia; http só funciona para endereços de loopback."
+    "message": "Tanto uma base URL como um endpoint completo funcionam, ex.: https://example.com/v1 ou https://example.com/v1/chat/completions. Um servidor de modelo nesta máquina usa a sua própria porta: http://localhost:11434/v1 para Ollama, http://localhost:1234/v1 para LM Studio. A chave pode ficar vazia; http só funciona para endereços de loopback."
   },
   "startS1Alt": {
     "message": "Diagrama do leitor: uma linha original e uma linha traduzida junto à parte inferior da imagem"
@@ -689,13 +689,13 @@
     "message": "Há um pequeno menu no leitor"
   },
   "startS4Body": {
-    "message": "A pequena seta junto ao botão de legendas abre um menu: legendas, ler em voz alta, selecionar texto, resumo do vídeo e definições — sem sair do leitor."
+    "message": "A pequena seta junto ao botão de legendas abre um menu: legendas, legendas faladas, selecionar texto, resumo do vídeo e definições, sem sair do leitor."
   },
   "startS4Alt": {
     "message": "Ilustração do leitor: uma pequena seta junto ao botão de legendas, em baixo à direita, abre um pequeno menu"
   },
   "menuHintBubble": {
-    "message": "Ler em voz alta, resumo do vídeo, seleção de texto — tudo atrás desta pequena seta"
+    "message": "Legendas faladas, resumo do vídeo, seleção de texto: tudo atrás desta pequena seta"
   },
   "langManage": {
     "message": "Gerir idiomas…"
@@ -762,7 +762,7 @@
     "message": "Idioma da interface"
   },
   "uiLocaleAuto": {
-    "message": "Automático — seguir o navegador"
+    "message": "Automático: seguir o navegador"
   },
   "uiLocaleHint": {
     "message": "O idioma dos menus e das definições da extensão. Algumas etiquetas desenhadas sobre o vídeo continuam a seguir o idioma do navegador. O idioma da tradução das legendas escolhe-se no popup; o painel “Idiomas de tradução” só decide que idiomas o popup lista."
@@ -795,7 +795,7 @@
     "message": "Ativar ou desativar as legendas"
   },
   "cmdToggleTts": {
-    "message": "Ativar ou desativar a leitura em voz alta"
+    "message": "Ativar ou desativar as legendas faladas"
   },
   "cmdToggleTransLine": {
     "message": "Mostrar ou ocultar a linha de tradução"
@@ -810,25 +810,25 @@
     "message": "O Chrome gere estas teclas, não a extensão. Nada está associado de início; três ações possíveis: ligar/desligar as legendas, ligar/desligar a leitura em voz alta e mostrar ou ocultar a linha de tradução."
   },
   "optShortcutsFallback": {
-    "message": "A página não abriu daqui — cole chrome://extensions/shortcuts na barra de endereços."
+    "message": "A página não abriu daqui: cole chrome://extensions/shortcuts na barra de endereços."
   },
   "startTargetLabel": {
     "message": "Idioma da tradução"
   },
   "startTargetHint": {
-    "message": "Definido a partir das preferências de idioma do navegador quando a extensão foi instalada. Altere aqui se o palpite estiver errado — o pop-up pode alterá-lo a qualquer momento."
+    "message": "Definido a partir das preferências de idioma do navegador quando a extensão foi instalada. Altere aqui se o palpite estiver errado: o pop-up pode alterá-lo a qualquer momento."
   },
   "diagCopy": {
     "message": "Copiar info de diagnóstico"
   },
   "diagCopied": {
-    "message": "Copiado — cole num e-mail ou num problema"
+    "message": "Copiado: cole num e-mail ou num problema"
   },
   "diagCopyFail": {
-    "message": "Falha ao copiar — tire uma captura de ecrã"
+    "message": "Falha ao copiar: tire uma captura de ecrã"
   },
   "optNavReadaloud": {
-    "message": "Ler em voz alta"
+    "message": "Legendas faladas"
   },
   "ttsIntro": {
     "message": "Ler a linha traduzida em voz alta. As vozes do próprio navegador não precisam de chave nenhuma; os fornecedores na nuvem configuram-se e testam-se aqui."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "A maioria das vozes do próprio navegador está instalada neste computador e fala a linha aqui. Algumas não: o Chrome também oferece vozes online — as cujo nome começa por \"Google\" — e, para essas, o navegador envia a linha ao fabricante. Com um fornecedor na nuvem, o texto a ser falado vai apenas para o fornecedor que escolheu, e a chave permanece nesta máquina."
+    "message": "A maioria das vozes do próprio navegador está instalada neste computador e fala a linha aqui. Algumas não: o Chrome também oferece vozes online (as cujo nome começa por \"Google\") e, para essas, o navegador envia a linha ao fabricante. Com um fornecedor na nuvem, o texto a ser falado vai apenas para o fornecedor que escolheu, e a chave permanece nesta máquina."
   },
   "ttsEnableLabel": {
     "message": "Ler a tradução em voz alta no vídeo"
   },
   "ttsVolLabel": {
-    "message": "Volume da leitura"
+    "message": "Volume das legendas faladas"
   },
   "ttsDuckLabel": {
     "message": "Áudio original ao falar"
@@ -863,7 +863,7 @@
     "message": "A falar"
   },
   "ttsStatusOn": {
-    "message": "Leitura ativa"
+    "message": "Legendas faladas ativas"
   },
   "ttsStatusCounts": {
     "message": "$N$ linhas neste vídeo · $M$ ignoradas",
@@ -897,7 +897,7 @@
     "message": "não saiu som"
   },
   "ttsEnableHint": {
-    "message": "Quando está ligado, a tradução de cada legenda é lida à medida que aparece; uma linha cuja tradução não esteja pronta a tempo é ignorada, em vez de ser recuperada mais tarde. Enquanto uma linha é lida, o áudio original desce para o nível definido abaixo. Uma linha demasiado longa abranda um pouco a imagem e aproveita o intervalo a seguir — tanto com vozes na nuvem como com as do próprio navegador; o interruptor abaixo continua a abrandar para que mais linhas terminem."
+    "message": "Quando está ligado, a tradução de cada legenda é lida à medida que aparece; uma linha cuja tradução não esteja pronta a tempo é ignorada, em vez de ser recuperada mais tarde. Enquanto uma linha é lida, o áudio original desce para o nível definido abaixo. Uma linha demasiado longa abranda um pouco a imagem e aproveita o intervalo a seguir: tanto com vozes na nuvem como com as do próprio navegador; o interruptor abaixo continua a abrandar para que mais linhas terminem."
   },
   "ttsRegionLabel": {
     "message": "Região do serviço"
@@ -927,7 +927,7 @@
     "message": "Estilo da linha"
   },
   "ttsOpenSettings": {
-    "message": "Definições de leitura em voz alta"
+    "message": "Definições das legendas faladas"
   },
   "ttsGroupPlayback": {
     "message": "Reprodução"
@@ -942,7 +942,7 @@
     "message": "Algo correu mal"
   },
   "troubleStep1": {
-    "message": "Verifica primeiro o interruptor no popup — com ele desligado, a camada de legendas não aparece."
+    "message": "Verifica primeiro o interruptor no popup: com ele desligado, a camada de legendas não aparece."
   },
   "troubleStep2": {
     "message": "Este vídeo tem legendas? Experimenta o botão CC no leitor: sem um original, não há nada para traduzir."
@@ -951,7 +951,7 @@
     "message": "Experimenta um vídeo popular. Se tudo o resto funcionar e só este não, costuma ser a faixa de legendas deste vídeo."
   },
   "troubleDiagHint": {
-    "message": "Ainda sem solução? Cola a informação de diagnóstico no e-mail ou no issue — inclui a versão, o estado do motor e o que o separador atual está a fazer, o que poupa uma ou duas idas e voltas."
+    "message": "Ainda sem solução? Cola a informação de diagnóstico no e-mail ou no issue: inclui a versão, o estado do motor e o que o separador atual está a fazer, o que poupa uma ou duas idas e voltas."
   },
   "ttsPreview": {
     "message": "Prévia"
@@ -960,7 +960,7 @@
     "message": "A reproduzir…"
   },
   "ttsPreviewFail": {
-    "message": "Não foi possível reproduzir — verifique a chave e tente Guardar e testar"
+    "message": "Não foi possível reproduzir: verifique a chave e tente Guardar e testar"
   },
   "ttsFetchVoices": {
     "message": "Obter a lista completa deste idioma com a sua chave"
@@ -980,10 +980,10 @@
     "message": "Voltar às vozes do dia a dia (seguem o idioma)"
   },
   "ttsVoicesNone": {
-    "message": "Este fornecedor não tem vozes extra para este idioma — as incorporadas ainda funcionam."
+    "message": "Este fornecedor não tem vozes extra para este idioma: as incorporadas ainda funcionam."
   },
   "ttsVoicesSuggested": {
-    "message": "Obtidas $N$ vozes — são sugestões no campo acima.",
+    "message": "Obtidas $N$ vozes: são sugestões no campo acima.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "As vozes do próprio browser (grátis)"
   },
   "ttsErrRefused": {
-    "message": "O fornecedor recusou este pedido — tente outra voz."
+    "message": "O fornecedor recusou este pedido: tente outra voz."
   },
   "ttsErrNoAudio": {
-    "message": "O áudio não chegou — volte a tentar, ou escolha outra voz."
+    "message": "O áudio não chegou: volte a tentar, ou escolha outra voz."
   },
   "popupVoiceMore": {
     "message": "Mais vozes…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Ative as legendas novamente para resumir — o resumo é feito a partir da faixa de legendas."
+    "message": "Ative as legendas novamente para resumir: o resumo é feito a partir da faixa de legendas."
   },
   "sumNeedKey": {
     "message": "O resumo precisa de um serviço seu: um fornecedor com a sua chave, ou um modelo local nesta máquina. Os motores gratuitos só traduzem, não resumem.",
@@ -1058,7 +1058,7 @@
     "message": "Resumir de novo"
   },
   "sumFail": {
-    "message": "O resumo falhou — tente novamente mais tarde.",
+    "message": "O resumo falhou: tente novamente mais tarde.",
     "description": "Summary panel: generic failure line."
   },
   "sumConfirm": {
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "O endpoint de tradução está a limitar os pedidos — a retomar daqui a cerca de $SECONDS$ s.",
+    "message": "O endpoint de tradução está a limitar os pedidos: a retomar daqui a cerca de $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Tanto um URL base como um endpoint completo funcionam, por ex. http://localhost:8880/v1 ou http://localhost:8880/v1/audio/speech (servidores de voz locais como Kokoro ou openai-edge-tts). A chave pode ficar vazia; http simples só funciona em endereços de loopback."
   },
   "optTtsNeedUrl": {
-    "message": "Ainda não há endereço de endpoint — este fornecedor não pode ser usado até adicionar um."
+    "message": "Ainda não há endereço de endpoint: este fornecedor não pode ser usado até adicionar um."
   },
   "ttsSkipRefused": {
     "message": "o fornecedor recusou esses pedidos"
@@ -1127,13 +1127,13 @@
     "message": "não foi possível ligar ao fornecedor"
   },
   "statusTrackRetry": {
-    "message": "A faixa de legendas não chegou — a tentar novamente de forma automática. Com pressa? Recarregue a página para tentar já."
+    "message": "A faixa de legendas não chegou: a tentar novamente de forma automática. Com pressa? Recarregue a página para tentar já."
   },
   "ttsCompleteLabel": {
     "message": "Tentar terminar cada linha (a imagem abranda nas partes densas)"
   },
   "ttsCompleteHint": {
-    "message": "A velocidades mais altas, as linhas longas perdem frequentemente o final para a seguinte. Com isto ligado, a imagem abranda o quanto a linha precisar — nunca abaixo de um quarto da velocidade escolhida — e recupera nos intervalos. Enquanto a imagem está tão abrandada, o áudio original do vídeo desce mais do que o nível que definiu, até ao silêncio."
+    "message": "A velocidades mais altas, as linhas longas perdem frequentemente o final para a seguinte. Com isto ligado, a imagem abranda o quanto a linha precisar (nunca abaixo de um quarto da velocidade escolhida) e recupera nos intervalos. Enquanto a imagem está tão abrandada, o áudio original do vídeo desce mais do que o nível que definiu, até ao silêncio."
   },
   "ttsCompleteHintText": {
     "message": "A esta velocidade várias linhas estão a ser cortadas. Com isto ligado, a imagem abranda conforme necessário para que mais linhas sejam lidas por inteiro."
@@ -1162,7 +1162,7 @@
     "message": "sem voz para este idioma"
   },
   "ttsNoVoiceForLang": {
-    "message": "Este computador não tem nenhuma voz que leia $NAME$. A lista abaixo tem vozes de outros idiomas — escolha uma e a linha será lida com o sotaque desse idioma.",
+    "message": "Este computador não tem nenhuma voz que leia $NAME$. A lista abaixo tem vozes de outros idiomas: escolha uma e a linha será lida com o sotaque desse idioma.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ não consegue falar agora. Escolha outro na linha acima — as vozes do próprio navegador estão nessa lista.",
+    "message": "$NAME$ não consegue falar agora. Escolha outro na linha acima: as vozes do próprio navegador estão nessa lista.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "O endereço contém uma chave. Retire-a do endereço e cole-a no campo da chave API — o endereço é sincronizado com a sua conta do navegador, o campo da chave não."
+    "message": "O endereço contém uma chave. Retire-a do endereço e cole-a no campo da chave API: o endereço é sincronizado com a sua conta do navegador, o campo da chave não."
   },
   "backendStatusNoTrack": {
     "message": "Não foi encontrada nenhuma faixa de legendas neste vídeo, por isso não há nada para mostrar.",
@@ -1322,5 +1322,146 @@
   "popupSummarize": {
     "message": "Resumir este vídeo",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Apoie o Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Apoiar"
+  },
+  "supportBody": {
+    "message": "O Subtwin é gratuito e vai continuar assim, sem anúncios e sem conta. Se o ajuda a aprender, pode apoiar o desenvolvimento com um pequeno donativo."
+  },
+  "provGroupFree": {
+    "message": "Gratuitos e locais"
+  },
+  "provGroupGlobal": {
+    "message": "Fornecedores globais"
+  },
+  "provGroupChina": {
+    "message": "Mercado chinês"
+  },
+  "chipFree": {
+    "message": "Grátis"
+  },
+  "chipFreeTier": {
+    "message": "Quota grátis"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (local)"
+  },
+  "pinyinModeLabel": {
+    "message": "Pronúncia sobre as palavras"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Dizer a palavra ao passar o rato"
+  },
+  "menuHoverSpeak": {
+    "message": "Dizer palavras"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voz do navegador (grátis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voz das legendas faladas"
+  },
+  "hoverSpeakOff": {
+    "message": "Desligado"
+  },
+  "wordAiLabel": {
+    "message": "Usar o meu modelo de IA nos cartões de palavras e na pronúncia"
+  },
+  "wordAiHint": {
+    "message": "Desligado: responde um dicionário gratuito. Ligado: o modelo de chat com que traduz (Serviço de tradução) dá a leitura, o significado e uma frase de exemplo. Cada palavra nova custa um pequeno pedido."
+  },
+  "optNavWords": {
+    "message": "Banco de palavras"
+  },
+  "wtKnown": {
+    "message": "Conhecidas"
+  },
+  "wtStudy": {
+    "message": "Para estudar"
+  },
+  "wtLangLabel": {
+    "message": "Idioma"
+  },
+  "wtAllLangs": {
+    "message": "Todos os idiomas"
+  },
+  "wtClear": {
+    "message": "Limpar esta lista"
+  },
+  "wtMoveStudy": {
+    "message": "Mover para Para estudar"
+  },
+  "wtMoveKnown": {
+    "message": "Marcar como conhecida"
+  },
+  "wordCardSay": {
+    "message": "Ouvir"
+  },
+  "wordCardStudy": {
+    "message": "Para estudar"
+  },
+  "wordCardKnownBtn": {
+    "message": "Conhecida"
+  },
+  "wtIntro": {
+    "message": "As palavras que junta enquanto vê, em duas listas, com leitura e significado no seu idioma."
+  },
+  "wtAddPh": {
+    "message": "Adicione palavras separadas por espaços"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: Ficheiro, Importar, escolha o ficheiro .txt. Frente: a palavra. Verso: leitura e significado."
+  },
+  "wtKnownHint": {
+    "message": "Palavras em que clicou nas legendas (ou marcou no cartão). A leitura deixa de aparecer por cima."
+  },
+  "wtStudyHint": {
+    "message": "Palavras marcadas com estrela no cartão. Ficam sublinhadas nas legendas até as marcar como conhecidas."
+  },
+  "wtEmptyKnown": {
+    "message": "Ainda não há palavras conhecidas. Clique numa palavra das legendas ou adicione acima."
+  },
+  "wtEmptyStudy": {
+    "message": "Nada para estudar ainda. Passe o rato numa palavra e carregue na estrela do cartão."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remover todas as palavras de Para estudar?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Política de privacidade"
+  },
+  "pairsLabel": {
+    "message": "Pares de idiomas"
+  },
+  "pairSave": {
+    "message": "Guardar este par"
+  },
+  "pairRemove": {
+    "message": "Remover par"
+  },
+  "pairAutoLabel": {
+    "message": "Escolher o par pelo idioma do vídeo"
+  },
+  "pairsHint": {
+    "message": "Guarde cada idioma que aprende junto com o seu, por exemplo árabe e chinês para quem fala russo. Um clique no popup ou no menu do leitor troca os dois. Com a caixa assinalada, um vídeo falado num idioma guardado escolhe o próprio par."
+  },
+  "pairsEmpty": {
+    "message": "Escolha acima um idioma que está a aprender e guarde o par."
+  },
+  "pairSwitched": {
+    "message": "Mudou para $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

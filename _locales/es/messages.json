@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Conservar mis ajustes",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Restablecer todo",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Desactivar subtítulos duales"
@@ -373,7 +373,7 @@
     "message": "Esa dirección ha respondido con una página web, no con la API: suele ser una pantalla de inicio de sesión o una red que intercepta las peticiones. Comprueba la dirección o prueba con otra red."
   },
   "byoErrBadBaseUrl": {
-    "message": "La URL base de la API debe ser una dirección completa que empiece por https:// — http:// solo vale para localhost y 127.0.0.1."
+    "message": "La URL base de la API debe ser una dirección completa que empiece por https://; http:// solo vale para localhost y 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Sin permiso para alcanzar ese host de la API, la extensión no puede conectar. Pulsa otra vez «Guardar y probar» y concede el permiso."
@@ -392,7 +392,7 @@
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "El proveedor está limitando las peticiones — se ralentiza y se reintenta automáticamente."
+    "message": "El proveedor está limitando las peticiones: se ralentiza y se reintenta automáticamente."
   },
   "byoErrLimitedTest": {
     "message": "El proveedor está limitando las peticiones. Espera un momento y pulsa de nuevo."
@@ -401,13 +401,13 @@
     "message": "Esta cuenta no tiene crédito ni cuota para el periodo actual: recárgala en la consola del proveedor para continuar."
   },
   "byoErrBadRequest": {
-    "message": "El endpoint rechazó la petición — el nombre del modelo o la URL base pueden ser incorrectos."
+    "message": "El endpoint rechazó la petición: el nombre del modelo o la URL base pueden ser incorrectos."
   },
   "byoErrBadShape": {
-    "message": "El modelo no respondió línea a línea como se le pidió, y los reintentos más cortos también fallaron — prueba otro modelo."
+    "message": "El modelo no respondió línea a línea como se le pidió, y los reintentos más cortos también fallaron: prueba otro modelo."
   },
   "byoErrReasoning": {
-    "message": "Ese modelo devolvió solo su cadena de pensamiento y ninguna traducción — elige un modelo que no sea de razonamiento."
+    "message": "Ese modelo devolvió solo su cadena de pensamiento y ninguna traducción: elige un modelo que no sea de razonamiento."
   },
   "byoErrNetfail": {
     "message": "No se puede alcanzar ese endpoint (red o restricción regional)."
@@ -416,7 +416,7 @@
     "message": "No se puede acceder a esa dirección: o el servidor no está en marcha, o todavía no permite el acceso de la extensión (OLLAMA_ORIGINS en Ollama, el interruptor CORS en LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Este proveedor no puede traducir al idioma elegido — cambia el idioma o el motor."
+    "message": "Este proveedor no puede traducir al idioma elegido: cambia el idioma o el motor."
   },
   "byoErrFailed": {
     "message": "Fallo de conexión. Inténtalo de nuevo en un momento."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” ya no está en la lista de este proveedor — elige otro arriba.",
+    "message": "“$MODEL$” ya no está en la lista de este proveedor: elige otro arriba.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "No se pudieron listar los modelos — escribe el nombre a mano."
+    "message": "No se pudieron listar los modelos: escribe el nombre a mano."
   },
   "optModelCustom": {
     "message": "Personalizado…"
   },
   "optNoModelsYet": {
-    "message": "Aún no hay lista de modelos — obtén una con tu clave o escribe el nombre."
+    "message": "Aún no hay lista de modelos: obtén una con tu clave o escribe el nombre."
   },
   "optNoModelsYetNoKey": {
-    "message": "Aún no hay lista de modelos — obtén una o escribe el nombre."
+    "message": "Aún no hay lista de modelos: obtén una o escribe el nombre."
   },
   "optModelEndpointId": {
-    "message": "Este proveedor requiere el ID del endpoint de su propia consola —el formato mostrado arriba— y no un nombre de modelo público."
+    "message": "Este proveedor requiere el ID del endpoint de su propia consola: el formato mostrado arriba, y no un nombre de modelo público."
   },
   "optShowKey": {
     "message": "Mostrar"
@@ -504,7 +504,7 @@
     "message": "Cuatro cosas. No hace falta configurar nada para usarlo."
   },
   "startS1Title": {
-    "message": "Abre un vídeo — listo"
+    "message": "Abre un vídeo: listo"
   },
   "startS1Body": {
     "message": "Cualquier vídeo de YouTube con subtítulos: las dos líneas aparecen solas."
@@ -581,7 +581,7 @@
     "message": "Sin modelo elegido"
   },
   "exportUsesYouTube": {
-    "message": "La descarga usa la traducción de pista completa de YouTube — es gratis y no gasta tu clave API."
+    "message": "La descarga usa la traducción de pista completa de YouTube: es gratis y no gasta tu clave API."
   },
   "exportUseByo": {
     "message": "Traducir con mi propia clave (más fiel, consume cuota)"
@@ -590,7 +590,7 @@
     "message": "Toda la pista la traducirá tu proveedor con tu clave. Verás una estimación antes de enviar nada."
   },
   "exportConfirm": {
-    "message": "Traducir $N$ líneas de subtítulos con $NAME$ — unas $REQ$ peticiones contra tu propia cuota. Toda la pista sale de tu navegador hacia ese proveedor; en reproducción solo se envían las partes que ves de verdad.",
+    "message": "Traducir $N$ líneas de subtítulos con $NAME$: unas $REQ$ peticiones contra tu propia cuota. Toda la pista sale de tu navegador hacia ese proveedor; en reproducción solo se envían las partes que ves de verdad.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Valóralo en Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Aún no hay clave — este proveedor no se puede usar hasta que añadas una."
+    "message": "Aún no hay clave: este proveedor no se puede usar hasta que añadas una."
   },
   "optNeedBase": {
-    "message": "Aún no hay dirección del endpoint — este proveedor no se puede usar hasta que introduzcas una."
+    "message": "Aún no hay dirección del endpoint: este proveedor no se puede usar hasta que introduzcas una."
   },
   "optBaseHint": {
-    "message": "Vale tanto una base URL como un endpoint completo, p. ej. https://example.com/v1 o https://example.com/v1/chat/completions. Un servidor de modelos en este equipo lleva su propio puerto — http://localhost:11434/v1 para Ollama, http://localhost:1234/v1 para LM Studio. La clave puede quedar vacía; http solo vale para direcciones de loopback."
+    "message": "Vale tanto una base URL como un endpoint completo, p. ej. https://example.com/v1 o https://example.com/v1/chat/completions. Un servidor de modelos en este equipo lleva su propio puerto: http://localhost:11434/v1 para Ollama, http://localhost:1234/v1 para LM Studio. La clave puede quedar vacía; http solo vale para direcciones de loopback."
   },
   "startS1Alt": {
     "message": "Diagrama del reproductor: una línea original y una traducida cerca de la parte inferior de la imagen"
@@ -689,13 +689,13 @@
     "message": "Hay un pequeño menú en el reproductor"
   },
   "startS4Body": {
-    "message": "La flecha pequeña junto al botón de subtítulos abre un menú: subtítulos, lectura en voz alta, seleccionar texto, resumen del vídeo y ajustes — sin salir del reproductor."
+    "message": "La flecha pequeña junto al botón de subtítulos abre un menú: subtítulos, lectura en voz alta, seleccionar texto, resumen del vídeo y ajustes, sin salir del reproductor."
   },
   "startS4Alt": {
     "message": "Ilustración del reproductor: una flechita junto al botón de subtítulos, abajo a la derecha, abre un pequeño menú"
   },
   "menuHintBubble": {
-    "message": "Leer en voz alta, resumen del vídeo, selección de texto: todo está tras esta flechita"
+    "message": "Subtítulos hablados, resumen del vídeo, selección de texto: todo está tras esta flechita"
   },
   "langManage": {
     "message": "Gestionar idiomas…"
@@ -762,7 +762,7 @@
     "message": "Idioma de la interfaz"
   },
   "uiLocaleAuto": {
-    "message": "Auto — seguir el navegador"
+    "message": "Auto: seguir el navegador"
   },
   "uiLocaleHint": {
     "message": "El idioma de los menús y ajustes de la extensión. Algunas etiquetas dibujadas sobre el vídeo siguen el idioma del navegador. El idioma de traducción de los subtítulos se elige en la ventana de la extensión; el panel «Idiomas de traducción» solo decide qué idiomas aparecen allí."
@@ -795,7 +795,7 @@
     "message": "Activar o desactivar los subtítulos"
   },
   "cmdToggleTts": {
-    "message": "Activar o desactivar la lectura en voz alta"
+    "message": "Activar o desactivar los subtítulos hablados"
   },
   "cmdToggleTransLine": {
     "message": "Mostrar u ocultar la línea de traducción"
@@ -822,13 +822,13 @@
     "message": "Copiar diagnóstico"
   },
   "diagCopied": {
-    "message": "Copiado — pégalo en un correo o incidencia"
+    "message": "Copiado: pégalo en un correo o incidencia"
   },
   "diagCopyFail": {
-    "message": "Error al copiar — haz una captura de pantalla"
+    "message": "Error al copiar: haz una captura de pantalla"
   },
   "optNavReadaloud": {
-    "message": "Leer en voz alta"
+    "message": "Subtítulos hablados"
   },
   "ttsIntro": {
     "message": "Lee en voz alta la línea traducida. Las voces del propio navegador no necesitan clave; los proveedores en la nube se configuran y se prueban aquí."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "La mayoría de las voces del propio navegador están instaladas en este ordenador y pronuncian el texto aquí mismo. Unas pocas no lo están: Chrome también ofrece voces en línea — aquellas cuyo nombre empieza por \"Google\" — y, en esos casos, el navegador envía el texto a su fabricante. Con un proveedor en la nube, el texto que se va a pronunciar se envía únicamente al proveedor que hayas elegido, y la clave permanece en esta máquina."
+    "message": "La mayoría de las voces del propio navegador están instaladas en este ordenador y pronuncian el texto aquí mismo. Unas pocas no lo están: Chrome también ofrece voces en línea (aquellas cuyo nombre empieza por \"Google\") y, en esos casos, el navegador envía el texto a su fabricante. Con un proveedor en la nube, el texto que se va a pronunciar se envía únicamente al proveedor que hayas elegido, y la clave permanece en esta máquina."
   },
   "ttsEnableLabel": {
     "message": "Leer los subtítulos en voz alta"
   },
   "ttsVolLabel": {
-    "message": "Volumen de lectura"
+    "message": "Volumen de los subtítulos hablados"
   },
   "ttsDuckLabel": {
     "message": "Audio original al hablar"
@@ -863,7 +863,7 @@
     "message": "Hablando"
   },
   "ttsStatusOn": {
-    "message": "Lectura activada"
+    "message": "Subtítulos hablados activados"
   },
   "ttsStatusCounts": {
     "message": "$N$ líneas en este vídeo · $M$ omitidas",
@@ -897,7 +897,7 @@
     "message": "no se oyó la voz"
   },
   "ttsEnableHint": {
-    "message": "Al activarlo, se pronuncia la traducción de cada subtítulo al aparecer; si una línea no está lista a tiempo, se omite en vez de recuperarla después. Mientras suena una línea, el audio original baja al nivel indicado abajo. Una línea larga ralentiza un poco la imagen y aprovecha la pausa siguiente — con voces en la nube y con las del propio navegador; el interruptor de abajo sigue ralentizando para que terminen más líneas."
+    "message": "Al activarlo, se pronuncia la traducción de cada subtítulo al aparecer; si una línea no está lista a tiempo, se omite en vez de recuperarla después. Mientras suena una línea, el audio original baja al nivel indicado abajo. Una línea larga ralentiza un poco la imagen y aprovecha la pausa siguiente: con voces en la nube y con las del propio navegador; el interruptor de abajo sigue ralentizando para que terminen más líneas."
   },
   "ttsRegionLabel": {
     "message": "Región del servicio"
@@ -927,7 +927,7 @@
     "message": "Estilo de línea"
   },
   "ttsOpenSettings": {
-    "message": "Ajustes de lectura en voz alta"
+    "message": "Ajustes de subtítulos hablados"
   },
   "ttsGroupPlayback": {
     "message": "Reproducción"
@@ -983,7 +983,7 @@
     "message": "Este proveedor no tiene voces extra para este idioma: las integradas siguen funcionando."
   },
   "ttsVoicesSuggested": {
-    "message": "Se han obtenido $N$ voces — son sugerencias bajo el campo de arriba.",
+    "message": "Se han obtenido $N$ voces: son sugerencias bajo el campo de arriba.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Voces de tu navegador (gratis)"
   },
   "ttsErrRefused": {
-    "message": "El proveedor rechazó esta solicitud — prueba con otra voz."
+    "message": "El proveedor rechazó esta solicitud: prueba con otra voz."
   },
   "ttsErrNoAudio": {
-    "message": "El audio no ha llegado — vuelve a intentarlo o elige otra voz."
+    "message": "El audio no ha llegado: vuelve a intentarlo o elige otra voz."
   },
   "popupVoiceMore": {
     "message": "Más voces…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Activa de nuevo los subtítulos para resumir — el resumen se crea a partir de la pista de subtítulos."
+    "message": "Activa de nuevo los subtítulos para resumir: el resumen se crea a partir de la pista de subtítulos."
   },
   "sumNeedKey": {
     "message": "El resumen necesita un servicio tuyo: un proveedor con tu clave, o un modelo local en este equipo. Los motores gratuitos solo traducen, no resumen.",
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "El endpoint de traducción está limitando las peticiones — se reanuda en unos $SECONDS$ s.",
+    "message": "El endpoint de traducción está limitando las peticiones: se reanuda en unos $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1130,7 +1130,7 @@
     "message": "La pista de subtítulos no ha llegado; se reintenta automáticamente. ¿Prisa? Recarga la página para intentarlo ya."
   },
   "pinyinModeLabel": {
-    "message": "Pinyin en los subtítulos chinos"
+    "message": "Pronunciación sobre las palabras"
   },
   "pinyinModeUnknown": {
     "message": "Solo palabras nuevas"
@@ -1142,7 +1142,7 @@
     "message": "Desactivado"
   },
   "pinyinKnownHint": {
-    "message": "Pasa el ratón por una palabra de un subtítulo chino para ver su pinyin y su significado en tu idioma. Haz clic para marcarla como conocida: su pinyin desaparece. Otro clic lo deshace."
+    "message": "Pasa el cursor sobre una palabra del idioma que aprendes para ver su pronunciación y su significado en tu idioma (pinyin para el chino, romaji para el japonés, letras latinas para árabe, hebreo, ruso, hindi y los demás). Haz clic para marcarla como conocida: su lectura desaparece. Otro clic lo deshace."
   },
   "pinyinKnownClear": {
     "message": "Olvidar palabras conocidas"
@@ -1177,7 +1177,7 @@
     "message": "Intentar terminar cada línea (la imagen se ralentiza en partes densas)"
   },
   "ttsCompleteHint": {
-    "message": "A velocidades altas, las líneas largas suelen perder el final en la siguiente. Con esto activado, la imagen se ralentiza lo que necesite la línea — nunca por debajo de un cuarto de la velocidad elegida — y recupera el ritmo en los huecos. Mientras la imagen va tan lenta, el audio propio del vídeo baja más que el nivel que has indicado, hasta el silencio."
+    "message": "A velocidades altas, las líneas largas suelen perder el final en la siguiente. Con esto activado, la imagen se ralentiza lo que necesite la línea (nunca por debajo de un cuarto de la velocidad elegida) y recupera el ritmo en los huecos. Mientras la imagen va tan lenta, el audio propio del vídeo baja más que el nivel que has indicado, hasta el silencio."
   },
   "ttsCompleteHintText": {
     "message": "A esta velocidad se cortan bastantes líneas. Con esto activado, la imagen se ralentiza según haga falta para que más líneas se lean enteras."
@@ -1354,7 +1354,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "La dirección incluye una clave. Sácala de la dirección y pégala en el campo de clave API — la dirección se sincroniza con tu cuenta del navegador, el campo de la clave no."
+    "message": "La dirección incluye una clave. Sácala de la dirección y pégala en el campo de clave API: la dirección se sincroniza con tu cuenta del navegador, el campo de la clave no."
   },
   "backendStatusNoTrack": {
     "message": "No se ha encontrado ninguna pista de subtítulos para este vídeo, así que no hay nada que mostrar.",
@@ -1377,7 +1377,7 @@
     "message": "Mi idioma"
   },
   "ttsReadLabel": {
-    "message": "Leer en voz alta"
+    "message": "La voz lee"
   },
   "ttsReadLearn": {
     "message": "El idioma que aprendo"
@@ -1505,6 +1505,141 @@
     "placeholders": {
       "langs": {
         "content": "$1"
+      }
+    }
+  },
+  "supportTitle": {
+    "message": "Apoya Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Apoyar"
+  },
+  "supportBody": {
+    "message": "Subtwin es gratis y seguirá siéndolo, sin anuncios y sin cuenta. Si te ayuda a aprender, puedes apoyar su desarrollo con una pequeña donación."
+  },
+  "provGroupFree": {
+    "message": "Gratis y locales"
+  },
+  "provGroupGlobal": {
+    "message": "Proveedores globales"
+  },
+  "provGroupChina": {
+    "message": "Mercado chino"
+  },
+  "chipFree": {
+    "message": "Gratis"
+  },
+  "chipFreeTier": {
+    "message": "Nivel gratis"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (local)"
+  },
+  "hoverSpeakLabel": {
+    "message": "Decir la palabra al pasar el ratón"
+  },
+  "menuHoverSpeak": {
+    "message": "Decir palabras"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voz del navegador (gratis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voz de los subtítulos hablados"
+  },
+  "hoverSpeakOff": {
+    "message": "Desactivado"
+  },
+  "wordAiLabel": {
+    "message": "Usar mi modelo de IA para las fichas de palabras y la pronunciación"
+  },
+  "wordAiHint": {
+    "message": "Desactivado: responde un diccionario gratuito. Activado: el modelo de chat con el que traduces (Servicio de traducción) da la lectura, el significado y una frase de ejemplo. Cada palabra nueva cuesta una pequeña solicitud."
+  },
+  "optNavWords": {
+    "message": "Tesauro de palabras"
+  },
+  "wtKnown": {
+    "message": "Conocidas"
+  },
+  "wtStudy": {
+    "message": "Por estudiar"
+  },
+  "wtLangLabel": {
+    "message": "Idioma"
+  },
+  "wtAllLangs": {
+    "message": "Todos los idiomas"
+  },
+  "wtClear": {
+    "message": "Vaciar esta lista"
+  },
+  "wtMoveStudy": {
+    "message": "Pasar a Por estudiar"
+  },
+  "wtMoveKnown": {
+    "message": "Marcar como conocida"
+  },
+  "wordCardSay": {
+    "message": "Escuchar"
+  },
+  "wordCardStudy": {
+    "message": "Por estudiar"
+  },
+  "wordCardKnownBtn": {
+    "message": "Conocida"
+  },
+  "wtIntro": {
+    "message": "Las palabras que reúnes mientras ves, en dos listas, con su lectura y su significado en tu idioma."
+  },
+  "wtAddPh": {
+    "message": "Añade palabras separadas por espacios"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: Archivo, Importar, elige el archivo .txt. Anverso: la palabra. Reverso: su lectura y significado."
+  },
+  "wtKnownHint": {
+    "message": "Palabras en las que hiciste clic en los subtítulos (o marcaste en la ficha). Su lectura ya no aparece encima."
+  },
+  "wtStudyHint": {
+    "message": "Palabras que marcaste con la estrella en la ficha. Aparecen subrayadas en los subtítulos hasta que las marques como conocidas."
+  },
+  "wtEmptyKnown": {
+    "message": "Aún no hay palabras conocidas. Haz clic en una palabra de los subtítulos o añade algunas arriba."
+  },
+  "wtEmptyStudy": {
+    "message": "Nada por estudiar aún. Pasa el ratón por una palabra y pulsa la estrella de su ficha."
+  },
+  "wtClearStudyConfirm": {
+    "message": "¿Quitar todas las palabras de Por estudiar?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Política de privacidad"
+  },
+  "pairsLabel": {
+    "message": "Pares de idiomas"
+  },
+  "pairSave": {
+    "message": "Guardar este par"
+  },
+  "pairRemove": {
+    "message": "Quitar par"
+  },
+  "pairAutoLabel": {
+    "message": "Elegir el par según el idioma del vídeo"
+  },
+  "pairsHint": {
+    "message": "Guarda cada idioma que aprendes junto con el tuyo, por ejemplo árabe y chino para un hablante de ruso. Un clic en la ventana emergente o en el menú del reproductor cambia ambos. Con la casilla marcada, un vídeo hablado en un idioma guardado elige su par solo."
+  },
+  "pairsEmpty": {
+    "message": "Elige arriba un idioma que estés aprendiendo y guarda el par."
+  },
+  "pairSwitched": {
+    "message": "Cambiado a $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
       }
     }
   }

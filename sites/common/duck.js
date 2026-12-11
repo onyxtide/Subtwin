@@ -1,4 +1,4 @@
-// sites/common/duck.js — MAIN world, loaded before a site's inject.js.
+// sites/common/duck.js: MAIN world, loaded before a site's inject.js.
 //
 // Read-aloud ducking and speed sharing for sites whose player is a plain
 // <video> element (Netflix, Crunchyroll). The body is the YouTube adapter's
@@ -24,12 +24,12 @@
   window.__dsMakeDuck = function makeDuck(post, activePlayer) {
     // ---- read-aloud ducking + speed sharing -----------------------------------
     // Lower the player's own audio while a spoken line plays, through the
-    // player's API rather than video.volume — YouTube rewrites the element's
+    // player's API rather than video.volume: YouTube rewrites the element's
     // volume from its own state, so the element is the wrong place to argue.
     // Restore is POLITE: only when the value still sits where we put it. A user
     // who grabbed a control mid-speech has expressed a preference, and stomping
     // it to "restore" would be the louder bug. Both halves therefore remember
-    // what they actually SET — never recompute at restore time: the duck depth
+    // what they actually SET, never recompute at restore time: the duck depth
     // is a live setting, and the player may snap a rate to its own steps.
     let duckSavedVol = -1;
     let duckRestoreTo = -1;       // give-back ramp's destination (-1 = no ramp):
@@ -37,7 +37,7 @@
     let duckSetVol = -1;          // the level we are holding (the ramp's target)
     // The 25%↔100% square wave was audible on every dense passage, so the two
     // transitions ramp over ~200ms instead of stepping. Ownership is no longer
-    // "volume equals the target" — mid-ramp it never is — but "volume equals
+    // "volume equals the target" (mid-ramp it never is) but "volume equals
     // the LAST VALUE WE WROTE": any other reading means the user grabbed the
     // slider, and the ramp stops where it stands rather than fighting them
     // (their later duck-off then simply drops the capture, as before).
@@ -48,7 +48,7 @@
     function duckRampClear() {
       if (duckRampTimer) { clearTimeout(duckRampTimer); duckRampTimer = 0; }
     }
-    // A chain of setTimeouts, not setInterval — everything inject schedules runs
+    // A chain of setTimeouts, not setInterval: everything inject schedules runs
     // on setTimeout (the test clock's stated contract), and the chain form means
     // a cleared timer stops the whole ramp mid-flight.
     function duckRampTo(p, target, onDone) {
@@ -77,13 +77,13 @@
         const share = Math.max(0, Math.min(100, typeof pct === "number" ? pct : 25));
         // A duck landing while the give-back ramp is still climbing must not
         // read the player: mid-ramp it holds a half-restored value, and saving
-        // THAT as "the user's volume" walked the audio down a step per line —
+        // THAT as "the user's volume" walked the audio down a step per line:
         // 80→20→15→5→0 in four boundaries on a real 2x run (2026-09-01), and
         // the zero stuck until the page reloaded. The user's volume is the
         // ramp's TARGET; adopt it and let this duck start from there.
         // …but adopt POLITELY, like every other path here. The ramp stops itself
         // when the user grabs the slider, and it used to leave duckRestoreTo
-        // standing — so the next line adopted a value the user had already
+        // standing, so the next line adopted a value the user had already
         // overruled and pushed the audio back down to a share of it. Their
         // reading is the preference the moment it stops being ours.
         if (duckSavedVol < 0 && duckRestoreTo >= 0) {
@@ -103,8 +103,8 @@
         if (duckSavedVol >= 0) {
           // Already ducked, and the depth moved under us: the popup's two volume
           // sliders sit together, so this one has to answer as promptly as the
-          // other — a chasing ramp would lag the drag, so this branch still
-          // steps. Recompute from the SAVED volume, never from the ducked one —
+          // other: a chasing ramp would lag the drag, so this branch still
+          // steps. Recompute from the SAVED volume, never from the ducked one:
           // compounding would walk the audio down to nothing over a long line.
           const want = Math.round(duckSavedVol * share / 100);
           if (want !== duckSetVol && p.getVolume() === duckLastWrote) {
@@ -132,11 +132,11 @@
     }
 
     // Speed sharing, one line at a time: when even 1.4× speech cannot fit a cue,
-    // content.js sends `fit` — the absolute video rate at which it just would —
+    // content.js sends `fit`: the absolute video rate at which it just would:
     // and the video slows toward it, never below 76% of the user's own rate
     // (the clamp a 200k-user competitor shipped). The moment the rate turns up
     // anywhere we did not put it, the dial moved under us. That used to latch a
-    // hands-off for the REST of the video — and the first muted completeness run
+    // hands-off for the REST of the video, and the first muted completeness run
     // caught the latch tripping at second zero of a fresh video: YouTube's own
     // session-rate restore (the "remember my speed" write) landed while the
     // first line's fit was already held, read as "the user grabbed the dial",
@@ -144,8 +144,8 @@
     // pinned). Anyone with a remembered non-1x speed and read-aloud on hit the
     // same latch every single video. So a move is an EVENT now, not a state:
     // let go, tell content the new base, and let the next line decide against
-    // it. A viewer's explicit choice still wins every gap — we never overwrite
-    // it while not holding — and a dense line slowing under them is exactly
+    // it. A viewer's explicit choice still wins every gap: we never overwrite
+    // it while not holding, and a dense line slowing under them is exactly
     // what the sizing (and D114's completeness mode) is FOR.
     let rateSavedBase = -1;       // the user's own rate, to give back
     let rateSet = -1;             // what the player actually became after our set
@@ -153,7 +153,7 @@
                                   // rides one report; never a lasting hands-off)
     // Who owns the rate right now, said out loud. This side is the only one that
     // knows: content used to work it out by watching the element and reading
-    // back our own slowdown as the viewer's choice — three separate bugs from
+    // back our own slowdown as the viewer's choice: three separate bugs from
     // one wrong signal (采样器根修-方案 §二). Quiet when nothing changed, so a
     // per-line duck does not turn into a message storm.
     let rateSaid = "";
@@ -190,7 +190,7 @@
       if (rateSet >= 0 && cur !== rateSet) {      // moved since we set it: let
         rateMoved = true;                         // go, re-learn, next line
         rateSavedBase = -1; rateSet = -1;         // decides against the new base
-        // Redundant today — duck() reports after every message, so this state
+        // Redundant today: duck() reports after every message, so this state
         // reaches content either way, and a mutation removing this line stays
         // green. Kept because shareRate's own contract is "report what you
         // changed": the day anything else calls it, this is what makes it true.
@@ -210,7 +210,7 @@
       //
       // The floor here is DEFENSE, not policy: content's sizing already floors
       // its asks (0.76 of the user's rate normally, 0.25 in "read everything"
-      // mode — D114). When this line still said 0.76 it silently clamped every
+      // mode: D114). When this line still said 0.76 it silently clamped every
       // completeness ask back up, and the first muted 2x run read over=37/40
       // with the sizing believing fits it never got. A quarter of the user's
       // rate matches the deepest ask content can make; anything below that is
@@ -230,7 +230,7 @@
           duckVolume(p, on, pct);
           shareRate(p, on, fit);
         } else if (!on) {
-          // Nothing to hand the capture back to — and this is the ordinary shape
+          // Nothing to hand the capture back to, and this is the ordinary shape
           // of leaving a video, not an edge case: content stops read-aloud, and
           // by the time the message lands YouTube has already replaced the
           // player. Dropping the capture is not merely tidy. Carried forward, the

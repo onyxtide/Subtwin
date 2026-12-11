@@ -1,4 +1,4 @@
-/* popup.css — modern dark theme tuned to YouTube */
+/* popup.css: modern dark theme tuned to YouTube */
 :root {
   --bg: #120e26;
   --surface: #1c1638;
@@ -8,12 +8,12 @@
   --muted: #b9b3d6;
   --accent: #f2766b;
   /* 三个「小地方」的颜色。它们本来是写死的，于是换皮肤时整页都变了、
-     滚动条和这两处小标签还留在默认的冷灰上。值和从前逐字一致 ——
+     滚动条和这两处小标签还留在默认的冷灰上。值和从前逐字一致:
      默认皮肤不该因为这次收拢而动一个像素。 */
   --muted-2: #8d86ae;          /* 比 --muted 再暗一档：小体量的全大写标签 */
   --scroll: #3a3266;           /* 滚动条滑块 */
   --line-hi: #4a4180;          /* 被指着的时候亮一档：滑块、控件边框 */
-  /* 字幕预览那块「屏幕」。它比页面更深，像一块关着的屏 —— 这两个值以前是
+  /* 字幕预览那块「屏幕」。它比页面更深，像一块关着的屏，这两个值以前是
      写死的，于是换了暖色皮肤，整页暖了、这块还是冷灰。 */
   --screen-lo: #0b0818;        /* 屏幕的底 */
   --screen-hi: #2a2350;        /* 顶上那点光 */
@@ -85,8 +85,8 @@ a:focus-visible,
 .hd h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .2px; }
 /* One line, always. `text-wrap: balance` evened the two lines by LENGTH and
    knew nothing about meaning, which is how the separator ended up hanging off
-   the end of line one. The line is now two short segments — the trademark and
-   the one thing the title does not already say — so the dot sits between them
+   the end of line one. The line is now two short segments: the trademark and
+   the one thing the title does not already say, so the dot sits between them
    where a dot belongs, and no locale needs a second line. */
 /* Subtwin: the tagline is a short sentence now, not "trademark · one word",
    so it may take two lines in longer languages instead of being cut off. */
@@ -186,7 +186,7 @@ a:focus-visible,
   font-size: 11px; font-weight: 600; color: var(--muted-2);
   text-transform: uppercase; letter-spacing: 1.7px;
 }
-/* CJK has no capitals — uppercase only mangles embedded Latin, and 1.7px
+/* CJK has no capitals: uppercase only mangles embedded Latin, and 1.7px
    tracking scatters ideographs (same rule as options.css). */
 [lang^="zh"] .card-title, [lang^="ja"] .card-title, [lang^="ko"] .card-title {
   text-transform: none; letter-spacing: .8px;
@@ -263,7 +263,7 @@ select:focus { border-color: var(--accent); }
 .engine-hint { margin: 0; font-size: 13px; color: var(--muted); }
 .engine-msg { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 /* The support hand-rail: copies the state a bug report needs. A quiet text
-   button — it must read as an aside, never compete with the controls. */
+   button: it must read as an aside, never compete with the controls. */
 .diag-btn {
   margin: 2px 0 0;
   padding: 0;
@@ -279,7 +279,7 @@ select:focus { border-color: var(--accent); }
 }
 .diag-btn:hover { color: var(--txt); }
 /* This button sets its own colour, which overrides the browser's disabled
-   grey — so without a rule here it looks exactly the same while it is
+   grey, so without a rule here it looks exactly the same while it is
    collecting, and the press that does nothing reads as a dead control.
    Matches .obtn:disabled on the settings page. */
 .diag-btn:disabled { opacity: .6; cursor: default; text-decoration: none; }
@@ -300,7 +300,7 @@ select:focus { border-color: var(--accent); }
 .tts-pick .byo-pick { flex: 0 1 auto; max-width: 50%; }
 .tts-pick .byo-sum-text { flex: 0 1 auto; min-width: 0; max-width: 52%; }
 .tts-off { font-size: 13px; color: var(--muted); min-width: 0; }
-/* The status line is a real button into the options page's read-aloud pane —
+/* The status line is a real button into the options page's read-aloud pane:
    same quiet voice as .engine-msg, plus a chevron so the click is believable. */
 .tts-status {
   margin: 0; padding: 0; border: 0; background: none;
@@ -351,7 +351,7 @@ select:focus { border-color: var(--accent); }
 #lineBody { display: flex; flex-direction: column; gap: 12px; }
 #lineBody[hidden] { display: none; }
 
-/* BYO-key row — one line of status; the setup itself is on the options page */
+/* BYO-key row: one line of status; the setup itself is on the options page */
 .byo {
   padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px;
   background: var(--surface-2);
@@ -386,8 +386,8 @@ select:focus { border-color: var(--accent); }
 .byo-pick:hover { border-color: rgba(255, 255, 255, .3); }
 .byo-pick option { background: #1c1638; color: #fff; }
 /* The model opens a menu from the row it is already on. Deliberately NOT the
-   twin of .byo-pick beside it — quiet text and a chevron rather than a filled
-   field — because "which provider" and "which model" are two questions, and a
+   twin of .byo-pick beside it: quiet text and a chevron rather than a filled
+   field, because "which provider" and "which model" are two questions, and a
    pair of matching dropdowns invites the wrong one to be answered. */
 .byo-model {
   flex: 1 1 auto; min-width: 0; margin: 0; padding: 3px 2px;
@@ -413,21 +413,21 @@ select:focus { border-color: var(--accent); }
    grows: the model id is what the reader compares against a bill or a doc. */
 /* …and it may not take more than half the line. Left to shrink freely it took
    all of it in German ("Benutzerdefiniert (OpenAI-kompatibel)"), leaving the
-   model — the thing this row exists to show — zero width: a name and a chevron
+   model (the thing this row exists to show) zero width: a name and a chevron
    with nothing in between. The cap is on the NAME rather than a floor under the
    model, because a floor would squeeze the provider PICKER when both are on the
    line, and clip a name the picker has no ellipsis for. */
 .byo-sum.has-model .byo-sum-text { flex: 0 1 auto; min-width: 0; max-width: 52%; }
 /* The picker sizes to what it is showing, but never past half the line: a
    native select has no ellipsis (it just clips), so it should ask for what it
-   needs — and the model, which is the part that changes and the reason this row
+   needs, and the model, which is the part that changes and the reason this row
    has a control at all, keeps the rest. In the long-name locales the picker
    ends up clipped by a letter or two; the icon beside it still says which
    provider it is, and the model stays readable. */
 .byo-sum.has-model .byo-pick { flex: 0 1 auto; max-width: 50%; }
 
 /* The menu: what is in use, what was used recently, what this key already
-   fetched — and, last, the way to the full list on the settings page. An
+   fetched, and, last, the way to the full list on the settings page. An
    inline panel rather than a floating layer (设计规范 §2). */
 .pmenu {
   margin: 8px 0 0; padding: 4px;
@@ -435,7 +435,7 @@ select:focus { border-color: var(--accent); }
   background: var(--surface);
   max-height: 178px; overflow-y: auto;
 }
-/* The menu scrolls inside its own box, so it grows its own scrollbar — and an
+/* The menu scrolls inside its own box, so it grows its own scrollbar, and an
    unstyled one is the browser's wide light default, a slab brighter than
    anything else on the card (reported with a screenshot, 2026-09-01). Same
    palette as the body's bar (设计规范 §一). */
@@ -487,11 +487,11 @@ select:focus { border-color: var(--accent); }
 .pos-foot {
   display: flex; gap: 8px; margin-top: 2px;
   /* Top, not centre. The hint on the left wraps to two lines in any language
-     with longer words than Chinese — German and Russian both do — and centring
+     with longer words than Chinese (German and Russian both do) and centring
      then parks "reset position" halfway down the left column's second line,
      reading as a stray link rather than as this row's other half. (Bottom
-     alignment was tried for the keyboard — "try it" then "reset" would walk
-     left to right — but a split row whose halves start on different lines
+     alignment was tried for the keyboard: "try it" then "reset" would walk
+     left to right, but a split row whose halves start on different lines
      fails the layout floor in 18 locales; the Tab order only differs from the
      eye when the hint wraps, and both stops are one Tab apart.) */
   align-items: flex-start; justify-content: space-between;
@@ -500,7 +500,7 @@ select:focus { border-color: var(--accent); }
    in the middle would put a second ragged column beside a ragged first one. */
 .pos-foot > .link { flex: 0 0 auto; white-space: nowrap; }
 .pos-hint { font-size: 13px; color: var(--muted); flex: 1; }
-/* the only clickable part of the hint — accent-coloured like every other
+/* the only clickable part of the hint: accent-coloured like every other
    control, so it is visibly the thing you press */
 .pos-try { font-size: 13px; line-height: 1.4; }
 .link {
@@ -509,7 +509,7 @@ select:focus { border-color: var(--accent); }
 }
 .link:hover { text-decoration: underline; }
 
-/* "Summarize this video" — a secondary action under the provider row, not a
+/* "Summarize this video": a secondary action under the provider row, not a
    primary: the card's job is still choosing who translates. Accent on a dim
    accent wash reads as "you may press this" without competing with the engine
    select above it. */
@@ -602,7 +602,7 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .export-btn:active { filter: brightness(.95); }
 .export-btn:disabled { opacity: .6; cursor: default; }
 /* 看不见，但在无障碍树里。不能用 display:none / visibility:hidden /
-   hidden —— 那三样都会把元素从树上摘掉，读屏就再也收不到它的变化。 */
+   hidden，那三样都会把元素从树上摘掉，读屏就再也收不到它的变化。 */
 .sr-only {
   position: absolute; width: 1px; height: 1px;
   margin: -1px; padding: 0; border: 0;
@@ -648,13 +648,13 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .export-stop:disabled { opacity: .6; cursor: default; }
 .export-stop[hidden] { display: none; }
 
-/* footer link row — kept clear of the destructive reset button below it.
+/* footer link row: kept clear of the destructive reset button below it.
    Four equal columns, icon over label; all one colour (see popup.html). */
 /* The four labels share one 360px row and the longest of them decides how much
    room each gets. Japanese "フィードバック" is 78px at this size and the cell
    left it 75px, so it grew past its own hit area. The three pixels come back
-   from the padding beside the text — none of it was doing anything, the label
-   is centred either way — rather than from the type, which every other locale
+   from the padding beside the text: none of it was doing anything, the label
+   is centred either way: rather than from the type, which every other locale
    is sized around. */
 .ft-links { display: flex; align-items: stretch; gap: 1px; }
 .ficon {
@@ -692,3 +692,79 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .reset:hover { color: var(--txt); border-color: var(--muted); }
 .ver { margin: 0; font-size: 12.5px; color: var(--muted); flex: none; }
+
+/* Saved language pairs: chips, the current one lit. */
+.pairs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pair {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); overflow: hidden;
+}
+.pair.on { border-color: var(--accent); background: var(--accent-dim); }
+.pair-go, .pair-x, .pair-add {
+  border: 0; background: transparent; color: var(--txt);
+  font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.pair-go { padding: 5px 4px 5px 11px; }
+.pair-x { padding: 0 9px 0 5px; color: var(--muted-2); font-size: 15px; line-height: 1; }
+.pair-x:hover { color: var(--txt); }
+.pair-go:hover { color: #fff; }
+.pair-add {
+  padding: 5px 11px; border: 1px dashed var(--line-hi); border-radius: 999px; color: var(--muted);
+}
+.pair-add:hover { color: var(--txt); border-color: var(--accent); }
+
+/* ======================= QUIET STUDIO (2026-12) =======================
+   Direction A, picked to match the logo: today's colours with the boxes taken
+   away. Sections become one calm list split by hairlines, on/off settings are
+   switches lined up on the right, and coral shows only where something is on.
+   Written as a layer over the rules above so every skin keeps working: it only
+   uses the palette variables. */
+.ctrl { padding: 4px 0 0; gap: 0; }
+.card {
+  background: transparent; border: 0; border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 15px 16px 16px; gap: 13px;
+}
+.preview { padding: 13px 16px 13px; }
+.preview-frame { border-radius: 12px; }
+.fold-head { margin: -15px -16px -16px; padding: 15px 16px 16px; }
+.card-fold.open .fold-head { margin-bottom: 0; padding-bottom: 0; }
+.fold-head:focus-visible { border-radius: 0; }
+
+/* Fields sit on the page, not in wells. */
+select, .seg, .tabs, .tip, .byo { background: var(--surface); }
+.seg button.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tab.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pair, .pair-add { background: transparent; }
+.pair.on { background: var(--accent-dim); }
+
+/* Checkboxes become switches, label on the left, switch on the right. */
+.chk { justify-content: space-between; flex-direction: row-reverse; gap: 12px; width: 100%; }
+.chk > :not(input) { flex: 1; min-width: 0; }
+.chk input {
+  width: 34px; height: 20px; border-radius: 999px;
+  background: var(--line); border: 0; position: relative;
+  transition: background .15s ease;
+}
+.chk input::before {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--muted); transition: transform .15s ease, background .15s ease;
+}
+.chk:hover input:not(:checked) { background: var(--line-hi); }
+.chk input:checked { background: var(--accent); }
+.chk input:checked::before { transform: translateX(14px); background: #fff; }
+.chk input:checked::after { content: none; }
+.switch input:checked + .switch-track { background: var(--accent); }
+.switch input:checked + .switch-track .switch-thumb { background: #fff; }
+
+/* One coral thing per screen: the big buttons go quiet until pointed at. */
+.export-btn {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.export-btn:hover { background: var(--accent-dim); filter: none; }
+.reset { background: transparent; }
+.ficon:hover { background: transparent; border-color: transparent; color: var(--accent); }
+.ft { margin-top: 0; }
