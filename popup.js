@@ -260,7 +260,11 @@ function loadTargetSample(lang) {
     .then((r) => (r.ok ? r.json() : null))
     .then((tbl) => {
       const msg = tbl && tbl.sampleTrans && tbl.sampleTrans.message;
-      if (!msg || targetSample.lang !== lang) return;   // a newer target won
+      if (targetSample.lang !== lang) return;           // a newer target won
+      // No locale of ours for this language (a 404, or no sample in it): stop
+      // waiting, so the preview falls back to the interface language's line
+      // instead of staying on its placeholder.
+      if (!msg) { targetSample.pending = false; paintPreview(); return; }
       targetSample.trans = String(msg);
       targetSample.pending = false;
       paintPreview();
@@ -401,11 +405,15 @@ function paintPairs() {
     go.setAttribute("aria-pressed", pairIsCurrent(p) ? "true" : "false");
     go.textContent = pairName(p.learn) + " \u2192 " + pairName(p.native);
     go.addEventListener("click", () => {
-      state.learnLang = p.learn;
-      state.targetLang = p.native;
-      chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native });
+      // Through setKey like the two dropdowns, so the write is batched and
+      // flushed with the rest, and the preview, the pairs row and the font
+      // list all follow the new languages.
+      setKey("learnLang", p.learn);
+      setKey("targetLang", p.native);
       paintLangs();
       paintTtsCard();
+      paintPairs();
+      probeFonts().then(paintFontOptions);
     });
     const x = document.createElement("button");
     x.type = "button";
@@ -754,7 +762,7 @@ async function refreshTtsStatus() {
   if (!state.ttsEnabled || !ttsCardReady) return;
   const tab = await getActiveTab();
   if (!tab || tab.id == null) return;
-  const r = await sendToTab(tab.id, { type: "engineStatus" });
+  const r = await sendToTab(tab.id, { type: "engineStatus" }, 1500);
   paintCompleteHint(r && r.ok ? r : null);
   if (!r || !r.ok || !r.tts) return;        // not a video page, or a stale script
   // From `state`, not a fresh read: a voice pick writes storage and refreshes
@@ -1765,6 +1773,14 @@ function paintByoPanel() {
         : name + " · " + t("popupByoUntested", "未验证");
       pick.appendChild(o);
     }
+    // The provider in use may itself have lost its key: without a row of its
+    // own the select would show the FIRST provider as if that were in use.
+    if (!configured.some((x) => x.id === p.id)) {
+      const o = document.createElement("option");
+      o.value = p.id;
+      o.textContent = label + ": " + notSet;
+      pick.insertBefore(o, pick.firstChild);
+    }
     pick.value = p.id;
     fitPickWidth(pick);
   });
@@ -2306,7 +2322,7 @@ function stopPoll() {
 function startPoll(tabId) {
   stopPoll();
   exportPoll = setInterval(async () => {
-    const s = await sendToTab(tabId, { type: "exportStatus" });
+    const s = await sendToTab(tabId, { type: "exportStatus" }, 1500);
     if (!s || !s.ok) return;
     if (!s.running) { stopPoll(); return; }
     // Rate-limit waits get a live countdown: a frozen "generating…" over a
@@ -2396,7 +2412,7 @@ async function onExportClick() {
   try {
     const tab = await getActiveTab();
     if (!tab || tab.id == null) { showExportMsg(NOT_YOUTUBE(), "err"); return; }
-    const plan = await sendToTab(tab.id, { type: "exportPlan" });
+    const plan = await sendToTab(tab.id, { type: "exportPlan" }, 10000);
     if (plan == null) { showExportMsg(NOT_YOUTUBE(), "err"); return; }
     if (!plan.ok) { showExportMsg(exportErrText(plan), "err"); return; }
     // Everything already translated while watching: nothing leaves the browser
@@ -2422,7 +2438,7 @@ async function onExportStop() {
   stop.disabled = true;
   stop.textContent = t("exportStopping", "正在停止…");
   const tab = await getActiveTab();
-  if (tab && tab.id != null) await sendToTab(tab.id, { type: "exportCancel" });
+  if (tab && tab.id != null) await sendToTab(tab.id, { type: "exportCancel" }, 1500);
 }
 
 // A popup that was closed while a download ran must re-attach to it, not offer
@@ -2431,7 +2447,7 @@ async function onExportStop() {
 async function resumeExport() {
   const tab = await getActiveTab();
   if (!tab || tab.id == null) return;
-  const s = await sendToTab(tab.id, { type: "exportStatus" });
+  const s = await sendToTab(tab.id, { type: "exportStatus" }, 1500);
   if (!s || !s.ok) return;
   if (s.running) {
     setExportBusy(true, true);
