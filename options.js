@@ -2672,6 +2672,9 @@ function initReadaloud() {
   const cur = P.tts.get(state.ttsProvider) || P.tts.list[0];
   sel.value = cur.id;
   paintTtsHead(cur);
+  // The platform row (Qwen's mainland/global, say) has to be there on first
+  // paint too, not only after the dropdown is touched.
+  renderSiteRow(cur, "tts");
   paintTtsKeyField(cur);
   paintTtsVoices(cur);
   paintTtsModel(cur);
@@ -2874,12 +2877,38 @@ function initReadaloud() {
     if (!typedNow && !ttsStored[p.id] && !p.keyless) {
       showTtsMsg(errText("noKey"), "err"); return;
     }
+    // A custom server is asked at the address typed NOW, which the worker
+    // only knows once it is stored; read synchronously, like Save and test,
+    // because the permission request below must stay inside the click.
+    let customBase = null;
+    if (p.custom) {
+      if (P.urlCarriesSecret($("ttsBaseUrl").value)) { showTtsMsg(errText("urlHasKey"), "err"); return; }
+      customBase = P.parseCustomBase($("ttsBaseUrl").value);
+      if (!customBase) { showTtsMsg(errText("badBaseUrl"), "err"); return; }
+    }
     const btn = $("ttsFetchVoices");
     const label = t("ttsFetchVoices", "用你的 Key 拉取这个语言的完整音色清单");
     btn.disabled = true;
     btn.textContent = t("ttsFetching", "拉取中…");
     const done = () => { btn.disabled = false; btn.textContent = label; };
     showTtsVoiceMsg("", null);
+    // The list is fetched from the provider's host, which is an optional
+    // permission: without asking here the first fetch on a fresh install
+    // failed with a permission error the reader had no way to answer.
+    const askOrigins = p.keyless ? [] : P.originsFor(p, customBase && customBase.origin, siteBy[p.id]);
+    const permReady = askOrigins.length
+      ? new Promise((resolve) => {
+          try {
+            chrome.permissions.request({ origins: askOrigins }, (granted) => {
+              // A custom origin may be unrequestable by design; CORS decides.
+              resolve(!!(granted && !chrome.runtime.lastError) || !!p.custom);
+            });
+          } catch (_e) { resolve(!!p.custom); }
+        })
+      : Promise.resolve(true);
+    const urlReady = customBase
+      ? new Promise((r) => chrome.storage.sync.set({ ttsBaseUrl: $("ttsBaseUrl").value.trim() }, r))
+      : Promise.resolve();
     // A key typed but not yet saved has to reach storage before the worker can
     // use it: the same bargain the translation pane's fetch strikes. It does
     // NOT adopt the provider: asking a provider what it offers is a question,
@@ -2893,7 +2922,10 @@ function initReadaloud() {
       : Promise.resolve();
     // Which provider and which language, same as the two probe buttons: this
     // button had the same two races and got neither fix at the time.
-    keyReady.then(() =>
+    permReady.then((ok) => {
+      if (!ok) { const e = new Error("noPerm"); e.code = "noPerm"; throw e; }
+      return Promise.all([keyReady, urlReady]);
+    }).then(() =>
       sendToBackground({ type: "ttsVoices", provider: p.id, targetLang: voiceLang() }))
       .then((resp) => {
         if (!resp || !resp.ok) {
@@ -3061,7 +3093,9 @@ function initReadaloud() {
       // origin may be unrequestable by design (a tunnel domain the manifest
       // cannot name); refusal there downgrades to "let CORS decide", exactly
       // as the translation pane's custom flow does.
-      const askOrigins = customBase ? [customBase.origin + "/*"] : [p.origin + "/*"];
+      // The host about to be used: the platform picked above (Qwen Global is
+      // a different domain from the mainland one), or the typed address.
+      const askOrigins = P.originsFor(p, customBase && customBase.origin, siteBy[p.id]);
       chrome.permissions.request({ origins: askOrigins }, (granted) => {
         if ((chrome.runtime.lastError || !granted) && !p.custom) { done(); showTtsMsg(errText("noPerm"), "err"); return; }
         const writeUrl = customBase

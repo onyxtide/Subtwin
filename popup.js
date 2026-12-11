@@ -1016,7 +1016,7 @@ async function paintTtsCard() {
   const gen = ++ttsPaintGen;
   try {
     const got = await new Promise((res) =>
-      chrome.storage.sync.get({ ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "" }, res));
+      chrome.storage.sync.get({ ttsProvider: "local-speech", ttsVoice: "", ttsRegion: "", byoSiteBy: {} }, res));
     const loc = await new Promise((res) =>
       chrome.storage.local.get({ ttsKeys: {} }, res));
     if (gen !== ttsPaintGen) return;  // a newer paint already answered
@@ -1038,7 +1038,12 @@ async function paintTtsCard() {
           // Chrome answers by callback or by promise depending on how it was
           // called; take whichever comes, and if neither can be had, keep the
           // provider: hiding a working one is the worse mistake.
-          const r = chrome.permissions.contains({ origins: [p.origin + "/*"] },
+          // The platform the reader picked (Qwen Global lives on another
+          // domain): holding the mainland host says nothing about it.
+          const siteBy = (got && got.byoSiteBy) || {};
+          const site = self.YTDS_PROVIDERS.siteFor
+            ? self.YTDS_PROVIDERS.siteFor(p, siteBy[p.id]) : null;
+          const r = chrome.permissions.contains({ origins: [(site ? site.origin : p.origin) + "/*"] },
             (ok) => fin(!chrome.runtime.lastError && !!ok));
           if (r && typeof r.then === "function") r.then((ok) => fin(!!ok), () => fin(true));
         } catch (_e) { fin(true); }
