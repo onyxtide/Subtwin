@@ -55,16 +55,27 @@
     });
   }
 
-  // A YouTube URL reduced to the part a bug report can use. Anything that is not
-  // recognisably a YouTube video address is dropped rather than guessed at.
+  // A video address reduced to the part a bug report can use: the site and the
+  // video id. Anything else (a search, a profile, a path we do not know) is
+  // dropped rather than printed: a path can say more about the reader than a
+  // bug report should.
   function diagPageRef(href) {
-    if (!href) return "youtube (id unknown)";
+    if (!href) return "page (id unknown)";
     let u;
-    try { u = new URL(String(href)); } catch (_e) { return "youtube (unreadable address)"; }
+    try { u = new URL(String(href)); } catch (_e) { return "page (unreadable address)"; }
+    const host = u.hostname.replace(/^www\./, "");
+    if (/(^|\.)netflix\.com$/.test(host)) {
+      const m = /^\/watch\/(\d+)/.exec(u.pathname);
+      return m ? "netflix watch " + m[1] : "netflix (not a video page)";
+    }
+    if (/(^|\.)crunchyroll\.com$/.test(host)) {
+      const m = /\/watch\/([A-Za-z0-9]+)/.exec(u.pathname);
+      return m ? "crunchyroll watch " + m[1] : "crunchyroll (not a video page)";
+    }
     const shorts = /^\/shorts\/([A-Za-z0-9_-]{6,})/.exec(u.pathname);
     const id = shorts ? shorts[1] : u.searchParams.get("v");
-    if (id) return (shorts ? "shorts " : "watch ") + id;
-    return "youtube" + (u.pathname && u.pathname !== "/" ? " " + u.pathname : "");
+    if (id) return "youtube " + (shorts ? "shorts " : "watch ") + id;
+    return "youtube (not a video page)";
   }
 
   // An address is diagnostic ("is it localhost:11434 or something else?"), a path
@@ -96,7 +107,9 @@
     const CFG_DEFAULTS = {
       uiLocale: "auto", enabled: true, engine: "auto", ttsEnabled: false,
       ttsComplete: false, ttsVolume: 100, ttsDuckPct: 25, ttsCruise: true,
-      byoBaseUrl: "", ttsBaseUrl: "", ttsRegion: ""
+      byoBaseUrl: "", ttsBaseUrl: "", ttsRegion: "",
+      learnLang: "", targetLang: "", ttsRead: "learn", pinyinMode: "", wordAi: false,
+      ttsProvider: "local-speech", ttsVoice: "", byoProvider: "", byoModel: ""
     };
     let cfg = Object.assign({}, CFG_DEFAULTS);
     try {
@@ -109,7 +122,14 @@
     // "It does nothing" starts here: the overlay has a master switch, and a
     // bundle that never mentions it cannot rule the switch out.
     L.push("subtitles: " + (cfg.enabled ? "on" : "OFF"));
-    L.push("target-language: " + (state.targetLang || "?"));
+    // What the extension is set to, read live: `state` is the page's copy and
+    // can be a step behind (or absent on the popup's side).
+    const live = (k) => cfg[k] || state[k] || "";
+    L.push("target-language: " + (live("targetLang") || "?"));
+    L.push("learning-language: " + (cfg.learnLang || "none") +
+      ", read-aloud-line " + (cfg.ttsRead || "learn") +
+      ", readings " + (cfg.pinyinMode || "default") +
+      ", ai-for-words " + (cfg.wordAi ? "on" : "off"));
     // The engine setting itself, for everyone, not just own-key users. This line
     // used to read "see popup" for the whole free-engine majority, which is the
     // one thing a bundle must never say: it exists so nobody has to go and look.
@@ -118,8 +138,8 @@
     // never writes `engine`) used to read "auto: qwen / qwen-flash", and
     // support went looking at qwen's quota while YouTube's own translation was
     // doing the work.
-    const prov = state.byoProvider
-      ? state.byoProvider + (state.byoModel ? " / " + state.byoModel : "") : "";
+    const prov = live("byoProvider")
+      ? live("byoProvider") + (live("byoModel") ? " / " + live("byoModel") : "") : "";
     L.push("engine-setting: " + (cfg.engine || "?") +
       (cfg.engine === "byo" && prov ? ": " + prov : ""));
     if (cfg.engine !== "byo" && prov) L.push("byo-configured: " + prov + " (not in use)");
@@ -134,13 +154,13 @@
     if (!cfg.ttsEnabled) {
       L.push("read-aloud: off");
     } else {
-      L.push("read-aloud: on, " + (state.ttsProvider || "?") +
-        (state.ttsVoice ? " / " + state.ttsVoice : "") +
+      L.push("read-aloud: on, " + (live("ttsProvider") || "?") +
+        (live("ttsVoice") ? " / " + live("ttsVoice") : "") +
         // Only where a region is part of the address. It is stored per
         // machine, not per provider, so a region typed for Azure months ago
         // was printed beside the browser's own voices, which have no region,
         // and reading one there sends the diagnosis somewhere it cannot go.
-        (cfg.ttsRegion && ttsUsesRegion(state.ttsProvider) ? " / " + cfg.ttsRegion : "") +
+        (cfg.ttsRegion && ttsUsesRegion(live("ttsProvider")) ? " / " + cfg.ttsRegion : "") +
         ", finish-every-line " + (cfg.ttsComplete ? "on" : "off") +
         ", cruise " + (cfg.ttsCruise ? "on" : "off") +
         ", volume " + cfg.ttsVolume + " duck " + cfg.ttsDuckPct + "%");
@@ -168,8 +188,9 @@
       if (chrome.permissions && chrome.permissions.getAll) {
         const perms = await new Promise((res) => chrome.permissions.getAll(res));
         const hosts = ((perms && perms.origins) || [])
-          .map((o) => o.replace(/^\*:\/\//, "").replace(/\/\*$/, ""))
-          .filter((h) => h.indexOf("youtube.com") < 0 && h.indexOf("translate.googleapis") < 0);
+          .map((o) => o.replace(/^(\*|https?):\/\//, "").replace(/\/\*$/, ""))
+          .filter((h) => !/(^|\.)(youtube|netflix|crunchyroll)\.com$/.test(h) &&
+            h.indexOf("translate.googleapis") < 0);
         // The two every install has (youtube.com, translate.googleapis.com) are
       // filtered out above so the list is only what the user granted.
       L.push("granted-hosts: " + (hosts.length ? hosts.join(", ") : "none optional granted"));
@@ -191,17 +212,23 @@
     try {
       if (typeof speechSynthesis !== "undefined" && speechSynthesis.getVoices) {
         const vs = speechSynthesis.getVoices() || [];
-        const lang = String(state.targetLang || "").toLowerCase().split("-")[0];
-        const forTarget = lang
-          ? vs.filter((v) => String(v.lang || "").toLowerCase().indexOf(lang) === 0).length
-          : 0;
+        // The language read aloud: the learning language by default, the
+        // reader's own when that is what they chose. Alias codes compared
+        // as one (iw/he, no/nb, fil/tl).
+        const spoken = cfg.learnLang && cfg.ttsRead !== "native" ? cfg.learnLang : live("targetLang");
+        const iso = (c) => {
+          const b = String(c || "").toLowerCase().split(/[-_]/)[0];
+          return ({ iw: "he", nb: "no", nn: "no", tl: "fil", in: "id" })[b] || b;
+        };
+        const lang = iso(spoken);
+        const forTarget = lang ? vs.filter((v) => iso(v.lang) === lang).length : 0;
         // Cold, the synchronous getVoices() is an empty list that fills a moment
         // later (the read-aloud pane has a retry loop for exactly this); "0
         // installed" here sent support down the no-voices road (A14) for a page
         // that had simply been opened a second ago.
         L.push(vs.length
           ? "browser-voices: " + vs.length + " installed" +
-            (lang ? ", " + forTarget + " for " + state.targetLang : "")
+            (lang ? ", " + forTarget + " for " + spoken : "")
           : "browser-voices: not loaded yet at the moment of copying (retry in a few seconds)");
       }
     } catch (_e) { /* ignore */ }

@@ -71,7 +71,7 @@
   // player API seeks safely, and only the page world can reach it.
   function seek(sec) {
     try {
-      window.postMessage({ source: "ytds-content", type: "seek", ms: Math.round(sec * 1000) }, "*");
+      window.postMessage({ source: "ytds-content", type: "seek", ms: Math.round(sec * 1000) }, location.origin);
     } catch (_e) { /* ignore */ }
   }
 

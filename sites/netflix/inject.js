@@ -62,7 +62,7 @@
       window.postMessage(Object.assign(
         { source: "ytds-inject", type, videoId: currentVideoId, nonce: reqNonce },
         extra || {}
-      ), "*");
+      ), location.origin);
     } catch (_e) { /* never throw */ }
   }
 
@@ -361,7 +361,9 @@
 
   // Ducking and speed sharing: sites/common/duck.js (loaded first).
   // The playing episode's <video>, not a muted preview behind it.
-  const duck = window.__dsMakeDuck(post, () => window.__dsVideoShim(".watch-video video") || window.__dsVideoShim());
+  // Taken now, at document_start, before any page script could replace them.
+  const shim = window.__dsVideoShim;
+  const duck = window.__dsMakeDuck(post, () => shim(".watch-video video") || shim());
 
   function seekTo(ms) {
     try {
@@ -372,7 +374,7 @@
 
   window.addEventListener("message", (evt) => {
     try {
-      if (evt.source !== window) return;
+      if (evt.source !== window || evt.origin !== location.origin) return;
       const d = evt.data;
       if (!d || d.source !== "ytds-content") return;
       if (d.type === "bye") { cfg = null; clearNocuesTimer(); try { duck(false); } catch (_e) { /* ignore */ } return; }
@@ -521,6 +523,4 @@
     }
   } catch (_e) { /* never throw */ }
 
-  // Exposed for the test page only (no behaviour depends on it).
-  window.__dsNetflixParse = parseAny;
 })();

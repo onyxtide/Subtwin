@@ -3831,7 +3831,7 @@ function hoverMode() {
 function hoverSample(lang) {
   const b = String(lang || "").split("-")[0];
   return ({ zh: "你好", ja: "こんにちは", ko: "안녕하세요", es: "hola", el: "γεια", fr: "bonjour",
-    de: "hallo", it: "ciao", pt: "olá", ru: "привет", ar: "مرحبا", he: "שלום", hi: "नमस्ते",
+    de: "hallo", it: "ciao", pt: "olá", ru: "привет", ar: "مرحبا", he: "שלום", iw: "שלום", hi: "नमस्ते",
     th: "สวัสดี", tr: "merhaba", vi: "xin chào", uk: "привіт", pl: "cześć", nl: "hallo",
     sv: "hej", id: "halo", fa: "سلام", bn: "নমস্কার", ur: "سلام" })[b] || "hello";
 }
