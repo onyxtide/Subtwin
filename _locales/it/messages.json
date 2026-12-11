@@ -1417,7 +1417,7 @@
     "message": "Aggiungi parole separate da spazi"
   },
   "wtAnkiHint": {
-    "message": "Anki: File, Importa, scegli il file .txt. Fronte: la parola. Retro: lettura e significato."
+    "message": "Anki: File, Importa, scegli il .txt. Fronte: la parola. Retro: tutta la scheda (lettura, significato, caratteri e loro parti, radici, un esempio)."
   },
   "wtKnownHint": {
     "message": "Parole cliccate nei sottotitoli (o segnate sulla scheda). La loro lettura non appare più sopra."
@@ -1508,5 +1508,146 @@
   },
   "ttsForWordsLabel": {
     "message": "Usa questa voce anche per le parole al passaggio"
+  },
+  "wcScript_h": {
+    "message": "hiragana"
+  },
+  "wcScript_k": {
+    "message": "katakana"
+  },
+  "wcScript_j": {
+    "message": "kanji"
+  },
+  "wcRoots": {
+    "message": "Radici"
+  },
+  "wcOpen": {
+    "message": "Mostra la scheda"
+  },
+  "wcLoading": {
+    "message": "Creo la scheda…"
+  },
+  "wcNone": {
+    "message": "Ancora nessuna scheda per questa parola."
+  },
+  "wcBuilding": {
+    "message": "Creo le schede: $N$ di $TOTAL$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "Rimozione tra $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "Annulla"
+  },
+  "wtSure": {
+    "message": "Rimuovere questa parola?"
+  },
+  "wtYes": {
+    "message": "Rimuovi"
+  },
+  "wtNo": {
+    "message": "Tieni"
+  },
+  "wtClearLang": {
+    "message": "Rimuovi tutte le parole in $LANG$",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "Rimuovere le $N$ parole in $LANG$ da questo elenco?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "Seleziona"
+  },
+  "wtSelectDone": {
+    "message": "Fatto"
+  },
+  "wtSelAll": {
+    "message": "Seleziona tutto"
+  },
+  "wtDelSel": {
+    "message": "Rimuovi selezionate ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "Rimuovere $N$ parole?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "Questi sottotitoli sono in $S$, né in $L$ né in $N$. Ogni riga viene tradotta due volte (in $L$ e in $N$), quindi il tuo modello di IA riceve il doppio delle richieste e la riga in basso può tardare. Consiglio: scegli i sottotitoli in $L$ nel player, se ci sono.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "Questi sottotitoli sono in $S$, né in $L$ né in $N$. Ogni riga viene tradotta due volte (in $L$ e in $N$), quindi la riga in basso può tardare un po'. Consiglio: scegli i sottotitoli in $L$ nel player, se ci sono.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "Mostra $S$ (una sola traduzione)",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "Le traduzioni arrivano lentamente: ogni riga viene tradotta in due lingue. Si rimetteranno in pari. Per dimezzare l'attesa, mostra i sottotitoli originali nella riga in basso (Opzioni, Lingue di traduzione)."
+  },
+  "slowNotice": {
+    "message": "Le traduzioni arrivano lentamente. Si rimetteranno in pari. Se succede spesso, il servizio di traduzione potrebbe essere occupato o limitare le richieste (Opzioni, Servizio di traduzione)."
+  },
+  "wcOrigin": {
+    "message": "Origine"
   }
 }

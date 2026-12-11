@@ -1590,7 +1590,7 @@
     "message": "加詞，用空格分開"
   },
   "wtAnkiHint": {
-    "message": "Anki：檔案，匯入，選這個 .txt 檔案。正面是詞，背面是讀音和釋義。"
+    "message": "Anki：檔案，匯入，選擇 .txt 檔。正面：詞。背面：完整詞卡（讀音、釋義、漢字及其部件、詞源、例句）。"
   },
   "wtKnownHint": {
     "message": "你在字幕裡點過的詞（或在詞卡上標記的）。它們上方不再顯示讀音。"
@@ -1681,5 +1681,146 @@
   },
   "ttsForWordsLabel": {
     "message": "懸停查詞也用這個聲音"
+  },
+  "wcScript_h": {
+    "message": "平假名"
+  },
+  "wcScript_k": {
+    "message": "片假名"
+  },
+  "wcScript_j": {
+    "message": "漢字"
+  },
+  "wcRoots": {
+    "message": "詞源"
+  },
+  "wcOpen": {
+    "message": "顯示詞卡"
+  },
+  "wcLoading": {
+    "message": "正在產生詞卡…"
+  },
+  "wcNone": {
+    "message": "這個詞還沒有詞卡。"
+  },
+  "wcBuilding": {
+    "message": "正在產生詞卡：第 $N$ 張，共 $TOTAL$ 張",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "$N$ 秒後刪除",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "復原"
+  },
+  "wtSure": {
+    "message": "刪除這個詞？"
+  },
+  "wtYes": {
+    "message": "刪除"
+  },
+  "wtNo": {
+    "message": "保留"
+  },
+  "wtClearLang": {
+    "message": "刪除全部$LANG$詞語",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "從這個清單刪除全部 $N$ 個$LANG$詞語？",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "選取"
+  },
+  "wtSelectDone": {
+    "message": "完成"
+  },
+  "wtSelAll": {
+    "message": "全選"
+  },
+  "wtDelSel": {
+    "message": "刪除所選 ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "刪除 $N$ 個詞？",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "這些字幕是$S$，既不是$L$也不是$N$。每行要翻譯兩次（譯成$L$和$N$），你的 AI 模型會收到雙倍請求，下面一行可能稍慢。提示：如果播放器裡有$L$字幕，請選擇它。",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "這些字幕是$S$，既不是$L$也不是$N$。每行要翻譯兩次（譯成$L$和$N$），下面一行可能稍慢。提示：如果播放器裡有$L$字幕，請選擇它。",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "改為顯示$S$（只翻譯一次）",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "譯文到得較慢：每行要譯成兩種語言。稍後會跟上。想把等待減半，可以讓下面一行顯示原字幕（選項，譯文語言列表）。"
+  },
+  "slowNotice": {
+    "message": "譯文到得較慢，稍後會跟上。如果經常這樣，可能是翻譯服務繁忙或在限制請求（選項，翻譯服務）。"
+  },
+  "wcOrigin": {
+    "message": "字源"
   }
 }

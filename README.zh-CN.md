@@ -13,9 +13,21 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 </div>
 
 > [!NOTE]
-> Subtwin 还处于早期开发阶段（1.5.0 版），尚未上架 Chrome 网上应用店。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
+> Subtwin 还处于早期开发阶段（1.6.0 版），尚未上架 Chrome 网上应用店。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
 
-## 🆕 1.5 版新功能
+## 🆕 1.6 版新功能
+
+- 🗂️ **词库里的生词卡**：每个标为已掌握或加星的词都会保存完整的生词卡：读音、释义、每个字及其部件、词源和例句。在词库里点一下词就能展开，释义用你的语言显示。
+- 🌱 **各种语言的词源**：词源来自维基词典（希腊语词会显示古希腊语词根，俄语显示古东斯拉夫语来源等），日语汉字的音读、训读和含义来自 KANJIDIC2，真实例句来自 Tatoeba。日语卡片还会标出词里的平假名、片假名和汉字。中文卡片还会给出每个字的字源（甲骨文、《说文》字形、构字方式和繁体字）以及词的 HSK 3.0 等级。
+- 🃏 **Anki 背面是整张卡**：每条 Anki 笔记的背面是完整的生词卡，不只是意思。导出跟随你选的列表和语言，按语言筛选时会成为单独的 Anki 子牌组。
+- 🛟 **删除更安全**：点 × 先确认，词会变灰保留 5 秒，可用撤销箭头恢复。也可以多选，或一次删除某种语言的全部词，同样可撤销。
+- 🌍 **语言来自你的语言对**：词库的语言列表显示你保存的语言对里的语言，即使还没有词，并显示每种语言的词数。
+- ⚠️ **如实提醒**：字幕是第三种语言时（例如你读希腊语、看中文剧却只有西班牙语字幕），会提示每行要翻译两次，并可一键改为直接显示原字幕。还在加载的行会轻轻闪动；翻译持续变慢时，也会说明原因。
+- ⚡ **第三语言更快**：你的语言那一行现在每次一个请求取十几行，两行字幕一起出现，不再一行落后。
+- 🧭 **设置更有条理**：侧边栏按设置顺序排列：入门、翻译语言、翻译服务、朗读字幕、悬停取词、词库、字幕字体、关于。
+
+<details>
+<summary>1.5 版新功能</summary>
 
 - 🖱️ **“悬停取词”独立标签页**：词上的读音、生词卡和单词朗读，都集中在设置里的一个页面。
 - 🔇 **单词朗读可开可关**：不想每个词都听发音，就关掉，生词卡照样显示读音和释义。
@@ -28,6 +40,8 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
   <img src="docs/screenshot-word-hovering.png" width="720" alt="“悬停取词”设置页">
 </p>
 
+</details>
+
 ## ✨ 功能
 
 **两行字幕，一个图层。** 上面是你在学的语言，下面是你的语言。网站自带的字幕会被隐藏，互不重叠；字幕按整句切换，而不是逐词跳动。
@@ -35,7 +49,7 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 **为学习者设计**
 - **学习语言 + 我的语言。** 选好你在学的语言和你读得懂的语言。如果某部剧只有第三种语言的字幕（比如你在学中文，但只有英文字幕），Subtwin 会把这一行同时翻译成两种语言，上面依旧是中文，下面是你的语言。
 - **只给生词标拼音。** 中文字幕只在你还不认识的词上方显示拼音。点击一个词即可标为“已掌握”，拼音随之消失。
-- **已掌握词表。** 在设置页里查看、编辑，并可导出为 CSV 或 Anki。
+- **词库（Word Thesaurus）。** “已掌握”和“待学习”两个列表，每个词都带保存的生词卡（读音、释义、字和部件、词源、例句），可编辑、朗读，并导出为 CSV 或背面是整张卡的 Anki。
 - **悬停生词卡。** 鼠标悬停在中文词上，可看到它在这句话里的读音、译成你的语言的意思、带量词的词典释义，以及每个字的部件和记忆提示。
 - **朗读，跟随视频速度。** 可朗读学习语言或你的语言，语速跟随播放器（0.25x 到 4x），放慢练习时也能保持同步。
 
@@ -72,6 +86,10 @@ Subtwin 尚未上架应用店，目前需要手动加载：
 - zh-lx 的 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)（MIT），用于拼音。
 - MDBG 及贡献者的 [CC-CEDICT](https://cc-cedict.org/wiki/)（CC BY-SA 4.0），用于词义。
 - Shaunak Kishore 的 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)（LGPL 3.0+，含 Unicode Unihan 数据），用于部件和字源。
+- [维基词典](https://en.wiktionary.org/)贡献者（CC BY-SA 4.0），用于词源，在保存生词卡时获取。
+- 电子词典研究与开发组的 [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project)（CC BY-SA 4.0），通过 [kanjiapi.dev](https://kanjiapi.dev/) 获取，用于日语汉字的读音和含义。
+- [Tatoeba](https://tatoeba.org/) 贡献者（CC BY 2.0 FR），用于例句。
+- Yanis Zafirópulos 的 [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary)（MIT），用于 HSK 3.0 词汇等级，内置于 `vendor/hsk/`。
 
 ## 📜 许可证
 

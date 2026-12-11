@@ -1417,7 +1417,7 @@
     "message": "단어 추가(공백으로 구분)"
   },
   "wtAnkiHint": {
-    "message": "Anki: 파일, 가져오기에서 .txt 파일 선택. 앞면은 단어, 뒷면은 발음과 뜻."
+    "message": "Anki: 파일, 가져오기에서 .txt 선택. 앞면: 단어. 뒷면: 단어 카드 전체 (읽기, 뜻, 글자와 구성 요소, 어원, 예문)."
   },
   "wtKnownHint": {
     "message": "자막에서 클릭한(또는 단어 카드에서 표시한) 단어. 위에 발음이 더 이상 표시되지 않습니다."
@@ -1508,5 +1508,146 @@
   },
   "ttsForWordsLabel": {
     "message": "단어 호버에도 이 음성 사용"
+  },
+  "wcScript_h": {
+    "message": "히라가나"
+  },
+  "wcScript_k": {
+    "message": "가타카나"
+  },
+  "wcScript_j": {
+    "message": "한자"
+  },
+  "wcRoots": {
+    "message": "어원"
+  },
+  "wcOpen": {
+    "message": "단어 카드 보기"
+  },
+  "wcLoading": {
+    "message": "카드 만드는 중…"
+  },
+  "wcNone": {
+    "message": "이 단어의 카드가 아직 없습니다."
+  },
+  "wcBuilding": {
+    "message": "카드 만드는 중: $TOTAL$개 중 $N$개",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "$N$초 후 삭제",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "실행 취소"
+  },
+  "wtSure": {
+    "message": "이 단어를 삭제할까요?"
+  },
+  "wtYes": {
+    "message": "삭제"
+  },
+  "wtNo": {
+    "message": "유지"
+  },
+  "wtClearLang": {
+    "message": "$LANG$ 단어 모두 삭제",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "이 목록에서 $LANG$ 단어 $N$개를 모두 삭제할까요?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "선택"
+  },
+  "wtSelectDone": {
+    "message": "완료"
+  },
+  "wtSelAll": {
+    "message": "모두 선택"
+  },
+  "wtDelSel": {
+    "message": "선택 항목 삭제 ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "$N$개 단어를 삭제할까요?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "이 자막은 $S$입니다. $L$도 $N$도 아닙니다. 각 줄을 두 번($L$와 $N$로) 번역하므로 AI 모델 요청이 두 배가 되고 아래 줄이 늦을 수 있습니다. 팁: 플레이어에 $L$ 자막이 있으면 선택하세요.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "이 자막은 $S$입니다. $L$도 $N$도 아닙니다. 각 줄을 두 번($L$와 $N$로) 번역하므로 아래 줄이 조금 늦을 수 있습니다. 팁: 플레이어에 $L$ 자막이 있으면 선택하세요.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "대신 $S$ 표시 (번역 1회)",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "번역이 느리게 도착하고 있습니다. 각 줄을 두 언어로 번역하기 때문입니다. 곧 따라잡습니다. 대기 시간을 절반으로 줄이려면 아래 줄에 원래 자막을 표시하세요 (옵션, 번역 언어 목록)."
+  },
+  "slowNotice": {
+    "message": "번역이 느리게 도착하고 있습니다. 곧 따라잡습니다. 자주 그렇다면 번역 서비스가 바쁘거나 요청을 제한하고 있을 수 있습니다 (옵션, 번역 서비스)."
+  },
+  "wcOrigin": {
+    "message": "자원"
   }
 }

@@ -781,6 +781,47 @@ input[hidden] { display: none; }
 .wt-list .kw-act svg { width: 16px; height: 16px; }
 .wt-list .kw-act:hover { background: var(--surface-2); color: var(--txt); }
 .wt-list .kw-move:hover { color: #ffd166; }
+/* The word opens its saved card under the row. */
+.wt-list .kw-hz {
+  border: 0; background: transparent; color: var(--txt); font: inherit; font-size: 20px; font-weight: 600;
+  padding: 0; cursor: pointer; text-align: start; border-bottom: 1px dashed transparent;
+}
+.wt-list .kw-hz:hover, .wt-list .kw-hz[aria-expanded="true"] { color: var(--accent); border-bottom-color: currentColor; }
+.wt-list > li { grid-template-columns: minmax(3em, auto) minmax(5em, auto) 1fr auto; }
+.wt-list.wt-selecting > li { grid-template-columns: auto minmax(3em, auto) minmax(5em, auto) 1fr auto; }
+.wt-list .kw-sel { width: 16px; height: 16px; margin: 0; }
+.wt-list .kw-card {
+  grid-column: 1 / -1; padding: 8px 2px 10px 14px; margin: 2px 0 4px;
+  border-left: 2px solid var(--accent-dim); color: var(--txt); font-size: 13.5px; line-height: 1.55;
+}
+.kw-card .wc-scripts { color: var(--muted); margin-bottom: 4px; }
+.kw-card .wc-scripts small { color: var(--muted-2); }
+.kw-card .wc-k, .kw-card .wc-pz { color: var(--accent); margin-right: 6px; }
+.kw-card .wc-sense { margin: 1px 0; }
+.kw-card .wc-mw { color: var(--muted-2); }
+.kw-card .wc-chars { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.kw-card .wc-char { margin: 5px 0; }
+.kw-card .wc-cz { font-size: 22px; margin-right: 8px; vertical-align: -2px; }
+.kw-card .wc-parts { color: var(--muted); margin-left: 2.2em; }
+.kw-card .wc-hint { color: var(--muted-2); font-style: italic; margin-left: 2.2em; }
+.kw-card .wc-roots { margin-top: 8px; }
+.kw-card .wc-hsk { display: inline-block; margin-bottom: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--bg); background: #5cc8c8; }
+.kw-card .wc-origin { color: var(--muted); margin-left: 2.2em; font-size: 12.5px; }
+.kw-card .wc-origin .wc-lbl { display: inline; margin-right: 4px; }
+.kw-card .wc-lbl { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.kw-card .wc-src { color: var(--muted-2); font-size: 11px; }
+.kw-card .wc-ex { margin-top: 8px; color: var(--muted); font-style: italic; }
+/* A removal waits five seconds, greyed out, with an undo arrow. */
+.wt-list > li.kw-pending > :not(.kw-acts) { opacity: .38; text-decoration: line-through; }
+.wt-list .kw-note { color: var(--muted); font-size: 12.5px; margin-right: 6px; white-space: nowrap; }
+.wt-list .kw-undo-on { color: var(--accent); }
+.wt-list .kw-tbtn {
+  border: 0; border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+  background: transparent; color: var(--muted);
+}
+.wt-list .kw-tbtn:hover { background: var(--surface-2); color: var(--txt); }
+.wt-list .kw-yes { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#wtStatus { color: var(--accent); }
 
 /* Saved language pairs (same chips as the popup). */
 .pairs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }

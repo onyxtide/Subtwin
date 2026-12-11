@@ -1417,7 +1417,7 @@
     "message": "Ajouter des mots, séparés par des espaces"
   },
   "wtAnkiHint": {
-    "message": "Anki : Fichier, Importer, choisissez le fichier .txt. Recto : le mot. Verso : sa lecture et son sens."
+    "message": "Anki : Fichier, Importer, choisir le .txt. Recto : le mot. Verso : toute la fiche (lecture, sens, caractères et leurs parties, racines, un exemple)."
   },
   "wtKnownHint": {
     "message": "Les mots cliqués dans les sous-titres (ou marqués sur la fiche). Leur lecture ne s'affiche plus au-dessus."
@@ -1508,5 +1508,146 @@
   },
   "ttsForWordsLabel": {
     "message": "Utiliser aussi cette voix pour les mots au survol"
+  },
+  "wcScript_h": {
+    "message": "hiragana"
+  },
+  "wcScript_k": {
+    "message": "katakana"
+  },
+  "wcScript_j": {
+    "message": "kanji"
+  },
+  "wcRoots": {
+    "message": "Racines"
+  },
+  "wcOpen": {
+    "message": "Voir la fiche"
+  },
+  "wcLoading": {
+    "message": "Création de la fiche…"
+  },
+  "wcNone": {
+    "message": "Pas encore de fiche pour ce mot."
+  },
+  "wcBuilding": {
+    "message": "Création des fiches : $N$ sur $TOTAL$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtRemovedIn": {
+    "message": "Suppression dans $N$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtUndo": {
+    "message": "Annuler"
+  },
+  "wtSure": {
+    "message": "Retirer ce mot ?"
+  },
+  "wtYes": {
+    "message": "Retirer"
+  },
+  "wtNo": {
+    "message": "Garder"
+  },
+  "wtClearLang": {
+    "message": "Retirer tous les mots en $LANG$",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtClearLangConfirm": {
+    "message": "Retirer les $N$ mots en $LANG$ de cette liste ?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "lang": {
+        "content": "$2"
+      }
+    }
+  },
+  "wtSelect": {
+    "message": "Sélectionner"
+  },
+  "wtSelectDone": {
+    "message": "Terminé"
+  },
+  "wtSelAll": {
+    "message": "Tout sélectionner"
+  },
+  "wtDelSel": {
+    "message": "Retirer la sélection ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "wtDelSelConfirm": {
+    "message": "Retirer $N$ mots ?",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "thirdLangNoticePaid": {
+    "message": "Ces sous-titres sont en $S$, ni en $L$ ni en $N$. Chaque ligne est traduite deux fois (en $L$ et en $N$) : ton modèle d'IA reçoit deux fois plus de requêtes et la ligne du bas peut prendre du retard. Astuce : choisis des sous-titres en $L$ dans le lecteur s'il y en a.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangNoticeFree": {
+    "message": "Ces sous-titres sont en $S$, ni en $L$ ni en $N$. Chaque ligne est traduite deux fois (en $L$ et en $N$) : la ligne du bas peut prendre un peu de retard. Astuce : choisis des sous-titres en $L$ dans le lecteur s'il y en a.",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      },
+      "n": {
+        "content": "$3"
+      }
+    }
+  },
+  "thirdLangKeepOriginal": {
+    "message": "Afficher le $S$ (une seule traduction)",
+    "placeholders": {
+      "s": {
+        "content": "$1"
+      }
+    }
+  },
+  "slowNoticeThird": {
+    "message": "Les traductions arrivent lentement : chaque ligne est traduite en deux langues. Elles vont rattraper. Pour attendre deux fois moins, affiche les sous-titres d'origine sur la ligne du bas (Options, Langues de traduction)."
+  },
+  "slowNotice": {
+    "message": "Les traductions arrivent lentement. Elles vont rattraper. Si cela se répète, ton service de traduction est peut-être saturé ou limite les requêtes (Options, Service de traduction)."
+  },
+  "wcOrigin": {
+    "message": "Origine"
   }
 }
