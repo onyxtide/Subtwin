@@ -582,7 +582,7 @@
     "message": "Izgled sučelja"
   },
   "uiSkinHint": {
-    "message": "Odnosi se samo na prozorčić i postavke ovog proširenja. Font, boja i veličina samih titlova podešavaju se na kartici „Stil retka“ u prozorčiću."
+    "message": "Boji skočni prozor i postavke proširenja te njegov izbornik i kartice riječi u playeru. Izgled redaka titlova (font, boja, veličina) postavlja se u kartici Stil retka u skočnom prozoru."
   },
   "skinDefault": {
     "message": "Zadano"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pauziraj video dok je kartica riječi otvorena"
+  },
+  "blurNativeLabel": {
+    "message": "Zamuti redak na mojem jeziku dok ne pokažem na njega"
+  },
+  "backupTitle": {
+    "message": "Sigurnosna kopija"
+  },
+  "backupExport": {
+    "message": "Spremi kopiju"
+  },
+  "backupImport": {
+    "message": "Vrati iz datoteke"
+  },
+  "backupHint": {
+    "message": "Postavke, popisi riječi i spremljene kartice u jednoj datoteci. API ključevi nisu uključeni. Vraćanje dodaje riječi iz datoteke tvojima."
+  },
+  "backupBad": {
+    "message": "Ova datoteka nije Subtwin kopija."
+  },
+  "backupDone": {
+    "message": "Vraćeno. Dodano novih riječi: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Boje tonova (kineski)"

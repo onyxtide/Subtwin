@@ -771,7 +771,7 @@
     "message": "Arayüz görünümü"
   },
   "uiSkinHint": {
-    "message": "Yalnızca bu eklentinin kendi açılır penceresini ve ayarlar sayfasını etkiler. Videodaki altyazıların yazı tipi, rengi ve boyutu açılır penceredeki “Satır stili” kartından ayarlanır."
+    "message": "Eklentinin açılır penceresini ve ayarlarını, oynatıcıdaki menüsünü ve kelime kartlarını boyar. Altyazı satırlarının görünümü (yazı tipi, renk, boyut) açılır penceredeki Satır stili kartından ayarlanır."
   },
   "skinDefault": {
     "message": "Varsayılan"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Kelime kartı açıkken videoyu duraklat"
+  },
+  "blurNativeLabel": {
+    "message": "Kendi dilimdeki satırı üzerine gelene kadar bulanıklaştır"
+  },
+  "backupTitle": {
+    "message": "Yedek"
+  },
+  "backupExport": {
+    "message": "Yedeği kaydet"
+  },
+  "backupImport": {
+    "message": "Dosyadan geri yükle"
+  },
+  "backupHint": {
+    "message": "Ayarların, kelime listelerin ve kayıtlı kelime kartların tek dosyada. API anahtarları dahil değildir. Geri yükleme, dosyadaki kelimeleri seninkilere ekler."
+  },
+  "backupBad": {
+    "message": "Bu dosya bir Subtwin yedeği değil."
+  },
+  "backupDone": {
+    "message": "Geri yüklendi. $N$ yeni kelime eklendi.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Ton renkleri (Çince)"

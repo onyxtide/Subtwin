@@ -2608,6 +2608,11 @@ function initReadaloud() {
     chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });
     pm.addEventListener("change", () => { chrome.storage.sync.set({ pinyinMode: pm.value }); });
   }
+  const cp = $("cardPause");
+  if (cp) {
+    chrome.storage.sync.get({ cardPause: false }, (got) => { cp.checked = !!(got && got.cardPause); });
+    cp.addEventListener("change", () => { chrome.storage.sync.set({ cardPause: cp.checked }); });
+  }
   const tc = $("toneColors");
   if (tc) {
     chrome.storage.sync.get({ toneColors: "off" }, (got) => { tc.value = (got && got.toneColors) || "off"; });
@@ -2623,6 +2628,7 @@ function initReadaloud() {
     chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.knownWords) paintKnown(); });
   }
   initKnownList();
+  initBackup();
   const follow = $("ttsFollowSpeed");
   if (follow) {
     chrome.storage.sync.get({ ttsFollowSpeed: true }, (got) => {
@@ -3730,7 +3736,8 @@ function wtRows(d, list) {
   return src.map((w) => {
     const i = info[w] || {};
     const l = wtLangOf(w, i);
-    return { w, l, py: i.py || wtReading(w, l), tr: i.tr || "", t: i.t || 0 };
+    return { w, l, py: i.py || wtReading(w, l), tr: i.tr || "", t: i.t || 0,
+      sent: i.sent || "", sentTr: i.sentTr || "", src: i.src || "", at: i.at, vt: i.vt || "" };
   }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w));
 }
 function wtLangName(code) {
@@ -4004,6 +4011,28 @@ function wcardFor(cards, r) {
   return cards[wcardKey(r.l, r.w)] || Object.values(cards).find((c) => c && c.w === r.w && wtBase(c.l) === wtBase(r.l)) || null;
 }
 const WC_SCRIPT = { h: "hiragana", k: "katakana", j: "kanji" };
+// Sentence mining: the line the word was met in, its translation and a link
+// back to that moment of the video (saved by the player with the word).
+function wcClock(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, x = sec % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0");
+}
+function wcSourceHtml(r, st) {
+  if (!r || !r.sent) return "";
+  let sent = wcEsc(r.sent);
+  const w = wcEsc(r.w);
+  if (w && sent.indexOf(w) >= 0) sent = sent.split(w).join("<b" + st("color:#c0563d") + ">" + w + "</b>");
+  const out = ['<div class="wc-from"' + st("margin:6px 0 8px;padding:6px 10px;border-left:3px solid #c0563d;background:#faf6f4;color:#333") + ">",
+    '<div class="wc-sent">' + sent + "</div>"];
+  if (r.sentTr) out.push('<div class="wc-senttr"' + st("color:#666;font-size:.92em") + ">" + wcEsc(r.sentTr) + "</div>");
+  if (r.src && /^https:\/\//.test(r.src)) {
+    const label = [r.vt, r.at != null ? wcClock(r.at) : ""].filter(Boolean).join(" \u00b7 ") || r.src;
+    out.push('<div class="wc-srclink"' + st("font-size:.85em;margin-top:2px") + '><a href="' + wcEsc(r.src) +
+      '" target="_blank" rel="noopener noreferrer"' + st("color:#2a6fdb") + ">" + wcEsc(label) + "</a></div>");
+  }
+  out.push("</div>");
+  return out.join("");
+}
 // One card as HTML. anki = inline styles only (Anki shows no stylesheet of ours).
 function wcardHtml(card, r, anki) {
   const st = (css) => (anki ? ' style="' + css + '"' : "");
@@ -4014,6 +4043,8 @@ function wcardHtml(card, r, anki) {
     if (py) out.push('<div' + st("font-size:1.3em;color:#c0563d") + ">" + wcEsc(py) + "</div>");
     if (tr) out.push('<div' + st("font-size:1.2em;margin:4px 0 8px") + "><b>" + wcEsc(tr) + "</b></div>");
   }
+  const from = wcSourceHtml(r, st);
+  if (from) out.push(from);
   if (!card) return out.join("");
   if (card.hsk) {
     out.push('<div class="wc-hsk"' + st("display:inline-block;margin:0 0 4px;padding:1px 8px;border-radius:9px;background:#eee;color:#555;font-size:.8em") +
@@ -4401,9 +4432,10 @@ function initKnownList() {
   if (csv) csv.addEventListener("click", async () => {
     const rows = await shown();
     const cards = await ensureCards(rows);
-    const lines = ["word,reading,meaning,language,roots,example,added"].concat(rows.map((r) => {
+    const lines = ["word,reading,meaning,language,roots,example,added,sentence,sentence translation,source"].concat(rows.map((r) => {
       const c = wcardFor(cards, r) || {};
-      return [r.w, r.py || c.py, r.tr || c.tr, r.l, c.roots, c.ex, r.t ? new Date(r.t).toISOString().slice(0, 10) : ""].map(csvCell).join(",");
+      return [r.w, r.py || c.py, r.tr || c.tr, r.l, c.roots, c.ex, r.t ? new Date(r.t).toISOString().slice(0, 10) : "",
+        r.sent, r.sentTr, r.src].map(csvCell).join(",");
     }));
     // BOM so Excel opens every script as UTF-8.
     knownDownload(fileBase() + ".csv", "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
@@ -4424,6 +4456,53 @@ function initKnownList() {
       return ankiCell(front) + "\t" + ankiCell(wcardHtml(c, r, true)) + "\t" + ankiCell("subtwin " + (wtBase(r.l) || "word"));
     });
     knownDownload(fileBase() + "-anki.txt", head.concat(body).join("\n") + "\n", "text/plain;charset=utf-8");
+  });
+}
+
+// ---- backup and restore -------------------------------------------------------
+// One JSON file: every setting in storage.sync (no secrets live there) and the
+// word lists with their saved cards from storage.local. API keys, the caches
+// and imported fonts stay out. Restore sets the settings and adds the words
+// through the worker, which merges them under the same lock as every edit.
+const BACKUP_LOCAL = ["knownWords", "knownInfo", "studyInfo", "wordCards"];
+function initBackup() {
+  const save = $("backupSave"), load = $("backupLoad"), file = $("backupFile"), msg = $("backupMsg");
+  if (!save || !load || !file) return;
+  const say = (text, bad) => {
+    if (!msg) return;
+    msg.textContent = text; msg.hidden = !text;
+    msg.classList.toggle("warn", !!bad);
+  };
+  save.addEventListener("click", async () => {
+    const sync = await new Promise((r) => chrome.storage.sync.get(null, (g) => r(g || {})));
+    const local = await new Promise((r) => chrome.storage.local.get(BACKUP_LOCAL, (g) => r(g || {})));
+    const data = { app: "subtwin", v: 1, made: new Date().toISOString(),
+      version: chrome.runtime.getManifest().version, sync, local };
+    knownDownload("subtwin-backup-" + data.made.slice(0, 10) + ".json", JSON.stringify(data, null, 1), "application/json");
+  });
+  load.addEventListener("click", () => { file.value = ""; file.click(); });
+  file.addEventListener("change", async () => {
+    const f = file.files && file.files[0];
+    if (!f) return;
+    let data = null;
+    try { data = JSON.parse(await f.text()); } catch (_e) { data = null; }
+    if (!data || data.app !== "subtwin" || typeof data.sync !== "object" || typeof data.local !== "object") {
+      say(t("backupBad", "This file is not a Subtwin backup."), true);
+      return;
+    }
+    // Settings: plain values only, one by one, so one that no longer fits
+    // (sync's per-item limit) does not stop the rest.
+    const sync = data.sync || {};
+    for (const k of Object.keys(sync)) {
+      const v = sync[k];
+      if (v === null || typeof v === "function") continue;
+      await new Promise((r) => chrome.storage.sync.set({ [k]: v }, () => { void chrome.runtime.lastError; r(); }));
+    }
+    const local = {};
+    for (const k of BACKUP_LOCAL) if (data.local[k] != null) local[k] = data.local[k];
+    const resp = await sendToBackground({ type: "vocabImport", data: local });
+    if (!resp || !resp.ok) { say(t("backupBad", "This file is not a Subtwin backup."), true); return; }
+    say(tfill("backupDone", "Restored. $1 new words added.", [String(resp.added || 0)]));
   });
 }
 

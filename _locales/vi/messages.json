@@ -771,7 +771,7 @@
     "message": "Diện mạo giao diện"
   },
   "uiSkinHint": {
-    "message": "Chỉ áp dụng cho cửa sổ pop-up và trang cài đặt của tiện ích này. Phông chữ, màu sắc và kích thước của chính phụ đề được chỉnh trong thẻ “Kiểu dòng” ở pop-up."
+    "message": "Đổi giao diện cửa sổ bật lên và trang cài đặt của tiện ích, cùng menu và thẻ từ trong trình phát. Kiểu dáng các dòng phụ đề (phông, màu, cỡ) chỉnh trong thẻ Kiểu dòng của cửa sổ bật lên."
   },
   "skinDefault": {
     "message": "Mặc định"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Tạm dừng video khi thẻ từ đang mở"
+  },
+  "blurNativeLabel": {
+    "message": "Làm mờ dòng tiếng của tôi cho đến khi tôi trỏ vào"
+  },
+  "backupTitle": {
+    "message": "Sao lưu"
+  },
+  "backupExport": {
+    "message": "Lưu bản sao lưu"
+  },
+  "backupImport": {
+    "message": "Khôi phục từ tệp"
+  },
+  "backupHint": {
+    "message": "Cài đặt, danh sách từ và thẻ từ đã lưu trong một tệp. Không gồm khóa API. Khôi phục sẽ thêm các từ trong tệp vào của bạn."
+  },
+  "backupBad": {
+    "message": "Tệp này không phải bản sao lưu Subtwin."
+  },
+  "backupDone": {
+    "message": "Đã khôi phục. Đã thêm $N$ từ mới.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Màu thanh điệu (tiếng Trung)"

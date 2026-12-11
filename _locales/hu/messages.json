@@ -582,7 +582,7 @@
     "message": "Felület megjelenése"
   },
   "uiSkinHint": {
-    "message": "Csak a bővítmény saját popupjára és beállításaira vonatkozik. Maguknak a feliratoknak a betűtípusát, színét és méretét a popup „Sorstílus” kártyáján állíthatod be."
+    "message": "Átszínezi a bővítmény felugró ablakát és beállításait, valamint a lejátszóban a menüjét és szókártyáit. A feliratsorok megjelenése (betűtípus, szín, méret) a felugró ablak Sorstílus kártyáján állítható."
   },
   "skinDefault": {
     "message": "Alapértelmezett"
@@ -1673,6 +1673,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Szókártya megnyitásakor a videó szüneteljen"
+  },
+  "blurNativeLabel": {
+    "message": "Az anyanyelvi sor homályos, amíg rá nem mutatok"
+  },
+  "backupTitle": {
+    "message": "Biztonsági mentés"
+  },
+  "backupExport": {
+    "message": "Mentés fájlba"
+  },
+  "backupImport": {
+    "message": "Visszaállítás fájlból"
+  },
+  "backupHint": {
+    "message": "Beállítások, szólisták és mentett szókártyák egy fájlban. Az API-kulcsok nincsenek benne. Visszaállításkor a fájl szavai hozzáadódnak a tieidhez."
+  },
+  "backupBad": {
+    "message": "Ez a fájl nem Subtwin-mentés."
+  },
+  "backupDone": {
+    "message": "Visszaállítva. $N$ új szó került hozzá.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Hangsúlyszínek (kínai)"

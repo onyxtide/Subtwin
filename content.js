@@ -141,6 +141,10 @@
     // through is a contract every viewer relies on. Most people never copy a
     // line; the ones who do turn this on once.
     selectText: false,
+    // Study helpers (1.7): the video waits while a word card is open, and
+    // the line in the reader's own language stays blurred until hovered.
+    cardPause: false,
+    blurNative: false,
     posXpct: 50,                 // % of player width  (overlay center x) when custom
     posYpct: 90,                 // % of player height (overlay center y) when custom
     // original line
@@ -1332,6 +1336,20 @@
     if (transEl.getAttribute("lang") !== t) {
       if (t) transEl.setAttribute("lang", t); else transEl.removeAttribute("lang");
     }
+    paintRecall();
+  }
+  // Active recall (blurNative): the line in the reader's own language is
+  // blurred until the pointer is over it. Whichever line that is: the
+  // translation, or the original when an English video teaches Spanish.
+  function paintRecall() {
+    if (!origEl || !transEl) return;
+    const own = settings.targetLang;
+    for (const el of [origEl, transEl]) {
+      const l = el.getAttribute("lang") || "";
+      const on = !!settings.blurNative && !!settings.learnLang && !!l && !!own &&
+        sameLangCode(l, own) && !sameLangCode(own, settings.learnLang);
+      el.classList.toggle("ytds-recall", on);
+    }
   }
 
   function learnIsTrans() {
@@ -1791,8 +1809,34 @@
   }
   function wordMeta(w) {
     const word = w.dataset.w;
-    return { tr: wordTrCache.get(word + "|" + settings.targetLang) || "", lang: settings.targetLang,
-      l: wordLangOf(w), py: w.dataset.py || "" };
+    return Object.assign({ tr: wordTrCache.get(word + "|" + settings.targetLang) || "", lang: settings.targetLang,
+      l: wordLangOf(w), py: w.dataset.py || "" }, wordSource(w));
+  }
+  // Sentence mining: where the word was met. The line it stands in, the other
+  // line (its translation), and the video at that moment, so the Thesaurus
+  // and the Anki card show the real sentence with a link back to it.
+  function lineText(el) {
+    if (!el) return "";
+    const raw = el.__dsRaw != null ? el.__dsRaw : el.textContent;
+    return String(raw || "").replace(/\s+/g, " ").trim().slice(0, 300);
+  }
+  function wordSource(w) {
+    const out = {};
+    try {
+      const own = origEl && origEl.contains(w) ? origEl : transEl && transEl.contains(w) ? transEl : null;
+      if (!own) return out;
+      out.sent = lineText(own);
+      const other = lineText(own === origEl ? transEl : origEl);
+      if (other && other !== out.sent) out.sentTr = other;
+      const v = getVideo();
+      const at = v && isFinite(v.currentTime) ? Math.max(0, Math.floor(v.currentTime)) : -1;
+      const href = SITE.canonicalHref ? SITE.canonicalHref() : location.origin + location.pathname;
+      if (href) out.src = at >= 0 ? href + (href.indexOf("?") >= 0 ? "&" : "?") + "t=" + at : href;
+      if (at >= 0) out.at = at;
+      const title = SITE.videoTitle ? String(SITE.videoTitle() || "").trim() : "";
+      if (title) out.vt = title.slice(0, 160);
+    } catch (_e) { /* a page without a player: the word alone */ }
+    return out;
   }
   function wcActions(w) {
     const word = w.dataset.w;
@@ -1837,7 +1881,36 @@
     row.append(say, star, knownB);
     return row;
   }
+  // Pause while reading a word card (cardPause): the video stops when a card
+  // opens on a playing video and goes on when the card closes, unless the
+  // reader paused or played it in between. A card that opens again within a
+  // moment (moving to the next word) keeps it paused.
+  let cardPausedVideo = null, cardResumeTimer = 0;
+  function onCardVideoPlay() { cardPausedVideo = null; }
+  function cardPause() {
+    clearTimeout(cardResumeTimer);
+    if (!settings.cardPause || cardPausedVideo) return;
+    const v = getVideo();
+    if (!v || v.paused || v.ended) return;
+    try { v.pause(); } catch (_e) { return; }
+    cardPausedVideo = v;
+    // Listen only after our own pause has been reported, so it is the
+    // reader's play that clears the claim, not a late echo.
+    setTimeout(() => { if (cardPausedVideo === v) v.addEventListener("play", onCardVideoPlay, { once: true }); }, 0);
+  }
+  function cardResume() {
+    clearTimeout(cardResumeTimer);
+    const v = cardPausedVideo;
+    if (!v) return;
+    cardResumeTimer = setTimeout(() => {
+      if (cardPausedVideo !== v) return;
+      cardPausedVideo = null;
+      v.removeEventListener("play", onCardVideoPlay);
+      if (v.isConnected && v.paused && !v.ended) v.play().catch(() => {});
+    }, 250);
+  }
   function hideWordCard() {
+    cardResume();
     clearTimeout(wordCardTimer);
     clearTimeout(wordCardHideTimer);
     wordCardHover = false;
@@ -2096,6 +2169,7 @@
   function showWordCard(w) {
     if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
     const word = w.dataset.w;
+    cardPause();
     armWordSpeak(w);
     if (w.dataset.l) {
       wordCardFor = w;

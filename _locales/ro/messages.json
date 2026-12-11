@@ -771,7 +771,7 @@
     "message": "Aspectul interfeței"
   },
   "uiSkinHint": {
-    "message": "Doar pentru fereastra și setările acestei extensii. Fontul, culoarea și dimensiunea subtitrărilor în sine se setează în secțiunea „Stil linie” din fereastră."
+    "message": "Colorează fereastra pop-up și setările extensiei, precum și meniul și cardurile de cuvinte din player. Aspectul rândurilor de subtitrare (font, culoare, mărime) se setează în cardul Stil rând din pop-up."
   },
   "skinDefault": {
     "message": "Implicit"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pune videoclipul pe pauză cât timp un card de cuvânt e deschis"
+  },
+  "blurNativeLabel": {
+    "message": "Estompează rândul în limba mea până îl indic"
+  },
+  "backupTitle": {
+    "message": "Copie de rezervă"
+  },
+  "backupExport": {
+    "message": "Salvează copia"
+  },
+  "backupImport": {
+    "message": "Restaurează din fișier"
+  },
+  "backupHint": {
+    "message": "Setările, listele de cuvinte și cardurile salvate într-un singur fișier. Cheile API nu sunt incluse. Restaurarea adaugă cuvintele din fișier la ale tale."
+  },
+  "backupBad": {
+    "message": "Acest fișier nu este o copie Subtwin."
+  },
+  "backupDone": {
+    "message": "Restaurat. Au fost adăugate $N$ cuvinte noi.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Culorile tonurilor (chineză)"

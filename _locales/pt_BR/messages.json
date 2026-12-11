@@ -771,7 +771,7 @@
     "message": "Aparência da interface"
   },
   "uiSkinHint": {
-    "message": "Apenas para o popup e a página de configurações da extensão. A fonte, cor e tamanho das legendas em si são ajustados no cartão “Estilo da linha” no popup."
+    "message": "Muda o visual do pop-up e das configurações da extensão, e do menu e dos cartões de palavra no player. A aparência das linhas de legenda (fonte, cor, tamanho) é definida no cartão Estilo da linha do pop-up."
   },
   "skinDefault": {
     "message": "Padrão"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pausar o vídeo enquanto um cartão de palavra estiver aberto"
+  },
+  "blurNativeLabel": {
+    "message": "Desfocar a linha no meu idioma até eu apontar para ela"
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "backupExport": {
+    "message": "Salvar backup"
+  },
+  "backupImport": {
+    "message": "Restaurar de arquivo"
+  },
+  "backupHint": {
+    "message": "Suas configurações, listas de palavras e cartões salvos em um só arquivo. As chaves de API não são incluídas. Restaurar adiciona as palavras do arquivo às suas."
+  },
+  "backupBad": {
+    "message": "Este arquivo não é um backup do Subtwin."
+  },
+  "backupDone": {
+    "message": "Restaurado. $N$ palavras novas adicionadas.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Cores dos tons (chinês)"

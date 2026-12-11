@@ -771,7 +771,7 @@
     "message": "Wygląd interfejsu"
   },
   "uiSkinHint": {
-    "message": "Dotyczy tylko okienka i ustawień tego rozszerzenia. Czcionkę, kolor i rozmiar samych napisów zmienia się w sekcji „Styl wiersza” w okienku."
+    "message": "Zmienia wygląd okienka i ustawień rozszerzenia oraz jego menu i kart słów w odtwarzaczu. Wygląd wierszy napisów (czcionka, kolor, rozmiar) ustawisz w karcie Styl wiersza w okienku."
   },
   "skinDefault": {
     "message": "Domyślny"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Wstrzymaj wideo, gdy karta słowa jest otwarta"
+  },
+  "blurNativeLabel": {
+    "message": "Rozmyj wiersz w moim języku, dopóki go nie wskażę"
+  },
+  "backupTitle": {
+    "message": "Kopia zapasowa"
+  },
+  "backupExport": {
+    "message": "Zapisz kopię"
+  },
+  "backupImport": {
+    "message": "Przywróć z pliku"
+  },
+  "backupHint": {
+    "message": "Ustawienia, listy słów i zapisane karty w jednym pliku. Klucze API nie są dołączane. Przywracanie dodaje słowa z pliku do Twoich."
+  },
+  "backupBad": {
+    "message": "Ten plik nie jest kopią Subtwin."
+  },
+  "backupDone": {
+    "message": "Przywrócono. Dodano nowych słów: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Kolory tonów (chiński)"

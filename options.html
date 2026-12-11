@@ -435,6 +435,10 @@
           <span data-i18n="wordAiLabel">Use my AI model for word cards and pronunciation</span></label>
       </div>
       <p class="ohint" data-i18n="wordAiHint">Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request.</p>
+      <div class="orow">
+        <label class="ochk"><input type="checkbox" id="cardPause" />
+          <span data-i18n="cardPauseLabel">Pause the video while a word card is open</span></label>
+      </div>
       <h2 class="olabel olabel-gap" data-i18n="hoverSecSpeak">Say the word aloud</h2>
       <div class="orow">
         <label class="ochk ochk-primary"><input type="checkbox" id="hoverSpeakOn" />
@@ -777,7 +781,7 @@
              选中即生效，不要「应用」按钮。 -->
         <div class="oskins" id="uiSkinList" role="radiogroup" aria-labelledby="uiSkinLabel"></div>
       </div>
-      <p class="ohint" data-i18n="uiSkinHint">只影响这个扩展自己的弹窗和设置页。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。</p>
+      <p class="ohint" data-i18n="uiSkinHint">Paints this extension's popup and settings, and its menu and word cards in the player.</p>
       <!-- Keyboard shortcuts live here and not in the popup: they are bound
            once and never touched again (design spec §5, the two-layer rule).
            The keys themselves belong to Chrome: this row is a door to its
@@ -789,6 +793,18 @@
       </div>
       <p class="ohint" data-i18n="optShortcutsHint">快捷键由 Chrome 管，不在这个扩展里。默认一个都没绑；能绑的有三件：开关字幕、开关朗读、开关译文行。</p>
       <p class="ohint warn" id="optShortcutsFail" hidden data-i18n="optShortcutsFallback">这一页从这里打不开。把 chrome://extensions/shortcuts 粘到地址栏。</p>
+      <!-- Backup: settings (sync) plus the word lists and saved cards (local).
+           API keys stay out of it. A restore adds words, never removes any. -->
+      <div class="orow">
+        <span id="backupLabel" data-i18n="backupTitle">Backup</span>
+        <span class="obtns" role="group" aria-labelledby="backupLabel">
+          <button type="button" class="obtn ghost" id="backupSave" data-i18n="backupExport">Save backup</button>
+          <button type="button" class="obtn ghost" id="backupLoad" data-i18n="backupImport">Restore from file</button>
+        </span>
+        <input type="file" id="backupFile" accept="application/json,.json" hidden />
+      </div>
+      <p class="ohint" data-i18n="backupHint">Your settings, word lists and saved word cards in one file. API keys are not included. Restoring adds the file's words to yours.</p>
+      <p class="omsg" id="backupMsg" role="status" aria-live="polite" hidden></p>
       </div>
 
       <div class="odetail">

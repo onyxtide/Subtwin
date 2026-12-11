@@ -771,7 +771,7 @@
     "message": "Aspetto dell'interfaccia"
   },
   "uiSkinHint": {
-    "message": "Riguarda solo il popup e le impostazioni dell'estensione. Il font, il colore e le dimensioni dei sottotitoli si impostano nella scheda «Stile riga» del popup."
+    "message": "Colora il popup e le impostazioni dell'estensione, oltre al suo menu e alle schede parola nel player. L'aspetto delle righe dei sottotitoli (carattere, colore, dimensione) si imposta nella scheda Stile riga del popup."
   },
   "skinDefault": {
     "message": "Predefinito"
@@ -1669,6 +1669,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Metti in pausa il video mentre una scheda parola è aperta"
+  },
+  "blurNativeLabel": {
+    "message": "Sfoca la riga nella mia lingua finché non ci passo sopra"
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "backupExport": {
+    "message": "Salva backup"
+  },
+  "backupImport": {
+    "message": "Ripristina da file"
+  },
+  "backupHint": {
+    "message": "Impostazioni, elenchi di parole e schede salvate in un unico file. Le chiavi API non sono incluse. Il ripristino aggiunge le parole del file alle tue."
+  },
+  "backupBad": {
+    "message": "Questo file non è un backup di Subtwin."
+  },
+  "backupDone": {
+    "message": "Ripristinato. $N$ nuove parole aggiunte.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Colori dei toni (cinese)"

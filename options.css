@@ -546,6 +546,7 @@ input::placeholder { color: #8d86ae; }   /* token-table grey, 5.0:1 on surface-2
 input[hidden] { display: none; }
 
 .orow { display: flex; gap: 9px; align-items: center; }
+.obtns { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .orow select { flex: 1; }
 /* model row: select above, button below, side by side, the German label
    ("Modelle mit meinem Schlüssel auflisten") blows the row apart. */

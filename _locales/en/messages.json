@@ -582,7 +582,7 @@
     "message": "Interface appearance"
   },
   "uiSkinHint": {
-    "message": "Only this extension's own popup and settings page. How the subtitles themselves look (font, colour, size) is set in the popup's Line style card."
+    "message": "Paints this extension's popup and settings, and its menu and word cards in the player. How the subtitle lines look (font, colour, size) is set in the popup's Line style card."
   },
   "skinDefault": {
     "message": "Default"
@@ -1188,6 +1188,35 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "cardPauseLabel": {
+    "message": "Pause the video while a word card is open"
+  },
+  "blurNativeLabel": {
+    "message": "Blur my language's line until I point at it"
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "backupExport": {
+    "message": "Save backup"
+  },
+  "backupImport": {
+    "message": "Restore from file"
+  },
+  "backupHint": {
+    "message": "Your settings, word lists and saved word cards in one file. API keys are not included. Restoring adds the file's words to yours."
+  },
+  "backupBad": {
+    "message": "This file is not a Subtwin backup."
+  },
+  "backupDone": {
+    "message": "Restored. $N$ new words added.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
   "toneColorsLabel": {
     "message": "Tone colours (Chinese)"
