@@ -1376,5 +1376,62 @@
   },
   "wordAiHint": {
     "message": "Désactivé : un dictionnaire gratuit répond. Activé : le modèle de chat qui traduit (Service de traduction) donne la lecture, le sens et une phrase d'exemple. Chaque nouveau mot coûte une petite requête."
+  },
+  "optNavWords": {
+    "message": "Lexique"
+  },
+  "wtKnown": {
+    "message": "Connus"
+  },
+  "wtStudy": {
+    "message": "À étudier"
+  },
+  "wtLangLabel": {
+    "message": "Langue"
+  },
+  "wtAllLangs": {
+    "message": "Toutes les langues"
+  },
+  "wtClear": {
+    "message": "Vider cette liste"
+  },
+  "wtMoveStudy": {
+    "message": "Déplacer vers À étudier"
+  },
+  "wtMoveKnown": {
+    "message": "Marquer comme connu"
+  },
+  "wordCardSay": {
+    "message": "Écouter"
+  },
+  "wordCardStudy": {
+    "message": "À étudier"
+  },
+  "wordCardKnownBtn": {
+    "message": "Connu"
+  },
+  "wtIntro": {
+    "message": "Les mots que vous collectez en regardant, en deux listes, avec leur lecture et leur sens dans votre langue."
+  },
+  "wtAddPh": {
+    "message": "Ajouter des mots, séparés par des espaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki : Fichier, Importer, choisissez le fichier .txt. Recto : le mot. Verso : sa lecture et son sens."
+  },
+  "wtKnownHint": {
+    "message": "Les mots cliqués dans les sous-titres (ou marqués sur la fiche). Leur lecture ne s'affiche plus au-dessus."
+  },
+  "wtStudyHint": {
+    "message": "Les mots marqués d'une étoile sur la fiche. Ils sont soulignés dans les sous-titres jusqu'à ce que vous les marquiez comme connus."
+  },
+  "wtEmptyKnown": {
+    "message": "Aucun mot connu pour l'instant. Cliquez sur un mot des sous-titres ou ajoutez-en ci-dessus."
+  },
+  "wtEmptyStudy": {
+    "message": "Rien à étudier pour l'instant. Survolez un mot des sous-titres et appuyez sur l'étoile de sa fiche."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Retirer tous les mots de À étudier ?"
   }
 }

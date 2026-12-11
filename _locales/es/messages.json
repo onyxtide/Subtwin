@@ -1555,5 +1555,62 @@
   },
   "wordAiHint": {
     "message": "Desactivado: responde un diccionario gratuito. Activado: el modelo de chat con el que traduces (Servicio de traducción) da la lectura, el significado y una frase de ejemplo. Cada palabra nueva cuesta una pequeña solicitud."
+  },
+  "optNavWords": {
+    "message": "Tesauro de palabras"
+  },
+  "wtKnown": {
+    "message": "Conocidas"
+  },
+  "wtStudy": {
+    "message": "Por estudiar"
+  },
+  "wtLangLabel": {
+    "message": "Idioma"
+  },
+  "wtAllLangs": {
+    "message": "Todos los idiomas"
+  },
+  "wtClear": {
+    "message": "Vaciar esta lista"
+  },
+  "wtMoveStudy": {
+    "message": "Pasar a Por estudiar"
+  },
+  "wtMoveKnown": {
+    "message": "Marcar como conocida"
+  },
+  "wordCardSay": {
+    "message": "Escuchar"
+  },
+  "wordCardStudy": {
+    "message": "Por estudiar"
+  },
+  "wordCardKnownBtn": {
+    "message": "Conocida"
+  },
+  "wtIntro": {
+    "message": "Las palabras que reúnes mientras ves, en dos listas, con su lectura y su significado en tu idioma."
+  },
+  "wtAddPh": {
+    "message": "Añade palabras separadas por espacios"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: Archivo, Importar, elige el archivo .txt. Anverso: la palabra. Reverso: su lectura y significado."
+  },
+  "wtKnownHint": {
+    "message": "Palabras en las que hiciste clic en los subtítulos (o marcaste en la ficha). Su lectura ya no aparece encima."
+  },
+  "wtStudyHint": {
+    "message": "Palabras que marcaste con la estrella en la ficha. Aparecen subrayadas en los subtítulos hasta que las marques como conocidas."
+  },
+  "wtEmptyKnown": {
+    "message": "Aún no hay palabras conocidas. Haz clic en una palabra de los subtítulos o añade algunas arriba."
+  },
+  "wtEmptyStudy": {
+    "message": "Nada por estudiar aún. Pasa el ratón por una palabra y pulsa la estrella de su ficha."
+  },
+  "wtClearStudyConfirm": {
+    "message": "¿Quitar todas las palabras de Por estudiar?"
   }
 }

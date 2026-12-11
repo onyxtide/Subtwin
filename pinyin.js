@@ -18,17 +18,22 @@
   const HAN = /[㐀-䶿一-鿿豈-﫿]/;
   const KANA_HANGUL = /[぀-ヿ가-힯]/;
   let known = new Set();
+  // Words starred "to study" on the word card: studyInfo {word: {py, tr, lang, l, t}}.
+  let study = new Set();
   const listeners = new Set();
+  const fire = () => listeners.forEach((f) => { try { f(); } catch (_e) { /* ignore */ } });
 
   try {
-    chrome.storage.local.get({ knownWords: [] }, (got) => {
+    chrome.storage.local.get({ knownWords: [], studyInfo: {} }, (got) => {
       known = new Set((got && got.knownWords) || []);
-      listeners.forEach((f) => { try { f(); } catch (_e) { /* ignore */ } });
+      study = new Set(Object.keys((got && got.studyInfo) || {}));
+      fire();
     });
     chrome.storage.onChanged.addListener((ch, area) => {
-      if (area !== "local" || !ch.knownWords) return;
-      known = new Set(ch.knownWords.newValue || []);
-      listeners.forEach((f) => { try { f(); } catch (_e) { /* ignore */ } });
+      if (area !== "local" || (!ch.knownWords && !ch.studyInfo)) return;
+      if (ch.knownWords) known = new Set(ch.knownWords.newValue || []);
+      if (ch.studyInfo) study = new Set(Object.keys(ch.studyInfo.newValue || {}));
+      fire();
     });
   } catch (_e) { /* extension context gone */ }
 
@@ -43,6 +48,7 @@
     if (!word) return;
     word = keyOf(word);
     if (isKnown) known.add(word); else known.delete(word);
+    if (isKnown && study.has(word)) setStudy(word, false);
     try {
       chrome.storage.local.set({ knownWords: Array.from(known) });
       chrome.storage.local.get({ knownInfo: {} }, (got) => {
@@ -57,6 +63,28 @@
         chrome.storage.local.set({ knownInfo: info });
       });
     } catch (_e) { /* ignore */ }
+  }
+
+  // A word is in one list at a time: starring a known word moves it to
+  // "to study", and marking a studied word known takes it off that list.
+  function setStudy(word, on, meta) {
+    if (!word) return;
+    word = keyOf(word);
+    if (on) study.add(word); else study.delete(word);
+    try {
+      chrome.storage.local.get({ studyInfo: {} }, (got) => {
+        const info = (got && got.studyInfo) || {};
+        if (on) {
+          const prev = info[word] || {};
+          info[word] = Object.assign({ t: Date.now() }, prev, meta || {},
+            { py: (meta && meta.py) || prev.py || readingOf(word, (meta && meta.l) || prev.l) });
+        } else {
+          delete info[word];
+        }
+        chrome.storage.local.set({ studyInfo: info });
+      });
+    } catch (_e) { /* ignore */ }
+    if (on && known.has(word)) setKnown(word, false);
   }
 
   function readingOf(word, lang) {
@@ -169,7 +197,7 @@
       const w = seg.text;
       const isKnown = known.has(keyOf(w));
       const span = document.createElement("span");
-      span.className = "ytds-w" + (isKnown ? " ytds-known" : "");
+      span.className = "ytds-w" + (isKnown ? " ytds-known" : "") + (study.has(keyOf(w)) ? " ytds-study" : "");
       span.dataset.w = w;
       span.dataset.l = lang;
       const reading = (mode === "all" || !isKnown) ? readingFor(w, lang) : "";
@@ -236,7 +264,7 @@
       if (!HAN.test(w)) { frag.appendChild(document.createTextNode(w)); continue; }
       const isKnown = known.has(w);
       const span = document.createElement("span");
-      span.className = "ytds-w" + (isKnown ? " ytds-known" : "");
+      span.className = "ytds-w" + (isKnown ? " ytds-known" : "") + (study.has(w) ? " ytds-study" : "");
       span.dataset.w = w;
       // The reading in THIS sentence, syllables spaced (the word card uses it).
       const ctxPy = perChar.slice(ci - len, ci).filter(Boolean).join(" ");
@@ -266,6 +294,9 @@
     // Readings came from another source now (AI on/off): ask again.
     clearReadings: () => remote.clear(),
     setKnown,
+    isStudy: (w) => study.has(keyOf(w)),
+    setStudy,
+    readingOf,
     wordPinyin,
     count: () => known.size,
     onChange: (f) => listeners.add(f),

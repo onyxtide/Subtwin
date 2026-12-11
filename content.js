@@ -1348,10 +1348,21 @@
     // word both hold on to them.
     const modeKey = settings.pinyinMode + "|" + (settings.learnLang || "");
     if (!force && el.__dsRaw === text && el.__dsMode === modeKey) return;
-    if (wordCardFor && el.contains(wordCardFor)) hideWordCard();
+    let keepIdx = -1;
+    if (wordCardFor && el.contains(wordCardFor)) {
+      // A press on the card (to study, known) redraws the same line: the card
+      // stays on the word it was opened for. A new line closes it.
+      if (wordCardHover && el.__dsRaw === text) keepIdx = [...el.querySelectorAll(".ytds-w")].indexOf(wordCardFor);
+      if (keepIdx < 0) hideWordCard();
+    }
     el.__dsMode = modeKey;
     if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode, settings.learnLang);
     else { el.textContent = text; el.__dsRaw = text; }
+    if (keepIdx >= 0) {
+      const again = el.querySelectorAll(".ytds-w")[keepIdx];
+      if (again && wordCardFor && again.dataset.w === wordCardFor.dataset.w) wordCardFor = again;
+      else hideWordCard();
+    }
   }
   // The known-word list changed (here or in another tab): redraw both lines
   // from their raw text so a word just marked loses its pinyin at once.
@@ -1545,19 +1556,98 @@
   }
   function onWordOver(e) {
     const w = wordAt(e);
+    if (w) clearTimeout(wordCardHideTimer);
     if (!w || w === wordCardFor) return;
     clearTimeout(wordCardTimer);
     wordCardTimer = setTimeout(() => showWordCard(w), 220);
   }
+  // Leaving the word starts a short grace: long enough to cross the gap onto
+  // the card (its buttons: say it again, to study, known), short enough that
+  // the card does not linger over the picture.
+  let wordCardHideTimer = 0, wordCardHover = false;
+  const WORD_CARD_GRACE_MS = 260;
   function onWordOut(e) {
     const w = wordAt(e);
     if (!w) return;
     if (e.relatedTarget && w.contains(e.relatedTarget)) return;
     clearTimeout(wordCardTimer);
-    hideWordCard();
+    if (e.relatedTarget && wordCardEl && wordCardEl.contains(e.relatedTarget)) return;
+    scheduleHideWordCard();
+  }
+  function scheduleHideWordCard() {
+    clearTimeout(wordCardHideTimer);
+    wordCardHideTimer = setTimeout(() => { if (!wordCardHover) hideWordCard(); }, WORD_CARD_GRACE_MS);
+  }
+  function makeWordCard() {
+    const el = document.createElement("div");
+    el.className = "ytds-wordcard";
+    // The card's presses are the card's: never the player's play/pause.
+    for (const ev of ["mousedown", "mouseup", "click", "dblclick", "pointerdown", "pointerup"]) {
+      el.addEventListener(ev, (e) => e.stopPropagation());
+    }
+    el.addEventListener("mouseenter", () => { wordCardHover = true; clearTimeout(wordCardHideTimer); });
+    el.addEventListener("mouseleave", (e) => {
+      wordCardHover = false;
+      if (e.relatedTarget && wordCardFor && wordCardFor.contains(e.relatedTarget)) return;
+      scheduleHideWordCard();
+    });
+    return el;
+  }
+  const WC_SVG = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+  const WC_ICON = {
+    say: '<svg ' + WC_SVG + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
+    star: '<svg ' + WC_SVG + '><path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/></svg>',
+    known: '<svg ' + WC_SVG + '><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
+  };
+  function wordMeta(w) {
+    const word = w.dataset.w;
+    return { tr: wordTrCache.get(word + "|" + settings.targetLang) || "", lang: settings.targetLang,
+      l: wordLangOf(w), py: w.dataset.py || "" };
+  }
+  function wcActions(w) {
+    const word = w.dataset.w;
+    const row = wcEl("div", "ytds-wc-actions");
+    const mk = (cls, icon, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ytds-wc-btn " + cls;
+      b.innerHTML = icon;
+      const sp = wcEl("span", "", label);
+      b.appendChild(sp);
+      return b;
+    };
+    const say = mk("ytds-wc-say", WC_ICON.say, t("wordCardSay", "Say it"));
+    say.addEventListener("click", () => speakWord(word, wordLangOf(w)));
+    const star = mk("ytds-wc-star", WC_ICON.star, t("wordCardStudy", "To study"));
+    const knownB = mk("ytds-wc-knownb", WC_ICON.known, t("wordCardKnownBtn", "Known"));
+    const paint = () => {
+      const st = DS_PINYIN.isStudy && DS_PINYIN.isStudy(word), kn = DS_PINYIN.isKnown(word);
+      star.setAttribute("aria-pressed", st ? "true" : "false");
+      knownB.setAttribute("aria-pressed", kn ? "true" : "false");
+    };
+    star.addEventListener("click", () => {
+      if (!DS_PINYIN.setStudy) return;
+      const on = !DS_PINYIN.isStudy(word);
+      const meta = wordMeta(w);
+      DS_PINYIN.setStudy(word, on, on ? meta : null);
+      if (on && !meta.tr) wordTranslate(word, (t2) => {
+        if (t2 && DS_PINYIN.isStudy(word)) DS_PINYIN.setStudy(word, true, Object.assign(meta, { tr: t2 }));
+      });
+      setTimeout(paint, 0);
+    });
+    knownB.addEventListener("click", () => {
+      const on = !DS_PINYIN.isKnown(word);
+      DS_PINYIN.setKnown(word, on, on ? wordMeta(w) : null);
+      setTimeout(paint, 0);
+    });
+    paint();
+    row.append(say, star, knownB);
+    return row;
   }
   function hideWordCard() {
     clearTimeout(wordCardTimer);
+    clearTimeout(wordCardHideTimer);
+    wordCardHover = false;
     clearTimeout(wordSpeakTimer);
     wordCardFor = null;
     if (wordCardEl) wordCardEl.remove();
@@ -1729,7 +1819,7 @@
     const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
       ? t("wordCardKnown", "Known. Click to unmark")
       : t("wordCardMark", "Click to mark as known"));
-    wordCardEl.append(top, tr, dict, hint);
+    wordCardEl.append(top, tr, dict, wcActions(w), hint);
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordInfoFor(word, lang, (info) => {
@@ -1809,16 +1899,13 @@
     armWordSpeak(w);
     if (w.dataset.l) {
       wordCardFor = w;
-      if (!wordCardEl) { wordCardEl = document.createElement("div"); wordCardEl.className = "ytds-wordcard"; }
+      if (!wordCardEl) wordCardEl = makeWordCard();
       showWordCardGeneric(w);
       return;
     }
     if (wordCardEl) wordCardEl.removeAttribute("dir");
     wordCardFor = w;
-    if (!wordCardEl) {
-      wordCardEl = document.createElement("div");
-      wordCardEl.className = "ytds-wordcard";
-    }
+    if (!wordCardEl) wordCardEl = makeWordCard();
     wordCardEl.textContent = "";
     const top = wcEl("div", "ytds-wc-top");
     const hz = wcEl("span", "ytds-wc-hz", word);
@@ -1831,7 +1918,7 @@
     const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
       ? t("wordCardKnown", "Known. Click to unmark")
       : t("wordCardMark", "Click to mark as known"));
-    wordCardEl.append(top, tr, dict, hint);
+    wordCardEl.append(top, tr, dict, wcActions(w), hint);
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordTranslate(word, (text) => {

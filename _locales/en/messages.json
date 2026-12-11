@@ -1575,5 +1575,81 @@
   "wordAiHint": {
     "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request.",
     "description": "Explains the AI option for word cards"
+  },
+  "optNavWords": {
+    "message": "Word Thesaurus",
+    "description": "Options nav: the word lists"
+  },
+  "wtKnown": {
+    "message": "Known",
+    "description": "Tab: words marked as known"
+  },
+  "wtStudy": {
+    "message": "To study",
+    "description": "Tab: words starred to study"
+  },
+  "wtLangLabel": {
+    "message": "Language",
+    "description": "Label: filter words by language"
+  },
+  "wtAllLangs": {
+    "message": "All languages",
+    "description": "Filter option: every language"
+  },
+  "wtClear": {
+    "message": "Clear this list",
+    "description": "Button: empty the list shown"
+  },
+  "wtMoveStudy": {
+    "message": "Move to To study",
+    "description": "Button tooltip: move word to the To study list"
+  },
+  "wtMoveKnown": {
+    "message": "Mark as known",
+    "description": "Button tooltip: mark the word as known"
+  },
+  "wordCardSay": {
+    "message": "Say it",
+    "description": "Word card button: say the word again"
+  },
+  "wordCardStudy": {
+    "message": "To study",
+    "description": "Word card button: star the word to study"
+  },
+  "wordCardKnownBtn": {
+    "message": "Known",
+    "description": "Word card button: mark as known"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language.",
+    "description": "Intro under the Word Thesaurus title"
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces",
+    "description": "Placeholder: add words by hand"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning.",
+    "description": "How to import the Anki file"
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.",
+    "description": "Explains the Known list"
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.",
+    "description": "Explains the To study list"
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above.",
+    "description": "Empty Known list"
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card.",
+    "description": "Empty To study list"
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?",
+    "description": "Confirm emptying the To study list"
   }
 }

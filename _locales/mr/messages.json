@@ -1380,5 +1380,62 @@
   },
   "wordAiHint": {
     "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+  },
+  "optNavWords": {
+    "message": "शब्दसंग्रह"
+  },
+  "wtKnown": {
+    "message": "माहीत"
+  },
+  "wtStudy": {
+    "message": "शिकायचे"
+  },
+  "wtLangLabel": {
+    "message": "भाषा"
+  },
+  "wtAllLangs": {
+    "message": "सर्व भाषा"
+  },
+  "wtClear": {
+    "message": "यादी रिकामी करा"
+  },
+  "wtMoveStudy": {
+    "message": "शिकायच्या यादीत हलवा"
+  },
+  "wtMoveKnown": {
+    "message": "माहीत म्हणून खूण करा"
+  },
+  "wordCardSay": {
+    "message": "ऐका"
+  },
+  "wordCardStudy": {
+    "message": "शिकायचे"
+  },
+  "wordCardKnownBtn": {
+    "message": "माहीत"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above."
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?"
   }
 }

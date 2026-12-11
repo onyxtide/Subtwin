@@ -488,7 +488,8 @@ button.ytds-toggle:focus-visible {
   position: absolute;
   transform: translateX(-50%);
   z-index: 3;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: default;
   min-width: 120px;
   width: max-content;
   max-width: min(400px, 86vw);
@@ -599,3 +600,23 @@ button.ytds-toggle:focus-visible {
 .ytds-notice-x:hover { color: #fff; }
 .ytds-wc-word { letter-spacing: 0; }
 .ytds-wordcard[dir="rtl"], .ytds-wordcard [dir="rtl"] { text-align: right; }
+
+/* Word card buttons: say it again, to study, known. */
+.ytds-wc-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.ytds-wc-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.86);
+  font: 500 12px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ytds-wc-btn svg { width: 15px; height: 15px; flex: none; }
+.ytds-wc-btn:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+.ytds-wc-star[aria-pressed="true"] { border-color: #ffd166; color: #ffd166; background: rgba(255, 209, 102, 0.12); }
+.ytds-wc-star[aria-pressed="true"] svg { fill: #ffd166; }
+.ytds-wc-knownb[aria-pressed="true"] { border-color: #5cc8c8; color: #5cc8c8; background: rgba(92, 200, 200, 0.12); }
+/* A word on the "to study" list is underlined in the subtitles. */
+.ytds-w.ytds-study { text-decoration: underline dotted rgba(255, 209, 102, 0.9); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }

@@ -1376,5 +1376,62 @@
   },
   "wordAiHint": {
     "message": "Desligado: responde um dicionário gratuito. Ligado: o modelo de chat com que você traduz (Serviço de tradução) dá a leitura, o significado e uma frase de exemplo. Cada palavra nova custa uma pequena solicitação."
+  },
+  "optNavWords": {
+    "message": "Banco de palavras"
+  },
+  "wtKnown": {
+    "message": "Conhecidas"
+  },
+  "wtStudy": {
+    "message": "Para estudar"
+  },
+  "wtLangLabel": {
+    "message": "Idioma"
+  },
+  "wtAllLangs": {
+    "message": "Todos os idiomas"
+  },
+  "wtClear": {
+    "message": "Limpar esta lista"
+  },
+  "wtMoveStudy": {
+    "message": "Mover para Para estudar"
+  },
+  "wtMoveKnown": {
+    "message": "Marcar como conhecida"
+  },
+  "wordCardSay": {
+    "message": "Ouvir"
+  },
+  "wordCardStudy": {
+    "message": "Para estudar"
+  },
+  "wordCardKnownBtn": {
+    "message": "Conhecida"
+  },
+  "wtIntro": {
+    "message": "As palavras que você junta enquanto assiste, em duas listas, com leitura e significado no seu idioma."
+  },
+  "wtAddPh": {
+    "message": "Adicione palavras separadas por espaços"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: Arquivo, Importar, escolha o arquivo .txt. Frente: a palavra. Verso: leitura e significado."
+  },
+  "wtKnownHint": {
+    "message": "Palavras em que você clicou nas legendas (ou marcou no cartão). A leitura não aparece mais acima delas."
+  },
+  "wtStudyHint": {
+    "message": "Palavras marcadas com estrela no cartão. Ficam sublinhadas nas legendas até você marcá-las como conhecidas."
+  },
+  "wtEmptyKnown": {
+    "message": "Ainda não há palavras conhecidas. Clique numa palavra das legendas ou adicione acima."
+  },
+  "wtEmptyStudy": {
+    "message": "Nada para estudar ainda. Passe o mouse numa palavra e toque na estrela do cartão."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remover todas as palavras de Para estudar?"
   }
 }

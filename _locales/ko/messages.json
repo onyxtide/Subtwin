@@ -1376,5 +1376,62 @@
   },
   "wordAiHint": {
     "message": "끄기: 무료 사전이 답합니다. 켜기: 번역에 쓰는 채팅 모델(번역 서비스)이 발음, 뜻, 예문을 줍니다. 새 단어마다 작은 요청이 하나씩 듭니다."
+  },
+  "optNavWords": {
+    "message": "단어장"
+  },
+  "wtKnown": {
+    "message": "아는 단어"
+  },
+  "wtStudy": {
+    "message": "공부할 단어"
+  },
+  "wtLangLabel": {
+    "message": "언어"
+  },
+  "wtAllLangs": {
+    "message": "모든 언어"
+  },
+  "wtClear": {
+    "message": "목록 비우기"
+  },
+  "wtMoveStudy": {
+    "message": "공부할 단어로 이동"
+  },
+  "wtMoveKnown": {
+    "message": "아는 단어로 표시"
+  },
+  "wordCardSay": {
+    "message": "듣기"
+  },
+  "wordCardStudy": {
+    "message": "공부하기"
+  },
+  "wordCardKnownBtn": {
+    "message": "알아요"
+  },
+  "wtIntro": {
+    "message": "보면서 모은 단어를 두 목록으로. 발음과 내 언어의 뜻과 함께."
+  },
+  "wtAddPh": {
+    "message": "단어 추가(공백으로 구분)"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: 파일, 가져오기에서 .txt 파일 선택. 앞면은 단어, 뒷면은 발음과 뜻."
+  },
+  "wtKnownHint": {
+    "message": "자막에서 클릭한(또는 단어 카드에서 표시한) 단어. 위에 발음이 더 이상 표시되지 않습니다."
+  },
+  "wtStudyHint": {
+    "message": "단어 카드에서 별표한 단어. 아는 단어로 표시할 때까지 자막에서 밑줄이 그어집니다."
+  },
+  "wtEmptyKnown": {
+    "message": "아직 아는 단어가 없습니다. 자막의 단어를 클릭하거나 위에서 추가하세요."
+  },
+  "wtEmptyStudy": {
+    "message": "아직 공부할 단어가 없습니다. 자막의 단어에 마우스를 올리고 카드의 별을 누르세요."
+  },
+  "wtClearStudyConfirm": {
+    "message": "공부할 단어를 모두 삭제할까요?"
   }
 }
