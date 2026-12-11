@@ -6,7 +6,7 @@
 
 **Learn languages with dual subtitles: the line you are learning and your own language, together on screen.**
 
-YouTube · Netflix · Crunchyroll · pinyin · word cards · read aloud · your own AI providers
+YouTube · Netflix · Crunchyroll · pinyin · word cards · Spoken Captions · your own AI providers
 
 [简体中文](README.zh-CN.md)
 
@@ -24,7 +24,7 @@ YouTube · Netflix · Crunchyroll · pinyin · word cards · read aloud · your 
 - **Pinyin only where you need it.** Chinese lines show pinyin over the words you don't know yet. Click a word to mark it as known and its pinyin goes away.
 - **Your known words.** The list lives in Settings, where you can edit it and export it to CSV or Anki.
 - **Word card on hover.** Hover a Chinese word to see its reading in this sentence, a translation into your language, dictionary senses with measure words, and each character with its components and a memory hint.
-- **Read aloud, at the video's speed.** Lines can be spoken in the learning language or in yours. The voice follows the player's speed (0.25x to 4x), so slow-motion practice stays in sync.
+- **Spoken Captions, at the video's speed.** Lines can be spoken in the learning language or in yours. The voice follows the player's speed (0.25x to 4x), so slow-motion practice stays in sync.
 
 **Bring your own AI**
 - **Translation**: free by default (the site's own track or Google Translate), or your own key for DeepSeek, OpenAI, Gemini, Claude, Grok, Kimi, GLM, Qwen, Doubao, SiliconFlow, OpenRouter or DeepL. Local models through Ollama or any OpenAI-compatible endpoint also work.
@@ -52,13 +52,13 @@ It works in Chrome, Edge and other Chromium browsers, version 111 or later.
 ## ⚙️ Using it
 
 - **Toolbar icon**: the popup with languages, translation engine, layout and per-line styling.
-- **Gear icon** in the popup: the full settings page (languages, translation service, read aloud, known words, fonts, about).
-- **Player button**: turns Subtwin on or off. The arrow next to it opens the quick menu (read aloud, load a subtitle file, where the subtitles come from).
+- **Gear icon** in the popup: the full settings page (languages, translation service, Spoken Captions, known words, fonts, about).
+- **Player button**: turns Subtwin on or off. The arrow next to it opens the quick menu (Spoken Captions, load a subtitle file, where the subtitles come from).
 - **Drag** the subtitle box to move it, drag its edges to resize it, and double-click the handle to reset it.
 
 ## 🔒 Privacy
 
-No analytics, no tracking, no accounts and no server of ours. Subtitle text leaves your browser only for the services you choose: the translation service, and only if you turn them on, the voice service and the provider you ask for a summary. Settings live in `chrome.storage.sync`. API keys and your known-words list stay in `chrome.storage.local` on your computer and are never synced. Full policy: [PRIVACY.md](PRIVACY.md).
+No analytics, no tracking, no accounts and no server of ours. Subtitle text leaves your browser only for the services you choose: the translation service, and only if you turn them on, the voice service and the provider you ask for a summary. Settings live in `chrome.storage.sync`. API keys and your known-words list stay in `chrome.storage.local` on your computer and are never synced. Full policy: [PRIVACY.md](PRIVACY.md) (also at [subtwin.stream/privacy](https://subtwin.stream/privacy)). Website: [subtwin.stream](https://subtwin.stream). Bugs and feedback: bugs@subtwin.stream.
 
 ## 🛠 Development
 

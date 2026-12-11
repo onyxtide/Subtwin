@@ -89,10 +89,10 @@
     "message": "Oma võti (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automaatne</b>: kasutab YouTube'i kogu raja tõlget alati, kui video seda toetab, ja lülitub nutikatele lausetele, kui ei toeta.<br><b>Kogu rada</b>: YouTube'i enda tõlge; joondatud rida rea haaval. Tihe kasutus võib YouTube'il lühidalt päringuid piirata — laiendus ootab ja küsib uuesti.<br><b>Nutikad laused</b>: koondab killustatud subtiitrid terviklikeks lauseteks ja tõlgib need Google'i tasuta otspunkti kaudu — segastel radadel on sõnastus parem kui kogu raja tõlkel, kuid tihe kasutus võib ka seal päringuid piirata; laiendus aeglustab ja proovib uuesti.<br><b>Oma võti</b>: saadab koostatud lause teie seadistatud teenusepakkujale."
+    "message": "<b>Automaatne</b>: kasutab YouTube'i kogu raja tõlget alati, kui video seda toetab, ja lülitub nutikatele lausetele, kui ei toeta.<br><b>Kogu rada</b>: YouTube'i enda tõlge; joondatud rida rea haaval. Tihe kasutus võib YouTube'il lühidalt päringuid piirata: laiendus ootab ja küsib uuesti.<br><b>Nutikad laused</b>: koondab killustatud subtiitrid terviklikeks lauseteks ja tõlgib need Google'i tasuta otspunkti kaudu, segastel radadel on sõnastus parem kui kogu raja tõlkel, kuid tihe kasutus võib ka seal päringuid piirata; laiendus aeglustab ja proovib uuesti.<br><b>Oma võti</b>: saadab koostatud lause teie seadistatud teenusepakkujale."
   },
   "backendGtxHint": {
-    "message": "Kasutab Google'i tasuta otspunkti — tihe kasutus võib lühidalt päringuid piirata; laiendus kohandab tempot ja proovib automaatselt uuesti."
+    "message": "Kasutab Google'i tasuta otspunkti: tihe kasutus võib lühidalt päringuid piirata; laiendus kohandab tempot ja proovib automaatselt uuesti."
   },
   "backendStatusTlang": {
     "message": "See video: kogu raja tõlge (YouTube)"
@@ -101,10 +101,10 @@
     "message": "See video: nutikad laused (Google)"
   },
   "backendStatusLimited": {
-    "message": "Tõlke otspunkt piirab päringuid — aeglustame ja proovime automaatselt uuesti. Juba tõlgitud read jäävad tööle."
+    "message": "Tõlke otspunkt piirab päringuid: aeglustame ja proovime automaatselt uuesti. Juba tõlgitud read jäävad tööle."
   },
   "backendStatusSame": {
-    "message": "Selle video subtiitrid on juba tõlkekeeles — tõlkida pole midagi."
+    "message": "Selle video subtiitrid on juba tõlkekeeles: tõlkida pole midagi."
   },
   "secLayout": {
     "message": "Paigutus"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Säilita seaded",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Lähtesta kõik",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Lülita kakskeelsed subtiitrid välja"
@@ -248,19 +248,19 @@
     "message": "Subtiitrid allalaaditud"
   },
   "exportNoTrans": {
-    "message": "Selle video jaoks pole tõlget — proovi kogu raja mootorit või teist tõlkekeelt."
+    "message": "Selle video jaoks pole tõlget: proovi kogu raja mootorit või teist tõlkekeelt."
   },
   "exportLimited": {
-    "message": "YouTube piirab hetkel kogu raja tõlkimist — proovi minuti pärast uuesti. Kui muudad Mootor valikuks Oma võti, pakub ekspordikaart linnukest, mis sellest mööda läheb."
+    "message": "YouTube piirab hetkel kogu raja tõlkimist: proovi minuti pärast uuesti. Kui muudad Mootor valikuks Oma võti, pakub ekspordikaart linnukest, mis sellest mööda läheb."
   },
   "exportNoCues": {
-    "message": "Allalaaditavaid subtiitreid pole — lase videol paar sekundit mängida, et subtiitrid laaditaks, ja proovi uuesti."
+    "message": "Allalaaditavaid subtiitreid pole: lase videol paar sekundit mängida, et subtiitrid laaditaks, ja proovi uuesti."
   },
   "exportNotYoutube": {
     "message": "Ava eksportimiseks YouTube'i videoleht."
   },
   "exportFailed": {
-    "message": "Eksport ebaõnnestus — värskenda lehte ja proovi uuesti."
+    "message": "Eksport ebaõnnestus: värskenda lehte ja proovi uuesti."
   },
   "updateNotesLabel": {
     "message": "Ava pärast uuendusi väljalaskemärkmed"
@@ -294,7 +294,7 @@
     "message": "Platvorm"
   },
   "byoSiteHint": {
-    "message": "Vali sait, millel registreerusid — need on eraldi platvormid ja ühe võti ei kehti teisel."
+    "message": "Vali sait, millel registreerusid: need on eraldi platvormid ja ühe võti ei kehti teisel."
   },
   "byoSiteGlobal": {
     "message": "Rahvusvaheline"
@@ -355,7 +355,7 @@
     "message": "Vajad abi seadistamisel?"
   },
   "byoLocalHint": {
-    "message": "API võti jääb sellesse brauserisse, sellele arvutile, ega sünkroonita sinu kontoga. See läheb ainult ühte kohta: sinu valitud teenusepakkujale iga päringu autoriseerimispäisena — ja samamoodi ka subtiitrite tekst."
+    "message": "API võti jääb sellesse brauserisse, sellele arvutile, ega sünkroonita sinu kontoga. See läheb ainult ühte kohta: sinu valitud teenusepakkujale iga päringu autoriseerimispäisena, ja samamoodi ka subtiitrite tekst."
   },
   "byoErrNoProvider": {
     "message": "Vali esmalt teenusepakkuja."
@@ -364,50 +364,50 @@
     "message": "Sisesta esmalt API võti, seejärel vajuta Salvesta ja testi."
   },
   "byoErrNoModel": {
-    "message": "Vali esmalt mudel — vali üks loendist või vajuta „Loetle mudelid minu võtmega“."
+    "message": "Vali esmalt mudel: vali üks loendist või vajuta „Loetle mudelid minu võtmega“."
   },
   "byoErrNoModelEmpty": {
     "message": "See pakkuja ei paku nimekirja. Hangi esmalt saadaolevad mudelid või sisesta mudeli nimi ise."
   },
   "byoErrNotApi": {
-    "message": "See aadress vastas veebilehega, mitte API-ga — tavaliselt sisselogimissein või võrk, mis pealtkuulab päringuid. Kontrolli aadressi või proovi teist võrku."
+    "message": "See aadress vastas veebilehega, mitte API-ga: tavaliselt sisselogimissein või võrk, mis pealtkuulab päringuid. Kontrolli aadressi või proovi teist võrku."
   },
   "byoErrBadBaseUrl": {
-    "message": "API baas-URL peab olema täielik aadress, mis algab https:// — http:// töötab ainult localhost ja 127.0.0.1 jaoks."
+    "message": "API baas-URL peab olema täielik aadress, mis algab https://; http:// töötab ainult localhost ja 127.0.0.1 jaoks."
   },
   "byoErrNoPerm": {
     "message": "Ilma loata selle API hostini jõuda ei saa laiendus ühenduda. Vajuta uuesti „Salvesta ja testi“ ja anna luba."
   },
   "byoErrAuth": {
-    "message": "Võti lükati tagasi (401) — kontrolli, et see on täielikult kopeeritud ja endiselt aktiivne."
+    "message": "Võti lükati tagasi (401): kontrolli, et see on täielikult kopeeritud ja endiselt aktiivne."
   },
   "byoErrForbiddenLocal": {
     "message": "Selle masina server keeldus päringust (403). Tõenäoliselt pole talle öeldud, et laiendit lubada: OLLAMA_ORIGINS Ollama jaoks, CORS-lüliti LM Studios."
   },
   "byoErrForbidden": {
-    "message": "Teenusepakkuja keeldus päringust (403). Tavaliselt on võti korras ja kontol pole luba seda teha — tasumata saldo, ootel identiteedikontroll, sisse lülitamata mudel või piirkond. Kontrolli kontot teenusepakkuja konsoolis."
+    "message": "Teenusepakkuja keeldus päringust (403). Tavaliselt on võti korras ja kontol pole luba seda teha: tasumata saldo, ootel identiteedikontroll, sisse lülitamata mudel või piirkond. Kontrolli kontot teenusepakkuja konsoolis."
   },
   "byoErrListAuth": {
     "message": "Sellel võtmel pole loendi lugemise õigust. Anna see õigus teenusepakkuja paneelis ja tõmba uuesti.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Teenusepakkuja piirab päringute sagedust — aeglustan ja proovin automaatselt uuesti."
+    "message": "Teenusepakkuja piirab päringute sagedust: aeglustan ja proovin automaatselt uuesti."
   },
   "byoErrLimitedTest": {
     "message": "Teenusepakkuja piirab päringuid. Oota hetk ja vajuta uuesti."
   },
   "byoErrQuota": {
-    "message": "Sellel kontol on selle perioodi krediit või kvoot otsas — täienda seda teenusepakkuja konsoolis, et jätkata."
+    "message": "Sellel kontol on selle perioodi krediit või kvoot otsas: täienda seda teenusepakkuja konsoolis, et jätkata."
   },
   "byoErrBadRequest": {
-    "message": "Lõpp-punkt keeldus päringust — mudeli nimi või baas-URL võib olla vale."
+    "message": "Lõpp-punkt keeldus päringust: mudeli nimi või baas-URL võib olla vale."
   },
   "byoErrBadShape": {
-    "message": "Mudel ei vastanud rida-realt nagu palutud ja ka väiksemad korduskatsed ebaõnnestusid — proovi teist mudelit."
+    "message": "Mudel ei vastanud rida-realt nagu palutud ja ka väiksemad korduskatsed ebaõnnestusid: proovi teist mudelit."
   },
   "byoErrReasoning": {
-    "message": "See mudel tagastas ainult mõtteahela, mitte tõlget — vali mudel, mis ei mõtle."
+    "message": "See mudel tagastas ainult mõtteahela, mitte tõlget: vali mudel, mis ei mõtle."
   },
   "byoErrNetfail": {
     "message": "Selle lõpp-punktini ei pääse (võrgu- või piirkondlik piirang)."
@@ -416,7 +416,7 @@
     "message": "Sellele aadressile ei saa ühendust: server ei tööta või pole veel laiendusele juurdepääsu lubanud (Ollamas OLLAMA_ORIGINS, LM Studios CORS-lüliti)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "See teenusepakkuja ei oska valitud keelde tõlkida — muuda keelt või mootorit."
+    "message": "See teenusepakkuja ei oska valitud keelde tõlkida: muuda keelt või mootorit."
   },
   "byoErrFailed": {
     "message": "Ühendus ebaõnnestus. Proovi hetke pärast uuesti."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "„$MODEL$“ pole enam selle pakkuja nimekirjas — vali ülal teine.",
+    "message": "„$MODEL$“ pole enam selle pakkuja nimekirjas: vali ülal teine.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Mudeleid ei saanud loetleda — sisesta mudeli nimi käsitsi."
+    "message": "Mudeleid ei saanud loetleda: sisesta mudeli nimi käsitsi."
   },
   "optModelCustom": {
     "message": "Kohandatud…"
   },
   "optNoModelsYet": {
-    "message": "Mudelite loendit veel pole — too see võtmega või sisesta nimi käsitsi."
+    "message": "Mudelite loendit veel pole: too see võtmega või sisesta nimi käsitsi."
   },
   "optNoModelsYetNoKey": {
-    "message": "Mudelite loendit veel pole — too see või sisesta nimi käsitsi."
+    "message": "Mudelite loendit veel pole: too see või sisesta nimi käsitsi."
   },
   "optModelEndpointId": {
-    "message": "See teenusepakkuja nõuab oma konsoolist saadud lõpp-punkti ID-d — ülalnäidatud kujul — ja mitte avalikku mudeli nime."
+    "message": "See teenusepakkuja nõuab oma konsoolist saadud lõpp-punkti ID-d (ülalnäidatud kujul) ja mitte avalikku mudeli nime."
   },
   "optShowKey": {
     "message": "Näita"
@@ -504,7 +504,7 @@
     "message": "Neli asja. Kasutamiseks ei pea midagi seadistama."
   },
   "startS1Title": {
-    "message": "Ava video — see ongi kõik"
+    "message": "Ava video: see ongi kõik"
   },
   "startS1Body": {
     "message": "Iga YouTube video, millel on subtiitrid: kaks rida ilmuvad iseenesest."
@@ -581,7 +581,7 @@
     "message": "Mudelit pole valitud"
   },
   "exportUsesYouTube": {
-    "message": "Allalaadimine kasutab YouTube'i enda kogu raja tõlget — tasuta ega kuluta sinu API võtit."
+    "message": "Allalaadimine kasutab YouTube'i enda kogu raja tõlget: tasuta ega kuluta sinu API võtit."
   },
   "exportUseByo": {
     "message": "Tõlgi oma võtmega (täpsem, kulutab kvooti)"
@@ -590,7 +590,7 @@
     "message": "Kogu raja tõlgib sinu teenusepakkuja sinu võtmega. Enne saatmist näed hinnangut."
   },
   "exportConfirm": {
-    "message": "Tõlgi $N$ subtiitririda teenusega $NAME$ — umbes $REQ$ päringut sinu kvoodi arvelt. Kogu rada lahkub brauserist sellele teenusepakkujale; taasesituse ajal saadetakse ainult need osad, mida tegelikult vaatad.",
+    "message": "Tõlgi $N$ subtiitririda teenusega $NAME$: umbes $REQ$ päringut sinu kvoodi arvelt. Kogu rada lahkub brauserist sellele teenusepakkujale; taasesituse ajal saadetakse ainult need osad, mida tegelikult vaatad.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Hinda Chrome Web Store'is"
   },
   "optNeedKey": {
-    "message": "Võtit veel pole — seda teenusepakkujat ei saa enne võtme lisamist kasutada."
+    "message": "Võtit veel pole: seda teenusepakkujat ei saa enne võtme lisamist kasutada."
   },
   "optNeedBase": {
-    "message": "Lõpp-punkti aadressi veel pole — seda teenusepakkujat ei saa enne aadressi sisestamist kasutada."
+    "message": "Lõpp-punkti aadressi veel pole: seda teenusepakkujat ei saa enne aadressi sisestamist kasutada."
   },
   "optBaseHint": {
-    "message": "Sobib nii base URL kui ka täielik lõpp-punkt, nt https://example.com/v1 või https://example.com/v1/chat/completions. Selles arvutis asuv mudeliserver kasutab oma porti — http://localhost:11434/v1 Ollama jaoks, http://localhost:1234/v1 LM Studio jaoks. Võtme võib tühjaks jätta; http töötab ainult loopback-aadressidel."
+    "message": "Sobib nii base URL kui ka täielik lõpp-punkt, nt https://example.com/v1 või https://example.com/v1/chat/completions. Selles arvutis asuv mudeliserver kasutab oma porti: http://localhost:11434/v1 Ollama jaoks, http://localhost:1234/v1 LM Studio jaoks. Võtme võib tühjaks jätta; http töötab ainult loopback-aadressidel."
   },
   "startS1Alt": {
     "message": "Pleieri skeem: originaalrida ja tõlkerida pildi allosas"
@@ -689,13 +689,13 @@
     "message": "Pleieris on väike menüü"
   },
   "startS4Body": {
-    "message": "Väike nool subtiitrite nupu kõrval avab menüü: subtiitrid, ettelugemine, teksti valimine, video kokkuvõte ja seaded — mängijast lahkumata."
+    "message": "Väike nool subtiitrite nupu kõrval avab menüü: subtiitrid, ettelugemine, teksti valimine, video kokkuvõte ja seaded, mängijast lahkumata."
   },
   "startS4Alt": {
     "message": "Pleieri illustratsioon: väike nool subtiitrinupu kõrval all paremal avab väikese menüü"
   },
   "menuHintBubble": {
-    "message": "Ettelugemine, video kokkuvõte, teksti valimine — kõik on selle väikese noole taga"
+    "message": "Ettelugemine, video kokkuvõte, teksti valimine: kõik on selle väikese noole taga"
   },
   "langManage": {
     "message": "Halda keeli…"
@@ -762,7 +762,7 @@
     "message": "Liidese keel"
   },
   "uiLocaleAuto": {
-    "message": "Automaatne — järgi brauserit"
+    "message": "Automaatne: järgi brauserit"
   },
   "uiLocaleHint": {
     "message": "Selle laienduse enda menüüde ja seadete keel. Mõni otse videole joonistatud silt järgib endiselt brauseri keelt. Subtiitrite tõlkekeel valitakse hüpikaknas; „Tõlkekeeled“ paneel otsustab ainult selle, millised keeled hüpikaknas loetletakse."
@@ -795,7 +795,7 @@
     "message": "Subtiitrid sisse või välja"
   },
   "cmdToggleTts": {
-    "message": "Ettelugemine sisse või välja"
+    "message": "Kõneldud subtiitrid sisse või välja"
   },
   "cmdToggleTransLine": {
     "message": "Näita või peida tõlkerida"
@@ -810,25 +810,25 @@
     "message": "Need klahvid kuuluvad Chrome'ile, mitte laiendusele. Algselt pole midagi seotud; siduda saab kolm asja: subtiitrid sisse/välja, ettelugemine sisse/välja ja tõlkerida näita või peida."
   },
   "optShortcutsFallback": {
-    "message": "Siit see leht ei avanenud — kleebi chrome://extensions/shortcuts aadressiribale."
+    "message": "Siit see leht ei avanenud: kleebi chrome://extensions/shortcuts aadressiribale."
   },
   "startTargetLabel": {
     "message": "Tõlkekeel"
   },
   "startTargetHint": {
-    "message": "Arvati brauseri keele-eelistuste põhjal laienduse installimisel. Kui arvamine on vale, muuda seda siin — hüpikaknas saab seda igal ajal muuta."
+    "message": "Arvati brauseri keele-eelistuste põhjal laienduse installimisel. Kui arvamine on vale, muuda seda siin: hüpikaknas saab seda igal ajal muuta."
   },
   "diagCopy": {
     "message": "Kopeeri diagnostikainfo"
   },
   "diagCopied": {
-    "message": "Kopeeritud — kleebi e-kirja või probleemi"
+    "message": "Kopeeritud: kleebi e-kirja või probleemi"
   },
   "diagCopyFail": {
-    "message": "Kopeerimine ebaõnnestus — tee hoopis ekraanipilt"
+    "message": "Kopeerimine ebaõnnestus: tee hoopis ekraanipilt"
   },
   "optNavReadaloud": {
-    "message": "Loe ette"
+    "message": "Kõneldud subtiitrid"
   },
   "ttsIntro": {
     "message": "Loe tõlgitud rida valjusti ette. Brauseri enda hääled ei vaja üldse võtit; pilveteenuse pakkujad seadistad ja testid siin."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Enamik brauseri enda hääli on paigaldatud sellesse arvutisse ja loevad teksti siin ette. Mõned mitte: Chrome pakub ka veebihääli — need, mille nimed algavad sõnaga \"Google\" — ja nende puhul saadab brauser teksti nende tootjale. Pilveteenuse puhul läheb kõneldav tekst ainult teie valitud teenusepakkujale ning võti jääb sellesse masinasse."
+    "message": "Enamik brauseri enda hääli on paigaldatud sellesse arvutisse ja loevad teksti siin ette. Mõned mitte: Chrome pakub ka veebihääli (need, mille nimed algavad sõnaga \"Google\") ja nende puhul saadab brauser teksti nende tootjale. Pilveteenuse puhul läheb kõneldav tekst ainult teie valitud teenusepakkujale ning võti jääb sellesse masinasse."
   },
   "ttsEnableLabel": {
     "message": "Loe tõlge videos ette"
   },
   "ttsVolLabel": {
-    "message": "Ettelugemise helitugevus"
+    "message": "Kõneldud subtiitrite helitugevus"
   },
   "ttsDuckLabel": {
     "message": "Originaalheli rääkimise ajal"
@@ -863,7 +863,7 @@
     "message": "Räägib"
   },
   "ttsStatusOn": {
-    "message": "Ettelugemine sees"
+    "message": "Kõneldud subtiitrid sees"
   },
   "ttsStatusCounts": {
     "message": "$N$ rida selles videos · $M$ vahele jäetud",
@@ -897,7 +897,7 @@
     "message": "hääl jäi tulemata"
   },
   "ttsEnableHint": {
-    "message": "Sisselülitatuna loetakse iga subtiitri tõlge ette selle ilmumisel; rida, mille tõlge pole õigel ajal valmis, jäetakse vahele ega loeta hiljem järele. Rea ettelugemise ajal langeb originaalheli allpool määratud tasemele. Pikk rida aeglustab pilti veidi ja laenab sellele järgneva vahe — nii pilvehäälte kui ka brauseri enda häälega; allpool olev lüliti jätkab aeglustamist, et rohkem ridu saaks lõppeda."
+    "message": "Sisselülitatuna loetakse iga subtiitri tõlge ette selle ilmumisel; rida, mille tõlge pole õigel ajal valmis, jäetakse vahele ega loeta hiljem järele. Rea ettelugemise ajal langeb originaalheli allpool määratud tasemele. Pikk rida aeglustab pilti veidi ja laenab sellele järgneva vahe: nii pilvehäälte kui ka brauseri enda häälega; allpool olev lüliti jätkab aeglustamist, et rohkem ridu saaks lõppeda."
   },
   "ttsRegionLabel": {
     "message": "Teenusepiirkond"
@@ -927,7 +927,7 @@
     "message": "Rea stiil"
   },
   "ttsOpenSettings": {
-    "message": "Ettelugemise seaded"
+    "message": "Kõneldud subtiitrite seaded"
   },
   "ttsGroupPlayback": {
     "message": "Taasesitus"
@@ -942,7 +942,7 @@
     "message": "Midagi on valesti"
   },
   "troubleStep1": {
-    "message": "Kontrolli esmalt hüpikakna lülitit — kui see on väljas, jääb kogu subtiitrite kiht peidus."
+    "message": "Kontrolli esmalt hüpikakna lülitit: kui see on väljas, jääb kogu subtiitrite kiht peidus."
   },
   "troubleStep2": {
     "message": "Kas sellel videol on üldse subtiitreid? Proovi mängijas CC-nuppu: ilma originaalita pole midagi tõlkida."
@@ -951,7 +951,7 @@
     "message": "Proovi populaarset videot. Kui kõik muu töötab ja ainult see ei tööta, on tavaliselt tegu selle video subtiitrirajaga."
   },
   "troubleDiagHint": {
-    "message": "Ikka ummikus? Kleebi diagnostikainfo e-kirja või veateatesse — selles on versioon, mootori olek ja praeguse vahekaardi tegevus, mis säästab ühe-kaks edasi-tagasi kirjavahetust."
+    "message": "Ikka ummikus? Kleebi diagnostikainfo e-kirja või veateatesse: selles on versioon, mootori olek ja praeguse vahekaardi tegevus, mis säästab ühe-kaks edasi-tagasi kirjavahetust."
   },
   "ttsPreview": {
     "message": "Eelvaade"
@@ -960,7 +960,7 @@
     "message": "Esitan…"
   },
   "ttsPreviewFail": {
-    "message": "Ei õnnestunud esitada — kontrolli võtit ja proovi Salvesta ja testi"
+    "message": "Ei õnnestunud esitada: kontrolli võtit ja proovi Salvesta ja testi"
   },
   "ttsFetchVoices": {
     "message": "Hangi selle keele täisloend oma võtmega"
@@ -980,10 +980,10 @@
     "message": "Tagasi igapäevaste häälte juurde (need järgivad keelt)"
   },
   "ttsVoicesNone": {
-    "message": "Sellel pakkujal pole selle keele jaoks lisahääli — sisseehitatud hääled töötavad endiselt."
+    "message": "Sellel pakkujal pole selle keele jaoks lisahääli: sisseehitatud hääled töötavad endiselt."
   },
   "ttsVoicesSuggested": {
-    "message": "Laaditi $N$ häält — need on soovitused ülaloleva välja all.",
+    "message": "Laaditi $N$ häält: need on soovitused ülaloleva välja all.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Brauseri enda hääled (tasuta)"
   },
   "ttsErrRefused": {
-    "message": "Teenusepakkuja keeldus sellest päringust — proovi teist häält."
+    "message": "Teenusepakkuja keeldus sellest päringust: proovi teist häält."
   },
   "ttsErrNoAudio": {
-    "message": "Heli ei jõudnud kohale — proovi uuesti või vali teine hääl."
+    "message": "Heli ei jõudnud kohale: proovi uuesti või vali teine hääl."
   },
   "popupVoiceMore": {
     "message": "Rohkem hääli…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Kokkuvõtte tegemiseks luba uuesti subtiitrid — kokkuvõte koostatakse subtiitriraja põhjal."
+    "message": "Kokkuvõtte tegemiseks luba uuesti subtiitrid: kokkuvõte koostatakse subtiitriraja põhjal."
   },
   "sumNeedKey": {
     "message": "Kokkuvõte vajab sinu enda teenust: võtmega teenusepakkujat või kohalikku mudelit selles arvutis. Tasuta mootorid ainult tõlgivad, kokku ei võta.",
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Tõlke lõpp-punkt piirab päringuid — jätkub umbes $SECONDS$ s pärast.",
+    "message": "Tõlke lõpp-punkt piirab päringuid: jätkub umbes $SECONDS$ s pärast.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1118,7 +1118,7 @@
     "message": "Sobib nii baas-URL kui ka täielik otspunkt, nt http://localhost:8880/v1 või http://localhost:8880/v1/audio/speech (kohalikud kõneserverid nagu Kokoro või openai-edge-tts). Võtme võib tühjaks jätta; tavaline http töötab ainult loopback-aadressidel."
   },
   "optTtsNeedUrl": {
-    "message": "Otspunkti aadress puudub — seda teenusepakkujat ei saa kasutada enne, kui selle lisad."
+    "message": "Otspunkti aadress puudub: seda teenusepakkujat ei saa kasutada enne, kui selle lisad."
   },
   "ttsSkipRefused": {
     "message": "teenusepakkuja lükkas need päringud tagasi"
@@ -1127,13 +1127,13 @@
     "message": "teenusepakkujaga ei saadud ühendust"
   },
   "statusTrackRetry": {
-    "message": "Subtiitririba ei saabunud — proovitakse automaatselt uuesti. Kiire? Värskenda lehte, et kohe uuesti proovida."
+    "message": "Subtiitririba ei saabunud: proovitakse automaatselt uuesti. Kiire? Värskenda lehte, et kohe uuesti proovida."
   },
   "ttsCompleteLabel": {
     "message": "Proovi iga rida lõpuni (pilt aeglustub tihedates osades)"
   },
   "ttsCompleteHint": {
-    "message": "Suurematel kiirustel kaotavad pikad read sageli oma lõpu järgmisele reale. Kui see on sees, aeglustub pilt nii palju, kui rida vajab — mitte kunagi alla veerandi valitud kiirusest — ja jõuab lünkades järele. Kui pilt on nii tugevalt aeglustatud, langeb video enda heli sinu määratud tasemest veelgi, kuni vaikuseni."
+    "message": "Suurematel kiirustel kaotavad pikad read sageli oma lõpu järgmisele reale. Kui see on sees, aeglustub pilt nii palju, kui rida vajab (mitte kunagi alla veerandi valitud kiirusest) ja jõuab lünkades järele. Kui pilt on nii tugevalt aeglustatud, langeb video enda heli sinu määratud tasemest veelgi, kuni vaikuseni."
   },
   "ttsCompleteHintText": {
     "message": "Sellel kiirusel jääb päris mitu rida pooleli. Kui see on sees, aeglustub pilt vajadust mööda, et võimalikult paljud neist loetaks lõpuni."
@@ -1162,7 +1162,7 @@
     "message": "selle keele jaoks pole häält"
   },
   "ttsNoVoiceForLang": {
-    "message": "Sellel arvutil pole häält, mis loeks keelt $NAME$. Allpool on teiste keelte hääled — vali üks ja rida loetakse selle keele aktsendiga.",
+    "message": "Sellel arvutil pole häält, mis loeks keelt $NAME$. Allpool on teiste keelte hääled: vali üks ja rida loetakse selle keele aktsendiga.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ ei saa praegu rääkida. Vali ülalrealt teine — brauseri enda hääled on selles nimekirjas.",
+    "message": "$NAME$ ei saa praegu rääkida. Vali ülalrealt teine: brauseri enda hääled on selles nimekirjas.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "Aadressis on võti. Eemalda see aadressist ja kleebi API võtme väljale — aadress sünkroonitakse sinu brauserikontoga, võtmeväli mitte."
+    "message": "Aadressis on võti. Eemalda see aadressist ja kleebi API võtme väljale: aadress sünkroonitakse sinu brauserikontoga, võtmeväli mitte."
   },
   "backendStatusNoTrack": {
     "message": "Selle video jaoks ei leitud subtiitrirada, seega pole midagi näidata.",
@@ -1322,5 +1322,146 @@
   "popupSummarize": {
     "message": "Tee videost kokkuvõte",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Toeta Subtwini"
+  },
+  "ftSupportLabel": {
+    "message": "Toeta"
+  },
+  "supportBody": {
+    "message": "Subtwin on tasuta ja jääb tasuta, ilma reklaamide ja kontota. Kui see aitab sul õppida, saad arendust toetada väikese annetusega."
+  },
+  "provGroupFree": {
+    "message": "Tasuta ja kohalik"
+  },
+  "provGroupGlobal": {
+    "message": "Ülemaailmsed teenusepakkujad"
+  },
+  "provGroupChina": {
+    "message": "Hiina turg"
+  },
+  "chipFree": {
+    "message": "Tasuta"
+  },
+  "chipFreeTier": {
+    "message": "Tasuta limiit"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (kohalik)"
+  },
+  "pinyinModeLabel": {
+    "message": "Hääldus sõnade kohal"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Ütle sõna, kui hiir on selle peal"
+  },
+  "menuHoverSpeak": {
+    "message": "Ütle sõnad"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Brauseri hääl (tasuta)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Kõnesubtiitrite hääl"
+  },
+  "hoverSpeakOff": {
+    "message": "Väljas"
+  },
+  "wordAiLabel": {
+    "message": "Kasuta sõnakaartide ja häälduse jaoks minu tehisaru mudelit"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+  },
+  "optNavWords": {
+    "message": "Sõnavara"
+  },
+  "wtKnown": {
+    "message": "Tuttud"
+  },
+  "wtStudy": {
+    "message": "Õppida"
+  },
+  "wtLangLabel": {
+    "message": "Keel"
+  },
+  "wtAllLangs": {
+    "message": "Kõik keeled"
+  },
+  "wtClear": {
+    "message": "Tühjenda loend"
+  },
+  "wtMoveStudy": {
+    "message": "Teisalda: Õppida"
+  },
+  "wtMoveKnown": {
+    "message": "Märgi tuntuks"
+  },
+  "wordCardSay": {
+    "message": "Kuula"
+  },
+  "wordCardStudy": {
+    "message": "Õppida"
+  },
+  "wordCardKnownBtn": {
+    "message": "Tuttud"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above."
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Privaatsuspoliitika"
+  },
+  "pairsLabel": {
+    "message": "Keelepaarid"
+  },
+  "pairSave": {
+    "message": "Salvesta paar"
+  },
+  "pairRemove": {
+    "message": "Eemalda paar"
+  },
+  "pairAutoLabel": {
+    "message": "Vali paar video keele järgi"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Vahetatud: $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

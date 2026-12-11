@@ -92,10 +92,10 @@
     "message": "Sava atslēga (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automātiski</b>: izmanto YouTube visa celiņa tulkojumu, kad video to atbalsta, un pārslēdzas uz gudrajiem teikumiem, kad neatbalsta.<br><b>Viss celiņš</b>: paša YouTube tulkojums; izlīdzināts subtitrs pēc subtitra. Intensīvi lietojot YouTube to var uz īsu brīdi ierobežot — paplašinājums pagaida un prasa vēlreiz.<br><b>Gudrie teikumi</b>: no sadrumstalotiem subtitriem saliek veselus teikumus un tulko caur Google bezmaksas endpointu — skaidrāks teksts nekā visa celiņa, kad celiņš ir juku jukām, bet arī tur intensīva lietošana var tikt ierobežota; paplašinājums palēnina un mēģina vēlreiz.<br><b>Sava atslēga</b>: sastādīto teikumu sūta sniedzējam, ko izvēlies."
+    "message": "<b>Automātiski</b>: izmanto YouTube visa celiņa tulkojumu, kad video to atbalsta, un pārslēdzas uz gudrajiem teikumiem, kad neatbalsta.<br><b>Viss celiņš</b>: paša YouTube tulkojums; izlīdzināts subtitrs pēc subtitra. Intensīvi lietojot YouTube to var uz īsu brīdi ierobežot: paplašinājums pagaida un prasa vēlreiz.<br><b>Gudrie teikumi</b>: no sadrumstalotiem subtitriem saliek veselus teikumus un tulko caur Google bezmaksas endpointu, skaidrāks teksts nekā visa celiņa, kad celiņš ir juku jukām, bet arī tur intensīva lietošana var tikt ierobežota; paplašinājums palēnina un mēģina vēlreiz.<br><b>Sava atslēga</b>: sastādīto teikumu sūta sniedzējam, ko izvēlies."
   },
   "backendGtxHint": {
-    "message": "Izmanto Google bezmaksas endpointu — intensīvi lietojot var uz īsu brīdi ierobežot vaicājumus; paplašinājums pats palēnina tempu un mēģina vēlreiz."
+    "message": "Izmanto Google bezmaksas endpointu: intensīvi lietojot var uz īsu brīdi ierobežot vaicājumus; paplašinājums pats palēnina tempu un mēģina vēlreiz."
   },
   "backendStatusTlang": {
     "message": "Šis video: visa celiņa tulkojums (YouTube)"
@@ -104,19 +104,19 @@
     "message": "Šis video: gudrie teikumi (Google)"
   },
   "backendStatusLimited": {
-    "message": "Tulkojuma endpoints ierobežo vaicājumus — palēninu un automātiski mēģinu vēlreiz. Jau iztulkotās rindas turpina darboties."
+    "message": "Tulkojuma endpoints ierobežo vaicājumus: palēninu un automātiski mēģinu vēlreiz. Jau iztulkotās rindas turpina darboties."
   },
   "diagCopy": {
     "message": "Kopēt diagnostiku"
   },
   "diagCopied": {
-    "message": "Nokopēts — ielīmē e-pastā vai ziņojumā"
+    "message": "Nokopēts: ielīmē e-pastā vai ziņojumā"
   },
   "diagCopyFail": {
-    "message": "Kopēšana neizdevās — tā vietā uzņem ekrānuzņēmumu"
+    "message": "Kopēšana neizdevās: tā vietā uzņem ekrānuzņēmumu"
   },
   "backendStatusSame": {
-    "message": "Šī video subtitri jau ir tulkojuma valodā — nav ko tulkot."
+    "message": "Šī video subtitri jau ir tulkojuma valodā: nav ko tulkot."
   },
   "backendStatusNoTrack": {
     "message": "Šim video subtitru celiņš nav atrasts, tāpēc nav ko rādīt.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Paturēt iestatījumus",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Atiestatīt visu",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Izslēgt divvalodu subtitrus"
@@ -273,19 +273,19 @@
     "message": "Subtitri lejupielādēti"
   },
   "exportNoTrans": {
-    "message": "Šim video nav tulkojuma — pamēģini visa celiņa Engine vai citu tulkojuma valodu."
+    "message": "Šim video nav tulkojuma: pamēģini visa celiņa Engine vai citu tulkojuma valodu."
   },
   "exportLimited": {
-    "message": "YouTube pašlaik ierobežo visa celiņa tulkojumu — pamēģini pēc minūtes. Pārslēdz „Engine“ uz „Sava atslēga“, un eksporta karte piedāvā ķeksīti, kas to apej."
+    "message": "YouTube pašlaik ierobežo visa celiņa tulkojumu: pamēģini pēc minūtes. Pārslēdz „Engine“ uz „Sava atslēga“, un eksporta karte piedāvā ķeksīti, kas to apej."
   },
   "exportNoCues": {
-    "message": "Nav subtitru lejupielādei — atskaņo dažas sekundes, lai subtitri ielādētos, tad mēģini vēlreiz."
+    "message": "Nav subtitru lejupielādei: atskaņo dažas sekundes, lai subtitri ielādētos, tad mēģini vēlreiz."
   },
   "exportNotYoutube": {
     "message": "Eksportam atver YouTube video lapu."
   },
   "exportFailed": {
-    "message": "Eksports neizdevās — atsvaidzini lapu un mēģini vēlreiz."
+    "message": "Eksports neizdevās: atsvaidzini lapu un mēģini vēlreiz."
   },
   "updateNotesLabel": {
     "message": "Pēc atjauninājumiem atvērt laidiena piezīmes"
@@ -319,7 +319,7 @@
     "message": "Vietne"
   },
   "byoSiteHint": {
-    "message": "Izvēlies vietni, kurā tev ir konts — tās ir divas atsevišķas platformas un vienas atslēgu otra nepieņem."
+    "message": "Izvēlies vietni, kurā tev ir konts: tās ir divas atsevišķas platformas un vienas atslēgu otra nepieņem."
   },
   "byoSiteGlobal": {
     "message": "Starptautiskā"
@@ -388,7 +388,7 @@
     "message": "Vajag palīdzību ar iestatīšanu?"
   },
   "byoLocalHint": {
-    "message": "API atslēga paliek šajā pārlūkā, šajā datorā, un netiek sinhronizēta ar tavu kontu. Tā iet tikai uz vienu vietu: tavam izvēlētajam sniedzējam kā autorizācijas galvene katrā pieprasījumā — un tāpat arī subtitru teksts."
+    "message": "API atslēga paliek šajā pārlūkā, šajā datorā, un netiek sinhronizēta ar tavu kontu. Tā iet tikai uz vienu vietu: tavam izvēlētajam sniedzējam kā autorizācijas galvene katrā pieprasījumā, un tāpat arī subtitru teksts."
   },
   "byoErrNoProvider": {
     "message": "Vispirms izvēlies sniedzēju."
@@ -397,53 +397,53 @@
     "message": "Vispirms ievadi API atslēgu, tad nospied Saglabāt un pārbaudīt."
   },
   "byoErrNoModel": {
-    "message": "Vispirms izvēlies modeli — ņem vienu no saraksta vai nospied „Rādīt modeļus ar manu atslēgu“."
+    "message": "Vispirms izvēlies modeli: ņem vienu no saraksta vai nospied „Rādīt modeļus ar manu atslēgu“."
   },
   "byoErrNoModelEmpty": {
     "message": "Šis sniedzējs sarakstu nepiedāvā. Vispirms ielādē pieejamos modeļus vai pats ieraksti modeļa nosaukumu."
   },
   "byoErrNotApi": {
-    "message": "Tā adrese atbildēja ar tīmekļa lapu, ne API — parasti pieteikšanās siena vai tīkls, kas pārtver vaicājumus. Pārbaudi adresi vai mēģini citu tīklu."
+    "message": "Tā adrese atbildēja ar tīmekļa lapu, ne API: parasti pieteikšanās siena vai tīkls, kas pārtver vaicājumus. Pārbaudi adresi vai mēģini citu tīklu."
   },
   "byoErrBadBaseUrl": {
-    "message": "API bāzes URL jābūt pilnai adresei, kas sākas ar https:// — http:// darbojas tikai ar localhost un 127.0.0.1."
+    "message": "API bāzes URL jābūt pilnai adresei, kas sākas ar https://; http:// darbojas tikai ar localhost un 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "Adresē ir atslēga. Izņem to no adreses un ielīmē API atslēgas laukā — adrese sinhronizējas ar pārlūka kontu, atslēgas lauks ne."
+    "message": "Adresē ir atslēga. Izņem to no adreses un ielīmē API atslēgas laukā: adrese sinhronizējas ar pārlūka kontu, atslēgas lauks ne."
   },
   "byoErrNoPerm": {
     "message": "Bez atļaujas sasniegt to API resursdatoru paplašinājums nevar savienoties. Nospied „Saglabāt un pārbaudīt“ vēlreiz un atļauj."
   },
   "byoErrAuth": {
-    "message": "Atslēga tika noraidīta (401) — pārbaudi, ka tā ir nokopēta visa un joprojām aktīva."
+    "message": "Atslēga tika noraidīta (401): pārbaudi, ka tā ir nokopēta visa un joprojām aktīva."
   },
   "byoErrForbiddenLocal": {
     "message": "Serveris šajā datorā noraidīja izsaukumu (403). Visticamāk tam nav pateikts atļaut paplašinājumu: OLLAMA_ORIGINS Ollama, CORS slēdzis LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Sniedzējs noraidīja šo izsaukumu (403). Atslēga parasti ir kārtībā, bet kontam nav atļaujas — neapmaksāts atlikums, identitātes pārbaude vēl gaida, modelis nav ieslēgts vai reģions. Pārbaudi kontu sniedzēja konsolē."
+    "message": "Sniedzējs noraidīja šo izsaukumu (403). Atslēga parasti ir kārtībā, bet kontam nav atļaujas: neapmaksāts atlikums, identitātes pārbaude vēl gaida, modelis nav ieslēgts vai reģions. Pārbaudi kontu sniedzēja konsolē."
   },
   "byoErrListAuth": {
     "message": "Šai atslēgai nav atļaujas lasīt sarakstu. Dod to sniedzēja panelī un ielādē vēlreiz.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Sniedzējs ierobežo vaicājumus — palēninu un automātiski mēģinu vēlreiz."
+    "message": "Sniedzējs ierobežo vaicājumus: palēninu un automātiski mēģinu vēlreiz."
   },
   "byoErrLimitedTest": {
     "message": "Sniedzējs ierobežo vaicājumus. Uzgaidi mirkli un nospied vēlreiz."
   },
   "byoErrQuota": {
-    "message": "Šim kontam šajā periodā beidzies kredīts vai kvota — papildini to sniedzēja konsolē, lai turpinātu."
+    "message": "Šim kontam šajā periodā beidzies kredīts vai kvota: papildini to sniedzēja konsolē, lai turpinātu."
   },
   "byoErrBadRequest": {
-    "message": "Endpoints noraidīja vaicājumu — modeļa nosaukums vai bāzes URL var būt nepareizs."
+    "message": "Endpoints noraidīja vaicājumu: modeļa nosaukums vai bāzes URL var būt nepareizs."
   },
   "byoErrBadShape": {
-    "message": "Modelis neatbildēja rindu pēc rindas, kā lūgts, un arī mazāki atkārtojumi neizdevās — mēģini citu modeli."
+    "message": "Modelis neatbildēja rindu pēc rindas, kā lūgts, un arī mazāki atkārtojumi neizdevās: mēģini citu modeli."
   },
   "byoErrReasoning": {
-    "message": "Tas modelis atgrieza tikai domu ķēdi, bez tulkojuma — izvēlies modeli bez domāšanas."
+    "message": "Tas modelis atgrieza tikai domu ķēdi, bez tulkojuma: izvēlies modeli bez domāšanas."
   },
   "byoErrNetfail": {
     "message": "Nevar sasniegt to endpointu (tīkls vai reģionāls ierobežojums)."
@@ -452,7 +452,7 @@
     "message": "Nevar sasniegt to adresi: serveris nav palaists vai tam nav pateikts atļaut paplašinājumu (OLLAMA_ORIGINS Ollama, CORS slēdzis LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Šis sniedzējs nevar tulkot izvēlētajā valodā — maini valodu vai Engine."
+    "message": "Šis sniedzējs nevar tulkot izvēlētajā valodā: maini valodu vai Engine."
   },
   "byoErrFailed": {
     "message": "Savienojums neizdevās. Pamēģini pēc mirkļa."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "„$MODEL$“ vairs nav šī sniedzēja sarakstā — izvēlies citu augstāk.",
+    "message": "„$MODEL$“ vairs nav šī sniedzēja sarakstā: izvēlies citu augstāk.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Modeļus neizdevās izlistēt — ieraksti modeļa nosaukumu pats."
+    "message": "Modeļus neizdevās izlistēt: ieraksti modeļa nosaukumu pats."
   },
   "optModelCustom": {
     "message": "Pielāgots…"
   },
   "optNoModelsYet": {
-    "message": "Modeļu saraksta vēl nav — ielādē to ar atslēgu vai vienkārši ieraksti nosaukumu."
+    "message": "Modeļu saraksta vēl nav: ielādē to ar atslēgu vai vienkārši ieraksti nosaukumu."
   },
   "optNoModelsYetNoKey": {
-    "message": "Modeļu saraksta vēl nav — ielādē to vai vienkārši ieraksti nosaukumu."
+    "message": "Modeļu saraksta vēl nav: ielādē to vai vienkārši ieraksti nosaukumu."
   },
   "optModelEndpointId": {
-    "message": "Šis sniedzējs pieprasa endpointa ID no savas konsoles — iepriekš parādītajā formātā —, nevis publisku modeļa nosaukumu."
+    "message": "Šis sniedzējs pieprasa endpointa ID no savas konsoles: iepriekš parādītajā formātā, , nevis publisku modeļa nosaukumu."
   },
   "optShowKey": {
     "message": "Rādīt"
@@ -540,7 +540,7 @@
     "message": "Četras lietas. Lai lietotu, nekas nav jāiestata."
   },
   "startS1Title": {
-    "message": "Atver video — tas arī viss"
+    "message": "Atver video: tas arī viss"
   },
   "startS1Body": {
     "message": "Jebkurš YouTube video ar subtitriem: abas rindas parādās pašas."
@@ -573,7 +573,7 @@
     "message": "Saskarnes valoda"
   },
   "uiLocaleAuto": {
-    "message": "Automātiski — pēc pārlūka"
+    "message": "Automātiski: pēc pārlūka"
   },
   "uiLocaleHint": {
     "message": "Šī paplašinājuma izvēļņu un iestatījumu valoda. Dažas etiķetes, kas zīmētas pašā video, joprojām seko pārlūka valodai. Tulkojuma valodu izvēlas lodziņā; rūts „Tulkojuma valodas“ tikai izlemj, kuras valodas lodziņš piedāvā."
@@ -606,7 +606,7 @@
     "message": "Subtitri ieslēgti vai izslēgti"
   },
   "cmdToggleTts": {
-    "message": "Skaļa lasīšana iesl./izsl."
+    "message": "Ierunāti subtitri iesl./izsl."
   },
   "cmdToggleTransLine": {
     "message": "Rādīt vai slēpt tulkojuma rindu"
@@ -621,13 +621,13 @@
     "message": "Šos taustiņus tur Chrome, ne paplašinājums. Sākumā nekas nav piesaistīts; var piesaistīt trīs lietas: subtitrus iesl./izsl., skaļu lasīšanu iesl./izsl. un tulkojuma rindas rādīšanu vai slēpšanu."
   },
   "optShortcutsFallback": {
-    "message": "Chrome to lapu no šejienes neatvēra — ielīmē chrome://extensions/shortcuts adreses joslā."
+    "message": "Chrome to lapu no šejienes neatvēra: ielīmē chrome://extensions/shortcuts adreses joslā."
   },
   "startTargetLabel": {
     "message": "Tulkojuma valoda"
   },
   "startTargetHint": {
-    "message": "Uzminēta no pārlūka valodas iestatījumiem, kad paplašinājums tika instalēts. Maini šeit, ja minējums nebija trāpīgs — lodziņā to vari mainīt jebkurā brīdī."
+    "message": "Uzminēta no pārlūka valodas iestatījumiem, kad paplašinājums tika instalēts. Maini šeit, ja minējums nebija trāpīgs: lodziņā to vari mainīt jebkurā brīdī."
   },
   "aboutBlurb": {
     "message": "Subtwin kopā rāda oriģinālo rindu un tavu tulkojumu YouTube, Netflix un Crunchyroll, ar pinjiņu, zināmo vārdu sarakstu un nolasīšanu balsī, lai tu mācītos skatoties. Atvērtais kods, bez maksas, bez reklāmām."
@@ -681,7 +681,7 @@
     "message": "Modelis nav izvēlēts"
   },
   "exportUsesYouTube": {
-    "message": "Lejupielāde izmanto paša YouTube visa celiņa tulkojumu — bez maksas un netērē tavu API atslēgu."
+    "message": "Lejupielāde izmanto paša YouTube visa celiņa tulkojumu: bez maksas un netērē tavu API atslēgu."
   },
   "exportUseByo": {
     "message": "Tulkot ar savu atslēgu (precīzāk, tērē kvotu)"
@@ -690,7 +690,7 @@
     "message": "Visu celiņu iztulkos tavs sniedzējs ar tavu atslēgu. Pirms kaut ko sūta, redzēsi novērtējumu."
   },
   "exportConfirm": {
-    "message": "Iztulkot $N$ subtitru rindas ar $NAME$ — aptuveni $REQ$ vaicājumi no tavas kvotas. Vesels celiņš atstāj pārlūku pie tā sniedzēja; atskaņošanas laikā sūta tikai tās daļas, ko tiešām skaties.",
+    "message": "Iztulkot $N$ subtitru rindas ar $NAME$: aptuveni $REQ$ vaicājumi no tavas kvotas. Vesels celiņš atstāj pārlūku pie tā sniedzēja; atskaņošanas laikā sūta tikai tās daļas, ko tiešām skaties.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Novērtēt Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Atslēgas vēl nav — šo sniedzēju nevar lietot, kamēr to nepievienosi."
+    "message": "Atslēgas vēl nav: šo sniedzēju nevar lietot, kamēr to nepievienosi."
   },
   "optNeedBase": {
-    "message": "Endpointa adreses vēl nav — šo sniedzēju nevar lietot, kamēr to neievadīsi."
+    "message": "Endpointa adreses vēl nav: šo sniedzēju nevar lietot, kamēr to neievadīsi."
   },
   "optBaseHint": {
-    "message": "Der gan bāzes URL, gan pilns endpoints, piem. https://example.com/v1 vai https://example.com/v1/chat/completions. Modeļu serveris šajā datorā izmanto savu portu — http://localhost:11434/v1 priekš Ollama, http://localhost:1234/v1 priekš LM Studio. Atslēga var palikt tukša; http darbojas tikai loopback adresēm."
+    "message": "Der gan bāzes URL, gan pilns endpoints, piem. https://example.com/v1 vai https://example.com/v1/chat/completions. Modeļu serveris šajā datorā izmanto savu portu: http://localhost:11434/v1 priekš Ollama, http://localhost:1234/v1 priekš LM Studio. Atslēga var palikt tukša; http darbojas tikai loopback adresēm."
   },
   "startS1Alt": {
     "message": "Atskaņotāja shēma: oriģināla rinda un tulkojuma rinda pie kadra apakšas"
@@ -789,19 +789,19 @@
     "message": "Atskaņotājā ir maza izvēlne"
   },
   "startS4Body": {
-    "message": "Mazā bultiņa pie subtitru pogas atver izvēlni: subtitri, skaļa lasīšana, teksta atlase, video kopsavilkums un iestatījumi — neizejot no atskaņotāja."
+    "message": "Mazā bultiņa pie subtitru pogas atver izvēlni: subtitri, skaļa lasīšana, teksta atlase, video kopsavilkums un iestatījumi, neizejot no atskaņotāja."
   },
   "startS4Alt": {
     "message": "Atskaņotāja ilustrācija: maza bultiņa pie subtitru pogas, apakšā pa labi, atver mazu izvēlni"
   },
   "menuHintBubble": {
-    "message": "Skaļa lasīšana, video kopsavilkums, teksta atlase — viss aiz šīs mazās bultiņas"
+    "message": "Skaļa lasīšana, video kopsavilkums, teksta atlase: viss aiz šīs mazās bultiņas"
   },
   "troubleTitle": {
     "message": "Kaut kas nav kārtībā"
   },
   "troubleStep1": {
-    "message": "Vispirms pārbaudi slēdzi lodziņā — kad tas ir izslēgts, viss subtitru slānis paliek paslēpts."
+    "message": "Vispirms pārbaudi slēdzi lodziņā: kad tas ir izslēgts, viss subtitru slānis paliek paslēpts."
   },
   "troubleStep2": {
     "message": "Vai šim video vispār ir subtitri? Pamēģini CC pogu atskaņotājā: bez oriģināla nav ko tulkot."
@@ -810,7 +810,7 @@
     "message": "Pamēģini populāru video. Ja viss cits strādā un tikai šis nestrādā, parasti vainīgs ir šī video subtitru celiņš."
   },
   "troubleDiagHint": {
-    "message": "Joprojām iestrēdzis? Ielīmē diagnostiku e-pastā vai ziņojumā — tajā ir versija, Engine stāvoklis un ko dara pašreizējā cilne, tāpēc ietaupi vienu otru vēstuļu apli."
+    "message": "Joprojām iestrēdzis? Ielīmē diagnostiku e-pastā vai ziņojumā: tajā ir versija, Engine stāvoklis un ko dara pašreizējā cilne, tāpēc ietaupi vienu otru vēstuļu apli."
   },
   "langManage": {
     "message": "Pārvaldīt valodas…"
@@ -819,7 +819,7 @@
     "message": "Tulkojuma valodas"
   },
   "optNavReadaloud": {
-    "message": "Lasīt skaļi"
+    "message": "Ierunāti subtitri"
   },
   "ttsIntro": {
     "message": "Izlasi iztulkoto rindu skaļi. Paša pārlūka balsīm atslēga vispār nav vajadzīga; mākoņa sniedzējus iestati un pārbaudi šeit."
@@ -834,7 +834,7 @@
     "message": "Atskaņo…"
   },
   "ttsPreviewFail": {
-    "message": "Neizdevās atskaņot — pārbaudi atslēgu un mēģini Saglabāt un pārbaudīt"
+    "message": "Neizdevās atskaņot: pārbaudi atslēgu un mēģini Saglabāt un pārbaudīt"
   },
   "ttsFetchVoices": {
     "message": "Ielādēt šīs valodas pilno sarakstu ar savu atslēgu"
@@ -854,10 +854,10 @@
     "message": "Atpakaļ pie ikdienas balsīm (seko valodai)"
   },
   "ttsVoicesNone": {
-    "message": "Šim sniedzējam nav papildu balsu šai valodai — iebūvētās joprojām darbojas."
+    "message": "Šim sniedzējam nav papildu balsu šai valodai: iebūvētās joprojām darbojas."
   },
   "ttsVoicesSuggested": {
-    "message": "Ielādētas $N$ balsis — tās ir ieteikumi zem lauka augšā.",
+    "message": "Ielādētas $N$ balsis: tās ir ieteikumi zem lauka augšā.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Lielākā daļa paša pārlūka balsu ir instalētas šajā datorā un saka rindu šeit. Dažas nav: Chrome piedāvā arī tiešsaistes balsis — tās, kuru nosaukumi sākas ar „Google“ — un tām pārlūks sūta rindu ražotājam. Pie mākoņa sniedzēja teksts runāšanai iet tikai tam sniedzējam, ko izvēlies, un atslēga paliek šajā datorā."
+    "message": "Lielākā daļa paša pārlūka balsu ir instalētas šajā datorā un saka rindu šeit. Dažas nav: Chrome piedāvā arī tiešsaistes balsis (tās, kuru nosaukumi sākas ar „Google“) un tām pārlūks sūta rindu ražotājam. Pie mākoņa sniedzēja teksts runāšanai iet tikai tam sniedzējam, ko izvēlies, un atslēga paliek šajā datorā."
   },
   "ttsEnableLabel": {
     "message": "Lasīt tulkojumu skaļi video"
   },
   "ttsEnableHint": {
-    "message": "Kad ieslēgts, katra subtitra tulkojums tiek izrunāts, tiklīdz parādās; rinda, kuras tulkojums nav gatavs laikā, tiek izlaista, nevis panākta vēlāk. Kamēr rinda runā, oriģinālā skaņa krīt līdz zemāk iestatītajam līmenim. Pārāk gara rinda nedaudz palēnina attēlu un aizņemas atstarpi aiz sevis — gan mākoņa balsīm, gan paša pārlūka; slēdzis zemāk tur palēninājumu, lai vairāk rindu beigtos."
+    "message": "Kad ieslēgts, katra subtitra tulkojums tiek izrunāts, tiklīdz parādās; rinda, kuras tulkojums nav gatavs laikā, tiek izlaista, nevis panākta vēlāk. Kamēr rinda runā, oriģinālā skaņa krīt līdz zemāk iestatītajam līmenim. Pārāk gara rinda nedaudz palēnina attēlu un aizņemas atstarpi aiz sevis: gan mākoņa balsīm, gan paša pārlūka; slēdzis zemāk tur palēninājumu, lai vairāk rindu beigtos."
   },
   "langsIntro": {
     "message": "Kuras tulkojuma valodas piedāvā lodziņš."
@@ -946,7 +946,7 @@
     "message": "Ķīniešu noapaļots"
   },
   "ttsVolLabel": {
-    "message": "Skaļās lasīšanas skaļums"
+    "message": "Ierunāto subtitru skaļums"
   },
   "ttsGroupPlayback": {
     "message": "Atskaņošana"
@@ -961,10 +961,10 @@
     "message": "Runā"
   },
   "ttsStatusOn": {
-    "message": "Skaļa lasīšana iesl."
+    "message": "Ierunāti subtitri iesl."
   },
   "ttsOpenSettings": {
-    "message": "Skaļās lasīšanas iestatījumi"
+    "message": "Ierunāto subtitru iestatījumi"
   },
   "ttsStatusCounts": {
     "message": "$N$ rindas šis video · $M$ izlaistas",
@@ -1007,7 +1007,7 @@
     "message": "Šim datoram nav balsu, ar ko runāt."
   },
   "ttsNoVoiceForLang": {
-    "message": "Šim datoram nav balss, kas lasa $NAME$. Saraksts zemāk ir citu valodu balsis — izvēlies vienu un rinda tiks lasīta ar tās valodas akcentu.",
+    "message": "Šim datoram nav balss, kas lasa $NAME$. Saraksts zemāk ir citu valodu balsis: izvēlies vienu un rinda tiks lasīta ar tās valodas akcentu.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Meklēju šī datora balsis…"
   },
   "ttsErrRefused": {
-    "message": "Sniedzējs noraidīja šo vaicājumu — mēģini citu balsi."
+    "message": "Sniedzējs noraidīja šo vaicājumu: mēģini citu balsi."
   },
   "ttsErrNoAudio": {
-    "message": "Skaņa neatnāca — mēģini vēlreiz vai izvēlies citu balsi."
+    "message": "Skaņa neatnāca: mēģini vēlreiz vai izvēlies citu balsi."
   },
   "startPicChop1": {
     "message": "ir divi lieli",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "iemesli viens ir",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Ir divi lieli iemesli,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "pirmais ir…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "Vairāk balsu…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Ieslēdz subtitrus, lai veidotu kopsavilkumu — kopsavilkums tiek būvēts no subtitru celiņa."
+    "message": "Ieslēdz subtitrus, lai veidotu kopsavilkumu: kopsavilkums tiek būvēts no subtitru celiņa."
   },
   "sumNeedKey": {
     "message": "Kopsavilkumiem vajag tavu pakalpojumu: jebkuru sniedzēju ar atslēgu tulkošanas sadaļā vai vietējo modeli šajā datorā. Bezmaksas Engine tikai tulko. Tie neveido kopsavilkumus.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "Tulkojuma endpoints ierobežo vaicājumus — turpinās pēc aptuveni $SECONDS$ s.",
+    "message": "Tulkojuma endpoints ierobežo vaicājumus: turpinās pēc aptuveni $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "Der gan bāzes URL, gan pilns endpoints, piem. http://localhost:8880/v1 vai http://localhost:8880/v1/audio/speech (vietējie runas serveri kā Kokoro vai openai-edge-tts). Atslēga var palikt tukša; parastais http darbojas tikai loopback adresēm."
   },
   "optTtsNeedUrl": {
-    "message": "Endpointa adreses vēl nav — šo sniedzēju nevar lietot, kamēr to nepievienosi."
+    "message": "Endpointa adreses vēl nav: šo sniedzēju nevar lietot, kamēr to nepievienosi."
   },
   "ttsSkipRefused": {
     "message": "sniedzējs noraidīja tos vaicājumus"
@@ -1167,7 +1167,7 @@
     "message": "nav balss šai valodai"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ pašlaik nevar runāt. Izvēlies citu rindā augšā — paša pārlūka balsis ir tajā sarakstā.",
+    "message": "$NAME$ pašlaik nevar runāt. Izvēlies citu rindā augšā: paša pārlūka balsis ir tajā sarakstā.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,13 +1175,13 @@
     }
   },
   "statusTrackRetry": {
-    "message": "Subtitru celiņš nav atnācis — automātiski mēģinu vēlreiz. Steidzies? Atsvaidzini lapu, lai mēģinātu tagad."
+    "message": "Subtitru celiņš nav atnācis: automātiski mēģinu vēlreiz. Steidzies? Atsvaidzini lapu, lai mēģinātu tagad."
   },
   "ttsCompleteLabel": {
     "message": "Mēģināt pabeigt katru rindu (attēls palēninās blīvās vietās)"
   },
   "ttsCompleteHint": {
-    "message": "Lielākā ātrumā garas rindas bieži zaudē asti nākamajai. Kad tas ir ieslēgts, attēls palēninās tik, cik rindai vajag — nekad zem ceturtdaļas no izvēlētā ātruma — un atstarpēs atgūst. Kamēr attēls ir tik palēnināts, paša video skaņa krīt zemāk par līmeni, ko iestati, līdz klusumam."
+    "message": "Lielākā ātrumā garas rindas bieži zaudē asti nākamajai. Kad tas ir ieslēgts, attēls palēninās tik, cik rindai vajag (nekad zem ceturtdaļas no izvēlētā ātruma) un atstarpēs atgūst. Kamēr attēls ir tik palēnināts, paša video skaņa krīt zemāk par līmeni, ko iestati, līdz klusumam."
   },
   "ttsCompleteHintText": {
     "message": "Šajā ātrumā diezgan daudz rindu tiek nocirstas. Ieslēdz to un attēls palēninās tur, kur vajag, lai vairāk no tām beigtos."
@@ -1324,6 +1324,147 @@
     "placeholders": {
       "n": {
         "content": "$1"
+      }
+    }
+  },
+  "supportTitle": {
+    "message": "Atbalsti Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Atbalstīt"
+  },
+  "supportBody": {
+    "message": "Subtwin ir bez maksas un tāds paliks, bez reklāmām un bez konta. Ja tas palīdz mācīties, vari atbalstīt izstrādi ar nelielu ziedojumu."
+  },
+  "provGroupFree": {
+    "message": "Bezmaksas un lokāli"
+  },
+  "provGroupGlobal": {
+    "message": "Globālie pakalpojumu sniedzēji"
+  },
+  "provGroupChina": {
+    "message": "Ķīnas tirgus"
+  },
+  "chipFree": {
+    "message": "Bezmaksas"
+  },
+  "chipFreeTier": {
+    "message": "Bezmaksas limits"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (vietējais)"
+  },
+  "pinyinModeLabel": {
+    "message": "Izruna virs vārdiem"
+  },
+  "pinyinKnownHint": {
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
+  },
+  "hoverSpeakLabel": {
+    "message": "Izrunāt vārdu, uzvirzot peli"
+  },
+  "menuHoverSpeak": {
+    "message": "Izrunāt vārdus"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Pārlūka balss (bez maksas)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Ierunāto subtitru balss"
+  },
+  "hoverSpeakOff": {
+    "message": "Izslēgts"
+  },
+  "wordAiLabel": {
+    "message": "Izmantot manu MI modeli vārdu kartītēm un izrunai"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+  },
+  "optNavWords": {
+    "message": "Vārdu krājums"
+  },
+  "wtKnown": {
+    "message": "Zināmie"
+  },
+  "wtStudy": {
+    "message": "Jāmācās"
+  },
+  "wtLangLabel": {
+    "message": "Valoda"
+  },
+  "wtAllLangs": {
+    "message": "Visas valodas"
+  },
+  "wtClear": {
+    "message": "Notīrīt sarakstu"
+  },
+  "wtMoveStudy": {
+    "message": "Pārvietot uz Jāmācās"
+  },
+  "wtMoveKnown": {
+    "message": "Atzīmēt kā zināmu"
+  },
+  "wordCardSay": {
+    "message": "Noklausīties"
+  },
+  "wordCardStudy": {
+    "message": "Jāmācās"
+  },
+  "wordCardKnownBtn": {
+    "message": "Zināms"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them."
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above."
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Privātuma politika"
+  },
+  "pairsLabel": {
+    "message": "Valodu pāri"
+  },
+  "pairSave": {
+    "message": "Saglabāt pāri"
+  },
+  "pairRemove": {
+    "message": "Noņemt pāri"
+  },
+  "pairAutoLabel": {
+    "message": "Izvēlēties pāri pēc video valodas"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair."
+  },
+  "pairSwitched": {
+    "message": "Pārslēgts uz $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
       }
     }
   }

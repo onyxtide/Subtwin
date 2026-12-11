@@ -14,7 +14,7 @@ body:
     id: video
     attributes:
       label: "出问题的视频链接 / Video link"
-      description: "很多问题跟具体视频有关,贴上链接排查快十倍 / Many issues are video-specific — a link speeds things up a lot."
+      description: "很多问题跟具体视频有关,贴上链接排查快十倍 / Many issues are video-specific, a link speeds things up a lot."
       placeholder: "https://www.youtube.com/watch?v=..."
   - type: dropdown
     id: engine

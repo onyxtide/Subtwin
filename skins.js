@@ -1,9 +1,9 @@
-// skins.js — which look the extension's own two pages wear.
+// skins.js, which look the extension's own two pages wear.
 //
 // Loaded FIRST in the <head> of popup.html and options.html, before the
 // stylesheets have anything to paint. It does three things, in this order:
 //
-//   1. Reads the last-known choice from localStorage — synchronously, which is
+//   1. Reads the last-known choice from localStorage: synchronously, which is
 //      the whole reason this file exists. chrome.storage is async, and a popup
 //      that paints in one skin and switches to another 80ms later flashes on
 //      every single open. localStorage is the cache; it is never the truth.
@@ -15,7 +15,7 @@
 //
 // Adding a skin later is two lines: an entry in SKINS below, and a block in
 // skins.css under `html[data-skin="<id>"]`. Nothing else in the codebase knows
-// a skin exists — the pages carry one attribute and the CSS does the rest.
+// a skin exists: the pages carry one attribute and the CSS does the rest.
 //
 // Why an attribute on <html> and not a second stylesheet: a <link> added at
 // runtime loads asynchronously, which is the flash again. Every skin ships in
@@ -29,12 +29,12 @@
   const DEFAULT = "default";
 
   // `name` is a proper name and stays untranslated the way provider names do;
-  // `nameKey` is for skins whose name is a word rather than a name — the
+  // `nameKey` is for skins whose name is a word rather than a name: the
   // shipped default is one ("默认" / "Default"), so it carries a key.
   // swatch = 底 / 强调 / **第三个真正用得上的颜色**。它是给「挑哪一套」用的
   // 辨认，不是预览：真正的预览是设置页当场换漆，你看见的就是真界面。
-  // 第三块取那一套自己的第二个信号色(霓虹的品红)；只有一个强调色的皮肤——
-  // 出厂这一套就是——取它的文字色，因为再取一个近黑的边框色，三块里就有两块
+  // 第三块取那一套自己的第二个信号色(霓虹的品红)；只有一个强调色的皮肤:
+  // 出厂这一套就是，取它的文字色，因为再取一个近黑的边框色，三块里就有两块
   // 看不出区别，色块也就不再帮人辨认了。
   // 三块色必须是那一套**真的在用**的 token：options-interact 会在皮肤生效之后
   // 量真实像素来对第一块和第二块，第三块必须出现在它声明过的 token 里。

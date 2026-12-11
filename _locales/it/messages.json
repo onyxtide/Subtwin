@@ -89,10 +89,10 @@
     "message": "Chiave personale (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Automatico</b>: usa la traduzione della traccia intera di YouTube quando il video la supporta e passa alle frasi intelligenti in caso contrario.<br><b>Traccia intera</b>: traduzione di YouTube, allineata cue per cue. Un uso intensivo può far scattare un limite temporaneo da YouTube — l'estensione attende e riprova.<br><b>Frasi intelligenti</b>: ricompone i sottotitoli frammentati in frasi complete, poi le traduce con l'endpoint gratuito di Google — formulazione migliore della traccia intera sulle tracce disordinate, ma anche qui un uso intensivo può essere limitato; l'estensione rallenta e riprova.<br><b>Chiave personale</b>: invia la frase ricomposta al provider che hai configurato."
+    "message": "<b>Automatico</b>: usa la traduzione della traccia intera di YouTube quando il video la supporta e passa alle frasi intelligenti in caso contrario.<br><b>Traccia intera</b>: traduzione di YouTube, allineata cue per cue. Un uso intensivo può far scattare un limite temporaneo da YouTube: l'estensione attende e riprova.<br><b>Frasi intelligenti</b>: ricompone i sottotitoli frammentati in frasi complete, poi le traduce con l'endpoint gratuito di Google, formulazione migliore della traccia intera sulle tracce disordinate, ma anche qui un uso intensivo può essere limitato; l'estensione rallenta e riprova.<br><b>Chiave personale</b>: invia la frase ricomposta al provider che hai configurato."
   },
   "backendGtxHint": {
-    "message": "Usa l'endpoint gratuito di Google — un uso intensivo può essere limitato temporaneamente; l'estensione si regola da sola e riprova automaticamente."
+    "message": "Usa l'endpoint gratuito di Google: un uso intensivo può essere limitato temporaneamente; l'estensione si regola da sola e riprova automaticamente."
   },
   "backendStatusTlang": {
     "message": "Questo video: traduzione traccia intera (YouTube)"
@@ -101,10 +101,10 @@
     "message": "Questo video: frasi intelligenti (Google)"
   },
   "backendStatusLimited": {
-    "message": "Limite raggiunto dall'endpoint di traduzione — rallentamento e nuovi tentativi automatici. Le righe già tradotte restano visibili."
+    "message": "Limite raggiunto dall'endpoint di traduzione: rallentamento e nuovi tentativi automatici. Le righe già tradotte restano visibili."
   },
   "backendStatusSame": {
-    "message": "I sottotitoli di questo video sono già nella lingua di traduzione — niente da tradurre."
+    "message": "I sottotitoli di questo video sono già nella lingua di traduzione: niente da tradurre."
   },
   "secLayout": {
     "message": "Disposizione"
@@ -205,11 +205,11 @@
   },
   "resetConfirmBack": {
     "message": "Mantieni le impostazioni",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Reimposta tutto",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Disattiva i sottotitoli bilingue"
@@ -248,19 +248,19 @@
     "message": "Sottotitoli scaricati"
   },
   "exportNoTrans": {
-    "message": "Nessuna traduzione disponibile per questo video — prova il motore Traccia intera o un'altra lingua di traduzione."
+    "message": "Nessuna traduzione disponibile per questo video: prova il motore Traccia intera o un'altra lingua di traduzione."
   },
   "exportLimited": {
-    "message": "YouTube sta limitando in questo momento la traduzione dell'intera traccia — riprova tra un minuto. Se imposti Motore su Chiave personale, la scheda di esportazione offre una spunta per aggirarlo."
+    "message": "YouTube sta limitando in questo momento la traduzione dell'intera traccia: riprova tra un minuto. Se imposti Motore su Chiave personale, la scheda di esportazione offre una spunta per aggirarlo."
   },
   "exportNoCues": {
-    "message": "Nessun sottotitolo da scaricare — riproduci qualche secondo per caricare i sottotitoli, poi riprova."
+    "message": "Nessun sottotitolo da scaricare: riproduci qualche secondo per caricare i sottotitoli, poi riprova."
   },
   "exportNotYoutube": {
     "message": "Apri una pagina video YouTube per esportare."
   },
   "exportFailed": {
-    "message": "Esportazione non riuscita — aggiorna la pagina e riprova."
+    "message": "Esportazione non riuscita: aggiorna la pagina e riprova."
   },
   "updateNotesLabel": {
     "message": "Apri le note di rilascio dopo gli aggiornamenti"
@@ -294,7 +294,7 @@
     "message": "Sito"
   },
   "byoSiteHint": {
-    "message": "Scegli il sito su cui ti sei registrato — sono due piattaforme distinte e una chiave dell'una non è accettata dall'altra."
+    "message": "Scegli il sito su cui ti sei registrato: sono due piattaforme distinte e una chiave dell'una non è accettata dall'altra."
   },
   "byoSiteGlobal": {
     "message": "Internazionale"
@@ -355,7 +355,7 @@
     "message": "Serve aiuto per configurarlo?"
   },
   "byoLocalHint": {
-    "message": "La chiave API resta in questo browser, su questo computer, e non viene sincronizzata con il tuo account. Va in un solo posto: al fornitore che hai scelto, come intestazione di autorizzazione in ogni richiesta — così come il testo dei sottotitoli."
+    "message": "La chiave API resta in questo browser, su questo computer, e non viene sincronizzata con il tuo account. Va in un solo posto: al fornitore che hai scelto, come intestazione di autorizzazione in ogni richiesta, così come il testo dei sottotitoli."
   },
   "byoErrNoProvider": {
     "message": "Scegli prima un provider."
@@ -364,50 +364,50 @@
     "message": "Inserisci prima una chiave API, poi premi «Salva e prova»."
   },
   "byoErrNoModel": {
-    "message": "Scegli prima un modello — selezionane uno dall'elenco oppure premi “Elenca i modelli con la mia chiave”."
+    "message": "Scegli prima un modello: selezionane uno dall'elenco oppure premi “Elenca i modelli con la mia chiave”."
   },
   "byoErrNoModelEmpty": {
     "message": "Questo provider non fornisce un elenco. Recupera prima i modelli disponibili, oppure inserisci tu il nome del modello."
   },
   "byoErrNotApi": {
-    "message": "Quell'indirizzo ha risposto con una pagina web, non con l'API — di solito una schermata di accesso o una rete che intercetta le richieste. Controlla l'indirizzo o prova un'altra rete."
+    "message": "Quell'indirizzo ha risposto con una pagina web, non con l'API: di solito una schermata di accesso o una rete che intercetta le richieste. Controlla l'indirizzo o prova un'altra rete."
   },
   "byoErrBadBaseUrl": {
-    "message": "L'URL di base dell'API deve essere un indirizzo completo che inizi con https:// — http:// vale solo per localhost e 127.0.0.1."
+    "message": "L'URL di base dell'API deve essere un indirizzo completo che inizi con https://; http:// vale solo per localhost e 127.0.0.1."
   },
   "byoErrNoPerm": {
     "message": "Senza il permesso di raggiungere quell'host API l'estensione non può connettersi. Premi di nuovo «Salva e prova» e concedi l'accesso."
   },
   "byoErrAuth": {
-    "message": "La chiave è stata rifiutata (401) — verifica che sia stata copiata per intero e che sia ancora attiva."
+    "message": "La chiave è stata rifiutata (401): verifica che sia stata copiata per intero e che sia ancora attiva."
   },
   "byoErrForbiddenLocal": {
     "message": "Il server su questa macchina ha rifiutato la chiamata (403). Molto probabilmente non è stato configurato per consentire l'estensione: OLLAMA_ORIGINS per Ollama, l'opzione CORS in LM Studio."
   },
   "byoErrForbidden": {
-    "message": "Il provider ha rifiutato questa chiamata (403). Di solito la chiave è valida e l'account non è autorizzato a farla — saldo non pagato, verifica dell'identità ancora in sospeso, modello non attivato o regione. Controlla l'account nella console del provider."
+    "message": "Il provider ha rifiutato questa chiamata (403). Di solito la chiave è valida e l'account non è autorizzato a farla: saldo non pagato, verifica dell'identità ancora in sospeso, modello non attivato o regione. Controlla l'account nella console del provider."
   },
   "byoErrListAuth": {
     "message": "Questa chiave non può leggere l'elenco. Concedile quel permesso nel pannello del provider e riprova.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "Il provider sta limitando le richieste — attendo e riprovo automaticamente."
+    "message": "Il provider sta limitando le richieste: attendo e riprovo automaticamente."
   },
   "byoErrLimitedTest": {
     "message": "Il provider sta limitando le richieste. Attendi un momento e premilo di nuovo."
   },
   "byoErrQuota": {
-    "message": "Questo account ha esaurito il credito o la quota per il periodo in corso — ricaricalo nella console del provider per continuare."
+    "message": "Questo account ha esaurito il credito o la quota per il periodo in corso: ricaricalo nella console del provider per continuare."
   },
   "byoErrBadRequest": {
-    "message": "L'endpoint ha rifiutato la richiesta — il nome del modello o l'URL di base potrebbero essere errati."
+    "message": "L'endpoint ha rifiutato la richiesta: il nome del modello o l'URL di base potrebbero essere errati."
   },
   "byoErrBadShape": {
-    "message": "Il modello non ha risposto riga per riga come richiesto e anche i tentativi più piccoli sono falliti — prova un altro modello."
+    "message": "Il modello non ha risposto riga per riga come richiesto e anche i tentativi più piccoli sono falliti: prova un altro modello."
   },
   "byoErrReasoning": {
-    "message": "Quel modello ha restituito solo il ragionamento e nessuna traduzione — scegli un modello che non ragiona."
+    "message": "Quel modello ha restituito solo il ragionamento e nessuna traduzione: scegli un modello che non ragiona."
   },
   "byoErrNetfail": {
     "message": "Impossibile raggiungere quell'endpoint (rete o restrizione regionale)."
@@ -416,7 +416,7 @@
     "message": "Impossibile raggiungere questo indirizzo: o il server non è in esecuzione, o non consente ancora l'accesso all'estensione (OLLAMA_ORIGINS per Ollama, l'opzione CORS in LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "Questo provider non può tradurre nella lingua scelta — cambia lingua o motore."
+    "message": "Questo provider non può tradurre nella lingua scelta: cambia lingua o motore."
   },
   "byoErrFailed": {
     "message": "Connessione non riuscita. Riprova tra un attimo."
@@ -448,7 +448,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” non è più nell'elenco di questo provider — scegline un altro sopra.",
+    "message": "“$MODEL$” non è più nell'elenco di questo provider: scegline un altro sopra.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -456,19 +456,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Impossibile elencare i modelli — inserisci invece il nome del modello."
+    "message": "Impossibile elencare i modelli: inserisci invece il nome del modello."
   },
   "optModelCustom": {
     "message": "Personalizzato…"
   },
   "optNoModelsYet": {
-    "message": "Nessun elenco di modelli — scaricalo con la tua chiave o inserisci il nome."
+    "message": "Nessun elenco di modelli: scaricalo con la tua chiave o inserisci il nome."
   },
   "optNoModelsYetNoKey": {
-    "message": "Nessun elenco di modelli — scaricalo o inserisci il nome."
+    "message": "Nessun elenco di modelli: scaricalo o inserisci il nome."
   },
   "optModelEndpointId": {
-    "message": "Questo fornitore richiede l'ID dell'endpoint dalla propria console — nel formato mostrato sopra — e non un nome di modello pubblico."
+    "message": "Questo fornitore richiede l'ID dell'endpoint dalla propria console (nel formato mostrato sopra) e non un nome di modello pubblico."
   },
   "optShowKey": {
     "message": "Mostra"
@@ -504,7 +504,7 @@
     "message": "Quattro cose. Non serve configurare nulla per usarlo."
   },
   "startS1Title": {
-    "message": "Apri un video — e basta"
+    "message": "Apri un video: e basta"
   },
   "startS1Body": {
     "message": "Qualsiasi video YouTube con i sottotitoli: le due righe appaiono da sole."
@@ -581,7 +581,7 @@
     "message": "Nessun modello scelto"
   },
   "exportUsesYouTube": {
-    "message": "Il download usa la traduzione dell'intera traccia di YouTube — è gratuita e non consuma la tua chiave API."
+    "message": "Il download usa la traduzione dell'intera traccia di YouTube: è gratuita e non consuma la tua chiave API."
   },
   "exportUseByo": {
     "message": "Traduci con la mia chiave (più fedele, consuma quota)"
@@ -590,7 +590,7 @@
     "message": "L'intera traccia verrà tradotta dal tuo provider con la tua chiave. Vedrai una stima prima di inviare qualsiasi cosa."
   },
   "exportConfirm": {
-    "message": "Traduci $N$ righe di sottotitoli con $NAME$ — circa $REQ$ richieste sulla tua quota. L'intera traccia esce dal browser verso quel provider; in riproduzione vengono inviate solo le parti che guardi davvero.",
+    "message": "Traduci $N$ righe di sottotitoli con $NAME$: circa $REQ$ richieste sulla tua quota. L'intera traccia esce dal browser verso quel provider; in riproduzione vengono inviate solo le parti che guardi davvero.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -659,13 +659,13 @@
     "message": "Valutalo sul Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "Nessuna chiave — questo provider non si può usare finché non ne aggiungi una."
+    "message": "Nessuna chiave: questo provider non si può usare finché non ne aggiungi una."
   },
   "optNeedBase": {
-    "message": "Nessun indirizzo endpoint — questo provider non si può usare finché non ne inserisci uno."
+    "message": "Nessun indirizzo endpoint: questo provider non si può usare finché non ne inserisci uno."
   },
   "optBaseHint": {
-    "message": "Vanno bene sia una base URL sia un endpoint completo, ad es. https://example.com/v1 o https://example.com/v1/chat/completions. Un server di modelli su questo computer usa la propria porta — http://localhost:11434/v1 per Ollama, http://localhost:1234/v1 per LM Studio. La chiave può restare vuota; http vale solo per gli indirizzi di loopback."
+    "message": "Vanno bene sia una base URL sia un endpoint completo, ad es. https://example.com/v1 o https://example.com/v1/chat/completions. Un server di modelli su questo computer usa la propria porta: http://localhost:11434/v1 per Ollama, http://localhost:1234/v1 per LM Studio. La chiave può restare vuota; http vale solo per gli indirizzi di loopback."
   },
   "startS1Alt": {
     "message": "Schema del player: una riga originale e una tradotta in basso nell'immagine"
@@ -689,13 +689,13 @@
     "message": "Nel player c'è un piccolo menu"
   },
   "startS4Body": {
-    "message": "La piccola freccia accanto al pulsante dei sottotitoli apre un menu: sottotitoli, lettura ad alta voce, selezione testo, riassunto video e impostazioni — senza uscire dal player."
+    "message": "La piccola freccia accanto al pulsante dei sottotitoli apre un menu: sottotitoli, lettura ad alta voce, selezione testo, riassunto video e impostazioni, senza uscire dal player."
   },
   "startS4Alt": {
     "message": "Illustrazione del player: una freccetta accanto al pulsante dei sottotitoli, in basso a destra, apre un piccolo menu"
   },
   "menuHintBubble": {
-    "message": "Leggi ad alta voce, riassunto del video, selezione testo: tutto dietro questa freccetta"
+    "message": "Sottotitoli parlati, riassunto del video, selezione testo: tutto dietro questa freccetta"
   },
   "langManage": {
     "message": "Gestisci le lingue…"
@@ -762,7 +762,7 @@
     "message": "Lingua dell'interfaccia"
   },
   "uiLocaleAuto": {
-    "message": "Auto — segui il browser"
+    "message": "Auto: segui il browser"
   },
   "uiLocaleHint": {
     "message": "La lingua dei menu e delle impostazioni dell'estensione. Alcune etichette disegnate sul video seguono ancora la lingua del browser. La lingua di traduzione dei sottotitoli si sceglie nel popup; il pannello «Lingue di traduzione» decide solo quali lingue il popup elenca."
@@ -795,7 +795,7 @@
     "message": "Attivare o disattivare i sottotitoli"
   },
   "cmdToggleTts": {
-    "message": "Attivare o disattivare la lettura ad alta voce"
+    "message": "Attivare o disattivare i sottotitoli parlati"
   },
   "cmdToggleTransLine": {
     "message": "Mostra o nascondi la riga di traduzione"
@@ -816,19 +816,19 @@
     "message": "Lingua di traduzione"
   },
   "startTargetHint": {
-    "message": "Dedotta dalle preferenze linguistiche del browser all'installazione dell'estensione. Cambiala qui se l'ipotesi è sbagliata — il popup può modificarla in qualsiasi momento."
+    "message": "Dedotta dalle preferenze linguistiche del browser all'installazione dell'estensione. Cambiala qui se l'ipotesi è sbagliata: il popup può modificarla in qualsiasi momento."
   },
   "diagCopy": {
     "message": "Copia info diagnostiche"
   },
   "diagCopied": {
-    "message": "Copiato — incollalo in un'email o in una segnalazione"
+    "message": "Copiato: incollalo in un'email o in una segnalazione"
   },
   "diagCopyFail": {
-    "message": "Copia non riuscita — fai uno screenshot"
+    "message": "Copia non riuscita: fai uno screenshot"
   },
   "optNavReadaloud": {
-    "message": "Leggi ad alta voce"
+    "message": "Sottotitoli parlati"
   },
   "ttsIntro": {
     "message": "Leggi ad alta voce la riga tradotta. Le voci del browser non richiedono alcuna chiave; i provider cloud si configurano e si testano qui."
@@ -848,13 +848,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "La maggior parte delle voci del browser è installata su questo computer e pronuncia la riga qui. Alcune no: Chrome offre anche voci online — quelle i cui nomi iniziano con \"Google\" — e per queste il browser invia la riga al produttore. Con un provider cloud, il testo da pronunciare va solo al provider che hai scelto e la chiave resta su questa macchina."
+    "message": "La maggior parte delle voci del browser è installata su questo computer e pronuncia la riga qui. Alcune no: Chrome offre anche voci online (quelle i cui nomi iniziano con \"Google\") e per queste il browser invia la riga al produttore. Con un provider cloud, il testo da pronunciare va solo al provider che hai scelto e la chiave resta su questa macchina."
   },
   "ttsEnableLabel": {
     "message": "Leggi la traduzione ad alta voce nel video"
   },
   "ttsVolLabel": {
-    "message": "Volume lettura"
+    "message": "Volume dei sottotitoli parlati"
   },
   "ttsDuckLabel": {
     "message": "Audio originale durante la lettura"
@@ -863,7 +863,7 @@
     "message": "In lettura"
   },
   "ttsStatusOn": {
-    "message": "Lettura attiva"
+    "message": "Sottotitoli parlati attivi"
   },
   "ttsStatusCounts": {
     "message": "$N$ righe in questo video · $M$ saltate",
@@ -897,7 +897,7 @@
     "message": "nessun suono emesso"
   },
   "ttsEnableHint": {
-    "message": "Se attivo, la traduzione di ogni sottotitolo viene letta man mano che compare; una riga la cui traduzione non è pronta in tempo viene saltata, senza essere recuperata in seguito. Mentre una riga viene letta, l'audio originale scende al livello impostato sotto. Una riga troppo lunga rallenta un po' l'immagine e prende in prestito la pausa successiva — sia con le voci cloud sia con quella del browser; l'interruttore sotto continua a rallentare per far terminare più righe."
+    "message": "Se attivo, la traduzione di ogni sottotitolo viene letta man mano che compare; una riga la cui traduzione non è pronta in tempo viene saltata, senza essere recuperata in seguito. Mentre una riga viene letta, l'audio originale scende al livello impostato sotto. Una riga troppo lunga rallenta un po' l'immagine e prende in prestito la pausa successiva: sia con le voci cloud sia con quella del browser; l'interruttore sotto continua a rallentare per far terminare più righe."
   },
   "ttsRegionLabel": {
     "message": "Area del servizio"
@@ -927,7 +927,7 @@
     "message": "Stile riga"
   },
   "ttsOpenSettings": {
-    "message": "Impostazioni lettura ad alta voce"
+    "message": "Impostazioni dei sottotitoli parlati"
   },
   "ttsGroupPlayback": {
     "message": "Riproduzione"
@@ -942,7 +942,7 @@
     "message": "Qualcosa non va"
   },
   "troubleStep1": {
-    "message": "Controlla prima l'interruttore nel popup — se è spento, l'intero livello dei sottotitoli resta nascosto."
+    "message": "Controlla prima l'interruttore nel popup: se è spento, l'intero livello dei sottotitoli resta nascosto."
   },
   "troubleStep2": {
     "message": "Questo video ha proprio dei sottotitoli? Prova il pulsante CC nel player: senza un originale non c'è niente da tradurre."
@@ -951,7 +951,7 @@
     "message": "Prova un video popolare. Se tutto il resto funziona e solo questo no, di solito è la traccia sottotitoli di questo video."
   },
   "troubleDiagHint": {
-    "message": "Ancora bloccato? Incolla le info diagnostiche nell'email o nella segnalazione — riportano la versione, lo stato del motore e cosa sta facendo la scheda attuale, e ti risparmiano uno o due giri di messaggi."
+    "message": "Ancora bloccato? Incolla le info diagnostiche nell'email o nella segnalazione: riportano la versione, lo stato del motore e cosa sta facendo la scheda attuale, e ti risparmiano uno o due giri di messaggi."
   },
   "ttsPreview": {
     "message": "Anteprima"
@@ -960,7 +960,7 @@
     "message": "In riproduzione…"
   },
   "ttsPreviewFail": {
-    "message": "Impossibile riprodurre — verifica la chiave e prova «Salva e prova»"
+    "message": "Impossibile riprodurre: verifica la chiave e prova «Salva e prova»"
   },
   "ttsFetchVoices": {
     "message": "Recupera con la tua chiave l'elenco completo di questa lingua"
@@ -980,10 +980,10 @@
     "message": "Torna alle voci quotidiane (seguono la lingua)"
   },
   "ttsVoicesNone": {
-    "message": "Questo provider non ha voci extra per questa lingua — quelle integrate funzionano comunque."
+    "message": "Questo provider non ha voci extra per questa lingua: quelle integrate funzionano comunque."
   },
   "ttsVoicesSuggested": {
-    "message": "Recuperate $N$ voci — sono i suggerimenti sotto il campo sopra.",
+    "message": "Recuperate $N$ voci: sono i suggerimenti sotto il campo sopra.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1000,10 +1000,10 @@
     "message": "Voci del tuo browser (gratis)"
   },
   "ttsErrRefused": {
-    "message": "Il provider ha rifiutato questa richiesta — prova un'altra voce."
+    "message": "Il provider ha rifiutato questa richiesta: prova un'altra voce."
   },
   "ttsErrNoAudio": {
-    "message": "L'audio non è arrivato — riprova o scegli un'altra voce."
+    "message": "L'audio non è arrivato: riprova o scegli un'altra voce."
   },
   "popupVoiceMore": {
     "message": "Altre voci…"
@@ -1040,7 +1040,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Attiva prima i sottotitoli per riassumere — il riassunto si basa sulla traccia di sottotitoli."
+    "message": "Attiva prima i sottotitoli per riassumere: il riassunto si basa sulla traccia di sottotitoli."
   },
   "sumNeedKey": {
     "message": "Il riassunto richiede un servizio tuo: un provider con la tua chiave, o un modello locale su questo computer. I motori gratuiti traducono soltanto, non riassumono.",
@@ -1103,7 +1103,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "L'endpoint di traduzione sta limitando le richieste — ripresa tra circa $SECONDS$ s.",
+    "message": "L'endpoint di traduzione sta limitando le richieste: ripresa tra circa $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1133,7 +1133,7 @@
     "message": "Cerca di completare ogni riga (l'immagine rallenta nelle parti dense)"
   },
   "ttsCompleteHint": {
-    "message": "Alle velocità più alte le righe lunghe perdono spesso la coda a favore della successiva. Con questa opzione, l'immagine rallenta quanto serve alla riga — mai sotto un quarto della velocità scelta — e recupera negli spazi vuoti. Mentre l'immagine è così rallentata, l'audio del video scende oltre il livello che hai impostato, fino al silenzio."
+    "message": "Alle velocità più alte le righe lunghe perdono spesso la coda a favore della successiva. Con questa opzione, l'immagine rallenta quanto serve alla riga (mai sotto un quarto della velocità scelta) e recupera negli spazi vuoti. Mentre l'immagine è così rallentata, l'audio del video scende oltre il livello che hai impostato, fino al silenzio."
   },
   "ttsCompleteHintText": {
     "message": "A questa velocità parecchie righe vengono tagliate. Con questa opzione, l'immagine rallenta quanto serve per fare in modo che più righe vengano lette per intero."
@@ -1162,7 +1162,7 @@
     "message": "nessuna voce per questa lingua"
   },
   "ttsNoVoiceForLang": {
-    "message": "Questo computer non ha una voce che legge $NAME$. L'elenco sotto mostra voci di altre lingue — scegline una e la riga verrà letta con l'accento di quella lingua.",
+    "message": "Questo computer non ha una voce che legge $NAME$. L'elenco sotto mostra voci di altre lingue: scegline una e la riga verrà letta con l'accento di quella lingua.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1170,7 +1170,7 @@
     }
   },
   "ttsProviderMute": {
-    "message": "$NAME$ non può parlare adesso. Scegline un altro nella riga sopra — le voci del browser sono in quell'elenco.",
+    "message": "$NAME$ non può parlare adesso. Scegline un altro nella riga sopra: le voci del browser sono in quell'elenco.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1310,7 +1310,7 @@
     "description": "Name shown for an imported font whose record is not on this computer (synced from another machine, or deleted)."
   },
   "byoErrUrlHasKey": {
-    "message": "L'indirizzo contiene una chiave. Toglila dall'indirizzo e incollala nel campo della chiave API — l'indirizzo è sincronizzato con l'account del browser, il campo della chiave no."
+    "message": "L'indirizzo contiene una chiave. Toglila dall'indirizzo e incollala nel campo della chiave API: l'indirizzo è sincronizzato con l'account del browser, il campo della chiave no."
   },
   "backendStatusNoTrack": {
     "message": "Nessuna traccia di sottotitoli trovata per questo video, quindi non c'è nulla da mostrare.",
@@ -1322,5 +1322,146 @@
   "popupSummarize": {
     "message": "Riassumi questo video",
     "description": "Popup, under the provider row: opens the summary panel in the player. The panel says which provider it will use and what it will cost before anything is sent."
+  },
+  "supportTitle": {
+    "message": "Sostieni Subtwin"
+  },
+  "ftSupportLabel": {
+    "message": "Sostieni"
+  },
+  "supportBody": {
+    "message": "Subtwin è gratuito e lo resterà, senza pubblicità e senza account. Se ti aiuta a imparare, puoi sostenerne lo sviluppo con una piccola donazione."
+  },
+  "provGroupFree": {
+    "message": "Gratis e locali"
+  },
+  "provGroupGlobal": {
+    "message": "Fornitori internazionali"
+  },
+  "provGroupChina": {
+    "message": "Mercato cinese"
+  },
+  "chipFree": {
+    "message": "Gratis"
+  },
+  "chipFreeTier": {
+    "message": "Piano gratuito"
+  },
+  "provLmStudio": {
+    "message": "LM Studio (locale)"
+  },
+  "pinyinModeLabel": {
+    "message": "Pronuncia sopra le parole"
+  },
+  "pinyinKnownHint": {
+    "message": "Passa sopra una parola della lingua che studi per vederne la pronuncia e il significato nella tua lingua (pinyin per il cinese, romaji per il giapponese, lettere latine per arabo, ebraico, russo, hindi e le altre). Un clic la segna come conosciuta: la lettura sparisce. Un altro clic annulla."
+  },
+  "hoverSpeakLabel": {
+    "message": "Pronuncia la parola al passaggio"
+  },
+  "menuHoverSpeak": {
+    "message": "Pronuncia parole"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Voce del browser (gratis)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Voce dei sottotitoli parlati"
+  },
+  "hoverSpeakOff": {
+    "message": "Disattivato"
+  },
+  "wordAiLabel": {
+    "message": "Usa il mio modello IA per schede parola e pronuncia"
+  },
+  "wordAiHint": {
+    "message": "Disattivato: risponde un dizionario gratuito. Attivato: il modello di chat con cui traduci (Servizio di traduzione) dà lettura, significato e una frase d'esempio. Ogni parola nuova costa una piccola richiesta."
+  },
+  "optNavWords": {
+    "message": "Lessico"
+  },
+  "wtKnown": {
+    "message": "Conosciute"
+  },
+  "wtStudy": {
+    "message": "Da studiare"
+  },
+  "wtLangLabel": {
+    "message": "Lingua"
+  },
+  "wtAllLangs": {
+    "message": "Tutte le lingue"
+  },
+  "wtClear": {
+    "message": "Svuota l'elenco"
+  },
+  "wtMoveStudy": {
+    "message": "Sposta in Da studiare"
+  },
+  "wtMoveKnown": {
+    "message": "Segna come conosciuta"
+  },
+  "wordCardSay": {
+    "message": "Ascolta"
+  },
+  "wordCardStudy": {
+    "message": "Da studiare"
+  },
+  "wordCardKnownBtn": {
+    "message": "Conosciuta"
+  },
+  "wtIntro": {
+    "message": "Le parole che raccogli mentre guardi, in due elenchi, con lettura e significato nella tua lingua."
+  },
+  "wtAddPh": {
+    "message": "Aggiungi parole separate da spazi"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Importa, scegli il file .txt. Fronte: la parola. Retro: lettura e significato."
+  },
+  "wtKnownHint": {
+    "message": "Parole cliccate nei sottotitoli (o segnate sulla scheda). La loro lettura non appare più sopra."
+  },
+  "wtStudyHint": {
+    "message": "Parole segnate con la stella sulla scheda. Restano sottolineate nei sottotitoli finché non le segni come conosciute."
+  },
+  "wtEmptyKnown": {
+    "message": "Ancora nessuna parola conosciuta. Clicca una parola nei sottotitoli o aggiungine sopra."
+  },
+  "wtEmptyStudy": {
+    "message": "Ancora niente da studiare. Passa sopra una parola e premi la stella sulla sua scheda."
+  },
+  "wtClearStudyConfirm": {
+    "message": "Rimuovere tutte le parole da Da studiare?"
+  },
+  "aboutPrivacyLink": {
+    "message": "Informativa sulla privacy"
+  },
+  "pairsLabel": {
+    "message": "Coppie di lingue"
+  },
+  "pairSave": {
+    "message": "Salva questa coppia"
+  },
+  "pairRemove": {
+    "message": "Rimuovi coppia"
+  },
+  "pairAutoLabel": {
+    "message": "Scegli la coppia in base alla lingua del video"
+  },
+  "pairsHint": {
+    "message": "Salva ogni lingua che studi insieme alla tua, per esempio arabo e cinese per chi parla russo. Un clic nel popup o nel menu del player cambia entrambe. Con la casella spuntata, un video in una lingua salvata sceglie da solo la sua coppia."
+  },
+  "pairsEmpty": {
+    "message": "Scegli sopra una lingua che studi, poi salva la coppia."
+  },
+  "pairSwitched": {
+    "message": "Passato a $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    }
   }
 }

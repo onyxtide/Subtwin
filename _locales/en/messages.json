@@ -3,7 +3,7 @@
     "message": "Subtwin: Dual Subtitles for Language Learning"
   },
   "extDesc": {
-    "message": "Learn languages with dual subtitles: original and translation together, with pinyin and read aloud."
+    "message": "Learn languages with dual subtitles: original and translation together, with pinyin and Spoken Captions."
   },
   "headerSub": {
     "message": "Dual subtitles for language learning"
@@ -92,10 +92,10 @@
     "message": "Your own key (LLM / DeepL)"
   },
   "backendTipHtml": {
-    "message": "<b>Auto</b>: uses YouTube's whole-track translation whenever the video supports it, and switches to smart sentences when it doesn't.<br><b>Whole-track</b>: YouTube's own translation; aligned cue for cue. Heavy use can make YouTube rate-limit it briefly — the extension waits and asks again.<br><b>Smart sentences</b>: rebuilds fragmented captions into whole sentences, then translates them through Google's free endpoint — better wording than whole-track on messy tracks, but heavy use can be rate-limited there too; the extension slows down and retries.<br><b>Own key</b>: sends the assembled sentence to the provider you configured."
+    "message": "<b>Auto</b>: uses YouTube's whole-track translation whenever the video supports it, and switches to smart sentences when it doesn't.<br><b>Whole-track</b>: YouTube's own translation; aligned cue for cue. Heavy use can make YouTube rate-limit it briefly: the extension waits and asks again.<br><b>Smart sentences</b>: rebuilds fragmented captions into whole sentences, then translates them through Google's free endpoint, better wording than whole-track on messy tracks, but heavy use can be rate-limited there too; the extension slows down and retries.<br><b>Own key</b>: sends the assembled sentence to the provider you configured."
   },
   "backendGtxHint": {
-    "message": "Uses Google's free endpoint — heavy use may be briefly rate-limited; the extension paces itself and retries automatically."
+    "message": "Uses Google's free endpoint: heavy use may be briefly rate-limited; the extension paces itself and retries automatically."
   },
   "backendStatusTlang": {
     "message": "This video: whole-track translation (YouTube)"
@@ -104,19 +104,19 @@
     "message": "This video: smart sentences (Google)"
   },
   "backendStatusLimited": {
-    "message": "Rate-limited by the translation endpoint — slowing down and retrying automatically. Already-translated lines keep working."
+    "message": "Rate-limited by the translation endpoint: slowing down and retrying automatically. Already-translated lines keep working."
   },
   "diagCopy": {
     "message": "Copy diagnostic info"
   },
   "diagCopied": {
-    "message": "Copied — paste it into an email or issue"
+    "message": "Copied: paste it into an email or issue"
   },
   "diagCopyFail": {
-    "message": "Copy failed — take a screenshot instead"
+    "message": "Copy failed: take a screenshot instead"
   },
   "backendStatusSame": {
-    "message": "This video's subtitles are already in your translation language — nothing to translate."
+    "message": "This video's subtitles are already in your translation language: nothing to translate."
   },
   "backendStatusNoTrack": {
     "message": "No caption track was found for this video, so there is nothing to show.",
@@ -230,11 +230,11 @@
   },
   "resetConfirmBack": {
     "message": "Keep my settings",
-    "description": "Popup: the safe button on the reset panel — closes it, changes nothing."
+    "description": "Popup: the safe button on the reset panel: closes it, changes nothing."
   },
   "resetConfirmGo": {
     "message": "Reset everything",
-    "description": "Popup: the destructive button on the reset panel — performs the reset."
+    "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
     "message": "Turn off dual subtitles"
@@ -273,19 +273,19 @@
     "message": "Subtitles downloaded"
   },
   "exportNoTrans": {
-    "message": "No translation available for this video — try the Whole-track engine or another translation language."
+    "message": "No translation available for this video: try the Whole-track engine or another translation language."
   },
   "exportLimited": {
-    "message": "YouTube is rate-limiting whole-track translation right now — try again in a minute. Switch Engine to Your own key and the export card offers a tick that goes around it."
+    "message": "YouTube is rate-limiting whole-track translation right now: try again in a minute. Switch Engine to Your own key and the export card offers a tick that goes around it."
   },
   "exportNoCues": {
-    "message": "No downloadable subtitles — play a few seconds so captions load, then try again."
+    "message": "No downloadable subtitles: play a few seconds so captions load, then try again."
   },
   "exportNotYoutube": {
     "message": "Open a YouTube video page to export."
   },
   "exportFailed": {
-    "message": "Export failed — refresh the page and try again."
+    "message": "Export failed: refresh the page and try again."
   },
   "updateNotesLabel": {
     "message": "Open release notes after updates"
@@ -319,7 +319,7 @@
     "message": "Site"
   },
   "byoSiteHint": {
-    "message": "Pick the site you signed up on — the two are separate platforms and a key from one is not accepted by the other."
+    "message": "Pick the site you signed up on: the two are separate platforms and a key from one is not accepted by the other."
   },
   "byoSiteGlobal": {
     "message": "International"
@@ -388,7 +388,7 @@
     "message": "Need help setting this up?"
   },
   "byoLocalHint": {
-    "message": "The key is kept in this browser, on this machine, and is not synced to your account. It goes to one place: the provider you picked, as the authorization header on each request — and so does the subtitle text."
+    "message": "The key is kept in this browser, on this machine, and is not synced to your account. It goes to one place: the provider you picked, as the authorization header on each request, and so does the subtitle text."
   },
   "byoErrNoProvider": {
     "message": "Pick a provider first."
@@ -397,53 +397,53 @@
     "message": "Enter an API key first, then press Save and test."
   },
   "byoErrNoModel": {
-    "message": "Pick a model first — choose one from the list, or press “List models with my key”."
+    "message": "Pick a model first: choose one from the list, or press “List models with my key”."
   },
   "byoErrNoModelEmpty": {
     "message": "This provider ships no list. Fetch the available models first, or type the model name yourself."
   },
   "byoErrNotApi": {
-    "message": "That address answered with a web page, not the API — usually a sign-in wall or a network that intercepts requests. Check the address, or try another network."
+    "message": "That address answered with a web page, not the API: usually a sign-in wall or a network that intercepts requests. Check the address, or try another network."
   },
   "byoErrBadBaseUrl": {
-    "message": "The API base URL needs the whole address, starting with https:// — http:// works only for localhost and 127.0.0.1."
+    "message": "The API base URL needs the whole address, starting with https://; http:// works only for localhost and 127.0.0.1."
   },
   "byoErrUrlHasKey": {
-    "message": "The address has a key in it. Take it out of the address and paste it into the API key field — the address is synced to your browser account, the key field is not."
+    "message": "The address has a key in it. Take it out of the address and paste it into the API key field: the address is synced to your browser account, the key field is not."
   },
   "byoErrNoPerm": {
     "message": "Without permission to reach that API host the extension cannot connect. Press “Save and test” again and allow it."
   },
   "byoErrAuth": {
-    "message": "The key was rejected (401) — check that it was copied in full and is still active."
+    "message": "The key was rejected (401): check that it was copied in full and is still active."
   },
   "byoErrForbiddenLocal": {
     "message": "The server on this machine refused the call (403). It has most likely not been told to allow the extension: OLLAMA_ORIGINS for Ollama, the CORS switch in LM Studio."
   },
   "byoErrForbidden": {
-    "message": "The provider refused this call (403). Usually the key is fine and the account is not allowed to make it — an unpaid balance, an identity check still pending, a model not switched on, or the region. Check the account in the provider's console."
+    "message": "The provider refused this call (403). Usually the key is fine and the account is not allowed to make it: an unpaid balance, an identity check still pending, a model not switched on, or the region. Check the account in the provider's console."
   },
   "byoErrListAuth": {
     "message": "This key isn't allowed to read the list. Give it that permission in the provider's dashboard, then fetch again.",
     "description": "Shown when fetching a model/voice LIST is refused with 401/403. Different from byoErrAuth on purpose: the key already works for synthesis, so the refusal is about per-endpoint permissions (ElevenLabs keys can allow Text to Speech but not Voices)."
   },
   "byoErrLimited": {
-    "message": "The provider is rate-limiting — slowing down and retrying automatically."
+    "message": "The provider is rate-limiting: slowing down and retrying automatically."
   },
   "byoErrLimitedTest": {
     "message": "The provider is rate-limiting. Wait a moment and press it again."
   },
   "byoErrQuota": {
-    "message": "This account is out of credit or quota for the current period — top it up in the provider's console to carry on."
+    "message": "This account is out of credit or quota for the current period: top it up in the provider's console to carry on."
   },
   "byoErrBadRequest": {
-    "message": "The endpoint refused the request — the model name or base URL may be wrong."
+    "message": "The endpoint refused the request: the model name or base URL may be wrong."
   },
   "byoErrBadShape": {
-    "message": "The model did not answer line by line as asked, and smaller retries failed too — try another model."
+    "message": "The model did not answer line by line as asked, and smaller retries failed too: try another model."
   },
   "byoErrReasoning": {
-    "message": "That model returned only its chain of thought and no translation — pick a non-thinking model."
+    "message": "That model returned only its chain of thought and no translation: pick a non-thinking model."
   },
   "byoErrNetfail": {
     "message": "Cannot reach that endpoint (network or regional restriction)."
@@ -452,7 +452,7 @@
     "message": "Cannot reach that address: either the server is not running, or it has not been told to allow the extension (OLLAMA_ORIGINS for Ollama, the CORS switch in LM Studio)."
   },
   "byoErrUnsupportedTarget": {
-    "message": "This provider cannot translate into your chosen language — change the language or the engine."
+    "message": "This provider cannot translate into your chosen language: change the language or the engine."
   },
   "byoErrFailed": {
     "message": "Connection failed. Try again in a moment."
@@ -484,7 +484,7 @@
     }
   },
   "optModelRetired": {
-    "message": "“$MODEL$” is no longer on this provider's list — pick another one above.",
+    "message": "“$MODEL$” is no longer on this provider's list: pick another one above.",
     "placeholders": {
       "model": {
         "content": "$1"
@@ -492,19 +492,19 @@
     }
   },
   "optModelsFailed": {
-    "message": "Could not list models — type the model name instead."
+    "message": "Could not list models: type the model name instead."
   },
   "optModelCustom": {
     "message": "Custom…"
   },
   "optNoModelsYet": {
-    "message": "No model list yet — fetch one with your key, or just type the name."
+    "message": "No model list yet: fetch one with your key, or just type the name."
   },
   "optNoModelsYetNoKey": {
-    "message": "No model list yet — fetch one, or just type the name."
+    "message": "No model list yet: fetch one, or just type the name."
   },
   "optModelEndpointId": {
-    "message": "This provider wants the endpoint ID from its own console — the shape shown above — not a public model name."
+    "message": "This provider wants the endpoint ID from its own console (the shape shown above), not a public model name."
   },
   "optShowKey": {
     "message": "Show"
@@ -540,7 +540,7 @@
     "message": "Four things. You do not have to set anything up to use it."
   },
   "startS1Title": {
-    "message": "Open a video — that's it"
+    "message": "Open a video: that's it"
   },
   "startS1Body": {
     "message": "Any YouTube video that has subtitles: the two lines appear on their own."
@@ -573,7 +573,7 @@
     "message": "Interface language"
   },
   "uiLocaleAuto": {
-    "message": "Auto — follow the browser"
+    "message": "Auto: follow the browser"
   },
   "uiLocaleHint": {
     "message": "The language of this extension's own menus and settings. A few labels drawn on the video itself still follow the browser's language. The translation language is chosen in the popup; the “Translation languages” pane only decides which languages the popup lists."
@@ -582,7 +582,7 @@
     "message": "Interface appearance"
   },
   "uiSkinHint": {
-    "message": "Only this extension's own popup and settings page. How the subtitles themselves look — font, colour, size — is set in the popup's Line style card."
+    "message": "Only this extension's own popup and settings page. How the subtitles themselves look (font, colour, size) is set in the popup's Line style card."
   },
   "skinDefault": {
     "message": "Default"
@@ -606,7 +606,7 @@
     "message": "Subtitles on or off"
   },
   "cmdToggleTts": {
-    "message": "Read aloud on or off"
+    "message": "Spoken Captions on or off"
   },
   "cmdToggleTransLine": {
     "message": "Show or hide the translation line"
@@ -618,22 +618,22 @@
     "message": "Set shortcuts"
   },
   "optShortcutsHint": {
-    "message": "Chrome keeps these keys, not the extension. Nothing is bound to begin with; three things can be: subtitles on/off, read aloud on/off, and show or hide the translation line."
+    "message": "Chrome keeps these keys, not the extension. Nothing is bound to begin with; three things can be: subtitles on/off, Spoken Captions on/off, and show or hide the translation line."
   },
   "optShortcutsFallback": {
-    "message": "Chrome would not open that page from here — paste chrome://extensions/shortcuts into the address bar."
+    "message": "Chrome would not open that page from here: paste chrome://extensions/shortcuts into the address bar."
   },
   "startTargetLabel": {
     "message": "My language"
   },
   "startTargetHint": {
-    "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong — the popup can change it any time."
+    "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong: the popup can change it any time."
   },
   "aboutBlurb": {
-    "message": "Subtwin shows the original line and your translation together on YouTube, Netflix and Crunchyroll, with pinyin, a list of words you know and read aloud, so you learn while you watch. Open source, free, no ads."
+    "message": "Subtwin shows the original line and your translation together on YouTube, Netflix and Crunchyroll, with pinyin, a list of words you know and Spoken Captions, so you learn while you watch. Open source, free, no ads."
   },
   "aboutPrivacy": {
-    "message": "The extension has no server of ours and collects no statistics. Subtitle text goes only to services you chose: the translation service you pick and, if you turn them on, the speech provider for read-aloud and the provider you set up for summaries. With your own key, the key is stored on this computer only."
+    "message": "The extension has no server of ours and collects no statistics. Subtitle text goes only to services you chose: the translation service you pick and, if you turn them on, the speech provider for Spoken Captions and the provider you set up for summaries. With your own key, the key is stored on this computer only."
   },
   "aboutChangelog": {
     "message": "Changelog"
@@ -681,7 +681,7 @@
     "message": "No model chosen"
   },
   "exportUsesYouTube": {
-    "message": "The download uses YouTube's own whole-track translation — free, and it does not spend your API key."
+    "message": "The download uses YouTube's own whole-track translation: free, and it does not spend your API key."
   },
   "exportUseByo": {
     "message": "Translate with my own key (closer match, spends quota)"
@@ -690,7 +690,7 @@
     "message": "The whole track will be translated by your provider with your key. You will see an estimate before anything is sent."
   },
   "exportConfirm": {
-    "message": "Translate $N$ subtitle lines with $NAME$ — roughly $REQ$ requests against your own quota. The whole track leaves your browser for that provider; during playback only the parts you actually watch are ever sent.",
+    "message": "Translate $N$ subtitle lines with $NAME$: roughly $REQ$ requests against your own quota. The whole track leaves your browser for that provider; during playback only the parts you actually watch are ever sent.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -759,13 +759,13 @@
     "message": "Rate it on the Chrome Web Store"
   },
   "optNeedKey": {
-    "message": "No key yet — this provider cannot be used until you add one."
+    "message": "No key yet: this provider cannot be used until you add one."
   },
   "optNeedBase": {
-    "message": "No endpoint address yet — this provider cannot be used until you enter one."
+    "message": "No endpoint address yet: this provider cannot be used until you enter one."
   },
   "optBaseHint": {
-    "message": "Either the base URL or the full endpoint works, e.g. https://example.com/v1 or https://example.com/v1/chat/completions. A model server on this machine takes the port that server uses — http://localhost:11434/v1 for Ollama, http://localhost:1234/v1 for LM Studio. The key can be left empty; http is only allowed for loopback addresses."
+    "message": "Either the base URL or the full endpoint works, e.g. https://example.com/v1 or https://example.com/v1/chat/completions. A model server on this machine takes the port that server uses: http://localhost:11434/v1 for Ollama, http://localhost:1234/v1 for LM Studio. The key can be left empty; http is only allowed for loopback addresses."
   },
   "startS1Alt": {
     "message": "Player diagram: an original line and a translated line sit near the bottom of the picture"
@@ -789,19 +789,19 @@
     "message": "There's a little menu in the player"
   },
   "startS4Body": {
-    "message": "The small arrow next to the subtitle button opens a menu: subtitles, read aloud, select text, video summary and settings — without leaving the player."
+    "message": "The small arrow next to the subtitle button opens a menu: subtitles, Spoken Captions, select text, video summary and settings, without leaving the player."
   },
   "startS4Alt": {
     "message": "Player illustration: a small arrow next to the subtitle button, bottom right, opens a small menu"
   },
   "menuHintBubble": {
-    "message": "Read aloud, video summary, select text — all behind this little arrow"
+    "message": "Spoken Captions, video summary, select text: all behind this little arrow"
   },
   "troubleTitle": {
     "message": "Something not working"
   },
   "troubleStep1": {
-    "message": "Check the switch in the popup first — with it off, the whole subtitle layer stays away."
+    "message": "Check the switch in the popup first: with it off, the whole subtitle layer stays away."
   },
   "troubleStep2": {
     "message": "Does this video have subtitles at all? Try the CC button in the player: without an original there is nothing to translate."
@@ -810,7 +810,7 @@
     "message": "Try a popular video. If everything else works and only this one does not, it is usually this video's subtitle track."
   },
   "troubleDiagHint": {
-    "message": "Still stuck? Paste the diagnostic info into your email or issue — it carries the version, the engine state and what the current tab is doing, which saves a round trip or two."
+    "message": "Still stuck? Paste the diagnostic info into your email or issue: it carries the version, the engine state and what the current tab is doing, which saves a round trip or two."
   },
   "langManage": {
     "message": "Manage languages…"
@@ -819,7 +819,7 @@
     "message": "Translation languages"
   },
   "optNavReadaloud": {
-    "message": "Read aloud"
+    "message": "Spoken Captions"
   },
   "ttsIntro": {
     "message": "Read the translated line out loud. Your browser's own voices need no key at all; the cloud providers are set up and tested here."
@@ -834,7 +834,7 @@
     "message": "Playing…"
   },
   "ttsPreviewFail": {
-    "message": "Could not play — check the key and try Save and test"
+    "message": "Could not play: check the key and try Save and test"
   },
   "ttsFetchVoices": {
     "message": "Fetch this language's full list with your key"
@@ -854,10 +854,10 @@
     "message": "Back to the everyday voices (they follow the language)"
   },
   "ttsVoicesNone": {
-    "message": "This provider has no extra voices for this language — the built-in ones still work."
+    "message": "This provider has no extra voices for this language: the built-in ones still work."
   },
   "ttsVoicesSuggested": {
-    "message": "Fetched $N$ voices — they are suggestions under the field above.",
+    "message": "Fetched $N$ voices: they are suggestions under the field above.",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -882,13 +882,13 @@
     }
   },
   "ttsPrivacyNote": {
-    "message": "Most of your browser's own voices are installed on this computer and speak the line here. A few are not: Chrome also offers online voices — the ones whose names begin with \"Google\" — and for those the browser sends the line to its maker. With a cloud provider, the text to be spoken goes only to the provider you chose, and the key stays on this machine."
+    "message": "Most of your browser's own voices are installed on this computer and speak the line here. A few are not: Chrome also offers online voices (the ones whose names begin with \"Google\") and for those the browser sends the line to its maker. With a cloud provider, the text to be spoken goes only to the provider you chose, and the key stays on this machine."
   },
   "ttsEnableLabel": {
     "message": "Read subtitles aloud in the video"
   },
   "ttsEnableHint": {
-    "message": "When on, each subtitle's translation is spoken as it appears; a line whose translation isn't ready in time is skipped rather than caught up on later. While a line speaks, the video's own audio drops to the level set below. A line that runs long slows the picture a little and borrows the gap after it — with cloud voices and with the browser's own; the switch below keeps slowing so more of them finish."
+    "message": "When on, each subtitle's translation is spoken as it appears; a line whose translation isn't ready in time is skipped rather than caught up on later. While a line speaks, the video's own audio drops to the level set below. A line that runs long slows the picture a little and borrows the gap after it, with cloud voices and with the browser's own; the switch below keeps slowing so more of them finish."
   },
   "langsIntro": {
     "message": "Which translation languages the popup offers."
@@ -946,7 +946,7 @@
     "message": "Chinese rounded"
   },
   "ttsVolLabel": {
-    "message": "Read-aloud volume"
+    "message": "Spoken Captions volume"
   },
   "ttsGroupPlayback": {
     "message": "Playback"
@@ -961,10 +961,10 @@
     "message": "Speaking"
   },
   "ttsStatusOn": {
-    "message": "Read-aloud on"
+    "message": "Spoken Captions on"
   },
   "ttsOpenSettings": {
-    "message": "Read-aloud settings"
+    "message": "Spoken Captions settings"
   },
   "ttsStatusCounts": {
     "message": "$N$ lines this video · $M$ skipped",
@@ -1007,7 +1007,7 @@
     "message": "This computer has no voices to speak with."
   },
   "ttsNoVoiceForLang": {
-    "message": "This computer has no voice that reads $NAME$. The list below is other languages' voices — pick one and the line will be read with that language's accent.",
+    "message": "This computer has no voice that reads $NAME$. The list below is other languages' voices: pick one and the line will be read with that language's accent.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1018,26 +1018,26 @@
     "message": "Looking for this computer's voices…"
   },
   "ttsErrRefused": {
-    "message": "The provider refused this request — try a different voice."
+    "message": "The provider refused this request: try a different voice."
   },
   "ttsErrNoAudio": {
-    "message": "The audio did not come through — try again, or pick a different voice."
+    "message": "The audio did not come through: try again, or pick a different voice."
   },
   "startPicChop1": {
     "message": "hay dos grandes",
-    "description": "Demo of a BAD chopped translation of 'there's two big' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'there's two big': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicChop2": {
     "message": "razones una es",
-    "description": "Demo of a BAD chopped translation of 'reasons one is' — keep it a broken half-sentence aligned to that English line. Never the fox demo."
+    "description": "Demo of a BAD chopped translation of 'reasons one is': keep it a broken half-sentence aligned to that English line. Never the fox demo."
   },
   "startPicWhole1": {
     "message": "Hay dos grandes razones,",
-    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,' — must connect into the next key. Never the fox demo."
+    "description": "First half of a GOOD whole-sentence translation of 'There are two big reasons,': must connect into the next key. Never the fox demo."
   },
   "startPicWhole2": {
     "message": "la primera es…",
-    "description": "Second half: 'the first one is…' — continues startPicWhole1. Never the fox demo."
+    "description": "Second half: 'the first one is…', continues startPicWhole1. Never the fox demo."
   },
   "popupVoiceMore": {
     "message": "More voices…"
@@ -1074,7 +1074,7 @@
     "description": "Summary panel: the video has no subtitle track to summarize."
   },
   "sumNeedSubs": {
-    "message": "Turn the subtitles back on to summarize — the summary is built from the subtitle track."
+    "message": "Turn the subtitles back on to summarize: the summary is built from the subtitle track."
   },
   "sumNeedKey": {
     "message": "Summaries need a service of your own: any provider with your key in the Translation service pane, or a local model on this machine. The free engines only translate. They don't summarize.",
@@ -1137,7 +1137,7 @@
     "description": "Status line under the engine picker when auto fell back to gtx because YouTube's own translation endpoint is rate-limiting. Explains WHY, promises the automatic retry. No absolute claims."
   },
   "exportWaiting": {
-    "message": "The translation endpoint is rate-limiting — resuming in about $SECONDS$ s.",
+    "message": "The translation endpoint is rate-limiting: resuming in about $SECONDS$ s.",
     "placeholders": {
       "seconds": {
         "content": "$1",
@@ -1152,7 +1152,7 @@
     "message": "A base URL or a full endpoint both work, e.g. http://localhost:8880/v1 or http://localhost:8880/v1/audio/speech (local speech servers like Kokoro or openai-edge-tts). The key may stay empty; plain http works only for loopback addresses."
   },
   "optTtsNeedUrl": {
-    "message": "No endpoint address yet — this provider can't be used until you add one."
+    "message": "No endpoint address yet: this provider can't be used until you add one."
   },
   "ttsSkipRefused": {
     "message": "the provider refused those requests"
@@ -1167,7 +1167,7 @@
     "message": "no voice for this language"
   },
   "ttsProviderMute": {
-    "message": "$NAME$ can't speak right now. Pick another in the row above — your browser's own voices are in that list.",
+    "message": "$NAME$ can't speak right now. Pick another in the row above: your browser's own voices are in that list.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1175,10 +1175,10 @@
     }
   },
   "statusTrackRetry": {
-    "message": "The subtitle track hasn't arrived — retrying automatically. In a hurry? Refresh the page to try again now."
+    "message": "The subtitle track hasn't arrived: retrying automatically. In a hurry? Refresh the page to try again now."
   },
   "pinyinModeLabel": {
-    "message": "Pinyin on Chinese subtitles"
+    "message": "Pronunciation over words"
   },
   "pinyinModeUnknown": {
     "message": "Only new words"
@@ -1190,7 +1190,7 @@
     "message": "Off"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in a Chinese subtitle to see its pinyin and meaning in your language. Click it to mark it as known: its pinyin disappears. Click again to undo."
+    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Click it to mark it as known: its reading disappears. Click again to undo."
   },
   "pinyinKnownClear": {
     "message": "Forget known words"
@@ -1225,7 +1225,7 @@
     "message": "Try to finish every line (the picture slows in dense parts)"
   },
   "ttsCompleteHint": {
-    "message": "At higher speeds long lines often lose their tail to the next one. With this on, the picture slows as much as the line needs — never below a quarter of your chosen speed — and catches back up in the gaps. While the picture is slowed that deep, the video's own audio drops further than the level you set, down to silence."
+    "message": "At higher speeds long lines often lose their tail to the next one. With this on, the picture slows as much as the line needs (never below a quarter of your chosen speed) and catches back up in the gaps. While the picture is slowed that deep, the video's own audio drops further than the level you set, down to silence."
   },
   "ttsCompleteHintText": {
     "message": "Quite a few lines are being cut short at this speed. Turn it on and the picture slows where it needs to, so more of them finish."
@@ -1381,7 +1381,7 @@
     "message": "My language"
   },
   "ttsReadLabel": {
-    "message": "Read aloud"
+    "message": "Voice speaks"
   },
   "ttsReadLearn": {
     "message": "The language I'm learning"
@@ -1511,5 +1511,183 @@
         "content": "$1"
       }
     }
+  },
+  "supportTitle": {
+    "message": "Support Subtwin",
+    "description": "About page card title and popup footer tooltip for the donation links."
+  },
+  "ftSupportLabel": {
+    "message": "Support",
+    "description": "Short label under the heart icon in the popup footer."
+  },
+  "supportBody": {
+    "message": "Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support its development with a small donation.",
+    "description": "About page: why the donation links are there."
+  },
+  "provGroupFree": {
+    "message": "Free and local",
+    "description": "Provider list group heading: no cost (local model, your own server, browser voices)."
+  },
+  "provGroupGlobal": {
+    "message": "Global providers",
+    "description": "Provider list group heading: the well-known international AI providers."
+  },
+  "provGroupChina": {
+    "message": "China market",
+    "description": "Provider list group heading: providers built for the Chinese market."
+  },
+  "chipFree": {
+    "message": "Free",
+    "description": "Small badge on a provider row: costs nothing."
+  },
+  "chipFreeTier": {
+    "message": "Free tier",
+    "description": "Small badge on a provider row: the cloud key has a free usage tier."
+  },
+  "provLmStudio": {
+    "message": "LM Studio (local)",
+    "description": "Provider name: LM Studio's local server."
+  },
+  "hoverSpeakLabel": {
+    "message": "Say words on hover",
+    "description": "Setting: say a word aloud when the pointer rests on it"
+  },
+  "menuHoverSpeak": {
+    "message": "Say words on hover",
+    "description": "Player menu switch: say a word aloud on hover (short)"
+  },
+  "hoverSpeakBrowser": {
+    "message": "Browser voice (free)",
+    "description": "Option: use the browser's own voices (free)"
+  },
+  "hoverSpeakVoice": {
+    "message": "Spoken Captions voice",
+    "description": "Option: use the voice chosen for Spoken Captions"
+  },
+  "hoverSpeakOff": {
+    "message": "Off",
+    "description": "Option: off"
+  },
+  "wordAiLabel": {
+    "message": "Use my AI model for word cards and pronunciation",
+    "description": "Checkbox: word cards and pronunciation from the user's AI model"
+  },
+  "wordAiHint": {
+    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request.",
+    "description": "Explains the AI option for word cards"
+  },
+  "optNavWords": {
+    "message": "Word Thesaurus",
+    "description": "Options nav: the word lists"
+  },
+  "wtKnown": {
+    "message": "Known",
+    "description": "Tab: words marked as known"
+  },
+  "wtStudy": {
+    "message": "To study",
+    "description": "Tab: words starred to study"
+  },
+  "wtLangLabel": {
+    "message": "Language",
+    "description": "Label: filter words by language"
+  },
+  "wtAllLangs": {
+    "message": "All languages",
+    "description": "Filter option: every language"
+  },
+  "wtClear": {
+    "message": "Clear this list",
+    "description": "Button: empty the list shown"
+  },
+  "wtMoveStudy": {
+    "message": "Move to To study",
+    "description": "Button tooltip: move word to the To study list"
+  },
+  "wtMoveKnown": {
+    "message": "Mark as known",
+    "description": "Button tooltip: mark the word as known"
+  },
+  "wordCardSay": {
+    "message": "Say it",
+    "description": "Word card button: say the word again"
+  },
+  "wordCardStudy": {
+    "message": "To study",
+    "description": "Word card button: star the word to study"
+  },
+  "wordCardKnownBtn": {
+    "message": "Known",
+    "description": "Word card button: mark as known"
+  },
+  "wtIntro": {
+    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language.",
+    "description": "Intro under the Word Thesaurus title"
+  },
+  "wtAddPh": {
+    "message": "Add words, separated by spaces",
+    "description": "Placeholder: add words by hand"
+  },
+  "wtAnkiHint": {
+    "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning.",
+    "description": "How to import the Anki file"
+  },
+  "wtKnownHint": {
+    "message": "Words you clicked in the subtitles (or marked on the word card). Their reading is no longer shown over them.",
+    "description": "Explains the Known list"
+  },
+  "wtStudyHint": {
+    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.",
+    "description": "Explains the To study list"
+  },
+  "wtEmptyKnown": {
+    "message": "No known words yet. Click a word in the subtitles, or add some above.",
+    "description": "Empty Known list"
+  },
+  "wtEmptyStudy": {
+    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card.",
+    "description": "Empty To study list"
+  },
+  "wtClearStudyConfirm": {
+    "message": "Remove every word from To study?",
+    "description": "Confirm emptying the To study list"
+  },
+  "aboutPrivacyLink": {
+    "message": "Privacy policy",
+    "description": "About: link to the privacy policy on subtwin.stream"
+  },
+  "pairsLabel": {
+    "message": "Language pairs",
+    "description": "Label: saved pairs of learning language + my language"
+  },
+  "pairSave": {
+    "message": "Save this pair",
+    "description": "Button: save the current learning + my language as a pair"
+  },
+  "pairRemove": {
+    "message": "Remove pair",
+    "description": "Tooltip: remove a saved pair"
+  },
+  "pairAutoLabel": {
+    "message": "Pick the pair by the video's language",
+    "description": "Checkbox: pick the pair by the video's spoken language"
+  },
+  "pairsHint": {
+    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself.",
+    "description": "Explains saved pairs"
+  },
+  "pairsEmpty": {
+    "message": "Choose a language you are learning above, then save the pair.",
+    "description": "No saved pairs yet"
+  },
+  "pairSwitched": {
+    "message": "Switched to $PAIR$",
+    "placeholders": {
+      "pair": {
+        "content": "$1",
+        "example": "العربية → Русский"
+      }
+    },
+    "description": "Notice on the player: the saved language pair was switched automatically"
   }
 }

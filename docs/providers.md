@@ -1,0 +1,58 @@
+# Provider order and recommended models
+
+Every provider list in Subtwin (translation and Spoken Captions) is shown in
+three groups:
+
+1. **Free and local**: your own server or a model on this computer. Nothing to pay.
+2. **Global providers**: the well-known international APIs.
+3. **China market**: providers built for the Chinese market (they work abroad too).
+
+Inside each group the order is best value first: price for short subtitle
+lines together with translation quality. The model marked "recommended" in
+each provider is the default for new setups; "List models with my key" always
+shows everything your key can use.
+
+Prices checked on 2026-12-11 (USD per 1M tokens, input / output; TTS per 1M
+characters unless noted). They change often: check the provider's own page.
+
+## Translation
+
+| Group | Provider | Recommended model | Price | Free tier |
+|---|---|---|---|---|
+| Free | Custom (OpenAI-compatible), Ollama, LM Studio | your choice | free | yes |
+| Global | Google Gemini | gemini-flash-lite-latest | about $0.25 / $1.50 (Flash-Lite) | yes |
+| Global | Anthropic Claude | claude-haiku-5-5 | from $0.10 / $0.50 | small starter credit |
+| Global | OpenAI | gpt-6-luna | $0.10 / $0.50 | limited |
+| Global | Groq | llama-3.3-70b-versatile | gpt-oss-20b $0.17 / $0.36 | yes, rate limited |
+| Global | Mistral | mistral-small-latest | about $0.15 / $0.60 | no API free tier |
+| Global | DeepL | (translation API) | per character | DeepL API Free |
+| Global | OpenRouter | many | varies | free variants |
+| Global | xAI Grok | grok-4.7 | $2 / $6 | no |
+| China | Alibaba Model Studio | qwen-flash | among the cheapest | new-user tokens |
+| China | DeepSeek | deepseek-flash | $0.15 / $0.60 off-peak, $0.30 / $1.20 peak | no |
+| China | Zhipu GLM, Kimi, Doubao, SiliconFlow | from your key | varies | some |
+
+## Spoken Captions (TTS)
+
+| Group | Provider | Default | Price | Free tier |
+|---|---|---|---|---|
+| Free | Your browser's own voices, Custom (OpenAI-compatible) | | free | yes |
+| Global | Gemini TTS | gemini-3.8-flash-lite-tts | $0.50 text + $6 audio per 1M tokens (2026), double from 2027 | yes |
+| Global | Google Cloud TTS | Chirp 3 HD | $30 | 1M chars/month |
+| Global | Azure Speech | Multilingual neural | about $15 | 500K chars/month |
+| Global | OpenAI TTS | gpt-4o-mini-tts | token billed; tts-1 $15 | no. Shuts down 2027-01-06 |
+| Global | ElevenLabs | Multilingual v2 | $40 to $80 | 10K chars/month |
+| China | Qwen-TTS | qwen3-tts-flash | | |
+
+Note: OpenAI retires tts-1, tts-1-hd and gpt-4o-mini-tts on 2027-01-06; its
+replacement is a Realtime model, which Subtwin does not speak yet.
+
+## Sources
+
+- Vendor pages: aistudio.google.com/docs/pricing and /docs/speech-generation,
+  developers.openai.com/api/docs/deprecations and /models,
+  platform.claude.com/docs/en/models/overview, console.groq.com/docs/models,
+  docs.mistral.ai models overview, docs.grok.com/developers/models,
+  api-docs.deepseek.com/quick_start/pricing.
+- Comparison pages (not vendors): morphllm.com/llm-api, modelgrep.com/pricing,
+  assemblyai.com/blog/tts-api-pricing, texttolab.com/pricing.

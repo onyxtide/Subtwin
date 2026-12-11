@@ -1,12 +1,12 @@
-// content.js — isolated world.
+// content.js: isolated world.
 // Renders YouTube bilingual subtitles as a single non-overlapping layer.
 //
 // Two paths:
-//   (A) CUE MODE  — inject.js (MAIN world) captures the player's pot-bearing
+//   (A) CUE MODE: inject.js (MAIN world) captures the player's pot-bearing
 //       timedtext URL, fetches json3 cues (+ optional tlang translation aligned
 //       cue-for-cue), and posts them here. We drive an overlay off currentTime,
 //       switching PER-SENTENCE (no per-word jitter).
-//   (B) FALLBACK  — if no cues arrive (nocues), fall back to v1 rendered-scrape:
+//   (B) FALLBACK: if no cues arrive (nocues), fall back to v1 rendered-scrape:
 //       poll .ytp-caption-segment every 200ms, debounce gtx translate.
 (() => {
   "use strict";
@@ -28,8 +28,8 @@
   // language; a reader who chose German on an English Chrome had German
   // menus in the popup and English ones in the player (twenty-three
   // strings: the corner menu, the whole summary panel, the handle and
-  // toggle titles, the dub toast). The chosen table comes from the worker —
-  // a content script cannot fetch its own extension's files — and until it
+  // toggle titles, the dub toast). The chosen table comes from the worker:
+  // a content script cannot fetch its own extension's files, and until it
   // arrives, or on "auto", lookups fall through to chrome.i18n as before.
   let uiTable = null;
   function uiSubst(entry, subs) {
@@ -63,13 +63,13 @@
     targetLang: "zh-CN",
     uiLocale: "auto",          // interface language (popup/options); the four
                                // strings this file shows follow the browser
-                               // locale — accepted, see the design spec
+                               // locale: accepted, see the design spec
     ttsEnabled: false,         // read the translation line aloud (needs a
                                // configured read-aloud provider; off by default)
     ttsVolume: 100,            // spoken line's own loudness, 0-100 (Audio.volume)
     ttsDuckPct: 25,            // original audio while a line speaks, as % of the
                                // user's own volume (inject.js ducks to this)
-    // Steady cruise — backdoor keys: no UI, no locale strings; tuned by ear
+    // Steady cruise: backdoor keys: no UI, no locale strings; tuned by ear
     // from the console until the defaults settle. In a dense stretch speech
     // is floored at ttsCruiseRate and EVERY line ships a fit of
     // ttsCruiseVideo × the user's own rate, instead of per-line firefighting.
@@ -100,6 +100,17 @@
     // Pinyin over Chinese lines: "unknown" = only words not marked as known
     // (click a word to mark it), "all", or "off".
     pinyinMode: "unknown",
+    // Hovering a word of the learning language says it out loud: "browser" =
+    // the browser's own voices (free, nothing leaves the machine), "voice" =
+    // the Spoken Captions provider, "off" = silent.
+    hoverSpeak: "browser",
+    // Saved language pairs [{learn, native}] and whether a video in one of
+    // their learning languages switches to that pair on its own.
+    langPairs: [],
+    pairAuto: true,
+    // Readings and word cards from the reader's own AI model (the translation
+    // provider) instead of the free endpoint. Off by default: it costs tokens.
+    wordAi: false,
     engine: "auto",              // "auto" | "tlang" | "gtx" | "byo" (source of
                                  // truth since 3.4; "byo" = own key, since 3.6)
     backend: "tlang",            // legacy pre-3.4 key ("tlang" | "gtx"); kept as a
@@ -147,7 +158,7 @@
   // The stored font value -> font-family, through the one builder in fonts.js
   // (loaded before this file by the manifest). A "f:<id>" value is a font from
   // the reader's computer; the fifteen keys that shipped through 3.6 still map
-  // to the stacks they always had. The builder quotes and escapes the name —
+  // to the stacks they always had. The builder quotes and escapes the name:
   // it is the only outside string this script ever writes into CSS.
   function fontStack(key) {
     const F = self.YTDS_FONTS;
@@ -284,7 +295,7 @@
   const PREFETCH_AHEAD = 12;    // warm this many upcoming cues' gtx translations
   const ZERO_DUR_FLOOR_MS = 1000; // min visible window for a trailing zero-dur cue
 
-  // sentence groups — gtx "smart sentences" mode. ASR cues are time slices, not
+  // sentence groups: gtx "smart sentences" mode. ASR cues are time slices, not
   // sentences; translating them one by one is broken BY INPUT (word sense and
   // word order need the whole sentence). So when there is no tlang data at all
   // we rebuild sentences from the cues and translate those instead. Built only
@@ -294,7 +305,7 @@
   // Sentence spans for READING ALOUD ONLY, built when YouTube supplies the
   // translation (tlang) and the track is the scrolling ASR kind. There the
   // captions arrive as running fragments and YouTube translates each fragment
-  // on its own, so a cue's translation can be a single word — "from an"
+  // on its own, so a cue's translation can be a single word: "from an"
   // becomes "从", and the voice reads one character, alone, as a sentence.
   // Grouping them for the VOICE fixes that without touching what is drawn:
   // the captions still pair fragment with fragment, as they must, because
@@ -305,8 +316,8 @@
   let speechSpans = null;       // [{startIdx,endIdx}] | null
   let cueToSpan = null;         // cue idx -> span idx | null
   let activeGroupIdx = -1;      // group of the active cue (-1 when none/per-cue)
-  let cueTrackKind = "";        // "asr" | "manual" | "" — from inject's captured URL
-  let cueSameLang = false;      // track already speaks the target language —
+  let cueTrackKind = "";        // "asr" | "manual" | "": from inject's captured URL
+  let cueSameLang = false;      // track already speaks the target language:
                                 // nothing to translate, render single-line
   // The language the second line is translated INTO for the cues on screen,
   // as the page side decided it (forLang). With a learning language set it is
@@ -353,7 +364,7 @@
     return tl || settings.targetLang;
   }
   let cueTrackId = "";          // normKey of the track the caches were filled
-                                // for — a switch invalidates them
+                                // for: a switch invalidates them
   let gtxNetFails = 0;          // consecutive network-dead gtx failures (group mode)
   let gtxFellBack = false;      // this video: auto engine fell back to tlang
   let tlangGated = false;       // worker says YouTube's translation endpoint is
@@ -391,11 +402,11 @@
   let exportSeq = 0;                  // correlation id for export-request round-trips
   const exportWaiters = new Map();   // exportId -> { resolve, timer }
 
-  // v3.4 engine migration — READ-side only, never written back. "engine" is the
+  // v3.4 engine migration: READ-side only, never written back. "engine" is the
   // source of truth; pre-3.4 versions stored only "backend". A stored gtx was a
   // deliberate choice (the old default was tlang) so it survives; everything
   // else lands on "auto". Not writing back keeps not-yet-updated devices on the
-  // same sync profile working — old code would read "auto" as gtx.
+  // same sync profile working: old code would read "auto" as gtx.
   function normalizeEngine(got) {
     const e = got && got.engine;
     if (e === "auto" || e === "tlang" || e === "gtx" || e === "byo") return e;
@@ -404,13 +415,13 @@
 
   // ---- orphaned content script ---------------------------------------------
   // Chrome leaves the PREVIOUS content script running in every open tab when
-  // the extension is reloaded or updated — a store update does this to every
+  // the extension is reloaded or updated: a store update does this to every
   // user with YouTube open, not just to us in development. Its timers keep
   // firing, and the first chrome.* call throws "Extension context invalidated":
   // one uncaught error per tick in the page console and in chrome://extensions,
   // an overlay that has quietly stopped translating, and a drag whose position
-  // is never saved. Notice it, take the overlay away — this page belongs to the
-  // new script now — and go quiet. The tab's next load gets a live one.
+  // is never saved. Notice it, take the overlay away: this page belongs to the
+  // new script now, and go quiet. The tab's next load gets a live one.
   let orphaned = false;
   let navPollTimer = null;
   // Declared here, with the other things goOrphan has to switch off, so it can
@@ -444,8 +455,8 @@
     try { if (localVoicesTake && window.speechSynthesis) window.speechSynthesis.removeEventListener("voiceschanged", localVoicesTake); } catch (_e) { /* ignore */ }
     // The paused flag lives on speechSynthesis, survives us, and cancel() does
     // not clear it (see ttsFollowPause). An instance that is torn down while
-    // holding a pause — an extension reload, which is every ↻ during
-    // development — leaves the engine paused for the whole browser, and every
+    // holding a pause: an extension reload, which is every ↻ during
+    // development: leaves the engine paused for the whole browser, and every
     // later utterance anywhere, including the settings page's Preview, is
     // queued into it and says nothing. Hand it back before dying.
     try {
@@ -483,7 +494,7 @@
         got = got || {};
         settings = { ...DEFAULTS, ...got };
         // The interface-language table is asked of the worker only when an
-        // override is set. On "auto" — every fresh install — nothing is
+        // override is set. On "auto" (every fresh install) nothing is
         // asked: a plain video must be able to play without one worker call
         // (the no-traffic scenarios pin that), and chrome.i18n already
         // answers in the right language then.
@@ -515,7 +526,7 @@
   // Held so teardown can take it back. An orphaned script kept answering
   // storage changes: flip any setting in the popup afterwards and the dead
   // tab put its overlay back and started talking to a worker that is not
-  // there — the one listener goOrphan did not remove.
+  // there: the one listener goOrphan did not remove.
   const onStorageChanged = (changes, area) => {
     if (orphaned) return;
     if (area === "sync" && changes.uiLocale) {
@@ -544,17 +555,17 @@
     if ("enabled" in changes && settings.enabled) armBlankWatch();
     // The in-player menu shows these same keys. Flipped from the popup or
     // another tab while it is open, its ticks went stale and the next press
-    // acted on what the screen showed — the opposite of what was wanted. And
+    // acted on what the screen showed: the opposite of what was wanted. And
     // with the whole extension switched off elsewhere, a live menu was left
     // floating over a player whose overlay had just been torn down.
     paintMenuRows();
     if ("enabled" in changes && !settings.enabled) closeMenu();
     // Read-aloud off, or a different voice/provider: what is queued or sounding
-    // belongs to the old setting — stop it rather than letting it finish wrong.
+    // belongs to the old setting: stop it rather than letting it finish wrong.
     // targetLang belongs here too, and did not use to: it goes down the recue
     // path, which clears the translation cache and bumps the CUE epoch but not
     // the read-aloud one. So a line already in flight came back and was spoken
-    // — in the language the viewer had just moved off — over an overlay that
+    // - in the language the viewer had just moved off: over an overlay that
     // was blank, waiting for the new one. The window survived that on its own
     // (a held line is only used when its text still matches), but the line on
     // screen had no such check.
@@ -571,7 +582,7 @@
         "ttsProvider" in changes || "ttsVoice" in changes || langMoved) {
       ttsStop();
     }
-    // The complaint belonged to the old configuration — keeping it would make a
+    // The complaint belonged to the old configuration: keeping it would make a
     // fresh provider look broken before it has been asked for a single line.
     // Region is in this list and not in the one above: it changes nothing that
     // is queued, but it is exactly what turns a failing Azure into a working one.
@@ -579,7 +590,7 @@
     // it off and on is what a reader does when they see one, and the same
     // complaint coming back before the re-enabled engine has been asked for a
     // single line reads as "still broken". The language is here because
-    // unsupportedTarget asks the reader to change it — a complaint that outlives
+    // unsupportedTarget asks the reader to change it: a complaint that outlives
     // being obeyed is telling them to do the thing they just did.
     if ("ttsProvider" in changes || "ttsVoice" in changes || "ttsRegion" in changes ||
         langMoved || ("ttsEnabled" in changes && settings.ttsEnabled)) {
@@ -590,7 +601,7 @@
     // belongs to the voice it was measured on.
     if ("ttsProvider" in changes || "ttsVoice" in changes) ttsLocalNetEma = 0;
     // Loudness is a live control: the options slider should be audible on the
-    // line that is speaking, not on the next one. Duck depth stays per-line —
+    // line that is speaking, not on the next one. Duck depth stays per-line:
     // it is sent with each duck message, and restore compares what was SET.
     if ("ttsVolume" in changes && ttsAudio) {
       try { ttsAudio.volume = Math.max(0, Math.min(1, settings.ttsVolume / 100)); }
@@ -599,9 +610,9 @@
     // Duck depth is live too, while a line is actually ducking. The two sliders
     // now sit next to each other in the popup: one of them answering on the
     // next line and the other at once reads as the slower one being broken.
-    // Off-air it needs no message — the next duck carries the new depth.
+    // Off-air it needs no message: the next duck carries the new depth.
     // localUtter as well as ttsAudio: the browser's own voice is the provider
-    // everybody starts on, and it has no audio element — so on the default
+    // everybody starts on, and it has no audio element, so on the default
     // engine this slider did nothing at all while a line was being read, which
     // is the only time it does anything.
     if ("ttsDuckPct" in changes &&
@@ -609,7 +620,7 @@
       ttsDuck(true, ttsFit);
     }
     // Same-language/dedupe paints depend on WHICH line is visible (the single
-    // line migrates to whichever is shown) — re-render the active cue, and
+    // line migrates to whichever is shown): re-render the active cue, and
     // re-process the scraped caption, under the new setting instead of leaving
     // the box empty until the next caption change.
     if ("showOriginal" in changes) {
@@ -649,7 +660,11 @@
         cueList && cueList[activeCueIdx]) {
       setOriginal(cueList[activeCueIdx].text);
     }
-    if (area === "sync" && "pinyinMode" in changes) rewriteLines();
+    if (area === "sync" && ("wordAi" in changes || "byoProvider" in changes || "byoModel" in changes)) {
+      wordInfoCache.clear();
+      if (globalThis.DS_PINYIN && DS_PINYIN.clearReadings) DS_PINYIN.clearReadings();
+      rewriteLines();
+    } else if (area === "sync" && "pinyinMode" in changes) rewriteLines();
   };
   try { chrome.storage.onChanged.addListener(onStorageChanged); } catch (_e) { /* ignore */ }
 
@@ -724,7 +739,7 @@
     // Six-dot grip rather than a move cross: the dots are the universal
     // "you can drag this" symbol (tables, task boards, list rows all use it),
     // while arrows read as "this is a move tool". Laid out 3x2 to match the
-    // horizontal bar — a 2x3 column in a wide bar looks like a mistake.
+    // horizontal bar: a 2x3 column in a wide bar looks like a mistake.
     handleEl.innerHTML =
       '<svg viewBox="0 0 17 12" fill="currentColor">' +
       '<circle cx="3.5" cy="3.5" r="1.5"/><circle cx="8.5" cy="3.5" r="1.5"/>' +
@@ -804,7 +819,7 @@
   // The grip is invisible until the pointer is near the player, which is exactly
   // why people never find it (a store review said "there are only three
   // positions"). New installs get it shown, and gently pulsed, on their first
-  // few videos. The counter is written by background.js on install ONLY —
+  // few videos. The counter is written by background.js on install ONLY:
   // upgrades must not pester people who already know how to drag.
   let hintedThisVideo = false;
 
@@ -831,7 +846,7 @@
   // The corner menu gets the same bargain: a 9px arrow is the door to
   // read-aloud, copy, summary and settings, and nobody finds it unprompted
   // (the owner's call, 2026-09-01: teach it in onboarding AND pulse it).
-  // Unlike the grip, UPDATES seed this one too — the menu is new, so
+  // Unlike the grip, UPDATES seed this one too: the menu is new, so
   // long-time users have never seen the arrow either (background.js seeds
   // once). Opened once = discovered = retired for good.
   let menuHintedThisVideo = false;
@@ -841,7 +856,7 @@
 
   // The words half of the hint: a one-time callout above the button saying
   // what the arrow IS. The pulse alone was judged too small on the real
-  // machine (the arrow is 9px; owner, 2026-09-01) — the bubble carries the
+  // machine (the arrow is 9px; owner, 2026-09-01): the bubble carries the
   // meaning and is itself the door: clicking it opens the menu.
   function hideMenuBubble() {
     if (menuBubbleTimer) { clearTimeout(menuBubbleTimer); menuBubbleTimer = null; }
@@ -855,7 +870,7 @@
     const b = document.createElement("div");
     b.className = "ytds-menu-bubble";
     b.textContent = ct("menuHintBubble",
-      "朗读、视频总结、选中复制——都在这个小箭头菜单里");
+      "朗读、视频总结、选中复制，都在这个小箭头菜单里");
     b.addEventListener("click", (e) => {
       e.stopPropagation();
       e.preventDefault();
@@ -901,7 +916,7 @@
     const player = getPlayer();
     if (!player) return;
     dragging = true;
-    dragMoved = false;              // no real movement yet — a bare click won't persist
+    dragMoved = false;              // no real movement yet: a bare click won't persist
     dragStartX = e.clientX;
     dragStartY = e.clientY;
     // Record the offset between the pointer and the overlay's CURRENT center so
@@ -949,7 +964,7 @@
     const cx = e.clientX - dragGrabDx;
     const cy = e.clientY - dragGrabDy;
     // The stored position is the box CENTRE, so clamping it to 0..100 still lets
-    // half the box hang outside the player — dragging to the bottom cut the
+    // half the box hang outside the player: dragging to the bottom cut the
     // lower subtitle line in half (reported on both windowed and fullscreen).
     // Clamp by half the box, and leave room above it for the grip, which lives
     // outside the box and would otherwise be pushed off-screen at the top.
@@ -1026,7 +1041,7 @@
       liftRaf = 0;
       computeLift();
       // The controls the menu is anchored to just slid away: a menu floating
-      // alone over the picture is debris — it goes with them. On the EDGE
+      // alone over the picture is debris: it goes with them. On the EDGE
       // into autohide only, never on mere presence of the class: unrelated
       // class churn while the bar is already hidden must not eat the menu
       // (the rig's player is even BORN with ytp-autohide).
@@ -1047,10 +1062,10 @@
 
   // A dragged position is stored as the box CENTRE, so it stays valid only for
   // the box size it was chosen with. A later, longer subtitle wraps to two lines
-  // and the box grows both ways from that centre — which is how the bottom line
+  // and the box grows both ways from that centre, which is how the bottom line
   // ended up cut off again after the drag-time clamp (intermittent, because it
   // depends on how long the next sentence happens to be). So re-clamp on every
-  // relayout: text change, resize, fullscreen. In memory only — persisting on
+  // relayout: text change, resize, fullscreen. In memory only: persisting on
   // every caption change would be write spam, and the stored value gets clamped
   // again on the next paint anyway.
   function clampCustomIntoView() {
@@ -1073,7 +1088,7 @@
     // Instantly, not over the 0.18s `top` transition that content.css uses for
     // the control-bar lift: this is a hard constraint, and animating it left the
     // box measurably outside the player for the whole transition (28px for
-    // ~180ms in the geometry rig — long enough to screenshot, which is how it
+    // ~180ms in the geometry rig: long enough to screenshot, which is how it
     // was reported). The lift keeps its easing; only the correction skips it.
     overlay.classList.add("ytds-notrans");
     applyPosition();
@@ -1116,7 +1131,7 @@
         }
       }
     } catch (_e) { /* ignore */ }
-    // Hysteresis: the bar's own hover states wiggle its rect by a few px —
+    // Hysteresis: the bar's own hover states wiggle its rect by a few px:
     // absorb that instead of re-animating the overlay for every pixel.
     if (lift && controlsLift && Math.abs(lift - controlsLift) <= 4) return;
     if (lift !== controlsLift) {
@@ -1126,7 +1141,7 @@
   }
 
   // Player size changes without a class mutation (window resize, theater
-  // toggle mid-hover) — re-check on resize too.
+  // toggle mid-hover): re-check on resize too.
   window.addEventListener("resize", scheduleLift);
 
   // Apply ONLY positioning (shared by styleOverlay + live drag feedback).
@@ -1158,7 +1173,7 @@
 
   // Which language each line is in, so the browser picks that language's
   // glyphs. Han characters are drawn differently in Chinese, Japanese and
-  // Taiwanese typography — 直 角 骨 社 are not the same shape — and a browser
+  // Taiwanese typography，直 角 骨 社 are not the same shape, and a browser
   // told nothing falls back to whatever its own default is. Measured with
   // Chrome's own CSS.getPlatformFontsForNode, 2026-09-03, on a stock macOS:
   //   no lang        -> PingFang SC / Songti SC   (Simplified Chinese forms)
@@ -1174,12 +1189,63 @@
     // inject's trackLangOf hands back whatever the URL said, uncleaned, and
     // YouTube does emit legacy and odd values. A malformed tag and "und"
     // both behave EXACTLY like setting nothing (measured across 17 shapes),
-    // so an unchecked value would silently buy nothing — the worst way for
+    // so an unchecked value would silently buy nothing: the worst way for
     // this to fail, because the overlay looks fine and is still wrong.
     const v = String(raw || "").trim();
     if (!v || v.toLowerCase() === "und") return "";
     try { new Intl.Locale(v); } catch (_e) { return ""; }
     return v;
+  }
+
+  // ---- saved language pairs --------------------------------------------------
+  // A pair is a learning language and "My language" together (Arabic for a
+  // Russian speaker, Chinese for the same reader). With pairAuto on, a video
+  // spoken in a pair's learning language switches to that pair, once per
+  // video, so the reader's own pick later in the video stands.
+  let autoPairFor = "";
+  function pairList() {
+    const raw = Array.isArray(settings.langPairs) ? settings.langPairs : [];
+    return raw.filter((p) => p && typeof p.learn === "string" && p.learn && typeof p.native === "string" && p.native);
+  }
+  function spokenBase(c) {
+    const b = String(c || "").toLowerCase().split(/[-_]/)[0];
+    return ({ cmn: "zh", iw: "he", in: "id", nb: "no", tl: "fil" })[b] || b;
+  }
+  function langAutonym(code) {
+    try {
+      const n = new Intl.DisplayNames([code], { type: "language" }).of(code);
+      return n ? n.charAt(0).toLocaleUpperCase(code) + n.slice(1) : code;
+    } catch (_e) { return code; }
+  }
+  function pairLabel(p) { return langAutonym(p.learn) + " \u2192 " + langAutonym(p.native); }
+  function isCurrentPair(p) {
+    return sameLangCode(p.learn, settings.learnLang) && sameLangCode(p.native, settings.targetLang);
+  }
+  function applyPair(p) {
+    if (!p) return;
+    // Storage first, settings after: the change listener compares old and new
+    // to decide that the cues must be fetched again for the new pair.
+    extCall(() => chrome.storage.sync.set({ learnLang: p.learn, targetLang: p.native }));
+  }
+  function maybeAutoPair(data) {
+    if (!settings.pairAuto || fileActive()) return false;
+    const vid = currentVideoId;
+    if (!vid || autoPairFor === vid) return false;
+    const spoken = String((data && data.audioLang) || trackLang() || "");
+    if (!spoken) return false;
+    autoPairFor = vid;
+    const pairs = pairList();
+    if (!pairs.length) return false;
+    const sb = spokenBase(spoken);
+    // Already learning it, or a video in the reader's own language: stay.
+    if (spokenBase(settings.learnLang) === sb || spokenBase(settings.targetLang) === sb) return false;
+    // Prefer a pair that keeps the reader's current own language.
+    const hits = pairs.filter((p) => spokenBase(p.learn) === sb);
+    const p = hits.find((x) => sameLangCode(x.native, settings.targetLang)) || hits[0];
+    if (!p || isCurrentPair(p)) return false;
+    applyPair(p);
+    showNotice(tsub("pairSwitched", [pairLabel(p)], "Switched to $1$"), false, 4000);
+    return true;
   }
 
   function trackLang() {
@@ -1192,7 +1258,7 @@
   }
 
   // The settings pane's font list asks "can this font draw the language of
-  // the videos you watch?" — so the original languages of recent videos are
+  // the videos you watch?", so the original languages of recent videos are
   // remembered, on this machine only, newest first, five at most. One write
   // per new language, none for the same language again.
   let langSeenLast = "";
@@ -1225,7 +1291,7 @@
     }
     // The translation line is in the language the reader chose. When the track
     // is already in that language the overlay shows one line carrying the
-    // original text — and that line is still in the target language, which is
+    // original text, and that line is still in the target language, which is
     // what makes it the same-language case, so there is nothing special here.
     const t = langTag(transLang());
     if (transEl.getAttribute("lang") !== t) {
@@ -1293,7 +1359,7 @@
 
   // Hide the container only when there is no VISIBLE content. A line counts as
   // empty if its layer is turned off (showOriginal/showTranslation) OR it has
-  // no text — so a disabled-but-non-empty layer does not keep the box open.
+  // no text, so a disabled-but-non-empty layer does not keep the box open.
   function updateEmptyState() {
     if (!overlay) return;
     const oEmpty = !settings.showOriginal || !origEl.textContent;
@@ -1301,24 +1367,24 @@
     const empty = oEmpty && tEmpty;
     overlay.classList.toggle("ytds-empty", empty);
     // The moment there is something on screen is the moment the grip is worth
-    // pointing at — before that there is no box to drag.
+    // pointing at: before that there is no box to drag.
     if (!empty) { maybeHintHandle(); maybeHintMenu(); }
     // Synchronously, in the same task as the text change: leaving this to the
     // rAF in scheduleLift() let a taller line paint one frame outside the
     // player before being pulled back (measured 76px of overflow for a frame
     // at a large font size).
     clampCustomIntoView();
-    scheduleLift();                // text height changed — re-check the bar gap
+    scheduleLift();                // text height changed: re-check the bar gap
   }
 
   // Writing textContent replaces the node's children, which destroys any
-  // Selection inside it — even when the string is identical. Three things
+  // Selection inside it: even when the string is identical. Three things
   // write these lines while a reader could be dragging across them: the "…"
   // placeholder 400ms in, the translation landing afterwards, and a late
   // per-cue reply. Selecting a line while the video played therefore lost the
   // selection twice before the words even settled. Hold the write instead;
   // the pending text is flushed when the selection collapses. Nothing about
-  // the clock is touched — cueTick, the look-ahead and read-aloud all carry
+  // the clock is touched: cueTick, the look-ahead and read-aloud all carry
   // on, only these two nodes stand still.
   let pendingOrig = null, pendingTrans = null;
   function selectionInside(el) {
@@ -1335,11 +1401,23 @@
     // The same line written again (the cue loop repaints) must not rebuild
     // the word spans under the pointer: the hover card and the click on a
     // word both hold on to them.
-    if (!force && el.__dsRaw === text && el.__dsMode === settings.pinyinMode) return;
-    if (wordCardFor && el.contains(wordCardFor)) hideWordCard();
-    el.__dsMode = settings.pinyinMode;
-    if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode);
+    const modeKey = settings.pinyinMode + "|" + (settings.learnLang || "");
+    if (!force && el.__dsRaw === text && el.__dsMode === modeKey) return;
+    let keepIdx = -1;
+    if (wordCardFor && el.contains(wordCardFor)) {
+      // A press on the card (to study, known) redraws the same line: the card
+      // stays on the word it was opened for. A new line closes it.
+      if (wordCardHover && el.__dsRaw === text) keepIdx = [...el.querySelectorAll(".ytds-w")].indexOf(wordCardFor);
+      if (keepIdx < 0) hideWordCard();
+    }
+    el.__dsMode = modeKey;
+    if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode, settings.learnLang);
     else { el.textContent = text; el.__dsRaw = text; }
+    if (keepIdx >= 0) {
+      const again = el.querySelectorAll(".ytds-w")[keepIdx];
+      if (again && wordCardFor && again.dataset.w === wordCardFor.dataset.w) wordCardFor = again;
+      else hideWordCard();
+    }
   }
   // The known-word list changed (here or in another tab): redraw both lines
   // from their raw text so a word just marked loses its pinyin at once.
@@ -1439,7 +1517,7 @@
   // An advert, a track switch or a torn-down overlay must not be held back by
   // a selection: the hold exists for late TRANSLATIONS, and holding the BLANK
   // kept the previous sentence painted over an ad for as long as the viewer's
-  // selection lived — the exact bug the ad branch was written to prevent.
+  // selection lived: the exact bug the ad branch was written to prevent.
   function forceBlankLines() {
     pendingOrig = null;
     pendingTrans = null;
@@ -1467,16 +1545,16 @@
   // The overlay is a CHILD of #movie_player, not a layer under it, so the
   // moment a line accepts the pointer its events bubble straight up to the
   // player and YouTube pauses the video on the click. mousedown is stopped
-  // (never prevented — preventing it is what starts a selection) and so is
+  // (never prevented: preventing it is what starts a selection) and so is
   // contextmenu, or right-click-copy would open YouTube's menu instead of the
   // browser's.
   //
   // The stray click is the other half: press on a line, drag off it, release
   // over the picture, and the click event fires on their nearest common
-  // ancestor — the player. One click, eaten in the capture phase, only when a
+  // ancestor: the player. One click, eaten in the capture phase, only when a
   // press on a line started it.
   // Two flags, two lifetimes. selectGesture lives from a press on a line to
-  // ITS OWN mouseup — and several real gestures end without any click at all
+  // ITS OWN mouseup, and several real gestures end without any click at all
   // (ctrl-click opening a context menu, a press dragged out of the window),
   // which left the old single flag armed until it ate the viewer's next
   // honest click on the player. The mouseup decides whether the ONE click
@@ -1500,10 +1578,11 @@
     const word = w.dataset.w;
     const nowKnown = !DS_PINYIN.isKnown(word);
     const tr = wordTrCache.get(word + "|" + settings.targetLang) || "";
-    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang } : null);
+    const wl = w.dataset.l || (settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN");
+    DS_PINYIN.setKnown(word, nowKnown, nowKnown ? { tr, lang: settings.targetLang, l: wl, py: w.dataset.py || "" } : null);
     if (nowKnown && !tr) {
       // Fill the list's translation in when it arrives, without blocking.
-      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang }); });
+      wordTranslate(word, (t2) => { if (t2 && DS_PINYIN.isKnown(word)) DS_PINYIN.setKnown(word, true, { tr: t2, lang: settings.targetLang, l: wl }); });
     }
     hideWordCard();
   }
@@ -1532,19 +1611,99 @@
   }
   function onWordOver(e) {
     const w = wordAt(e);
+    if (w) clearTimeout(wordCardHideTimer);
     if (!w || w === wordCardFor) return;
     clearTimeout(wordCardTimer);
     wordCardTimer = setTimeout(() => showWordCard(w), 220);
   }
+  // Leaving the word starts a short grace: long enough to cross the gap onto
+  // the card (its buttons: say it again, to study, known), short enough that
+  // the card does not linger over the picture.
+  let wordCardHideTimer = 0, wordCardHover = false;
+  const WORD_CARD_GRACE_MS = 260;
   function onWordOut(e) {
     const w = wordAt(e);
     if (!w) return;
     if (e.relatedTarget && w.contains(e.relatedTarget)) return;
     clearTimeout(wordCardTimer);
-    hideWordCard();
+    if (e.relatedTarget && wordCardEl && wordCardEl.contains(e.relatedTarget)) return;
+    scheduleHideWordCard();
+  }
+  function scheduleHideWordCard() {
+    clearTimeout(wordCardHideTimer);
+    wordCardHideTimer = setTimeout(() => { if (!wordCardHover) hideWordCard(); }, WORD_CARD_GRACE_MS);
+  }
+  function makeWordCard() {
+    const el = document.createElement("div");
+    el.className = "ytds-wordcard";
+    // The card's presses are the card's: never the player's play/pause.
+    for (const ev of ["mousedown", "mouseup", "click", "dblclick", "pointerdown", "pointerup"]) {
+      el.addEventListener(ev, (e) => e.stopPropagation());
+    }
+    el.addEventListener("mouseenter", () => { wordCardHover = true; clearTimeout(wordCardHideTimer); });
+    el.addEventListener("mouseleave", (e) => {
+      wordCardHover = false;
+      if (e.relatedTarget && wordCardFor && wordCardFor.contains(e.relatedTarget)) return;
+      scheduleHideWordCard();
+    });
+    return el;
+  }
+  const WC_SVG = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+  const WC_ICON = {
+    say: '<svg ' + WC_SVG + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
+    star: '<svg ' + WC_SVG + '><path d="M12 3.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z"/></svg>',
+    known: '<svg ' + WC_SVG + '><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
+  };
+  function wordMeta(w) {
+    const word = w.dataset.w;
+    return { tr: wordTrCache.get(word + "|" + settings.targetLang) || "", lang: settings.targetLang,
+      l: wordLangOf(w), py: w.dataset.py || "" };
+  }
+  function wcActions(w) {
+    const word = w.dataset.w;
+    const row = wcEl("div", "ytds-wc-actions");
+    const mk = (cls, icon, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ytds-wc-btn " + cls;
+      b.innerHTML = icon;
+      const sp = wcEl("span", "", label);
+      b.appendChild(sp);
+      return b;
+    };
+    const say = mk("ytds-wc-say", WC_ICON.say, t("wordCardSay", "Say it"));
+    say.addEventListener("click", () => speakWord(word, wordLangOf(w)));
+    const star = mk("ytds-wc-star", WC_ICON.star, t("wordCardStudy", "To study"));
+    const knownB = mk("ytds-wc-knownb", WC_ICON.known, t("wordCardKnownBtn", "Known"));
+    const paint = () => {
+      const st = DS_PINYIN.isStudy && DS_PINYIN.isStudy(word), kn = DS_PINYIN.isKnown(word);
+      star.setAttribute("aria-pressed", st ? "true" : "false");
+      knownB.setAttribute("aria-pressed", kn ? "true" : "false");
+    };
+    star.addEventListener("click", () => {
+      if (!DS_PINYIN.setStudy) return;
+      const on = !DS_PINYIN.isStudy(word);
+      const meta = wordMeta(w);
+      DS_PINYIN.setStudy(word, on, on ? meta : null);
+      if (on && !meta.tr) wordTranslate(word, (t2) => {
+        if (t2 && DS_PINYIN.isStudy(word)) DS_PINYIN.setStudy(word, true, Object.assign(meta, { tr: t2 }));
+      });
+      setTimeout(paint, 0);
+    });
+    knownB.addEventListener("click", () => {
+      const on = !DS_PINYIN.isKnown(word);
+      DS_PINYIN.setKnown(word, on, on ? wordMeta(w) : null);
+      setTimeout(paint, 0);
+    });
+    paint();
+    row.append(say, star, knownB);
+    return row;
   }
   function hideWordCard() {
     clearTimeout(wordCardTimer);
+    clearTimeout(wordCardHideTimer);
+    wordCardHover = false;
+    clearTimeout(wordSpeakTimer);
     wordCardFor = null;
     if (wordCardEl) wordCardEl.remove();
   }
@@ -1684,14 +1843,124 @@
     cx = Math.min(Math.max(cx, pr.left + half + 6), pr.right - half - 6);
     wordCardEl.style.left = Math.round(cx - or.left) + "px";
   }
+  // Words of any other learning language: reading, meaning in my language and
+  // the dictionary senses, from the worker (free endpoint, or the AI model).
+  const wordInfoCache = new Map();
+  function wordInfoFor(word, lang, cb) {
+    const key = lang + "|" + settings.targetLang + "|" + word;
+    if (wordInfoCache.has(key)) { cb(wordInfoCache.get(key)); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "wordInfo", word, lang, targetLang: settings.targetLang }, (resp) => {
+        if (chrome.runtime.lastError || !resp || !resp.ok) { cb(null); return; }
+        wordInfoCache.set(key, resp);
+        if (wordInfoCache.size > 400) wordInfoCache.delete(wordInfoCache.keys().next().value);
+        cb(resp);
+      }));
+    if (!sent) cb(null);
+  }
+  function showWordCardGeneric(w) {
+    const word = w.dataset.w, lang = w.dataset.l;
+    wordCardEl.textContent = "";
+    wordCardEl.dir = "auto";
+    const top = wcEl("div", "ytds-wc-top");
+    const hz = wcEl("span", "ytds-wc-hz ytds-wc-word", word);
+    hz.lang = lang;
+    hz.dir = "auto";
+    const off = globalThis.DS_TRANSLIT ? DS_TRANSLIT.romanize(word, lang) : "";
+    const py = wcEl("span", "ytds-wc-py", w.dataset.py || off || "");
+    top.append(hz, py);
+    const tr = wcEl("div", "ytds-wc-tr", "…");
+    const dict = wcEl("div", "ytds-wc-dict");
+    const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
+      ? t("wordCardKnown", "Known. Click to unmark")
+      : t("wordCardMark", "Click to mark as known"));
+    wordCardEl.append(top, tr, dict, wcActions(w), hint);
+    overlay.appendChild(wordCardEl);
+    placeWordCard(w);
+    wordInfoFor(word, lang, (info) => {
+      if (wordCardFor !== w) return;
+      if (!info) { tr.textContent = ""; placeWordCard(w); return; }
+      if (!py.textContent && info.roman && info.roman !== word) py.textContent = info.roman;
+      tr.textContent = info.tr && info.tr.toLowerCase() !== word.toLowerCase() ? info.tr : "";
+      dict.textContent = "";
+      for (const sn of (info.senses || []).slice(0, 3)) {
+        const row = wcEl("div", "ytds-wc-sense");
+        row.append(wcEl("span", "ytds-wc-spy", sn.pos), wcEl("span", "", sn.terms.join(", ")));
+        dict.appendChild(row);
+      }
+      if (info.example) dict.appendChild(wcEl("div", "ytds-wc-ety", info.example));
+      if (info.tr) wordTrCache.set(word + "|" + settings.targetLang, info.tr);
+      placeWordCard(w);
+    });
+  }
+  // ---- hover pronunciation ---------------------------------------------------
+  // The word is said once the pointer rests on it a little longer than the
+  // card needs, so sweeping across a line stays silent. A line Spoken
+  // Captions is saying right now is never cut off for a word.
+  let wordSpeakTimer = 0, wordAudio = null, wordAudioUrl = "";
+  const WORD_SPEAK_DWELL_MS = 280;
+  function wordLangOf(w) {
+    if (w.dataset.l) return w.dataset.l;
+    return settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN";
+  }
+  function stopWordAudio() {
+    if (wordAudio) { try { wordAudio.pause(); } catch (_e) { /* ignore */ } wordAudio = null; }
+    if (wordAudioUrl) { URL.revokeObjectURL(wordAudioUrl); wordAudioUrl = ""; }
+  }
+  function speakWordBrowser(word, lang) {
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
+    // Spoken Captions on the browser's voices: its line has the speaker.
+    if (settings.ttsEnabled && synth.speaking) return;
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = lang;
+      const v = pickLocalVoice(synth, "", lang);
+      if (v) u.voice = v;
+      u.rate = 0.9;
+      u.volume = Math.max(0, Math.min(1, (settings.ttsVolume == null ? 100 : settings.ttsVolume) / 100));
+      synth.speak(u);
+    } catch (_e) { /* no voice for this language: stay silent */ }
+  }
+  function speakWord(word, lang) {
+    stopWordAudio();
+    if (settings.hoverSpeak !== "voice") { speakWordBrowser(word, lang); return; }
+    const sent = extCall(() => chrome.runtime.sendMessage(
+      { type: "ttsSpeak", text: word, targetLang: lang, urgent: true }, (resp) => {
+        if (chrome.runtime.lastError || !resp || !resp.ok) { speakWordBrowser(word, lang); return; }
+        if (resp.local || !resp.b64) { speakWordBrowser(word, lang); return; }
+        try {
+          const d = ttsDecode(resp.b64, resp.mime);
+          stopWordAudio();
+          wordAudio = d.audio; wordAudioUrl = d.url;
+          d.audio.volume = Math.max(0, Math.min(1, (settings.ttsVolume == null ? 100 : settings.ttsVolume) / 100));
+          d.audio.play().catch(() => {});
+        } catch (_e) { speakWordBrowser(word, lang); }
+      }));
+    if (!sent) speakWordBrowser(word, lang);
+  }
+  function armWordSpeak(w) {
+    clearTimeout(wordSpeakTimer);
+    if (!settings.hoverSpeak || settings.hoverSpeak === "off") return;
+    wordSpeakTimer = setTimeout(() => {
+      if (wordCardFor !== w || !w.isConnected) return;
+      speakWord(w.dataset.w, wordLangOf(w));
+    }, WORD_SPEAK_DWELL_MS);
+  }
   function showWordCard(w) {
     if (!overlay || !w.isConnected || !globalThis.DS_PINYIN) return;
     const word = w.dataset.w;
-    wordCardFor = w;
-    if (!wordCardEl) {
-      wordCardEl = document.createElement("div");
-      wordCardEl.className = "ytds-wordcard";
+    armWordSpeak(w);
+    if (w.dataset.l) {
+      wordCardFor = w;
+      if (!wordCardEl) wordCardEl = makeWordCard();
+      showWordCardGeneric(w);
+      return;
     }
+    if (wordCardEl) wordCardEl.removeAttribute("dir");
+    wordCardFor = w;
+    if (!wordCardEl) wordCardEl = makeWordCard();
     wordCardEl.textContent = "";
     const top = wcEl("div", "ytds-wc-top");
     const hz = wcEl("span", "ytds-wc-hz", word);
@@ -1704,18 +1973,24 @@
     const hint = wcEl("div", "ytds-wc-hint", DS_PINYIN.isKnown(word)
       ? t("wordCardKnown", "Known. Click to unmark")
       : t("wordCardMark", "Click to mark as known"));
-    wordCardEl.append(top, tr, dict, hint);
+    wordCardEl.append(top, tr, dict, wcActions(w), hint);
     overlay.appendChild(wordCardEl);
     placeWordCard(w);
     wordTranslate(word, (text) => {
       if (wordCardFor !== w) return;
-      tr.textContent = text && text !== word ? text : "—";
+      tr.textContent = text && text !== word ? text : "";
       placeWordCard(w);
     });
     wordDict(word, (d) => {
       if (wordCardFor !== w) return;
       wcRenderDict(dict, d, word, py.textContent);
       placeWordCard(w);
+      // With the AI model on, an example sentence joins the dictionary.
+      if (settings.wordAi) wordInfoFor(word, wordLangOf(w), (info) => {
+        if (wordCardFor !== w || !info || !info.example) return;
+        dict.appendChild(wcEl("div", "ytds-wc-ety", info.example));
+        placeWordCard(w);
+      });
     });
   }
   function onLineMouseDown(e) {
@@ -1769,7 +2044,7 @@
       ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3])
       : (+m[1]) * 60 + (+m[2]);
   }
-  // The ORIGINAL track feeds the model (translate+summarize in one pass — the
+  // The ORIGINAL track feeds the model (translate+summarize in one pass: the
   // reply is asked for in targetLang); stamps ride in the text so chapters
   // can only anchor to marks that exist.
   function sumRows() {
@@ -1804,7 +2079,7 @@
   let sumEl = null;
   let sumEpoch = 0;               // bumped on close: in-flight replies are stale
   // The last finished summary, and what it was a summary OF. Closing the panel
-  // and opening it again used to re-run the whole thing — a second full charge
+  // and opening it again used to re-run the whole thing: a second full charge
   // against the reader's own quota for a result they had just read. The key is
   // the track, the provider and the target language: change any of the three
   // and it is a different summary, so the price is quoted again.
@@ -1827,7 +2102,7 @@
       sumEl = sumNode("div", "ytds-sum");
       sumEl.addEventListener("mousedown", (e) => e.stopPropagation());
       // The panel opens INSIDE the player, so focus stayed on the player and
-      // its buttons were a long tab away. It takes focus itself — the panel,
+      // its buttons were a long tab away. It takes focus itself: the panel,
       // not a button in it: the export dialog can put focus on its confirm key
       // because it owns the page, but here the space bar belongs to YouTube,
       // and a focused "Summarize" would turn Pause into Spend.
@@ -1860,7 +2135,7 @@
     if (sec < 0) return;
     SITE.seek(sec);                  // Netflix must seek through its player API
   }
-  // TLDR: line, "@ stamp title" chapters, "- point" bullets — the contract
+  // TLDR: line, "@ stamp title" chapters, "- point" bullets, the contract
   // sumOnceMessages/sumReduceMessages pin on the worker side. Parsed
   // tolerantly: a line that fits nothing joins the open chapter as a point.
   function sumRender(text, failedParts) {
@@ -1873,7 +2148,7 @@
       const tl = line.match(/^TLDR[::]\s*(.*)$/i);
       if (tl) { body.appendChild(sumNode("p", "ytds-sum-tldr", tl[1])); continue; }
       // The stamps ride the input as [m:ss], and a model that copies them
-      // verbatim writes "@ [0:44] title" — measured on qwen2.5:7b live. The
+      // verbatim writes "@ [0:44] title", measured on qwen2.5:7b live. The
       // brackets are welcome either way; only the stamp inside them matters.
       const ch = line.match(/^@\s*\[?(\d+:\d{2}(?::\d{2})?)\]?\s*(.*)$/);
       if (ch) {
@@ -1881,7 +2156,7 @@
         // One grid per chapter: the stamp sits in the first column and both
         // the title and every point that follows sit in the second. The
         // points used to be siblings of the stamp indented by a fixed 46px,
-        // which is the width of "0:05" and nothing else — an hour-long video
+        // which is the width of "0:05" and nothing else, an hour-long video
         // stamps 1:02:33 and the text under it stopped lining up with the
         // heading it belonged to.
         const sec = sumNode("section", "ytds-sum-sec");
@@ -1905,7 +2180,7 @@
   // language on the translate side, each is self-contained (none names a field
   // or a button this panel does not have), and each is something the reader
   // can act on. "Try again later" stays for the one code it is actually true
-  // of — rate limiting — and for anything unrecognised: said over a rejected
+  // of (rate limiting) and for anything unrecognised: said over a rejected
   // key or an empty account it sent the reader back to press the same button
   // on the same broken setup.
   function sumErrLine(code) {
@@ -1913,10 +2188,10 @@
       return ct("byoErrAuth", "Key 被拒绝（401）：检查是不是完整复制、是不是还有效。");
     }
     if (code === "quota") {
-      return ct("byoErrQuota", "这个账号本期的余额或额度已经用完——去服务商后台充值或等下个周期。");
+      return ct("byoErrQuota", "这个账号本期的余额或额度已经用完，去服务商后台充值或等下个周期。");
     }
     if (code === "forbidden") {
-      return ct("byoErrForbidden", "服务商拒绝了这次调用（403）。通常不是 Key 写错了，而是这个账号不被允许这样调用——余额不足、实名认证还没做、这个模型没开通，或者所在地区受限。去服务商后台看看账号状态。");
+      return ct("byoErrForbidden", "服务商拒绝了这次调用（403）。通常不是 Key 写错了，而是这个账号不被允许这样调用，余额不足、实名认证还没做、这个模型没开通，或者所在地区受限。去服务商后台看看账号状态。");
     }
     if (code === "netfail") {
       return ct("byoErrNetfail", "连不上这个接口(网络或区域限制)。");
@@ -2003,14 +2278,14 @@
     if (!rows.length) {
       const body = sumBody();
       // Two different empties. With the overlay switched off there are no rows
-      // because we tore them down, not because the video has none — saying
+      // because we tore them down, not because the video has none: saying
       // "this video has no caption track" over a video whose captions the
       // reader can see burned into the picture is the product being wrong
       // about something the reader can check.
       if (body) {
         body.appendChild(sumNode("p", null, settings.enabled
           ? ct("sumEmpty", "这支视频没有可用的字幕轨。")
-          : ct("sumNeedSubs", "先把字幕打开再总结——总结是照着字幕轨做的。")));
+          : ct("sumNeedSubs", "先把字幕打开再总结，总结是照着字幕轨做的。")));
       }
       return;
     }
@@ -2041,13 +2316,13 @@
         }
         return;
       }
-      // The whole track leaves the browser and burns the user's own quota —
+      // The whole track leaves the browser and burns the user's own quota:
       // said out loud BEFORE the first request, the export precedent.
       const b2 = sumBody();
       if (!b2) return;
       // Display through the provider's shortKey (the raw short put 「百炼」
       // into nineteen locales here); identity checks above stay on the raw
-      // name — a cache must not change identity with the UI language.
+      // name: a cache must not change identity with the UI language.
       const provName = (info.nameKey && ct(info.nameKey, info.name)) || info.name;
       b2.appendChild(sumNode("p", null,
         tsub("sumConfirm", [provName, String(chunks.length)],
@@ -2060,8 +2335,8 @@
   }
 
   // ---- the in-player menu (behind the toggle button's arrow) ---------------
-  // Entry plan B, picked 2026-08-24: the button keeps its one job — a click
-  // still toggles the subtitles — and a small arrow in its corner pulls out a
+  // Entry plan B, picked 2026-08-24: the button keeps its one job, a click
+  // still toggles the subtitles, and a small arrow in its corner pulls out a
   // menu with the high-frequency switches, so turning read-aloud or
   // select-and-copy on or off no longer needs the popup. Every row writes the
   // SAME sync key the popup writes and lets storage.onChanged do the real
@@ -2086,7 +2361,7 @@
     return out;
   }
 
-  // One stroke family for the menu (1.8px, round caps, currentColor) — the
+  // One stroke family for the menu (1.8px, round caps, currentColor): the
   // in-player equivalent of provider-icons' single visual system. Static
   // markup only; the label is set with textContent, never markup. The
   // selection glyph is two subtitle lines with the top one boxed: an I-beam
@@ -2095,15 +2370,17 @@
   const MENU_ICONS = {
     enabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M6.5 12.2h6.5M6.5 15.4h9.5"/></svg>',
     ttsEnabled: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4.5 10v4h3l4.5 3.8V6.2L7.5 10h-3z"/><path d="M15.2 9.6a3.6 3.6 0 0 1 0 4.8M17.6 7.6a6.6 6.6 0 0 1 0 8.8"/></svg>',
+    hoverSpeak: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 17l3.6-10h.8L12 17M5.4 13.4h5.2"/><path d="M15 9.8a3 3 0 0 1 0 4.4M17.6 7.6a6.2 6.2 0 0 1 0 8.8"/></svg>',
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
+    pair: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 7h9M8.5 5v2c0 3.5-2 6-4.5 7M6 10c1 2 3 3.6 5.5 4.4"/><path d="M12.5 19l3.5-9 3.5 9M13.7 16.2h4.6"/></svg>',
     subFile: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 13h6M9.5 16.5h4"/></svg>',
     subEarlier: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>',
     subLater: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></svg>',
     subRemove: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 7l10 10M17 7L7 17"/></svg>',
     openOptions: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><circle cx="12" cy="12" r="3.1"/><path d="M12 4.6v2.2M12 17.2v2.2M4.6 12h2.2M17.2 12h2.2M6.9 6.9l1.5 1.5M15.6 15.6l1.5 1.5M17.1 6.9l-1.5 1.5M8.4 15.6l-1.5 1.5"/></svg>'
   };
-  // The right-hand slot: an empty box that fills with a check — the shape
+  // The right-hand slot: an empty box that fills with a check, the shape
   // says "this is a switch" even while it is off, which the bare hover-only
   // checkmark never managed. The settings row carries the leave arrow.
   const MENU_STATE_SVG = '<svg class="ytds-mi-state" ' + MENU_SVG_ATTRS + '><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.4"/><path class="ytds-check" d="M8 12.3l2.7 2.7 5.4-6"/></svg>';
@@ -2312,6 +2589,14 @@
     // Its own SHORT key, not the popup checkbox's sentence: a menu row is a
     // name, and the sentence wrapped to two lines and read as an action.
     { key: "selectText", label: () => ct("menuSelectText", "选中复制") },
+    // Not a boolean: off / the browser's voices / the Spoken Captions voice.
+    // The row switches it off and back on to the voice it had.
+    { key: "hoverSpeak", label: () => ct("menuHoverSpeak", "Say words on hover"),
+      get: () => !!settings.hoverSpeak && settings.hoverSpeak !== "off",
+      set: (on) => {
+        if (!on && settings.hoverSpeak !== "off") hoverSpeakLast = settings.hoverSpeak;
+        return on ? (hoverSpeakLast || "browser") : "off";
+      } },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
     { key: "subFile", label: () => ct("menuSubFile", "Load subtitle file (SRT/VTT)"), action: true,
@@ -2326,22 +2611,40 @@
       run: () => extCall(() => chrome.runtime.sendMessage({ type: "openOptions" })) }
   ];
 
+  let hoverSpeakLast = "";
+  function menuRowOn(row) { return row.get ? row.get() : !!settings[row.key]; }
   function closeMenu() {
     if (menuEl) { try { menuEl.remove(); } catch (_e) { /* ignore */ } menuEl = null; }
     // Paired with the "true" openMenu sets. Left standing, a screen reader goes
-    // on announcing a menu that is not on the page — and openMenu calls this
+    // on announcing a menu that is not on the page, and openMenu calls this
     // first thing, so the flag has to be lowered here rather than only where
     // the reader dismissed it.
     if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
   }
 
+  // The switches, then one row per saved language pair (two or more: with a
+  // single pair there is nothing to switch to), then the actions.
+  let menuRowsNow = MENU_ROWS;
+  function menuRows() {
+    const pairs = pairList();
+    if (pairs.length < 2) return MENU_ROWS;
+    const rows = MENU_ROWS.slice();
+    const at = rows.findIndex((r) => r.action);
+    const pr = pairs.slice(0, 8).map((p, i) => ({
+      key: "pair" + i, icon: "pair", label: () => pairLabel(p),
+      get: () => isCurrentPair(p),
+      pick: () => applyPair(p)
+    }));
+    rows.splice(at < 0 ? rows.length : at, 0, ...pr);
+    return rows;
+  }
   function paintMenuRows() {
     if (!menuEl) return;
     for (const el of menuEl.querySelectorAll(".ytds-mi[data-key]")) {
       const k = el.getAttribute("data-key");
-      const def = MENU_ROWS.find((r) => r.key === k);
+      const def = menuRowsNow.find((r) => r.key === k);
       if (!def || def.action) continue;                    // action rows, not switches
-      el.setAttribute("aria-pressed", settings[k] ? "true" : "false");
+      el.setAttribute("aria-pressed", menuRowOn(def) ? "true" : "false");
     }
   }
 
@@ -2351,7 +2654,7 @@
     const player = getPlayer();
     if (!player || !toggleBtn || !toggleBtn.isConnected) return;
     // Opened once = the arrow is discovered: retire the first-run pulse for
-    // good (one write, ever — the guard keeps every later open silent).
+    // good (one write, ever: the guard keeps every later open silent).
     if (!menuHintKilled) {
       menuHintKilled = true;
       toggleBtn.classList.remove("ytds-menu-hint");
@@ -2361,14 +2664,14 @@
     menuEl = document.createElement("div");
     menuEl.className = "ytds-menu";
     if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
-    // Presses inside the menu are the menu's business — they must neither
+    // Presses inside the menu are the menu's business: they must neither
     // close it (the document listener below) nor pause the player.
     menuEl.addEventListener("mousedown", (e) => e.stopPropagation());
     // Arrow keys walk the rows, Home/End jump to the ends, and both wrap. The
     // popup's two menus have done this since they were written; this one was
     // reachable only by Tab, which also walks straight out of the menu and
     // leaves it open behind you. Every key here is swallowed before the player
-    // sees it — arrows are seek and volume out there.
+    // sees it: arrows are seek and volume out there.
     menuEl.addEventListener("keydown", (e) => {
       const keys = ["ArrowDown", "ArrowUp", "Down", "Up", "Home", "End", "Tab"];
       if (keys.indexOf(e.key) < 0) return;
@@ -2392,35 +2695,56 @@
       else next = at >= last ? 0 : at + 1;
       try { rows[next].focus(); } catch (_e) { /* ignore */ }
     });
-    for (const row of MENU_ROWS) {
+    menuRowsNow = menuRows();
+    let pairSep = false;
+    for (const row of menuRowsNow) {
       if (row.show && !row.show()) continue;
-      // The switches and the actions live apart: ONE visible seam before the
-      // first action row is what tells a row that flips from a row that does.
-      if (row.action && !menuEl.querySelector(".ytds-msep")) {
+      // The pairs are a choice of one, set apart from the on/off switches.
+      if (row.pick && !pairSep) {
+        pairSep = true;
         const sep = document.createElement("div");
         sep.className = "ytds-msep";
+        menuEl.appendChild(sep);
+      }
+      // The switches and the actions live apart: ONE visible seam before the
+      // first action row is what tells a row that flips from a row that does.
+      if (row.action && !menuEl.querySelector(".ytds-msep-act")) {
+        const sep = document.createElement("div");
+        sep.className = "ytds-msep ytds-msep-act";
         menuEl.appendChild(sep);
       }
       const b = document.createElement("button");
       b.type = "button";
       b.className = "ytds-mi";
       b.setAttribute("data-key", row.key);
-      b.innerHTML = (MENU_ICONS[row.key] || "") +
+      b.innerHTML = (MENU_ICONS[row.icon || row.key] || "") +
         '<span class="ytds-mi-label"></span>' +
         (row.action ? (row.keep ? "" : MENU_GO_SVG) : MENU_STATE_SVG);
       b.querySelector(".ytds-mi-label").textContent = row.label();
-      if (!row.action) b.setAttribute("aria-pressed", settings[row.key] ? "true" : "false");
+      if (!row.action) b.setAttribute("aria-pressed", menuRowOn(row) ? "true" : "false");
       b.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
         if (orphaned) { closeMenu(); return; }
         if (row.action) {
           // A content script has no openOptionsPage; the worker opens the
-          // settings page, and the summary panel opens itself — each action
+          // settings page, and the summary panel opens itself: each action
           // row carries its own run().
           if (row.run) row.run();
           if (row.keep) { paintSourceInfo(); return; }   // timing nudges stay open
           closeMenu();
+          return;
+        }
+        if (row.pick) {
+          row.pick();
+          paintMenuRows();
+          return;
+        }
+        if (row.set) {
+          const val = row.set(!menuRowOn(row));
+          settings[row.key] = val;
+          paintMenuRows();
+          extCall(() => chrome.storage.sync.set({ [row.key]: val }));
           return;
         }
         const next = !settings[row.key];
@@ -2431,11 +2755,11 @@
         // Read-aloud is the one key whose storage round-trip is audible: the
         // press said off, a reply already in flight said a whole line, and
         // onChanged only stopped things a beat later. Do locally what the
-        // listener would do — stop now, and on the way back on offer the line
+        // listener would do: stop now, and on the way back on offer the line
         // on screen to the engine instead of waiting for the next boundary.
         if (row.key === "ttsEnabled") {
           // ttsStop here survives mutation for the same reason the reply-path
-          // check does — each currently covers for the other — and is kept for
+          // check does (each currently covers for the other) and is kept for
           // the same reason: it is the half that silences audio ALREADY
           // speaking, which no reply-side check can reach.
           if (!next) ttsStop();
@@ -2459,7 +2783,7 @@
     menuEl.style.bottom = Math.max(48, Math.round(pr.bottom - br.top) + 4) + "px";
     player.appendChild(menuEl);
     // Never taller than the player: a mini-player is ~225px high, and richer
-    // rows would run the first ones off its top — lower the anchor instead
+    // rows would run the first ones off its top: lower the anchor instead
     // (the redesign review's height audit; measured, not assumed).
     // Small embeds first cap the menu's own height (it scrolls past that),
     // then the anchor comes down if the capped menu still overflows the top.
@@ -2505,8 +2829,8 @@
   }
   document.addEventListener("mousedown", onDocMouseDownForMenu, true);
   // Escape closes it too. The menu is a popup over the picture and everything
-  // else that behaves like one in this extension — the popup's two inline
-  // panels, the engine tip — already answers Escape; this one only closed by
+  // else that behaves like one in this extension: the popup's two inline
+  // panels, the engine tip: already answers Escape; this one only closed by
   // clicking elsewhere, which on a video means clicking the video.
   // NOT the summary panel: closing that by accident throws away something the
   // reader may have paid for, and leaving it out is a decision, not an
@@ -2514,7 +2838,7 @@
   function onKeyDownForMenu(e) {
     if (orphaned || !menuEl) return;
     if (e.key !== "Escape" && e.key !== "Esc") return;
-    // The BUTTON gets the focus back. It used to be the arrow — a span,
+    // The BUTTON gets the focus back. It used to be the arrow: a span,
     // which cannot take focus at all, so focus() did nothing and the keyboard
     // fell back to the document and had to start over.
     closeMenu();
@@ -2525,20 +2849,20 @@
 
   // ---- in-player quick toggle (YouTube control bar) ------------------------
   // A small button in the player's right-controls that flips the whole
-  // extension on/off without opening the popup — handy when a video has
+  // extension on/off without opening the popup: handy when a video has
   // burned-in subtitles and the overlay would just overlap them.
   let toggleBtn = null;
   let controlsObserver = null;
   let controlsObserved = null;   // the element it is bound to
 
   function ensureToggleButton(retries) {
-    // A retry can still be pending from before the reload — the controls were
-    // not ready yet — and it must not put a dead button into a player the live
+    // A retry can still be pending from before the reload: the controls were
+    // not ready yet, and it must not put a dead button into a player the live
     // script has already taken over.
     if (orphaned) return;
     const player = getPlayer();
     const rc = SITE.toggleButtonHost(player);
-    if (!rc) {                              // controls not ready yet — retry briefly
+    if (!rc) {                              // controls not ready yet: retry briefly
       if (retries > 0) setTimeout(() => ensureToggleButton(retries - 1), 500);
       return;
     }
@@ -2616,7 +2940,7 @@
   // Bound to whichever control bar exists NOW: YouTube rebuilds this element,
   // and moving between a watch page and a short swaps the player outright. The
   // guard used to be "already observing, nothing to do", which left the
-  // observer watching an element no longer on the page — so on the second
+  // observer watching an element no longer on the page, so on the second
   // player the watchdog that puts our button back was quietly not running.
   // Same shape liftObserver already uses.
   function observeControls(rc) {
@@ -2655,14 +2979,14 @@
   // The overlay needs the player to actually FETCH a timedtext track (that is
   // how inject.js gets the pot-bearing URL). So when the extension is on we turn
   // YouTube's CC on for the user by clicking the native button; turning the
-  // extension off restores it — but only if WE were the ones who turned it on.
+  // extension off restores it, but only if WE were the ones who turned it on.
   let weEnabledCC = false;
 
   function ensureCaptionsOn(retries) {
     if (!settings.enabled) return;
     // Scope to the ACTIVE player: a shorts page keeps a hidden #movie_player
     // whose CC button must not be clicked (it toggles the wrong player). The
-    // chromeless shorts player has no CC button at all — retries simply lapse
+    // chromeless shorts player has no CC button at all: retries simply lapse
     // and inject.js nudges the captions module instead.
     const player = getPlayer();
     const cc = SITE.ccButton(player);
@@ -2676,7 +3000,7 @@
       // after the button exists. Treating that as "no captions on this video"
       // made auto-enable give up on cold loads (SPA navs were fast enough to
       // never hit it). Keep retrying within the window; a video with genuinely
-      // no track just lets the retries lapse — clicking never happens either way.
+      // no track just lets the retries lapse: clicking never happens either way.
       if (retries > 0) setTimeout(() => ensureCaptionsOn(retries - 1), 600);
       return;
     }
@@ -2763,9 +3087,9 @@
   // caught up on (a late voice is a wrong voice); leaving the video drops
   // everything; the player's own audio is ducked through inject.js while a
   // line is speaking, and politely restored. The worker does the synthesis and
-  // the byte cache — this side only decides WHEN, and holds one Audio at a time.
+  // the byte cache: this side only decides WHEN, and holds one Audio at a time.
   // How long a decoded line may take to report how long it is. These are blob
-  // URLs already in memory, so this is not a slow decode allowance — it is the
+  // URLs already in memory, so this is not a slow decode allowance: it is the
   // point past which the decode is not going to happen and the bytes have to
   // go back.
   const TTS_META_MS = 4000;
@@ -2778,20 +3102,20 @@
   // from how long a line takes to say. The ceiling above covers a long spoken
   // line; using it here too meant a line that never made a sound at all held
   // the video quiet for half a minute. Ten seconds is generous for the slowest
-  // of these — Chrome's own network-backed voices fetch their audio — and a
+  // of these (Chrome's own network-backed voices fetch their audio) and a
   // local voice that has not started by then is not going to.
   const TTS_LOCAL_START_MS = 10000;
   // Milliseconds a character is worth. An estimate, not a measurement: it has
   // to cover the slowest of the languages this reads, which are the CJK ones
   // at roughly four to five characters a second, so it is far too generous for
-  // a Latin line. That is the right direction to be wrong in — the ceiling
+  // a Latin line. That is the right direction to be wrong in: the ceiling
   // catches the long ones, and holding the video quiet a moment too long is a
   // smaller fault than talking over the voice.
   const TTS_LOCAL_PER_CHAR_MS = 240;
   // …but that ceiling is the wrong RULER for sizing. 240ms/char is a
   // Chinese/Japanese pace; a Latin, Cyrillic, Greek or Arabic line is read
   // about three times as fast, and sizing it against 240 called nearly every
-  // English line "does not fit" — the picture sat at 0.85× of the viewer's
+  // English line "does not fit": the picture sat at 0.85× of the viewer's
   // speed for the whole video (D156). The ruler is seeded per script and then
   // learned from this machine's own finished lines (start→end, whole
   // utterances only), biased long: a cut tail costs more than a late release.
@@ -2812,8 +3136,8 @@
     const seed = cls === "cjk" ? TTS_LOCAL_PER_CHAR_MS : TTS_LOCAL_PER_CHAR_MS_LATIN;
     const per = realMs * (rate > 0 ? rate : 1) / len;
     // A real voice lands within a band around the seed (CJK 120–600 ms a
-    // character, Latin 40–200). A sample outside it — an `end` that fired
-    // early, a line cut off, a synthetic voice in a test rig — teaches
+    // character, Latin 40–200). A sample outside it: an `end` that fired
+    // early, a line cut off, a synthetic voice in a test rig: teaches
     // nothing, and the first honest sample only nudges the seed: one line is
     // not a measurement of the voice.
     if (per < seed * 0.5 || per > seed * 2.5) return;
@@ -2826,21 +3150,21 @@
   const TTS_LOCAL_GRACE_MS = 500;
   // The speak()→start hole of Chrome's NETWORKED built-in voices (D34): a
   // conservative default until a real measurement exists, then a moving
-  // average, capped — past the cap it is the never-begins watchdog's problem.
+  // average, capped: past the cap it is the never-begins watchdog's problem.
   const TTS_LOCAL_NET_PENALTY_MS = 1200;
   const TTS_LOCAL_NET_PENALTY_MAX = 3000;
   let ttsLocalNetEma = 0;       // reset when the voice or provider changes
   let localTimer = 0;
   // Lines decoded but not yet on air, by cue index. Their bytes live in a
   // closure inside ttsPlay, so this is the only handle anything else has on
-  // them — ttsStop uses it to empty the room, and each new line uses it to
+  // them: ttsStop uses it to empty the room, and each new line uses it to
   // free the ones it has just made pointless.
   const ttsPendingRelease = new Map();
   let ttsEpoch = 0;             // bumped on stop: any in-flight reply is stale
   let ttsAudio = null;
   // Whether the video was paused the last time we looked. The voice follows
   // the video: pausing means stop, not "finish the sentence over a frozen
-  // frame" — and while it finished, the video's own sound stayed held down
+  // frame", and while it finished, the video's own sound stayed held down
   // underneath it. Polled rather than listened for, because the element is
   // replaced on every navigation and a listener would have to be re-attached
   // each time; the cue loop already has the element in its hand every 120ms.
@@ -2855,7 +3179,7 @@
   let ttsSkipGroup = -1;        // which group the provisional skips belong to
   let ttsSkipCharged = 0;       // how many were charged against it
   // Synthesis runs ahead of playback: idx -> { text, audio, url, bytes }.
-  // One line ahead — which is what this was — is only enough while every line
+  // One line ahead (which is what this was) is only enough while every line
   // is long. On a run of short cues the answer for line N+1 lands after its
   // cue has already gone by, and the run goes quiet; that is the shape the
   // real-device report described, and the reason B2 exists. Several lines
@@ -2863,7 +3187,7 @@
   //
   // The three numbers below are what stop it being unbounded, and they are
   // caps rather than targets: the window is as deep as the caps allow.
-  // How far ahead to look, in SECONDS OF VIDEO — not in cues. A cue is the
+  // How far ahead to look, in SECONDS OF VIDEO, not in cues. A cue is the
   // wrong unit for a buffer: a sentence spans about three of them, so "six
   // cues" was two sentences in group mode, about fourteen seconds, while the
   // translation beside it was already warmed twenty-eight seconds out
@@ -2887,7 +3211,7 @@
   // The first reply's `delete` then freed the SECOND one's slot.
   // The text is here so the fill can see what is already ON THE WAY: a sentence
   // group hands the same words to several cues, and a request still in the air
-  // used to be invisible to that check — the cue after it was bought a second
+  // used to be invisible to that check: the cue after it was bought a second
   // copy of the sentence being fetched.
   let ttsAheadAsking = new Map();
   let ttsAskSeq = 0;
@@ -2904,14 +3228,14 @@
   let ttsSpoken = 0;            // lines spoken on THIS video (popup status)
   // Why the last line stayed silent, as a provider error code. Silence used to
   // be reported only as a rising skip count, on the assumption that anyone who
-  // changed provider had just seen the options page test it — no longer true
+  // changed provider had just seen the options page test it: no longer true
   // now that the popup switches provider by picking a voice. A stored key is
   // not a working one: the key is saved before the test runs, so "saved" also
   // covers "saved, then the test said no region".
   let ttsErr = "";
   // How many lines in a row have failed since the last one that spoke. A
-  // provider that works and then stops — an account running out of quota
-  // halfway through — used to be invisible: the status line only spoke up
+  // provider that works and then stops: an account running out of quota
+  // halfway through: used to be invisible: the status line only spoke up
   // when NOTHING had ever worked, so one good line at the start bought the
   // rest of the video silence.
   //
@@ -2919,7 +3243,7 @@
   // reasoning that one bad line is a hiccup the counts already cover. Two
   // things settled it the other way: the counts are now shown ALONGSIDE the
   // reason rather than replaced by it, so saying why costs nothing; and this
-  // card is not on screen continuously — a fault that clears before anyone
+  // card is not on screen continuously: a fault that clears before anyone
   // opens the popup is never seen, and one that IS seen is true. Staying
   // quiet through the first failure reads as dropping a line and not
   // admitting it.
@@ -2928,11 +3252,11 @@
   // This line's fit (the absolute video rate at which it would just fit), kept
   // only while it is on air so a live duck-depth change can carry it along.
   let ttsFit;
-  // The USER'S playback rate — sampled only while no fit of ours is applied.
+  // The USER'S playback rate: sampled only while no fit of ours is applied.
   // Sizing a line against the live playbackRate reads back our own slowdown:
   // with the video already held at 0.8 the next line computes "fits without
-  // help", ships a duck with no fit, and inject — for whom no-fit means "this
-  // line needs nothing" — snaps the video back to full speed under it. Every
+  // help", ships a duck with no fit, and inject: for whom no-fit means "this
+  // line needs nothing": snaps the video back to full speed under it. Every
   // dense passage then alternates slow/normal and cuts tails (measured on
   // V6IItDAEtjs). Lines must be sized against the rate the user chose.
   // The viewer's own rate, and it comes from ONE place: inject, which is the
@@ -2946,10 +3270,10 @@
   let ttsUserBase = 0;          // 0 = not told yet
   // The absolute rate we last asked for (0 = we are asking for nothing). Set
   // optimistically the moment a duck goes out, then corrected by inject's
-  // report — the element's own ratechange can beat the postMessage back.
+  // report: the element's own ratechange can beat the postMessage back.
   let ttsAsked = 0;
   // The duck currently on the wire pressed the original all the way to 0
-  // (completeness deep-sink) — such a duck is restored, never held.
+  // (completeness deep-sink): such a duck is restored, never held.
   let ttsDuckZero = false;
   // What inject says it is holding right now (0 = it has let go). This is the
   // half the element cannot tell us: clearing a fit and the player actually
@@ -2961,17 +3285,17 @@
   // delta, so only |videoΔ − wallΔ×rate| means anything, never videoΔ alone.
   let ttsTickWall = 0;          // Date.now() at the last cueTick sample
   let ttsTickVid = -1;          // video ms at that sample; -1 = don't judge yet
-  let ttsJumpCuts = 0;          // calibration count only — shown nowhere
-  let ttsOverran = 0;           // lines the NEXT line's takeover cut short — recorded, not acted on
+  let ttsJumpCuts = 0;          // calibration count only: shown nowhere
+  let ttsOverran = 0;           // lines the NEXT line's takeover cut short: recorded, not acted on
   // ---- bounded drift (the debt) --------------------------------------------
   // A dense passage asks for more speech than its cues can hold: measured on
   // V6IItDAEtjs, lines needed 2.4x to fit, while speech caps at 1.4x and the
-  // video may only be slowed to 76% of the viewer's rate — 1.84x between them.
+  // video may only be slowed to 76% of the viewer's rate: 1.84x between them.
   // Past that the old answer was to cut the tail off, every time.
   //
   // The answer here is the one the offline dubbers use, made bounded: let a
   // line START LATE and pay the lateness back out of the gaps that follow.
-  // The debt is how far behind the speech is running, in WALL-CLOCK ms — the
+  // The debt is how far behind the speech is running, in WALL-CLOCK ms: the
   // lag an ear hears. Video ms are worth more than wall ms whenever the video
   // is slowed (at 0.85x, 1200 video ms is 1.4s of waiting), so everything is
   // converted at the rate in force before it is compared with the cap.
@@ -2982,11 +3306,11 @@
   const TTS_DEBT_MAX_MS = 1200;
   // A tlang SPAN may wait longer for the previous tail. Paired 1x runs
   // (2026-09-01, three segments): tlang cut 3/4/3 tails per 75s where gtx cut
-  // none, and the cut rows were late=0 with 1612-2411ms of tail left — healthy
+  // none, and the cut rows were late=0 with 1612-2411ms of tail left: healthy
   // lines whose only fault was a neighbour that ran long, capped at 1200.
   // 2500 covers every one of those measured tails; the ledger (ttsDebtMs)
   // stays clamped at TTS_DEBT_MAX_MS, so sizing, the urgent tier and cruise
-  // all keep their shipped numbers — the lateness a longer wait leaves behind
+  // all keep their shipped numbers: the lateness a longer wait leaves behind
   // shows up in the NEXT line's measured lateNow and shrinks its wait, which
   // is the only backoff this needs (three-way review 2026-09-01: the flat-EXTRA
   // variant was rejected twice over for defeating exactly that decay).
@@ -2994,17 +3318,17 @@
   // Under this the debt is settled: no repayment pressure on the speech rate.
   const TTS_DEBT_CLEAR_MS = 150;
   // Cruise may not UNLOCK while this much is owed. Repayment shortens every
-  // window, which deflates the need figure that cruise votes on — without this
+  // window, which deflates the need figure that cruise votes on, without this
   // the tightest passage would read as roomy, cruise would let the video back
   // to full speed, and the debt would run away.
   const TTS_DEBT_HOLD_MS = 200;
   // The last gear before a cut: past 60% of the cap, a line that still cannot
-  // fit may speak at 1.55x. Not a new ceiling — 1.4x stays the comfortable
+  // fit may speak at 1.55x. Not a new ceiling: 1.4x stays the comfortable
   // one, and this is a state, not a setting.
   const TTS_RATE_MAX = 1.4;
   const TTS_RATE_URGENT = 1.55;
   // What the two existing tiers can absorb between them before anything has
-  // to be borrowed. Slowing the video is itself borrowed time — but borrowed
+  // to be borrowed. Slowing the video is itself borrowed time, but borrowed
   // from the picture, which moves with the speech, so nothing falls behind and
   // nothing is owed. inject will not go below 76% of the viewer's rate
   // (inject.js), so 1.4x speech inside a 0.76x picture fits 1.84x of speech
@@ -3018,7 +3342,7 @@
   // the need it faces scales with the viewer's rate (ownNeed = dur*vRate/own):
   // at 2x the viewer already accepts 2x original audio, yet speech held at 1.4
   // cut the tail of ~84% of dense lines (measured 2026-08-31). So the ceiling
-  // follows the rate — never below the tuned 1.4, never past 2.0 (time-stretch
+  // follows the rate, never below the tuned 1.4, never past 2.0 (time-stretch
   // beyond that turns choppy even with pitch preserved, and 2.0 already
   // matches the tempo the viewer chose). At <=1.4x every number is identical
   // to before (four-way review 2026-09-01, 4/4; the owner's own ask).
@@ -3069,7 +3393,7 @@
   let ttsDebtMs = 0;
   // Every line goes on air a little after its cue: the cue loop samples every
   // 120ms and the bytes still have to decode. That offset is constant, it does
-  // not accumulate, and nobody hears it — but counted as debt it would put the
+  // not accumulate, and nobody hears it, but counted as debt it would put the
   // speech in permanent repayment, hurrying every line of every video to pay
   // back a lag that was never there. Only lateness past this is drift.
   const TTS_DEBT_FLOOR_MS = 300;
@@ -3089,13 +3413,13 @@
   // A ring of the last few sizing and handover decisions, readable over
   // engineStatus, so a "the line lost its last word" report from a live video
   // can be matched to what the sizing believed at that moment. Numbers and cue
-  // indexes only — no line text rides along, so the diagnostic bundle carries
+  // indexes only: no line text rides along, so the diagnostic bundle carries
   // no category of data it did not already carry.
   const TTS_TRACE_MAX = 48;
   const ttsTrace = [];
   // Why the skipped lines were skipped, counted per reason for THIS video. The
   // ring above forgets, and "skipped 2" without a reason is the shape of
-  // question that cost two rounds of guessing to answer — the popup can say
+  // question that cost two rounds of guessing to answer: the popup can say
   // "the translation had not arrived" instead of leaving a bare number that
   // reads like a fault. Counted here rather than at each of the six skip
   // sites, so a seventh cannot be added without its reason coming along.
@@ -3111,14 +3435,14 @@
   // ---- steady cruise -------------------------------------------------------
   // Per-line sizing in a dense stretch was the audible wobble: speech jumping
   // 1.0↔1.4 line to line, the video snapping back at every seam. After two
-  // consecutive tight sizings the pair LOCKS — speech at least ttsCruiseRate,
-  // video at ttsCruiseVideo of the USER'S rate — and holds until three roomy
+  // consecutive tight sizings the pair LOCKS: speech at least ttsCruiseRate,
+  // video at ttsCruiseVideo of the USER'S rate, and holds until three roomy
   // sizings in a row. The hysteresis is the point. While cruising EVERY line
   // ships a fit: a fitless duck snaps the video back (inject shareRate), and
-  // a set module ttsFit also parks the user-rate sampler for the stretch —
+  // a set module ttsFit also parks the user-rate sampler for the stretch:
   // without that, cueTick would read our own 0.85 back as the user's choice.
   let ttsCruiseTight = 0, ttsCruiseLoose = 0, ttsCruising = false;
-  // Votes on the STRUCTURAL need — what the line would have needed inside its
+  // Votes on the STRUCTURAL need: what the line would have needed inside its
   // own cue, with no borrowing. The need that repayment produces is smaller by
   // construction, and voting on that would unlock cruise exactly where the
   // passage is tightest.
@@ -3137,11 +3461,11 @@
         ttsCruising = false;
     }
     if (ttsCruising !== was) ttsTraceAdd({ k: "cru", on: ttsCruising });
-    // in between: keep the state and both counters — flapping here would just
+    // in between: keep the state and both counters, flapping here would just
     // move the square wave one level up
   }
   // `cap` is the ceiling IN FORCE for this line (comfortable or urgent).
-  // Before it existed this clamp hard-coded 1.4 — which made the urgent gear
+  // Before it existed this clamp hard-coded 1.4, which made the urgent gear
   // dead code: the debt clamp below the cap assignment pulled every 1.55 back
   // to 1.4 while the fallback fit had been computed FOR 1.55, so the most
   // urgent lines got a video that slowed less AND speech that never sped up.
@@ -3160,7 +3484,7 @@
     const cAbs = vRate * f;
     return fit != null ? Math.min(fit, cAbs) : cAbs;
   }
-  let ttsSkipped = 0;           // lines skipped on this video — a line whose
+  let ttsSkipped = 0;           // lines skipped on this video: a line whose
                                 // translation wasn't ready, or whose synthesis
                                 // failed; nav resets both
 
@@ -3242,7 +3566,7 @@
     catch (_e) { /* ignore */ }
   }
 
-  // Stop the line the viewer seeked away from — and ONLY that line. Not
+  // Stop the line the viewer seeked away from, and ONLY that line. Not
   // ttsStop: the look-ahead window survives (a short jump forward lands
   // inside it) and the epoch stays (in-flight replies are already refused by
   // the containment test). Not a bare pause either: ttsFollowPause would
@@ -3279,7 +3603,7 @@
 
   // Duck rides ONE message with everything inject.js needs: the duck depth
   // (a setting, sent along because inject has no chrome.*) and, when a line
-  // cannot fit even at 1.4× speech, `fit` — the absolute video rate at which
+  // cannot fit even at 1.4× speech, `fit`: the absolute video rate at which
   // it just would. Volume and rate then restore at the same three points:
   // line end, next line's takeover, ttsStop.
   function ttsFollowPause(paused) {
@@ -3305,7 +3629,7 @@
         // Unconditionally, and this is the whole point: the paused flag lives
         // on speechSynthesis itself, not on the utterance, and cancel() does
         // not clear it. Pause while a line is speaking, then let that line go
-        // away — a video change, a provider change, read-aloud switched off —
+        // away: a video change, a provider change, read-aloud switched off:
         // and there is nothing left holding a reference to resume through. The
         // engine stays paused, every later line is queued into it and says
         // nothing, and pressing play does not help. Pause once and read-aloud
@@ -3328,7 +3652,7 @@
   }
 
   // A line's end is not the passage's end. Releasing the duck between two
-  // lines that nearly touch made dense passages a 25%↔100% square wave — and
+  // lines that nearly touch made dense passages a 25%↔100% square wave, and
   // the release, carrying no fit, snapped the video back to full speed for
   // the seam. When the next line starts within this window, keep the duck
   // (and the fit it carries); the next takeover re-ducks with its own
@@ -3340,7 +3664,7 @@
   function ttsDuckOffOrHold(idx) {
     // A zero-duck never crosses a line boundary as zero: a gap at 0 is
     // silence, and a failed next line would park it there. But restoring all
-    // the way UP and re-muting 300ms later was worse — the round trip's
+    // the way UP and re-muting 300ms later was worse: the round trip's
     // give-back ramp raced the next duck and poisoned the saved volume (the
     // 80→20→15→5→0 walk-down, fixed in inject too), and the full-volume blip
     // between deep lines was its own noise. So the mute is DEMOTED to the
@@ -3366,19 +3690,19 @@
   function ttsDuck(on, fit) {
     if (on && ttsHoldTimer) { clearTimeout(ttsHoldTimer); ttsHoldTimer = 0; }
     // Releasing the duck releases the rate with it. Nothing used to clear
-    // ttsFit when a line simply ENDED — only a stop or a seek did — so between
+    // ttsFit when a line simply ENDED (only a stop or a seek did) so between
     // one line and the next it still held the last line's value, and the
     // sampler below, which only looks while no fit of ours is applied, was
     // shut for the whole gap. On a stretch with no subtitles it stayed shut.
     if (!on) ttsFit = undefined;
     // What we are asking for, written down before the message leaves. inject
     // will confirm it, but its reply can arrive AFTER the element's own
-    // ratechange — and a ratechange with no ask on record reads as the viewer
+    // ratechange, and a ratechange with no ask on record reads as the viewer
     // reaching for the dial.
     ttsAsked = (on && typeof fit === "number" && fit > 0) ? fit : 0;
     // Deep sink fades the original by the ABSOLUTE rate, with the knob as the
     // ceiling. The first cut of this compared fit to 70% of the viewer's OWN
-    // rate — at 2x that muted original playing at 1.0-1.4x absolute, which is
+    // rate: at 2x that muted original playing at 1.0-1.4x absolute, which is
     // perfectly intelligible, and the owner's knob at 100% counted for
     // nothing ("原声直接静音", 2026-09-01). Garble is a property of the
     // absolute playback rate: above 0.7x the original is speech and gets the
@@ -3399,25 +3723,25 @@
     catch (_e) { /* ignore */ }
   }
 
-  // What the user is reading right now — the only text worth speaking. "…" is
+  // What the user is reading right now: the only text worth speaking. "…" is
   // the in-flight placeholder, and same-language videos have nothing to speak.
   // null = nothing to speak, ever (not a skip); "" = not ready (a skip).
-  // A line that is nothing but a bracketed stage note — （笑声）/(Applause)/
-  // [Music] — or a ♪ lyric marker has no voice to give it: null, not a skip.
+  // A line that is nothing but a bracketed stage note，（笑声）/(Applause)/
+  // [Music], or a ♪ lyric marker has no voice to give it: null, not a skip.
   const TTS_STAGE_NOTE = /^[（(\[【〔♪♫♬].*[）)\]】〕♪♫♬]$/;
-  // The line ANY cue would speak — not just the one on screen, and not read
+  // The line ANY cue would speak, not just the one on screen, and not read
   // off the screen. It answers the same question renderTranslationForCue
   // answers, in the same order, minus the painting and minus asking for
   // anything that is missing.
   //
   // Reading transEl.textContent was three problems in one line. It could only
   // ever describe the active cue, so the look-ahead had to get its text from
-  // cue.trans instead — which exists only on a track YouTube translated cue
+  // cue.trans instead, which exists only on a track YouTube translated cue
   // for cue, so on every other track the look-ahead gave up on its first line
   // and each sentence paid a full round trip while its cue was already up. The
   // two sources also disagree legally (dedupeTrans, sameLangLine), and
   // ttsOnCue compares them to decide whether a prefetched line is the line it
-  // wanted — a mismatch quietly threw the audio away and fetched it again. And
+  // wanted: a mismatch quietly threw the audio away and fetched it again. And
   // while a fresh translation is in flight the previous one is still on screen,
   // so the speaker could read out the line before.
   //
@@ -3426,7 +3750,7 @@
   // Join one sentence's worth of YouTube's per-fragment translations. The
   // fragments were cut mid-sentence, so they rejoin without a seam: "从" +
   // "旁观者的角度来看" is the sentence YouTube would have given for the whole
-  // thing. A space goes in only where both sides are wordy scripts — putting
+  // thing. A space goes in only where both sides are wordy scripts: putting
   // one between two CJK characters would be a word break that is not there.
   function tlangSpanText(span) {
     let out = "";
@@ -3467,7 +3791,7 @@
     let text;
     // Under tlang on a scrolling track the voice speaks whole sentences, not
     // the fragments the captions are drawn in: the first cue of a sentence
-    // says all of it, and the fragments it swallowed say nothing at all —
+    // says all of it, and the fragments it swallowed say nothing at all:
     // null, which this contract already defines as "never to be spoken", so
     // they are not charged as skips either.
     if (cueToSpan && speechSpans && cueToSpan[idx] != null) {
@@ -3480,7 +3804,7 @@
     // A stranded mark is the same case as a swallowed fragment: the sentence
     // went out with the cue before, and this one has nothing left to say. It
     // reaches here only on a MANUAL track, where there are no spans to swallow
-    // it — a cloud voice was being sent "。" to pronounce, which spends a
+    // it: a cloud voice was being sent "。" to pronounce, which spends a
     // request to say nothing AND cuts off the sentence still being spoken.
     if (text === undefined && cueAligned && isStrandedMark(cue.trans, origText)) return null;
     if (text === undefined && cueAligned && typeof cue.trans === "string" && cue.trans) {
@@ -3495,7 +3819,7 @@
       if (perCue !== undefined) {
         text = dedupeTrans(perCue, origText);
       } else {
-        // The sentence group this cue belongs to — cueToGroup, not
+        // The sentence group this cue belongs to: cueToGroup, not
         // activeGroupIdx: the group of the cue being asked about, which for a
         // look-ahead is not the group on screen.
         const g = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
@@ -3503,7 +3827,7 @@
           const gCached = transCache.get(groupKey(g));
           // "" is the group-echo marker: the sentence already speaks the
           // target language. What goes on the translation line in that case is
-          // sameLangLine — empty when the original line is showing, the
+          // sameLangLine: empty when the original line is showing, the
           // ORIGINAL TEXT when the user has hidden it, so the video still has
           // subtitles. Speech has to follow the same rule or it contradicts
           // the screen: with the original line hidden, the overlay shows a
@@ -3521,8 +3845,8 @@
     return out;
   }
 
-  // (The guard that used to be documented here — "is the line this audio was
-  // made for still the line on screen" — lived one rewrite and is gone: it
+  // (The guard that used to be documented here: "is the line this audio was
+  // made for still the line on screen": lived one rewrite and is gone: it
   // compared source sentences, and on per-cue aligned answers that let a
   // stale slice take the speaker from the one actually talking. The story,
   // and the claim-based guard that replaced it, are with ttsClaimStillCurrent
@@ -3532,7 +3856,7 @@
   // that is the right call: spoken two seconds late it would talk over the one
   // after it. What was wrong is that nothing ever came back for it. cueTick
   // does not re-enter a cue it is already on, and the reply that fills the
-  // cache paints the screen without telling read-aloud — so on a long sentence
+  // cache paints the screen without telling read-aloud, so on a long sentence
   // the words sat there, unspoken, for their whole seven seconds with room to
   // spare, and the status line said nothing was wrong.
   //
@@ -3544,7 +3868,7 @@
     if (!settings.ttsEnabled || orphaned) return;
     if (activeCueIdx < 0 || !cueList || !cueToGroup) return;
     if (cueToGroup[activeCueIdx] !== gIdx) return;
-    // Paused means stop — the pause follower only acts when the state FLIPS,
+    // Paused means stop: the pause follower only acts when the state FLIPS,
     // so audio started after the pause would have nobody to stop it: it spoke
     // over a frozen frame (measured in the rig). The line is forfeited, same
     // as if its translation had never come. Adverts likewise: cueTick clears
@@ -3556,8 +3880,8 @@
     // then same text in the same group) already stop a second CLAIM from
     // becoming a second voice, so removing this line does not turn any
     // assertion red. What it does turn is a claim that is taken and then
-    // handed straight back — ttsAheadTake pulls the prefetched line out of the
-    // window and the dedupe branch revokes it — for every late reply on a
+    // handed straight back: ttsAheadTake pulls the prefetched line out of the
+    // window and the dedupe branch revokes it: for every late reply on a
     // sentence that is already speaking. Cheap to keep, and the thing it
     // guards is one refactor of ttsOnCue away from being a real double-read.
     if (ttsSpokenIdx >= 0 && cueToGroup[ttsSpokenIdx] === gIdx) return;
@@ -3577,15 +3901,15 @@
   // The original guard was `idx === activeCueIdx`, and it dropped whole
   // sentences: the claim sits on the FIRST slice, the rest of the group
   // dedupes against it, and synthesis outlasts one slice. The first rewrite
-  // compared "same source sentence" instead — and introduced the opposite
+  // compared "same source sentence" instead, and introduced the opposite
   // failure on own-key aligned answers, where every slice speaks ITS OWN line
   // and claims in turn: a slow reply for slice one took the speaker over
-  // while slice two was already talking — stale words, and on the local
+  // while slice two was already talking: stale words, and on the local
   // engine a cancel() of the line actually being said. The review that
   // caught it was right: the sentence is not who owns the speaker.
   //
   // So, the claim test. Group-text mode: the dedupe keeps ttsSpokenIdx on the
-  // first slice all sentence long, so the slow reply still lands — the
+  // first slice all sentence long, so the slow reply still lands: the
   // original fix survives. Per-cue mode: the next slice's claim moves
   // ttsSpokenIdx and the stale reply is refused. The containment test bounds
   // the rest: a reply whose line the playhead has left entirely (a seek, or
@@ -3613,7 +3937,7 @@
   }
 
   // A jump that lands INSIDE the sentence being spoken: keep speaking, but
-  // line the cloud audio up with the new spot — what is left to say should
+  // line the cloud audio up with the new spot: what is left to say should
   // take as long as what is left to watch, the same account ttsPlay settles
   // for a seek that lands mid-line. The local engine has no seek; it keeps
   // its old offset, as before.
@@ -3632,7 +3956,7 @@
     const dur = a.duration || 0;
     if (!isFinite(dur) || dur <= 0.3) return;
     const target = Math.max(0, Math.min(dur - 0.05, dur - leftS * (a.playbackRate || 1)));
-    // Only for a real displacement — nudging every wobble is its own stutter.
+    // Only for a real displacement: nudging every wobble is its own stutter.
     if (Math.abs(target - a.currentTime) > 0.35) {
       try { a.currentTime = target; } catch (_e) { /* not seekable: play on */ }
     }
@@ -3673,18 +3997,18 @@
     return (c && c.start) || 0;
   }
 
-  // Where this LINE's window ends — the cue that will actually take over from
+  // Where this LINE's window ends: the cue that will actually take over from
   // it, which in group mode is the first cue of the NEXT SENTENCE, not the
   // next slice of this one. Both callers used cueList[idx + 1] and so measured
   // a sentence against a third of the time it owns: a 1.2s utterance in a 1.5s
   // sentence was told it had 0.4s, pinned to 1.4x and handed inject a fit of
-  // 0.47 (clamped to 0.76) — the video slowed, audibly, on every multi-cue
+  // 0.47 (clamped to 0.76): the video slowed, audibly, on every multi-cue
   // sentence, for nothing. Measured in the rig; the number above is the one it
   // printed. The slice boundary was never a deadline: the rest of the group
   // dedupes away and nothing takes over there.
   // …but only where the sentence really IS the line. On per-cue answers the
   // next slice claims and takes over, so the slice is the window. And a last
-  // sentence with nothing after it ends at its own end — the old fallback
+  // sentence with nothing after it ends at its own end: the old fallback
   // was the claimed CUE's end, one slice again, which brought the squeeze
   // this function removes back on every video's final line.
   function ttsWindowEnd(idx) {
@@ -3716,7 +4040,7 @@
     return { url, audio: new Audio(url) };
   }
 
-  // Fit the line into what is LEFT of its cue at the moment it can start —
+  // Fit the line into what is LEFT of its cue at the moment it can start:
   // the full cue length would understate the squeeze once any latency has
   // spent part of it. Mild speech speed-up first (past 1.4× turns into
   // chipmunk); when even 1.4× cannot fit, return the absolute video rate at
@@ -3726,12 +4050,12 @@
   function ttsFitFor(audio, cue, next) {
     const durMs = (audio.duration || 0) * 1000;
     const v = getVideo();
-    // The USER'S rate, not the live one — the live one may be our own
+    // The USER'S rate, not the live one: the live one may be our own
     // slowdown, and sizing against it declares the next line "fits unaided",
     // whose no-fit duck then snaps the video back up (see ttsUserBase).
     const vRate = ttsUserBase || ((v && v.playbackRate) || 1);
     // The line's real window runs to the NEXT line's start, not to its own
-    // cue end — the gap between cues is free speaking time (the competitor's
+    // cue end: the gap between cues is free speaking time (the competitor's
     // continuous track eats it too), and an overlapping next cue takes over
     // at ITS start, making the window honestly shorter.
     const endMs = next && next.start != null ? next.start
@@ -3740,13 +4064,13 @@
       ? endMs - v.currentTime * 1000
       : (cue && cue.dur) || 0);
     // The line's OWN cue is the window, and cruise votes on the need it
-    // produces — a vote no borrowing can deflate.
+    // produces: a vote no borrowing can deflate.
     const ownNeed = (durMs * vRate) / ownMs;
     ttsCruiseNote(ownNeed);                           // structural need
     let leftMs = ownMs, needRate = ownNeed;
     // Borrowing is the LAST tier, not a default. Speech speed handles the
     // gentle squeeze and the video slowdown handles the hard one, and neither
-    // of them falls behind — so a line that either tier can still absorb is
+    // of them falls behind, so a line that either tier can still absorb is
     // sized against its own cue and finishes inside it, owing nothing.
     // Reaching for the budget any earlier would relax every line in the video
     // by a second and leave the speech permanently late, which is "always
@@ -3762,9 +4086,9 @@
       // real speaking time and costs no drift, and only what is STILL missing
       // after that is borrowed. Skipping the slowdown here and borrowing the
       // whole shortfall would owe far more than the line actually needed.
-      // With "read everything" on, the floor is the line's own need — the
+      // With "read everything" on, the floor is the line's own need: the
       // picture sinks exactly as deep as speech at the ceiling requires, and
-      // no deeper — hard-floored at a quarter of the user's rate so one
+      // no deeper: hard-floored at a quarter of the user's rate so one
       // pathological line cannot park the video (debt absorbs past that).
       // Measured 2026-08-31: at 2x the fixed floor cuts the tail of nearly
       // every dense line (need median 3.2 vs 1.84 absorbed); this is the one
@@ -3799,7 +4123,7 @@
     }
     // Repayment is made out of speech, never out of the video: slowing the
     // picture to catch up would make the lag both longer AND more visible.
-    // While anything is owed the speech holds at the cruise floor — clamped to
+    // While anything is owed the speech holds at the cruise floor: clamped to
     // the cap IN FORCE, never back down through it (the dead-gear bug).
     if (ttsDebtMs > TTS_DEBT_CLEAR_MS)
       audio.playbackRate = ttsCruiseSpeech(audio.playbackRate, cap, base);
@@ -3834,7 +4158,7 @@
     const token = ++ttsAskSeq;
     ttsAheadAsking.set(j, { token: token, text: text });
     extCall(() => chrome.runtime.sendMessage(
-      // Not urgent: a line fetched ahead has a next time round — its cue will
+      // Not urgent: a line fetched ahead has a next time round, its cue will
       // ask again when it arrives. That is the contract the worker's shedding
       // was written to, and it is what keeps a rate limit from being made
       // worse by the look-ahead.
@@ -3859,7 +4183,7 @@
         if (ttsAhead.has(j)) return;       // a newer answer already landed
         // …and refuse an answer for a cue the window has already moved past.
         // Storing it decoded a blob that nothing would use and that only the
-        // NEXT fill would free — and if the playhead is between cues at that
+        // NEXT fill would free, and if the playhead is between cues at that
         // moment there is no next fill, so it was held until one came.
         if (activeCueIdx >= 0 && !ttsWithinAhead(j, activeCueIdx)) return;
         try {
@@ -3870,9 +4194,9 @@
           ttsAhead.set(j, { text, audio: d.audio, url: d.url, bytes: resp.b64.length });
           ttsAheadBytes += resp.b64.length;
           ttsAheadEvict();
-          // If the eviction just threw away what we inserted — it drops the
+          // If the eviction just threw away what we inserted: it drops the
           // furthest-away entry, and the one that arrived last usually IS the
-          // furthest — then topping up below would ask for it again, get it
+          // furthest, then topping up below would ask for it again, get it
           // again, and evict it again. The byte cap makes that reachable:
           // unlike the count cap it stops as soon as the total fits, which can
           // leave the map strictly below both caps and the fill willing to
@@ -3899,7 +4223,7 @@
       if (!ttsWithinAhead(k, idx)) ttsAheadDrop(k);
     }
     for (const k of Array.from(ttsAheadAsking.keys())) {
-      // Not cancellable. The reply is refused on arrival (see ttsAheadAsk) —
+      // Not cancellable. The reply is refused on arrival (see ttsAheadAsk):
       // it used to be decoded, given a blob and stored, and only pruned by
       // the NEXT fill. Either way the slot has to stop counting against a
       // window it is no longer inside.
@@ -3914,7 +4238,7 @@
     for (const v of ttsAhead.values()) held.add(v.text);
     // Including what is on the way. The check below skips an in-flight index
     // BEFORE its words can count as held, so without this the next cue of the
-    // same sentence group looks unfetched and is bought again — the same audio
+    // same sentence group looks unfetched and is bought again: the same audio
     // paid for twice, and the copy then claimed by a cue that turns out to have
     // nothing to say. Argued, not measured: producing it needs a look-ahead
     // request for a group that is not the one on screen, and the rig's
@@ -3941,11 +4265,11 @@
 
   // Put ONE decoded line on air: wait out the grace window, take over from
   // the sounding line, size the fit at the true start moment, and play. It
-  // does NOT arm the look-ahead — ttsOnCue does, and did before today too;
+  // does NOT arm the look-ahead: ttsOnCue does, and did before today too;
   // this line had been describing a neighbour's job for three releases.
   // Past this much into a line, the line was not entered by playing into it.
   // The competitor uses one second; so do we. Below it, starting from the top
-  // is right even though we are late — the opening words of a translation are
+  // is right even though we are late: the opening words of a translation are
   // the ones worth having.
   const TTS_SEEK_IN_MS = 1000;
   function ttsPlay(idx, cue, audio, url, myEpoch, enteredAtMs) {
@@ -3959,8 +4283,8 @@
     let owned = url;
     const release = () => {
       // Only if this call still owns the slot. Two ttsPlay calls can exist for
-      // the same cue index — seek back to a line that was skipped, and the
-      // "behind me" sweep below never ran for it — and a bare delete lets the
+      // the same cue index: seek back to a line that was skipped, and the
+      // "behind me" sweep below never ran for it, and a bare delete lets the
       // older one's 4s deadline evict the younger one's entry, after which
       // stopping can no longer reach the younger one's bytes. The same
       // deadline also charges a skip and an error reason against a line that
@@ -3976,15 +4300,15 @@
     // can sit out its whole metadata deadline while three more begin.
     for (const [k, rel] of Array.from(ttsPendingRelease)) if (k < idx) rel();
     // Stopping has to be able to reach this too. Between here and takeover the
-    // only reference to these bytes is inside this call, so ttsStop — which
-    // knows about ttsBlobUrl and about the window, and nothing else — could
+    // only reference to these bytes is inside this call, so ttsStop, which
+    // knows about ttsBlobUrl and about the window, and nothing else: could
     // not free a line that was still waiting to start. Turning read-aloud off
     // mid-track left one blob behind per line in flight.
     ttsPendingRelease.set(idx, release);
     // What the arm decided, for the cut row: how much tail the previous line
     // still had (wanted) and how much of that the debt budget let us wait out
     // (waited). wanted>waited is the capped cut the D113 instrumentation reads
-    // offline — the join with the arm row used to be by-hand (planned-vs-
+    // offline: the join with the arm row used to be by-hand (planned-vs-
     // actual, four-way review C1).
     let armWantedMs = 0, armWaitedMs = 0;
     const takeover = () => {
@@ -4011,7 +4335,7 @@
           ? Math.max(0, Math.round((prev.duration - prev.currentTime)
               / (prev.playbackRate || 1) * 1000))
           : -1;
-        // Under a syllable's worth left is not a cut — it is the grace timer
+        // Under a syllable's worth left is not a cut: it is the grace timer
         // and the `ended` event finishing in a dead heat, with the takeover
         // first by a frame. Recording that as a cut (and counting it overrun)
         // made the tool report a loss nobody could hear.
@@ -4045,7 +4369,7 @@
       ttsFit = ttsFitFor(audio, cue, ttsWindowEnd(idx));
       // Dropped into the middle of a line: start the speech from where the
       // line has got to. Read from the top it would be talking about something
-      // already watched past, and it would run over everything after it — the
+      // already watched past, and it would run over everything after it: the
       // fit maths cannot rescue that, because a whole sentence does not
       // compress into the seconds of cue that are left. What is left to say
       // should take exactly as long as what is left to watch.
@@ -4076,7 +4400,7 @@
       // A line cut mid-syllable is the louder wrong, and the budget is what
       // keeps "let it finish" from drifting away for good: the wait is granted
       // in full while the debt it would leave stays under the cap, and once
-      // the cap is reached the tail is cut — but at the cap, not at 400ms.
+      // the cap is reached the tail is cut, but at the cap, not at 400ms.
       //
       // Waiting is only half of it. The line that waits is then sized against
       // a window that runs past its own cue end by whatever budget is left
@@ -4087,7 +4411,7 @@
         ? Math.max(0, (prev.duration - prev.currentTime) / (prev.playbackRate || 1) * 1000)
         : 0;
       const lateNow = ttsLatenessMs(idx);
-      // Spans (tlang's merged sentences) get the longer cap — see the constant.
+      // Spans (tlang's merged sentences) get the longer cap: see the constant.
       const spanHere = !!(cueToSpan && speechSpans && cueToSpan[idx] != null);
       let canWait = Math.max(0,
         (spanHere ? TTS_SPAN_WAIT_MAX_MS : TTS_DEBT_MAX_MS) - lateNow);
@@ -4116,7 +4440,7 @@
     // Audio that cannot be decoded. Two shapes, both silent until now:
     // metadata never arrives, so `arm` is never called and the line is skipped
     // without a word; or decoding fails after play() already resolved, and the
-    // duck stays down — the video's own sound held at the read-aloud level with
+    // duck stays down: the video's own sound held at the read-aloud level with
     // nothing reading, until the switch is turned off or the video changes. A
     // provider whose bytes we have never heard (the two that have never been
     // called for real) is exactly where this would show up.
@@ -4136,14 +4460,14 @@
     audio.addEventListener("error", onDead, { once: true });
     // A line fetched ahead had its Audio built cues ago, in ttsDecode. If those
     // bytes were undecodable the error event has ALREADY fired and will not
-    // fire again, duration is NaN, and loadedmetadata is never coming — so
+    // fire again, duration is NaN, and loadedmetadata is never coming, so
     // without this the line sits out the whole 4s deadline before it is
     // counted, and nothing refills the window while it waits. On a provider
     // whose bytes Chrome cannot decode that is every line.
     if (audio.error) { onDead(); return; }
     // …and the third shape, which fires nothing at all: metadata that simply
     // never arrives. There was no deadline on it, so that line waited forever
-    // — silent, uncounted, and still holding its bytes. These are blob URLs
+    // - silent, uncounted, and still holding its bytes. These are blob URLs
     // already in memory, so four seconds is not a slow decode, it is a decode
     // that is not going to happen.
     metaTimer = setTimeout(() => {
@@ -4163,7 +4487,7 @@
   // does not pretend to: there is no duration until it has finished, so the
   // video is never slowed to fit a line; there is no blob to cache; and the
   // read-aloud volume rides the utterance instead of an element. Ducking still
-  // works — that is a message to inject.js and has nothing to do with how the
+  // works: that is a message to inject.js and has nothing to do with how the
   // sound is made.
   let localUtter = null;
   let localStartedAt = 0;       // when the CURRENT utterance began speaking
@@ -4198,7 +4522,7 @@
   // One rulebook for "which machine voice will speak": the live list when it
   // answers, the primed copy when it does not, the stored name first, then a
   // voice that at least speaks the language (the system default is chosen for
-  // the SYSTEM — an English voice reading Chinese is its ordinary outcome).
+  // the SYSTEM: an English voice reading Chinese is its ordinary outcome).
   // Extracted so the sizing can ask about the voice BEFORE speaking: whether
   // it is a networked one decides the window budget below.
   function pickLocalVoice(synth, voiceName, lang) {
@@ -4210,7 +4534,7 @@
       const speaks = (x) => x && String(x.lang || "").toLowerCase().split("-")[0] === base;
       // A voice that stays on this machine first. The stored voice can vanish
       // (a system update, another computer); the fallback must not quietly
-      // turn "nothing leaves this machine" into a networked voice — the
+      // turn "nothing leaves this machine" into a networked voice: the
       // privacy page says the text goes only where the user chose.
       v = pool.find((x) => speaks(x) && x.localService) || pool.find(speaks);
     }
@@ -4224,8 +4548,8 @@
       return;
     }
     // Size the line BEFORE speaking it, from the estimate the watchdog already
-    // trusts. This path shipped with none of the audio path's three tiers —
-    // rate never set, fit never sent, cancel() unconditional — so on the
+    // trusts. This path shipped with none of the audio path's three tiers:
+    // rate never set, fit never sent, cancel() unconditional, so on the
     // engine every fresh install starts with, a dense line lost its last words
     // to the next one, every time. The estimate is rough; the tiers only need
     // it to be the right order of magnitude.
@@ -4248,7 +4572,7 @@
     if (!vv || vv.paused || isAdShowing()) return;
     // Sized HERE, not when the wait began: the audio path measures its window
     // at takeover time, and a deferred line that measured early spoke at a
-    // rate chosen for a window that no longer existed — the grace ate the
+    // rate chosen for a window that no longer existed: the grace ate the
     // margin its own maths had counted on, and a same-cue seek during the
     // wait had the same effect for free.
     // Same measurement as the audio takeover, at the same moment: how late
@@ -4256,7 +4580,7 @@
     if (idx != null) ttsDebtMs = Math.min(TTS_DEBT_MAX_MS, ttsLatenessMs(idx));
     const nx = idx != null ? ttsWindowEnd(idx) : null;
     // Networked built-ins ("Google …", localService === false) fetch their
-    // audio between speak() and `start` — seconds, measured live (D34) — and
+    // audio between speak() and `start` (seconds, measured live (D34)) and
     // that latency burns the very window this sizing counts on: the line then
     // overruns and the next one cuts it, however right the maths were.
     // Budget the hole up front: the measured average once one exists, a
@@ -4275,7 +4599,7 @@
     let leftMs = ownMs, needRate = ownNeed;
     // Same last-tier rule as the audio path, on half the budget: this length
     // is an estimate, not a measurement, and the rate cannot be changed once
-    // the voice is speaking — an underestimate here becomes debt that nothing
+    // the voice is speaking: an underestimate here becomes debt that nothing
     // can work off. Half a budget it may be wrong about beats a whole one it
     // cannot correct.
     rate = 1; fit = undefined;
@@ -4325,8 +4649,8 @@
       need: Math.round(needRate * 100) / 100, rate: Math.round(rate * 100) / 100,
       fit: fit == null ? -1 : Math.round(fit * 100) / 100, cru: ttsCruising });
     try { synth.cancel(); } catch (_e) { /* ignore */ }
-    // Somebody else's pause is still our silence. The flag is global — another
-    // extension, a stray call, our own pause across a video change — and a
+    // Somebody else's pause is still our silence. The flag is global: another
+    // extension, a stray call, our own pause across a video change, and a
     // speak() into a paused engine queues without a sound. Costs nothing when
     // it is already running. Safe HERE because the guards above just refused
     // a paused video: this cannot be the arm that lifts our own follow-pause.
@@ -4340,7 +4664,7 @@
     if (chosenVoice) u.voice = chosenVoice;
     // The guard comes FIRST. cancel() makes Chrome fire end on the utterance it
     // stopped, and that end lands after the next line has already armed its own
-    // watchdog — clearing the timer before checking whose end this is would let
+    // watchdog: clearing the timer before checking whose end this is would let
     // every line disarm the one after it.
     const done = () => {
       if (myEpoch !== ttsEpoch || localUtter !== u) return;
@@ -4351,7 +4675,7 @@
       ttsDuckOffOrHold(idx);         // a near-touching next line keeps the duck
     };
     // The line never began. Not the same event as done(): nothing was said, so
-    // it is a skip with a reason rather than a line that finished — and the
+    // it is a skip with a reason rather than a line that finished, and the
     // utterance is STILL QUEUED, so it has to be stopped here. Left alone it
     // starts late and speaks its whole line at full volume over a video that
     // has just been given its sound back.
@@ -4373,7 +4697,7 @@
       done();
     });
     u.addEventListener("error", done);
-    // Chrome does not always fire `end` for a local utterance — a long known
+    // Chrome does not always fire `end` for a local utterance: a long known
     // quirk of speechSynthesis, and there is no `ended` element to fall back
     // on here as there is on the audio path. Without a watchdog the duck stays
     // down for good: the video's own sound sits at the read-aloud level with
@@ -4394,13 +4718,13 @@
       // of reporting its own commonest failure: Chrome's cancel-then-speak
       // wedge leaves speechSynthesis accepting utterances and making no
       // sound, and every silent line both raised "spoken" and reset the run
-      // of failures — so the popup said "read-aloud on, twelve lines, none
+      // of failures, so the popup said "read-aloud on, twelve lines, none
       // skipped" over total silence.
       ttsSpoken++;
       ttsFailRun = 0;
       localStartedAt = Date.now();
       localEstMs = estAtRate;          // honest: this answers "how much is left"
-      // Feed the start-latency budget with what actually happened — only for
+      // Feed the start-latency budget with what actually happened: only for
       // networked voices; a machine voice's ~0 would drag the average under
       // what the "Google …" voices really cost.
       if (localSpeakAt && chosenVoice && chosenVoice.localService === false) {
@@ -4414,7 +4738,7 @@
       // The GUARD estimate, not the honest one. This timer exists for a voice
       // that never fires `end`; firing it early is not a small error, because
       // done() hands the slot back and the next line then cancel-then-speaks
-      // over an utterance that is still sounding — the wedge documented on the
+      // over an utterance that is still sounding: the wedge documented on the
       // `start` handler, heard as total silence. Measured 2026-09-10: with the
       // honest Latin ruler here (80ms/char) the watchdog fired at a third of a
       // real English line and every browser voice went quiet.
@@ -4422,7 +4746,7 @@
         Math.max(TTS_LOCAL_MIN_MS,
           // Slack past the tuned ceiling: the estimate's fixed overheads do
           // not shrink with rate, and some machine voices clamp the rate we
-          // asked for — a halved watchdog then un-ducked mid-sentence.
+          // asked for: a halved watchdog then un-ducked mid-sentence.
           rate > TTS_RATE_MAX ? (estGuard / rate) * 1.25 + 150 : estGuard / rate)));
     });
     localUtter = u;
@@ -4439,20 +4763,20 @@
     // GRACE: the audio path has let a finishing line say its last word since
     // the takeover was written; this path cancelled it mid-syllable. When OUR
     // utterance is speaking and its estimate says it is within a breath of
-    // done, wait that breath out. Only ours — a foreign utterance has no
+    // done, wait that breath out. Only ours: a foreign utterance has no
     // estimate and keeps the old behaviour. Newest line wins the one slot:
     // a third line clears the wait and re-decides.
     clearTimeout(localDeferTimer);
     localDeferTimer = 0;
     if (localUtter && localStartedAt) {
       const remain = localEstMs - (Date.now() - localStartedAt);
-      // Same budget as the audio arm, on this path's estimate — and the same
+      // Same budget as the audio arm, on this path's estimate, and the same
       // half share of it, for the same reason the sizing above takes half.
       const lateNow = idx != null ? ttsLatenessMs(idx) : 0;
       const graceMax = Math.max(TTS_LOCAL_GRACE_MS,
         Math.min(900, (TTS_DEBT_MAX_MS - lateNow) * 0.5));
       // Wait for as much of the tail as the budget covers. A tail longer than
-      // that is still cut — but the part that was waited out was said, where
+      // that is still cut, but the part that was waited out was said, where
       // an all-or-nothing test threw the whole tail away over one ms.
       const wait = Math.min(remain, graceMax);
       if (wait > 30) {
@@ -4474,16 +4798,16 @@
     if (!settings.ttsEnabled || orphaned) return;
     if (idx === ttsSpokenIdx) return;
     const text = cueSpeechText(idx);
-    // Claim this line's audio BEFORE the window slides past it — the fill
+    // Claim this line's audio BEFORE the window slides past it: the fill
     // drops everything at or behind the cue on air, this one included.
     const pre = text ? ttsAheadTake(idx, text) : null;
     // Nothing to speak (a stage note, a lyric marker, a translation that
-    // deduped away) — but the window still has to move. That return used to be
+    // deduped away), but the window still has to move. That return used to be
     // above the fill, which meant a run of such lines left the window frozen
     // and stale, and the next real line paid a full round trip.
     if (text == null) { ttsFillAhead(idx); return; }
     // Not ready at cue start: skipped, never caught up on. Same reason the
-    // fill still runs — a line whose own translation has not landed is exactly
+    // fill still runs: a line whose own translation has not landed is exactly
     // the case the chain has to survive.
     if (!text) {
       ttsSkipped++;
@@ -4497,13 +4821,13 @@
       return;
     }
     // A sentence group hands the same translation to every cue it covers, and
-    // this used to dedupe on the cue index alone — so a three-cue group read
+    // this used to dedupe on the cue index alone, so a three-cue group read
     // one sentence three times. Only inside the group: the same words in a
     // later group are a real repetition and get said again.
     if (ttsSpokenIdx >= 0 && text === ttsSpokenText && cueToGroup &&
         cueToGroup[idx] != null && cueToGroup[idx] === cueToGroup[ttsSpokenIdx]) {
       // The claim above took this line out of the window and out of its byte
-      // accounting, so nothing else can reach it any more — not ttsStop, not
+      // accounting, so nothing else can reach it any more, not ttsStop, not
       // the next fill. Whatever this path decides, the bytes go back here or
       // they are held until the tab closes.
       if (pre) { try { URL.revokeObjectURL(pre.url); } catch (_e) { /* ignore */ } }
@@ -4513,7 +4837,7 @@
     ttsSpokenIdx = idx;
     ttsSpokenText = text;
     // The line is claimed after all, so the skips billed while its words were
-    // missing were provisional — take them back. Only for THIS sentence: a
+    // missing were provisional: take them back. Only for THIS sentence: a
     // skip in an earlier one was final the moment its window closed.
     if (cueToGroup && cueToGroup[idx] != null && cueToGroup[idx] === ttsSkipGroup) {
       ttsSkipped = Math.max(0, ttsSkipped - ttsSkipCharged);
@@ -4533,24 +4857,24 @@
     // From here the line on screen needs the network, and the fill is deferred
     // until its reply lands. pump is single-flight per lane and awaits the send
     // inline, so a look-ahead request issued first does not merely queue ahead
-    // — it OWNS the lane until it returns, and the urgent job waits out its
+    // - it OWNS the lane until it returns, and the urgent job waits out its
     // whole round trip however urgent it is. Arming the look-ahead in the same
     // breath as a line that is already late is the one ordering that makes the
     // lateness worse.
     extCall(() => chrome.runtime.sendMessage(
       // urgent: this is the line on screen. The worker's read-aloud lane sheds
       // what it is allowed to shed while it waits out a rate limit, and an
-      // unflagged request is a shedable one — so without this, the one line
+      // unflagged request is a shedable one, so without this, the one line
       // that has no second chance is the one it throws away.
       { type: "ttsSpeak", text, targetLang: ttsLang(), urgent: true }, (resp) => {
       // The lane is free again whatever the answer was, so the look-ahead goes
-      // out now — on every path, including the ones that give up on this line.
+      // out now: on every path, including the ones that give up on this line.
       const fillNow = () => {
         if (myEpoch !== ttsEpoch || !settings.ttsEnabled || orphaned) return;
         // activeCueIdx is -1 for every gap BETWEEN cues, and a reply landing in
         // a gap is the ordinary case, not a corner one: the round trip is what
         // overshot the cue in the first place. Gated on it, the window was
-        // never armed again for the rest of the video — every line took the
+        // never armed again for the rest of the video: every line took the
         // network path, every reply arrived in the next gap, and read-aloud
         // went quiet with nothing counted and nothing said, which is the exact
         // failure this whole stack exists to remove. Fall back to the cue this
@@ -4567,7 +4891,7 @@
         fillNow(); return;
       }
       if (myEpoch !== ttsEpoch || !ttsClaimStillCurrent(idx)) { fillNow(); return; }
-      // The switch can go off between the ask and this reply — the menu made
+      // The switch can go off between the ask and this reply: the menu made
       // that a one-press window. The fill already checked it; the speaking
       // path did not, and it is the audible half.
       // Survives mutation, deliberately kept: in today's wiring the menu's own
@@ -4578,8 +4902,8 @@
       if (!settings.ttsEnabled) { return; }
       if (resp && resp.ok && resp.local) {
         // The keyless local engine: the reply is "say this yourself", so there
-        // is nothing a look-ahead could hold. Learn it here — this is the
-        // earliest the answer exists — or the window spends two round trips a
+        // is nothing a look-ahead could hold. Learn it here: this is the
+        // earliest the answer exists, or the window spends two round trips a
         // line on the DEFAULT provider, for the whole video.
         ttsAheadOff = true;
         ttsAheadClear();
@@ -4588,12 +4912,12 @@
       }
       if (!resp || !resp.ok || !resp.b64) {
         // "stale" is the worker saying it retired this job because a newer
-        // line arrived — the extension's own doing, not the provider's. Two
+        // line arrived: the extension's own doing, not the provider's. Two
         // tabs playing at once can produce it while THIS cue is still on
         // screen, and reporting it would paint a red "connection failed" for
         // something nothing is wrong with.
         if (!resp || resp.code !== "stale") {
-          // Keep going — one bad line must not stop the run — but remember WHY,
+          // Keep going (one bad line must not stop the run) but remember WHY,
           // so the popup can say it instead of leaving the user with silence.
           ttsSkipped++;
           ttsTraceAdd({ k: "skip", i: idx,
@@ -4609,7 +4933,7 @@
         ttsPlay(idx, cue, d.audio, d.url, myEpoch, enteredAtMs);
       } catch (_e) {
         // Bytes that will not decode at all. This only gave the video its sound
-        // back — no skip counted, no reason kept — while ttsSpokenIdx had
+        // back (no skip counted, no reason kept) while ttsSpokenIdx had
         // already been written, so the line was never retried either. It
         // vanished, and the popup went on saying nothing was wrong. Its
         // neighbour two lines up, the Audio element that fails LATER, has
@@ -4631,7 +4955,7 @@
     if (!video) return;
     ttsFollowPause(!!video.paused);
     // An advertisement is not this video. Treated exactly like a gap between
-    // cues — clear the overlay, stop the line — because that is what it is:
+    // cues (clear the overlay, stop the line) because that is what it is:
     // a stretch of time this track has nothing to say about.
     if (isAdShowing()) {
       // Also in a gap between cues: a finishing line or a duck hold window
@@ -4647,7 +4971,7 @@
     }
     // Sample the viewer's own rate only while nothing of ours is on the rate:
     // we are asking for nothing AND inject says it is holding nothing. The
-    // second half is the one the element cannot supply — clearing a fit and
+    // second half is the one the element cannot supply: clearing a fit and
     // the player giving the rate back are different moments, and the ticks
     // between them read exactly like a viewer who chose 0.85. The old gate
     // asked "is a fit applied", which a dense stretch keeps true on every
@@ -4655,7 +4979,7 @@
     // inject's report is what covers that stretch now.
     //
     // AFTER the advert check, not before it. An advert plays at its own rate,
-    // and the stop above has just cleared our fit — so every tick of every
+    // and the stop above has just cleared our fit, so every tick of every
     // advert used to be sampled as if the viewer had chosen it. Someone
     // watching at 1.5x had that written down as 1.0 by the first ad break,
     // and every line after it was sized against a rate they never picked.
@@ -4671,8 +4995,8 @@
       if (ttsTickVid >= 0) {
         const expected = video.paused ? 0
           : (wall - ttsTickWall) * (video.playbackRate || 1);
-        // 1500, not smaller: the arrow keys move 5s and a double-tap 10s —
-        // the jumps worth cutting for are all far past it — while a sub-1.5s
+        // 1500, not smaller: the arrow keys move 5s and a double-tap 10s:
+        // the jumps worth cutting for are all far past it, while a sub-1.5s
         // scrub usually stays inside the sentence, where cutting is wrong
         // anyway. The 40% term keeps a clamped background tick at 2× honest.
         if (Math.abs((t - ttsTickVid) - expected) > Math.max(1500, 0.4 * expected)) {
@@ -4694,7 +5018,7 @@
       return;
     }
 
-    if (idx === activeCueIdx) return;     // same sentence — no re-render, no jitter
+    if (idx === activeCueIdx) return;     // same sentence: no re-render, no jitter
     activeCueIdx = idx;
     // set BEFORE rendering: group gtx callbacks paint iff activeGroupIdx matches
     activeGroupIdx = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
@@ -4710,25 +5034,25 @@
     // transition, so that a slow synthesis cannot be mistaken for a seek.
     // How far into the LINE, not the slice: a seek landing on the third slice
     // of a sentence is deep into the sentence, and measuring from the slice
-    // said "just arrived" — the whole sentence then played from the top
+    // said "just arrived": the whole sentence then played from the top
     // against a window that only had its tail left.
     ttsOnCue(idx, cue, Math.max(0, t - ttsLineStartMs(idx)));
   }
 
   // What the translation line shows when there is nothing to translate:
-  // nothing (the original line already carries the text) — or the text itself
+  // nothing (the original line already carries the text), or the text itself
   // when the user hides the original line, so the video still has subtitles.
   function sameLangLine(origText) {
     return settings.showOriginal ? "" : origText;
   }
 
   // YouTube translates each fragment of a track on its own, and when one
-  // sentence spans two cues the whole translation lands in the first — leaving
+  // sentence spans two cues the whole translation lands in the first: leaving
   // the second holding nothing but the mark that closed it. A line that carries
   // nothing but PUNCTUATION is that stranded tail, not a translation of the
   // words beside it. Two things it deliberately is not: a symbol is not a mark
   // (a music cue's "♪" is that cue's own line, and ♪ is a symbol, not
-  // punctuation), and "..." -> "……" is a real translation — so the ORIGINAL has
+  // punctuation), and "..." -> "……" is a real translation, so the ORIGINAL has
   // to have had a word in it before any of this applies.
   const WORDISH = /[\p{L}\p{N}]/u;
   const MARKS_ONLY = /^[\p{P}\s]+$/u;
@@ -4738,7 +5062,7 @@
     return !!t && MARKS_ONLY.test(t) && WORDISH.test(String(origText || ""));
   }
 
-  // A "translation" identical to its original adds nothing — this happens when
+  // A "translation" identical to its original adds nothing: this happens when
   // the source language matched the target in a way the upstream lang check
   // could not see. Render it as the same-language case.
   function dedupeTrans(trans, origText) {
@@ -4759,12 +5083,12 @@
       return;
     }
 
-    // (1) aligned tlang translation — paired by event order in inject.js and
+    // (1) aligned tlang translation: paired by event order in inject.js and
     // carried on the cue itself, so re-sorting cueList cannot desync it.
     if (cueAligned && typeof cue.trans === "string" && cue.trans) {
       // On a scrolling track YouTube translates each fragment alone, and the
       // cut lands wherever the fragment ended: a line reads "…并无本质区别。在"
-      // — a whole sentence plus the first character of the next one, stranded.
+      // - a whole sentence plus the first character of the next one, stranded.
       // Show the SENTENCE instead, repainted unchanged as its fragments go by.
       // This is what the gtx path has always done with its own sentence groups
       // (see (2) below), so the two engines now read the same way; the original
@@ -4778,7 +5102,7 @@
       // so on a MANUAL track this is where the stranded mark arrived on screen:
       // the yellow line under "around the world every year." read "。" for the
       // two seconds that cue was up, wiping the sentence it belongs to. Leave
-      // the line alone — the sentence already on it is this cue's sentence,
+      // the line alone: the sentence already on it is this cue's sentence,
       // which is exactly what the span path above holds on a scrolling track.
       if (isStrandedMark(cue.trans, origText)) return;
       setTranslation(dedupeTrans(cue.trans, origText), origText);
@@ -4810,17 +5134,17 @@
         return;
       }
       // sentence-group mode: the whole rebuilt sentence translates as one unit.
-      // Same text repaints across the group's cues — textContent is idempotent,
+      // Same text repaints across the group's cues: textContent is idempotent,
       // so there is no visible flicker.
       const gCached = transCache.get(groupKey(activeGroupIdx));
       if (gCached !== undefined) {
         // "" is the group-echo marker (see gtxRequestGroup): this sentence
-        // already speaks the target language — render as the same-language
+        // already speaks the target language: render as the same-language
         // case so a hidden original line still leaves visible text.
         setTranslation(gCached === "" ? sameLangLine(origText) : gCached, origText);
         return;
       }
-      gtxRequestGroup(activeGroupIdx, true);  // the sentence being watched — fast lane
+      gtxRequestGroup(activeGroupIdx, true);  // the sentence being watched: fast lane
       return;
     }
     // per-cue path: serves the misaligned-tlang fall-through above.
@@ -4830,7 +5154,7 @@
       setTranslation(dedupeTrans(cached, origText), origText);
       return;
     }
-    // Not cached yet — request it now (deduped via transInflight). Prefetch
+    // Not cached yet: request it now (deduped via transInflight). Prefetch
     // usually warms this ahead of time so it's already cached. Keep the previous
     // translation on screen until the response arrives (gtxRequest paints it).
     gtxRequest(idx);
@@ -4870,7 +5194,7 @@
   }
 
   // Warm upcoming cues' gtx translations so the translation line is ready the
-  // moment a sentence appears — fixes the ~1s lag when tlang is unavailable.
+  // moment a sentence appears: fixes the ~1s lag when tlang is unavailable.
   // Only runs when there is NO tlang data at all (cueAligned == null), i.e. the
   // gtx backend or a tlang failure; aligned/misaligned tlang is handled inline.
   // Window-bounded to stay gentle on the unofficial endpoint.
@@ -4930,7 +5254,7 @@
   // ---- sentence groups (gtx smart-sentence mode) ---------------------------
   // Rebuild sentences from (start-sorted, ends-computed) cues. Boundary rules:
   //   1. sentence-final punctuation on the cue (manual tracks; ASR has none)
-  //   2. real speech pause > PAUSE_BREAK_MS — measured word-level, from the
+  //   2. real speech pause > PAUSE_BREAK_MS: measured word-level, from the
   //      LAST WORD of a cue to the start of the next. ASR rolling windows
   //      overlap by seconds, so cue-gap math is useless; lastOff (from
   //      inject.js) is the only honest pause signal.
@@ -5029,7 +5353,7 @@
     const g = sentGroups[gIdx];
     if (!g.text) return;
     const key = groupKey(gIdx);
-    const ik = "g" + gIdx;           // string — never collides with numeric cue idx
+    const ik = "g" + gIdx;           // string, never collides with numeric cue idx
     if (transCache.has(key)) return;
     // Aligned mode already answered for this group if its first cue has a line.
     if (transCache.has(cueVideoId + " " + g.startIdx)) return;
@@ -5106,12 +5430,12 @@
           }
           return;
         }
-        // failure: leave cache empty — re-requested when next active.
+        // failure: leave cache empty, re-requested when next active.
         if (resp && resp.netfail) {
           gtxNetFails++;
           maybeFallBackToTlang();
         } else if (resp && !resp.shed) {
-          gtxNetFails = 0;           // a real HTTP answer — the endpoint is reachable
+          gtxNetFails = 0;           // a real HTTP answer: the endpoint is reachable
         }
       }
     ));
@@ -5122,13 +5446,14 @@
     if (data.videoId && data.videoId !== currentVideoId) return; // stale (videoId)
     if (typeof data.nonce === "number" && data.nonce !== configNonce) return; // stale (nonce)
     if (Array.isArray(data.cues) && data.cues.length) { noSubsSeen = false; hideNotice(); }
+    if (maybeAutoPair(data)) return;      // the new pair re-captures the cues
     nocuesFallback = false;
     stopFallback();                 // cue mode wins; stop scraping
     blankRecoveries = 0;            // recovery worked (or was never needed):
     blankNextAt = 0;                // the paced budget refills on real cues
     // The viewer's rate, before any line has asked for anything: the sampler
     // below runs on the cue tick, and the first line can be sized before the
-    // first tick. (Not separately provable in the rig — the tick lands inside
+    // first tick. (Not separately provable in the rig: the tick lands inside
     // the same 250ms, so removing this line stays green. It is kept for the
     // window it closes, not for a test it passes: 采样器根修-方案 §二 bug 2.)
     if (!ttsUserBase) {
@@ -5149,7 +5474,7 @@
       // Lazy on this side too: a healthy aligned track normally has nothing to
       // clear, and reporting anyway would break the zero-worker-calls run the
       // aligned path is pinned to. The one aligned track that arrives while
-      // this tab believes the gate holds IS the expiry probe succeeding — that
+      // this tab believes the gate holds IS the expiry probe succeeding: that
       // is the moment the worker must hear about.
       tlangGated = false;
       extCall(() => chrome.runtime.sendMessage({ type: "tlangCleared" }, () => {
@@ -5180,7 +5505,7 @@
     // language; the popup then says "this video needs no translation" over a
     // target that plainly does (reported on a real machine 2026-09-10, after
     // switching target away and back). The cues themselves are still the source
-    // track, so keep them and drop only what was decided for the wrong target —
+    // track, so keep them and drop only what was decided for the wrong target:
     // the fresh capture the language change already asked for will replace it.
     const forOurTarget = !data.forLang || data.forLang === settings.targetLang ||
       (!!settings.learnLang && data.forLang === settings.learnLang);
@@ -5202,7 +5527,7 @@
     // text they were translated from is gone. Adopt the id only on a NON-EMPTY
     // cue set (an empty post falls to nocues above and must not swallow the
     // clear that the retry will need); in-flight callbacks from the old track
-    // are dropped by the cueEpoch bump in startCueLoop below — this whole
+    // are dropped by the cueEpoch bump in startCueLoop below: this whole
     // function is synchronous, so none can interleave before that.
     if (data.trackId && data.trackId !== cueTrackId) {
       if (cueTrackId) { transCache.clear(); transInflight.clear(); ttsStop(); }
@@ -5211,7 +5536,7 @@
       // once, and a hand-rolled videoId compare closed the confirm between
       // opening it and pressing start (measured live).
       if (cueTrackId && sumEl) sumClose();
-      // Not the guard — the key check in openSummary already makes a summary
+      // Not the guard: the key check in openSummary already makes a summary
       // of the old track unreachable (its track no longer matches). This is
       // so the text of a track nobody is watching stops being held in memory.
       // Mutation-tested: removing it keeps every assertion green, which is
@@ -5223,7 +5548,7 @@
     // Track-level echo detection: an aligned "translation" that repeats the
     // original on every cue means the track already speaks the target language
     // in a way the URL lang check could not prove (e.g. a bare "zh" track whose
-    // script happens to match a zh-Hans target — we must REQUEST the tlang
+    // script happens to match a zh-Hans target: we must REQUEST the tlang
     // because it might have been a Hans<->Hant conversion, but when it comes
     // back as a pure echo, render it as the same-language case).
     if (!cueSameLang && cueAligned === true &&
@@ -5233,12 +5558,12 @@
     }
     // Sentence groups exist ONLY when there is no tlang data at all (gtx engine,
     // auto on an ASR track, or a failed tlang fetch). aligned true/false means
-    // the tlang paths render — groups stay dormant (null). A same-language
+    // the tlang paths render: groups stay dormant (null). A same-language
     // track never translates at all, so it never needs groups either.
     if (cueAligned == null && !cueSameLang) buildSentenceGroups(cueList);
     else { sentGroups = null; cueToGroup = null; }
     // The voice's own grouping, for the case above: YouTube's translation on a
-    // scrolling ASR track. Same sentence detection, different consumer — only
+    // scrolling ASR track. Same sentence detection, different consumer: only
     // the read-aloud path ever looks at it.
     if (cueAligned != null && !cueSameLang && cueTrackKind === "asr") {
       const built = computeSentenceGroups(cueList);
@@ -5293,12 +5618,12 @@
 
   // The on-screen scrape runs five times a second so a caption that appears is
   // picked up in the same breath. On a video that has NO caption track it finds
-  // nothing, every tick, until the reader moves on — a querySelectorAll five
+  // nothing, every tick, until the reader moves on: a querySelectorAll five
   // times a second for the length of a film, for an answer that is not coming.
   // So it backs off: after a sustained empty stretch it drops to one look a
   // second, and snaps straight back the moment there is text (the reader
   // turning CC on mid-video is exactly that moment). Backing off rather than
-  // stopping is deliberate — stopping needs something to restart it, and the
+  // stopping is deliberate: stopping needs something to restart it, and the
   // thing that would have to notice is this loop.
   const FALLBACK_FAST_MS = 200;
   const FALLBACK_SLOW_MS = 1000;
@@ -5351,7 +5676,7 @@
       showNotice(ct("noSubsNotice", "This version has no subtitles. Pick another audio or subtitle track, or load your own file."), true, 15000);
     }
     // inject.js only posts nocues after 6s with NO timedtext URL captured at
-    // all. On a healthy player that never happens — it always fetches a track —
+    // all. On a healthy player that never happens: it always fetches a track:
     // so this is the precise signature of the restored-tab case, and a much
     // better trigger than any wall-clock guess: a slow video still gets its
     // capture and posts cues instead. One shot per video; if CC was not already
@@ -5399,7 +5724,7 @@
       return;                                               // sync reply
     }
     // The popup's "summarize this video" button. It opens the SAME panel the
-    // player menu's Summary row opens — deliberately not a second entry point
+    // player menu's Summary row opens: deliberately not a second entry point
     // with its own idea of when summarising is possible: openSummary already
     // asks the worker what is configured and draws "you need your own service"
     // or the spend confirmation itself. Duplicating that predicate in the popup
@@ -5411,7 +5736,7 @@
     }
     if (msg.type === "engineStatus") {
       // popup status line: which engine is ACTUALLY rendering this video (the
-      // resolved outcome, not the setting — tlang can fail into gtx and auto
+      // resolved outcome, not the setting: tlang can fail into gtx and auto
       // can fall back the other way).
       // The client-side path is shared by gtx and BYO, so which of the two is
       // rendering comes from the setting, not from the cue data.
@@ -5440,13 +5765,13 @@
         // font picker uses it to say which fonts cannot draw this line.
         lang: trackLang(),
         fellBack: gtxFellBack,
-        // "gtx because YouTube's own translation is rate-limited" — either
+        // "gtx because YouTube's own translation is rate-limited": either
         // this track's own 429, or the cross-video gate steering new videos
         // clear. The popup says so instead of a bare "smart sentences".
         tlangLimited: cueTlangStatus === 429 || tlangGated,
         // The caption track is missing and the paced recovery (recoverIfBlank)
         // is working on it. The popup says so instead of standing silent over
-        // a frozen overlay — the 2026-08-31 freeze was invisible end to end.
+        // a frozen overlay: the 2026-08-31 freeze was invisible end to end.
         trackWait: blankRecoveries > 0 && (!cueList || !cueList.length),
         // Read-aloud, for the popup's status line: is a line sounding right
         // now, and how this video went so far (skips answer "why the gaps").
@@ -5465,13 +5790,13 @@
           })(),
           // Nothing spoken at all is a configuration that cannot work, and
           // that needs words at the first failure. After a line has worked,
-          // one bad line is a hiccup the counts already cover — but a second
+          // one bad line is a hiccup the counts already cover, but a second
           // in a row is the provider having stopped working mid-video, and
           // staying quiet about that reads as "no error, so no problem".
           err: (!ttsSpoken || ttsFailRun >= TTS_FAIL_RUN_LOUD) ? ttsErr : "",
           // The takeover trace (see ttsTraceAdd): which line was cut, by how
           // much, and what the sizing believed at the time. Cue indexes and
-          // numbers only — reading a cut-tails report off a live video.
+          // numbers only: reading a cut-tails report off a live video.
           cru: ttsCruising,
           uRate: ttsUserBase,
           asked: ttsAsked,
@@ -5481,7 +5806,7 @@
           trace: ttsTrace.slice(-30)
         } : null,
         // For the popup's diagnostic bundle. The popup cannot read tab.url
-        // (no tabs/host permission — a deliberate non-permission, see the SRT
+        // (no tabs/host permission: a deliberate non-permission, see the SRT
         // export notes), so the page names itself. Query params beyond v are
         // dropped: the video id is the diagnosis, playlists are not.
         href: SITE.canonicalHref()
@@ -5496,7 +5821,7 @@
         .catch(() => sendResponse({ ok: false, reason: "nocues" }));
       return true;                                          // async reply
     }
-    // Polled by the popup while a download runs — and once when it opens, so a
+    // Polled by the popup while a download runs, and once when it opens, so a
     // popup that was closed mid-download re-attaches to the one in progress
     // instead of offering to start a second.
     if (msg.type === "exportStatus") {
@@ -5517,7 +5842,7 @@
       sendResponse({ ok: true });
       return;                                               // sync reply
     }
-    if (msg.type !== "exportSrt") return;                   // not ours — ignore
+    if (msg.type !== "exportSrt") return;                   // not ours: ignore
     handleExport(msg.variant, msg.byo)
       .then(sendResponse)
       .catch(() => sendResponse({ ok: false, reason: "nocues" }));
@@ -5569,7 +5894,7 @@
     return p(h, 2) + ":" + p(m, 2) + ":" + p(s, 2) + "," + p(ms3, 3);
   }
 
-  // A file is one translated line per cue — that is what both lanes write and
+  // A file is one translated line per cue: that is what both lanes write and
   // what a player expects. So the stranded mark (see isStrandedMark) has no
   // line of its own to be: give it back to the sentence it closes and leave
   // this cue its original text alone, rather than writing an entry whose whole
@@ -5607,7 +5932,7 @@
         const o = (c.text || "").trim();
         const tr = (c.trans || "").trim();
         if (tr && tr === o) {
-          body = o;               // same-language echo — don't write the line twice
+          body = o;               // same-language echo: don't write the line twice
         } else {
           const top = settings.order === "trans-top" ? tr : o;
           const bottom = settings.order === "trans-top" ? o : tr;
@@ -5679,14 +6004,14 @@
   // EXPORT WITH THE OWN-KEY ENGINE
   // =========================================================================
   // Playback only ever sends the sentences actually watched. A download is the
-  // opposite: the whole track, at once, on the user's own key — so it is opt-in
+  // opposite: the whole track, at once, on the user's own key, so it is opt-in
   // per download, it says what it will cost before it starts, and it can be
   // stopped. YouTube's whole-track translation is fetched first regardless and
   // kept underneath as the fallback layer: a chunk the provider fails on leaves
   // those cues with YouTube's line instead of a hole.
   // Measured against real models on a real 20-minute ASR track (see
   // tests/export-live.js): line fidelity, not context length, is what breaks
-  // first. qwen-flash — one of the recommended presets — returns 32/35 and
+  // first. qwen-flash (one of the recommended presets) returns 32/35 and
   // 40/50 labels but is clean at 24; deepseek-v4-flash holds 35 and slips at
   // 50. It is a size wall, not a protocol one: the same models fail the same
   // way with the live flat numbering. So the cap is set below the weakest
@@ -5796,7 +6121,7 @@
   // Anything that the next chunk cannot possibly do better. "quota" and
   // "forbidden" were missing: a wallet that is empty on chunk one is empty on
   // chunk thirty, and an account that may not call this model never may. So
-  // was "badRequest" — one typo in a model name used to spend the whole track.
+  // was "badRequest": one typo in a model name used to spend the whole track.
   const EXPORT_FATAL = new Set(["auth", "forbidden", "noKey", "noPerm", "noProvider",
                                 "noModel", "quota", "badRequest",
                                 "badBaseUrl", "unsupportedTarget"]);
@@ -5817,7 +6142,7 @@
       // The own-key lane keeps a rate-limit gate of its own (429s from the
       // provider). Firing thirty chunks into a shut door spends thirty tries to
       // learn what the worker already knows, and the popup meanwhile shows a
-      // progress line that never moves — which reads as a hang. Wait it out
+      // progress line that never moves, which reads as a hang. Wait it out
       // once, with the countdown the whole-track path already shows, and let
       // the stop button through. D88 left this half open because the rig could
       // not reach session storage; it can now.
@@ -5834,7 +6159,7 @@
         // …and ask again every couple of seconds rather than sitting out the
         // first answer. That lane also carries the live translation of the
         // video, and its backoff is cleared by the first request that gets
-        // through — so the door can open long before the number we were given,
+        // through, so the door can open long before the number we were given,
         // and waiting out a stale number is waiting for nothing. `exportRun`
         // in the condition is the other half: a second download replaces this
         // run, and the one left behind must not wake up and start sending.
@@ -5912,7 +6237,7 @@
   // The complete track, translation included where YouTube has one. Shared by
   // both export paths.
   // Set when the last exportCues() could not get YouTube's translation because
-  // the endpoint was rate limiting us — the difference between "this video has
+  // the endpoint was rate limiting us: the difference between "this video has
   // no translation" and "come back in a minute".
   let exportTransLimited = false;
 
@@ -5921,7 +6246,7 @@
     exportTransLimited = !!(data && data.transStatus === 429);
     // The export leg is allowed through the gate (someone is waiting for a
     // file), but what it LEARNS belongs to the gate like every other 429:
-    // dropping this report was pure information loss — the next videos would
+    // dropping this report was pure information loss: the next videos would
     // knock on a door the export had just found shut.
     if (exportTransLimited) {
       tlangGated = true;
@@ -5958,7 +6283,7 @@
 
     // OWN-KEY ENGINE: opt-in per download (the popup has already shown the
     // estimate and taken a confirmation), and pointless on a same-language
-    // track — there is nothing to translate.
+    // track: there is nothing to translate.
     if (useByo && settings.engine === "byo" && !cueSameLang) {
       return runByoExport(v);
     }
@@ -5976,9 +6301,9 @@
       cues = cueList;
     } else {
       // The whole-track fetch can sit behind YouTube's rate-limit gate for
-      // minutes. This path now runs under a run object of its own — the popup
+      // minutes. This path now runs under a run object of its own: the popup
       // polls it for a countdown (waitUntil) and its stop button flips the
-      // same cancel — and it WAITS the gate out instead of burning its tries
+      // same cancel, and it WAITS the gate out instead of burning its tries
       // on a door the worker already knows is shut (the half of D83 that
       // stayed open). One fresh 429 buys one wait-and-retry; a second refusal
       // falls through to the ordinary "limited" answer instead of looping.
@@ -5992,7 +6317,7 @@
         });
         const waitOut = async (until) => {
           run.waitUntil = until;
-          // exportRun === run: same reason as the own-key path — a second
+          // exportRun === run: same reason as the own-key path, a second
           // download replaces this one, and the run left waiting must not come
           // back to life when its number is up.
           while (Date.now() < until && !run.cancel && exportRun === run) {
@@ -6038,7 +6363,7 @@
 
   // ---- one-shot in-player notice (auto-dub caption mismatch) ---------------
   // inject.js posts "trackwarn" when a video's caption list holds only the ASR
-  // of AI-dubbed audio tracks with no original-language track to switch to —
+  // of AI-dubbed audio tracks with no original-language track to switch to:
   // the overlay would pair a dub's captions with the original audio. Shown at
   // most once per video, auto-fades, never intercepts clicks.
   let warnedForVid = "";
@@ -6065,7 +6390,7 @@
   // BRIDGE <- inject.js
   // =========================================================================
   function onInjectMessage(evt) {
-    // Late cues from inject.js would restart the whole cue loop — a 120ms timer
+    // Late cues from inject.js would restart the whole cue loop: a 120ms timer
     // ticking forever in a tab whose extension is gone.
     if (orphaned) return;
     if (evt.source !== window) return;
@@ -6078,7 +6403,7 @@
 
     if (d.type === "ttsrate") {
       // Who owns the rate, from the only side that can tell. A report arrives
-      // on every duck and every release — which is every line boundary — so a
+      // on every duck and every release (which is every line boundary) so a
       // viewer who reaches for the speed menu is noticed within one line even
       // in a dense stretch, where the old element-sampling was shut for the
       // whole passage because every line carried a fit.
@@ -6105,18 +6430,18 @@
     // The rate-limit gate outranks the gtx->tlang fallback: three dead gtx
     // calls used to kick auto back onto tlang, straight into the very 429 the
     // gate exists to stop repeating. Explicit "tlang" chosen by hand is NOT
-    // gated — the user named it, it knocks once per video, and a refusal
+    // gated: the user named it, it knocks once per video, and a refusal
     // inside the window does not double it.
     if (settings.engine === "auto" && tlangGated) return "gtx";
     if (settings.engine === "auto" && gtxFellBack) return "tlang";
     return settings.engine;
   }
 
-  // Ask the worker whether the gate still holds — LAZILY. A tab that has
+  // Ask the worker whether the gate still holds: LAZILY. A tab that has
   // never seen a 429 does not ask: the aligned-track path can play a whole
   // video without one worker call, and that silence is a pinned invariant
   // (the "silent" reload scenarios). The cost is one knock per fresh tab
-  // while a gate holds elsewhere — which is exactly the probe the gate's
+  // while a gate holds elsewhere, which is exactly the probe the gate's
   // own expiry schedule allows, and the worker refuses to double inside the
   // window however many tabs knock. Expiry never flips the CURRENT video
   // back (the same no-mid-video rule as everywhere else): the answer only
@@ -6146,7 +6471,7 @@
         // inject resolves "auto" against the captured track's kind (asr/manual).
         // After a network-dead gtx this video runs plain tlang instead.
         // inject's protocol stays the 3-value one: "byo" means "don't fetch
-        // YouTube's translation, hand me the original" — exactly what "gtx"
+        // YouTube's translation, hand me the original": exactly what "gtx"
         // asks for, so it maps onto it and inject.js needs no change.
         mode: injectMode(),
         learnLang: settings.learnLang || "",
@@ -6227,7 +6552,7 @@
     // the only ones left running for the life of the tab. The popup's prompt
     // divides over by spoken and calls the answer "this video at this speed":
     // with spoken reset here and over carried across, one dense 2x video could
-    // open the prompt on the next healthy video a dozen lines in — and the
+    // open the prompt on the next healthy video a dozen lines in, and the
     // "don't show again" it offers is permanent.
     ttsOverran = 0;
     ttsJumpCuts = 0;
@@ -6238,7 +6563,7 @@
     rearmedForVideo = false;    // and one CC re-arm allowance
     armBlankWatch();            // re-arm the still-blank watchdog for this video
     transCache.clear();
-    cueTrackId = "";            // the id describes transCache — reset together
+    cueTrackId = "";            // the id describes transCache: reset together
                                 // (NOT in teardownAll: a disable/enable cycle
                                 // keeps the cache, so it must keep the id too)
     // A download in progress belongs to the video that was on screen: finishing
@@ -6250,7 +6575,7 @@
     gtxFellBack = false;        // the fallback is per-video
     cueTlangStatus = 0;         // the status describes the departed track
     refreshTlangGate();         // has the rate-limit window expired? ask, don't knock
-    weEnabledCC = false;        // fresh video — re-evaluate caption state
+    weEnabledCC = false;        // fresh video: re-evaluate caption state
     fileSubs = null;            // a file belongs to the video it was loaded for
     noSubsSeen = false;
     hideNotice();
@@ -6280,7 +6605,7 @@
     try {
       // Liveness rides on a timer that already exists: in tlang mode a whole
       // video can play without one chrome.* call, so an orphaned script would
-      // otherwise keep running — and keep the old overlay on screen — until
+      // otherwise keep running (and keep the old overlay on screen) until
       // something finally threw.
       if (!extensionAlive()) { goOrphan(); return; }
       const v = videoIdFromLocation();
@@ -6300,7 +6625,7 @@
   // Root cause of the reported case, confirmed by the user's own workaround
   // (only a manual CC toggle fixed it): a restored tab comes back with
   // YouTube's CC already pressed, so ensureCaptionsOn sees "already on" and
-  // never clicks — and the player has no reason to re-request the track, so
+  // never clicks, and the player has no reason to re-request the track, so
   // inject.js never sees a timedtext URL and the overlay stays blank. Toggling
   // CC off and straight back on is exactly the hand fix; do that instead of
   // waiting for something that will not happen. End state is unchanged (on), so
@@ -6324,7 +6649,7 @@
     if (orphaned) return;
     if (!settings.enabled) return;
     if (!videoIdFromLocation()) return;               // not a video page
-    // "Already working" used to be just "cueList has entries" — and a tab
+    // "Already working" used to be just "cueList has entries", and a tab
     // restored from the back/forward cache carries the OLD video's cue list
     // back in its frozen heap, so the guard called a blank screen healthy and
     // every recovery trigger fell through. Cues only count as working when
@@ -6333,7 +6658,7 @@
     if (cueList && cueList.length &&
         !(overlay && overlay.classList.contains("ytds-empty"))) return;
     if (dragging) return;                             // don't fight a gesture
-    // The budget used to be a lifetime three, twenty seconds apart — and a
+    // The budget used to be a lifetime three, twenty seconds apart, and a
     // YouTube-side limit window outlives all three (measured 2026-08-31: three
     // runs of eleven froze, each dead for the rest of the video with the
     // overlay holding its last line and the status row saying nothing). So it
@@ -6350,20 +6675,20 @@
     void why;                                         // kept for debugging reads
   }
 
-  // 20s for the three quick shots, then 40/80/160/300s capped — wide enough to
+  // 20s for the three quick shots, then 40/80/160/300s capped: wide enough to
   // sit out a rate-limit window, alive enough to notice the moment it lifts.
   function blankDelayMs() {
     if (blankRecoveries <= MAX_BLANK_RECOVERIES) return 20000;
     return Math.min(20000 * Math.pow(2, blankRecoveries - MAX_BLANK_RECOVERIES), 300000);
   }
 
-  // The reported case never fires visibilitychange — the tab is already visible
-  // when the window comes back — so the real trigger is time: still blank a few
+  // The reported case never fires visibilitychange: the tab is already visible
+  // when the window comes back, so the real trigger is time: still blank a few
   // seconds after load means it is not coming.
   // Backstop only. The real trigger is inject.js's nocues (see onNoCues), which
   // fires at 6s and knows whether a caption request was ever made. This timer
-  // exists for the case where nocues never arrives at all — e.g. the config
-  // never reached inject — so it can afford to be slow and quiet.
+  // exists for the case where nocues never arrives at all: e.g. the config
+  // never reached inject, so it can afford to be slow and quiet.
   function armBlankWatch() {
     if (blankWatchTimer) clearTimeout(blankWatchTimer);
     blankWatchTimer = setTimeout(() => {
@@ -6371,7 +6696,7 @@
       recoverIfBlank("timeout");
       // Persistent, not only mid-recovery: a pipe that dies MID-video (a track
       // refetch that never comes back) had no watcher at all once startup's
-      // shots were spent — the other half of the same 2026-08-31 measurement.
+      // shots were spent: the other half of the same 2026-08-31 measurement.
       // Cheap while healthy: the guard above returns before touching anything.
       if (!orphaned && settings.enabled) armBlankWatch();
     }, blankDelayMs());
@@ -6381,7 +6706,7 @@
     if (e && e.persisted) {
       // Back/forward cache. The heap comes back frozen-as-left: overlay blank,
       // CC reading "pressed", and the player never re-requests the caption
-      // track on its own — measured live, with a manual CC off-then-on as the
+      // track on its own: measured live, with a manual CC off-then-on as the
       // instant cure. onNav() alone left the cure to the 20s watchdog (and the
       // stale-cue guard above used to block even that). Fire it now, and once
       // more after YouTube has had a moment to repaint on its own.

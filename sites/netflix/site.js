@@ -1,4 +1,4 @@
-// sites/netflix/site.js — the Netflix adapter for the isolated-world script.
+// sites/netflix/site.js: the Netflix adapter for the isolated-world script.
 // Same contract as sites/youtube/site.js (globalThis.DS_SITE); see there.
 // Its MAIN-world partner, sites/netflix/inject.js, captures the subtitle file
 // and drives the player.
