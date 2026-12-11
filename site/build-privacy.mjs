@@ -22,6 +22,17 @@ const html = `<!DOCTYPE html>
 <link rel="canonical" href="https://subtwin.stream/privacy">
 <meta name="theme-color" content="#120e26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Subtwin">
+<meta property="og:title" content="Privacy policy · Subtwin">
+<meta property="og:description" content="No accounts, no analytics, no tracking. What the extension, the website and the feedback email handle, and why.">
+<meta property="og:url" content="https://subtwin.stream/privacy">
+<meta property="og:image" content="https://subtwin.stream/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://subtwin.stream/og.png?v=2">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
