@@ -57,7 +57,7 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "sites/youtube/inject.js"
+        "sites/common/subtext.js", "sites/youtube/inject.js"
       ],
       "run_at": "document_start",
       "world": "MAIN",
@@ -73,7 +73,7 @@
         "vendor/pinyin-pro.js",
         "translit.js",
         "pinyin.js",
-        "subparse.js",
+        "sites/common/subtext.js", "subparse.js",
         "content.js"
       ],
       "css": [
@@ -87,6 +87,7 @@
         "https://www.netflix.com/*"
       ],
       "js": [
+        "sites/common/subtext.js",
         "sites/common/duck.js",
         "sites/netflix/inject.js"
       ],
@@ -104,7 +105,7 @@
         "vendor/pinyin-pro.js",
         "translit.js",
         "pinyin.js",
-        "subparse.js",
+        "sites/common/subtext.js", "subparse.js",
         "content.js"
       ],
       "css": [
@@ -119,6 +120,7 @@
         "https://www.crunchyroll.com/*"
       ],
       "js": [
+        "sites/common/subtext.js",
         "sites/common/duck.js",
         "sites/crunchyroll/inject.js"
       ],
@@ -136,7 +138,7 @@
         "vendor/pinyin-pro.js",
         "translit.js",
         "pinyin.js",
-        "subparse.js",
+        "sites/common/subtext.js", "subparse.js",
         "content.js"
       ],
       "css": [

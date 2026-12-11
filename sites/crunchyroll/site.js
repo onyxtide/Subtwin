@@ -33,6 +33,14 @@
     }
     return best;
   }
+  // Caption text without ruby readings (<rt>, <rp>): 東京 over とうきょう
+  // reads 東京, not 東京とうきょう.
+  function textNoRuby(el) {
+    if (!el.querySelector || !el.querySelector("rt, rp")) return el.textContent || "";
+    const c = el.cloneNode(true);
+    c.querySelectorAll("rt, rp").forEach((n) => n.remove());
+    return c.textContent || "";
+  }
   // Crunchyroll's soft-subtitle layer (hidden by inject.js while active, but
   // still readable for the fallback).
   function readNativeCaption() {
@@ -42,7 +50,7 @@
     for (const c of host.children) {
       if (c === v || c.id === "ytds-overlay") continue;
       const ul = c.querySelector && c.querySelector("ul");
-      if (ul) return (ul.textContent || "").replace(/\s+/g, " ").trim();
+      if (ul) return textNoRuby(ul).replace(/\s+/g, " ").trim();
     }
     return "";
   }

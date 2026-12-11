@@ -13,3 +13,4 @@ jobs:
       - run: node tools/check-text.js
       - run: node tools/test-pinyin.js
       - run: node tools/test-translit.js
+      - run: node tools/test-parsers.js

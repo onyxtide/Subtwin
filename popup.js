@@ -2789,9 +2789,20 @@ function wire() {
   // gesture, so flush there and the last value is written even if the
   // debounce never fires. Checkboxes were missing from this list: tick one,
   // close the popup inside 180ms, and the tick silently never happened.
-  document.querySelectorAll(
-    'input[type="range"], input[type="color"], input[type="checkbox"]').forEach((el) =>
-    el.addEventListener("change", () => flushWrites(1)));
+  // Every control, not a list of kinds: a <select> pick or a button press
+  // (swatches, segmented choices) closed inside the debounce was lost too.
+  // Bubble phase, so the control's own handler has already called setKey.
+  document.addEventListener("change", () => flushWrites(1));
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest && e.target.closest("button, [role=button], [role=radio], label")) {
+      setTimeout(() => flushWrites(1), 0);
+    }
+  });
+  // And whatever is still waiting when the popup goes away.
+  window.addEventListener("pagehide", () => flushWrites(0));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushWrites(0);
+  });
 
   // row gap
   $("rowGap").addEventListener("input", (e) => {
@@ -2879,6 +2890,10 @@ function wire() {
   $("resetBack").addEventListener("click", () => hideResetConfirm(true));
   $("resetGo").addEventListener("click", () => {
     hideResetConfirm(true);                          // focus back on the button, not on body
+    // A change still waiting for its debounced write would land AFTER the
+    // reset and quietly undo part of it.
+    if (writeTimer) { clearTimeout(writeTimer); writeTimer = null; }
+    for (const k of Object.keys(pendingWrite)) delete pendingWrite[k];
     state = { ...DEFAULTS };
     chrome.storage.sync.set(DEFAULTS);   // engine:"auto" + backend:"tlang" mirror included
     // Reset means reset: don't leave orphan API keys on the machine. Both
@@ -2915,8 +2930,14 @@ function wire() {
       // set(DEFAULTS) above cannot reach them. They survived a reset that says
       // it resets everything: "finish every line" stayed on, and each provider
       // still remembered the model and voice last used with it.
-      chrome.storage.sync.remove(["ttsProvider", "ttsVoice", "ttsRegion",
-        "ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy"]);
+      // ttsProvider, ttsVoice and ttsRegion are in DEFAULTS: set() above put
+      // them back to the keyless browser voice. Removing them as well left no
+      // provider at all, and the settings page then asked for an API key for
+      // the voice that needs none. The keys below are written by the settings
+      // page and the player only, so only a remove reaches them.
+      chrome.storage.sync.remove(["ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
+        "thirdLine", "pinyinMode", "ttsFollowSpeed", "hoverSpeakMode",
+        "hoverTtsProvider", "hoverTtsVoice"]);
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
     } catch (_e) { /* ignore */ }
