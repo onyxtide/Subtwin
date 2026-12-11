@@ -26,7 +26,7 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler deploy
 ## Search engines
 
 - `robots.txt` allows everything and points to `sitemap.xml`. Update `<lastmod>` there when a page changes.
-- The home page has a canonical URL, Open Graph and Twitter tags (`og.png`, 1200x630), and JSON-LD for WebSite, SoftwareApplication and the FAQ. The FAQ JSON-LD must match the visible FAQ text.
+- The home page has a canonical URL, Open Graph and Twitter tags (`og.png`, 1200x630, the link preview image). Its source is `og/og.html`: change it there and run `node og/render.mjs` (Playwright, Inter, `npm i @fontsource/noto-sans-sc`), then bump the `?v=` on the image URLs so WhatsApp, Telegram and others fetch the new one. The privacy page carries the same preview tags, and JSON-LD for WebSite, SoftwareApplication and the FAQ. The FAQ JSON-LD must match the visible FAQ text.
 - IndexNow: the key file `public/<key>.txt` lets us ping Bing, Yandex and others after a change:
   `curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"subtwin.stream","key":"<key>","urlList":["https://subtwin.stream/"]}'`
 - Google Search Console needs the owner's Google account: add a Domain property for `subtwin.stream`, put its `google-site-verification` TXT record in Cloudflare DNS, then submit `https://subtwin.stream/sitemap.xml`.

@@ -129,13 +129,13 @@ const cfgReady = new Promise((resolve) => {
 function cfgRefresh() {
   return new Promise((resolve) => {
     chrome.storage.sync.get(
-      { byoProvider: cfg.byoProvider, byoModel: cfg.byoModel,
-        byoBaseUrl: cfg.byoBaseUrl, ttsProvider: cfg.ttsProvider,
-        ttsVoice: cfg.ttsVoice, ttsRegion: cfg.ttsRegion,
-        ttsBaseUrl: cfg.ttsBaseUrl, ttsModelBy: cfg.ttsModelBy,
-        byoSiteBy: cfg.byoSiteBy, byoModelBy: cfg.byoModelBy, engine: cfg.engine,
-        hoverSpeak: cfg.hoverSpeak, hoverTtsProvider: cfg.hoverTtsProvider,
-        hoverTtsVoice: cfg.hoverTtsVoice },
+      // Defaults are the DEFAULTS, not the mirror: a key that was removed
+      // (Reset all settings, a cleared custom address) reads back as its
+      // default, the way the onChanged path treats it. Defaulting to the
+      // mirror kept the removed value alive for every probe.
+      // engine "" keeps the first read's answer: an unset engine is decided
+      // there from the legacy "backend" key, which this read does not repeat.
+      Object.assign({}, CFG_DEFAULT, { engine: "", ttsModelBy: {}, byoSiteBy: {}, byoModelBy: {} }),
       (got) => {
         got = got || {};
         for (const k of ["byoProvider", "byoModel", "byoBaseUrl",
@@ -963,7 +963,10 @@ async function wordInfo(word, lang, targetLang) {
 // the Thesaurus and the Anki export show the whole card: senses, each
 // character with its components (Chinese, Japanese kanji), the script of each
 // part (Japanese), an example and the word's roots.
-const WIKT_SECTION = { "zh-CN": "Chinese", "zh-TW": "Chinese", yue: "Chinese", no: "Norwegian_Bokmål",
+// Bare "zh" (and zh-Hans, zh-Hant, zh-HK through it) is Chinese too; without
+// it the lookup fell through to LANG_NAMES and asked for a section that
+// Wiktionary does not have.
+const WIKT_SECTION = { zh: "Chinese", "zh-CN": "Chinese", "zh-TW": "Chinese", yue: "Chinese", no: "Norwegian_Bokmål",
   nb: "Norwegian_Bokmål", iw: "Hebrew", he: "Hebrew", fil: "Tagalog" };
 function wiktSection(l) {
   if (WIKT_SECTION[l]) return WIKT_SECTION[l];
@@ -1111,12 +1114,19 @@ async function kanjiInfo(ch) {
 // FR), key-free with CORS. The search is fuzzy, so only sentences that really
 // contain the word are kept, the shortest first, translated into my language
 // when Tatoeba has it, else English.
-const TATOEBA_LANG = { "zh-CN": "cmn", "zh-TW": "cmn", yue: "yue", ja: "jpn", ko: "kor", es: "spa", fr: "fra",
+const TATOEBA_LANG = { zh: "cmn", "zh-CN": "cmn", "zh-TW": "cmn", yue: "yue", ja: "jpn", ko: "kor", es: "spa", fr: "fra",
   de: "deu", it: "ita", pt: "por", ru: "rus", uk: "ukr", el: "ell", en: "eng", ar: "ara", iw: "heb", he: "heb",
   hi: "hin", th: "tha", vi: "vie", tr: "tur", nl: "nld", pl: "pol", sv: "swe", da: "dan", no: "nob", nb: "nob",
   fi: "fin", cs: "ces", hu: "hun", ro: "ron", bg: "bul", hr: "hrv", sr: "srp", sk: "slk", sl: "slv", lt: "lit",
   lv: "lvs", et: "est", fa: "pes", id: "ind", ms: "zsm", bn: "ben", ta: "tam", te: "tel", mr: "mar", ur: "urd",
-  fil: "tgl", sw: "swh", ca: "cat", eu: "eus", is: "isl", af: "afr" };
+  fil: "tgl", sw: "swh", ca: "cat", eu: "eus", is: "isl", af: "afr",
+  // Subtwin 1.1 languages, by Tatoeba's own ISO 639-3 codes. A code with no
+  // sentences there just yields no example.
+  am: "amh", ti: "tir", mt: "mlt", yi: "yid", ji: "yid", ps: "pus", ckb: "ckb", ku: "kmr",
+  ug: "uig", sd: "snd", ka: "kat", hy: "hye", ne: "npi", pa: "pan", gu: "guj", kn: "kan",
+  ml: "mal", or: "ori", si: "sin", km: "khm", lo: "lao", my: "mya", bo: "bod", mn: "mon",
+  kk: "kaz", ky: "kir", tg: "tgk", uz: "uzb", az: "aze", be: "bel", mk: "mkd", la: "lat",
+  ha: "hau", yo: "yor", zu: "zul", so: "som", tl: "tgl", in: "ind", nn: "nob" };
 function tatoebaCode(l) {
   return TATOEBA_LANG[l] || TATOEBA_LANG[String(l || "").split(/[-_]/)[0]] || "";
 }
@@ -1195,6 +1205,15 @@ async function buildWordCard(word, l, tl, py) {
   }
   if (dict) {
     if (zh) card.senses = cardSenses(dict.entries || [], 3, 4);
+  }
+  // A word CC-CEDICT does not list (new slang, a name, a split the segmenter
+  // made) still has the senses the word lookup found: the card used to come
+  // out with none at all.
+  if (zh && !card.senses.length && info) {
+    card.senses = (info.senses || []).slice(0, 3).map((s) => ({ k: s.pos, text: s.terms.join(", ") }));
+    card.sensesNative = !!card.senses.length;
+  }
+  if (dict) {
     for (const c of dict.chars || []) {
       const cs = cardSenses(c.readings || [], 1, 3)[0];
       const et = c.info && c.info.etym;
@@ -1221,7 +1240,10 @@ async function buildWordCard(word, l, tl, py) {
   // (Shuowen Jiezi, oracle-bone and bronze forms, phono-semantic parts). Kept
   // for kanji too: the character's story is the same in Japanese. A one-
   // character word already has it as the word's own roots.
-  if (card.chars.length > 1 || (card.chars.length === 1 && card.chars[0].c !== word)) {
+  // …unless the word's roots came from the AI model, which writes about the
+  // word, not the glyph: then the single character gets its story here too.
+  if (card.chars.length > 1 || (card.chars.length === 1 &&
+      (card.chars[0].c !== word || card.rootsSrc === "ai"))) {
     const origins = await Promise.all(card.chars.slice(0, 4).map((c) => charOrigin(c.c).catch(() => "")));
     card.chars.forEach((c, i) => { if (origins[i]) c.origin = origins[i]; });
   }
@@ -1242,7 +1264,8 @@ async function buildWordCard(word, l, tl, py) {
   // not come back one for one, the English stays.
   if (tl && !/^en/.test(tl) && (card.chars.length || (zh && card.senses.length))) {
     const slots = [];
-    if (zh) card.senses.forEach((sn) => slots.push([sn, "text"]));
+    // Senses from the word lookup are already in the reader's language.
+    if (zh && !card.sensesNative) card.senses.forEach((sn) => slots.push([sn, "text"]));
     card.chars.forEach((c) => {
       if (c.gloss) slots.push([c, "gloss"]);
       if (c.hint) slots.push([c, "hint"]);
@@ -1257,16 +1280,30 @@ async function buildWordCard(word, l, tl, py) {
       // "; " between senses: Google turns it into a question mark in Greek
       // (where ";" is one), so the senses travel split by slashes.
       .replace(/\s*;\s*/g, " / "));
-    if (src.length) {
+    // In batches that fit a GET URL: a four-character word with its parts and
+    // origins ran past what the endpoint accepts, and one failed request (or
+    // one line that came back merged) used to keep the whole card English.
+    // Each batch now stands or falls on its own.
+    const batches = [];
+    let cur = [], len = 0;
+    src.forEach((text, i) => {
+      const n = encodeURIComponent(text).length + 3;
+      if (cur.length && len + n > 1800) { batches.push(cur); cur = []; len = 0; }
+      cur.push(i); len += n;
+    });
+    if (cur.length) batches.push(cur);
+    let anyDone = false;
+    for (const b of batches) {
       try {
-        const data = await gtxRaw(src.join("\n"), "en", tl, ["t"]);
+        const data = await gtxRaw(b.map((i) => src[i]).join("\n"), "en", tl, ["t"]);
         const lines = gtxTranslation(data).split(/\n/).map((x) => noDash(x.trim()));
-        if (lines.length === src.length && lines.every(Boolean)) {
-          slots.forEach(([o, k], i) => { o[k] = lines[i]; });
-          card.glossLang = tl;
+        if (lines.length === b.length && lines.every(Boolean)) {
+          b.forEach((i, j) => { const [o, k] = slots[i]; o[k] = lines[j]; });
+          anyDone = true;
         }
       } catch (_e) { /* English glosses are still useful */ }
     }
+    if (anyDone) card.glossLang = tl;
   }
   if (!card.ex) {
     card.ex = await tatoebaExample(word, l, tl).catch(() => "");
@@ -1423,9 +1460,8 @@ async function aiWordInfo(word, sl, tl) {
   const out = await llmOnce([word], "", target, {
     messages,
     unpack: (raw) => {
-      const m = String(raw || "").match(/\{[\s\S]*\}/);
-      if (!m) return null;
-      try { return [JSON.parse(m[0])]; } catch (_e) { return null; }
+      const j = firstJsonObject(raw);
+      return j ? [j] : null;
     }
   });
   const j = out && out[0];
@@ -1448,11 +1484,17 @@ async function aiWordInfo(word, sl, tl) {
 // when the cue is active, and auto falls back to YouTube's own translation:
 // but a BYO request has no fallback and takes a whole sentence (or eight) down
 // with it, so one paced retry is worth the call.
+// Only a connection that never got through is retried. A request that timed
+// out was sent, and the provider may well have done (and billed) the work: a
+// second copy would be charged again for an answer nobody waits for any more.
+function isTimeout(e) {
+  return !!e && (e.name === "TimeoutError" || e.name === "AbortError");
+}
 async function withNetRetry(run) {
   try {
     return await run();
   } catch (err) {
-    if (!err || !err.netfail) throw err;
+    if (!err || !err.netfail || err.timedOut) throw err;
     await sleep(600);
     return run();
   }
@@ -1460,9 +1502,10 @@ async function withNetRetry(run) {
 
 async function byoSend(texts, targetLang) {
   const t = await resolveByo();
-  return withNetRetry(() => (t.provider.kind === "deepl"
+  // DeepL retries per request inside deeplTranslate.
+  return t.provider.kind === "deepl"
     ? deeplTranslate(texts, targetLang, t)
-    : llmTranslate(texts, targetLang, t)));
+    : withNetRetry(() => llmTranslate(texts, targetLang, t));
 }
 
 // ---------------------------------------------------------------------------
@@ -1483,10 +1526,50 @@ async function byoSend(texts, targetLang) {
 // for none and noDash() cleans what still slips through (summaries, word cards).
 const NO_DASH_RULE = "- Never use em dashes or en dashes as punctuation; use a comma, period, colon or parentheses.";
 const EM_DASH = String.fromCharCode(0x2014), EN_DASH = String.fromCharCode(0x2013);
+// A run of dashes is one pause, not several: Chinese writes the dash doubled
+// (two U+2014 in a row), which used to come out as "他说, , 我来". Between CJK text
+// the pause becomes the full-width comma, elsewhere ", ". A dash that opened
+// the text is simply dropped.
+const DASH_RUN = new RegExp("\\s*(?:[" + EM_DASH + "]+|(?:^|\\s)[" + EN_DASH + "]+(?=\\s))\\s*", "g");
+const CJK_CHAR = /[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/;
 function noDash(text) {
-  return String(text == null ? "" : text)
-    .replace(new RegExp("\\s+[" + EM_DASH + EN_DASH + "]\\s+", "g"), ", ")
-    .split(EM_DASH).join(", ");
+  return String(text == null ? "" : text).replace(DASH_RUN, (m, off, all) => {
+    const before = all.slice(0, off).replace(/\s+$/, "");
+    const after = all.slice(off + m.length);
+    if (!before) return "";
+    if (!after.trim()) return "";
+    if (/[\uff0c\u3002\uff1b\uff1a\uff01\uff1f\u3001]$/.test(before)) return "";
+    if (/[,.;:!?]$/.test(before)) return " ";
+    return CJK_CHAR.test(before.slice(-1)) ? "\uff0c" : ", ";
+  });
+}
+// The first complete JSON object in a model's reply. A greedy {…} match ran
+// from the first brace to the LAST one, so a reply that added a note with a
+// brace in it after the object failed to parse and the card came back empty.
+function firstJsonObject(raw) {
+  const s = String(raw || "");
+  for (let start = s.indexOf("{"); start >= 0; start = s.indexOf("{", start + 1)) {
+    let depth = 0, inStr = false, esc = false;
+    for (let i = start; i < s.length; i++) {
+      const ch = s[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (ch === "\\") esc = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') inStr = true;
+      else if (ch === "{") depth++;
+      else if (ch === "}" && --depth === 0) {
+        try {
+          const j = JSON.parse(s.slice(start, i + 1));
+          if (j && typeof j === "object") return j;
+        } catch (_e) { /* not this one */ }
+        break;
+      }
+    }
+  }
+  return null;
 }
 
 function alignedMessages(texts, targetLang) {
@@ -1518,18 +1601,19 @@ async function llmAligned(texts, targetLang, target) {
 
 async function byoAlignedSend(texts, targetLang) {
   const t = await resolveByo();
-  return withNetRetry(async () => {
-    if (t.provider.kind === "deepl") {
-      // One request: the fragments as the payload, the whole sentence as
-      // context, so each line is translated knowing the rest.
-      const values = await deeplTranslate(texts, targetLang, t, texts.join(" "));
-      return { aligned: true, values };
-    }
-    const values = await llmAligned(texts, targetLang, t);
-    if (values) return { aligned: true, values };
-    const whole = await llmTranslate([texts.join(" ")], targetLang, t);
-    return { aligned: false, translated: whole[0] || "" };
-  });
+  if (t.provider.kind === "deepl") {
+    // One request: the fragments as the payload, the whole sentence as
+    // context, so each line is translated knowing the rest. Retried per
+    // request inside deeplTranslate.
+    const values = await deeplTranslate(texts, targetLang, t, texts.join(" "));
+    return { aligned: true, values };
+  }
+  // Each request retried on its own: a dropped connection on the fallback
+  // must not send the aligned request (already answered and billed) again.
+  const values = await withNetRetry(() => llmAligned(texts, targetLang, t));
+  if (values) return { aligned: true, values };
+  const whole = await withNetRetry(() => llmTranslate([texts.join(" ")], targetLang, t));
+  return { aligned: false, translated: whole[0] || "" };
 }
 
 // Queued on the byo lane as a solo job so it still respects pacing and backoff.
@@ -1699,8 +1783,8 @@ async function llmOnce(texts, targetLang, target, opts) {
       // it shipped; this side had none at all.
       signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
     });
-  } catch (_e) {
-    throw tag(new Error("llm fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw tag(new Error("llm fetch failed"), { netfail: true, timedOut: isTimeout(e), code: "netfail" });
   }
   await throwForStatus(res, "llm");
 
@@ -1875,9 +1959,10 @@ async function deeplExport(groups, targetLang, target) {
 
 async function byoExportSend(groups, targetLang) {
   const t = await resolveByo();
-  return withNetRetry(() => (t.provider.kind === "deepl"
+  // DeepL retries per request (an export is several), never the whole chunk.
+  return t.provider.kind === "deepl"
     ? deeplExport(groups, targetLang, t)
-    : llmExport(groups, targetLang, t)));
+    : withNetRetry(() => llmExport(groups, targetLang, t));
 }
 
 // One chunk = one solo job on the byo lane, so a download obeys the same pacing
@@ -2001,7 +2086,14 @@ const SUM_SCRIPTS = {
   te: /[\u0C00-\u0C7F]/, kn: /[\u0C80-\u0CFF]/, ml: /[\u0D00-\u0D7F]/,
   gu: /[\u0A80-\u0AFF]/, pa: /[\u0A00-\u0A7F]/, ka: /[\u10A0-\u10FF]/,
   hy: /[\u0530-\u058F]/, km: /[\u1780-\u17FF]/, lo: /[\u0E80-\u0EFF]/,
-  my: /[\u1000-\u109F]/, si: /[\u0D80-\u0DFF]/, am: /[\u1200-\u137F]/
+  my: /[\u1000-\u109F]/, si: /[\u0D80-\u0DFF]/, am: /[\u1200-\u137F]/,
+  // The rest of the Subtwin 1.1 languages with a script of their own. Uzbek,
+  // Azerbaijani and Kurmanji are written in Latin and stay out.
+  ti: /[\u1200-\u137F]/, yi: /[\u0590-\u05FF]/, ps: /[\u0600-\u06FF]/,
+  ckb: /[\u0600-\u06FF]/, ug: /[\u0600-\u06FF]/, sd: /[\u0600-\u06FF]/,
+  or: /[\u0B00-\u0B7F]/, bo: /[\u0F00-\u0FFF]/, yue: /[\u3400-\u4DBF\u4E00-\u9FFF]/,
+  mn: /[\u0400-\u04FF]/, kk: /[\u0400-\u04FF]/, ky: /[\u0400-\u04FF]/,
+  tg: /[\u0400-\u04FF]/, be: /[\u0400-\u04FF]/, mk: /[\u0400-\u04FF]/
 };
 function sumLangHolds(text, targetLang) {
   const re = SUM_SCRIPTS[String(targetLang || "").split("-")[0].toLowerCase()];
@@ -2058,7 +2150,22 @@ const DEEPL_TARGETS = LANGS.deeplTargets();
 
 // context (optional) is sent along but not translated: DeepL uses it to
 // disambiguate short fragments. That is what makes aligned mode possible here.
+// DeepL takes at most DEEPL_MAX_TEXTS per request and answers 400 beyond
+// that. deeplExport splits between groups, but ONE group (a long run-on in
+// aligned mode) can hold more cues than that on its own, so the list goes out
+// in slices sharing the same context. Each slice gets its own one retry, so a
+// dropped connection on the second slice does not send (and bill) the first
+// one again.
 async function deeplTranslate(texts, targetLang, target, context) {
+  const out = [];
+  for (let i = 0; i < texts.length || i === 0; i += DEEPL_MAX_TEXTS) {
+    const part = texts.slice(i, i + DEEPL_MAX_TEXTS);
+    out.push(...await withNetRetry(() => deeplTranslateOnce(part, targetLang, target, context)));
+    if (texts.length <= DEEPL_MAX_TEXTS) break;
+  }
+  return out;
+}
+async function deeplTranslateOnce(texts, targetLang, target, context) {
   const tl = DEEPL_TARGETS[targetLang];
   if (!tl) {
     throw tag(new Error("deepl target unsupported"), {
@@ -2078,8 +2185,8 @@ async function deeplTranslate(texts, targetLang, target, context) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
     });
-  } catch (_e) {
-    throw tag(new Error("deepl fetch failed"), { netfail: true, code: "netfail" });
+  } catch (e) {
+    throw tag(new Error("deepl fetch failed"), { netfail: true, timedOut: isTimeout(e), code: "netfail" });
   }
   await throwForStatus(res, "deepl");
 

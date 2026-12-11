@@ -759,9 +759,11 @@
     "et": "et-EE", "iw": "he-IL",
     // Traditional Chinese has no Chirp 3 locale of its own; mainland Mandarin is
     // the closest voice Google offers, and saying nothing at all would be worse.
-    "zh-CN": "cmn-CN", "zh-TW": "cmn-CN"
+    "zh-CN": "cmn-CN", "zh-TW": "cmn-CN",
+    // Checked against Google's Chirp 3 HD page on 2026-12-11 (53 locales).
+    "gu": "gu-IN", "kn": "kn-IN", "ml": "ml-IN", "pa": "pa-IN", "yue": "yue-HK"
     // Still genuinely absent from Chirp 3, and correctly reported as such:
-    // fa, ms, fil, af, ca, eu, is.
+    // fa, ms, fil, af, ca, eu, is and the other Subtwin 1.1 languages.
   };
 
   // Our fifty target codes onto the Azure locale whose voices speak them. Only
@@ -792,7 +794,16 @@
     "lv": "lv-LV", "et": "et-EE", "iw": "he-IL", "fa": "fa-IR", "bn": "bn-IN",
     "ta": "ta-IN", "te": "te-IN", "mr": "mr-IN", "ur": "ur-PK", "ms": "ms-MY",
     "fil": "fil-PH", "sw": "sw-KE", "af": "af-ZA", "ca": "ca-ES", "eu": "eu-ES",
-    "is": "is-IS"
+    "is": "is-IS",
+    // Subtwin 1.1 languages that Azure has neural voices for (checked against
+    // the Speech service language list on 2026-12-11). Cantonese voices live
+    // under zh-HK. No Azure voice yet: ti, yi, ckb, ku, ug, sd, bo, ky, tg,
+    // be, la, ha, yo.
+    "am": "am-ET", "mt": "mt-MT", "ps": "ps-AF", "ka": "ka-GE", "hy": "hy-AM",
+    "ne": "ne-NP", "pa": "pa-IN", "gu": "gu-IN", "kn": "kn-IN", "ml": "ml-IN",
+    "or": "or-IN", "si": "si-LK", "km": "km-KH", "lo": "lo-LA", "my": "my-MM",
+    "mn": "mn-MN", "kk": "kk-KZ", "uz": "uz-UZ", "az": "az-AZ", "mk": "mk-MK",
+    "yue": "zh-HK", "so": "so-SO", "zu": "zu-ZA"
   };
 
   // MAI-Voice 2.1 (Azure, public preview): the locales that have both Harper
@@ -890,7 +901,13 @@
   // told to go and configure Ollama. So the local wording follows the ADDRESS,
   // not merely the fact that the reader typed one.
   function isLoopback(origin) {
-    const h = String(origin || "").replace(/^https?:\/\//, "").split(/[:/]/)[0].toLowerCase();
+    // Through URL: splitting on ":" cut "[::1]:11434" down to "[" and the
+    // IPv6 loopback never counted as local.
+    const raw = String(origin || "").trim();
+    let h = "";
+    try { h = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "http://" + raw).hostname; }
+    catch (_e) { h = raw.split(/[/]/)[0]; }
+    h = h.toLowerCase();
     return h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1";
   }
 

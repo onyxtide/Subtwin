@@ -176,7 +176,11 @@
     // page (importAlias): the stored id is unique to this reader and would
     // otherwise sit in the page's inline style for any script to read.
     const id = F.isFont(key) ? F.idOf(key) : "";
-    if (id && importAlias.has(id)) css = css.replace(F.quote(id), F.quote(importAlias.get(id)));
+    if (id && F.isImport(id)) {
+      // Until the face is in (or when it never comes: deleted, or synced from
+      // another computer), the stored id stays out of the page altogether.
+      return importAlias.has(id) ? css.replace(F.quote(id), F.quote(importAlias.get(id))) : F.css("system");
+    }
     return css;
   }
   const importAlias = new Map();
@@ -195,7 +199,14 @@
     if (!F.isImport(id) || importFontsAsked.has(id)) return;
     importFontsAsked.add(id);
     extCall(() => chrome.runtime.sendMessage({ type: "fontBytes", id }, (r) => {
-      if (chrome.runtime.lastError || !r || !r.ok || !r.b64) { importFontsAsked.delete(id); return; }
+      if (chrome.runtime.lastError || !r || !r.ok || !r.b64) {
+        // Ask again later only when it might work then (worker asleep, store
+        // busy). A font that is not on this computer stays missing: asking on
+        // every restyle would ship nothing, forever.
+        const final = r && (r.why === "missing" || r.why === "notImport" || r.why === "sender");
+        if (!final) importFontsAsked.delete(id);
+        return;
+      }
       try {
         // Handed to the browser as a data: URL: it decodes the base64 off
         // this thread, instead of a JS loop over up to 33 MB of text on the
@@ -207,8 +218,8 @@
           document.fonts.add(face);
           importAlias.set(id, alias);
           if (overlay) styleOverlay();
-        }).catch(() => importFontsAsked.delete(id));
-      } catch (_e) { importFontsAsked.delete(id); }
+        }).catch(() => { /* the same bytes would fail again: stay on the system stack */ });
+      } catch (_e) { /* likewise */ }
     }));
   }
 
@@ -302,6 +313,7 @@
   const transInflight = new Set(); // in-flight gtx dedupe: cue idx (number) or "g"+gIdx (string)
   const PREFETCH_AHEAD = 12;    // warm this many upcoming cues' gtx translations
   const ZERO_DUR_FLOOR_MS = 1000; // min visible window for a trailing zero-dur cue
+  const ZERO_DUR_MAX_MS = 7000;   // longest a zero-dur cue holds before a gap
 
   // sentence groups: gtx "smart sentences" mode. ASR cues are time slices, not
   // sentences; translating them one by one is broken BY INPUT (word sense and
@@ -474,6 +486,19 @@
     }
     if (navPollTimer) { clearInterval(navPollTimer); navPollTimer = null; }
     if (blankWatchTimer) { clearTimeout(blankWatchTimer); blankWatchTimer = null; }
+    // The rest of what this instance hung on the page: the player watch on
+    // Netflix and Crunchyroll, the page-wide listeners, the hidden file
+    // input, a notice still showing and a word still being said.
+    try { if (playerWatchTimer) { clearInterval(playerWatchTimer); playerWatchTimer = 0; } } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("resize", scheduleLift); } catch (_e) { /* ignore */ }
+    try { if (SITE.navEvent) window.removeEventListener(SITE.navEvent, onNav, true); } catch (_e) { /* ignore */ }
+    try { document.removeEventListener("fullscreenchange", onFullscreenChange, true); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("message", onInjectMessage, false); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("pageshow", onPageShow); } catch (_e) { /* ignore */ }
+    try { document.removeEventListener("visibilitychange", onVisibilityForBlank); } catch (_e) { /* ignore */ }
+    try { if (subFileInput) { subFileInput.remove(); subFileInput = null; } } catch (_e) { /* ignore */ }
+    try { hideNotice(); } catch (_e) { /* ignore */ }
+    try { stopWordAudio(); } catch (_e) { /* ignore */ }
   }
 
   // The single door for every chrome.* call in this file. After invalidation
@@ -1239,7 +1264,9 @@
     if (!settings.pairAuto || fileActive()) return false;
     const vid = currentVideoId;
     if (!vid || autoPairFor === vid) return false;
-    const spoken = String((data && data.audioLang) || trackLang() || "");
+    // The track these cues came with: maybeAutoPair runs before onCues adopts
+    // data.trackId, so the stored id still names the previous track here.
+    const spoken = String((data && data.audioLang) || trackLang((data && data.trackId) || "") || "");
     if (!spoken) return false;
     autoPairFor = vid;
     const pairs = pairList();
@@ -1256,12 +1283,13 @@
     return true;
   }
 
-  function trackLang() {
-    if (cueTrackId.indexOf("file:") === 0) {
-      return langTag(cueTrackId.slice(cueTrackId.lastIndexOf("|") + 1));
+  function trackLang(id) {
+    const tid = typeof id === "string" ? id : cueTrackId;
+    if (tid.indexOf("file:") === 0) {
+      return langTag(tid.slice(tid.lastIndexOf("|") + 1));
     }
     try {
-      return langTag(SITE.trackLang(cueTrackId));
+      return langTag(SITE.trackLang(tid));
     } catch (_e) { return ""; }
   }
 
@@ -2011,12 +2039,18 @@
   // card needs, so sweeping across a line stays silent. A line Spoken
   // Captions is saying right now is never cut off for a word.
   let wordSpeakTimer = 0, wordAudio = null, wordAudioUrl = "";
+  // Each hover asks once; a reply that comes back after a newer hover (or
+  // after the card closed) is dropped. wordUtter is the browser utterance a
+  // hover started, so a second hover may cut its own word but never a line
+  // Spoken Captions is saying.
+  let wordSpeakSeq = 0, wordUtter = null;
   const WORD_SPEAK_DWELL_MS = 280;
   function wordLangOf(w) {
     if (w.dataset.l) return w.dataset.l;
     return settings.learnLang && /^(zh|yue)/.test(settings.learnLang) ? settings.learnLang : "zh-CN";
   }
   function stopWordAudio() {
+    wordSpeakSeq++;
     if (wordAudio) { try { wordAudio.pause(); } catch (_e) { /* ignore */ } wordAudio = null; }
     if (wordAudioUrl) { URL.revokeObjectURL(wordAudioUrl); wordAudioUrl = ""; }
   }
@@ -2024,11 +2058,13 @@
     const synth = window.speechSynthesis;
     if (!synth || typeof SpeechSynthesisUtterance !== "function") return;
     // Spoken Captions on the browser's voices: its line has the speaker.
-    if (settings.ttsEnabled && synth.speaking) return;
+    if (settings.ttsEnabled && (synth.speaking || synth.pending) && !wordUtter) return;
     try {
       synth.cancel();
       synth.resume();               // a paused engine stays paused after cancel()
       const u = new SpeechSynthesisUtterance(word);
+      wordUtter = u;
+      u.onend = u.onerror = () => { if (wordUtter === u) wordUtter = null; };
       u.lang = lang;
       const v = pickLocalVoice(synth, voiceName || "", lang);
       if (v) u.voice = v;
@@ -2039,6 +2075,9 @@
   }
   function speakWord(word, lang) {
     stopWordAudio();
+    // A cloud line on air has the speaker, same rule as the browser voices.
+    if (settings.ttsEnabled && ttsAudio && !ttsAudio.paused && !ttsAudio.ended) return;
+    const seq = wordSpeakSeq;
     // "voice": the Spoken Captions voice; "own": the word voice chosen on the
     // Word Hovering page. The worker knows which; both arrive as a word.
     if (settings.hoverSpeak !== "voice" && settings.hoverSpeak !== "own") {
@@ -2046,6 +2085,7 @@
     }
     const sent = extCall(() => chrome.runtime.sendMessage(
       { type: "ttsSpeak", text: word, targetLang: lang, urgent: true, word: {} }, (resp) => {
+        if (seq !== wordSpeakSeq || orphaned) { void chrome.runtime.lastError; return; }
         if (chrome.runtime.lastError || !resp || !resp.ok) { speakWordBrowser(word, lang); return; }
         if (resp.local || !resp.b64) { speakWordBrowser(word, lang, resp.voice); return; }
         try {
@@ -2541,13 +2581,17 @@
   }
   function guessTextLang(text, cb) {
     const sample = String(text || "").slice(0, 4000);
-    const fallback = /[\u3400-\u9fff]/.test(sample) ? "zh-Hans" : "en";
+    // Kana or Hangul settle it before the detector: Japanese is written with
+    // kanji too, and a kanji-heavy file used to come back as Chinese.
+    const kana = /[\u3040-\u30ff]/.test(sample), hangul = /[\uac00-\ud7af]/.test(sample);
+    const fallback = kana ? "ja" : hangul ? "ko" : /[\u3400-\u9fff]/.test(sample) ? "zh-Hans" : "en";
     try {
       chrome.i18n.detectLanguage(sample, (r) => {
         void chrome.runtime.lastError;
         const top = r && r.languages && r.languages[0];
         let code = top && top.language && top.language !== "und" ? top.language : "";
-        if (/^zh/i.test(code) || (!code && fallback === "zh-Hans")) {
+        if (kana && (!code || /^zh/i.test(code))) code = "ja";
+        else if (/^zh/i.test(code) || (!code && fallback === "zh-Hans")) {
           // Script decides the variant: traditional-only characters are rare
           // in simplified text and common in traditional.
           code = /[們這個說來對時會為與國學後見話]/.test(sample) ? "zh-Hant" : "zh-Hans";
@@ -2584,6 +2628,14 @@
     }));
     const forLang = effTransLang(fileSubs.lang);
     const id = "file:" + fileSubs.name + "|" + fileSubs.lang;
+    // A uniform shift keeps every gap, so the sentence groups and the cached
+    // translations stay valid. Cues pushed before 0 are the exception: they
+    // pile up at 0 and regroup, so when that set changes the cache goes too.
+    const clamped = fileSubs.cues.reduce((n, c) => n + (c.start + off < 0 ? 1 : 0), 0);
+    if (cueTrackId === id && clamped !== (fileSubs.clamped || 0)) {
+      transCache.clear(); transInflight.clear(); ttsStop();
+    }
+    fileSubs.clamped = clamped;
     if (cueTrackId === id) activeCueIdx = -1;    // same track, new timing: redraw
     onCues({
       cues, tcues: null, aligned: null, trackKind: "manual",
@@ -3134,8 +3186,9 @@
   // went with the old player and nothing put it back, since the observer
   // above watches the bar itself. A slow check puts the button, and the
   // overlay, back into whatever player is on the page now.
+  let playerWatchTimer = 0;
   if (SITE.id !== "youtube") {
-    setInterval(() => {
+    playerWatchTimer = setInterval(() => {
       if (orphaned || document.hidden || !isVideoPage()) return;
       if (!toggleBtn || !toggleBtn.isConnected) {
         toggleBtn = null;
@@ -3155,7 +3208,7 @@
   let weEnabledCC = false;
 
   function ensureCaptionsOn(retries) {
-    if (!settings.enabled) return;
+    if (orphaned || !settings.enabled) return;
     // Scope to the ACTIVE player: a shorts page keeps a hidden #movie_player
     // whose CC button must not be clicked (it toggles the wrong player). The
     // chromeless shorts player has no CC button at all: retries simply lapse
@@ -3853,7 +3906,9 @@
       const v = getVideo();
       const nx = ttsWindowEnd(idx);
       if (v && !v.paused && !isAdShowing() && nx && nx.start != null) {
-        const gap = nx.start - v.currentTime * 1000;
+        // The gap is on the video's clock; the hold is a wall-clock timer.
+        // At 0.75x a 1s gap lasts 1.33s, and the hold let go before the line.
+        const gap = (nx.start - v.currentTime * 1000) / (v.playbackRate || 1);
         if (gap > -500 && gap < TTS_DUCK_HOLD_MS) {
           clearTimeout(ttsHoldTimer);
           ttsHoldTimer = setTimeout(() => { ttsHoldTimer = 0; ttsDuck(false); },
@@ -3961,7 +4016,9 @@
       if (!o || TTS_STAGE_NOTE.test(o) || o.charAt(0) === "♪") return null;
       // Third language: the line in the reader's own language is a translation
       // of this one; speak it when it is ready, never the source in its voice.
-      if (thirdLangMode()) return nativeCache.get(nativeKey(cue.text)) || null;
+      // Not translated yet is "" (a skip, counted), not null: null means
+      // "nothing to say, ever", and the line was vanishing from the counts.
+      if (thirdLangMode()) return nativeCache.get(nativeKey(cue.text)) || "";
       return o;
     }
     if (cueSameLang) return null;
@@ -4489,7 +4546,12 @@
     // offline: the join with the arm row used to be by-hand (planned-vs-
     // actual, four-way review C1).
     let armWantedMs = 0, armWaitedMs = 0;
+    let takeoverTimer = 0;
     const takeover = () => {
+      takeoverTimer = 0;
+      // Released while it waited (stopped, swept, or its bytes turned out
+      // dead): the blob URL is gone, so there is nothing left to put on air.
+      if (!owned) return;
       if (myEpoch !== ttsEpoch || !ttsClaimStillCurrent(idx)) {
         release();                 // superseded while waiting: never played
         return;
@@ -4571,7 +4633,9 @@
       audio.addEventListener("playing", () => {
         if (myEpoch === ttsEpoch) { ttsSpoken++; ttsFailRun = 0; }
       }, { once: true });
-      audio.play().catch(() => { if (myEpoch === ttsEpoch) ttsDuck(false); });
+      // Only the line still on air may lift the duck: a refused play() that
+      // settles after the next line took over would un-duck under it.
+      audio.play().catch(() => { if (myEpoch === ttsEpoch && ttsAudio === audio) ttsDuck(false); });
     };
     const arm = () => {
       // Let the sounding line finish, and charge the wait to the drift budget.
@@ -4612,7 +4676,7 @@
         late: Math.round(lateNow), wait: Math.round(wait),
         g: wait >= prevLeft && prevLeft > 0 });
       // Under a frame's worth of budget is not a wait, it is a stutter.
-      if (wait > 30) setTimeout(takeover, wait + 30);
+      if (wait > 30) takeoverTimer = setTimeout(takeover, wait + 30);
       else takeover();
     };
     // Audio that cannot be decoded. Two shapes, both silent until now:
@@ -4625,6 +4689,7 @@
     let metaTimer = 0;
     const onDead = () => {
       clearTimeout(metaTimer);
+      clearTimeout(takeoverTimer); takeoverTimer = 0;
       release();
       if (myEpoch !== ttsEpoch) return;
       if (ttsAudio === audio) ttsDuck(false);
@@ -4975,6 +5040,11 @@
   function ttsOnCue(idx, cue, enteredAtMs) {
     if (!settings.ttsEnabled || orphaned) return;
     if (idx === ttsSpokenIdx) return;
+    // An EARLIER line coming back while playing forward is an overlap (a long
+    // cue still open under a short one that just ended), not a new line: it
+    // was read already. A seek back clears ttsSpokenIdx, so re-reading after
+    // a jump still works.
+    if (ttsSpokenIdx >= 0 && idx < ttsSpokenIdx) return;
     const text = cueSpeechText(idx);
     // Claim this line's audio BEFORE the window slides past it: the fill
     // drops everything at or behind the cue on air, this one included.
@@ -5422,7 +5492,9 @@
       const c = list[i];
       let end = c.start + (c.dur > 0 ? c.dur : 0);
       if (c.dur <= 0) {
-        if (i + 1 < list.length) end = list[i + 1].start;
+        // To the next cue, but not across a long silence: a zero-length line
+        // followed by a minute of music stayed on screen for that minute.
+        if (i + 1 < list.length) end = Math.min(list[i + 1].start, c.start + ZERO_DUR_MAX_MS);
         else end = c.start + ZERO_DUR_FLOOR_MS;
         // guard against a non-positive window if the next cue shares the start
         if (end <= c.start) end = c.start + ZERO_DUR_FLOOR_MS;
@@ -6785,9 +6857,10 @@
   if (SITE.navEvent) window.addEventListener(SITE.navEvent, onNav, true);
   // Entering or leaving fullscreen can change which element the adapter
   // mounts into (Crunchyroll fullscreens a wrapper, not the video's parent).
-  document.addEventListener("fullscreenchange", () => {
-    if (overlay && settings.enabled) setTimeout(() => { if (overlay) ensureOverlay(); }, 50);
-  }, true);
+  function onFullscreenChange() {
+    if (overlay && settings.enabled) setTimeout(() => { if (overlay && !orphaned) ensureOverlay(); }, 50);
+  }
+  document.addEventListener("fullscreenchange", onFullscreenChange, true);
   window.addEventListener("message", onInjectMessage, false);
 
   // Belt-and-braces nav watcher (mirrors inject.js): shorts swipes change the
@@ -6834,6 +6907,7 @@
     if (cc.getAttribute("aria-pressed") !== "true") return false;   // not our case
     cc.click();                                                     // off
     setTimeout(() => {
+      if (orphaned) return;                                         // a dead instance clicks nothing
       const p2 = getPlayer();
       const cc2 = SITE.ccButton(p2);
       if (cc2 && cc2.getAttribute("aria-pressed") !== "true") cc2.click();   // on
@@ -6853,6 +6927,15 @@
     // "cues" in hand is exactly the restored-tab disease.
     if (cueList && cueList.length &&
         !(overlay && overlay.classList.contains("ytds-empty"))) return;
+    // An empty overlay with THIS video's cues in hand is usually just a
+    // pause between lines, a paused video or an advert, and pressing CC off
+    // and on through every silence was its own bug. Only an empty overlay
+    // while a cue should be on screen means the lines are stuck.
+    if (cueList && cueList.length && cueVideoId === videoIdFromLocation()) {
+      if (isAdShowing()) return;
+      const v = getVideo();
+      if (!v || activeCueIdxAt(v.currentTime * 1000) < 0) return;
+    }
     if (dragging) return;                             // don't fight a gesture
     // The budget used to be a lifetime three, twenty seconds apart, and a
     // YouTube-side limit window outlives all three (measured 2026-08-31: three
@@ -6898,7 +6981,9 @@
     }, blankDelayMs());
   }
 
-  window.addEventListener("pageshow", (e) => {
+  window.addEventListener("pageshow", onPageShow);
+  function onPageShow(e) {
+    if (orphaned) return;
     if (e && e.persisted) {
       // Back/forward cache. The heap comes back frozen-as-left: overlay blank,
       // CC reading "pressed", and the player never re-requests the caption
@@ -6912,10 +6997,11 @@
       recoverIfBlank("bfcache");
       setTimeout(() => recoverIfBlank("bfcache-late"), 1200);
     } else armBlankWatch();
-  });
-  document.addEventListener("visibilitychange", () => {
+  }
+  function onVisibilityForBlank() {
     if (document.visibilityState === "visible") recoverIfBlank("visible");
-  });
+  }
+  document.addEventListener("visibilitychange", onVisibilityForBlank);
   armBlankWatch();
 
   // ---- boot ----------------------------------------------------------------
