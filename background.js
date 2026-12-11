@@ -922,6 +922,326 @@ async function wordInfo(word, lang, targetLang) {
   wordCacheSet(k, info);
   return info;
 }
+// ---- saved word cards (Word Thesaurus, Anki) --------------------------------
+// When a word is starred or marked known, the card it had in the player is
+// rebuilt here as plain data and kept in storage.local wordCards["l|word"], so
+// the Thesaurus and the Anki export show the whole card: senses, each
+// character with its components (Chinese, Japanese kanji), the script of each
+// part (Japanese), an example and the word's roots.
+const WIKT_SECTION = { "zh-CN": "Chinese", "zh-TW": "Chinese", yue: "Chinese", no: "Norwegian_Bokmål",
+  nb: "Norwegian_Bokmål", iw: "Hebrew", he: "Hebrew", fil: "Tagalog" };
+function wiktSection(l) {
+  if (WIKT_SECTION[l]) return WIKT_SECTION[l];
+  const base = String(l || "").split(/[-_]/)[0];
+  if (WIKT_SECTION[base]) return WIKT_SECTION[base];
+  const n = LANG_NAMES[l] || LANG_NAMES[base] || "";
+  return n.replace(/\s*\(.*\)$/, "").trim().replace(/ /g, "_");
+}
+function htmlText(h) {
+  return String(h || "")
+    .replace(/<(sup|style|rp)[^>]*>[\s\S]*?<\/\1>/g, "")
+    .replace(/<rt[^>]*>([\s\S]*?)<\/rt>/g, "($1)")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ").trim();
+}
+// The Etymology paragraph of the word's own language section on English
+// Wiktionary (CC BY-SA). Key-free; the API answers CORS with origin=*.
+function wiktEtymology(html, section) {
+  const m = new RegExp('<h2 id="' + section.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"').exec(html);
+  if (!m) return "";
+  let rest = html.slice(m.index + 8);
+  const next = rest.search(/<h2 id=/);
+  if (next >= 0) rest = rest.slice(0, next);
+  const out = [];
+  const re = /<h[345] id="(?:Etymology(?:_\d+)?|Glyph_origin)"[\s\S]*?(?=<div class="mw-heading|$)/g;
+  let e;
+  while ((e = re.exec(rest)) && out.length < 2) {
+    const ps = [...e[0].matchAll(/<p>([\s\S]*?)<\/p>/g)].map((x) => htmlText(x[1])).filter(Boolean);
+    if (ps.length) out.push(ps.join(" "));
+  }
+  let text = out.join(" ").trim();
+  if (text.length > 420) text = text.slice(0, 420).replace(/\s+\S*$/, "") + "…";
+  return noDash(text);
+}
+// One Wiktionary page as HTML ("" when it cannot be had), cached.
+async function wiktHtml(page) {
+  const k = "wh|" + page;
+  if (wordCache.has(k)) return wordCache.get(k);
+  const url = "https://en.wiktionary.org/w/api.php?action=parse&prop=text&format=json&formatversion=2" +
+    "&redirects=1&origin=*&page=" + encodeURIComponent(page);
+  let html = "";
+  try {
+    const res = await fetch(url, { headers: { "Api-User-Agent": "Subtwin/" + chrome.runtime.getManifest().version +
+      " (https://subtwin.stream)" }, signal: AbortSignal.timeout(8000) });
+    if (res.ok) {
+      const j = await res.json();
+      html = String((j && j.parse && j.parse.text) || "");
+    }
+  } catch (_e) { /* nothing then */ }
+  wordCacheSet(k, html);
+  return html;
+}
+async function wiktRoots(word, l) {
+  const section = wiktSection(l);
+  if (!section) return "";
+  const k = "wk|" + l + "|" + word;
+  if (wordCache.has(k)) return wordCache.get(k);
+  const text = wiktEtymology(await wiktHtml(word), section);
+  wordCacheSet(k, text);
+  return text;
+}
+// The story of one Chinese character (also a kanji): its glyph origin. A
+// simplified character's own page only says "see 學", so the traditional
+// form's page is read instead; failing both, the Translingual note.
+const WIKT_TRAD = /(?:simplified (?:and variant )?form of|Simplified from) ([\u3400-\u9fff\uf900-\ufaff]|[\ud840-\ud87f][\udc00-\udfff])/;
+async function charOrigin(ch) {
+  const k = "wo|" + ch;
+  if (wordCache.has(k)) return wordCache.get(k);
+  const html = await wiktHtml(ch);
+  let text = wiktEtymology(html, "Chinese");
+  const plain = htmlText(html);
+  const trad = WIKT_TRAD.exec(plain);
+  if (trad && trad[1] !== ch && (!text || /^Simplified from/.test(text))) {
+    // "Simplified from 習 (…)" says how, not where from: the story is the
+    // traditional form's, so it follows.
+    const t2 = wiktEtymology(await wiktHtml(trad[1]), "Chinese");
+    if (t2) text = (text ? text.replace(/\s*Not known to have existed prior to that\.?/, "") + " " : "") + trad[1] + ": " + t2;
+  }
+  if (!text) text = wiktEtymology(html, "Translingual");
+  if (text.length > 260) text = text.slice(0, 260).replace(/\s+\S*$/, "") + "…";
+  wordCacheSet(k, text);
+  return text;
+}
+function cardCleanDef(d) {
+  return String(d || "").replace(/(?:[^\s|\[\],;]+\|)?([^\s|\[\],;]+)\[[^\]]*\]/g, "$1").trim();
+}
+function cardSenses(entries, maxReadings, maxDefs) {
+  const out = [];
+  const common = entries.filter((e) => !e.defs.every((d) => /^surname /i.test(d)));
+  for (const e of (common.length ? common : entries).slice(0, maxReadings)) {
+    const mw = [], defs = [];
+    for (const d of e.defs) {
+      if (/^CL:/.test(d)) { mw.push(cardCleanDef(d.slice(3)).replace(/,/g, "、")); continue; }
+      if (/^surname /i.test(d) && e.defs.length > 1) continue;
+      defs.push(cardCleanDef(d));
+    }
+    if (!defs.length) continue;
+    out.push({ k: e.py, text: defs.slice(0, maxDefs).join("; ") + (defs.length > maxDefs ? "; …" : ""), mw: mw.join("、") });
+  }
+  return out;
+}
+const CARD_HAN = /[㐀-鿿豈-﫿]/;
+function cardScripts(word) {
+  const kind = (ch) => /[぀-ゟ]/.test(ch) ? "h" : /[゠-ヿㇰ-ㇿ]/.test(ch) ? "k"
+    : CARD_HAN.test(ch) ? "j" : "";
+  const out = [];
+  for (const ch of word) {
+    const k = kind(ch);
+    if (out.length && out[out.length - 1].k === k) out[out.length - 1].s += ch;
+    else out.push({ s: ch, k });
+  }
+  return out.filter((x) => x.k).length > 1 || out.some((x) => x.k === "j") ? out : [];
+}
+// Kanji facts for Japanese cards: KANJIDIC2 (EDRDG, CC BY-SA 4.0) through
+// kanjiapi.dev, key-free with CORS. A Chinese dictionary gloss is the wrong
+// thing to show for a kanji: this gives its own readings and meanings.
+async function kanjiInfo(ch) {
+  const k = "kj|" + ch;
+  if (wordCache.has(k)) return wordCache.get(k);
+  let out = null;
+  try {
+    const res = await fetch("https://kanjiapi.dev/v1/kanji/" + encodeURIComponent(ch), { signal: AbortSignal.timeout(6000) });
+    if (res.ok) {
+      const j = await res.json();
+      out = { meanings: (j.meanings || []).slice(0, 3), on: (j.on_readings || []).slice(0, 3),
+        kun: (j.kun_readings || []).slice(0, 3), jlpt: j.jlpt || 0, grade: j.grade || 0 };
+    }
+  } catch (_e) { /* the card keeps its components */ }
+  wordCacheSet(k, out);
+  return out;
+}
+// An example sentence for readers without the AI model: Tatoeba (CC BY 2.0
+// FR), key-free with CORS. The search is fuzzy, so only sentences that really
+// contain the word are kept, the shortest first, translated into my language
+// when Tatoeba has it, else English.
+const TATOEBA_LANG = { "zh-CN": "cmn", "zh-TW": "cmn", yue: "yue", ja: "jpn", ko: "kor", es: "spa", fr: "fra",
+  de: "deu", it: "ita", pt: "por", ru: "rus", uk: "ukr", el: "ell", en: "eng", ar: "ara", iw: "heb", he: "heb",
+  hi: "hin", th: "tha", vi: "vie", tr: "tur", nl: "nld", pl: "pol", sv: "swe", da: "dan", no: "nob", nb: "nob",
+  fi: "fin", cs: "ces", hu: "hun", ro: "ron", bg: "bul", hr: "hrv", sr: "srp", sk: "slk", sl: "slv", lt: "lit",
+  lv: "lvs", et: "est", fa: "pes", id: "ind", ms: "zsm", bn: "ben", ta: "tam", te: "tel", mr: "mar", ur: "urd",
+  fil: "tgl", sw: "swh", ca: "cat", eu: "eus", is: "isl", af: "afr" };
+function tatoebaCode(l) {
+  return TATOEBA_LANG[l] || TATOEBA_LANG[String(l || "").split(/[-_]/)[0]] || "";
+}
+async function tatoebaExample(word, l, tl) {
+  const from = tatoebaCode(l), to = tatoebaCode(tl);
+  if (!from) return "";
+  const k = "tt|" + l + "|" + tl + "|" + word;
+  if (wordCache.has(k)) return wordCache.get(k);
+  let ex = "";
+  try {
+    const want = [...new Set([to, "eng"].filter(Boolean))].join(",");
+    const url = "https://api.tatoeba.org/unstable/sentences?lang=" + from + "&q=" + encodeURIComponent('"' + word + '"') +
+      "&sort=words&limit=30&showtrans:lang=" + want;
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (res.ok) {
+      const j = await res.json();
+      const low = word.toLowerCase();
+      const hits = (j.data || []).filter((s) => s && s.text && s.text.length <= 80 &&
+        s.text.toLowerCase().includes(low) && (s.translations || []).length);
+      const pick = (s) => (s.translations || []).find((x) => x.lang === to) || (s.translations || []).find((x) => x.lang === "eng");
+      hits.sort((a, b) => (!!pick(b) && pick(b).lang === to) - (!!pick(a) && pick(a).lang === to) || a.text.length - b.text.length);
+      const s = hits.find((x) => pick(x));
+      if (s) ex = s.text + " (" + pick(s).text + ")";
+    }
+  } catch (_e) { /* no example */ }
+  ex = noDash(ex);
+  wordCacheSet(k, ex);
+  return ex;
+}
+// HSK 3.0 level of a Chinese word (vendor/hsk, from complete-hsk-vocabulary,
+// MIT): 1 to 6, or 7 for the 7-9 band. Loaded once, on the first card.
+let hskMap = null;
+async function hskLevel(word) {
+  if (!hskMap) {
+    hskMap = new Map();
+    try {
+      const j = await (await fetch(chrome.runtime.getURL("vendor/hsk/hsk3.json"))).json();
+      for (const lv of Object.keys(j)) {
+        for (const w of String(j[lv]).split(" ")) if (w && !hskMap.has(w)) hskMap.set(w, Number(lv));
+      }
+    } catch (_e) { /* no levels then */ }
+  }
+  return hskMap.get(word) || 0;
+}
+
+async function buildWordCard(word, l, tl, py) {
+  const base = String(l || "").split(/[-_]/)[0];
+  const zh = /^(zh|yue)/.test(l) || (!base && CARD_HAN.test(word));
+  const card = { v: 1, w: word, l, tl, py: py || "", tr: "", senses: [], chars: [], scripts: [],
+    ex: "", roots: "", rootsSrc: "", t: Date.now() };
+  const [info, dict, roots] = await Promise.all([
+    wordInfo(word, l, tl).catch(() => null),
+    (zh || base === "ja") && CARD_HAN.test(word) && self.YTDS_ZHDICT
+      ? self.YTDS_ZHDICT.lookup(word).catch(() => null) : null,
+    wiktRoots(word, l).catch(() => "")
+  ]);
+  if (info) {
+    card.tr = info.tr && info.tr.toLowerCase() !== word.toLowerCase() ? info.tr : "";
+    // Google capitalises a romanization as if it began a sentence ("Xuéxí").
+    if (!card.py && info.roman && info.roman !== word) {
+      card.py = /[A-Za-z]/.test(word) ? info.roman : info.roman.charAt(0).toLowerCase() + info.roman.slice(1);
+    }
+    card.ex = info.example || "";
+    if (info.roots) { card.roots = info.roots; card.rootsSrc = "ai"; }
+    if (!zh) card.senses = (info.senses || []).slice(0, 3).map((s) => ({ k: s.pos, text: s.terms.join(", ") }));
+  }
+  if (dict) {
+    if (zh) card.senses = cardSenses(dict.entries || [], 3, 4);
+    for (const c of dict.chars || []) {
+      const cs = cardSenses(c.readings || [], 1, 3)[0];
+      const et = c.info && c.info.etym;
+      card.chars.push({
+        c: c.c,
+        // Pinyin and CC-CEDICT glosses are Chinese readings: a kanji keeps
+        // its meaning and parts, not a Mandarin sound.
+        py: zh && cs ? cs.k : "",
+        gloss: (cs ? cs.text : (c.info && c.info.def) || "").split("; ").slice(0, 3).join("; "),
+        parts: (c.parts || []).map((p) => ({
+          c: p.c, gloss: p.def || "",
+          role: et && et.type === "pictophonetic" ? (p.c === et.semantic ? "m" : p.c === et.phonetic ? "s" : "") : "",
+          py: zh ? p.py || "" : ""
+        })),
+        hint: et && et.hint && et.type !== "pictophonetic" ? et.hint : ""
+      });
+    }
+  }
+  if (zh) {
+    const lv = await hskLevel(word);
+    if (lv) card.hsk = lv;
+  }
+  // Where each character comes from, for memory: Wiktionary's "Glyph origin"
+  // (Shuowen Jiezi, oracle-bone and bronze forms, phono-semantic parts). Kept
+  // for kanji too: the character's story is the same in Japanese. A one-
+  // character word already has it as the word's own roots.
+  if (card.chars.length > 1 || (card.chars.length === 1 && card.chars[0].c !== word)) {
+    const origins = await Promise.all(card.chars.slice(0, 4).map((c) => charOrigin(c.c).catch(() => "")));
+    card.chars.forEach((c, i) => { if (origins[i]) c.origin = origins[i]; });
+  }
+  if (base === "ja") {
+    card.scripts = cardScripts(word);
+    // Each kanji with its own on/kun readings and meanings (KANJIDIC2).
+    const kj = await Promise.all(card.chars.map((c) => kanjiInfo(c.c).catch(() => null)));
+    card.chars.forEach((c, i) => {
+      const k = kj[i];
+      if (!k) return;
+      if (k.meanings.length) c.gloss = k.meanings.join(", ");
+      c.py = [k.on.join("、"), k.kun.join("、")].filter(Boolean).join(" · ");
+      if (k.jlpt) c.jlpt = k.jlpt;
+    });
+  }
+  // CC-CEDICT, Make Me a Hanzi and KANJIDIC2 write in English: one request
+  // turns every gloss of the card into the reader's language. If the lines do
+  // not come back one for one, the English stays.
+  if (tl && !/^en/.test(tl) && (card.chars.length || (zh && card.senses.length))) {
+    const slots = [];
+    if (zh) card.senses.forEach((sn) => slots.push([sn, "text"]));
+    card.chars.forEach((c) => {
+      if (c.gloss) slots.push([c, "gloss"]);
+      if (c.hint) slots.push([c, "hint"]);
+      if (c.origin) slots.push([c, "origin"]);
+      c.parts.forEach((p) => { if (p.gloss) slots.push([p, "gloss"]); });
+    });
+    // Dictionary register tags ("(bound form)", "(literary)") translate badly
+    // word by word; the card drops them in other languages.
+    const src = slots.map(([o, k]) => String(o[k]).replace(/\s*\n\s*/g, " ")
+      .replace(/\((?:bound form|literary|coll(?:oquial|\.)?|old|archaic|dialect|classical|abbr\.?|Tw|Cantonese|euphemism|slang|loanword|onom\.?)\)\s*/gi, "")
+      .replace(/;\s*;/g, ";").trim()
+      // "; " between senses: Google turns it into a question mark in Greek
+      // (where ";" is one), so the senses travel split by slashes.
+      .replace(/\s*;\s*/g, " / "));
+    if (src.length) {
+      try {
+        const data = await gtxRaw(src.join("\n"), "en", tl, ["t"]);
+        const lines = gtxTranslation(data).split(/\n/).map((x) => noDash(x.trim()));
+        if (lines.length === src.length && lines.every(Boolean)) {
+          slots.forEach(([o, k], i) => { o[k] = lines[i]; });
+          card.glossLang = tl;
+        }
+      } catch (_e) { /* English glosses are still useful */ }
+    }
+  }
+  if (!card.ex) {
+    card.ex = await tatoebaExample(word, l, tl).catch(() => "");
+    if (card.ex) card.exSrc = "tatoeba";
+  }
+  if (!card.roots && roots) {
+    card.roots = roots; card.rootsSrc = "wiktionary";
+    // Wiktionary writes in English; the reader gets it in their language.
+    if (tl && !/^en/.test(tl)) {
+      try {
+        const data = await gtxRaw(roots, "en", tl, ["t"]);
+        const tx = noDash(gtxTranslation(data));
+        if (tx) { card.rootsEn = roots; card.roots = tx; }
+      } catch (_e) { /* English is still useful */ }
+    }
+  }
+  return card;
+}
+async function saveWordCard(word, l, tl, py) {
+  const card = await buildWordCard(word, l, tl, py);
+  const key = l + "|" + word;
+  const got = await new Promise((r) => chrome.storage.local.get({ wordCards: {} }, r));
+  const cards = (got && got.wordCards) || {};
+  cards[key] = card;
+  await new Promise((r) => chrome.storage.local.set({ wordCards: cards }, r));
+  return card;
+}
+
 // Optional AI for words: when the reader turns "Use my AI model for words" on
 // and the translation provider is a chat model, readings and word cards come
 // from that model instead of the free endpoint. Any failure falls back to the
@@ -968,7 +1288,10 @@ async function aiWordInfo(word, sl, tl) {
       '{"roman": reading in Latin letters, "tr": the most common meaning in ' + to +
       ' (1 to 4 words), "senses": [{"pos": part of speech in ' + to + ', "terms": [up to 4 meanings in ' +
       to + ']}] (at most 3), "example": one short ' + from + " example sentence with its " + to +
-      ' translation in parentheses}\n' + NO_DASH_RULE },
+      ' translation in parentheses, "roots": one or two sentences in ' + to + ' on where the word comes ' +
+      'from, to help remember it (its Ancient Greek or Katharevousa root for Greek, Latin root for ' +
+      'Romance languages, the characters and their components for Chinese and Japanese kanji, the root ' +
+      'letters for Arabic and Hebrew), or "" if unsure}\n' + NO_DASH_RULE },
     { role: "user", content: word }
   ];
   const out = await llmOnce([word], "", target, {
@@ -986,7 +1309,8 @@ async function aiWordInfo(word, sl, tl) {
     pos: str(s && s.pos, 40),
     terms: (Array.isArray(s && s.terms) ? s.terms : []).slice(0, 4).map((x) => str(x, 60)).filter(Boolean)
   })).filter((s) => s.terms.length) : [];
-  const info = { roman: str(j.roman, 120), tr: str(j.tr, 120), senses, example: str(j.example, 240), source: "ai" };
+  const info = { roman: str(j.roman, 120), tr: str(j.tr, 120), senses, example: str(j.example, 240),
+    roots: str(j.roots, 400), source: "ai" };
   return info.tr || info.roman ? info : null;
 }
 
@@ -3132,6 +3456,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // The word card for languages without a bundled dictionary.
     wordInfo(String(msg.word || "").slice(0, 80), String(msg.lang || ""), String(msg.targetLang || ""))
       .then((info) => sendResponse(Object.assign({ ok: true }, info)))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg && msg.type === "wordCardSave") {
+    // Build and keep the card of a word just saved to the Thesaurus.
+    const w = String(msg.word || "").slice(0, 80), l = String(msg.lang || "");
+    if (!w) { sendResponse({ ok: false }); return; }
+    saveWordCard(w, l, String(msg.targetLang || ""), String(msg.py || ""))
+      .then((card) => sendResponse({ ok: true, card }))
       .catch(() => sendResponse({ ok: false }));
     return true;
   }
