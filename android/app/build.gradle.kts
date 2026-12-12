@@ -11,8 +11,10 @@ android {
         applicationId = "app.subtwin.probe"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-probe"
+        versionCode = 2
+        versionName = "0.2.0-probe"
+        // Phones in use are 64-bit ARM; keeps the bundled OCR model small.
+        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     buildTypes {
@@ -30,4 +32,10 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    // On-device text recognition (bundled model, works offline). Chinese model
+    // also covers Latin script.
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
 }

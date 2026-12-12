@@ -33,7 +33,7 @@ class MainActivity : Activity() {
             setPadding(dp(16), dp(24), dp(16), dp(16))
         }
         val title = TextView(this).apply {
-            text = "Subtwin Probe"
+            text = "Subtwin Probe 0.2"
             textSize = 22f
             setTextColor(Color.rgb(242, 118, 107))
         }
@@ -45,7 +45,8 @@ class MainActivity : Activity() {
                 1. Tap "Accessibility settings" and turn on Subtwin Probe.
                    Greyed out? Tap "App info", then the ⋮ menu, "Allow restricted settings", and try again.
                 2. Play something with subtitles ON in Netflix, Crunchyroll and YouTube (1 to 2 minutes each).
-                3. In each player tap SHOT once and TREE once on the yellow bar at the top.
+                3. Crunchyroll: keep OCR on and watch 2 to 3 minutes with subtitles, in portrait and in fullscreen.
+                   The bar shows what OCR reads. Netflix and YouTube: 30 seconds each is enough.
                 4. Come back here and tap "Share log".
             """.trimIndent()
         }
