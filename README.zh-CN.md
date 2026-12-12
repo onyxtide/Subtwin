@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 </div>
 
 > [!NOTE]
-> Subtwin 还处于早期开发阶段（1.7.0 版），尚未上架 Chrome 网上应用店。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
+> Subtwin 1.7.0 版已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
 
 ## 🆕 1.7 版新功能
 
@@ -100,9 +100,13 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 - **逐行设置样式**：字体、字号、颜色、描边、行距和上下顺序，带实时预览。
 - **44 种界面语言**和多套配色主题。
 
-## 🚀 安装（开发者模式）
+## 🚀 安装
 
-Subtwin 尚未上架应用店，目前需要手动加载：
+**[从 Chrome 网上应用店添加 Subtwin](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)**。完全免费，Chrome 会自动更新。在 Microsoft Edge 中，请先允许来自其他应用商店的扩展。
+
+### 从源码安装（开发者模式）
+
+如果想直接运行本仓库的代码：
 
 1. 下载本仓库（绿色 **Code** 按钮 → **Download ZIP**）并解压，或者直接 `git clone`。
 1. 打开 `chrome://extensions`，开启右上角的**开发者模式**。
