@@ -1498,18 +1498,25 @@
     const modeKey = settings.pinyinMode + "|" + (settings.learnLang || "");
     if (!force && el.__dsRaw === text && el.__dsMode === modeKey) return;
     let keepIdx = -1;
-    if (wordCardFor && el.contains(wordCardFor)) {
+    // A phrase card stands on a run of words: its first one is the node.
+    const cardNode = wordCardFor && (wordCardFor.phrase ? wordCardFor.ws[0] : wordCardFor);
+    if (cardNode && el.contains(cardNode)) {
       // A press on the card (to study, known) redraws the same line: the card
       // stays on the word it was opened for. A new line closes it.
       // The same text redrawn (a reading arriving, a word marked, a press on
       // the card) keeps the card on its word; a new line closes it.
-      if (el.__dsRaw === text) keepIdx = [...el.querySelectorAll(".ytds-w")].indexOf(wordCardFor);
+      if (el.__dsRaw === text) keepIdx = [...el.querySelectorAll(".ytds-w")].indexOf(cardNode);
       if (keepIdx < 0) hideWordCard();
     }
     el.__dsMode = modeKey;
     if (globalThis.DS_PINYIN) DS_PINYIN.render(el, text, settings.pinyinMode, settings.learnLang);
     else { el.textContent = text; el.__dsRaw = text; }
-    if (keepIdx >= 0) {
+    if (keepIdx >= 0 && wordCardFor && wordCardFor.phrase) {
+      // The same words, redrawn: the phrase moves onto the new spans.
+      const n = wordCardFor.ws.length;
+      const ws = Array.from(el.querySelectorAll(".ytds-w")).slice(keepIdx, keepIdx + n);
+      if (ws.length === n) wordCardFor.ws = ws; else hideWordCard();
+    } else if (keepIdx >= 0) {
       const again = el.querySelectorAll(".ytds-w")[keepIdx];
       if (again && wordCardFor && again.dataset.w === wordCardFor.dataset.w) wordCardFor = again;
       else hideWordCard();
@@ -2344,20 +2351,21 @@
     return String(frag.textContent || "").replace(/\s+/g, " ").trim();
   }
   // What the card code needs of a word element, for a run of words.
-  function phraseAnchor(ws) {
-    const first = ws[0], last = ws[ws.length - 1];
-    const ds = { w: phraseText(ws), py: ws.map((x) => x.dataset.py || "").filter(Boolean).join(" ") };
-    if (first.dataset.l) ds.l = first.dataset.l;
+  // Not a DOM node: code that needs one takes .node (the first word).
+  function phraseAnchor(words) {
+    const ds = { w: phraseText(words), py: words.map((x) => x.dataset.py || "").filter(Boolean).join(" ") };
+    if (words[0].dataset.l) ds.l = words[0].dataset.l;
     return {
-      dataset: ds, node: first, phrase: true,
-      get isConnected() { return first.isConnected && last.isConnected; },
+      dataset: ds, phrase: true, ws: words,
+      get node() { return this.ws[0]; },
+      get isConnected() { return this.ws[0].isConnected && this.ws[this.ws.length - 1].isConnected; },
       getBoundingClientRect() {
-        const a = first.getBoundingClientRect(), b = last.getBoundingClientRect();
+        const a = this.ws[0].getBoundingClientRect(), b = this.ws[this.ws.length - 1].getBoundingClientRect();
         const left = Math.min(a.left, b.left), right = Math.max(a.right, b.right);
         const top = Math.min(a.top, b.top), bottom = Math.max(a.bottom, b.bottom);
         return { left, right, top, bottom, width: right - left, height: bottom - top };
       },
-      contains(n) { return ws.some((x) => x.contains(n)); }
+      contains(n) { return this.ws.some((x) => x.contains(n)); }
     };
   }
   function onPhraseUp(e) {
@@ -3285,7 +3293,7 @@
   // translation once there is one, the current line highlighted and kept in
   // view. A click on a line jumps there; the search box filters. Opening it
   // closes the summary and the other way round (they share the corner).
-  let txEl = null, txListEl = null, txRows = null, txActive = -1, txUserAt = 0, txQuery = "";
+  let txEl = null, txListEl = null, txRows = null, txActive = -1, txUserAt = 0, txQuery = "", txFillAt = 0;
   function txClose() {
     if (txEl) { try { txEl.remove(); } catch (_e) { /* ignore */ } }
     txEl = null; txListEl = null; txRows = null; txActive = -1; txQuery = "";
@@ -3466,10 +3474,11 @@
     if (step === 0 && idx < 0) return;
     if (idx < 0) {
       // Between lines: "next" is the first line after now, "previous" the last
-      // one before it.
-      idx = cueList.findIndex((c) => c.start > t);
-      if (step < 0) idx = (idx < 0 ? cueList.length : idx);
-      else if (idx >= 0) step = 0;
+      // one before it. After the last line there is no next: stay put.
+      const nx = cueList.findIndex((c) => c.start > t);
+      if (step < 0) idx = nx < 0 ? cueList.length : nx;
+      else if (nx < 0) return;
+      else { idx = nx; step = 0; }
     }
     let j = idx + step;
     while (j >= 0 && j < cueList.length && !String(cueList[j].text || "").trim()) j += step || 1;
@@ -5680,6 +5689,12 @@
     }
 
     shadowTick(video, t);
+    // Translations arrive after their line is drawn: pick them up in the
+    // open transcript too, about once a second (a paused line included).
+    if (txRows && txActive >= 0 && Date.now() - txFillAt > 1000) {
+      txFillAt = Date.now();
+      txFill(txActive - 4, txActive + 40);
+    }
     const idx = activeCueIdxAt(t);
 
     if (idx < 0) {
