@@ -9,21 +9,24 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#120e26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon128.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Subtwin">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Subtwin: Dual Subtitles for Netflix, YouTube and Crunchyroll">
 <meta property="og:description" content="The original line and your own language together, with pinyin, word cards and spoken captions. Free, private, bring your own AI.">
 <meta property="og:url" content="https://subtwin.stream/">
-<meta property="og:image" content="https://subtwin.stream/og.png">
+<meta property="og:image" content="https://subtwin.stream/og.png?v=2">
+<meta property="og:image:secure_url" content="https://subtwin.stream/og.png?v=2">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Subtwin shows a Chinese subtitle line with pinyin above an English translation">
+<meta property="og:image:alt" content="Subtwin: a Chinese subtitle line with pinyin, its English translation below and a word card for 好看">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Subtwin: Dual Subtitles for Netflix, YouTube and Crunchyroll">
 <meta name="twitter:description" content="The original line and your own language together, with pinyin, word cards and spoken captions. Free and private.">
-<meta name="twitter:image" content="https://subtwin.stream/og.png">
+<meta name="twitter:image" content="https://subtwin.stream/og.png?v=2">
+<meta name="twitter:image:alt" content="Subtwin: a Chinese subtitle line with pinyin, its English translation below and a word card for 好看">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -176,6 +179,25 @@
     <img src="/thesaurus-card.webp" width="1250" height="1450" loading="lazy" alt="Subtwin Word Thesaurus with the card for the Chinese word 何故 opened: HSK 7-9 level, meaning in Greek, each character with its parts and origin, a Wiktionary credit and a Tatoeba example sentence">
     <figcaption>A saved word card in the Word Thesaurus, Subtwin 1.6. Here the reader's own language is Greek.</figcaption>
   </figure>
+</section>
+
+<section id="fixes" class="fixes">
+  <div class="sec-head">
+    <h2>Latest fixes</h2>
+    <p>Two passes after an outside review of 1.6, December 2026. No new settings, just fewer surprises.</p>
+  </div>
+  <ul class="fixlist">
+    <li><strong>Chinese words split right.</strong> Pinyin follows real word boundaries, so 你好恶毒 reads 你 好 恶毒 (è dú), and 841 broken dictionary cross-references are fixed.</li>
+    <li><strong>Better readings for other scripts.</strong> Korean, Japanese (verbs keep their endings, 食べ not 食 + べ), Cantonese, Greek, Hindi and other Indic scripts, Arabic, Hebrew, Amharic and Armenian.</li>
+    <li><strong>The right episode's subtitles.</strong> Netflix and Crunchyroll no longer show the next episode's subtitles when it is fetched early, and furigana no longer runs into the line.</li>
+    <li><strong>Cleaner subtitle files.</strong> Your own SRT, VTT and ASS files parse cleaner, with karaoke and sign lines dropped.</li>
+    <li><strong>Word lists that keep every change.</strong> Known and To study no longer lose an edit when the player and the settings page save at the same time, and CSV export is safe to open in spreadsheets.</li>
+    <li><strong>Safer diagnostics.</strong> Diagnostic reports hide more kinds of API keys and name only the site, not the page you were on.</li>
+    <li><strong>All 86 languages fully set up.</strong> Every language now has its own font check, font preview, voice sample and example sentences, and Google and Azure voices were added for Gujarati, Kannada, Malayalam, Punjabi, Cantonese, Georgian, Khmer, Lao and more.</li>
+    <li><strong>Your keys, billed once.</strong> A request that timed out is never sent (or billed) a second time, DeepL handles more than 50 lines at once, and local servers at http://[::1] count as local.</li>
+    <li><strong>Word cards that keep their meaning.</strong> Words missing from CC-CEDICT keep their meanings, long cards translate in parts instead of staying in English, and Chinese works under any language code.</li>
+    <li><strong>YouTube follows the video you are on.</strong> Embedded players, Shorts, captions after switching videos and early downloads all stay with the current video, and a hovered word waits for the spoken line to finish.</li>
+  </ul>
 </section>
 
 <section id="privacy" class="privacy">

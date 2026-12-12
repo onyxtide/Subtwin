@@ -81,11 +81,16 @@
            p.classList.contains("ad-interrupting");
   }
 
+  // The active player's own video. The page-wide fallbacks are for a video
+  // page only: on the home or search page the one <video> around is the hover
+  // preview, and timing cues or ducking against it is timing them against a
+  // different video.
   function getVideo() {
     const p = getPlayer();
-    return (p && p.querySelector("video")) ||
-           document.querySelector("video.html5-main-video") ||
-           document.querySelector("video");
+    const own = p && p.querySelector("video");
+    if (own) return own;
+    if (!isVideoPage()) return null;
+    return document.querySelector("video.html5-main-video") || document.querySelector("video");
   }
 
   // Caption text without ruby readings (<rt>, <rp>): 東京 over とうきょう
@@ -137,9 +142,11 @@
     catch (_e) { return ""; }
   }
   function videoTitle() {
-    const el = document.querySelector(
-      "h1.ytd-watch-metadata yt-formatted-string, h1.title yt-formatted-string"
-    );
+    // A Shorts page keeps the watch page's metadata around, hidden, with the
+    // title of whatever was watched before. Read the active short's own title.
+    const el = isShorts()
+      ? document.querySelector("ytd-reel-video-renderer[is-active] h2, ytd-reel-video-renderer[is-active] .ytShortsVideoTitleViewModelShortsVideoTitle, ytd-reel-video-renderer[is-active] yt-formatted-string.ytd-reel-player-header-renderer")
+      : document.querySelector("h1.ytd-watch-metadata yt-formatted-string, h1.title yt-formatted-string");
     if (el && el.textContent.trim()) return el.textContent.trim();
     return (document.title || "").replace(/\s*-\s*YouTube\s*$/i, "").trim();
   }
