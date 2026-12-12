@@ -1,6 +1,6 @@
 # Privacy Policy: Subtwin
 
-**Effective date:** 11 December 2026
+**Effective date:** 12 December 2026
 **Extension:** Subtwin (Chrome / Chromium browser extension)
 **Developer:** onyxtide · Source code: https://github.com/onyxtide/Subtwin
 
@@ -47,12 +47,15 @@ Only the caption text of the video you are actively watching is transmitted, and
 
 **One exception, and it is announced before it happens:** when you export a video's subtitles as an SRT file *and* tick "translate with my own key", the **whole caption track** of that video is sent to your provider, not just the part you have watched. The extension shows you how many requests that will take and asks you to confirm before anything is sent, and the option is off by default.
 
-**Word cards (only the single word, never a caption line):** when you mark a word as known, star it, or open its card in the Word Thesaurus, the extension saves a card for that word. To fill it, it sends **only that one word** to: Google's Translate endpoint (`translate.googleapis.com`, or your own provider if you turned on "use my AI model for words") for its meaning, and to translate the dictionary glosses and etymology into your language; **Wiktionary** (`en.wiktionary.org`, operated by the Wikimedia Foundation, https://foundation.wikimedia.org/wiki/Policy:Privacy_policy) for its etymology (for Chinese and Japanese also each character's origin); for Japanese, **kanjiapi.dev** for each kanji's readings and meanings; and, when no example came with it, **Tatoeba** (`api.tatoeba.org`, https://tatoeba.org/en/terms_of_use) for an example sentence. The card is stored in `chrome.storage.local` on your computer, next to your word lists, and is deleted when the word leaves both lists.
+**Word cards (only the single word, never a caption line):** when you mark a word as known, star it, or open its card in the Word Thesaurus, the extension saves a card for that word. To fill it, it sends **only that one word** (or, for phrase lookup, the few words you dragged across) to: Google's Translate endpoint (`translate.googleapis.com`, or your own provider if you turned on "use my AI model for words") for its meaning, and to translate the dictionary glosses and etymology into your language; **Wiktionary** (`en.wiktionary.org`, operated by the Wikimedia Foundation, https://foundation.wikimedia.org/wiki/Policy:Privacy_policy) for its etymology (for Chinese and Japanese also each character's origin); for Japanese, **kanjiapi.dev** for each kanji's readings and meanings; and, when no example came with it, **Tatoeba** (`api.tatoeba.org`, https://tatoeba.org/en/terms_of_use) for an example sentence. The card is stored in `chrome.storage.local` on your computer, next to your word lists, and is deleted when the word leaves both lists.
 
 **The video-summary feature works the same way, and is likewise announced first:** choosing "Summary" in the player menu sends the **whole caption track** to the translation provider **you** configured, your own key, or your own custom endpoint; the free engines are never used for this, solely to produce the chapter summary shown back to you. The panel names that provider and the number of parts before anything is sent, nothing at all is sent until you press the button, and the developer never receives the text.
 
 ### 2b. The word card and your known words
 When you hover a Chinese word, its reading and dictionary entry come from data bundled with the extension, so nothing is sent for them. The short translation shown on the card is requested from the same translation service as the subtitles. Words you mark as known, with their pinyin and translation, are stored in `chrome.storage.local` on that machine only. They are not synced or sent anywhere, and you can edit, export or clear the list on the settings page.
+
+### 2b-2. Saved sentences, the transcript and backups
+When you save a word or phrase from the player, its card also keeps the subtitle sentence it came from, that sentence's translation, the video's title, its address and the time in the video, so you can jump back to that moment from the Word Thesaurus. This is stored in `chrome.storage.local` on that machine only and is not sent anywhere. The transcript panel is built from the subtitles already loaded for the video you are watching, and searching it happens in your browser. "Back up" on the settings page writes your settings, word lists and cards to a JSON file that your browser saves where you choose; "Restore" reads a file you pick. Neither uploads anything. Your API keys are left out of the backup file.
 
 ### 2c. Subtitle files you load
 A subtitle file you open from the player menu or the popup is read in your browser and used only for that video. It is not uploaded or kept after you remove it or leave the page; its lines are translated like any other subtitle line.
@@ -94,7 +97,7 @@ The use of information received through this extension adheres to the [Chrome We
 
 ## Website and email
 
-Subtwin's website is https://subtwin.stream. It is a static page with no cookies, no analytics, no tracking scripts and no forms. It is served by Cloudflare, which, like any web host, handles the technical connection data (such as your IP address) needed to deliver the page, under Cloudflare's own privacy policy: https://www.cloudflare.com/privacypolicy/. The extension opens no web pages of its own after an update.
+Subtwin's website is https://subtwin.stream. It is a static page with no cookies, no analytics, no tracking scripts and no forms. It is served by Cloudflare, which, like any web host, handles the technical connection data (such as your IP address) needed to deliver the page, under Cloudflare's own privacy policy: https://www.cloudflare.com/privacypolicy/. After a feature update (for example 1.6 to 1.7) the extension opens this site's "What's new" page once, so the page view reaches Cloudflare like any other visit. The address carries only the new version number and the page language (`en` or `zh`), never anything about you or what you watch. You can turn this off in the popup with "Open release notes after updates"; smaller updates only show a NEW badge on the icon.
 
 If you write to an address at `subtwin.stream` (for example bugs@, ideas@ or hello@), your message is forwarded by Cloudflare Email Routing to the developer's personal inbox. Your email address and what you write are used only to read and answer your message and to fix or improve Subtwin. They are not added to any mailing list, not shared with anyone else, and you can ask for the conversation to be deleted at any time.
 

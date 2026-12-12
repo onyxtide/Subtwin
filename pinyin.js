@@ -314,7 +314,12 @@
               if (Object.prototype.hasOwnProperty.call(got, w)) {
                 const r = String(got[w] || "");
                 remote.set(k, r);
-                if (remote.size > 6000) remote.delete(remote.keys().next().value);
+                if (remote.size > 6000) {
+                  // Forget the oldest reading AND that it was asked for, so a
+                  // word met again later is asked again instead of staying bare.
+                  const old = remote.keys().next().value;
+                  remote.delete(old); asked.delete(old); tries.delete(old);
+                }
                 if (r) any = true;
               } else {
                 const n = (tries.get(k) || 0) + 1;
