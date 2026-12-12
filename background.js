@@ -3507,10 +3507,10 @@ async function deeplTargets(t) {
 //             once per version (user-disableable via the popup toggle);
 //             patch bump: just a "NEW" badge on the icon (popup clears it).
 // Dev reloads report previousVersion === current version and stay silent.
-// Subtwin has no website of its own yet. The upstream project's release notes
-// describe a different product, so updates no longer open them in a tab; the
-// toolbar badge still says something changed. Set this once Subtwin has a site.
-const SITE_URL = "";
+// Subtwin's own site: a feature update opens its "What's new" page
+// (updated.html, English or Chinese). Trailing slash: the page name is
+// appended to it.
+const SITE_URL = "https://subtwin.stream/";
 
 function uiLang() {
   try {
