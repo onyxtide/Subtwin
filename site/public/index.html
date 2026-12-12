@@ -43,11 +43,11 @@
       "@id": "https://subtwin.stream/#app",
       "name": "Subtwin",
       "url": "https://subtwin.stream/",
-      "description": "Free browser extension that shows dual subtitles, the original line and your own language together, on Netflix, YouTube and Crunchyroll, with pinyin, word cards and spoken captions for language learning.",
+      "description": "Free browser extension that shows dual subtitles, the original line and your own language together, on Netflix, YouTube and Crunchyroll, with pinyin, word cards, a searchable transcript and spoken captions for language learning.",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Chrome, Microsoft Edge, Chromium-based browsers",
-      "softwareVersion": "1.6",
+      "softwareVersion": "1.7",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "image": "https://subtwin.stream/og.png",
@@ -62,6 +62,7 @@
         { "@type": "Question", "name": "Can I learn Chinese with Netflix using Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin shows the Chinese line with pinyin above the words you have not learned yet, your own language underneath, and a word card with reading, meaning and character parts when you hover a word." } },
         { "@type": "Question", "name": "Which languages can I learn?", "acceptedAnswer": { "@type": "Answer", "text": "Subtitles can be translated into 86 languages. Readings over words work offline for Chinese, Japanese kana, Korean, Russian, Ukrainian, Greek, Hindi, Bengali, Tamil, Georgian, Armenian and Amharic, and through a free dictionary for Arabic, Hebrew, Thai and Japanese kanji." } },
         { "@type": "Question", "name": "Do I need my own AI or API key?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free translation engines work without a key. If you prefer, you can add your own translation and voice providers, such as DeepSeek, Gemini, DeepL, ElevenLabs, Speechify or Fish Audio, and switch between them at any time." } },
+        { "@type": "Question", "name": "Can I move my words to another computer?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Settings, About, Save backup puts your settings, word lists and saved word cards in one file, without your API keys. Restore from file on the other computer adds those words to the ones already there." } },
         { "@type": "Question", "name": "How do I install Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Subtwin is in early access and not on the Chrome Web Store yet. Download it from the GitHub repository and load it as an unpacked extension in Chrome or Edge." } }
       ]
     }
@@ -78,6 +79,7 @@
     <span>Subtwin</span>
   </a>
   <nav>
+    <a href="#new">New in 1.7</a>
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
     <a href="#faq">FAQ</a>
@@ -121,6 +123,36 @@
       <button role="tab" aria-selected="false" data-lang="el" lang="el">Ελληνικά</button>
     </div>
   </figure>
+</section>
+
+<section id="new" class="whatsnew">
+  <div class="sec-head">
+    <h2>New in 1.7</h2>
+    <p>December 2026. Made for studying a show, not just watching it.</p>
+  </div>
+  <ul class="feats plain">
+    <li><h3>Transcript</h3><p>Every line of the video in a panel beside the picture, with its translation. The current line stays highlighted, a click jumps to any line, and a search box finds any word. Open it from the player menu.</p></li>
+    <li><h3>Phrase lookup</h3><p>Press on one word and let go on another: the card opens for the whole phrase, so idioms and set expressions get their own meaning.</p></li>
+    <li><h3>Shadowing</h3><p>Pause after each line, say it back, then go on. Optional study keys: A for the previous line, R for the same line again, D for the next one. The video can also wait while a word card is open.</p></li>
+    <li><h3>Sentence mining</h3><p>Words you star or mark known keep the sentence they came from, its translation and a link back to that second of the video, in the Thesaurus, the CSV and the Anki back.</p></li>
+    <li><h3>Active recall</h3><p>Blur the line in your own language until you point at it, so you try the original first.</p></li>
+    <li><h3>Backup and restore</h3><p>Settings, word lists and saved word cards in one file. API keys are never in it, and restoring adds the file's words to yours.</p></li>
+    <li><h3>Your look, everywhere</h3><p>The theme you pick now paints the player menu and word cards too. Quick looks in the popup (Cinema, High contrast, Warm), a pronunciation switch, pinyin in tone colours and the HSK level on the live card.</p></li>
+  </ul>
+  <div class="shots">
+    <figure class="shot">
+      <img src="/transcript.webp" width="742" height="690" loading="lazy" alt="Subtwin transcript panel beside a video: each Chinese line with its English translation and time, the current line 谢谢你 highlighted, and the same line with pinyin in the subtitles below">
+      <figcaption>The transcript follows the video. Click any line to jump there.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/phrase-lookup.webp" width="620" height="580" loading="lazy" alt="Subtwin phrase lookup: a word card for the whole phrase 明天一起去学校 with pinyin, its meaning and each character broken into its parts">
+      <figcaption>Drag across 明天一起去学校 and the card covers the whole phrase.</figcaption>
+    </figure>
+    <figure class="shot wide">
+      <img src="/sentence-mining.webp" width="635" height="225" loading="lazy" alt="A word in the Subtwin Word Thesaurus, 学校 xué xiào, with the sentence it came from, its translation and a link back to 1:04 in the show">
+      <figcaption>A saved word keeps its sentence and a link back to the moment you met it.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="features" class="features">
@@ -184,8 +216,15 @@
 <section id="fixes" class="fixes">
   <div class="sec-head">
     <h2>Latest fixes</h2>
-    <p>Two passes after an outside review of 1.6, December 2026. No new settings, just fewer surprises.</p>
+    <p>What 1.7 fixed, and below it the two passes after an outside review of 1.6.</p>
   </div>
+  <ul class="fixlist">
+    <li><strong>Readings that fit the word.</strong> Arabic words ending in -an read right (marḥaban), 你好啊 stays one greeting, and Cantonese cards no longer show Mandarin pinyin.</li>
+    <li><strong>Readings from the whole sentence.</strong> With your own AI model on, Japanese, Cantonese, Arabic, Persian, Urdu and Hebrew readings follow the whole sentence, not single words.</li>
+    <li><strong>Settings that answer.</strong> The key Test button and the voice lists in Settings work again.</li>
+  </ul>
+  <details class="earlier">
+    <summary>Earlier fixes in 1.6</summary>
   <ul class="fixlist">
     <li><strong>Chinese words split right.</strong> Pinyin follows real word boundaries, so 你好恶毒 reads 你 好 恶毒 (è dú), and 841 broken dictionary cross-references are fixed.</li>
     <li><strong>Better readings for other scripts.</strong> Korean, Japanese (verbs keep their endings, 食べ not 食 + べ), Cantonese, Greek, Hindi and other Indic scripts, Arabic, Hebrew, Amharic and Armenian.</li>
@@ -198,6 +237,7 @@
     <li><strong>Word cards that keep their meaning.</strong> Words missing from CC-CEDICT keep their meanings, long cards translate in parts instead of staying in English, and Chinese works under any language code.</li>
     <li><strong>YouTube follows the video you are on.</strong> Embedded players, Shorts, captions after switching videos and early downloads all stay with the current video, and a hovered word waits for the spoken line to finish.</li>
   </ul>
+  </details>
 </section>
 
 <section id="privacy" class="privacy">
@@ -230,6 +270,10 @@
     <details>
       <summary>Do I need my own AI or API key?</summary>
       <p>No. The free translation engines work without a key. If you prefer, add your own translation and voice providers, such as DeepSeek, Gemini, DeepL, ElevenLabs, Speechify or Fish Audio, and switch between them at any time.</p>
+    </details>
+    <details>
+      <summary>Can I move my words to another computer?</summary>
+      <p>Yes. In Settings, About, Save backup puts your settings, word lists and saved word cards in one file, without your API keys. Restore from file on the other computer adds those words to the ones already there.</p>
     </details>
     <details>
       <summary>How do I install it?</summary>
