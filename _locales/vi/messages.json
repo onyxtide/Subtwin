@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Bản ghi lời thoại"
+  },
+  "txSearch": {
+    "message": "Tìm trong lời thoại"
+  },
+  "txEmpty": {
+    "message": "Video này chưa có phụ đề."
+  },
+  "txNoMatch": {
+    "message": "Không có kết quả."
+  },
+  "menuShadow": {
+    "message": "Dừng sau mỗi câu"
+  },
+  "shadowPauseLabel": {
+    "message": "Dừng sau mỗi câu (nói nhại theo)"
+  },
+  "studyKeysLabel": {
+    "message": "Phím học: A câu trước, R nghe lại câu này, D câu sau"
+  },
+  "phraseHint": {
+    "message": "Để tra cả cụm, nhấn vào từ đầu tiên rồi thả ở từ cuối cùng."
+  },
   "cardPauseLabel": {
     "message": "Tạm dừng video khi thẻ từ đang mở"
   },

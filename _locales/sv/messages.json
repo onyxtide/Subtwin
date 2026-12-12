@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkription"
+  },
+  "txSearch": {
+    "message": "Sök i transkriptionen"
+  },
+  "txEmpty": {
+    "message": "Det finns inga undertexter för den här videon än."
+  },
+  "txNoMatch": {
+    "message": "Inga träffar."
+  },
+  "menuShadow": {
+    "message": "Paus efter varje replik"
+  },
+  "shadowPauseLabel": {
+    "message": "Paus efter varje replik (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studietangenter: A föregående replik, R samma replik igen, D nästa replik"
+  },
+  "phraseHint": {
+    "message": "Slå upp ett helt uttryck genom att trycka på första ordet och släppa på det sista."
+  },
   "cardPauseLabel": {
     "message": "Pausa videon medan ett ordkort är öppet"
   },

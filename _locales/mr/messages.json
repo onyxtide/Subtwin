@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "उतारा"
+  },
+  "txSearch": {
+    "message": "उताऱ्यात शोधा"
+  },
+  "txEmpty": {
+    "message": "या व्हिडिओसाठी अजून उपशीर्षके नाहीत."
+  },
+  "txNoMatch": {
+    "message": "काहीही जुळले नाही."
+  },
+  "menuShadow": {
+    "message": "प्रत्येक ओळीनंतर थांबा"
+  },
+  "shadowPauseLabel": {
+    "message": "प्रत्येक ओळीनंतर थांबा (शॅडोइंग)"
+  },
+  "studyKeysLabel": {
+    "message": "अभ्यास कळा: A मागील ओळ, R तीच ओळ पुन्हा, D पुढील ओळ"
+  },
+  "phraseHint": {
+    "message": "संपूर्ण वाक्प्रचार पाहण्यासाठी पहिल्या शब्दावर दाबा आणि शेवटच्या शब्दावर सोडा."
+  },
   "cardPauseLabel": {
     "message": "शब्द कार्ड उघडे असताना व्हिडिओ थांबवा"
   },

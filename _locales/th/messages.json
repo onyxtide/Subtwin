@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "บทถอดความ"
+  },
+  "txSearch": {
+    "message": "ค้นหาในบทถอดความ"
+  },
+  "txEmpty": {
+    "message": "วิดีโอนี้ยังไม่มีคำบรรยาย"
+  },
+  "txNoMatch": {
+    "message": "ไม่พบรายการที่ตรงกัน"
+  },
+  "menuShadow": {
+    "message": "หยุดหลังแต่ละบรรทัด"
+  },
+  "shadowPauseLabel": {
+    "message": "หยุดหลังแต่ละบรรทัด (ฝึกพูดตาม)"
+  },
+  "studyKeysLabel": {
+    "message": "ปุ่มฝึก: A บรรทัดก่อนหน้า, R บรรทัดเดิมอีกครั้ง, D บรรทัดถัดไป"
+  },
+  "phraseHint": {
+    "message": "หากต้องการค้นทั้งวลี ให้กดที่คำแรกแล้วปล่อยที่คำสุดท้าย"
+  },
   "cardPauseLabel": {
     "message": "หยุดวิดีโอชั่วคราวขณะเปิดการ์ดคำ"
   },

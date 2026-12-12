@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkript"
+  },
+  "txSearch": {
+    "message": "Pretraži transkript"
+  },
+  "txEmpty": {
+    "message": "Za ovaj video još nema titlova."
+  },
+  "txNoMatch": {
+    "message": "Nema podudaranja."
+  },
+  "menuShadow": {
+    "message": "Pauza nakon svakog retka"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauza nakon svakog retka (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tipke za učenje: A prethodni redak, R isti redak ponovno, D sljedeći redak"
+  },
+  "phraseHint": {
+    "message": "Za cijeli izraz pritisnite prvu riječ i pustite na posljednjoj."
+  },
   "cardPauseLabel": {
     "message": "Pauziraj video dok je kartica riječi otvorena"
   },

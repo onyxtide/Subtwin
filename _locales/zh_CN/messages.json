@@ -1185,6 +1185,30 @@
   "pinyinModeOff": {
     "message": "关闭"
   },
+  "menuTranscript": {
+    "message": "字幕全文"
+  },
+  "txSearch": {
+    "message": "搜索字幕"
+  },
+  "txEmpty": {
+    "message": "这个视频还没有可列出的字幕。"
+  },
+  "txNoMatch": {
+    "message": "没有匹配的内容。"
+  },
+  "menuShadow": {
+    "message": "每句后暂停"
+  },
+  "shadowPauseLabel": {
+    "message": "每句后暂停（跟读）"
+  },
+  "studyKeysLabel": {
+    "message": "学习按键：A 上一句，R 重听本句，D 下一句"
+  },
+  "phraseHint": {
+    "message": "要查整个短语：在第一个词上按下，在最后一个词上松开。"
+  },
   "cardPauseLabel": {
     "message": "打开词卡时暂停视频"
   },

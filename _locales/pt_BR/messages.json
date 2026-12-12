@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcrição"
+  },
+  "txSearch": {
+    "message": "Pesquisar na transcrição"
+  },
+  "txEmpty": {
+    "message": "Ainda não há legendas para este vídeo."
+  },
+  "txNoMatch": {
+    "message": "Nenhum resultado."
+  },
+  "menuShadow": {
+    "message": "Pausar após cada fala"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausar após cada fala (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Teclas de estudo: A fala anterior, R a mesma fala de novo, D próxima fala"
+  },
+  "phraseHint": {
+    "message": "Para consultar uma expressão inteira, pressione a primeira palavra e solte na última."
+  },
   "cardPauseLabel": {
     "message": "Pausar o vídeo enquanto um cartão de palavra estiver aberto"
   },

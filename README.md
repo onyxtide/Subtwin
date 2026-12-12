@@ -13,9 +13,25 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 </div>
 
 > [!NOTE]
-> Subtwin is in early development (version 1.6.0) and is not on the Chrome Web Store yet. It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
+> Subtwin is in early development (version 1.7.0) and is not on the Chrome Web Store yet. It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
 
-## 🆕 New in 1.6
+## 🆕 New in 1.7
+
+| | |
+|---|---|
+| 📜 **Transcript** | Every line of the video in a panel beside the picture, with its translation. The current line stays highlighted, a click jumps to any line, and a search box finds any word. Open it from the player menu. |
+| 🧩 **Phrase lookup** | Press on one word and let go on another: the card opens for the whole phrase, so idioms and set expressions get their own meaning. |
+| 🗣️ **Shadowing** | *Pause after each line* stops the video at the end of every line so you can say it back. Optional study keys: **A** previous line, **R** the same line again, **D** next line. |
+| ⏸️ **Pause while reading** | The video can wait while a word card is open and go on when it closes (Word Hovering). |
+| ✂️ **Sentence mining** | Words you star or mark known keep the sentence they came from, its translation and a link back to that second of the video. You see them in the Thesaurus, the CSV and the Anki back. |
+| 🙈 **Active recall** | Blur the line in your own language until you point at it. |
+| 💾 **Backup and restore** | Settings, word lists and saved word cards in one file (API keys are never in it). Restoring adds the file's words to yours. |
+| 🎨 **Looks** | The theme you pick now paints the player menu and word cards too. Word cards are see-through with a soft entrance and a thin scrollbar, the popup has quick looks (Cinema, High contrast, Warm) and a pronunciation switch, pinyin can show tone colours, and the live card shows the HSK level. |
+| 🔧 **Fixes** | Arabic words ending in -an read right (marḥaban), 你好啊 stays one greeting, Cantonese cards no longer show Mandarin pinyin, and with your AI model on, Japanese, Cantonese, Arabic, Persian, Urdu and Hebrew readings follow the whole sentence. The key *Test* button and the voice lists in Settings work again. |
+
+<details>
+<summary>New in 1.6</summary>
+
 
 | | |
 |---|---|
@@ -28,7 +44,7 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 | ⚡ **Faster third-language lines** | Your own-language line is now fetched a dozen lines at a time in one request, so both lines arrive together instead of one lagging behind. |
 | 🧭 **Tidier settings** | The sidebar now follows the order you set things up: Getting started, Translation languages, Translation service, Spoken Captions, Word Hovering, Word Thesaurus, Subtitle fonts, About. |
 
-### 🔧 Reliability fixes (after an outside review of 1.6)
+**🔧 Reliability fixes (after an outside review of 1.6)**
 
 | | |
 |---|---|
@@ -38,6 +54,8 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 | 📺 **Episode changes** | Netflix and Crunchyroll no longer show the previous episode's subtitles (or the next episode's, fetched early) on the one you are watching. Subtitles that only hold signs fall back to the full captions. |
 | 🗂️ **Word lists that keep every change** | Marking words quickly, or in the player and the Thesaurus at the same time, no longer loses one of them. |
 | 🔊 **Volume and voices** | The video volume always comes back after a line is read aloud, browser voices no longer go silent after a pause, Hebrew and Norwegian voices list properly, and reasoning models' hidden thinking never shows up in subtitles. |
+
+</details>
 
 <details>
 <summary>New in 1.5</summary>

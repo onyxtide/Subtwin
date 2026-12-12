@@ -56,6 +56,8 @@ const DEFAULTS = {
   posMode: "preset",           // "preset" | "custom"
   selectText: false,           // lines take the pointer for select-and-copy
   blurNative: false,           // my language's line blurred until hovered
+  shadowPause: false,          // pause at the end of every line (shadowing)
+  studyKeys: false,            // A / R / D: previous line, again, next line
   posXpct: 50,
   posYpct: 90,
   // original line
@@ -2540,6 +2542,8 @@ function bindUI() {
   $("updateNotes").checked = !!state.updateNotes;
   $("selectText").checked = !!state.selectText;
   $("blurNative").checked = !!state.blurNative;
+  $("shadowPause").checked = !!state.shadowPause;
+  $("studyKeys").checked = !!state.studyKeys;
   paintLangs();
   $("backend").value = state.engine;
   $("backendGtxHint").hidden = state.engine !== "gtx";
@@ -2565,6 +2569,8 @@ function wire() {
   $("updateNotes").addEventListener("change", (e) => setKey("updateNotes", e.target.checked));
   $("selectText").addEventListener("change", (e) => setKey("selectText", e.target.checked));
   $("blurNative").addEventListener("change", (e) => setKey("blurNative", e.target.checked));
+  $("shadowPause").addEventListener("change", (e) => setKey("shadowPause", e.target.checked));
+  $("studyKeys").addEventListener("change", (e) => setKey("studyKeys", e.target.checked));
   $("targetLang").addEventListener("change", (e) => {
     if (e.target.value === MANAGE) {
       e.target.value = state.targetLang;   // put it back before leaving

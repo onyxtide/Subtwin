@@ -1184,6 +1184,30 @@
   "pinyinModeOff": {
     "message": "關閉"
   },
+  "menuTranscript": {
+    "message": "字幕全文"
+  },
+  "txSearch": {
+    "message": "搜尋字幕"
+  },
+  "txEmpty": {
+    "message": "這部影片還沒有可列出的字幕。"
+  },
+  "txNoMatch": {
+    "message": "沒有相符的內容。"
+  },
+  "menuShadow": {
+    "message": "每句後暫停"
+  },
+  "shadowPauseLabel": {
+    "message": "每句後暫停（跟讀）"
+  },
+  "studyKeysLabel": {
+    "message": "學習按鍵：A 上一句，R 重聽本句，D 下一句"
+  },
+  "phraseHint": {
+    "message": "要查整個片語：在第一個詞上按下，在最後一個詞上放開。"
+  },
   "cardPauseLabel": {
     "message": "開啟詞卡時暫停影片"
   },

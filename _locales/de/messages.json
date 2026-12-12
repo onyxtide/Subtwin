@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkript"
+  },
+  "txSearch": {
+    "message": "Im Transkript suchen"
+  },
+  "txEmpty": {
+    "message": "Für dieses Video gibt es noch keine Untertitel."
+  },
+  "txNoMatch": {
+    "message": "Keine Treffer."
+  },
+  "menuShadow": {
+    "message": "Nach jeder Zeile anhalten"
+  },
+  "shadowPauseLabel": {
+    "message": "Nach jeder Zeile anhalten (Shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Lerntasten: A vorherige Zeile, R dieselbe Zeile nochmal, D nächste Zeile"
+  },
+  "phraseHint": {
+    "message": "Für eine ganze Wendung auf das erste Wort drücken und auf dem letzten loslassen."
+  },
   "cardPauseLabel": {
     "message": "Video anhalten, solange eine Wortkarte offen ist"
   },

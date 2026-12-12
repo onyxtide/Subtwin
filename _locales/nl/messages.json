@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcript"
+  },
+  "txSearch": {
+    "message": "Zoeken in het transcript"
+  },
+  "txEmpty": {
+    "message": "Er zijn nog geen ondertitels voor deze video."
+  },
+  "txNoMatch": {
+    "message": "Geen resultaten."
+  },
+  "menuShadow": {
+    "message": "Pauze na elke regel"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauze na elke regel (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studietoetsen: A vorige regel, R dezelfde regel opnieuw, D volgende regel"
+  },
+  "phraseHint": {
+    "message": "Om een hele uitdrukking op te zoeken: druk op het eerste woord en laat los op het laatste."
+  },
   "cardPauseLabel": {
     "message": "Pauzeer de video zolang er een woordkaart open is"
   },

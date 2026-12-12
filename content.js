@@ -145,6 +145,10 @@
     // the line in the reader's own language stays blurred until hovered.
     cardPause: false,
     blurNative: false,
+    // Shadowing and study keys (1.7): pause at the end of every line, and
+    // A / R / D for the previous line, the same line again and the next one.
+    shadowPause: false,
+    studyKeys: false,
     posXpct: 50,                 // % of player width  (overlay center x) when custom
     posYpct: 90,                 // % of player height (overlay center y) when custom
     // original line
@@ -450,6 +454,9 @@
     try { document.removeEventListener("keydown", onKeyDownForMenu, true); } catch (_e) { /* ignore */ }
     try { document.removeEventListener("selectionchange", flushHeldLines); } catch (_e) { /* ignore */ }
     try { window.removeEventListener("mouseup", onAnyMouseUp, true); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("mouseup", onPhraseUp, true); } catch (_e) { /* ignore */ }
+    try { document.removeEventListener("mousedown", onPhraseDismiss, true); } catch (_e) { /* ignore */ }
+    try { window.removeEventListener("keydown", onStudyKey, true); } catch (_e) { /* ignore */ }
     try { window.removeEventListener("click", onStrayClick, true); } catch (_e) { /* ignore */ }
     // The one listener this teardown used to leave behind. A dead tab went on
     // answering settings changes: flip anything in the popup afterwards and it
@@ -1710,6 +1717,8 @@
   // that may follow it is a stray (released off the line) and arms
   // strayClickArmed for exactly that click.
   let selectGesture = false;
+  // Phrase lookup state (see "phrase lookup" below).
+  let phraseFrom = null, phraseMarked = false, phrasePinned = false;
   let strayClickArmed = false;
   // A Chinese word (pinyin.js wraps each in .ytds-w) no longer reacts to a
   // plain click: marking it known (or "to study") happens only through the
@@ -1756,7 +1765,9 @@
     if (!sent) cb("");
   }
   function onWordOver(e) {
+    if (phraseFrom) { phraseOver(e); return; }
     if (selectGesture) return;               // selecting text, not reading a word
+    if (phrasePinned) return;                // a phrase card stays until dismissed
     const w = wordAt(e);
     if (w) clearTimeout(wordCardHideTimer);
     if (!w || w === wordCardFor) return;
@@ -1777,6 +1788,7 @@
     scheduleHideWordCard();
   }
   function scheduleHideWordCard() {
+    if (phrasePinned) return;
     clearTimeout(wordCardHideTimer);
     wordCardHideTimer = setTimeout(() => { if (!wordCardHover) hideWordCard(); }, WORD_CARD_GRACE_MS);
   }
@@ -1823,7 +1835,8 @@
   function wordSource(w) {
     const out = {};
     try {
-      const own = origEl && origEl.contains(w) ? origEl : transEl && transEl.contains(w) ? transEl : null;
+      const node = w.node || w;              // a phrase stands on its first word
+      const own = origEl && origEl.contains(node) ? origEl : transEl && transEl.contains(node) ? transEl : null;
       if (!own) return out;
       out.sent = lineText(own);
       const other = lineText(own === origEl ? transEl : origEl);
@@ -1910,6 +1923,7 @@
     }, 250);
   }
   function hideWordCard() {
+    phrasePinned = false;
     cardResume();
     clearTimeout(wordCardTimer);
     clearTimeout(wordCardHideTimer);
@@ -2213,6 +2227,11 @@
     });
   }
   function onLineMouseDown(e) {
+    phraseFrom = e.button === 0 ? wordAt(e) : null;
+    phraseMarked = false;
+    // A drag across words is a phrase lookup, not a text selection (unless
+    // select-and-copy is on, where selecting is the point).
+    if (phraseFrom && !settings.selectText) e.preventDefault();
     if (wordAt(e)) {
       e.stopPropagation();
       // With select-and-copy on, a press on a word can start a selection
@@ -2242,6 +2261,87 @@
   }
   window.addEventListener("mouseup", onAnyMouseUp, true);
   window.addEventListener("click", onStrayClick, true);
+
+  // ---- phrase lookup ----------------------------------------------------------
+  // Press on one word and release on another of the same line: the card opens
+  // for everything in between (an idiom, a set phrase, a verb with its
+  // particle). The words light up while dragging. The card stays put until a
+  // press elsewhere or Escape, since the pointer is already on another word.
+  const PHRASE_MAX_WORDS = 12;
+  function phraseWords(a, b) {
+    const line = a && a.closest(".ytds-line");
+    if (!line || !b || b.closest(".ytds-line") !== line) return null;
+    const ws = Array.from(line.querySelectorAll(".ytds-w"));
+    let i = ws.indexOf(a), j = ws.indexOf(b);
+    if (i < 0 || j < 0 || i === j) return null;
+    if (i > j) { const x = i; i = j; j = x; }
+    return ws.slice(i, Math.min(j, i + PHRASE_MAX_WORDS - 1) + 1);
+  }
+  function phraseClearMarks() {
+    if (!phraseMarked || !overlay) return;
+    phraseMarked = false;
+    for (const n of overlay.querySelectorAll(".ytds-w-phrase")) n.classList.remove("ytds-w-phrase");
+  }
+  function phraseOver(e) {
+    const w = wordAt(e);
+    if (!w || !phraseFrom) return;
+    const ws = phraseWords(phraseFrom, w);
+    phraseClearMarks();
+    if (!ws) return;
+    clearTimeout(wordCardTimer);
+    if (wordCardEl && wordCardEl.isConnected) hideWordCard();
+    for (const n of ws) n.classList.add("ytds-w-phrase");
+    phraseMarked = true;
+  }
+  function phraseText(ws) {
+    const r = document.createRange();
+    r.setStartBefore(ws[0]);
+    r.setEndAfter(ws[ws.length - 1]);
+    const frag = r.cloneContents();
+    for (const n of frag.querySelectorAll("rt, rp")) n.remove();
+    return String(frag.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  // What the card code needs of a word element, for a run of words.
+  function phraseAnchor(ws) {
+    const first = ws[0], last = ws[ws.length - 1];
+    const ds = { w: phraseText(ws), py: ws.map((x) => x.dataset.py || "").filter(Boolean).join(" ") };
+    if (first.dataset.l) ds.l = first.dataset.l;
+    return {
+      dataset: ds, node: first, phrase: true,
+      get isConnected() { return first.isConnected && last.isConnected; },
+      getBoundingClientRect() {
+        const a = first.getBoundingClientRect(), b = last.getBoundingClientRect();
+        const left = Math.min(a.left, b.left), right = Math.max(a.right, b.right);
+        const top = Math.min(a.top, b.top), bottom = Math.max(a.bottom, b.bottom);
+        return { left, right, top, bottom, width: right - left, height: bottom - top };
+      },
+      contains(n) { return ws.some((x) => x.contains(n)); }
+    };
+  }
+  function onPhraseUp(e) {
+    const a = phraseFrom;
+    phraseFrom = null;
+    phraseClearMarks();
+    if (!a || e.button !== 0) return;
+    const ws = phraseWords(a, wordAt(e));
+    if (!ws) return;
+    const anchor = phraseAnchor(ws);
+    if (!anchor.dataset.w) return;
+    // The click that follows lands on the line (the two words' common
+    // ancestor), which is the player's play/pause: it is ours.
+    strayClickArmed = true;
+    clearTimeout(wordCardTimer);
+    clearTimeout(wordCardHideTimer);
+    showWordCard(anchor);
+    phrasePinned = true;
+  }
+  function onPhraseDismiss(e) {
+    if (!phrasePinned) return;
+    if (wordCardEl && wordCardEl.contains(e.target)) return;
+    hideWordCard();
+  }
+  window.addEventListener("mouseup", onPhraseUp, true);
+  document.addEventListener("mousedown", onPhraseDismiss, true);
 
   function applySelectText() {
     if (!overlay) return;
@@ -2311,6 +2411,7 @@
   let sumCache = null;
   function sumForget() { sumCache = null; }
   function sumClose() {
+    txClose();                       // the transcript shares the corner and the lifecycle
     sumEpoch++;
     if (sumEl) { try { sumEl.remove(); } catch (_e) { /* ignore */ } sumEl = null; }
   }
@@ -2324,6 +2425,7 @@
     const player = getPlayer();
     if (!player) return null;
     if (!sumEl || !sumEl.isConnected) {
+      txClose();
       sumEl = sumNode("div", "ytds-sum");
       sumEl.addEventListener("mousedown", (e) => e.stopPropagation());
       swallowClicks(sumEl);
@@ -2870,8 +2972,11 @@
         if (!on && settings.hoverSpeak !== "off") hoverSpeakLast = settings.hoverSpeak;
         return on ? (hoverSpeakLast || settings.hoverSpeakMode || "browser") : "off";
       } },
+    { key: "shadowPause", label: () => ct("menuShadow", "Pause after each line") },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
+    { key: "transcript", label: () => ct("menuTranscript", "Transcript"), action: true,
+      run: () => openTranscript() },
     { key: "subFile", label: () => ct("menuSubFile", "Load subtitle file (SRT/VTT)"), action: true,
       run: () => pickSubFile() },
     { key: "subEarlier", label: () => ct("menuSubEarlier", "Subtitles earlier (−0.5 s)"), action: true,
@@ -3120,6 +3225,222 @@
     e.stopPropagation();
   }
   document.addEventListener("keydown", onKeyDownForMenu, true);
+
+  // ---- transcript ------------------------------------------------------------
+  // Every line of the track in a panel inside the player: the original, its
+  // translation once there is one, the current line highlighted and kept in
+  // view. A click on a line jumps there; the search box filters. Opening it
+  // closes the summary and the other way round (they share the corner).
+  let txEl = null, txListEl = null, txRows = null, txActive = -1, txUserAt = 0, txQuery = "";
+  function txClose() {
+    if (txEl) { try { txEl.remove(); } catch (_e) { /* ignore */ } }
+    txEl = null; txListEl = null; txRows = null; txActive = -1; txQuery = "";
+  }
+  // The translation of one cue, from whichever source the overlay uses, or ""
+  // while there is none yet. A sentence group shows on its first cue only.
+  function txTrans(idx) {
+    const c = cueList && cueList[idx];
+    if (!c || cueSameLang) return "";
+    if (cueAligned && typeof c.trans === "string" && c.trans) {
+      return isStrandedMark(c.trans, c.text) ? "" : dedupeTrans(c.trans, c.text);
+    }
+    if (tcueList && cueAligned === false) {
+      const m = nearestTcue(c.start);
+      if (m) return isStrandedMark(m.text, c.text) ? "" : dedupeTrans(m.text, c.text);
+    }
+    const per = transCache.get(cueVideoId + " " + idx);
+    if (per !== undefined) return dedupeTrans(per, c.text);
+    const g = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
+    if (g >= 0 && sentGroups && sentGroups[g] && sentGroups[g].startIdx === idx) {
+      const gc = transCache.get(groupKey(g));
+      if (gc) return gc;
+    }
+    return "";
+  }
+  function txSeek(idx) {
+    const c = cueList && cueList[idx];
+    if (!c) return;
+    shadowDone = -1;
+    SITE.seek(Math.max(0, (c.start || 0) / 1000 + 0.05));
+  }
+  function txFill(from, to) {
+    if (!txRows) return;
+    for (let i = Math.max(0, from); i <= Math.min(txRows.length - 1, to); i++) {
+      const r = txRows[i];
+      if (!r || r.tr.textContent) continue;
+      const tr = txTrans(i);
+      if (tr) r.tr.textContent = tr;
+    }
+  }
+  function txFilter() {
+    if (!txRows) return;
+    const q = txQuery.toLowerCase();
+    let shown = 0;
+    for (const r of txRows) {
+      if (!r) continue;
+      const hit = !q || r.row.textContent.toLowerCase().indexOf(q) >= 0;
+      r.row.hidden = !hit;
+      if (hit) shown++;
+    }
+    const none = txEl && txEl.querySelector(".ytds-tx-none");
+    if (none) none.hidden = shown > 0;
+  }
+  function txScrollTo(idx) {
+    const r = txRows && txRows[idx];
+    if (!r || !txListEl || r.row.hidden) return;
+    txListEl.scrollTop = Math.max(0, r.row.offsetTop - txListEl.clientHeight / 2 + r.row.offsetHeight / 2);
+  }
+  function txOnCue(idx) {
+    if (!txRows) return;
+    if (txActive >= 0 && txRows[txActive]) txRows[txActive].row.classList.remove("ytds-tx-on");
+    txActive = idx;
+    const r = txRows[idx];
+    if (r) r.row.classList.add("ytds-tx-on");
+    txFill(idx - 4, idx + 40);
+    // The reader scrolled or is searching: leave the list where they put it.
+    if (!txQuery && Date.now() - txUserAt > 4000) txScrollTo(idx);
+  }
+  function txBuild() {
+    if (!txEl || !txListEl) return;
+    txListEl.textContent = "";
+    txRows = [];
+    txActive = -1;
+    if (!cueList || !cueList.length) {
+      txListEl.appendChild(sumNode("p", "ytds-tx-empty", settings.enabled
+        ? ct("txEmpty", "No subtitles to list for this video yet.")
+        : ct("sumNeedSubs", "Turn the subtitles on first.")));
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    const lang = trackLang();
+    cueList.forEach((c, i) => {
+      const text = String(c.text || "").replace(/\s*\n\s*/g, " ").trim();
+      if (!text) { txRows.push(null); return; }
+      const row = sumNode("div", "ytds-tx-row");
+      row.dataset.i = String(i);
+      const stamp = sumNode("span", "ytds-tx-at", sumStamp((c.start || 0) / 1000));
+      const body = sumNode("div", "ytds-tx-text");
+      const o = sumNode("div", "ytds-tx-o", text);
+      if (lang) o.lang = lang;
+      const tr = sumNode("div", "ytds-tx-tr", txTrans(i));
+      body.append(o, tr);
+      row.append(stamp, body);
+      frag.appendChild(row);
+      txRows.push({ row, tr });
+    });
+    txListEl.appendChild(frag);
+    const none = sumNode("p", "ytds-tx-none", ct("txNoMatch", "Nothing matches."));
+    none.hidden = true;
+    txListEl.appendChild(none);
+    txFilter();
+    const v = getVideo();
+    const idx = v ? activeCueIdxAt(v.currentTime * 1000) : -1;
+    if (idx >= 0) { txUserAt = 0; txOnCue(idx); }
+  }
+  function openTranscript() {
+    const player = getPlayer();
+    if (!player) return;
+    if (txEl && txEl.isConnected) { txClose(); return; }
+    sumClose();
+    txEl = sumNode("div", "ytds-sum ytds-tx");
+    txEl.addEventListener("mousedown", (e) => e.stopPropagation());
+    swallowClicks(txEl);
+    // Keys typed into the search box are the box's, not the player's
+    // (space, f, m and the arrows all mean something to the site).
+    for (const ev of ["keydown", "keyup", "keypress"]) {
+      txEl.addEventListener(ev, (e) => {
+        if (e.key === "Escape" && ev === "keydown") { txClose(); e.stopPropagation(); return; }
+        e.stopPropagation();
+      });
+    }
+    txEl.addEventListener("wheel", () => { txUserAt = Date.now(); }, { passive: true });
+    txEl.addEventListener("touchmove", () => { txUserAt = Date.now(); }, { passive: true });
+    txEl.tabIndex = -1;
+    txEl.setAttribute("role", "region");
+    txEl.setAttribute("aria-label", ct("menuTranscript", "Transcript"));
+    const head = sumNode("div", "ytds-sum-head");
+    head.appendChild(sumNode("span", "ytds-sum-title", ct("menuTranscript", "Transcript")));
+    const close = sumNode("button", "ytds-sum-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", ct("sumClose", "Close"));
+    close.addEventListener("click", txClose);
+    head.appendChild(close);
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "ytds-tx-search";
+    search.placeholder = ct("txSearch", "Search the transcript");
+    search.setAttribute("aria-label", search.placeholder);
+    search.addEventListener("input", () => {
+      txQuery = search.value.trim();
+      txFilter();
+      if (!txQuery && txActive >= 0) txScrollTo(txActive);
+    });
+    txListEl = sumNode("div", "ytds-tx-list");
+    txListEl.addEventListener("click", (e) => {
+      const row = e.target && e.target.closest && e.target.closest(".ytds-tx-row");
+      if (!row) return;
+      txUserAt = 0;
+      txSeek(+row.dataset.i);
+    });
+    txEl.append(head, search, txListEl);
+    player.appendChild(txEl);
+    txBuild();
+    try { txEl.focus({ preventScroll: true }); } catch (_e) { /* ignore */ }
+  }
+
+  // ---- shadowing and study keys ----------------------------------------------
+  // shadowPause: the video stops at the end of every line, so it can be said
+  // back; play goes on to the next line. studyKeys (opt-in, the sites own most
+  // letters): A the line before, R this line again, D the next line, by key
+  // position, so they sit in the same place on any keyboard layout.
+  let shadowDone = -1;
+  function shadowTick(video, t) {
+    if (!settings.shadowPause || activeCueIdx < 0 || !cueList || video.paused) return;
+    if (shadowDone === activeCueIdx) return;
+    const c = cueList[activeCueIdx];
+    if (!c) return;
+    const end = c.end != null ? c.end : (c.start || 0) + (c.dur || 0);
+    if (!(end > 0) || t < end - 160 || t > end + 800) return;
+    shadowDone = activeCueIdx;
+    try { video.pause(); } catch (_e) { /* ignore */ }
+  }
+  function studyJump(step) {
+    const video = getVideo();
+    if (!video || !cueList || !cueList.length) return;
+    const t = video.currentTime * 1000;
+    let idx = activeCueIdx >= 0 ? activeCueIdx : activeCueIdxAt(t);
+    if (step === 0 && idx < 0) return;
+    if (idx < 0) {
+      // Between lines: "next" is the first line after now, "previous" the last
+      // one before it.
+      idx = cueList.findIndex((c) => c.start > t);
+      if (step < 0) idx = (idx < 0 ? cueList.length : idx);
+      else if (idx >= 0) step = 0;
+    }
+    let j = idx + step;
+    while (j >= 0 && j < cueList.length && !String(cueList[j].text || "").trim()) j += step || 1;
+    if (j < 0 || j >= cueList.length) return;
+    shadowDone = -1;
+    SITE.seek(Math.max(0, (cueList[j].start || 0) / 1000 + 0.05));
+    if (video.paused) video.play().catch(() => {});
+  }
+  function typingTarget(e) {
+    const el = (e.composedPath && e.composedPath()[0]) || e.target;
+    if (!el || !el.tagName) return false;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || !!el.isContentEditable;
+  }
+  function onStudyKey(e) {
+    if (orphaned) return;
+    if ((e.key === "Escape" || e.key === "Esc") && phrasePinned) { hideWordCard(); return; }
+    if (!settings.studyKeys || !settings.enabled || !cueList) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat || typingTarget(e)) return;
+    const step = e.code === "KeyA" ? -1 : e.code === "KeyR" ? 0 : e.code === "KeyD" ? 1 : null;
+    if (step === null || !getVideo()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    studyJump(step);
+  }
+  window.addEventListener("keydown", onStudyKey, true);
 
   // ---- in-player quick toggle (YouTube control bar) ------------------------
   // A small button in the player's right-controls that flips the whole
@@ -5286,6 +5607,7 @@
       ttsTickWall = wall; ttsTickVid = t;
     }
 
+    shadowTick(video, t);
     const idx = activeCueIdxAt(t);
 
     if (idx < 0) {
@@ -5300,6 +5622,7 @@
 
     if (idx === activeCueIdx) return;     // same sentence: no re-render, no jitter
     activeCueIdx = idx;
+    if (txRows) txOnCue(idx);
     // set BEFORE rendering: group gtx callbacks paint iff activeGroupIdx matches
     activeGroupIdx = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
 
@@ -5818,7 +6141,7 @@
       // real track change: a page load delivers the same track more than
       // once, and a hand-rolled videoId compare closed the confirm between
       // opening it and pressing start (measured live).
-      if (cueTrackId && sumEl) sumClose();
+      if (cueTrackId && (sumEl || txEl)) sumClose();
       // Not the guard: the key check in openSummary already makes a summary
       // of the old track unreachable (its track no longer matches). This is
       // so the text of a track nobody is watching stops being held in memory.
@@ -5855,6 +6178,7 @@
       cueToSpan = built.cueToGroup;
     } else { speechSpans = null; cueToSpan = null; }
     startCueLoop();
+    if (txEl) txBuild();               // the open transcript follows the new lines
   }
 
   // =========================================================================

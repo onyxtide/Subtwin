@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Döküm"
+  },
+  "txSearch": {
+    "message": "Dökümde ara"
+  },
+  "txEmpty": {
+    "message": "Bu video için henüz altyazı yok."
+  },
+  "txNoMatch": {
+    "message": "Eşleşme yok."
+  },
+  "menuShadow": {
+    "message": "Her satırdan sonra duraklat"
+  },
+  "shadowPauseLabel": {
+    "message": "Her satırdan sonra duraklat (gölgeleme)"
+  },
+  "studyKeysLabel": {
+    "message": "Çalışma tuşları: A önceki satır, R aynı satır tekrar, D sonraki satır"
+  },
+  "phraseHint": {
+    "message": "Bütün bir ifadeye bakmak için ilk kelimesine basıp son kelimesinde bırakın."
+  },
   "cardPauseLabel": {
     "message": "Kelime kartı açıkken videoyu duraklat"
   },

@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkriptsioon"
+  },
+  "txSearch": {
+    "message": "Otsi transkriptsioonist"
+  },
+  "txEmpty": {
+    "message": "Selle video jaoks pole veel subtiitreid."
+  },
+  "txNoMatch": {
+    "message": "Vasteid pole."
+  },
+  "menuShadow": {
+    "message": "Paus pärast iga rida"
+  },
+  "shadowPauseLabel": {
+    "message": "Paus pärast iga rida (varjutamine)"
+  },
+  "studyKeysLabel": {
+    "message": "Õppeklahvid: A eelmine rida, R sama rida uuesti, D järgmine rida"
+  },
+  "phraseHint": {
+    "message": "Terve fraasi otsimiseks vajuta esimesele sõnale ja lase lahti viimasel."
+  },
   "cardPauseLabel": {
     "message": "Peata video, kuni sõnakaart on avatud"
   },

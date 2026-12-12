@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "ट्रांसक्रिप्ट"
+  },
+  "txSearch": {
+    "message": "ट्रांसक्रिप्ट में खोजें"
+  },
+  "txEmpty": {
+    "message": "इस वीडियो के लिए अभी कोई सबटाइटल नहीं है।"
+  },
+  "txNoMatch": {
+    "message": "कुछ नहीं मिला।"
+  },
+  "menuShadow": {
+    "message": "हर पंक्ति के बाद रोकें"
+  },
+  "shadowPauseLabel": {
+    "message": "हर पंक्ति के बाद रोकें (शैडोइंग)"
+  },
+  "studyKeysLabel": {
+    "message": "अभ्यास कुंजियाँ: A पिछली पंक्ति, R वही पंक्ति फिर से, D अगली पंक्ति"
+  },
+  "phraseHint": {
+    "message": "पूरा वाक्यांश देखने के लिए पहले शब्द पर दबाएँ और आख़िरी शब्द पर छोड़ें।"
+  },
   "cardPauseLabel": {
     "message": "शब्द कार्ड खुला रहने पर वीडियो रोकें"
   },

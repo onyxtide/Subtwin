@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Prepis"
+  },
+  "txSearch": {
+    "message": "Išči v prepisu"
+  },
+  "txEmpty": {
+    "message": "Za ta video še ni podnapisov."
+  },
+  "txNoMatch": {
+    "message": "Ni zadetkov."
+  },
+  "menuShadow": {
+    "message": "Premor po vsaki vrstici"
+  },
+  "shadowPauseLabel": {
+    "message": "Premor po vsaki vrstici (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Učne tipke: A prejšnja vrstica, R ista vrstica znova, D naslednja vrstica"
+  },
+  "phraseHint": {
+    "message": "Za celo besedno zvezo pritisnite na prvo besedo in spustite na zadnji."
+  },
   "cardPauseLabel": {
     "message": "Ustavi video, dokler je odprta kartica besede"
   },

@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcription"
+  },
+  "txSearch": {
+    "message": "Rechercher dans la transcription"
+  },
+  "txEmpty": {
+    "message": "Aucun sous-titre pour cette vidéo pour l'instant."
+  },
+  "txNoMatch": {
+    "message": "Aucun résultat."
+  },
+  "menuShadow": {
+    "message": "Pause après chaque ligne"
+  },
+  "shadowPauseLabel": {
+    "message": "Pause après chaque ligne (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Touches d'étude : A ligne précédente, R même ligne à nouveau, D ligne suivante"
+  },
+  "phraseHint": {
+    "message": "Pour chercher une expression entière, appuyez sur son premier mot et relâchez sur le dernier."
+  },
   "cardPauseLabel": {
     "message": "Mettre la vidéo en pause pendant qu'une fiche de mot est ouverte"
   },

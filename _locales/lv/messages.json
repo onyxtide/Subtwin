@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkripts"
+  },
+  "txSearch": {
+    "message": "Meklēt transkriptā"
+  },
+  "txEmpty": {
+    "message": "Šim video vēl nav subtitru."
+  },
+  "txNoMatch": {
+    "message": "Nekas netika atrasts."
+  },
+  "menuShadow": {
+    "message": "Pauze pēc katras rindas"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauze pēc katras rindas (ēnošana)"
+  },
+  "studyKeysLabel": {
+    "message": "Mācību taustiņi: A iepriekšējā rinda, R tā pati vēlreiz, D nākamā rinda"
+  },
+  "phraseHint": {
+    "message": "Lai meklētu visu frāzi, nospiediet uz pirmā vārda un atlaidiet uz pēdējā."
+  },
   "cardPauseLabel": {
     "message": "Apturēt video, kamēr atvērta vārda kartīte"
   },

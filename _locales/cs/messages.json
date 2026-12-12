@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Přepis"
+  },
+  "txSearch": {
+    "message": "Hledat v přepisu"
+  },
+  "txEmpty": {
+    "message": "K tomuto videu zatím nejsou žádné titulky."
+  },
+  "txNoMatch": {
+    "message": "Nic neodpovídá."
+  },
+  "menuShadow": {
+    "message": "Pauza po každém řádku"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauza po každém řádku (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studijní klávesy: A předchozí řádek, R znovu tentýž, D další řádek"
+  },
+  "phraseHint": {
+    "message": "Celou frázi vyhledáte stiskem na prvním slově a puštěním na posledním."
+  },
   "cardPauseLabel": {
     "message": "Pozastavit video, dokud je otevřená karta slova"
   },

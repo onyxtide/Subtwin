@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcripció"
+  },
+  "txSearch": {
+    "message": "Cerca a la transcripció"
+  },
+  "txEmpty": {
+    "message": "Encara no hi ha subtítols per a aquest vídeo."
+  },
+  "txNoMatch": {
+    "message": "No hi ha coincidències."
+  },
+  "menuShadow": {
+    "message": "Pausa després de cada línia"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausa després de cada línia (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tecles d'estudi: A línia anterior, R la mateixa línia, D línia següent"
+  },
+  "phraseHint": {
+    "message": "Per consultar una expressió sencera, prem la primera paraula i deixa anar a l'última."
+  },
   "cardPauseLabel": {
     "message": "Posa en pausa el vídeo mentre hi ha una fitxa de paraula oberta"
   },

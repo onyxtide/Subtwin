@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcript"
+  },
+  "txSearch": {
+    "message": "Maghanap sa transcript"
+  },
+  "txEmpty": {
+    "message": "Wala pang subtitle para sa video na ito."
+  },
+  "txNoMatch": {
+    "message": "Walang tugma."
+  },
+  "menuShadow": {
+    "message": "I-pause pagkatapos ng bawat linya"
+  },
+  "shadowPauseLabel": {
+    "message": "I-pause pagkatapos ng bawat linya (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Mga study key: A nakaraang linya, R ulitin ang linya, D susunod na linya"
+  },
+  "phraseHint": {
+    "message": "Para hanapin ang buong parirala, pindutin ang unang salita at bitawan sa huli."
+  },
   "cardPauseLabel": {
     "message": "I-pause ang video habang bukas ang word card"
   },

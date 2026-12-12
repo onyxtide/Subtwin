@@ -241,6 +241,39 @@ button.ytds-toggle:focus-visible {
 .ytds-sum-body::-webkit-scrollbar-thumb:hover { background: var(--ytds-line-hi, #4a4180); }
 .ytds-sum-body::-webkit-scrollbar-track { background: transparent; }
 
+/* Transcript: same panel, taller, a search box and one row per line. */
+.ytds-sum.ytds-tx { bottom: 64px; max-height: none; width: min(360px, 42%); }
+.ytds-tx-search {
+  box-sizing: border-box; margin: 8px 12px 6px; width: calc(100% - 24px);
+  padding: 6px 10px; border-radius: 8px; font: inherit; font-size: 12.5px;
+  background: var(--ytds-surface, #1c1638); color: var(--ytds-txt, #f4f2fb);
+  border: 1px solid var(--ytds-scroll, #3a3266); outline: none;
+}
+.ytds-tx-search:focus { border-color: var(--ytds-accent, #f2766b); }
+.ytds-tx-list {
+  position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 2px 6px 10px;
+  scrollbar-width: thin; scrollbar-color: var(--ytds-scroll, #3a3266) transparent;
+}
+.ytds-tx-list::-webkit-scrollbar { width: 8px; }
+.ytds-tx-list::-webkit-scrollbar-thumb { background: var(--ytds-scroll, #3a3266); border-radius: 4px; }
+.ytds-tx-list::-webkit-scrollbar-track { background: transparent; }
+.ytds-tx-row {
+  display: flex; gap: 10px; padding: 5px 8px; border-radius: 8px; cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.ytds-tx-row:hover { background: var(--ytds-line, #2e2752); }
+.ytds-tx-row.ytds-tx-on {
+  background: color-mix(in srgb, var(--ytds-accent, #f2766b) 14%, transparent);
+  border-left-color: var(--ytds-accent, #f2766b);
+}
+.ytds-tx-at { flex: 0 0 auto; min-width: 34px; color: var(--ytds-muted, #b9b3d6); font-size: 11px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.ytds-tx-text { min-width: 0; }
+.ytds-tx-o { color: var(--ytds-txt, #f4f2fb); }
+.ytds-tx-tr { color: var(--ytds-muted, #b9b3d6); font-size: 12px; }
+.ytds-tx-tr:empty { display: none; }
+.ytds-tx-row[hidden], .ytds-tx-none[hidden] { display: none; }
+.ytds-tx-empty, .ytds-tx-none { color: var(--ytds-muted, #b9b3d6); padding: 10px 8px; margin: 0; }
+
 /* The one-sentence summary is the thing most readers came for, so it reads as
    a lead rather than as the first of many equal lines: slightly larger, and
    marked down the side so the eye finds it without a heading to announce it. */
@@ -436,6 +469,11 @@ button.ytds-toggle:focus-visible {
   border-radius: 3px;
 }
 #ytds-overlay .ytds-w:hover { background: rgba(255, 255, 255, 0.18); }
+/* Phrase lookup: the words between the press and the pointer while dragging. */
+#ytds-overlay .ytds-w.ytds-w-phrase {
+  background: color-mix(in srgb, var(--ytds-accent, #f2766b) 38%, transparent);
+  border-radius: 3px;
+}
 #ytds-overlay ruby { ruby-position: over; }
 #ytds-overlay rt {
   font-size: 0.5em;

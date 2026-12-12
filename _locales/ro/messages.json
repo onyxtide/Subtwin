@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcriere"
+  },
+  "txSearch": {
+    "message": "Caută în transcriere"
+  },
+  "txEmpty": {
+    "message": "Încă nu există subtitrări pentru acest videoclip."
+  },
+  "txNoMatch": {
+    "message": "Niciun rezultat."
+  },
+  "menuShadow": {
+    "message": "Pauză după fiecare replică"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauză după fiecare replică (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Taste de studiu: A replica anterioară, R aceeași replică din nou, D replica următoare"
+  },
+  "phraseHint": {
+    "message": "Pentru o expresie întreagă, apasă pe primul cuvânt și eliberează pe ultimul."
+  },
   "cardPauseLabel": {
     "message": "Pune videoclipul pe pauză cât timp un card de cuvânt e deschis"
   },

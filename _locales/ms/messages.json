@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkrip"
+  },
+  "txSearch": {
+    "message": "Cari dalam transkrip"
+  },
+  "txEmpty": {
+    "message": "Belum ada sari kata untuk video ini."
+  },
+  "txNoMatch": {
+    "message": "Tiada padanan."
+  },
+  "menuShadow": {
+    "message": "Jeda selepas setiap baris"
+  },
+  "shadowPauseLabel": {
+    "message": "Jeda selepas setiap baris (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Kekunci belajar: A baris sebelumnya, R baris sama lagi, D baris seterusnya"
+  },
+  "phraseHint": {
+    "message": "Untuk mencari seluruh frasa, tekan perkataan pertama dan lepaskan pada perkataan terakhir."
+  },
   "cardPauseLabel": {
     "message": "Jeda video semasa kad perkataan dibuka"
   },

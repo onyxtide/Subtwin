@@ -1141,6 +1141,30 @@
   "pinyinModeOff": {
     "message": "Desactivado"
   },
+  "menuTranscript": {
+    "message": "Transcripción"
+  },
+  "txSearch": {
+    "message": "Buscar en la transcripción"
+  },
+  "txEmpty": {
+    "message": "Todavía no hay subtítulos para este vídeo."
+  },
+  "txNoMatch": {
+    "message": "No hay coincidencias."
+  },
+  "menuShadow": {
+    "message": "Pausa tras cada línea"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausa tras cada línea (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Teclas de estudio: A línea anterior, R la misma línea otra vez, D línea siguiente"
+  },
+  "phraseHint": {
+    "message": "Para consultar una frase entera, pulsa en la primera palabra y suelta en la última."
+  },
   "cardPauseLabel": {
     "message": "Pausar el vídeo mientras haya una tarjeta de palabra abierta"
   },

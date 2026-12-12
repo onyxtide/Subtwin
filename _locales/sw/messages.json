@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Nakala"
+  },
+  "txSearch": {
+    "message": "Tafuta kwenye nakala"
+  },
+  "txEmpty": {
+    "message": "Bado hakuna manukuu ya video hii."
+  },
+  "txNoMatch": {
+    "message": "Hakuna kinacholingana."
+  },
+  "menuShadow": {
+    "message": "Sitisha baada ya kila mstari"
+  },
+  "shadowPauseLabel": {
+    "message": "Sitisha baada ya kila mstari (kurudia kwa sauti)"
+  },
+  "studyKeysLabel": {
+    "message": "Vitufe vya kujifunza: A mstari uliopita, R mstari huo tena, D mstari unaofuata"
+  },
+  "phraseHint": {
+    "message": "Kutafuta kirai kizima, bonyeza neno la kwanza na uachilie kwenye neno la mwisho."
+  },
   "cardPauseLabel": {
     "message": "Sitisha video wakati kadi ya neno iko wazi"
   },
