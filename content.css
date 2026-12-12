@@ -162,7 +162,7 @@ html.ytds-active .caption-window {
    .ytp-button, which clears the outline, so this needs its own rule and enough
    specificity to win. Same ring the menu rows and the summary panel use. */
 button.ytds-toggle:focus-visible {
-  outline: 2px solid #f2766b; outline-offset: -2px; border-radius: 6px;
+  outline: 2px solid var(--ytds-accent, #f2766b); outline-offset: -2px; border-radius: 6px;
 }
 .ytds-toggle-more:hover {
   background: rgba(255, 255, 255, .16);
@@ -175,42 +175,42 @@ button.ytds-toggle:focus-visible {
   position: absolute; z-index: 70;
   display: flex; flex-direction: column;
   min-width: 230px; max-width: 320px; padding: 6px 0; overflow-y: auto;
-  background: #241d47; border: 1px solid #3a3266; border-radius: 12px;
+  background: var(--ytds-surface-2, #241d47); border: 1px solid var(--ytds-scroll, #3a3266); border-radius: 12px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .55);
   pointer-events: auto;
 }
 .ytds-mi {
   display: flex; align-items: center; gap: 12px;
   margin: 0; min-height: 32px; padding: 5px 14px; border: 0;
-  background: transparent; color: #f4f2fb; text-align: left;
+  background: transparent; color: var(--ytds-txt, #f4f2fb); text-align: left;
   font: 400 13px/1.35 Roboto, Arial, sans-serif; cursor: pointer;
   /* Long locales wrap, never ellipsis: a menu label cut to "Select t…" is
      worse than a taller row (design spec: size for the longest language). */
   white-space: normal;
 }
-.ytds-mi:hover { background: #2e2752; }
+.ytds-mi:hover { background: var(--ytds-line, #2e2752); }
 .ytds-mi:focus-visible {
-  outline: 2px solid #f2766b; outline-offset: -2px; border-radius: 8px;
+  outline: 2px solid var(--ytds-accent, #f2766b); outline-offset: -2px; border-radius: 8px;
 }
 .ytds-mi-icon {
   flex: none; width: 20px; height: 20px; opacity: .9;
 }
 .ytds-mi-label { flex: 1 1 auto; min-width: 0; }
 .ytds-mi-state { flex: none; width: 18px; height: 18px; color: rgba(255, 255, 255, .45); }
-.ytds-mi[aria-pressed="true"] .ytds-mi-state { color: #f2766b; }
+.ytds-mi[aria-pressed="true"] .ytds-mi-state { color: var(--ytds-accent, #f2766b); }
 .ytds-mi-state .ytds-check { visibility: hidden; }
 .ytds-mi[aria-pressed="true"] .ytds-mi-state .ytds-check { visibility: visible; }
-.ytds-mi-go { color: #b9b3d6; }
-.ytds-msep { height: 1px; margin: 5px 0; background: #3a3266; }
+.ytds-mi-go { color: var(--ytds-muted, #b9b3d6); }
+.ytds-msep { height: 1px; margin: 5px 0; background: var(--ytds-scroll, #3a3266); }
 
 .ytds-sum {
   box-sizing: border-box;
   position: absolute; z-index: 69; top: 12px; right: 12px;
   width: min(380px, 44%); max-height: calc(100% - 24px);
   display: flex; flex-direction: column;
-  background: #241d47; border: 1px solid #3a3266; border-radius: 12px;
+  background: var(--ytds-surface-2, #241d47); border: 1px solid var(--ytds-scroll, #3a3266); border-radius: 12px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .55);
-  pointer-events: auto; color: #f4f2fb;
+  pointer-events: auto; color: var(--ytds-txt, #f4f2fb);
   font: 400 13px/1.6 Roboto, Arial, sans-serif;
   /* CJK has no spaces to break on, so a long clause is chopped wherever the
      box ends: "三分之一" split across two lines. Keep whole words together
@@ -219,34 +219,67 @@ button.ytds-toggle:focus-visible {
 }
 .ytds-sum-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 14px 8px; border-bottom: 1px solid #3a3266;
+  padding: 10px 14px 8px; border-bottom: 1px solid var(--ytds-scroll, #3a3266);
 }
 .ytds-sum-title { font-weight: 500; }
 .ytds-sum-close {
-  border: 0; background: transparent; color: #b9b3d6;
+  border: 0; background: transparent; color: var(--ytds-muted, #b9b3d6);
   font-size: 18px; line-height: 1; cursor: pointer;
   padding: 2px 6px; border-radius: 6px;
 }
-.ytds-sum-close:hover { background: #2e2752; color: #fff; }
+.ytds-sum-close:hover { background: var(--ytds-line, #2e2752); color: #fff; }
 .ytds-sum-close:focus-visible, .ytds-sum-btn:focus-visible,
-.ytds-sum-stamp:focus-visible { outline: 2px solid #f2766b; outline-offset: -2px; }
+.ytds-sum-stamp:focus-visible { outline: 2px solid var(--ytds-accent, #f2766b); outline-offset: -2px; }
 .ytds-sum-body { padding: 12px 14px 14px; overflow-y: auto; }
 /* The scrollbar is part of the panel: the platform default is a light slab
    on a dark card. */
-.ytds-sum-body { scrollbar-width: thin; scrollbar-color: #3a3266 transparent; }
+.ytds-sum-body { scrollbar-width: thin; scrollbar-color: var(--ytds-scroll, #3a3266) transparent; }
 .ytds-sum-body::-webkit-scrollbar { width: 8px; }
 .ytds-sum-body::-webkit-scrollbar-thumb {
-  background: #3a3266; border-radius: 4px;
+  background: var(--ytds-scroll, #3a3266); border-radius: 4px;
 }
-.ytds-sum-body::-webkit-scrollbar-thumb:hover { background: #4a4180; }
+.ytds-sum-body::-webkit-scrollbar-thumb:hover { background: var(--ytds-line-hi, #4a4180); }
 .ytds-sum-body::-webkit-scrollbar-track { background: transparent; }
+
+/* Transcript: same panel, taller, a search box and one row per line. */
+.ytds-sum.ytds-tx { bottom: 64px; max-height: none; width: min(360px, 42%); }
+.ytds-tx-search {
+  box-sizing: border-box; margin: 8px 12px 6px; width: calc(100% - 24px);
+  padding: 6px 10px; border-radius: 8px; font: inherit; font-size: 12.5px;
+  background: var(--ytds-surface, #1c1638); color: var(--ytds-txt, #f4f2fb);
+  border: 1px solid var(--ytds-scroll, #3a3266); outline: none;
+}
+.ytds-tx-search:focus { border-color: var(--ytds-accent, #f2766b); }
+.ytds-tx-list {
+  position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 2px 6px 10px;
+  scrollbar-width: thin; scrollbar-color: var(--ytds-scroll, #3a3266) transparent;
+}
+.ytds-tx-list::-webkit-scrollbar { width: 8px; }
+.ytds-tx-list::-webkit-scrollbar-thumb { background: var(--ytds-scroll, #3a3266); border-radius: 4px; }
+.ytds-tx-list::-webkit-scrollbar-track { background: transparent; }
+.ytds-tx-row {
+  display: flex; gap: 10px; padding: 5px 8px; border-radius: 8px; cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.ytds-tx-row:hover { background: var(--ytds-line, #2e2752); }
+.ytds-tx-row.ytds-tx-on {
+  background: color-mix(in srgb, var(--ytds-accent, #f2766b) 14%, transparent);
+  border-left-color: var(--ytds-accent, #f2766b);
+}
+.ytds-tx-at { flex: 0 0 auto; min-width: 34px; color: var(--ytds-muted, #b9b3d6); font-size: 11px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.ytds-tx-text { min-width: 0; }
+.ytds-tx-o { color: var(--ytds-txt, #f4f2fb); }
+.ytds-tx-tr { color: var(--ytds-muted, #b9b3d6); font-size: 12px; }
+.ytds-tx-tr:empty { display: none; }
+.ytds-tx-row[hidden], .ytds-tx-none[hidden] { display: none; }
+.ytds-tx-empty, .ytds-tx-none { color: var(--ytds-muted, #b9b3d6); padding: 10px 8px; margin: 0; }
 
 /* The one-sentence summary is the thing most readers came for, so it reads as
    a lead rather than as the first of many equal lines: slightly larger, and
    marked down the side so the eye finds it without a heading to announce it. */
 .ytds-sum-tldr {
-  margin: 0 0 4px; font-size: 14px; line-height: 1.55; color: #f4f2fb;
-  border-left: 2px solid #f2766b; padding: 1px 0 1px 10px;
+  margin: 0 0 4px; font-size: 14px; line-height: 1.55; color: var(--ytds-txt, #f4f2fb);
+  border-left: 2px solid var(--ytds-accent, #f2766b); padding: 1px 0 1px 10px;
 }
 /* Chapters: one grid per chapter, stamp in the first column, everything that
    belongs to it in the second, so a 1:02:33 stamp moves the text with it
@@ -254,38 +287,38 @@ button.ytds-toggle:focus-visible {
 .ytds-sum-sec {
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   column-gap: 10px; row-gap: 2px;
-  margin-top: 14px; padding-top: 12px; border-top: 1px solid #2e2752;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ytds-line, #2e2752);
 }
 .ytds-sum-chapters > .ytds-sum-sec:first-child { border-top: 0; }
 .ytds-sum-ch-title {
-  margin: 0; font: 500 14px/1.45 inherit; color: #f4f2fb; align-self: center;
+  margin: 0; font: 500 14px/1.45 inherit; color: var(--ytds-txt, #f4f2fb); align-self: center;
 }
 .ytds-sum-stamp {
-  border: 0; background: #2e2752; color: #f2766b;
+  border: 0; background: var(--ytds-line, #2e2752); color: var(--ytds-accent, #f2766b);
   font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   padding: 4px 8px; border-radius: 6px; cursor: pointer;
   align-self: center; font-variant-numeric: tabular-nums;
 }
-.ytds-sum-stamp:hover { background: #3a3266; color: #ff9a90; }
+.ytds-sum-stamp:hover { background: var(--ytds-scroll, #3a3266); color: var(--ytds-accent, #f2766b); filter: brightness(1.15); }
 /* Points live in the second column, under the title they belong to. */
 .ytds-sum-pt {
-  grid-column: 2; margin: 0; color: #b9b3d6;
+  grid-column: 2; margin: 0; color: var(--ytds-muted, #b9b3d6);
   padding-left: 12px; position: relative;
 }
 .ytds-sum-pt::before {
   content: ""; position: absolute; left: 1px; top: .72em;
-  width: 4px; height: 4px; border-radius: 50%; background: #4a4180;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--ytds-line-hi, #4a4180);
 }
 .ytds-sum-warn { margin: 10px 0 0; color: #ffd88a; }
-.ytds-sum-busy { margin: 0 0 8px; color: #b9b3d6; }
+.ytds-sum-busy { margin: 0 0 8px; color: var(--ytds-muted, #b9b3d6); }
 .ytds-sum-btn {
-  margin: 8px 8px 0 0; border: 1px solid #3a3266; background: #2e2752;
-  color: #f4f2fb; font: 400 13px/1 Roboto, Arial, sans-serif;
+  margin: 8px 8px 0 0; border: 1px solid var(--ytds-scroll, #3a3266); background: var(--ytds-line, #2e2752);
+  color: var(--ytds-txt, #f4f2fb); font: 400 13px/1 Roboto, Arial, sans-serif;
   padding: 7px 12px; border-radius: 8px; cursor: pointer;
 }
-.ytds-sum-btn:hover { background: #3a3266; }
-.ytds-sum-primary { background: #f2766b; border-color: #f2766b; color: #120e26; font-weight: 500; }
-.ytds-sum-primary:hover { background: #ff9a90; }
+.ytds-sum-btn:hover { background: var(--ytds-scroll, #3a3266); }
+.ytds-sum-primary { background: var(--ytds-accent, #f2766b); border-color: var(--ytds-accent, #f2766b); color: var(--ytds-bg, #120e26); font-weight: 500; }
+.ytds-sum-primary:hover { filter: brightness(1.12); }
 
 #ytds-overlay.ytds-select .ytds-line {
   pointer-events: auto;
@@ -337,8 +370,8 @@ button.ytds-toggle:focus-visible {
    it is what says "this one is ours, not YouTube's". */
 .ytds-toggle.ytds-menu-hint .ytds-toggle-more {
   display: inline-block;                /* a bare span cannot transform */
-  color: #f2766b;
-  text-shadow: 0 0 10px rgba(242, 118, 107, 0.95), 0 0 3px rgba(242, 118, 107, 0.8);
+  color: var(--ytds-accent, #f2766b);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--ytds-accent, #f2766b) 95%, transparent), 0 0 3px color-mix(in srgb, var(--ytds-accent, #f2766b) 80%, transparent);
   /* The grip's numbers exactly: 1.42x/3 was judged "not big enough" there,
      and 1.7x/4 was judged the same HERE (owner, 2026-09-01), so the arrow
      gets the full 1.8 peak the grip earned, plus the halo below. */
@@ -348,7 +381,7 @@ button.ytds-toggle:focus-visible {
    footage the ring is what the corner of the eye actually catches. */
 .ytds-toggle.ytds-menu-hint {
   border-radius: 6px;
-  box-shadow: 0 0 0 2px rgba(242, 118, 107, 0.55), 0 0 18px rgba(242, 118, 107, 0.75);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ytds-accent, #f2766b) 55%, transparent), 0 0 18px color-mix(in srgb, var(--ytds-accent, #f2766b) 75%, transparent);
 }
 @keyframes ytds-menu-nudge {
   0%, 100% { transform: scale(1); }
@@ -365,8 +398,8 @@ button.ytds-toggle:focus-visible {
   z-index: 62;
   max-width: 280px;
   padding: 9px 13px;
-  background: #241d47;
-  color: #f4f2fb;
+  background: var(--ytds-surface-2, #241d47);
+  color: var(--ytds-txt, #f4f2fb);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
@@ -382,7 +415,7 @@ button.ytds-toggle:focus-visible {
   width: 10px;
   height: 10px;
   transform: rotate(45deg);
-  background: #241d47;
+  background: var(--ytds-surface-2, #241d47);
   border-right: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -411,7 +444,7 @@ button.ytds-toggle:focus-visible {
    sit low. State is colour-coded for clarity: bright blue = ON, dim grey = OFF.
    One click turns the whole extension (and YouTube's CC) on/off. */
 .ytds-toggle { position: relative; color: rgba(255, 255, 255, 0.55); }
-.ytds-toggle.ytds-on { color: #f2766b; }
+.ytds-toggle.ytds-on { color: var(--ytds-accent, #f2766b); }
 .ytds-toggle svg {
   position: absolute;
   top: 50%;
@@ -436,6 +469,11 @@ button.ytds-toggle:focus-visible {
   border-radius: 3px;
 }
 #ytds-overlay .ytds-w:hover { background: rgba(255, 255, 255, 0.18); }
+/* Phrase lookup: the words between the press and the pointer while dragging. */
+#ytds-overlay .ytds-w.ytds-w-phrase {
+  background: color-mix(in srgb, var(--ytds-accent, #f2766b) 38%, transparent);
+  border-radius: 3px;
+}
 #ytds-overlay ruby { ruby-position: over; }
 #ytds-overlay rt {
   font-size: 0.5em;
@@ -452,7 +490,18 @@ button.ytds-toggle:focus-visible {
   direction: ltr;
   unicode-bidi: isolate;
 }
-.ytds-line:has(ruby) { line-height: 1.6; }
+/* Active recall: the reader's own language waits, blurred, until hovered. */
+#ytds-overlay .ytds-line.ytds-recall { transition: filter 0.15s ease; }
+#ytds-overlay .ytds-line.ytds-recall:not(:hover) { filter: blur(6px); }
+@media (prefers-reduced-motion: reduce) { #ytds-overlay .ytds-line.ytds-recall { transition: none; } }
+/* Tone colours (opt-in): 1 coral, 2 gold, 3 teal, 4 blue, neutral grey. */
+#ytds-overlay .ytds-t1 { color: #ff7b72; }
+#ytds-overlay .ytds-t2 { color: #ffc857; }
+#ytds-overlay .ytds-t3 { color: #4fd1c5; }
+#ytds-overlay .ytds-t4 { color: #7aa7ff; }
+#ytds-overlay .ytds-t5 { color: #b9b3d6; }
+/* The reading needs a little room under the box's top edge. */
+.ytds-line:has(ruby) { line-height: 1.6; padding-top: 5px; }
 
 /* ---- resize grips ------------------------------------------------------- */
 /* Left/right edges and the bottom-right corner of the subtitle box: drag to
@@ -514,8 +563,9 @@ button.ytds-toggle:focus-visible {
   overscroll-behavior: contain;
   padding: 12px 14px 11px;
   border-radius: 12px;
-  background: #1c1638;               /* Quiet studio: same ink as the settings */
-  border: 1px solid #3a3266;
+  /* Quiet studio: the settings' ink, a touch see-through over a blur */
+  background: color-mix(in srgb, var(--ytds-surface, #1c1638) 92%, transparent);
+  border: 1px solid var(--ytds-scroll, #3a3266);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
   color: #fff;
   text-align: left;
@@ -523,10 +573,28 @@ button.ytds-toggle:focus-visible {
   font-size: 13px;
   line-height: 1.35;
   white-space: normal;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ytds-scroll, #3a3266) transparent;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  animation: ytds-wc-in 120ms ease-out;
 }
+.ytds-wordcard::-webkit-scrollbar { width: 8px; }
+.ytds-wordcard::-webkit-scrollbar-track { background: transparent; }
+.ytds-wordcard::-webkit-scrollbar-thumb { background: var(--ytds-scroll, #3a3266); border-radius: 4px; }
+.ytds-wordcard::-webkit-scrollbar-thumb:hover { background: var(--ytds-line-hi, #4a4180); }
+/* A short rise as the card appears; `translate` leaves the centring
+   transform alone. */
+@keyframes ytds-wc-in { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ytds-wordcard { animation: none; } }
 .ytds-wc-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ytds-wc-hz { font-size: 30px; font-weight: 600; letter-spacing: .04em; }
 .ytds-wc-py { font-size: 16px; color: #ffd166; }
+.ytds-wc-hsk {
+  align-self: center; margin-left: auto; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--ytds-line-hi, #4a4180); color: var(--ytds-muted, #b9b3d6);
+  font: 600 11px/1.5 system-ui, sans-serif; letter-spacing: .03em; white-space: nowrap;
+}
 .ytds-wc-tr { font-size: 15px; margin-top: 3px; color: #5cc8c8; }
 .ytds-wc-dict:empty { display: none; }
 .ytds-wc-dict { margin-top: 5px; }
@@ -534,12 +602,12 @@ button.ytds-toggle:focus-visible {
 .ytds-wc-sense { margin-top: 2px; }
 .ytds-wc-spy { color: #ffd166; margin-right: 6px; white-space: nowrap; }
 .ytds-wc-mw { opacity: .6; font-size: 12px; }
-.ytds-wc-sep { height: 1px; background: #3a3266; margin: 6px 0 4px; }
+.ytds-wc-sep { height: 1px; background: var(--ytds-scroll, #3a3266); margin: 6px 0 4px; }
 .ytds-wc-char { margin-top: 4px; }
 .ytds-wc-cz { font-size: 19px; font-weight: 600; margin-right: 6px; }
 .ytds-wc-ctop .ytds-wc-spy { font-size: 13px; }
 .ytds-wc-parts { font-size: 12px; opacity: .85; padding-left: 2px; }
-.ytds-wc-pz { font-size: 15px; color: #f2766b; }
+.ytds-wc-pz { font-size: 15px; color: var(--ytds-accent, #f2766b); }
 .ytds-wc-ety { font-size: 12px; font-style: italic; opacity: .7; padding-left: 2px; }
 
 /* ---- floating player button (Netflix, Crunchyroll) ----------------------- */
@@ -580,7 +648,7 @@ button.ytds-toggle:focus-visible {
 /* ---- menu header: where the lines come from ------------------------------ */
 .ytds-msrc {
   padding: 4px 14px 7px; margin-bottom: 4px;
-  border-bottom: 1px solid #33363a;
+  border-bottom: 1px solid var(--ytds-scroll, #3a3266);
   color: rgba(241, 241, 241, .78);
   font: 400 12px/1.4 Roboto, Arial, sans-serif;
   white-space: normal;
@@ -607,7 +675,7 @@ button.ytds-toggle:focus-visible {
 .ytds-notice > span { flex: 1 1 260px; }
 .ytds-notice-btn {
   border: 0; border-radius: 8px; padding: 7px 12px;
-  background: #f2766b; color: #120e26; font: 600 13px/1.2 system-ui, sans-serif;
+  background: var(--ytds-accent, #f2766b); color: var(--ytds-bg, #120e26); font: 600 13px/1.2 system-ui, sans-serif;
   cursor: pointer;
 }
 .ytds-notice-btn:hover { filter: brightness(1.08); }
@@ -624,7 +692,7 @@ button.ytds-toggle:focus-visible {
 .ytds-wc-btn {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 9px 4px 7px;
-  border: 1px solid #3a3266;
+  border: 1px solid var(--ytds-scroll, #3a3266);
   border-radius: 999px;
   background: transparent;
   color: rgba(255, 255, 255, 0.86);
@@ -632,7 +700,7 @@ button.ytds-toggle:focus-visible {
   cursor: pointer;
 }
 .ytds-wc-btn svg { width: 15px; height: 15px; flex: none; }
-.ytds-wc-btn:hover { background: #241d47; border-color: #4a4180; color: #fff; }
+.ytds-wc-btn:hover { background: var(--ytds-surface-2, #241d47); border-color: var(--ytds-line-hi, #4a4180); color: #fff; }
 .ytds-wc-star[aria-pressed="true"] { border-color: #ffd166; color: #ffd166; background: rgba(255, 209, 102, 0.12); }
 .ytds-wc-star[aria-pressed="true"] svg { fill: #ffd166; }
 .ytds-wc-knownb[aria-pressed="true"] { border-color: #5cc8c8; color: #5cc8c8; background: rgba(92, 200, 200, 0.12); }

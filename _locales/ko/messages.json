@@ -771,7 +771,7 @@
     "message": "인터페이스 모양"
   },
   "uiSkinHint": {
-    "message": "이 확장 프로그램의 팝업과 설정 페이지에만 적용됩니다. 자막의 글꼴, 색상, 크기는 팝업의 “줄 스타일” 카드에서 설정합니다."
+    "message": "이 확장 프로그램의 팝업과 설정, 플레이어 안의 메뉴와 단어 카드에 적용됩니다. 자막 줄의 모양(글꼴, 색, 크기)은 팝업의 줄 스타일 카드에서 정합니다."
   },
   "skinDefault": {
     "message": "기본값"
@@ -1669,6 +1669,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "스크립트"
+  },
+  "txSearch": {
+    "message": "스크립트 검색"
+  },
+  "txEmpty": {
+    "message": "이 동영상에는 아직 자막이 없습니다."
+  },
+  "txNoMatch": {
+    "message": "일치하는 항목이 없습니다."
+  },
+  "menuShadow": {
+    "message": "한 줄마다 일시정지"
+  },
+  "shadowPauseLabel": {
+    "message": "한 줄마다 일시정지 (섀도잉)"
+  },
+  "studyKeysLabel": {
+    "message": "학습 키: A 이전 줄, R 같은 줄 다시, D 다음 줄"
+  },
+  "phraseHint": {
+    "message": "구 전체를 찾으려면 첫 단어를 누르고 마지막 단어에서 놓으세요."
+  },
+  "cardPauseLabel": {
+    "message": "단어 카드가 열려 있는 동안 동영상 일시정지"
+  },
+  "blurNativeLabel": {
+    "message": "내 언어 줄을 마우스를 올릴 때까지 흐리게"
+  },
+  "backupTitle": {
+    "message": "백업"
+  },
+  "backupExport": {
+    "message": "백업 저장"
+  },
+  "backupImport": {
+    "message": "파일에서 복원"
+  },
+  "backupHint": {
+    "message": "설정, 단어 목록, 저장한 단어 카드를 한 파일에. API 키는 포함되지 않습니다. 복원하면 파일의 단어가 내 단어에 추가됩니다."
+  },
+  "backupBad": {
+    "message": "이 파일은 Subtwin 백업이 아닙니다."
+  },
+  "backupDone": {
+    "message": "복원했습니다. 새 단어 $N$개를 추가했습니다.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "성조 색상 (중국어)"
+  },
+  "toneColorsPinyin": {
+    "message": "병음에"
+  },
+  "toneColorsBoth": {
+    "message": "병음과 한자"
+  },
+  "presetsLabel": {
+    "message": "빠른 스타일"
+  },
+  "presetCinema": {
+    "message": "시네마"
+  },
+  "presetContrast": {
+    "message": "고대비"
+  },
+  "presetWarm": {
+    "message": "따뜻한 학습"
+  },
+  "presetDefault": {
+    "message": "기본값"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

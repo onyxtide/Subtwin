@@ -582,7 +582,7 @@
     "message": "Sąsajos išvaizda"
   },
   "uiSkinHint": {
-    "message": "Veikia tik šio plėtinio iššokantįjį langelį ir nustatymus. Pačių subtitrų šriftas, spalva ir dydis nustatomi langelio kortelėje „Eilutės stilius“."
+    "message": "Nuspalvina plėtinio iššokantįjį langą ir nustatymus, taip pat jo meniu ir žodžių korteles grotuve. Subtitrų eilučių išvaizda (šriftas, spalva, dydis) nustatoma iššokančiojo lango kortelėje Eilutės stilius."
   },
   "skinDefault": {
     "message": "Numatytoji"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transkripcija"
+  },
+  "txSearch": {
+    "message": "Ieškoti transkripcijoje"
+  },
+  "txEmpty": {
+    "message": "Šiam vaizdo įrašui dar nėra subtitrų."
+  },
+  "txNoMatch": {
+    "message": "Nieko nerasta."
+  },
+  "menuShadow": {
+    "message": "Pauzė po kiekvienos eilutės"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauzė po kiekvienos eilutės (šešėliavimas)"
+  },
+  "studyKeysLabel": {
+    "message": "Mokymosi klavišai: A ankstesnė eilutė, R ta pati dar kartą, D kita eilutė"
+  },
+  "phraseHint": {
+    "message": "Norėdami ieškoti visos frazės, paspauskite pirmą žodį ir atleiskite ant paskutinio."
+  },
+  "cardPauseLabel": {
+    "message": "Pristabdyti vaizdo įrašą, kol atidaryta žodžio kortelė"
+  },
+  "blurNativeLabel": {
+    "message": "Sulieti mano kalbos eilutę, kol užvesiu žymeklį"
+  },
+  "backupTitle": {
+    "message": "Atsarginė kopija"
+  },
+  "backupExport": {
+    "message": "Išsaugoti kopiją"
+  },
+  "backupImport": {
+    "message": "Atkurti iš failo"
+  },
+  "backupHint": {
+    "message": "Nustatymai, žodžių sąrašai ir išsaugotos kortelės viename faile. API raktai neįtraukiami. Atkuriant failo žodžiai pridedami prie tavo."
+  },
+  "backupBad": {
+    "message": "Šis failas nėra Subtwin kopija."
+  },
+  "backupDone": {
+    "message": "Atkurta. Pridėta naujų žodžių: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Tonų spalvos (kinų)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinyine"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyinas ir rašmenys"
+  },
+  "presetsLabel": {
+    "message": "Greitos išvaizdos"
+  },
+  "presetCinema": {
+    "message": "Kinas"
+  },
+  "presetContrast": {
+    "message": "Didelis kontrastas"
+  },
+  "presetWarm": {
+    "message": "Šiltas mokymasis"
+  },
+  "presetDefault": {
+    "message": "Numatytasis"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

@@ -582,7 +582,7 @@
     "message": "Изглед интерфејса"
   },
   "uiSkinHint": {
-    "message": "Односи се само на прозорче и подешавања овог проширења. Фонт, боја и величина самих титлова подешавају се на картици „Стил реда“ у прозорчету."
+    "message": "Боји искачући прозор и подешавања проширења, као и његов мени и картице речи у плејеру. Изглед редова титлова (фонт, боја, величина) подешава се у картици Стил реда у искачућем прозору."
   },
   "skinDefault": {
     "message": "Подразумевано"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Транскрипт"
+  },
+  "txSearch": {
+    "message": "Претражи транскрипт"
+  },
+  "txEmpty": {
+    "message": "За овај видео још нема титлова."
+  },
+  "txNoMatch": {
+    "message": "Нема резултата."
+  },
+  "menuShadow": {
+    "message": "Пауза после сваког реда"
+  },
+  "shadowPauseLabel": {
+    "message": "Пауза после сваког реда (шедоуинг)"
+  },
+  "studyKeysLabel": {
+    "message": "Тастери за учење: A претходни ред, R исти ред поново, D следећи ред"
+  },
+  "phraseHint": {
+    "message": "За цео израз притисните прву реч и пустите на последњој."
+  },
+  "cardPauseLabel": {
+    "message": "Паузирај видео док је картица речи отворена"
+  },
+  "blurNativeLabel": {
+    "message": "Замагли ред на мом језику док не покажем на њега"
+  },
+  "backupTitle": {
+    "message": "Резервна копија"
+  },
+  "backupExport": {
+    "message": "Сачувај копију"
+  },
+  "backupImport": {
+    "message": "Врати из датотеке"
+  },
+  "backupHint": {
+    "message": "Подешавања, листе речи и сачуване картице у једној датотеци. API кључеви нису укључени. Враћање додаје речи из датотеке твојим."
+  },
+  "backupBad": {
+    "message": "Ова датотека није Subtwin копија."
+  },
+  "backupDone": {
+    "message": "Враћено. Додато нових речи: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Боје тонова (кинески)"
+  },
+  "toneColorsPinyin": {
+    "message": "На пинјину"
+  },
+  "toneColorsBoth": {
+    "message": "Пинјин и знакови"
+  },
+  "presetsLabel": {
+    "message": "Брзи изгледи"
+  },
+  "presetCinema": {
+    "message": "Биоскоп"
+  },
+  "presetContrast": {
+    "message": "Висок контраст"
+  },
+  "presetWarm": {
+    "message": "Топло учење"
+  },
+  "presetDefault": {
+    "message": "Подразумевано"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

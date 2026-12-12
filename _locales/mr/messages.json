@@ -582,7 +582,7 @@
     "message": "इंटरफेस स्वरूप"
   },
   "uiSkinHint": {
-    "message": "फक्त या एक्सटेंशनच्या स्वतःच्या पॉपअप आणि सेटिंग्ज पेजसाठी. व्हिडिओवरील सबटायटल्सचा फॉन्ट, रंग आणि आकार पॉपअपच्या “ओळीची शैली” कार्डमध्ये सेट केला जातो."
+    "message": "या एक्सटेंशनचा पॉपअप आणि सेटिंग्ज, तसेच प्लेयरमधील मेनू व शब्द कार्डे रंगवते. सबटायटल ओळींचे रूप (फॉन्ट, रंग, आकार) पॉपअपच्या लाइन स्टाइल कार्डमध्ये ठरवले जाते."
   },
   "skinDefault": {
     "message": "डीफॉल्ट"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "उतारा"
+  },
+  "txSearch": {
+    "message": "उताऱ्यात शोधा"
+  },
+  "txEmpty": {
+    "message": "या व्हिडिओसाठी अजून उपशीर्षके नाहीत."
+  },
+  "txNoMatch": {
+    "message": "काहीही जुळले नाही."
+  },
+  "menuShadow": {
+    "message": "प्रत्येक ओळीनंतर थांबा"
+  },
+  "shadowPauseLabel": {
+    "message": "प्रत्येक ओळीनंतर थांबा (शॅडोइंग)"
+  },
+  "studyKeysLabel": {
+    "message": "अभ्यास कळा: A मागील ओळ, R तीच ओळ पुन्हा, D पुढील ओळ"
+  },
+  "phraseHint": {
+    "message": "संपूर्ण वाक्प्रचार पाहण्यासाठी पहिल्या शब्दावर दाबा आणि शेवटच्या शब्दावर सोडा."
+  },
+  "cardPauseLabel": {
+    "message": "शब्द कार्ड उघडे असताना व्हिडिओ थांबवा"
+  },
+  "blurNativeLabel": {
+    "message": "माझ्या भाषेची ओळ पॉइंटर नेईपर्यंत धूसर ठेवा"
+  },
+  "backupTitle": {
+    "message": "बॅकअप"
+  },
+  "backupExport": {
+    "message": "बॅकअप जतन करा"
+  },
+  "backupImport": {
+    "message": "फाइलमधून पुनर्संचयित करा"
+  },
+  "backupHint": {
+    "message": "तुमच्या सेटिंग्ज, शब्दयाद्या आणि जतन केलेली शब्द कार्डे एका फाइलमध्ये. API की समाविष्ट नाहीत. पुनर्संचयित केल्यावर फाइलमधील शब्द तुमच्या शब्दांत जोडले जातात."
+  },
+  "backupBad": {
+    "message": "ही फाइल Subtwin बॅकअप नाही."
+  },
+  "backupDone": {
+    "message": "पुनर्संचयित केले. $N$ नवीन शब्द जोडले.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "स्वरांचे रंग (चिनी)"
+  },
+  "toneColorsPinyin": {
+    "message": "पिनयिनवर"
+  },
+  "toneColorsBoth": {
+    "message": "पिनयिन आणि अक्षरे"
+  },
+  "presetsLabel": {
+    "message": "झटपट रूप"
+  },
+  "presetCinema": {
+    "message": "सिनेमा"
+  },
+  "presetContrast": {
+    "message": "उच्च कॉन्ट्रास्ट"
+  },
+  "presetWarm": {
+    "message": "उबदार अभ्यास"
+  },
+  "presetDefault": {
+    "message": "डीफॉल्ट"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

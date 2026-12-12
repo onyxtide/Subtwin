@@ -181,6 +181,16 @@
       } else split.push(t);
     }
     toks = split;
+    // 你 | 好啊 from the segmenter, once 啊 is split off, is the greeting 你好
+    // before a tail particle (你好啊, 你好呀), as 你好吗 already is.
+    for (let i = 0; i + 1 < toks.length; i++) {
+      const a = toks[i], b = toks[i + 1];
+      if (a.end - a.start !== 1 || b.end - b.start !== 1 || a.end !== b.start) continue;
+      if (chars[a.start] !== "你" || chars[b.start] !== "好") continue;
+      const next = chars[b.end] || "";
+      if (next && HAN.test(next) && !ZH_HELLO_TAIL.has(next)) continue;
+      toks.splice(i, 2, { start: a.start, end: b.end });
+    }
     // 2. pinyin-pro's words that cross the browser's word boundaries
     const pw = ppWords(text) || [];
     const bad = [];                          // refused: read their neighbours alone
@@ -241,19 +251,39 @@
   const remote = new Map();                // "lang|word" -> reading ("" = none)
   const asked = new Set();
   let askTimer = 0;
-  const askQueue = new Map();               // lang -> Set(words)
-  function readingFor(word, lang) {
+  const askQueue = new Map();               // "lang\u0001line" -> Set(words)
+  // Where a word's reading depends on the sentence (Japanese 今日 kyō or
+  // konnichi, unvowelled Arabic كتب kataba or kutub, Hebrew, Cantonese), the
+  // AI model reads it in its line: the reading is kept per line, not once
+  // for the whole tab. Only with "AI word cards" on: the free endpoint reads
+  // a word on its own either way.
+  const CTX_LANGS = new Set(["ja", "yue", "ar", "fa", "ur", "he", "iw"]);
+  let ctxOn = false;
+  try {
+    chrome.storage.sync.get({ wordAi: false }, (got) => { void chrome.runtime.lastError; ctxOn = !!(got && got.wordAi); });
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area === "sync" && ch.wordAi) ctxOn = !!ch.wordAi.newValue;
+    });
+  } catch (_e) { /* not in an extension page */ }
+  function lineKey(line) {
+    let h = 0;
+    for (let i = 0; i < line.length; i++) h = (h * 31 + line.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36) + "." + line.length;
+  }
+  function readingFor(word, lang, line) {
     const T = globalThis.DS_TRANSLIT;
     if (!T || !T.needsReading(word)) return "";
     const off = T.romanize(word, lang);
     if (off) return off;
-    const k = baseLang(lang) + "|" + word;
+    const ctx = ctxOn && line && line.length <= 300 && CTX_LANGS.has(baseLang(lang)) ? String(line) : "";
+    const k = baseLang(lang) + "|" + (ctx ? lineKey(ctx) + "|" : "") + word;
     if (remote.has(k)) return remote.get(k);
     if (word.length > 40 || /[\r\n]/.test(word)) return "";
     if (!asked.has(k)) {
       asked.add(k);
-      if (!askQueue.has(lang)) askQueue.set(lang, new Set());
-      askQueue.get(lang).add(word);
+      const q = lang + "\u0001" + ctx;
+      if (!askQueue.has(q)) askQueue.set(q, new Set());
+      askQueue.get(q).add(word);
       clearTimeout(askTimer);
       askTimer = setTimeout(flushAsk, 60);
     }
@@ -266,21 +296,25 @@
   const ASK_TRIES = 3;
   const tries = new Map();                  // "lang|word" -> failed asks
   function flushAsk() {
-    for (const [lang, set] of askQueue) {
+    for (const [q, set] of askQueue) {
+      const cut = q.indexOf("\u0001");
+      const lang = q.slice(0, cut), ctx = q.slice(cut + 1);
+      const pre = baseLang(lang) + "|" + (ctx ? lineKey(ctx) + "|" : "");
       const all = Array.from(set);
-      askQueue.delete(lang);
+      askQueue.delete(q);
       for (let i = 0; i < all.length; i += 30) {
         const words = all.slice(i, i + 30);   // the worker takes 40 at most
         try {
-          chrome.runtime.sendMessage({ type: "romanize", words, lang }, (resp) => {
+          chrome.runtime.sendMessage({ type: "romanize", words, lang, context: ctx }, (resp) => {
             void chrome.runtime.lastError;
             const got = (resp && resp.ok && resp.readings) || {};
             let any = false;
             for (const w of words) {
-              const k = baseLang(lang) + "|" + w;
+              const k = pre + w;
               if (Object.prototype.hasOwnProperty.call(got, w)) {
                 const r = String(got[w] || "");
                 remote.set(k, r);
+                if (remote.size > 6000) remote.delete(remote.keys().next().value);
                 if (r) any = true;
               } else {
                 const n = (tries.get(k) || 0) + 1;
@@ -352,7 +386,7 @@
       span.className = "ytds-w" + (isKnown ? " ytds-known" : "") + (study.has(keyOf(w)) ? " ytds-study" : "");
       span.dataset.w = w;
       span.dataset.l = lang;
-      const reading = (mode === "all" || !isKnown) ? readingFor(w, lang) : "";
+      const reading = (mode === "all" || !isKnown) ? readingFor(w, lang, text) : "";
       if (reading) {
         span.dataset.py = reading;
         const ruby = document.createElement("ruby");
@@ -378,6 +412,31 @@
   // learnLang: the language being learned. A line in that language (other
   // than Chinese, which keeps its own path below) gets word spans and
   // readings for every script.
+  // Tone colours (opt-in, toneColors: off | pinyin | both): each syllable of
+  // the pinyin, and with "both" each character too, in its tone's colour
+  // (content.css .ytds-t1 to .ytds-t5), as Pleco and Hanping do.
+  let toneColors = "off";
+  try {
+    chrome.storage.sync.get({ toneColors: "off" }, (got) => { void chrome.runtime.lastError; toneColors = (got && got.toneColors) || "off"; });
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area === "sync" && ch.toneColors) toneColors = ch.toneColors.newValue || "off";
+    });
+  } catch (_e) { /* not in an extension page */ }
+  const TONE_MARKS = ["āēīōūǖĀĒĪŌŪǕ", "áéíóúǘÁÉÍÓÚǗ", "ǎěǐǒǔǚǍĚǏǑǓǙ", "àèìòùǜÀÈÌÒÙǛ"];
+  function toneOf(syl) {
+    const s = String(syl || "");
+    for (let t = 0; t < 4; t++) for (const ch of s) if (TONE_MARKS[t].indexOf(ch) >= 0) return t + 1;
+    const n = /([1-5])$/.exec(s);
+    return n ? +n[1] : 5;
+  }
+  function toneSpans(parent, parts, syls) {
+    parts.forEach((p, i) => {
+      const sp = document.createElement("span");
+      sp.className = "ytds-t" + toneOf(syls[i]);
+      sp.textContent = p;
+      parent.appendChild(sp);
+    });
+  }
   function render(el, text, mode, learnLang) {
     el.__dsRaw = text;
     if (!mode || mode === "off" || !text) { el.textContent = text; return false; }
@@ -415,13 +474,18 @@
       const ctxPy = tok.py.join(" ");
       const wordPy = tok.py.join("");
       if (ctxPy) span.dataset.py = ctxPy;
+      const chars = Array.from(w);
+      const tones = toneColors !== "off" && tok.py.length === chars.length;
       if ((mode === "all" || !isKnown) && wordPy) {
         const ruby = document.createElement("ruby");
-        ruby.appendChild(document.createTextNode(w));
+        if (tones && toneColors === "both") toneSpans(ruby, chars, tok.py);
+        else ruby.appendChild(document.createTextNode(w));
         const rt = document.createElement("rt");
-        rt.textContent = wordPy;
+        if (tones) toneSpans(rt, tok.py, tok.py); else rt.textContent = wordPy;
         ruby.appendChild(rt);
         span.appendChild(ruby);
+      } else if (tones && toneColors === "both") {
+        toneSpans(span, chars, tok.py);
       } else {
         span.textContent = w;
       }

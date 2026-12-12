@@ -903,22 +903,28 @@ function gtxDictionary(data) {
   }
   return out;
 }
-async function romanizeWords(words, lang) {
+// context: the subtitle line the words are in. The AI model reads them in
+// it (今日 is kyō in 今日は暑い, konnichi in 今日の日本), and the reading is
+// cached for that line only. The free endpoint reads words on their own.
+async function romanizeWords(words, lang, context) {
   const sl = LANG_CODE_RE.test(lang) ? lang : "auto";
+  const ctx = String(context || "").replace(/[\r\n]+/g, " ").trim().slice(0, 300);
+  const useAi = AI_WORDS_OK && await wordsUseAi();
+  const ctxKey = ctx && useAi ? "|" + ctxHash(ctx) : "";
   const readings = {};
   const todo = [];
   for (const w of words) {
     const word = String(w || "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
     if (!word) continue;
-    const k = "rm|" + sl + "|" + word;
+    const k = "rm|" + sl + ctxKey + "|" + word;
     if (wordCache.has(k)) { readings[word] = wordCache.get(k); continue; }
     todo.push(word);
   }
   if (!todo.length) return readings;
-  if (AI_WORDS_OK && await wordsUseAi()) {
-    const ai = await aiRomanize(todo, sl).catch(() => null);
+  if (useAi) {
+    const ai = await aiRomanize(todo, sl, ctxKey ? ctx : "").catch(() => null);
     if (ai) {
-      for (const w of todo) { const r = noDash(ai[w] || ""); wordCacheSet("rm|" + sl + "|" + w, r); readings[w] = r; }
+      for (const w of todo) { const r = noDash(ai[w] || ""); wordCacheSet("rm|" + sl + ctxKey + "|" + w, r); readings[w] = r; }
       return readings;
     }
   }
@@ -1185,6 +1191,9 @@ async function hskLevel(word) {
 async function buildWordCard(word, l, tl, py) {
   const base = String(l || "").split(/[-_]/)[0];
   const zh = /^(zh|yue)/.test(l) || (!base && CARD_HAN.test(word));
+  // CC-CEDICT reads in Mandarin: for Cantonese its senses and characters
+  // help, its pinyin and HSK level do not (the card's reading is Jyutping).
+  const mandarin = zh && base !== "yue";
   const card = { v: 1, w: word, l, tl, py: py || "", tr: "", senses: [], chars: [], scripts: [],
     ex: "", roots: "", rootsSrc: "", t: Date.now() };
   const [info, dict, roots] = await Promise.all([
@@ -1204,7 +1213,7 @@ async function buildWordCard(word, l, tl, py) {
     if (!zh) card.senses = (info.senses || []).slice(0, 3).map((s) => ({ k: s.pos, text: s.terms.join(", ") }));
   }
   if (dict) {
-    if (zh) card.senses = cardSenses(dict.entries || [], 3, 4);
+    if (zh) card.senses = cardSenses(dict.entries || [], 3, 4).map((sn) => mandarin ? sn : Object.assign(sn, { k: "" }));
   }
   // A word CC-CEDICT does not list (new slang, a name, a split the segmenter
   // made) still has the senses the word lookup found: the card used to come
@@ -1221,18 +1230,18 @@ async function buildWordCard(word, l, tl, py) {
         c: c.c,
         // Pinyin and CC-CEDICT glosses are Chinese readings: a kanji keeps
         // its meaning and parts, not a Mandarin sound.
-        py: zh && cs ? cs.k : "",
+        py: mandarin && cs ? cs.k : "",
         gloss: (cs ? cs.text : (c.info && c.info.def) || "").split("; ").slice(0, 3).join("; "),
         parts: (c.parts || []).map((p) => ({
           c: p.c, gloss: p.def || "",
           role: et && et.type === "pictophonetic" ? (p.c === et.semantic ? "m" : p.c === et.phonetic ? "s" : "") : "",
-          py: zh ? p.py || "" : ""
+          py: mandarin ? p.py || "" : ""
         })),
         hint: et && et.hint && et.type !== "pictophonetic" ? et.hint : ""
       });
     }
   }
-  if (zh) {
+  if (mandarin) {
     const lv = await hskLevel(word);
     if (lv) card.hsk = lv;
   }
@@ -1405,6 +1414,48 @@ function vocabEdit(ops, opts) {
   });
 }
 
+// Restore from a backup file (Settings > About): the backup's words join the
+// lists, never replace them. A word on both sides keeps the newer entry, a
+// word known on one side and starred on the other goes where it was put
+// last, and a saved card is only taken when there is none here.
+function vocabImport(data) {
+  return vocabLocked(async () => {
+    const got = await localGet({ knownWords: [], knownInfo: {}, studyInfo: {}, wordCards: {} });
+    const obj = (x) => (x && typeof x === "object" && !Array.isArray(x)) ? x : {};
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const info = Object.assign({}, obj(got.knownInfo)), study = Object.assign({}, obj(got.studyInfo));
+    const words = new Set(Array.isArray(got.knownWords) ? got.knownWords : []);
+    const cards = Object.assign({}, obj(got.wordCards));
+    const inWords = Array.isArray(data.knownWords) ? data.knownWords : [];
+    const inInfo = obj(data.knownInfo), inStudy = obj(data.studyInfo), inCards = obj(data.wordCards);
+    const tOf = (e) => (e && +e.t) || 0;
+    let added = 0;
+    const take = (w, entry, list) => {
+      w = String(w || "").slice(0, 80);
+      if (!w) return;
+      const e = obj(entry);
+      const mine = list === "study" ? study : info, other = list === "study" ? info : study;
+      if (has(other, w) || (list === "study" && words.has(w))) {
+        if (tOf(other[w]) >= tOf(e)) return;               // put on the other list later
+        delete other[w];
+        if (list === "study") words.delete(w);
+      }
+      if (has(mine, w) && tOf(mine[w]) >= tOf(e) && (list === "study" || words.has(w))) return;
+      if (!has(mine, w) && !(list === "known" && words.has(w))) added++;
+      mine[w] = Object.assign({}, e, { t: tOf(e) || Date.now() });
+      if (list === "known") words.add(w);
+    };
+    for (const w of inWords) take(w, inInfo[w] || {}, "known");
+    for (const w of Object.keys(inStudy)) take(w, inStudy[w], "study");
+    let cardsAdded = 0;
+    for (const k of Object.keys(inCards)) {
+      if (!has(cards, k) && inCards[k] && typeof inCards[k] === "object") { cards[k] = inCards[k]; cardsAdded++; }
+    }
+    await localSet({ knownWords: Array.from(words), knownInfo: info, studyInfo: study, wordCards: cards });
+    return { added, cardsAdded, words: words.size, study: Object.keys(study).length };
+  });
+}
+
 // Optional AI for words: when the reader turns "Use my AI model for words" on
 // and the translation provider is a chat model, readings and word cards come
 // from that model instead of the free endpoint. Any failure falls back to the
@@ -1424,14 +1475,23 @@ function romanSystemFor(sl) {
     "Hepburn romaji for Japanese, Revised Romanization for Korean, standard scholarly " +
     "transliteration with vowels for Arabic, Hebrew, Persian and the rest).";
 }
-async function aiRomanize(words, sl) {
+function ctxHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36) + "." + s.length;
+}
+async function aiRomanize(words, sl, context) {
   const target = await resolveByo({});
   if (target.provider.kind !== "llm") return null;
+  const how = context
+    ? "- Every word comes from this sentence: " + JSON.stringify(context) + "\n" +
+      "- Read each word as it is pronounced IN that sentence (the right reading for its meaning there). Only the reading, no meaning.\n"
+    : "- Read each word as it is pronounced in context-free speech. Only the reading, no meaning.\n";
   const messages = [
     { role: "system", content: romanSystemFor(sl) + "\n" +
       "Rules:\n" +
       "- Output exactly " + words.length + " line(s), one per input line, as N|reading\n" +
-      "- Read each word as it is pronounced in context-free speech. Only the reading, no meaning.\n" +
+      how +
       NO_DASH_RULE },
     { role: "user", content: packNumbered(words) }
   ];
@@ -3641,7 +3701,7 @@ async function uiTableFor() {
 // the reader's account. Only the extension's own pages (popup, settings) ask
 // for them; a tab, even one of our content scripts, never does.
 const PAGE_ONLY = new Set(["guessTargetLang", "byoTest", "byoModels", "ttsTest",
-  "ttsModels", "ttsVoices", "catalogTag"]);
+  "ttsModels", "ttsVoices", "catalogTag", "vocabImport"]);
 // The extension's own pages are sender.url chrome-extension://<id>/...; the
 // settings page opens in a tab, so sender.tab alone does not tell a content
 // script (a web page's URL) from it.
@@ -3755,7 +3815,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "romanize") {
     // Readings for subtitle words the page cannot read on its own (kanji,
     // unvowelled Arabic and Hebrew, Thai, Khmer…). Free endpoint, cached.
-    romanizeWords(Array.isArray(msg.words) ? msg.words.slice(0, 40) : [], String(msg.lang || ""))
+    romanizeWords(Array.isArray(msg.words) ? msg.words.slice(0, 40) : [], String(msg.lang || ""),
+      typeof msg.context === "string" ? msg.context : "")
       .then((readings) => sendResponse({ ok: true, readings }))
       .catch(() => sendResponse({ ok: false, readings: {} }));
     return true;
@@ -3784,12 +3845,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch(() => sendResponse({ ok: false }));
     return true;
   }
+  if (msg && msg.type === "vocabImport") {
+    vocabImport(msg.data && typeof msg.data === "object" ? msg.data : {})
+      .then((r) => sendResponse(Object.assign({ ok: true }, r)))
+      .catch((e) => sendResponse({ ok: false, error: String(e && e.message || e) }));
+    return true;
+  }
   if (msg && msg.type === "dictLookup") {
     // The word card's dictionary: bundled data only, no network.
     const D = self.YTDS_ZHDICT;
     if (!D) { sendResponse({ ok: false }); return; }
-    D.lookup(msg.word)
-      .then((r) => sendResponse(Object.assign({ ok: true }, r)))
+    // ...plus the word's HSK 3.0 level for the card's badge (bundled too).
+    Promise.all([D.lookup(msg.word), hskLevel(String(msg.word || ""))])
+      .then(([r, hsk]) => sendResponse(Object.assign({ ok: true }, r, hsk ? { hsk } : {})))
       .catch(() => sendResponse({ ok: false }));
     return true;                                            // async reply
   }

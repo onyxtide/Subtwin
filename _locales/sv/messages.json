@@ -582,7 +582,7 @@
     "message": "Gränssnittsutseende"
   },
   "uiSkinHint": {
-    "message": "Gäller bara tilläggets egen popup och inställningar. Själva undertexternas typsnitt, färg och storlek ändras i kortet ”Radstil” i popupen."
+    "message": "Färgar tilläggets popup och inställningar samt dess meny och ordkort i spelaren. Hur undertextraderna ser ut (typsnitt, färg, storlek) ställs in i popupens kort Radstil."
   },
   "skinDefault": {
     "message": "Standard"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transkription"
+  },
+  "txSearch": {
+    "message": "Sök i transkriptionen"
+  },
+  "txEmpty": {
+    "message": "Det finns inga undertexter för den här videon än."
+  },
+  "txNoMatch": {
+    "message": "Inga träffar."
+  },
+  "menuShadow": {
+    "message": "Paus efter varje replik"
+  },
+  "shadowPauseLabel": {
+    "message": "Paus efter varje replik (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studietangenter: A föregående replik, R samma replik igen, D nästa replik"
+  },
+  "phraseHint": {
+    "message": "Slå upp ett helt uttryck genom att trycka på första ordet och släppa på det sista."
+  },
+  "cardPauseLabel": {
+    "message": "Pausa videon medan ett ordkort är öppet"
+  },
+  "blurNativeLabel": {
+    "message": "Gör raden på mitt språk suddig tills jag pekar på den"
+  },
+  "backupTitle": {
+    "message": "Säkerhetskopia"
+  },
+  "backupExport": {
+    "message": "Spara kopia"
+  },
+  "backupImport": {
+    "message": "Återställ från fil"
+  },
+  "backupHint": {
+    "message": "Inställningar, ordlistor och sparade ordkort i en fil. API-nycklar ingår inte. Återställning lägger till filens ord till dina."
+  },
+  "backupBad": {
+    "message": "Den här filen är inte en Subtwin-kopia."
+  },
+  "backupDone": {
+    "message": "Återställt. $N$ nya ord tillagda.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Tonfärger (kinesiska)"
+  },
+  "toneColorsPinyin": {
+    "message": "På pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin och tecken"
+  },
+  "presetsLabel": {
+    "message": "Snabba utseenden"
+  },
+  "presetCinema": {
+    "message": "Bio"
+  },
+  "presetContrast": {
+    "message": "Hög kontrast"
+  },
+  "presetWarm": {
+    "message": "Varm studie"
+  },
+  "presetDefault": {
+    "message": "Standard"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

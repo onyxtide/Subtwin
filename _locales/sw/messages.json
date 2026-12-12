@@ -582,7 +582,7 @@
     "message": "Mwonekano wa kiolesura"
   },
   "uiSkinHint": {
-    "message": "Ni kwa ibukizi na ukurasa wa mipangilio wa kiendelezi hiki pekee. Fonti, rangi na ukubwa wa manukuu yenyewe hurekebishwa kwenye kadi ya “Mtindo wa mstari” kwenye ibukizi."
+    "message": "Hupaka rangi dirisha ibukizi na mipangilio ya kiendelezi, pamoja na menyu na kadi zake za maneno ndani ya kicheza video. Mwonekano wa mistari ya manukuu (fonti, rangi, ukubwa) huwekwa kwenye kadi ya Mtindo wa mstari katika dirisha ibukizi."
   },
   "skinDefault": {
     "message": "Chaguo-msingi"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Nakala"
+  },
+  "txSearch": {
+    "message": "Tafuta kwenye nakala"
+  },
+  "txEmpty": {
+    "message": "Bado hakuna manukuu ya video hii."
+  },
+  "txNoMatch": {
+    "message": "Hakuna kinacholingana."
+  },
+  "menuShadow": {
+    "message": "Sitisha baada ya kila mstari"
+  },
+  "shadowPauseLabel": {
+    "message": "Sitisha baada ya kila mstari (kurudia kwa sauti)"
+  },
+  "studyKeysLabel": {
+    "message": "Vitufe vya kujifunza: A mstari uliopita, R mstari huo tena, D mstari unaofuata"
+  },
+  "phraseHint": {
+    "message": "Kutafuta kirai kizima, bonyeza neno la kwanza na uachilie kwenye neno la mwisho."
+  },
+  "cardPauseLabel": {
+    "message": "Sitisha video wakati kadi ya neno iko wazi"
+  },
+  "blurNativeLabel": {
+    "message": "Fifisha mstari wa lugha yangu hadi nielekeze juu yake"
+  },
+  "backupTitle": {
+    "message": "Nakala rudufu"
+  },
+  "backupExport": {
+    "message": "Hifadhi nakala"
+  },
+  "backupImport": {
+    "message": "Rejesha kutoka faili"
+  },
+  "backupHint": {
+    "message": "Mipangilio yako, orodha za maneno na kadi za maneno zilizohifadhiwa katika faili moja. Funguo za API hazijumuishwi. Kurejesha huongeza maneno ya faili kwenye yako."
+  },
+  "backupBad": {
+    "message": "Faili hili si nakala ya Subtwin."
+  },
+  "backupDone": {
+    "message": "Imerejeshwa. Maneno mapya $N$ yameongezwa.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Rangi za toni (Kichina)"
+  },
+  "toneColorsPinyin": {
+    "message": "Kwenye pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin na herufi"
+  },
+  "presetsLabel": {
+    "message": "Mionekano ya haraka"
+  },
+  "presetCinema": {
+    "message": "Sinema"
+  },
+  "presetContrast": {
+    "message": "Utofautishaji wa juu"
+  },
+  "presetWarm": {
+    "message": "Masomo ya joto"
+  },
+  "presetDefault": {
+    "message": "Chaguo-msingi"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

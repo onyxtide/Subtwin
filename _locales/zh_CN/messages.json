@@ -582,7 +582,7 @@
     "message": "界面外观"
   },
   "uiSkinHint": {
-    "message": "只影响这个扩展自己的弹窗和设置页。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。"
+    "message": "作用于本扩展的弹窗和设置页，以及播放器里的菜单和词卡。视频上那两行字幕的字体、颜色、字号，在弹窗的「行样式」里调。"
   },
   "skinDefault": {
     "message": "默认"
@@ -1184,6 +1184,83 @@
   },
   "pinyinModeOff": {
     "message": "关闭"
+  },
+  "menuTranscript": {
+    "message": "字幕全文"
+  },
+  "txSearch": {
+    "message": "搜索字幕"
+  },
+  "txEmpty": {
+    "message": "这个视频还没有可列出的字幕。"
+  },
+  "txNoMatch": {
+    "message": "没有匹配的内容。"
+  },
+  "menuShadow": {
+    "message": "每句后暂停"
+  },
+  "shadowPauseLabel": {
+    "message": "每句后暂停（跟读）"
+  },
+  "studyKeysLabel": {
+    "message": "学习按键：A 上一句，R 重听本句，D 下一句"
+  },
+  "phraseHint": {
+    "message": "要查整个短语：在第一个词上按下，在最后一个词上松开。"
+  },
+  "cardPauseLabel": {
+    "message": "打开词卡时暂停视频"
+  },
+  "blurNativeLabel": {
+    "message": "我的语言那一行先模糊，指向它才显示"
+  },
+  "backupTitle": {
+    "message": "备份"
+  },
+  "backupExport": {
+    "message": "保存备份"
+  },
+  "backupImport": {
+    "message": "从文件恢复"
+  },
+  "backupHint": {
+    "message": "设置、词表和已保存的词卡放在一个文件里，不含 API 密钥。恢复时文件里的词会加进你现有的词表。"
+  },
+  "backupBad": {
+    "message": "这个文件不是 Subtwin 备份。"
+  },
+  "backupDone": {
+    "message": "已恢复，新增 $N$ 个词。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "声调颜色（中文）"
+  },
+  "toneColorsPinyin": {
+    "message": "拼音上色"
+  },
+  "toneColorsBoth": {
+    "message": "拼音和汉字"
+  },
+  "presetsLabel": {
+    "message": "快速样式"
+  },
+  "presetCinema": {
+    "message": "影院"
+  },
+  "presetContrast": {
+    "message": "高对比度"
+  },
+  "presetWarm": {
+    "message": "暖色学习"
+  },
+  "presetDefault": {
+    "message": "默认"
   },
   "pinyinKnownHint": {
     "message": "把鼠标停在你在学的语言的词上，就能看到它的读音和在你语言里的意思（中文是拼音，日语是罗马音，阿拉伯语、希伯来语、俄语、印地语等是拉丁字母）。认识这个词就点词卡上的「认识」，读音就不再显示；再点一次取消。"

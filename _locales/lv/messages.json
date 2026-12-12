@@ -582,7 +582,7 @@
     "message": "Saskarnes izskats"
   },
   "uiSkinHint": {
-    "message": "Maina tikai šī paplašinājuma lodziņu un iestatījumus. Pašu subtitru fonts, krāsa un izmērs tiek iestatīti lodziņa kartītē „Rindas stils“."
+    "message": "Iekrāso paplašinājuma uznirstošo logu un iestatījumus, kā arī tā izvēlni un vārdu kartītes atskaņotājā. Subtitru rindu izskatu (fonts, krāsa, izmērs) iestata uznirstošā loga kartītē Rindas stils."
   },
   "skinDefault": {
     "message": "Noklusējums"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transkripts"
+  },
+  "txSearch": {
+    "message": "Meklēt transkriptā"
+  },
+  "txEmpty": {
+    "message": "Šim video vēl nav subtitru."
+  },
+  "txNoMatch": {
+    "message": "Nekas netika atrasts."
+  },
+  "menuShadow": {
+    "message": "Pauze pēc katras rindas"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauze pēc katras rindas (ēnošana)"
+  },
+  "studyKeysLabel": {
+    "message": "Mācību taustiņi: A iepriekšējā rinda, R tā pati vēlreiz, D nākamā rinda"
+  },
+  "phraseHint": {
+    "message": "Lai meklētu visu frāzi, nospiediet uz pirmā vārda un atlaidiet uz pēdējā."
+  },
+  "cardPauseLabel": {
+    "message": "Apturēt video, kamēr atvērta vārda kartīte"
+  },
+  "blurNativeLabel": {
+    "message": "Izpludināt manas valodas rindu, līdz norādu uz to"
+  },
+  "backupTitle": {
+    "message": "Dublējums"
+  },
+  "backupExport": {
+    "message": "Saglabāt dublējumu"
+  },
+  "backupImport": {
+    "message": "Atjaunot no faila"
+  },
+  "backupHint": {
+    "message": "Iestatījumi, vārdu saraksti un saglabātās kartītes vienā failā. API atslēgas nav iekļautas. Atjaunojot faila vārdi tiek pievienoti tavējiem."
+  },
+  "backupBad": {
+    "message": "Šis fails nav Subtwin dublējums."
+  },
+  "backupDone": {
+    "message": "Atjaunots. Pievienoti jauni vārdi: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Toņu krāsas (ķīniešu)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pinjiņā"
+  },
+  "toneColorsBoth": {
+    "message": "Pinjiņš un rakstzīmes"
+  },
+  "presetsLabel": {
+    "message": "Ātrie izskati"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Augsts kontrasts"
+  },
+  "presetWarm": {
+    "message": "Silta mācīšanās"
+  },
+  "presetDefault": {
+    "message": "Noklusējums"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

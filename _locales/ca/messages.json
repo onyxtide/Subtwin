@@ -582,7 +582,7 @@
     "message": "Aparença de la interfície"
   },
   "uiSkinHint": {
-    "message": "Només per al popup i la configuració de l'extensió. El tipus de lletra, color i mida dels subtítols es trien a la targeta “Estil de línia” del popup."
+    "message": "Pinta la finestra emergent i la configuració de l'extensió, i el seu menú i les fitxes de paraula al reproductor. L'aspecte de les línies de subtítols (tipus de lletra, color, mida) es tria a la targeta Estil de línia de la finestra emergent."
   },
   "skinDefault": {
     "message": "Per defecte"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transcripció"
+  },
+  "txSearch": {
+    "message": "Cerca a la transcripció"
+  },
+  "txEmpty": {
+    "message": "Encara no hi ha subtítols per a aquest vídeo."
+  },
+  "txNoMatch": {
+    "message": "No hi ha coincidències."
+  },
+  "menuShadow": {
+    "message": "Pausa després de cada línia"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausa després de cada línia (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tecles d'estudi: A línia anterior, R la mateixa línia, D línia següent"
+  },
+  "phraseHint": {
+    "message": "Per consultar una expressió sencera, prem la primera paraula i deixa anar a l'última."
+  },
+  "cardPauseLabel": {
+    "message": "Posa en pausa el vídeo mentre hi ha una fitxa de paraula oberta"
+  },
+  "blurNativeLabel": {
+    "message": "Difumina la línia del meu idioma fins que hi passi el punter"
+  },
+  "backupTitle": {
+    "message": "Còpia de seguretat"
+  },
+  "backupExport": {
+    "message": "Desa la còpia"
+  },
+  "backupImport": {
+    "message": "Restaura des d'un fitxer"
+  },
+  "backupHint": {
+    "message": "La configuració, les llistes de paraules i les fitxes desades en un sol fitxer. No inclou les claus d'API. En restaurar, les paraules del fitxer s'afegeixen a les teves."
+  },
+  "backupBad": {
+    "message": "Aquest fitxer no és una còpia de Subtwin."
+  },
+  "backupDone": {
+    "message": "Restaurat. S'han afegit $N$ paraules noves.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Colors dels tons (xinès)"
+  },
+  "toneColorsPinyin": {
+    "message": "Al pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin i caràcters"
+  },
+  "presetsLabel": {
+    "message": "Estils ràpids"
+  },
+  "presetCinema": {
+    "message": "Cinema"
+  },
+  "presetContrast": {
+    "message": "Alt contrast"
+  },
+  "presetWarm": {
+    "message": "Estudi càlid"
+  },
+  "presetDefault": {
+    "message": "Per defecte"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"
