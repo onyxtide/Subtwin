@@ -22,6 +22,7 @@
   --screen-lo: #0b0818;        /* 屏幕的底 */
   --screen-hi: #2a2350;        /* 顶上那点光 */
   --accent-dim: rgba(242, 118, 107, 0.16);
+  --on-accent: #ffffff;         /* a thumb or mark drawn on top of --accent */
   --radius: 14px;
   font-size: 15px;
   /* Native widgets (checkbox, select popup, scrollbar) render dark instead of
@@ -355,7 +356,7 @@ a { text-underline-offset: 3px; }
 }
 .oskin:hover { background: var(--surface-2); }
 .oskin input { margin: 0; flex: none; }
-.oskin.on { border-color: var(--accent); background: rgba(242, 118, 107, 0.10); }
+.oskin.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .oskin-sw { display: flex; flex: none; border-radius: 4px; overflow: hidden;
   border: 1px solid var(--line); }
 .oskin-sw i { display: block; width: 12px; height: 18px; }
@@ -646,7 +647,7 @@ input[hidden] { display: none; }
   flex: none;
   /* Border one step brighter than --line: on the card the unchecked box was
      near-invisible (audit P2), and a control you cannot find is not a control. */
-  background: var(--surface-2); border: 1px solid #4a4180; border-radius: 4px;
+  background: var(--surface-2); border: 1px solid var(--line-hi); border-radius: 4px;
   display: inline-grid; place-items: center;
 }
 .ochk:hover input:not(:checked) { border-color: var(--muted); }
@@ -682,7 +683,7 @@ input[hidden] { display: none; }
 .okeyheld { display: flex; align-items: center; gap: 12px; padding: 9px 12px;
   background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; }
 .okeyheld[hidden] { display: none; }
-.okeyheld-t { flex: 1; font-size: 12.5px; color: var(--ink); }
+.okeyheld-t { flex: 1; font-size: 12.5px; color: var(--txt); }
 .olink.danger { color: #ff8a8a; }
 /* The provider's own words, under ours. Muted on purpose: our sentence is the
    instruction, this is the evidence behind it. Same colour as .ohint, which is
@@ -927,7 +928,7 @@ input[type="text"], input[type="url"], input[type="password"], select,
 }
 .ochk:hover input:not(:checked) { border-color: transparent; background: var(--line-hi); }
 .ochk input:checked { background: var(--accent); }
-.ochk input:checked::before { transform: translateX(14px); background: #fff; }
+.ochk input:checked::before { transform: translateX(14px); background: var(--on-accent); }
 .ochk input:checked::after { content: none; }
 
 /* 1.5 readability: a bundled UI face (Inter, OFL) and nothing below 12px for text people read. */

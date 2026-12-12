@@ -55,6 +55,18 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 | 🗂️ **Word lists that keep every change** | Marking words quickly, or in the player and the Thesaurus at the same time, no longer loses one of them. |
 | 🔊 **Volume and voices** | The video volume always comes back after a line is read aloud, browser voices no longer go silent after a pause, Hebrew and Norwegian voices list properly, and reasoning models' hidden thinking never shows up in subtitles. |
 
+**🪛 Second pass: the smaller items**
+
+| | |
+|---|---|
+| 🌐 **All 86 languages fully set up** | The 36 languages added in 1.1 (Georgian, Armenian, Amharic, Khmer, Burmese, Tibetan, Kazakh, Cantonese and the rest) now have their own font checks, font previews, voice samples and Tatoeba codes, plus more Google and Azure voices (Gujarati, Kannada, Malayalam, Punjabi, Cantonese, Georgian, Khmer, Lao and others). |
+| 🔡 **Imported fonts** | A font you import never shows its internal name in the player, and a font that failed to load is not asked for again on every line. |
+| 🎨 **Skins and settings** | Switches stay readable on every skin, warnings in the Thesaurus export look like warnings, and the settings tabs work with the keyboard and screen readers. |
+| ▶️ **YouTube** | Embedded players, Shorts titles, captions after switching videos and downloads started just before a video change all follow the video you are actually on. |
+| 🗣️ **Spoken Captions** | A word said on hover waits for the spoken line to finish, a slow word reply never plays over the next one, the volume hold follows the playback speed, and Qwen's global platform (or Azure China) is asked for by its own address. |
+| 🃏 **Word cards** | Chinese works under any language code, words missing from CC-CEDICT keep their meanings, long cards translate in parts instead of staying English, and Chinese double dashes become one comma. |
+| 🔌 **Own-key services** | A request that timed out is not sent (and billed) a second time, DeepL handles sentences of more than 50 lines, and local servers at `http://[::1]` count as local. |
+
 </details>
 
 <details>
