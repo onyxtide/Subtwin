@@ -582,7 +582,7 @@
     "message": "Tampilan antarmuka"
   },
   "uiSkinHint": {
-    "message": "Hanya memengaruhi popup dan halaman setelan milik ekstensi ini. Font, warna, dan ukuran subtitle itu sendiri diatur dalam kartu “Gaya baris” di popup."
+    "message": "Mewarnai popup dan pengaturan ekstensi, serta menu dan kartu katanya di pemutar. Tampilan baris subtitel (font, warna, ukuran) diatur di kartu Gaya baris pada popup."
   },
   "skinDefault": {
     "message": "Default"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transkrip"
+  },
+  "txSearch": {
+    "message": "Cari di transkrip"
+  },
+  "txEmpty": {
+    "message": "Belum ada subtitle untuk video ini."
+  },
+  "txNoMatch": {
+    "message": "Tidak ada yang cocok."
+  },
+  "menuShadow": {
+    "message": "Jeda setelah tiap baris"
+  },
+  "shadowPauseLabel": {
+    "message": "Jeda setelah tiap baris (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tombol belajar: A baris sebelumnya, R ulangi baris, D baris berikutnya"
+  },
+  "phraseHint": {
+    "message": "Untuk mencari satu frasa utuh, tekan kata pertamanya lalu lepaskan di kata terakhir."
+  },
+  "cardPauseLabel": {
+    "message": "Jeda video saat kartu kata terbuka"
+  },
+  "blurNativeLabel": {
+    "message": "Buramkan baris bahasaku sampai kutunjuk"
+  },
+  "backupTitle": {
+    "message": "Cadangan"
+  },
+  "backupExport": {
+    "message": "Simpan cadangan"
+  },
+  "backupImport": {
+    "message": "Pulihkan dari file"
+  },
+  "backupHint": {
+    "message": "Pengaturan, daftar kata, dan kartu kata tersimpan dalam satu file. Kunci API tidak disertakan. Memulihkan menambahkan kata dari file ke milikmu."
+  },
+  "backupBad": {
+    "message": "File ini bukan cadangan Subtwin."
+  },
+  "backupDone": {
+    "message": "Dipulihkan. $N$ kata baru ditambahkan.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Warna nada (Mandarin)"
+  },
+  "toneColorsPinyin": {
+    "message": "Pada pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin dan aksara"
+  },
+  "presetsLabel": {
+    "message": "Tampilan cepat"
+  },
+  "presetCinema": {
+    "message": "Bioskop"
+  },
+  "presetContrast": {
+    "message": "Kontras tinggi"
+  },
+  "presetWarm": {
+    "message": "Belajar hangat"
+  },
+  "presetDefault": {
+    "message": "Bawaan"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

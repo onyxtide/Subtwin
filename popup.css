@@ -717,6 +717,15 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 }
 .pair-add:hover { color: var(--txt); border-color: var(--accent); }
 
+/* Subtitle quick looks: same pill as a language pair. */
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset {
+  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); color: var(--txt); font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.preset:hover { border-color: var(--accent); }
+.preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* ======================= QUIET STUDIO (2026-12) =======================
    Direction A, picked to match the logo: today's colours with the boxes taken
    away. Sections become one calm list split by hairlines, on/off settings are

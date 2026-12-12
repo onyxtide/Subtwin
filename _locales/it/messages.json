@@ -771,7 +771,7 @@
     "message": "Aspetto dell'interfaccia"
   },
   "uiSkinHint": {
-    "message": "Riguarda solo il popup e le impostazioni dell'estensione. Il font, il colore e le dimensioni dei sottotitoli si impostano nella scheda «Stile riga» del popup."
+    "message": "Colora il popup e le impostazioni dell'estensione, oltre al suo menu e alle schede parola nel player. L'aspetto delle righe dei sottotitoli (carattere, colore, dimensione) si imposta nella scheda Stile riga del popup."
   },
   "skinDefault": {
     "message": "Predefinito"
@@ -1669,6 +1669,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Trascrizione"
+  },
+  "txSearch": {
+    "message": "Cerca nella trascrizione"
+  },
+  "txEmpty": {
+    "message": "Non ci sono ancora sottotitoli per questo video."
+  },
+  "txNoMatch": {
+    "message": "Nessun risultato."
+  },
+  "menuShadow": {
+    "message": "Pausa dopo ogni battuta"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausa dopo ogni battuta (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tasti di studio: A battuta precedente, R stessa battuta di nuovo, D battuta successiva"
+  },
+  "phraseHint": {
+    "message": "Per cercare un'intera espressione, premi sulla prima parola e rilascia sull'ultima."
+  },
+  "cardPauseLabel": {
+    "message": "Metti in pausa il video mentre una scheda parola è aperta"
+  },
+  "blurNativeLabel": {
+    "message": "Sfoca la riga nella mia lingua finché non ci passo sopra"
+  },
+  "backupTitle": {
+    "message": "Backup"
+  },
+  "backupExport": {
+    "message": "Salva backup"
+  },
+  "backupImport": {
+    "message": "Ripristina da file"
+  },
+  "backupHint": {
+    "message": "Impostazioni, elenchi di parole e schede salvate in un unico file. Le chiavi API non sono incluse. Il ripristino aggiunge le parole del file alle tue."
+  },
+  "backupBad": {
+    "message": "Questo file non è un backup di Subtwin."
+  },
+  "backupDone": {
+    "message": "Ripristinato. $N$ nuove parole aggiunte.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Colori dei toni (cinese)"
+  },
+  "toneColorsPinyin": {
+    "message": "Sul pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin e caratteri"
+  },
+  "presetsLabel": {
+    "message": "Stili rapidi"
+  },
+  "presetCinema": {
+    "message": "Cinema"
+  },
+  "presetContrast": {
+    "message": "Alto contrasto"
+  },
+  "presetWarm": {
+    "message": "Studio caldo"
+  },
+  "presetDefault": {
+    "message": "Predefinito"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

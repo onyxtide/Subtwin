@@ -547,6 +547,7 @@ input::placeholder { color: #8d86ae; }   /* token-table grey, 5.0:1 on surface-2
 input[hidden] { display: none; }
 
 .orow { display: flex; gap: 9px; align-items: center; }
+.obtns { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .orow select { flex: 1; }
 /* model row: select above, button below, side by side, the German label
    ("Modelle mit meinem Schlüssel auflisten") blows the row apart. */
@@ -812,6 +813,13 @@ input[hidden] { display: none; }
 .kw-card .wc-lbl { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .kw-card .wc-src { color: var(--muted-2); font-size: 11px; }
 .kw-card .wc-ex { margin-top: 8px; color: var(--muted); font-style: italic; }
+/* Sentence mining: the line the word came from, with a link back to that moment. */
+.kw-card .wc-from { margin: 2px 0 10px; padding: 4px 0 4px 10px; border-left: 2px solid var(--accent); }
+.kw-card .wc-sent b { color: var(--accent); font-weight: 600; }
+.kw-card .wc-senttr { color: var(--muted); font-size: 12.5px; }
+.kw-card .wc-srclink { font-size: 12px; margin-top: 2px; }
+.kw-card .wc-srclink a { color: #5cc8c8; text-decoration: none; }
+.kw-card .wc-srclink a:hover { text-decoration: underline; }
 /* A removal waits five seconds, greyed out, with an undo arrow. */
 .wt-list > li.kw-pending > :not(.kw-acts) { opacity: .38; text-decoration: line-through; }
 .wt-list .kw-note { color: var(--muted); font-size: 12.5px; margin-right: 6px; white-space: nowrap; }

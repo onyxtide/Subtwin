@@ -771,7 +771,7 @@
     "message": "Aspecto de la interfaz"
   },
   "uiSkinHint": {
-    "message": "Solo afecta a la ventana emergente y los ajustes de la extensión. La fuente, color y tamaño de los subtítulos se configuran en la tarjeta «Estilo de línea» de la ventana."
+    "message": "Pinta la ventana emergente y los ajustes de la extensión, y su menú y tarjetas de palabras en el reproductor. El aspecto de las líneas de subtítulos (fuente, color, tamaño) se ajusta en la tarjeta Estilo de línea de la ventana emergente."
   },
   "skinDefault": {
     "message": "Predeterminado"
@@ -1140,6 +1140,83 @@
   },
   "pinyinModeOff": {
     "message": "Desactivado"
+  },
+  "menuTranscript": {
+    "message": "Transcripción"
+  },
+  "txSearch": {
+    "message": "Buscar en la transcripción"
+  },
+  "txEmpty": {
+    "message": "Todavía no hay subtítulos para este vídeo."
+  },
+  "txNoMatch": {
+    "message": "No hay coincidencias."
+  },
+  "menuShadow": {
+    "message": "Pausa tras cada línea"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausa tras cada línea (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Teclas de estudio: A línea anterior, R la misma línea otra vez, D línea siguiente"
+  },
+  "phraseHint": {
+    "message": "Para consultar una frase entera, pulsa en la primera palabra y suelta en la última."
+  },
+  "cardPauseLabel": {
+    "message": "Pausar el vídeo mientras haya una tarjeta de palabra abierta"
+  },
+  "blurNativeLabel": {
+    "message": "Difuminar la línea en mi idioma hasta que pase el cursor"
+  },
+  "backupTitle": {
+    "message": "Copia de seguridad"
+  },
+  "backupExport": {
+    "message": "Guardar copia"
+  },
+  "backupImport": {
+    "message": "Restaurar desde archivo"
+  },
+  "backupHint": {
+    "message": "Tus ajustes, listas de palabras y tarjetas guardadas en un solo archivo. No incluye las claves de API. Al restaurar, las palabras del archivo se suman a las tuyas."
+  },
+  "backupBad": {
+    "message": "Este archivo no es una copia de Subtwin."
+  },
+  "backupDone": {
+    "message": "Restaurado. Se añadieron $N$ palabras nuevas.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Colores de los tonos (chino)"
+  },
+  "toneColorsPinyin": {
+    "message": "En el pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin y caracteres"
+  },
+  "presetsLabel": {
+    "message": "Estilos rápidos"
+  },
+  "presetCinema": {
+    "message": "Cine"
+  },
+  "presetContrast": {
+    "message": "Alto contraste"
+  },
+  "presetWarm": {
+    "message": "Estudio cálido"
+  },
+  "presetDefault": {
+    "message": "Predeterminado"
   },
   "pinyinKnownHint": {
     "message": "Pasa el cursor sobre una palabra del idioma que aprendes para ver su pronunciación y su significado en tu idioma (pinyin para el chino, romaji para el japonés, letras latinas para árabe, hebreo, ruso, hindi y los demás). Pulsa «Conocida» en la ficha cuando ya la sepas: su lectura desaparece. Púlsalo otra vez para deshacer."

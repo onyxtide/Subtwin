@@ -771,7 +771,7 @@
     "message": "Vzhled rozhraní"
   },
   "uiSkinHint": {
-    "message": "Platí jen pro vyskakovací okno a nastavení tohoto rozšíření. Písmo, barva a velikost samotných titulků se upravuje na kartě „Styl řádku“ ve vyskakovacím okně."
+    "message": "Mění vzhled vyskakovacího okna a nastavení rozšíření i jeho nabídky a karet slov v přehrávači. Vzhled řádků titulků (písmo, barva, velikost) se nastavuje v kartě Styl řádku ve vyskakovacím okně."
   },
   "skinDefault": {
     "message": "Výchozí"
@@ -1669,6 +1669,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Přepis"
+  },
+  "txSearch": {
+    "message": "Hledat v přepisu"
+  },
+  "txEmpty": {
+    "message": "K tomuto videu zatím nejsou žádné titulky."
+  },
+  "txNoMatch": {
+    "message": "Nic neodpovídá."
+  },
+  "menuShadow": {
+    "message": "Pauza po každém řádku"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauza po každém řádku (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studijní klávesy: A předchozí řádek, R znovu tentýž, D další řádek"
+  },
+  "phraseHint": {
+    "message": "Celou frázi vyhledáte stiskem na prvním slově a puštěním na posledním."
+  },
+  "cardPauseLabel": {
+    "message": "Pozastavit video, dokud je otevřená karta slova"
+  },
+  "blurNativeLabel": {
+    "message": "Rozmazat řádek v mém jazyce, dokud na něj nenajedu"
+  },
+  "backupTitle": {
+    "message": "Záloha"
+  },
+  "backupExport": {
+    "message": "Uložit zálohu"
+  },
+  "backupImport": {
+    "message": "Obnovit ze souboru"
+  },
+  "backupHint": {
+    "message": "Nastavení, seznamy slov a uložené karty v jednom souboru. Klíče API nejsou zahrnuty. Obnovení přidá slova ze souboru k tvým."
+  },
+  "backupBad": {
+    "message": "Tento soubor není záloha Subtwin."
+  },
+  "backupDone": {
+    "message": "Obnoveno. Přidáno nových slov: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Barvy tónů (čínština)"
+  },
+  "toneColorsPinyin": {
+    "message": "Na pchin-jinu"
+  },
+  "toneColorsBoth": {
+    "message": "Pchin-jin i znaky"
+  },
+  "presetsLabel": {
+    "message": "Rychlé vzhledy"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Vysoký kontrast"
+  },
+  "presetWarm": {
+    "message": "Teplé studium"
+  },
+  "presetDefault": {
+    "message": "Výchozí"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

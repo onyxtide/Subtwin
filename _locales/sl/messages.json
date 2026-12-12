@@ -582,7 +582,7 @@
     "message": "Videz vmesnika"
   },
   "uiSkinHint": {
-    "message": "Velja samo za pojavno okno in nastavitve te razširitve. Pisavo, barvo in velikost samih podnapisov prilagodiš na kartici „Slog vrstice“ v pojavnem oknu."
+    "message": "Pobarva pojavno okno in nastavitve razširitve ter njen meni in kartice besed v predvajalniku. Videz vrstic podnapisov (pisava, barva, velikost) nastaviš v kartici Slog vrstice v pojavnem oknu."
   },
   "skinDefault": {
     "message": "Privzeto"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Prepis"
+  },
+  "txSearch": {
+    "message": "Išči v prepisu"
+  },
+  "txEmpty": {
+    "message": "Za ta video še ni podnapisov."
+  },
+  "txNoMatch": {
+    "message": "Ni zadetkov."
+  },
+  "menuShadow": {
+    "message": "Premor po vsaki vrstici"
+  },
+  "shadowPauseLabel": {
+    "message": "Premor po vsaki vrstici (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Učne tipke: A prejšnja vrstica, R ista vrstica znova, D naslednja vrstica"
+  },
+  "phraseHint": {
+    "message": "Za celo besedno zvezo pritisnite na prvo besedo in spustite na zadnji."
+  },
+  "cardPauseLabel": {
+    "message": "Ustavi video, dokler je odprta kartica besede"
+  },
+  "blurNativeLabel": {
+    "message": "Zamegli vrstico v mojem jeziku, dokler ne pokažem nanjo"
+  },
+  "backupTitle": {
+    "message": "Varnostna kopija"
+  },
+  "backupExport": {
+    "message": "Shrani kopijo"
+  },
+  "backupImport": {
+    "message": "Obnovi iz datoteke"
+  },
+  "backupHint": {
+    "message": "Nastavitve, seznami besed in shranjene kartice v eni datoteki. Ključi API niso vključeni. Obnovitev doda besede iz datoteke k tvojim."
+  },
+  "backupBad": {
+    "message": "Ta datoteka ni kopija Subtwin."
+  },
+  "backupDone": {
+    "message": "Obnovljeno. Dodanih novih besed: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Barve tonov (kitajščina)"
+  },
+  "toneColorsPinyin": {
+    "message": "Na pinjinu"
+  },
+  "toneColorsBoth": {
+    "message": "Pinjin in pismenke"
+  },
+  "presetsLabel": {
+    "message": "Hitri videzi"
+  },
+  "presetCinema": {
+    "message": "Kino"
+  },
+  "presetContrast": {
+    "message": "Visok kontrast"
+  },
+  "presetWarm": {
+    "message": "Toplo učenje"
+  },
+  "presetDefault": {
+    "message": "Privzeto"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

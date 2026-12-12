@@ -582,7 +582,7 @@
     "message": "Uiterlijk van de interface"
   },
   "uiSkinHint": {
-    "message": "Alleen voor de popup en instellingen van deze extensie. Het lettertype, de kleur en de grootte van de ondertitels zelf stel je in bij de kaart “Regelstijl” in de popup."
+    "message": "Kleurt de pop-up en instellingen van de extensie, en het menu en de woordkaarten in de speler. Hoe de ondertitelregels eruitzien (lettertype, kleur, grootte) stel je in bij Regelstijl in de pop-up."
   },
   "skinDefault": {
     "message": "Standaard"
@@ -1673,6 +1673,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transcript"
+  },
+  "txSearch": {
+    "message": "Zoeken in het transcript"
+  },
+  "txEmpty": {
+    "message": "Er zijn nog geen ondertitels voor deze video."
+  },
+  "txNoMatch": {
+    "message": "Geen resultaten."
+  },
+  "menuShadow": {
+    "message": "Pauze na elke regel"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauze na elke regel (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studietoetsen: A vorige regel, R dezelfde regel opnieuw, D volgende regel"
+  },
+  "phraseHint": {
+    "message": "Om een hele uitdrukking op te zoeken: druk op het eerste woord en laat los op het laatste."
+  },
+  "cardPauseLabel": {
+    "message": "Pauzeer de video zolang er een woordkaart open is"
+  },
+  "blurNativeLabel": {
+    "message": "Regel in mijn taal vervagen tot ik erop wijs"
+  },
+  "backupTitle": {
+    "message": "Back-up"
+  },
+  "backupExport": {
+    "message": "Back-up opslaan"
+  },
+  "backupImport": {
+    "message": "Herstellen uit bestand"
+  },
+  "backupHint": {
+    "message": "Je instellingen, woordenlijsten en opgeslagen woordkaarten in één bestand. API-sleutels zitten er niet in. Herstellen voegt de woorden uit het bestand toe aan de jouwe."
+  },
+  "backupBad": {
+    "message": "Dit bestand is geen Subtwin-back-up."
+  },
+  "backupDone": {
+    "message": "Hersteld. $N$ nieuwe woorden toegevoegd.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Toonkleuren (Chinees)"
+  },
+  "toneColorsPinyin": {
+    "message": "Op het pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin en karakters"
+  },
+  "presetsLabel": {
+    "message": "Snelle stijlen"
+  },
+  "presetCinema": {
+    "message": "Bioscoop"
+  },
+  "presetContrast": {
+    "message": "Hoog contrast"
+  },
+  "presetWarm": {
+    "message": "Warm studeren"
+  },
+  "presetDefault": {
+    "message": "Standaard"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"

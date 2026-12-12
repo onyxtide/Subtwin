@@ -319,7 +319,16 @@
     for (let i = 0; i < chars.length; i++) {
       const ch = chars[i];
       if (ch === "ّ") { const m = out.match(/(kh|sh|th|dh|gh|[a-zʼʻḥṣḍṭẓ])$/i); out += m ? m[0] : ""; continue; }
-      if (AR_MARK[ch] != null) { out += AR_MARK[ch]; continue; }
+      if (AR_MARK[ch] != null) {
+        out += AR_MARK[ch];
+        // ـًا / ـًى: the alif after a tanwin fatha only carries it, as in ـاً.
+        if (ch === "ً" && (chars[i + 1] === "ا" || chars[i + 1] === "ى")) i++;
+        continue;
+      }
+      // ـاً (مرحباً): the alif is the seat of the tanwin, not a long ā.
+      if ((ch === "ا" || ch === "ى") && chars[i + 1] === "ً") continue;
+      // ـةٌ / ـةً / ـةٍ: ta marbuta is pronounced t before a case ending.
+      if ((ch === "ة" || ch === "ۃ") && /[\u064b-\u064f\u0650]/.test(chars[i + 1] || "")) { out += "t"; continue; }
       if (ch === "ا" && /[aiu]$/.test(out)) { out = out.replace(/a$/, "") + "ā"; continue; }
       if (ch === "و" && /u$/.test(out) && !AR_MARK[chars[i + 1]]) { out = out.slice(0, -1) + "ū"; continue; }
       if (ch === "ي" && /i$/.test(out) && !AR_MARK[chars[i + 1]]) { out = out.slice(0, -1) + "ī"; continue; }

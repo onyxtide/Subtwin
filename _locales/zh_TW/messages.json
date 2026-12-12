@@ -582,7 +582,7 @@
     "message": "介面外觀"
   },
   "uiSkinHint": {
-    "message": "只影響這個擴充功能自己的彈出視窗和設定頁。影片上那兩行字幕的字型、顏色、大小，是在彈出視窗的「行樣式」裡調整。"
+    "message": "作用於本擴充功能的彈出視窗和設定頁，以及播放器裡的選單和詞卡。影片上那兩行字幕的字型、顏色、字級，在彈出視窗的「行樣式」裡調。"
   },
   "skinDefault": {
     "message": "預設"
@@ -1183,6 +1183,83 @@
   },
   "pinyinModeOff": {
     "message": "關閉"
+  },
+  "menuTranscript": {
+    "message": "字幕全文"
+  },
+  "txSearch": {
+    "message": "搜尋字幕"
+  },
+  "txEmpty": {
+    "message": "這部影片還沒有可列出的字幕。"
+  },
+  "txNoMatch": {
+    "message": "沒有相符的內容。"
+  },
+  "menuShadow": {
+    "message": "每句後暫停"
+  },
+  "shadowPauseLabel": {
+    "message": "每句後暫停（跟讀）"
+  },
+  "studyKeysLabel": {
+    "message": "學習按鍵：A 上一句，R 重聽本句，D 下一句"
+  },
+  "phraseHint": {
+    "message": "要查整個片語：在第一個詞上按下，在最後一個詞上放開。"
+  },
+  "cardPauseLabel": {
+    "message": "開啟詞卡時暫停影片"
+  },
+  "blurNativeLabel": {
+    "message": "我的語言那一行先模糊，指向它才顯示"
+  },
+  "backupTitle": {
+    "message": "備份"
+  },
+  "backupExport": {
+    "message": "儲存備份"
+  },
+  "backupImport": {
+    "message": "從檔案還原"
+  },
+  "backupHint": {
+    "message": "設定、詞表和已儲存的詞卡放在一個檔案裡，不含 API 金鑰。還原時檔案裡的詞會加進你現有的詞表。"
+  },
+  "backupBad": {
+    "message": "這個檔案不是 Subtwin 備份。"
+  },
+  "backupDone": {
+    "message": "已還原，新增 $N$ 個詞。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "聲調顏色（中文）"
+  },
+  "toneColorsPinyin": {
+    "message": "拼音上色"
+  },
+  "toneColorsBoth": {
+    "message": "拼音和漢字"
+  },
+  "presetsLabel": {
+    "message": "快速樣式"
+  },
+  "presetCinema": {
+    "message": "影院"
+  },
+  "presetContrast": {
+    "message": "高對比"
+  },
+  "presetWarm": {
+    "message": "暖色學習"
+  },
+  "presetDefault": {
+    "message": "預設"
   },
   "pinyinKnownHint": {
     "message": "把滑鼠停在你在學的語言的詞上，就能看到它的讀音和在你語言裡的意思（中文是拼音，日語是羅馬音，阿拉伯語、希伯來語、俄語、印地語等是拉丁字母）。認識這個詞就點詞卡上的「認識」，讀音就不再顯示；再點一次取消。"

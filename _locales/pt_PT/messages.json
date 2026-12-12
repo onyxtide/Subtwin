@@ -771,7 +771,7 @@
     "message": "Aparência da interface"
   },
   "uiSkinHint": {
-    "message": "Apenas para o popup e a página de definições da extensão. O tipo de letra, cor e tamanho das legendas em si são ajustados no cartão “Estilo da linha” no popup."
+    "message": "Muda o aspeto da janela e das definições da extensão, e do menu e dos cartões de palavra no leitor. O aspeto das linhas de legenda (tipo de letra, cor, tamanho) define-se no cartão Estilo da linha da janela."
   },
   "skinDefault": {
     "message": "Predefinido"
@@ -1669,6 +1669,83 @@
   },
   "pinyinModeOff": {
     "message": "Off"
+  },
+  "menuTranscript": {
+    "message": "Transcrição"
+  },
+  "txSearch": {
+    "message": "Pesquisar na transcrição"
+  },
+  "txEmpty": {
+    "message": "Ainda não há legendas para este vídeo."
+  },
+  "txNoMatch": {
+    "message": "Nenhum resultado."
+  },
+  "menuShadow": {
+    "message": "Pausar após cada fala"
+  },
+  "shadowPauseLabel": {
+    "message": "Pausar após cada fala (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Teclas de estudo: A fala anterior, R a mesma fala outra vez, D fala seguinte"
+  },
+  "phraseHint": {
+    "message": "Para consultar uma expressão inteira, carregue na primeira palavra e solte na última."
+  },
+  "cardPauseLabel": {
+    "message": "Pausar o vídeo enquanto um cartão de palavra estiver aberto"
+  },
+  "blurNativeLabel": {
+    "message": "Desfocar a linha no meu idioma até eu apontar para ela"
+  },
+  "backupTitle": {
+    "message": "Cópia de segurança"
+  },
+  "backupExport": {
+    "message": "Guardar cópia"
+  },
+  "backupImport": {
+    "message": "Restaurar a partir de ficheiro"
+  },
+  "backupHint": {
+    "message": "As tuas definições, listas de palavras e cartões guardados num só ficheiro. As chaves de API não são incluídas. Restaurar junta as palavras do ficheiro às tuas."
+  },
+  "backupBad": {
+    "message": "Este ficheiro não é uma cópia do Subtwin."
+  },
+  "backupDone": {
+    "message": "Restaurado. $N$ palavras novas adicionadas.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "toneColorsLabel": {
+    "message": "Cores dos tons (chinês)"
+  },
+  "toneColorsPinyin": {
+    "message": "No pinyin"
+  },
+  "toneColorsBoth": {
+    "message": "Pinyin e caracteres"
+  },
+  "presetsLabel": {
+    "message": "Estilos rápidos"
+  },
+  "presetCinema": {
+    "message": "Cinema"
+  },
+  "presetContrast": {
+    "message": "Alto contraste"
+  },
+  "presetWarm": {
+    "message": "Estudo quente"
+  },
+  "presetDefault": {
+    "message": "Predefinido"
   },
   "pinyinKnownClear": {
     "message": "Forget known words"
