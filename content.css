@@ -491,7 +491,9 @@ button.ytds-toggle:focus-visible {
   unicode-bidi: isolate;
 }
 /* Active recall: the reader's own language waits, blurred, until hovered. */
-#ytds-overlay .ytds-line.ytds-recall { transition: filter 0.15s ease; }
+/* The overlay lets the pointer through; a blurred line has to catch it, or
+   pointing at it could never reveal it. */
+#ytds-overlay .ytds-line.ytds-recall { transition: filter 0.15s ease; pointer-events: auto; }
 #ytds-overlay .ytds-line.ytds-recall:not(:hover) { filter: blur(6px); }
 @media (prefers-reduced-motion: reduce) { #ytds-overlay .ytds-line.ytds-recall { transition: none; } }
 /* Tone colours (opt-in): 1 coral, 2 gold, 3 teal, 4 blue, neutral grey. */
