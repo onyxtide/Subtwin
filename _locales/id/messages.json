@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkrip"
+  },
+  "txSearch": {
+    "message": "Cari di transkrip"
+  },
+  "txEmpty": {
+    "message": "Belum ada subtitle untuk video ini."
+  },
+  "txNoMatch": {
+    "message": "Tidak ada yang cocok."
+  },
+  "menuShadow": {
+    "message": "Jeda setelah tiap baris"
+  },
+  "shadowPauseLabel": {
+    "message": "Jeda setelah tiap baris (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tombol belajar: A baris sebelumnya, R ulangi baris, D baris berikutnya"
+  },
+  "phraseHint": {
+    "message": "Untuk mencari satu frasa utuh, tekan kata pertamanya lalu lepaskan di kata terakhir."
+  },
   "cardPauseLabel": {
     "message": "Jeda video saat kartu kata terbuka"
   },

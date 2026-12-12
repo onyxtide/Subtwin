@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkrypcja"
+  },
+  "txSearch": {
+    "message": "Szukaj w transkrypcji"
+  },
+  "txEmpty": {
+    "message": "Ten film nie ma jeszcze napisów."
+  },
+  "txNoMatch": {
+    "message": "Brak wyników."
+  },
+  "menuShadow": {
+    "message": "Pauza po każdej kwestii"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauza po każdej kwestii (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Klawisze nauki: A poprzednia kwestia, R ta sama jeszcze raz, D następna kwestia"
+  },
+  "phraseHint": {
+    "message": "Aby sprawdzić całe wyrażenie, naciśnij pierwsze słowo i puść na ostatnim."
+  },
   "cardPauseLabel": {
     "message": "Wstrzymaj wideo, gdy karta słowa jest otwarta"
   },

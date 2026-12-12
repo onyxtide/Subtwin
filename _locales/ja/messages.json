@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "文字起こし"
+  },
+  "txSearch": {
+    "message": "文字起こしを検索"
+  },
+  "txEmpty": {
+    "message": "この動画にはまだ字幕がありません。"
+  },
+  "txNoMatch": {
+    "message": "一致するものはありません。"
+  },
+  "menuShadow": {
+    "message": "1行ごとに一時停止"
+  },
+  "shadowPauseLabel": {
+    "message": "1行ごとに一時停止（シャドーイング）"
+  },
+  "studyKeysLabel": {
+    "message": "学習キー：A 前の行、R 同じ行をもう一度、D 次の行"
+  },
+  "phraseHint": {
+    "message": "フレーズ全体を調べるには、最初の単語で押して最後の単語で離します。"
+  },
   "cardPauseLabel": {
     "message": "単語カードを開いている間は動画を一時停止"
   },

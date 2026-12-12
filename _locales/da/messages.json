@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Udskrift"
+  },
+  "txSearch": {
+    "message": "Søg i udskriften"
+  },
+  "txEmpty": {
+    "message": "Der er endnu ingen undertekster til denne video."
+  },
+  "txNoMatch": {
+    "message": "Intet matcher."
+  },
+  "menuShadow": {
+    "message": "Pause efter hver linje"
+  },
+  "shadowPauseLabel": {
+    "message": "Pause efter hver linje (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Studietaster: A forrige linje, R samme linje igen, D næste linje"
+  },
+  "phraseHint": {
+    "message": "Slå en hel frase op ved at trykke på det første ord og slippe på det sidste."
+  },
   "cardPauseLabel": {
     "message": "Sæt videoen på pause, mens et ordkort er åbent"
   },

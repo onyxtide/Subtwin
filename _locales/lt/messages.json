@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transkripcija"
+  },
+  "txSearch": {
+    "message": "Ieškoti transkripcijoje"
+  },
+  "txEmpty": {
+    "message": "Šiam vaizdo įrašui dar nėra subtitrų."
+  },
+  "txNoMatch": {
+    "message": "Nieko nerasta."
+  },
+  "menuShadow": {
+    "message": "Pauzė po kiekvienos eilutės"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauzė po kiekvienos eilutės (šešėliavimas)"
+  },
+  "studyKeysLabel": {
+    "message": "Mokymosi klavišai: A ankstesnė eilutė, R ta pati dar kartą, D kita eilutė"
+  },
+  "phraseHint": {
+    "message": "Norėdami ieškoti visos frazės, paspauskite pirmą žodį ir atleiskite ant paskutinio."
+  },
   "cardPauseLabel": {
     "message": "Pristabdyti vaizdo įrašą, kol atidaryta žodžio kortelė"
   },

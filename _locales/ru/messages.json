@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Расшифровка"
+  },
+  "txSearch": {
+    "message": "Поиск по расшифровке"
+  },
+  "txEmpty": {
+    "message": "Для этого видео пока нет субтитров."
+  },
+  "txNoMatch": {
+    "message": "Ничего не найдено."
+  },
+  "menuShadow": {
+    "message": "Пауза после каждой фразы"
+  },
+  "shadowPauseLabel": {
+    "message": "Пауза после каждой фразы (шэдоуинг)"
+  },
+  "studyKeysLabel": {
+    "message": "Клавиши учёбы: A предыдущая фраза, R та же ещё раз, D следующая фраза"
+  },
+  "phraseHint": {
+    "message": "Чтобы найти целую фразу, нажмите на первое слово и отпустите на последнем."
+  },
   "cardPauseLabel": {
     "message": "Ставить видео на паузу, пока открыта карточка слова"
   },

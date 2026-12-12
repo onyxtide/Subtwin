@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Транскрипт"
+  },
+  "txSearch": {
+    "message": "Претражи транскрипт"
+  },
+  "txEmpty": {
+    "message": "За овај видео још нема титлова."
+  },
+  "txNoMatch": {
+    "message": "Нема резултата."
+  },
+  "menuShadow": {
+    "message": "Пауза после сваког реда"
+  },
+  "shadowPauseLabel": {
+    "message": "Пауза после сваког реда (шедоуинг)"
+  },
+  "studyKeysLabel": {
+    "message": "Тастери за учење: A претходни ред, R исти ред поново, D следећи ред"
+  },
+  "phraseHint": {
+    "message": "За цео израз притисните прву реч и пустите на последњој."
+  },
   "cardPauseLabel": {
     "message": "Паузирај видео док је картица речи отворена"
   },

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "ট্রান্সক্রিপ্ট"
+  },
+  "txSearch": {
+    "message": "ট্রান্সক্রিপ্টে খুঁজুন"
+  },
+  "txEmpty": {
+    "message": "এই ভিডিওর জন্য এখনও কোনো সাবটাইটেল নেই।"
+  },
+  "txNoMatch": {
+    "message": "কিছু মেলেনি।"
+  },
+  "menuShadow": {
+    "message": "প্রতিটি লাইনের পরে থামুন"
+  },
+  "shadowPauseLabel": {
+    "message": "প্রতিটি লাইনের পরে থামুন (শ্যাডোইং)"
+  },
+  "studyKeysLabel": {
+    "message": "শেখার কী: A আগের লাইন, R একই লাইন আবার, D পরের লাইন"
+  },
+  "phraseHint": {
+    "message": "পুরো বাক্যাংশ দেখতে প্রথম শব্দে চেপে শেষ শব্দে ছেড়ে দিন।"
+  },
   "cardPauseLabel": {
     "message": "শব্দ কার্ড খোলা থাকলে ভিডিও থামান"
   },

@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Prepis"
+  },
+  "txSearch": {
+    "message": "Hľadať v prepise"
+  },
+  "txEmpty": {
+    "message": "K tomuto videu zatiaľ nie sú titulky."
+  },
+  "txNoMatch": {
+    "message": "Nič nezodpovedá."
+  },
+  "menuShadow": {
+    "message": "Pauza po každom riadku"
+  },
+  "shadowPauseLabel": {
+    "message": "Pauza po každom riadku (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Študijné klávesy: A predchádzajúci riadok, R ten istý znova, D ďalší riadok"
+  },
+  "phraseHint": {
+    "message": "Celú frázu vyhľadáte stlačením na prvom slove a pustením na poslednom."
+  },
   "cardPauseLabel": {
     "message": "Pozastaviť video, kým je otvorená karta slova"
   },

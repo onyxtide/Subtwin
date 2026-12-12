@@ -1189,6 +1189,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Transcript"
+  },
+  "txSearch": {
+    "message": "Search the transcript"
+  },
+  "txEmpty": {
+    "message": "No subtitles to list for this video yet."
+  },
+  "txNoMatch": {
+    "message": "Nothing matches."
+  },
+  "menuShadow": {
+    "message": "Pause after each line"
+  },
+  "shadowPauseLabel": {
+    "message": "Pause after each line (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Study keys: A previous line, R same line again, D next line"
+  },
+  "phraseHint": {
+    "message": "To look up a whole phrase, press on its first word and let go on its last one."
+  },
   "cardPauseLabel": {
     "message": "Pause the video while a word card is open"
   },

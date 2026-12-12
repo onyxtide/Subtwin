@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Átirat"
+  },
+  "txSearch": {
+    "message": "Keresés az átiratban"
+  },
+  "txEmpty": {
+    "message": "Ehhez a videóhoz még nincs felirat."
+  },
+  "txNoMatch": {
+    "message": "Nincs találat."
+  },
+  "menuShadow": {
+    "message": "Szünet minden sor után"
+  },
+  "shadowPauseLabel": {
+    "message": "Szünet minden sor után (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Tanulóbillentyűk: A előző sor, R ugyanez a sor újra, D következő sor"
+  },
+  "phraseHint": {
+    "message": "Egy teljes kifejezéshez nyomj az első szavára, és engedd el az utolsón."
+  },
   "cardPauseLabel": {
     "message": "Szókártya megnyitásakor a videó szüneteljen"
   },

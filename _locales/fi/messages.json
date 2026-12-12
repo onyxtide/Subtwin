@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "Tekstitys kokonaan"
+  },
+  "txSearch": {
+    "message": "Hae tekstistä"
+  },
+  "txEmpty": {
+    "message": "Tälle videolle ei ole vielä tekstityksiä."
+  },
+  "txNoMatch": {
+    "message": "Ei osumia."
+  },
+  "menuShadow": {
+    "message": "Tauko jokaisen rivin jälkeen"
+  },
+  "shadowPauseLabel": {
+    "message": "Tauko jokaisen rivin jälkeen (shadowing)"
+  },
+  "studyKeysLabel": {
+    "message": "Opiskelunäppäimet: A edellinen rivi, R sama rivi uudelleen, D seuraava rivi"
+  },
+  "phraseHint": {
+    "message": "Hae koko ilmaus painamalla sen ensimmäistä sanaa ja päästämällä irti viimeisen kohdalla."
+  },
   "cardPauseLabel": {
     "message": "Pysäytä video, kun sanakortti on auki"
   },

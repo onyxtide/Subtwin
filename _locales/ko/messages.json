@@ -1670,6 +1670,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "스크립트"
+  },
+  "txSearch": {
+    "message": "스크립트 검색"
+  },
+  "txEmpty": {
+    "message": "이 동영상에는 아직 자막이 없습니다."
+  },
+  "txNoMatch": {
+    "message": "일치하는 항목이 없습니다."
+  },
+  "menuShadow": {
+    "message": "한 줄마다 일시정지"
+  },
+  "shadowPauseLabel": {
+    "message": "한 줄마다 일시정지 (섀도잉)"
+  },
+  "studyKeysLabel": {
+    "message": "학습 키: A 이전 줄, R 같은 줄 다시, D 다음 줄"
+  },
+  "phraseHint": {
+    "message": "구 전체를 찾으려면 첫 단어를 누르고 마지막 단어에서 놓으세요."
+  },
   "cardPauseLabel": {
     "message": "단어 카드가 열려 있는 동안 동영상 일시정지"
   },

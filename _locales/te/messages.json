@@ -1674,6 +1674,30 @@
   "pinyinModeOff": {
     "message": "Off"
   },
+  "menuTranscript": {
+    "message": "ట్రాన్స్‌క్రిప్ట్"
+  },
+  "txSearch": {
+    "message": "ట్రాన్స్‌క్రిప్ట్‌లో వెతకండి"
+  },
+  "txEmpty": {
+    "message": "ఈ వీడియోకు ఇంకా ఉపశీర్షికలు లేవు."
+  },
+  "txNoMatch": {
+    "message": "ఏదీ సరిపోలలేదు."
+  },
+  "menuShadow": {
+    "message": "ప్రతి వరుస తర్వాత ఆపు"
+  },
+  "shadowPauseLabel": {
+    "message": "ప్రతి వరుస తర్వాత ఆపు (షాడోయింగ్)"
+  },
+  "studyKeysLabel": {
+    "message": "అభ్యాస కీలు: A మునుపటి వరుస, R అదే వరుస మళ్లీ, D తదుపరి వరుస"
+  },
+  "phraseHint": {
+    "message": "మొత్తం పదబంధం కోసం మొదటి పదంపై నొక్కి చివరి పదంపై వదలండి."
+  },
   "cardPauseLabel": {
     "message": "పద కార్డు తెరిచి ఉన్నప్పుడు వీడియోను ఆపు"
   },
