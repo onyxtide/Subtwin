@@ -225,3 +225,11 @@ details.earlier > summary { cursor: pointer; color: var(--teal); font-weight: 60
 .langs a[aria-current="true"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 5px; }
 .updated .shots { margin: 0 0 56px; }
 @media (max-width: 600px) { .updated nav.langs a { display: inline; } }
+
+/* GitHub mark */
+.gh { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.gh:hover { color: var(--text); }
+.gh svg { display: block; }
+nav a.gh { padding: 2px; }
+footer .gh { vertical-align: middle; }
+@media (max-width: 600px) { nav a.gh { display: inline-flex; } }

@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 </div>
 
 > [!NOTE]
-> Subtwin is in early development (version 1.7.0) and is not on the Chrome Web Store yet. It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
+> Subtwin 1.7.0 is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
 
 ## 🆕 New in 1.7
 
@@ -112,9 +112,13 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 - **Styling per line**: font, size, colours, outline, spacing and order, with a live preview.
 - **44 interface languages** and several colour themes.
 
-## 🚀 Install (developer mode)
+## 🚀 Install
 
-Subtwin is not on the Chrome Web Store yet, so for now you load it yourself:
+**[Add Subtwin from the Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)**. It is free, and Chrome keeps it up to date. In Microsoft Edge, allow extensions from other stores first.
+
+### From the source (developer mode)
+
+To run the code from this repository instead:
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or `git clone` it.
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
