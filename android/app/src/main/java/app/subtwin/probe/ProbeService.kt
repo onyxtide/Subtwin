@@ -18,6 +18,9 @@ import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 
 /**
  * Feasibility probe: can an accessibility service see the subtitle text that
@@ -56,15 +59,36 @@ class ProbeService : AccessibilityService() {
 
     private val scanRunnable = Runnable { scan() }
 
+    // ---- OCR test (v0.2): for players that draw subtitles without exposing text ----
+    /** Where each app's player draws subtitles, found by view id during scans. */
+    private val subRegion = HashMap<String, Rect>()
+    private var fgPkg: String? = null
+    var ocrOn = true
+        private set
+    private var ocrBusy = false
+    private var lastOcrText = ""
+    private var ocrButton: Button? = null
+    // The Chinese model also reads Latin script (English, Spanish, pinyin).
+    private val recognizer by lazy { TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build()) }
+    private val ocrRunnable = object : Runnable {
+        override fun run() {
+            ocrTick()
+            handler.postDelayed(this, 800)
+        }
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
         ProbeLog.init(this)
         ProbeLog.add("start", deviceInfo())
         showOverlay()
+        ProbeLog.add("start", "probe v0.2: OCR test on, typed text is never logged")
+        handler.postDelayed(ocrRunnable, 1500)
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(ocrRunnable)
         hideOverlay()
         instance = null
         super.onDestroy()
@@ -91,13 +115,13 @@ class ProbeService : AccessibilityService() {
         val app = TARGETS[pkg] ?: return
 
         if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            fgPkg = pkg
             ProbeLog.add("screen", "$app ${e.className}")
         }
 
         // Some players announce cues to screen readers instead of exposing nodes.
-        if (e.eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT ||
-            e.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED
-        ) {
+        // Typed text (TYPE_VIEW_TEXT_CHANGED) is deliberately ignored: logins, PINs.
+        if (e.eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT) {
             val t = (e.text?.joinToString(" ") ?: "").ifBlank { e.contentDescription?.toString() ?: "" }.trim()
             if (t.isNotEmpty() && t != lastEventText) {
                 lastEventText = t
@@ -133,18 +157,26 @@ class ProbeService : AccessibilityService() {
         return out
     }
 
-    private fun collect(n: AccessibilityNodeInfo?, out: MutableList<Found>, budget: IntArray, parentHint: Boolean) {
+    private fun collect(pkg: String, n: AccessibilityNodeInfo?, out: MutableList<Found>, budget: IntArray, parentHint: Boolean) {
         if (n == null || budget[0]-- <= 0) return
         val cls = n.className?.toString() ?: ""
         val id = n.viewIdResourceName ?: ""
+        val shortId = id.substringAfter(":id/")
+        if (shortId == "exo_subtitles" || shortId == "subtitles_renderer") {
+            val r = Rect()
+            n.getBoundsInScreen(r)
+            if (r.width() > 0 && r.height() > 0) subRegion[pkg] = r
+        }
         val hint = parentHint || SUB_HINT.containsMatchIn(cls) || SUB_HINT.containsMatchIn(id)
-        val t = (n.text?.toString() ?: n.contentDescription?.toString() ?: "").trim()
+        // Never read what the user types: email, password, PIN fields.
+        val isPrivate = n.isEditable || n.isPassword
+        val t = if (isPrivate) "" else (n.text?.toString() ?: n.contentDescription?.toString() ?: "").trim()
         if (t.isNotEmpty() && t.length <= 400) {
             val r = Rect()
             n.getBoundsInScreen(r)
             out.add(Found(t, cls.substringAfterLast('.'), id.substringAfter(":id/"), r, hint))
         }
-        for (i in 0 until n.childCount) collect(n.getChild(i), out, budget, hint)
+        for (i in 0 until n.childCount) collect(pkg, n.getChild(i), out, budget, hint)
     }
 
     private fun scan() {
@@ -153,7 +185,8 @@ class ProbeService : AccessibilityService() {
         for ((pkg, root) in targetRoots()) {
             val app = TARGETS[pkg] ?: continue
             val found = mutableListOf<Found>()
-            collect(root, found, intArrayOf(2500), false)
+            fgPkg = pkg
+            collect(pkg, root, found, intArrayOf(2500), false)
             val now = found.map { it.text }.toSet()
             val before = prevTexts[pkg] ?: emptySet()
             prevTexts[pkg] = now
@@ -195,6 +228,9 @@ class ProbeService : AccessibilityService() {
             setPadding(dp(6), 0, dp(6), 0)
             setOnClickListener { onClick() }
         }
+        val ob = btn("OCR on") { toggleOcr() }
+        ocrButton = ob
+        bar.addView(ob)
         bar.addView(btn("SHOT") { screenshotTest() })
         bar.addView(btn("TREE") { dumpTree() })
         val lp = WindowManager.LayoutParams(
@@ -250,7 +286,7 @@ class ProbeService : AccessibilityService() {
                 count++
                 val r = Rect()
                 n.getBoundsInScreen(r)
-                val t = (n.text?.toString() ?: "").take(80)
+                val t = if (n.isEditable || n.isPassword) "<typed text hidden>" else (n.text?.toString() ?: "").take(80)
                 val d = (n.contentDescription?.toString() ?: "").take(80)
                 ProbeLog.add(
                     "tree",
@@ -327,6 +363,82 @@ class ProbeService : AccessibilityService() {
                 })
             }
         }
+    }
+
+    fun toggleOcr() {
+        ocrOn = !ocrOn
+        ocrButton?.text = if (ocrOn) "OCR on" else "OCR off"
+        ProbeLog.add("ocr", if (ocrOn) "turned on" else "turned off")
+    }
+
+    private fun overlayRect(): Rect? {
+        val o = overlay ?: return null
+        val loc = IntArray(2)
+        o.getLocationOnScreen(loc)
+        return Rect(loc[0], loc[1], loc[0] + o.width, loc[1] + o.height)
+    }
+
+    /**
+     * One OCR round: screenshot, crop to the player's subtitle area (or the lower
+     * part of the screen), recognise text on the phone, log it when it changes.
+     */
+    private fun ocrTick() {
+        if (!ocrOn || ocrBusy || Build.VERSION.SDK_INT < 30) return
+        val pkg = fgPkg ?: return
+        val app = TARGETS[pkg] ?: return
+        if (targetRoots().none { it.first == pkg }) return
+        ocrBusy = true
+        val t0 = System.currentTimeMillis()
+        takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : TakeScreenshotCallback {
+            override fun onSuccess(s: ScreenshotResult) {
+                val hb = s.hardwareBuffer
+                val full = Bitmap.wrapHardwareBuffer(hb, s.colorSpace)?.copy(Bitmap.Config.ARGB_8888, false)
+                hb.close()
+                if (full == null) {
+                    ocrBusy = false
+                    return
+                }
+                val region = Rect(subRegion[pkg] ?: Rect(0, (full.height * 0.45).toInt(), full.width, full.height))
+                if (!region.intersect(0, 0, full.width, full.height) || region.height() < 10) {
+                    ocrBusy = false
+                    return
+                }
+                val crop = Bitmap.createBitmap(full, region.left, region.top, region.width(), region.height())
+                val ov = overlayRect()
+                val t1 = System.currentTimeMillis()
+                recognizer.process(InputImage.fromBitmap(crop, 0))
+                    .addOnSuccessListener { res ->
+                        val lines = res.textBlocks.filter { b ->
+                            val bb = b.boundingBox ?: return@filter true
+                            bb.offset(region.left, region.top)
+                            ov == null || !Rect.intersects(bb, ov)
+                        }.flatMap { b -> b.lines.map { it.text.trim() } }.filter { it.isNotEmpty() }
+                        val text = lines.joinToString(" / ")
+                        val ms = System.currentTimeMillis() - t0
+                        val ocrMs = System.currentTimeMillis() - t1
+                        if (text != lastOcrText) {
+                            lastOcrText = text
+                            val where = if (subRegion[pkg] != null) "subtitle view" else "lower screen"
+                            ProbeLog.add("ocr", "$app \"$text\" (${ms}ms total, ${ocrMs}ms ocr, $where ${region.toShortString()})")
+                            if (text.isNotEmpty()) setLive("$app OCR: $text")
+                        }
+                        ocrBusy = false
+                    }
+                    .addOnFailureListener { e ->
+                        ProbeLog.add("ocr", "$app failed: ${e.message}")
+                        ocrBusy = false
+                    }
+            }
+
+            override fun onFailure(code: Int) {
+                // Rate limit (3) is expected now and then; log the rest once per change.
+                if (code != ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT && lastOcrText != "fail$code") {
+                    lastOcrText = "fail$code"
+                    ProbeLog.add("ocr", "$app screenshot failed, code=$code")
+                }
+                ocrBusy = false
+            }
+        })
     }
 
     /** Share of sampled pixels in a horizontal band that are not near-black. */
