@@ -1,6 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Subtwin Probe</string>
-    <string name="service_name">Subtwin Probe</string>
-    <string name="service_desc">Test build. Reads on-screen text only inside Netflix, Crunchyroll and YouTube to check whether subtitles can be read. Nothing leaves the phone unless you press Share.</string>
+    <string name="app_name" translatable="false">Subtwin</string>
+    <string name="service_desc">Shows dual subtitles over Netflix, Crunchyroll and YouTube. It reads the subtitle on screen inside these three apps only. Text you type is never read, and screenshots for text recognition never leave your phone.</string>
+
+    <string name="tab_start">Start</string>
+    <string name="tab_langs">Languages</string>
+    <string name="tab_translate">Translation</string>
+    <string name="tab_voice">Spoken Captions</string>
+    <string name="tab_words">Words</string>
+
+    <string name="status_on">Subtwin is running</string>
+    <string name="status_off">Subtwin is off. Turn it on in Accessibility settings.</string>
+    <string name="open_accessibility">Accessibility settings</string>
+    <string name="open_app_info">App info</string>
+    <string name="restricted_hint">Switch greyed out? Open App info, tap the three-dot menu, then "Allow restricted settings", and try again.</string>
+    <string name="how_to">Open Netflix, Crunchyroll or YouTube and play something with subtitles on. Subtwin shows your learning language with pinyin and your own language over the video. Tap a word for its card, drag the panel to move it, tap the language chip to switch pairs.</string>
+    <string name="sw_enabled">Subtwin on</string>
+    <string name="sw_learn">Show the learning-language line</string>
+    <string name="sw_mine">Show my language</string>
+    <string name="sw_reading">Show pinyin / pronunciation</string>
+    <string name="sw_reading_unknown">Only above words I do not know yet</string>
+    <string name="text_size">Text size</string>
+
+    <string name="pairs_title">Your language pairs</string>
+    <string name="pairs_hint">Learning more than one language? Add a pair for each. Tap the chip on the subtitle panel to switch between them while you watch.</string>
+    <string name="pair_learn">I am learning</string>
+    <string name="pair_mine">My language</string>
+    <string name="pair_add">Add pair</string>
+    <string name="pair_use">Use</string>
+    <string name="pair_active">In use</string>
+    <string name="remove">Remove</string>
+
+    <string name="tr_provider">Translate lines with</string>
+    <string name="ai_provider">AI for word cards and \"Ask AI\"</string>
+    <string name="ai_same">Same as the line translator</string>
+    <string name="group_free">Free</string>
+    <string name="group_global">Global</string>
+    <string name="group_china">China market</string>
+    <string name="api_key">API key</string>
+    <string name="model">Model</string>
+    <string name="voice">Voice</string>
+    <string name="server">Server address (OpenAI-compatible, e.g. http://192.168.1.10:11434/v1)</string>
+    <string name="get_key">Get a key</string>
+    <string name="test">Test</string>
+    <string name="keys_note">Keys stay on this phone and are sent only to the provider you pick.</string>
+    <string name="default_value">Default: %1$s</string>
+
+    <string name="sw_tts">Spoken Captions on</string>
+    <string name="tts_provider">Voice from</string>
+    <string name="tts_read">Read out</string>
+    <string name="tts_read_learn">The learning-language line</string>
+    <string name="tts_read_mine">My language line</string>
+    <string name="sw_tap_speak">Say a word when I tap it</string>
+    <string name="speed">Voice speed</string>
+    <string name="speed_follow">Follow the video</string>
+    <string name="load_voices">Load my voices</string>
+
+    <string name="words_empty">No words yet. Tap a word in a subtitle, then Save or Known.</string>
+    <string name="words_export">Export CSV</string>
+    <string name="known_badge">known</string>
+
+    <string name="card_listen">Listen</string>
+    <string name="card_known">Known</string>
+    <string name="card_known_yes">Known ✓</string>
+    <string name="card_save">Save</string>
+    <string name="card_saved">Saved ✓</string>
+    <string name="card_ask_ai">Ask AI</string>
+    <string name="card_thinking">Thinking…</string>
 </resources>

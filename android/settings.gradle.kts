@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "SubtwinAndroid"
-include(":app")
+include(":app", ":probe")

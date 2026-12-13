@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_desc">Δείχνει διπλούς υπότιτλους πάνω από Netflix, Crunchyroll και YouTube. Διαβάζει τον υπότιτλο της οθόνης μόνο μέσα σε αυτές τις τρεις εφαρμογές. Ό,τι πληκτρολογείς δεν διαβάζεται ποτέ, και τα στιγμιότυπα για την αναγνώριση κειμένου δεν φεύγουν από το κινητό.</string>
+
+    <string name="tab_start">Αρχή</string>
+    <string name="tab_langs">Γλώσσες</string>
+    <string name="tab_translate">Μετάφραση</string>
+    <string name="tab_voice">Spoken Captions</string>
+    <string name="tab_words">Λέξεις</string>
+
+    <string name="status_on">Το Subtwin τρέχει</string>
+    <string name="status_off">Το Subtwin είναι κλειστό. Άνοιξέ το από τις ρυθμίσεις Προσβασιμότητας.</string>
+    <string name="open_accessibility">Ρυθμίσεις Προσβασιμότητας</string>
+    <string name="open_app_info">Πληροφορίες εφαρμογής</string>
+    <string name="restricted_hint">Ο διακόπτης είναι γκρι; Άνοιξε τις Πληροφορίες εφαρμογής, πάτα το μενού με τις τρεις τελείες, μετά «Να επιτρέπονται οι περιορισμένες ρυθμίσεις», και ξαναδοκίμασε.</string>
+    <string name="how_to">Άνοιξε Netflix, Crunchyroll ή YouTube και βάλε κάτι με υπότιτλους. Το Subtwin δείχνει πάνω από το βίντεο τη γλώσσα που μαθαίνεις με pinyin και τη δική σου γλώσσα. Πάτα μια λέξη για την κάρτα της, σύρε το πλαίσιο για να το μετακινήσεις, πάτα το κουμπάκι γλώσσας για να αλλάξεις ζευγάρι.</string>
+    <string name="sw_enabled">Subtwin ενεργό</string>
+    <string name="sw_learn">Γραμμή στη γλώσσα που μαθαίνω</string>
+    <string name="sw_mine">Γραμμή στη γλώσσα μου</string>
+    <string name="sw_reading">Pinyin / προφορά</string>
+    <string name="sw_reading_unknown">Μόνο πάνω από λέξεις που δεν ξέρω ακόμα</string>
+    <string name="text_size">Μέγεθος γραμμάτων</string>
+
+    <string name="pairs_title">Τα ζευγάρια γλωσσών σου</string>
+    <string name="pairs_hint">Μαθαίνεις πάνω από μία γλώσσα; Πρόσθεσε ένα ζευγάρι για την καθεμία. Την ώρα που βλέπεις, πάτα το κουμπάκι στο πλαίσιο για να αλλάξεις.</string>
+    <string name="pair_learn">Μαθαίνω</string>
+    <string name="pair_mine">Η γλώσσα μου</string>
+    <string name="pair_add">Προσθήκη</string>
+    <string name="pair_use">Χρήση</string>
+    <string name="pair_active">Σε χρήση</string>
+    <string name="remove">Αφαίρεση</string>
+
+    <string name="tr_provider">Μετάφραση γραμμών με</string>
+    <string name="ai_provider">AI για κάρτες λέξεων και «Ρώτα το AI»</string>
+    <string name="ai_same">Ίδιο με τη μετάφραση γραμμών</string>
+    <string name="group_free">Δωρεάν</string>
+    <string name="group_global">Διεθνή</string>
+    <string name="group_china">Αγορά Κίνας</string>
+    <string name="api_key">Κλειδί API</string>
+    <string name="model">Μοντέλο</string>
+    <string name="voice">Φωνή</string>
+    <string name="server">Διεύθυνση server (συμβατός με OpenAI, π.χ. http://192.168.1.10:11434/v1)</string>
+    <string name="get_key">Πάρε κλειδί</string>
+    <string name="test">Δοκιμή</string>
+    <string name="keys_note">Τα κλειδιά μένουν στο κινητό και στέλνονται μόνο στην υπηρεσία που διαλέγεις.</string>
+    <string name="default_value">Προεπιλογή: %1$s</string>
+
+    <string name="sw_tts">Spoken Captions ενεργά</string>
+    <string name="tts_provider">Φωνή από</string>
+    <string name="tts_read">Ανάγνωση</string>
+    <string name="tts_read_learn">Της γραμμής που μαθαίνω</string>
+    <string name="tts_read_mine">Της γραμμής στη γλώσσα μου</string>
+    <string name="sw_tap_speak">Να ακούγεται η λέξη όταν την πατάω</string>
+    <string name="speed">Ταχύτητα φωνής</string>
+    <string name="speed_follow">Ίδια με το βίντεο</string>
+    <string name="load_voices">Φόρτωσε τις φωνές μου</string>
+
+    <string name="words_empty">Δεν έχεις λέξεις ακόμα. Πάτα μια λέξη σε υπότιτλο και μετά Αποθήκευση ή Την ξέρω.</string>
+    <string name="words_export">Εξαγωγή CSV</string>
+    <string name="known_badge">γνωστή</string>
+
+    <string name="card_listen">Άκου</string>
+    <string name="card_known">Την ξέρω</string>
+    <string name="card_known_yes">Την ξέρω ✓</string>
+    <string name="card_save">Αποθήκευση</string>
+    <string name="card_saved">Αποθηκεύτηκε ✓</string>
+    <string name="card_ask_ai">Ρώτα το AI</string>
+    <string name="card_thinking">Σκέφτεται…</string>
+</resources>

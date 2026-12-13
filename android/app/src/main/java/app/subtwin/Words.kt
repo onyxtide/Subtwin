@@ -1,0 +1,106 @@
+package app.subtwin
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+
+/**
+ * Your word list (the Words tab): every word you save or mark as known, with its
+ * reading and its translation in your language. Known words lose their pinyin in
+ * the overlay, the same rule as the extension.
+ */
+object Words {
+    data class Word(
+        val word: String,
+        val lang: String,
+        var reading: String,
+        var translation: String,
+        var known: Boolean,
+        val time: Long,
+    )
+
+    private var list: MutableList<Word>? = null
+    private lateinit var file: File
+    private val listeners = mutableListOf<() -> Unit>()
+
+    @Synchronized
+    fun init(ctx: Context) {
+        if (list != null) return
+        file = File(ctx.filesDir, "words.json")
+        val l = mutableListOf<Word>()
+        if (file.exists()) {
+            try {
+                val a = JSONArray(file.readText())
+                for (i in 0 until a.length()) {
+                    val o = a.getJSONObject(i)
+                    l.add(
+                        Word(
+                            o.getString("w"), o.optString("lang"), o.optString("r"), o.optString("t"),
+                            o.optBoolean("k"), o.optLong("time")
+                        )
+                    )
+                }
+            } catch (_: Exception) {
+            }
+        }
+        list = l
+    }
+
+    private fun base(lang: String) = lang.substringBefore('-').lowercase()
+
+    @Synchronized
+    fun all(): List<Word> = list.orEmpty().sortedByDescending { it.time }
+
+    @Synchronized
+    fun find(word: String, lang: String): Word? =
+        list.orEmpty().firstOrNull { it.word.equals(word, ignoreCase = true) && base(it.lang) == base(lang) }
+
+    fun isKnown(word: String, lang: String) = find(word, lang)?.known == true
+
+    @Synchronized
+    fun save(word: String, lang: String, reading: String, translation: String, known: Boolean) {
+        val l = list ?: return
+        val w = find(word, lang)
+        if (w == null) {
+            l.add(Word(word, lang, reading, translation, known, System.currentTimeMillis()))
+        } else {
+            if (reading.isNotBlank()) w.reading = reading
+            if (translation.isNotBlank()) w.translation = translation
+            w.known = known
+        }
+        persist()
+    }
+
+    @Synchronized
+    fun remove(word: Word) {
+        list?.remove(word)
+        persist()
+    }
+
+    private fun persist() {
+        val a = JSONArray()
+        for (w in list.orEmpty()) {
+            a.put(
+                JSONObject().put("w", w.word).put("lang", w.lang).put("r", w.reading).put("t", w.translation)
+                    .put("k", w.known).put("time", w.time)
+            )
+        }
+        try {
+            file.writeText(a.toString())
+        } catch (_: Exception) {
+        }
+        listeners.toList().forEach { it() }
+    }
+
+    fun listen(l: () -> Unit) = listeners.add(l)
+    fun unlisten(l: () -> Unit) = listeners.remove(l)
+
+    /** CSV that Anki and spreadsheets can import: word, reading, translation, language, known. */
+    fun csv(): String {
+        fun q(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
+        val sb = StringBuilder("word,reading,translation,language,known\n")
+        for (w in all()) sb.append(listOf(q(w.word), q(w.reading), q(w.translation), q(w.lang), if (w.known) "1" else "0").joinToString(",")).append('\n')
+        return sb.toString()
+    }
+}
