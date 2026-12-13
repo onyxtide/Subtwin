@@ -26,7 +26,7 @@ for lang, d in DIRS.items():
     for k, v in tr.items():
         for ph in re.findall(r"%\d\$[sd]", enval.get(k, "")):
             if ph not in v: print(lang, "placeholder", k); ok = False
-        if "—" in v or " – " in v: print(lang, "dash", k); ok = False
+        if chr(0x2014) in v or (" " + chr(0x2013) + " ") in v: print(lang, "dash", k); ok = False
     if missing or extra: print(lang, "missing", missing, "extra", extra); ok = False
     out = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
     for k in keys:
