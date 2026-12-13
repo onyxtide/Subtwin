@@ -78,6 +78,19 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("diag", true)
         set(v) = p.edit().putBoolean("diag", v).apply()
 
+    /** Chinese tone colours: "off", "pinyin" (the pinyin only) or "both" (pinyin and characters). */
+    var toneColors: String
+        get() = p.getString("toneColors", "off") ?: "off"
+        set(v) = p.edit().putString("toneColors", v).apply()
+    /** Active recall: your-language line hidden until you tap it, hidden again on the next line. */
+    var blurNative: Boolean
+        get() = p.getBoolean("blurNative", false)
+        set(v) = p.edit().putBoolean("blurNative", v).apply()
+    /** Switch to the saved pair whose learning language the subtitles are in. */
+    var pairAuto: Boolean
+        get() = p.getBoolean("pairAuto", true)
+        set(v) = p.edit().putBoolean("pairAuto", v).apply()
+
     /** Panel background opacity in percent (0 = text only, with a shadow). */
     var bgOpacity: Int
         get() = p.getInt("bgOpacity", 85)

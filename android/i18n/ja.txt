@@ -1,0 +1,115 @@
+service_desc|Netflix、Crunchyroll、YouTube の上に二か国語字幕を表示します。画面上の字幕を読むのはこの3つのアプリ内だけです。入力した文字は決して読まれず、文字認識用のスクリーンショットが端末の外に出ることはありません。
+tab_start|ホーム
+tab_langs|言語
+tab_translate|翻訳
+tab_voice|字幕の読み上げ
+tab_words|単語
+status_on|Subtwin は動作中です
+status_off|Subtwin はオフです。ユーザー補助の設定でオンにしてください。
+open_accessibility|ユーザー補助の設定
+open_app_info|アプリ情報
+restricted_hint|スイッチがグレーですか？アプリ情報を開き、右上の3点メニューから「制限付き設定を許可」をタップして、もう一度お試しください。
+how_to|Netflix、Crunchyroll、YouTube を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルはドラッグで移動、言語チップのタップでペアを切り替えます。
+sw_enabled|Subtwin オン
+sw_learn|学習中の言語の行を表示
+sw_mine|自分の言語を表示
+sw_reading|ピンイン / 読みを表示
+sw_reading_unknown|まだ知らない単語の上だけ
+text_size|文字サイズ
+pairs_title|言語ペア
+pairs_hint|複数の言語を学んでいますか？言語ごとにペアを追加してください。視聴中は字幕パネルのチップをタップして切り替えられます。
+pair_learn|学習中の言語
+pair_mine|自分の言語
+pair_add|ペアを追加
+pair_use|使う
+pair_active|使用中
+remove|削除
+tr_provider|行の翻訳に使うサービス
+ai_provider|単語カードと「AI に質問」用の AI
+ai_same|行の翻訳と同じ
+group_free|無料
+group_global|海外
+group_china|中国市場
+api_key|API キー
+model|モデル
+voice|声
+server|サーバーアドレス（OpenAI 互換、例 http://192.168.1.10:11434/v1）
+get_key|キーを取得
+test|テスト
+keys_note|キーはこの端末に保存され、選んだサービスにだけ送られます。
+default_value|既定: %1$s
+sw_tts|字幕の読み上げオン
+tts_provider|音声の提供元
+tts_read|読み上げる行
+tts_read_learn|学習中の言語の行
+tts_read_mine|自分の言語の行
+sw_tap_speak|タップした単語を読み上げる
+speed|読み上げ速度
+speed_follow|動画に合わせる
+load_voices|自分の声を読み込む
+words_empty|まだ単語がありません。字幕の単語をタップして、保存か「知ってる」を押してください。
+words_export|CSV に書き出す
+known_badge|知ってる
+card_listen|聞く
+card_known|知ってる
+card_known_yes|知ってる ✓
+card_save|保存
+card_saved|保存済み ✓
+card_ask_ai|AI に質問
+card_thinking|考え中…
+version_label|バージョン %1$s
+words_exported|ファイルを保存しました。
+words_export_failed|ファイルを保存できませんでした。
+no_app|これを開けるアプリがこの端末にありません。
+old_android|この端末は Android 10 以前です。Netflix と Crunchyroll には Android 11 が必要です。YouTube は使えます。
+diag_title|診断
+sw_diag|パネルに状態の行を表示
+diag_hint|グレーの行は Subtwin に見えているものを示します: アプリ、プレーヤーを見つけたか、スクリーンショット、文字認識。うまく動かないときは、これ（またはスクリーンショット）を送ってください。
+share_diag|診断を共有
+diag_empty|まだ記録がありません。先に字幕付きの動画を再生してください。
+pair_same|異なる2つの言語を選んでください。
+pair_exists|このペアはすでにあります。
+site_pick|キーはどちらのプラットフォームのものですか？
+server_optional|サーバーアドレス（空欄で既定）
+optional|（任意）
+load_models|モデルを読み込む
+no_models|このサービスはモデルを返しませんでした。
+tap_model|使うモデルをタップしてください。
+google_note|無料、キー不要。Google が「リクエストが多すぎます」と返したとき（混雑したネットワークは制限されます）、しばらく端末の翻訳が代わりに使われます。
+device_note|無料・オフラインで回数制限なし。各言語は一度だけダウンロードします（約 30 MB）。品質は Google や AI モデルより下です。
+ai_needs_llm|「AI に質問」には AI モデルが必要です。ここで選んでください。
+speed_note|「動画に合わせる」は、Netflix の速度ボタンと、開いている間の YouTube の速度メニューを読み取ります。
+words_all|すべて
+words_study|学習中
+words_known|知ってる
+words_search|検索
+words_count|%1$d 語
+words_remove_q|「%1$s」を単語から削除しますか？
+cancel|キャンセル
+chip_voice_on|音声オン
+chip_voice_off|音声オフ
+card_close|閉じる
+note_phone_fallback|Google が混雑しているため、端末で翻訳しています。
+bg_opacity|パネルの背景
+reset_position|パネルの位置を戻す
+reset_position_done|パネルが最初の位置に戻ります。
+sw_duck|読み上げ中は動画の音を下げる
+duck_hint|読み上げのたびに Android が動画の音量を下げ、終わると戻します。下げる代わりに一時停止するアプリがあれば、オフにしてください。
+azure_region|リージョン（例 westeurope）または完全なアドレス
+tap_voice|声をタップして選び、テストで試聴できます。
+tap_to_show|タップして翻訳を表示
+chip_lines|履歴
+lines_title|最近の行
+lines_empty|まだ行がありません。動画の再生中にここに表示されます。
+backup_save|単語をバックアップ
+backup_load|復元
+backup_hint|バックアップファイルは Chrome 拡張機能（設定 > 概要）と同じなので、単語を双方向に移せます。復元は単語を追加するだけで、削除はしません。
+backup_bad|このファイルは Subtwin のバックアップではありません。
+backup_done|復元しました。新しい単語を %1$d 語追加しました。
+words_anki|Anki 用に書き出す
+sw_recall|タップするまで自分の言語を隠す（アクティブリコール）
+tone_colors|中国語の声調カラー
+tone_off|オフ
+tone_pinyin|ピンイン
+tone_both|ピンインと漢字
+sw_pair_auto|動画の言語でペアを選ぶ

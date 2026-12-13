@@ -126,6 +126,14 @@ object Providers {
         val needsKey: Boolean = true,
         val editableBase: Boolean = false,
         val keyUrl: String = "",
+        /** Suggested voices, shown as a tappable list under the voice field. */
+        val voices: List<String> = emptyList(),
+        val models: List<String> = emptyList(),
+        val sites: List<Site> = emptyList(),
+        /** Azure: the server field holds the resource's region (westeurope) or its full host. */
+        val needsRegion: Boolean = false,
+        /** Google Cloud TTS picks the model from the voice: no model field. */
+        val hasModel: Boolean = true,
     )
 
     val SPEECH = listOf(
@@ -141,8 +149,47 @@ object Providers {
             "https://api.openai.com/v1", "gpt-4o-mini-tts", "alloy", keyUrl = "https://platform.openai.com/api-keys"
         ),
         Tts(
+            "google-tts", "Google Cloud TTS (Chirp 3 HD)", "google-tts", Tier.GLOBAL,
+            "https://texttospeech.googleapis.com", "", "Kore", keyUrl = "https://console.cloud.google.com/apis/credentials",
+            // Chirp 3 HD family names: the language is added from the line being read.
+            voices = listOf(
+                "Kore", "Aoede", "Leda", "Zephyr", "Despina", "Callirrhoe", "Autonoe", "Erinome", "Gacrux", "Sulafat",
+                "Puck", "Charon", "Fenrir", "Orus", "Iapetus", "Enceladus", "Algenib", "Achird", "Schedar", "Umbriel",
+            ),
+            hasModel = false,
+        ),
+        Tts(
+            "azure-speech", "Azure Speech", "azure-speech", Tier.GLOBAL,
+            "", "", "en-US-AvaMultilingualNeural",
+            keyUrl = "https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices",
+            // Multilingual voices follow the language of the text.
+            voices = listOf(
+                "en-US-AvaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-EmmaMultilingualNeural",
+                "en-US-BrianMultilingualNeural", "zh-CN-XiaoxiaoMultilingualNeural", "zh-CN-YunfanMultilingualNeural",
+                "ja-JP-MasaruMultilingualNeural", "ko-KR-HyunsuMultilingualNeural", "de-DE-SeraphinaMultilingualNeural",
+                "fr-FR-VivienneMultilingualNeural", "es-ES-ArabellaMultilingualNeural", "it-IT-IsabellaMultilingualNeural",
+            ),
+            needsRegion = true, hasModel = false,
+        ),
+        Tts(
             "elevenlabs", "ElevenLabs", "elevenlabs", Tier.GLOBAL,
-            "https://api.elevenlabs.io", "eleven_multilingual_v2", "", keyUrl = "https://elevenlabs.io/app/settings/api-keys"
+            "https://api.elevenlabs.io", "eleven_multilingual_v2", "", keyUrl = "https://elevenlabs.io/app/settings/api-keys",
+            models = listOf("eleven_multilingual_v2", "eleven_turbo_v2_5", "eleven_flash_v2_5", "eleven_v3"),
+        ),
+        Tts(
+            "qwen-tts", "Alibaba Qwen-TTS", "qwen-tts", Tier.CHINA,
+            "https://dashscope.aliyuncs.com", "qwen3-tts-flash", "Cherry",
+            keyUrl = "https://bailian.console.aliyun.com/?apiKey=1",
+            // Mandarin voices of both genders, international ones, and the dialects.
+            voices = listOf(
+                "Cherry", "Serena", "Ethan", "Chelsie", "Momo", "Vivian", "Moon", "Kai", "Neil", "Jennifer", "Ryan",
+                "Katerina", "Dylan", "Jada", "Sunny", "Eric", "Rocky", "Kiki", "Li", "Peter",
+            ),
+            models = listOf("qwen3-tts-flash", "qwen3-tts-instruct-flash", "qwen-tts"),
+            sites = listOf(
+                Site("China", "https://dashscope.aliyuncs.com", "https://bailian.console.aliyun.com/?apiKey=1"),
+                Site("Global", "https://dashscope-intl.aliyuncs.com", "https://modelstudio.console.alibabacloud.com/?tab=model#/api-key"),
+            ),
         ),
     )
 
