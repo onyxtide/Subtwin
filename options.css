@@ -952,3 +952,6 @@ body { font-size: 14.5px; }
 .ohover-own:not([hidden]) { display: grid; grid-template-columns: max-content 1fr; gap: 10px 12px; align-items: center; }
 .ohover-own > .orow { display: contents; }
 .ohover-own > .ohint { grid-column: 1 / -1; }
+
+/* Subtitles in the picture: one switch per site, in a row that wraps. */
+.ocr-sites { display: flex; flex-wrap: wrap; gap: 10px 22px; }

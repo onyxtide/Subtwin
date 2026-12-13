@@ -9,7 +9,7 @@
     "message": "Doble undertekster for språklæring"
   },
   "disclaimer": {
-    "message": "Ikke tilknyttet YouTube, Netflix, Crunchyroll eller Google."
+    "message": "Ikke tilknyttet YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili eller Google."
   },
   "enableTitle": {
     "message": "Slå på / av"
@@ -630,7 +630,7 @@
     "message": "Gjettet ut fra nettleserens språkinnstillinger da utvidelsen ble installert. Endre det her hvis gjetningen er feil: popupen kan endre det når som helst."
   },
   "aboutBlurb": {
-    "message": "Subtwin viser originallinjen og oversettelsen din sammen på YouTube, Netflix og Crunchyroll, med pinyin, en liste over ord du kan og opplesning, så du lærer mens du ser. Åpen kildekode, gratis, uten reklame."
+    "message": "Subtwin viser originallinjen og oversettelsen din sammen på YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili, med pinyin, en liste over ord du kan og opplesning, så du lærer mens du ser. Åpen kildekode, gratis, uten reklame."
   },
   "aboutPrivacy": {
     "message": "Utvidelsen har ingen server hos oss og samler ingen statistikk. Undertekst går bare til tjenester du har valgt: oversettelsestjenesten du plukker og, hvis du slår dem på, taletjenesten for opplesing og leverandøren du har satt opp for sammendrag. Med din egen nøkkel lagres nøkkelen bare på denne datamaskinen."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Les undertekster i bildet"
+  },
+  "menuOcrArea": {
+    "message": "Hvor undertekstene er i bildet"
+  },
+  "menuSrcOcr": {
+    "message": "Kilde: undertekster lest fra bildet"
+  },
+  "ocrLoading": {
+    "message": "Bildeleseren gjøres klar (engangsnedlasting på rundt 2 MB per språk)."
+  },
+  "ocrBlocked": {
+    "message": "Dette nettstedet tillater ikke at bildet leses."
+  },
+  "ocrBlack": {
+    "message": "Bildet i denne videoen er beskyttet og kan ikke leses."
+  },
+  "ocrNoLang": {
+    "message": "Den innebygde leseren kan ikke lese dette språket. Velg undertekstspråk i Innstillinger."
+  },
+  "ocrAiNoVision": {
+    "message": "AI-modellen din kan ikke lese bilder. Velg en som kan, eller den innebygde leseren."
+  },
+  "ocrAiSetup": {
+    "message": "AI-leseren trenger leverandør, nøkkel og modell i Innstillinger."
+  },
+  "ocrFailed": {
+    "message": "Undertekstene i bildet kunne ikke leses. Sjekk tilkoblingen."
+  },
+  "ocrOffer": {
+    "message": "Ingen undertekstspor. Hvis undertekstene er i bildet, kan Subtwin lese dem."
+  },
+  "ocrOfferBtn": {
+    "message": "Les dem fra bildet"
+  },
+  "ocrAreaTip": {
+    "message": "Dra kantene rundt undertekstene. Bare denne delen av bildet leses."
+  },
+  "ocrAreaReset": {
+    "message": "Tilbakestill"
+  },
+  "ocrAreaDone": {
+    "message": "Ferdig"
+  },
+  "optNavPicture": {
+    "message": "Undertekster i bildet"
+  },
+  "pictureIntro": {
+    "message": "Undertekster som er en del av bildet (brent inn, som det meste på bilibili), leses fra videobildet og oversettes."
+  },
+  "ocrSitesLabel": {
+    "message": "Les bildet på"
+  },
+  "ocrSitesHint": {
+    "message": "Bare for videoer uten undertekstspor. Aldri på Netflix, Prime Video eller Disney+: der er undertekstene tekst og bildet beskyttet."
+  },
+  "ocrPreferLabel": {
+    "message": "Les bildet selv når det finnes et undertekstspor"
+  },
+  "ocrLangLabel": {
+    "message": "Språk for undertekstene i bildet"
+  },
+  "ocrLangAuto": {
+    "message": "Språket jeg lærer"
+  },
+  "ocrEngineLabel": {
+    "message": "Leser"
+  },
+  "ocrEngineLocal": {
+    "message": "Innebygd (på denne datamaskinen, gratis)"
+  },
+  "ocrEngineAi": {
+    "message": "Min AI-modell (må kunne lese bilder)"
+  },
+  "ocrEngineHint": {
+    "message": "Innebygd: kjører på denne datamaskinen og laster ned hvert språks modell én gang (rundt 2 MB). Min AI-modell: tekststripen sendes som bilde til oversettelsesmodellen din, én forespørsel per ny linje; bedre på vanskelige bakgrunner."
+  },
+  "ocrAreaHint": {
+    "message": "Bare stripen med undertekstene leses. For å flytte den, åpne Subtwin-menyen i spilleren og velg «Hvor undertekstene er i bildet»."
   }
 }

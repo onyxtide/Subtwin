@@ -9,7 +9,7 @@
     "message": "語学学習のための二重字幕"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll および Google とは関係ありません。"
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili および Google とは関係ありません。"
   },
   "enableTitle": {
     "message": "有効 / 無効"
@@ -534,7 +534,7 @@
     "message": "バージョン"
   },
   "aboutBlurb": {
-    "message": "Subtwin は YouTube、Netflix、Crunchyroll で原文と翻訳を同時に表示し、ピンイン、覚えた単語のリスト、音声字幕も備えています。見ながら学べます。オープンソース、無料、広告なし。"
+    "message": "Subtwin は YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili で原文と翻訳を同時に表示し、ピンイン、覚えた単語のリスト、音声字幕も備えています。見ながら学べます。オープンソース、無料、広告なし。"
   },
   "aboutPrivacy": {
     "message": "この拡張機能に当社のサーバーはなく、統計も収集しません。字幕テキストは、選んだ翻訳サービスと、有効にした場合は音声字幕用の音声プロバイダーおよび要約用に設定したプロバイダーにのみ送られます。自分のキーを使う場合、キーはこのパソコンにのみ保存されます。"
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "映像内の字幕を読み取る"
+  },
+  "menuOcrArea": {
+    "message": "映像内の字幕の位置"
+  },
+  "menuSrcOcr": {
+    "message": "ソース：映像から読み取った字幕"
+  },
+  "ocrLoading": {
+    "message": "映像の読み取りを準備中です（言語ごとに一度だけ約 2 MB をダウンロード）。"
+  },
+  "ocrBlocked": {
+    "message": "このサイトでは映像を読み取れません。"
+  },
+  "ocrBlack": {
+    "message": "この動画の映像は保護されているため読み取れません。"
+  },
+  "ocrNoLang": {
+    "message": "内蔵の読み取りはこの言語に対応していません。設定で字幕の言語を選んでください。"
+  },
+  "ocrAiNoVision": {
+    "message": "お使いの AI モデルは画像を読めません。画像を読めるモデルか、内蔵の読み取りを選んでください。"
+  },
+  "ocrAiSetup": {
+    "message": "AI での読み取りには、設定でプロバイダー、キー、モデルが必要です。"
+  },
+  "ocrFailed": {
+    "message": "映像内の字幕を読み取れませんでした。接続を確認してください。"
+  },
+  "ocrOffer": {
+    "message": "字幕トラックがありません。字幕が映像に焼き込まれていれば、Subtwin が読み取れます。"
+  },
+  "ocrOfferBtn": {
+    "message": "映像から読み取る"
+  },
+  "ocrAreaTip": {
+    "message": "枠の端をドラッグして字幕を囲んでください。映像のこの部分だけを読み取ります。"
+  },
+  "ocrAreaReset": {
+    "message": "リセット"
+  },
+  "ocrAreaDone": {
+    "message": "完了"
+  },
+  "optNavPicture": {
+    "message": "映像内の字幕"
+  },
+  "pictureIntro": {
+    "message": "映像に焼き込まれた字幕（bilibili の多くの動画など）を動画のフレームから読み取り、翻訳します。"
+  },
+  "ocrSitesLabel": {
+    "message": "映像を読み取るサイト"
+  },
+  "ocrSitesHint": {
+    "message": "字幕トラックのない動画だけが対象です。Netflix、Prime Video、Disney+ では読み取りません。字幕はテキストで、映像は保護されています。"
+  },
+  "ocrPreferLabel": {
+    "message": "字幕トラックがあっても映像を読み取る"
+  },
+  "ocrLangLabel": {
+    "message": "映像内の字幕の言語"
+  },
+  "ocrLangAuto": {
+    "message": "学習中の言語"
+  },
+  "ocrEngineLabel": {
+    "message": "読み取り方法"
+  },
+  "ocrEngineLocal": {
+    "message": "内蔵（このパソコンで動作、無料）"
+  },
+  "ocrEngineAi": {
+    "message": "自分の AI モデル（画像を読めるもの）"
+  },
+  "ocrEngineHint": {
+    "message": "内蔵：このパソコンで動作し、言語ごとのモデルを一度だけダウンロードします（約 2 MB）。AI モデル：字幕の帯を画像として翻訳用モデルに送ります。新しい行ごとに 1 リクエストで、複雑な背景に強くなります。"
+  },
+  "ocrAreaHint": {
+    "message": "字幕のある帯だけを読み取ります。位置を変えるには、プレーヤーで Subtwin のメニューを開き「映像内の字幕の位置」を選びます。"
   }
 }

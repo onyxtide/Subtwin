@@ -3709,11 +3709,85 @@ const OWN_PAGE = chrome.runtime.getURL("");
 function fromOwnPage(sender) {
   return !!sender && typeof sender.url === "string" && sender.url.indexOf(OWN_PAGE) === 0;
 }
+// ---- reading subtitles from the picture (OCR) --------------------------------
+// content.js (ocr.js) sends the cleaned-up subtitle strip of the video frame.
+// The built-in reader is Tesseract, which needs a worker, which a service
+// worker cannot start: it runs in the extension's offscreen page, opened on
+// first use. The AI reader is the reader's own model (it must accept images).
+const OCR_DOC = "ocr/offscreen.html";
+let ocrDocOpening = null;
+async function ensureOcrDoc() {
+  try {
+    if (chrome.runtime.getContexts) {
+      const have = await chrome.runtime.getContexts({
+        contextTypes: ["OFFSCREEN_DOCUMENT"], documentUrls: [chrome.runtime.getURL(OCR_DOC)]
+      });
+      if (have && have.length) return;
+    }
+  } catch (_e) { /* older Chrome: try to create and accept "already exists" */ }
+  if (!ocrDocOpening) {
+    ocrDocOpening = chrome.offscreen.createDocument({
+      url: OCR_DOC,
+      reasons: ["WORKERS"],
+      justification: "Reads subtitles that are burned into the video picture (text recognition in a worker)."
+    }).catch((e) => {
+      if (!/single offscreen|already/i.test(String(e && e.message))) throw e;
+    }).finally(() => { ocrDocOpening = null; });
+  }
+  await ocrDocOpening;
+}
+const OCR_LANG_RE = /^[a-z]{3}(?:_[a-z]{3,4})?$/;
+async function ocrLocal(op, lang, image) {
+  if (!OCR_LANG_RE.test(String(lang || ""))) return { ok: false, code: "nolang" };
+  await ensureOcrDoc();
+  const r = await chrome.runtime.sendMessage({ target: "ocr-offscreen", op, lang, image });
+  return r || { ok: false, code: "ocr" };
+}
+// One line of instruction, the strip as an image. The answer is the text as
+// seen, line for line, or NONE.
+async function ocrAi(image) {
+  const target = await resolveByo({});
+  if (target.provider.kind !== "llm") return { ok: false, code: "aiNoVision" };
+  const messages = [
+    { role: "system", content: "You read subtitles from video frames. Answer with the subtitle text exactly as written, " +
+      "one line per subtitle line, in its original language and script. No translation, no comments, no quotes, no dashes " +
+      "added. If the image holds no subtitle text, answer NONE." },
+    { role: "user", content: [
+      { type: "text", text: "The subtitle text in this image:" },
+      { type: "image_url", image_url: { url: image } }
+    ] }
+  ];
+  let out;
+  try {
+    out = await llmOnce([""], "", target, { messages, unpack: (c) => [String(c || "")] });
+  } catch (e) {
+    const code = (e && e.code) || "ocr";
+    // A model without eyes answers 400 about the image part.
+    return { ok: false, code: code === "badRequest" || code === "http400" ? "aiNoVision" : code };
+  }
+  const text = noDash(String((out && out[0]) || "").replace(/^```[^\n]*\n?|\n?```$/g, "").trim());
+  if (!text || /^NONE\.?$/i.test(text)) return { ok: true, lines: [] };
+  return { ok: true, lines: text.split(/\r?\n/).map((t) => ({ text: t, conf: null })) };
+}
+function onOcrMessage(msg, sender, sendResponse) {
+  if (sender && sender.id && sender.id !== chrome.runtime.id) { sendResponse({ ok: false, code: "refused" }); return false; }
+  const image = typeof msg.image === "string" && /^data:image\/(png|jpeg);base64,/.test(msg.image) &&
+    msg.image.length < 4000000 ? msg.image : "";
+  let job;
+  if (msg.type === "ocrPrepare") job = ocrLocal("prepare", msg.lang, "");
+  else if (!image) job = Promise.resolve({ ok: false, code: "badImage" });
+  else if (msg.engine === "ai") job = cfgReady.then(() => ocrAi(image));
+  else job = ocrLocal("read", msg.lang, image);
+  job.then((r) => sendResponse(r), (e) => sendResponse({ ok: false, code: (e && e.code) || "ocr" }));
+  return true;
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && PAGE_ONLY.has(msg.type) && !fromOwnPage(sender)) {
     sendResponse({ ok: false, code: "refused" });
     return false;
   }
+  if (msg && (msg.type === "ocr" || msg.type === "ocrPrepare")) return onOcrMessage(msg, sender, sendResponse);
   // A word voice named in the message (provider + voice) is a settings-page
   // preview too; from a web page only the stored choice applies.
   if (msg && msg.type === "ttsSpeak" && !fromOwnPage(sender) && msg.word && typeof msg.word === "object") {

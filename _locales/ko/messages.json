@@ -9,7 +9,7 @@
     "message": "언어 학습용 이중 자막"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll 또는 Google과 제휴하지 않습니다."
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili 또는 Google과 제휴하지 않습니다."
   },
   "enableTitle": {
     "message": "켜기 / 끄기"
@@ -534,7 +534,7 @@
     "message": "버전"
   },
   "aboutBlurb": {
-    "message": "Subtwin은 YouTube, Netflix, Crunchyroll에서 원문과 번역을 함께 보여 주며, 병음, 아는 단어 목록, 소리 내어 읽기를 제공해 보면서 배울 수 있습니다. 오픈 소스, 무료, 광고 없음."
+    "message": "Subtwin은 YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili에서 원문과 번역을 함께 보여 주며, 병음, 아는 단어 목록, 소리 내어 읽기를 제공해 보면서 배울 수 있습니다. 오픈 소스, 무료, 광고 없음."
   },
   "aboutPrivacy": {
     "message": "이 확장 프로그램에는 자체 서버가 없으며 통계를 수집하지 않습니다. 자막 텍스트는 선택한 서비스로만 전송됩니다. 고른 번역 서비스와, 켠 경우 읽어 주기용 음성 제공업체 및 요약을 위해 설정한 제공업체입니다. 본인 키를 쓰면 키는 이 컴퓨터에만 저장됩니다."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "화면 속 자막 읽기"
+  },
+  "menuOcrArea": {
+    "message": "화면에서 자막의 위치"
+  },
+  "menuSrcOcr": {
+    "message": "출처: 화면에서 읽은 자막"
+  },
+  "ocrLoading": {
+    "message": "화면 읽기를 준비하는 중입니다(언어마다 한 번만 약 2 MB 다운로드)."
+  },
+  "ocrBlocked": {
+    "message": "이 사이트는 화면 읽기를 허용하지 않습니다."
+  },
+  "ocrBlack": {
+    "message": "이 동영상의 화면은 보호되어 있어 읽을 수 없습니다."
+  },
+  "ocrNoLang": {
+    "message": "내장 읽기는 이 언어를 지원하지 않습니다. 설정에서 자막 언어를 선택하세요."
+  },
+  "ocrAiNoVision": {
+    "message": "AI 모델이 이미지를 읽지 못합니다. 이미지를 읽는 모델이나 내장 읽기를 선택하세요."
+  },
+  "ocrAiSetup": {
+    "message": "AI 읽기에는 설정에서 제공업체, 키, 모델이 필요합니다."
+  },
+  "ocrFailed": {
+    "message": "화면 속 자막을 읽지 못했습니다. 연결을 확인하세요."
+  },
+  "ocrOffer": {
+    "message": "자막 트랙이 없습니다. 자막이 화면에 박혀 있다면 Subtwin이 읽을 수 있습니다."
+  },
+  "ocrOfferBtn": {
+    "message": "화면에서 읽기"
+  },
+  "ocrAreaTip": {
+    "message": "가장자리를 끌어 자막을 둘러싸세요. 화면의 이 부분만 읽습니다."
+  },
+  "ocrAreaReset": {
+    "message": "초기화"
+  },
+  "ocrAreaDone": {
+    "message": "완료"
+  },
+  "optNavPicture": {
+    "message": "화면 속 자막"
+  },
+  "pictureIntro": {
+    "message": "화면에 박힌 자막(bilibili의 대부분 영상처럼)을 동영상 프레임에서 읽어 번역합니다."
+  },
+  "ocrSitesLabel": {
+    "message": "화면을 읽을 사이트"
+  },
+  "ocrSitesHint": {
+    "message": "자막 트랙이 없는 동영상에만 사용합니다. Netflix, Prime Video, Disney+에서는 읽지 않습니다. 자막이 텍스트이고 화면이 보호되기 때문입니다."
+  },
+  "ocrPreferLabel": {
+    "message": "자막 트랙이 있어도 화면 읽기"
+  },
+  "ocrLangLabel": {
+    "message": "화면 속 자막의 언어"
+  },
+  "ocrLangAuto": {
+    "message": "내가 배우는 언어"
+  },
+  "ocrEngineLabel": {
+    "message": "읽기 방식"
+  },
+  "ocrEngineLocal": {
+    "message": "내장(이 컴퓨터에서 실행, 무료)"
+  },
+  "ocrEngineAi": {
+    "message": "내 AI 모델(이미지를 읽을 수 있어야 함)"
+  },
+  "ocrEngineHint": {
+    "message": "내장: 이 컴퓨터에서 실행되며 언어별 모델을 한 번만 내려받습니다(약 2 MB). AI 모델: 자막 띠를 이미지로 번역 모델에 보내며, 새 줄마다 요청 1회입니다. 복잡한 배경에서 더 정확합니다."
+  },
+  "ocrAreaHint": {
+    "message": "자막이 있는 띠만 읽습니다. 옮기려면 플레이어에서 Subtwin 메뉴를 열고 \"화면에서 자막의 위치\"를 선택하세요."
   }
 }

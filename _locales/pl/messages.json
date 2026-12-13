@@ -9,7 +9,7 @@
     "message": "Podwójne napisy do nauki języków"
   },
   "disclaimer": {
-    "message": "Niepowiązane z YouTube, Netflix, Crunchyroll ani Google."
+    "message": "Niepowiązane z YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ani Google."
   },
   "enableTitle": {
     "message": "Włącz / wyłącz"
@@ -534,7 +534,7 @@
     "message": "Wersja"
   },
   "aboutBlurb": {
-    "message": "Subtwin pokazuje razem oryginalną linię i Twoje tłumaczenie w YouTube, Netflix i Crunchyroll, z pinyinem, listą znanych słów i czytaniem na głos, więc uczysz się podczas oglądania. Otwarty kod, za darmo, bez reklam."
+    "message": "Subtwin pokazuje razem oryginalną linię i Twoje tłumaczenie w YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili, z pinyinem, listą znanych słów i czytaniem na głos, więc uczysz się podczas oglądania. Otwarty kod, za darmo, bez reklam."
   },
   "aboutPrivacy": {
     "message": "Rozszerzenie nie ma naszego serwera i nie zbiera statystyk. Tekst napisów trafia wyłącznie do usług, które wybierzesz: usługi tłumaczenia oraz, jeśli je włączysz, dostawcy syntezy mowy do odczytu na głos i dostawcy podsumowań. Własny klucz jest przechowywany wyłącznie na tym komputerze."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Czytaj napisy z obrazu"
+  },
+  "menuOcrArea": {
+    "message": "Gdzie są napisy na obrazie"
+  },
+  "menuSrcOcr": {
+    "message": "Źródło: napisy odczytane z obrazu"
+  },
+  "ocrLoading": {
+    "message": "Przygotowuję odczyt obrazu (jednorazowe pobranie około 2 MB na język)."
+  },
+  "ocrBlocked": {
+    "message": "Ta witryna nie pozwala odczytywać swojego obrazu."
+  },
+  "ocrBlack": {
+    "message": "Obraz tego filmu jest chroniony i nie da się go odczytać."
+  },
+  "ocrNoLang": {
+    "message": "Wbudowany odczyt nie obsługuje tego języka. Wybierz język napisów w Opcjach."
+  },
+  "ocrAiNoVision": {
+    "message": "Twój model AI nie czyta obrazów. Wybierz taki, który czyta, albo wbudowany odczyt."
+  },
+  "ocrAiSetup": {
+    "message": "Odczyt przez AI wymaga dostawcy, klucza i modelu w Opcjach."
+  },
+  "ocrFailed": {
+    "message": "Nie udało się odczytać napisów z obrazu. Sprawdź połączenie."
+  },
+  "ocrOffer": {
+    "message": "Brak ścieżki napisów. Jeśli napisy są w obrazie, Subtwin może je odczytać."
+  },
+  "ocrOfferBtn": {
+    "message": "Odczytaj je z obrazu"
+  },
+  "ocrAreaTip": {
+    "message": "Przeciągnij krawędzie wokół napisów. Odczytywana jest tylko ta część obrazu."
+  },
+  "ocrAreaReset": {
+    "message": "Resetuj"
+  },
+  "ocrAreaDone": {
+    "message": "Gotowe"
+  },
+  "optNavPicture": {
+    "message": "Napisy w obrazie"
+  },
+  "pictureIntro": {
+    "message": "Napisy, które są częścią obrazu (wypalone, jak w większości filmów na bilibili), są odczytywane z klatki i tłumaczone."
+  },
+  "ocrSitesLabel": {
+    "message": "Czytaj obraz na"
+  },
+  "ocrSitesHint": {
+    "message": "Tylko dla filmów bez ścieżki napisów. Nigdy na Netflix, Prime Video i Disney+: tam napisy są tekstem, a obraz jest chroniony."
+  },
+  "ocrPreferLabel": {
+    "message": "Czytaj obraz nawet wtedy, gdy jest ścieżka napisów"
+  },
+  "ocrLangLabel": {
+    "message": "Język napisów w obrazie"
+  },
+  "ocrLangAuto": {
+    "message": "Język, którego się uczę"
+  },
+  "ocrEngineLabel": {
+    "message": "Odczyt"
+  },
+  "ocrEngineLocal": {
+    "message": "Wbudowany (na tym komputerze, za darmo)"
+  },
+  "ocrEngineAi": {
+    "message": "Mój model AI (musi czytać obrazy)"
+  },
+  "ocrEngineHint": {
+    "message": "Wbudowany: działa na tym komputerze i raz pobiera model każdego języka (około 2 MB). Mój model AI: pasek napisów trafia jako obraz do twojego modelu tłumaczenia, jedno zapytanie na nową linię; lepszy na trudnym tle."
+  },
+  "ocrAreaHint": {
+    "message": "Odczytywany jest tylko pasek z napisami. Aby go przesunąć, otwórz menu Subtwin w odtwarzaczu i wybierz „Gdzie są napisy na obrazie”."
   }
 }

@@ -9,7 +9,7 @@
     "message": "Subtitrări duble pentru învățarea limbilor"
   },
   "disclaimer": {
-    "message": "Nu este afiliat cu YouTube, Netflix, Crunchyroll sau Google."
+    "message": "Nu este afiliat cu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili sau Google."
   },
   "enableTitle": {
     "message": "Activează / dezactivează"
@@ -534,7 +534,7 @@
     "message": "Versiune"
   },
   "aboutBlurb": {
-    "message": "Subtwin afișează împreună rândul original și traducerea ta pe YouTube, Netflix și Crunchyroll, cu pinyin, o listă a cuvintelor pe care le știi și subtitrări vorbite tare, ca să înveți în timp ce te uiți. Cod deschis, gratuit, fără reclame."
+    "message": "Subtwin afișează împreună rândul original și traducerea ta pe YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili, cu pinyin, o listă a cuvintelor pe care le știi și subtitrări vorbite tare, ca să înveți în timp ce te uiți. Cod deschis, gratuit, fără reclame."
   },
   "aboutPrivacy": {
     "message": "Extensia nu are un server al nostru și nu colectează statistici. Textul subtitrărilor ajunge doar la serviciile pe care le-ați ales: serviciul de traducere pe care îl selectați și, dacă le activați, furnizorul de vorbire pentru citirea cu voce tare și furnizorul configurat pentru rezumate. Cu propria cheie, cheia este stocată doar pe acest computer."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Citește subtitrările din imagine"
+  },
+  "menuOcrArea": {
+    "message": "Unde sunt subtitrările în imagine"
+  },
+  "menuSrcOcr": {
+    "message": "Sursă: subtitrări citite din imagine"
+  },
+  "ocrLoading": {
+    "message": "Se pregătește cititorul de imagine (descărcare unică de circa 2 MB pe limbă)."
+  },
+  "ocrBlocked": {
+    "message": "Acest site nu permite citirea imaginii."
+  },
+  "ocrBlack": {
+    "message": "Imaginea acestui videoclip este protejată și nu poate fi citită."
+  },
+  "ocrNoLang": {
+    "message": "Cititorul integrat nu citește această limbă. Alege limba subtitrărilor în Opțiuni."
+  },
+  "ocrAiNoVision": {
+    "message": "Modelul tău AI nu citește imagini. Alege unul care citește sau cititorul integrat."
+  },
+  "ocrAiSetup": {
+    "message": "Cititorul AI are nevoie de furnizor, cheie și model în Opțiuni."
+  },
+  "ocrFailed": {
+    "message": "Subtitrările din imagine nu au putut fi citite. Verifică conexiunea."
+  },
+  "ocrOffer": {
+    "message": "Nu există pistă de subtitrări. Dacă subtitrările sunt în imagine, Subtwin le poate citi."
+  },
+  "ocrOfferBtn": {
+    "message": "Citește-le din imagine"
+  },
+  "ocrAreaTip": {
+    "message": "Trage marginile în jurul subtitrărilor. Se citește doar această parte a imaginii."
+  },
+  "ocrAreaReset": {
+    "message": "Resetează"
+  },
+  "ocrAreaDone": {
+    "message": "Gata"
+  },
+  "optNavPicture": {
+    "message": "Subtitrări în imagine"
+  },
+  "pictureIntro": {
+    "message": "Subtitrările care fac parte din imagine (încorporate, ca la majoritatea videoclipurilor bilibili) sunt citite din cadru și traduse."
+  },
+  "ocrSitesLabel": {
+    "message": "Citește imaginea pe"
+  },
+  "ocrSitesHint": {
+    "message": "Doar pentru videoclipuri fără pistă de subtitrări. Niciodată pe Netflix, Prime Video sau Disney+: acolo subtitrările sunt text, iar imaginea e protejată."
+  },
+  "ocrPreferLabel": {
+    "message": "Citește imaginea chiar și când există pistă de subtitrări"
+  },
+  "ocrLangLabel": {
+    "message": "Limba subtitrărilor din imagine"
+  },
+  "ocrLangAuto": {
+    "message": "Limba pe care o învăț"
+  },
+  "ocrEngineLabel": {
+    "message": "Cititor"
+  },
+  "ocrEngineLocal": {
+    "message": "Integrat (pe acest calculator, gratuit)"
+  },
+  "ocrEngineAi": {
+    "message": "Modelul meu AI (trebuie să citească imagini)"
+  },
+  "ocrEngineHint": {
+    "message": "Integrat: rulează pe acest calculator și descarcă o dată modelul fiecărei limbi (circa 2 MB). Modelul meu AI: banda cu subtitrări e trimisă ca imagine modelului tău de traducere, o cerere pe fiecare rând nou; mai bun pe fundaluri dificile."
+  },
+  "ocrAreaHint": {
+    "message": "Se citește doar banda cu subtitrări. Ca s-o muți, deschide meniul Subtwin din player și alege „Unde sunt subtitrările în imagine”."
   }
 }

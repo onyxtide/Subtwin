@@ -3,12 +3,13 @@
   "default_locale": "en",
   "name": "__MSG_extName__",
   "short_name": "Subtwin",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "__MSG_extDesc__",
   "minimum_chrome_version": "111",
   "permissions": [
     "storage",
-    "fontSettings"
+    "fontSettings",
+    "offscreen"
   ],
   "host_permissions": [
     "https://translate.googleapis.com/*"
@@ -58,7 +59,8 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "sites/common/subtext.js", "sites/youtube/inject.js"
+        "sites/common/subtext.js",
+        "sites/youtube/inject.js"
       ],
       "run_at": "document_start",
       "world": "MAIN",
@@ -74,7 +76,9 @@
         "vendor/pinyin-pro.js",
         "translit.js",
         "pinyin.js",
-        "sites/common/subtext.js", "subparse.js",
+        "sites/common/subtext.js",
+        "subparse.js",
+        "ocr.js",
         "content.js"
       ],
       "css": [
@@ -106,7 +110,9 @@
         "vendor/pinyin-pro.js",
         "translit.js",
         "pinyin.js",
-        "sites/common/subtext.js", "subparse.js",
+        "sites/common/subtext.js",
+        "subparse.js",
+        "ocr.js",
         "content.js"
       ],
       "css": [
@@ -139,12 +145,81 @@
         "vendor/pinyin-pro.js",
         "translit.js",
         "pinyin.js",
-        "sites/common/subtext.js", "subparse.js",
+        "sites/common/subtext.js",
+        "subparse.js",
+        "ocr.js",
         "content.js"
       ],
       "css": [
         "content.css",
         "sites/crunchyroll/site.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://vimeo.com/*",
+        "https://player.vimeo.com/*",
+        "https://www.primevideo.com/*",
+        "https://www.amazon.com/gp/video/*",
+        "https://www.amazon.co.uk/gp/video/*",
+        "https://www.amazon.de/gp/video/*",
+        "https://www.amazon.co.jp/gp/video/*",
+        "https://www.amazon.fr/gp/video/*",
+        "https://www.amazon.es/gp/video/*",
+        "https://www.amazon.it/gp/video/*",
+        "https://www.amazon.ca/gp/video/*",
+        "https://www.amazon.com.au/gp/video/*",
+        "https://www.amazon.in/gp/video/*",
+        "https://www.amazon.com.br/gp/video/*",
+        "https://www.amazon.com.mx/gp/video/*",
+        "https://www.disneyplus.com/*"
+      ],
+      "js": [
+        "sites/common/subtext.js",
+        "sites/common/duck.js",
+        "sites/generic/inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://vimeo.com/*",
+        "https://player.vimeo.com/*",
+        "https://www.primevideo.com/*",
+        "https://www.amazon.com/gp/video/*",
+        "https://www.amazon.co.uk/gp/video/*",
+        "https://www.amazon.de/gp/video/*",
+        "https://www.amazon.co.jp/gp/video/*",
+        "https://www.amazon.fr/gp/video/*",
+        "https://www.amazon.es/gp/video/*",
+        "https://www.amazon.it/gp/video/*",
+        "https://www.amazon.ca/gp/video/*",
+        "https://www.amazon.com.au/gp/video/*",
+        "https://www.amazon.in/gp/video/*",
+        "https://www.amazon.com.br/gp/video/*",
+        "https://www.amazon.com.mx/gp/video/*",
+        "https://www.disneyplus.com/*"
+      ],
+      "js": [
+        "fonts.js",
+        "sites/generic/site.js",
+        "vendor/pinyin-pro.js",
+        "translit.js",
+        "pinyin.js",
+        "sites/common/subtext.js",
+        "subparse.js",
+        "ocr.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css",
+        "sites/generic/site.css"
       ],
       "run_at": "document_idle",
       "all_frames": false
@@ -176,5 +251,8 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   }
 }

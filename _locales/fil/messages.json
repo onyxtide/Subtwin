@@ -9,7 +9,7 @@
     "message": "Dobleng subtitle para sa pag-aaral ng wika"
   },
   "disclaimer": {
-    "message": "Hindi kaanib ng YouTube, Netflix, Crunchyroll o Google."
+    "message": "Hindi kaanib ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili o Google."
   },
   "enableTitle": {
     "message": "I-on / i-off"
@@ -630,7 +630,7 @@
     "message": "Hinulaan mula sa language preferences ng browser mo nang i-install ang extension. Palitan dito kung mali ang hula: puwedeng palitan anumang oras sa popup."
   },
   "aboutBlurb": {
-    "message": "Ipinapakita ng Subtwin nang magkasama ang orihinal na linya at ang iyong salin sa YouTube, Netflix at Crunchyroll, may pinyin, listahan ng mga salitang alam mo at pagbasa nang malakas, para matuto ka habang nanonood. Open source, libre, walang ads."
+    "message": "Ipinapakita ng Subtwin nang magkasama ang orihinal na linya at ang iyong salin sa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili, may pinyin, listahan ng mga salitang alam mo at pagbasa nang malakas, para matuto ka habang nanonood. Open source, libre, walang ads."
   },
   "aboutPrivacy": {
     "message": "Walang sariling server ang extension at walang kinokolektang istatistika. Pumupunta lang ang teksto ng subtitle sa mga serbisyong pinili mo: ang serbisyo ng pagsasalin na pinili mo at, kung i-on mo, ang speech provider para sa pagbasa nang malakas at ang provider na naka-set mo para sa mga buod. Sa sarili mong key, sa computer na 'to lang naka-store ang key."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Basahin ang subtitle sa larawan"
+  },
+  "menuOcrArea": {
+    "message": "Nasaan ang subtitle sa larawan"
+  },
+  "menuSrcOcr": {
+    "message": "Pinagmulan: subtitle na binasa mula sa larawan"
+  },
+  "ocrLoading": {
+    "message": "Inihahanda ang pambasa ng larawan (isang beses na download, mga 2 MB bawat wika)."
+  },
+  "ocrBlocked": {
+    "message": "Hindi pinapayagan ng site na ito na basahin ang larawan nito."
+  },
+  "ocrBlack": {
+    "message": "Protektado ang larawan ng video na ito kaya hindi ito mabasa."
+  },
+  "ocrNoLang": {
+    "message": "Hindi kayang basahin ng built-in na pambasa ang wikang ito. Piliin ang wika ng subtitle sa Options."
+  },
+  "ocrAiNoVision": {
+    "message": "Hindi nakakabasa ng larawan ang AI model mo. Pumili ng kayang bumasa, o ang built-in na pambasa."
+  },
+  "ocrAiSetup": {
+    "message": "Kailangan ng AI na pambasa ang provider, key at model sa Options."
+  },
+  "ocrFailed": {
+    "message": "Hindi nabasa ang subtitle sa larawan. Suriin ang koneksyon mo."
+  },
+  "ocrOffer": {
+    "message": "Walang subtitle track. Kung nasa larawan ang subtitle, kayang basahin ito ng Subtwin."
+  },
+  "ocrOfferBtn": {
+    "message": "Basahin mula sa larawan"
+  },
+  "ocrAreaTip": {
+    "message": "I-drag ang mga gilid sa paligid ng subtitle. Ito lang na bahagi ng larawan ang binabasa."
+  },
+  "ocrAreaReset": {
+    "message": "I-reset"
+  },
+  "ocrAreaDone": {
+    "message": "Tapos"
+  },
+  "optNavPicture": {
+    "message": "Subtitle sa larawan"
+  },
+  "pictureIntro": {
+    "message": "Ang subtitle na bahagi ng larawan (burned in, tulad ng karamihan sa bilibili) ay binabasa mula sa frame ng video at isinasalin."
+  },
+  "ocrSitesLabel": {
+    "message": "Basahin ang larawan sa"
+  },
+  "ocrSitesHint": {
+    "message": "Para lang sa video na walang subtitle track. Hindi kailanman sa Netflix, Prime Video o Disney+: teksto ang subtitle doon at protektado ang larawan."
+  },
+  "ocrPreferLabel": {
+    "message": "Basahin ang larawan kahit may subtitle track"
+  },
+  "ocrLangLabel": {
+    "message": "Wika ng subtitle sa larawan"
+  },
+  "ocrLangAuto": {
+    "message": "Ang wikang pinag-aaralan ko"
+  },
+  "ocrEngineLabel": {
+    "message": "Pambasa"
+  },
+  "ocrEngineLocal": {
+    "message": "Built-in (sa computer na ito, libre)"
+  },
+  "ocrEngineAi": {
+    "message": "Ang AI model ko (dapat nakakabasa ng larawan)"
+  },
+  "ocrEngineHint": {
+    "message": "Built-in: tumatakbo sa computer na ito at isang beses dina-download ang model ng bawat wika (mga 2 MB). AI model ko: ipinapadala bilang larawan ang guhit ng subtitle sa translation model mo, isang request bawat bagong linya; mas mahusay sa mahirap na background."
+  },
+  "ocrAreaHint": {
+    "message": "Ang guhit lang kung nasaan ang subtitle ang binabasa. Para ilipat ito, buksan ang Subtwin menu sa player at piliin ang \"Nasaan ang subtitle sa larawan\"."
   }
 }

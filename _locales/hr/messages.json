@@ -9,7 +9,7 @@
     "message": "Dvostruki titlovi za učenje jezika"
   },
   "disclaimer": {
-    "message": "Nije povezano s YouTubeom, Netflixom, Crunchyrollom ni Googleom."
+    "message": "Nije povezano s YouTubeom, Netflixom, Crunchyrollom, Prime Videom, Disney+om, Vimeom, bilibilijem ni Googleom."
   },
   "enableTitle": {
     "message": "Uključi / isključi"
@@ -630,7 +630,7 @@
     "message": "Pogođen iz jezičnih postavki preglednika pri instalaciji proširenja. Promijeni ovdje ako pogodak nije točan: u prozorčiću ga možeš mijenjati bilo kada."
   },
   "aboutBlurb": {
-    "message": "Subtwin prikazuje izvorni redak i vaš prijevod zajedno na YouTubeu, Netflixu i Crunchyrollu, uz pinyin, popis riječi koje znate i čitanje naglas, pa učite dok gledate. Otvoreni kod, besplatno, bez oglasa."
+    "message": "Subtwin prikazuje izvorni redak i vaš prijevod zajedno na YouTubeu, Netflixu, Crunchyrollu, Prime Videu, Disney+u, Vimeu i bilibiliju, uz pinyin, popis riječi koje znate i čitanje naglas, pa učite dok gledate. Otvoreni kod, besplatno, bez oglasa."
   },
   "aboutPrivacy": {
     "message": "Proširenje nema naš poslužitelj i ne prikuplja statistiku. Tekst titlova ide samo uslugama koje odabereš: usluzi prijevoda koju izabereš i, ako ih uključiš, pružatelju govora za čitanje naglas i pružatelju kojeg postaviš za sažetke. S vlastitim ključem, ključ se sprema samo na ovom računalu."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Čitaj titlove sa slike"
+  },
+  "menuOcrArea": {
+    "message": "Gdje su titlovi na slici"
+  },
+  "menuSrcOcr": {
+    "message": "Izvor: titlovi pročitani sa slike"
+  },
+  "ocrLoading": {
+    "message": "Priprema se čitanje slike (jednokratno preuzimanje od oko 2 MB po jeziku)."
+  },
+  "ocrBlocked": {
+    "message": "Ova stranica ne dopušta čitanje svoje slike."
+  },
+  "ocrBlack": {
+    "message": "Slika ovog videa je zaštićena i ne može se čitati."
+  },
+  "ocrNoLang": {
+    "message": "Ugrađeno čitanje ne podržava ovaj jezik. Odaberite jezik titlova u postavkama."
+  },
+  "ocrAiNoVision": {
+    "message": "Vaš AI model ne čita slike. Odaberite onaj koji čita ili ugrađeno čitanje."
+  },
+  "ocrAiSetup": {
+    "message": "Čitanje s AI-jem traži pružatelja, ključ i model u postavkama."
+  },
+  "ocrFailed": {
+    "message": "Titlovi na slici nisu pročitani. Provjerite vezu."
+  },
+  "ocrOffer": {
+    "message": "Nema zapisa titlova. Ako su titlovi u slici, Subtwin ih može pročitati."
+  },
+  "ocrOfferBtn": {
+    "message": "Pročitaj ih sa slike"
+  },
+  "ocrAreaTip": {
+    "message": "Povucite rubove oko titlova. Čita se samo ovaj dio slike."
+  },
+  "ocrAreaReset": {
+    "message": "Vrati"
+  },
+  "ocrAreaDone": {
+    "message": "Gotovo"
+  },
+  "optNavPicture": {
+    "message": "Titlovi na slici"
+  },
+  "pictureIntro": {
+    "message": "Titlovi koji su dio slike (utisnuti, kao u većini videa na bilibiliju) čitaju se s kadra i prevode."
+  },
+  "ocrSitesLabel": {
+    "message": "Čitaj sliku na"
+  },
+  "ocrSitesHint": {
+    "message": "Samo za videa bez zapisa titlova. Nikad na Netflixu, Prime Videu i Disney+: ondje su titlovi tekst, a slika je zaštićena."
+  },
+  "ocrPreferLabel": {
+    "message": "Čitaj sliku i kad postoji zapis titlova"
+  },
+  "ocrLangLabel": {
+    "message": "Jezik titlova na slici"
+  },
+  "ocrLangAuto": {
+    "message": "Jezik koji učim"
+  },
+  "ocrEngineLabel": {
+    "message": "Čitanje"
+  },
+  "ocrEngineLocal": {
+    "message": "Ugrađeno (na ovom računalu, besplatno)"
+  },
+  "ocrEngineAi": {
+    "message": "Moj AI model (mora čitati slike)"
+  },
+  "ocrEngineHint": {
+    "message": "Ugrađeno: radi na ovom računalu i jednom preuzima model svakog jezika (oko 2 MB). Moj AI model: traka s titlovima šalje se kao slika vašem modelu za prijevod, jedan zahtjev po novom retku; bolje na teškoj pozadini."
+  },
+  "ocrAreaHint": {
+    "message": "Čita se samo traka u kojoj su titlovi. Da je pomaknete, otvorite izbornik Subtwin u playeru i odaberite \"Gdje su titlovi na slici\"."
   }
 }

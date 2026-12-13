@@ -49,6 +49,7 @@
         <button type="button" class="onav-item" data-sec="hover" data-i18n="optNavHover">Word Hovering</button>
         <button type="button" class="onav-item" data-sec="words" data-i18n="optNavWords">Word Thesaurus</button>
         <button type="button" class="onav-item" data-sec="fonts" data-i18n="optNavFonts">字幕字体</button>
+        <button type="button" class="onav-item" data-sec="picture" data-i18n="optNavPicture">Subtitles in the picture</button>
         <button type="button" class="onav-item" data-sec="about" data-i18n="optNavAbout">关于</button>
       </nav>
 
@@ -515,6 +516,37 @@
          purpose: one list to learn. Every name here is read from this
          computer (chrome.fontSettings via fonts.js); the popup offers the kept
          ones. The strip on top previews a font on both subtitle lines. -->
+    <!-- ------------------------- subtitles in the picture ----------------- -->
+    <!-- OCR (ocr.js): read subtitles burned into the video picture where a
+         video has no subtitle track. Only the read area of the frame is read
+         (set from the player menu), never the page. -->
+    <section class="odetail" id="secPicture" hidden>
+      <h2 class="olabel" data-i18n="ocrSitesLabel">Read the picture on</h2>
+      <div class="orow ocr-sites" id="ocrSites">
+        <label class="ochk"><input type="checkbox" data-site="bilibili" /> <span>bilibili</span></label>
+        <label class="ochk"><input type="checkbox" data-site="youtube" /> <span>YouTube</span></label>
+        <label class="ochk"><input type="checkbox" data-site="vimeo" /> <span>Vimeo</span></label>
+        <label class="ochk"><input type="checkbox" data-site="crunchyroll" /> <span>Crunchyroll</span></label>
+      </div>
+      <p class="ohint" data-i18n="ocrSitesHint">Only for videos without a subtitle track. Never on Netflix, Prime Video or Disney+: their subtitles are text and their picture is protected.</p>
+      <div class="orow">
+        <label class="ochk"><input type="checkbox" id="ocrPrefer" />
+          <span data-i18n="ocrPreferLabel">Read the picture even when there is a subtitle track</span></label>
+      </div>
+      <div class="orow">
+        <label for="ocrLang"><span data-i18n="ocrLangLabel">Language of the subtitles in the picture</span></label>
+        <select id="ocrLang"></select>
+      </div>
+      <div class="orow">
+        <label for="ocrEngine"><span data-i18n="ocrEngineLabel">Reader</span></label>
+        <select id="ocrEngine">
+          <option value="local" data-i18n="ocrEngineLocal">Built in (on this computer, free)</option>
+          <option value="ai" data-i18n="ocrEngineAi">My AI model (must read images)</option>
+        </select>
+      </div>
+      <p class="ohint" data-i18n="ocrEngineHint">Built in: runs on this computer and downloads each language's model once (about 2 MB). My AI model: the subtitle strip is sent as an image to your translation model, one request per new line; better on hard backgrounds.</p>
+      <p class="ohint" data-i18n="ocrAreaHint">Only the strip where subtitles sit is read. To move it, open the Subtwin menu in the player and choose "Where the subtitles are in the picture".</p>
+    </section>
     <section class="odetail" id="secFonts" hidden>
       <!-- The same shape as the language list above: two columns, + and ×.
            On top, a fitting mirror: the two subtitle lines at subtitle size
