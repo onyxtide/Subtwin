@@ -54,6 +54,11 @@ class Prefs(ctx: Context) {
         get() = p.getInt("textSize", 18)
         set(v) = p.edit().putInt("textSize", v).apply()
 
+    /** Grey status line on the panel: what Subtwin sees (player, controls, OCR). */
+    var diag: Boolean
+        get() = p.getBoolean("diag", true)
+        set(v) = p.edit().putBoolean("diag", v).apply()
+
     fun overlayY(landscape: Boolean) = p.getInt(if (landscape) "oyL" else "oyP", -1)
     fun setOverlayY(landscape: Boolean, y: Int) = p.edit().putInt(if (landscape) "oyL" else "oyP", y).apply()
 

@@ -12,10 +12,12 @@ android {
         // Runs on 8.0+; reading Netflix and Crunchyroll needs Android 11+ (screenshot API).
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
         // Phones in use are 64-bit ARM; keeps the bundled OCR model small.
         ndk { abiFilters += listOf("arm64-v8a") }
+        // The UI is in English and Greek; drop the other locales libraries bring.
+        resourceConfigurations += listOf("en", "el")
     }
 
     buildTypes {
@@ -41,4 +43,13 @@ dependencies {
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     // On-device language detection for subtitle lines.
     implementation("com.google.mlkit:language-id:17.0.6")
+    // Japanese, Korean and Devanagari OCR through Google Play services: the models
+    // download on first use, so they do not grow the APK.
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.2")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.2")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.2")
+    // On-device translation: free, offline after a one-time model download per
+    // language, and never rate limited. Used as a provider and as the fallback
+    // when Google's free endpoint says "too many requests".
+    implementation("com.google.mlkit:translate:17.0.3")
 }
