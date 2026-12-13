@@ -19,6 +19,9 @@ object Words {
         var translation: String,
         var known: Boolean,
         val time: Long,
+        /** The subtitle line the word came from, and that line in your language. */
+        var ctx: String = "",
+        var ctxTr: String = "",
     )
 
     private var list: MutableList<Word>? = null
@@ -39,7 +42,7 @@ object Words {
                     l.add(
                         Word(
                             o.getString("w"), o.optString("lang"), o.optString("r"), o.optString("t"),
-                            o.optBoolean("k"), o.optLong("time")
+                            o.optBoolean("k"), o.optLong("time"), o.optString("ctx"), o.optString("ctxTr")
                         )
                     )
                 }
@@ -63,14 +66,22 @@ object Words {
     fun isKnown(word: String, lang: String) = find(word, lang)?.known == true
 
     @Synchronized
-    fun save(word: String, lang: String, reading: String, translation: String, known: Boolean) {
+    fun save(
+        word: String, lang: String, reading: String, translation: String, known: Boolean,
+        ctx: String = "", ctxTr: String = "",
+    ) {
         val l = list ?: return
         val w = find(word, lang)
         if (w == null) {
-            l.add(Word(word, lang, reading, translation, known, System.currentTimeMillis()))
+            l.add(Word(word, lang, reading, translation, known, System.currentTimeMillis(), ctx, ctxTr))
         } else {
             if (reading.isNotBlank()) w.reading = reading
             if (translation.isNotBlank()) w.translation = translation
+            // Keep the first sentence you met the word in; fill it only when missing.
+            if (w.ctx.isBlank() && ctx.isNotBlank()) {
+                w.ctx = ctx
+                w.ctxTr = ctxTr
+            }
             w.known = known
         }
         persist()
@@ -89,6 +100,7 @@ object Words {
             a.put(
                 JSONObject().put("w", w.word).put("lang", w.lang).put("r", w.reading).put("t", w.translation)
                     .put("k", w.known).put("time", w.time)
+                    .apply { if (w.ctx.isNotBlank()) put("ctx", w.ctx).put("ctxTr", w.ctxTr) }
             )
         }
         val text = a.toString()
@@ -110,11 +122,20 @@ object Words {
     fun listen(l: () -> Unit) = listeners.add(l)
     fun unlisten(l: () -> Unit) = listeners.remove(l)
 
-    /** CSV that Anki and spreadsheets can import: word, reading, translation, language, known. */
+    /**
+     * CSV that Anki and spreadsheets can import. Starts with a UTF-8 byte order mark
+     * so Excel shows Greek and Chinese correctly.
+     */
     fun csv(): String {
         fun q(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
-        val sb = StringBuilder("word,reading,translation,language,known\n")
-        for (w in all()) sb.append(listOf(q(w.word), q(w.reading), q(w.translation), q(w.lang), if (w.known) "1" else "0").joinToString(",")).append('\n')
+        val sb = StringBuilder("\uFEFFword,reading,translation,language,known,sentence,sentence_translation\n")
+        for (w in all()) {
+            sb.append(
+                listOf(
+                    q(w.word), q(w.reading), q(w.translation), q(w.lang), if (w.known) "1" else "0", q(w.ctx), q(w.ctxTr)
+                ).joinToString(",")
+            ).append('\n')
+        }
         return sb.toString()
     }
 }

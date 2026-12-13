@@ -23,9 +23,28 @@ class Prefs(ctx: Context) {
 
     // ---- language pairs: what you learn > your language ----
     var pairs: List<Pair>
-        get() = (p.getString("pairs", null) ?: "zh-CN>el;es>el").split(';').mapNotNull { Pair.parse(it) }
-            .ifEmpty { listOf(Pair("zh-CN", "el")) }
+        get() = (p.getString("pairs", null) ?: defaultPairs()).split(';').mapNotNull { Pair.parse(it) }
+            .ifEmpty { defaultPairs().split(';').mapNotNull { Pair.parse(it) } }
         set(v) = p.edit().putString("pairs", v.joinToString(";")).apply()
+
+    /**
+     * First-run pairs from the phone's language: English and Spanish into it
+     * (Spanish and Chinese when the phone is in English).
+     */
+    private fun defaultPairs(): String {
+        val device = java.util.Locale.getDefault().language
+        val mine = Langs.ALL.firstOrNull { Langs.same(it.code, device) }?.code ?: "en"
+        return listOf("en", "es", "zh-CN").filter { !Langs.same(it, mine) }.take(2).joinToString(";") { "$it>$mine" }
+    }
+
+    init {
+        // Save the pairs once. Earlier versions used fixed pairs without saving them:
+        // keep those for anyone who already used the app, so an update never changes
+        // their languages. A fresh install gets pairs from the phone's language.
+        if (!p.contains("pairs")) {
+            p.edit().putString("pairs", if (p.all.isEmpty()) defaultPairs() else "zh-CN>el;es>el").apply()
+        }
+    }
 
     var activePair: Int
         get() = p.getInt("activePair", 0).coerceIn(0, pairs.size - 1)
@@ -59,8 +78,14 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("diag", true)
         set(v) = p.edit().putBoolean("diag", v).apply()
 
+    /** Panel background opacity in percent (0 = text only, with a shadow). */
+    var bgOpacity: Int
+        get() = p.getInt("bgOpacity", 85)
+        set(v) = p.edit().putInt("bgOpacity", v.coerceIn(0, 100)).apply()
+
     fun overlayY(landscape: Boolean) = p.getInt(if (landscape) "oyL" else "oyP", -1)
     fun setOverlayY(landscape: Boolean, y: Int) = p.edit().putInt(if (landscape) "oyL" else "oyP", y).apply()
+    fun resetOverlayY() = p.edit().remove("oyL").remove("oyP").apply()
 
     // ---- translation ----
     var trProvider: String
@@ -91,6 +116,10 @@ class Prefs(ctx: Context) {
     var ttsRead: String
         get() = p.getString("ttsRead", "learn") ?: "learn"
         set(v) = p.edit().putString("ttsRead", v).apply()
+    /** Lower the video's sound while the voice speaks (Android audio focus ducking). */
+    var duck: Boolean
+        get() = p.getBoolean("duck", true)
+        set(v) = p.edit().putBoolean("duck", v).apply()
     /** Say a word out loud when you tap it (the phone's answer to hovering). */
     var tapSpeak: Boolean
         get() = p.getBoolean("tapSpeak", true)
