@@ -306,8 +306,11 @@ class SubtwinService : AccessibilityService() {
         updateDiag()
     }
 
+    /** The word card or the recent-lines list is open: our window has focus, not the video app. */
+    private fun ownWindowOpen() = card != null || historyView != null
+
     private fun checkForeground() {
-        if (fg == null || card != null) return
+        if (fg == null || ownWindowOpen()) return
         if (foregroundRoot() == null) setForeground(null)
     }
 
@@ -316,7 +319,7 @@ class SubtwinService : AccessibilityService() {
         if (!prefs.enabled) return null
         val found = foregroundRoot()
         if (found == null) {
-            if (card == null) setForeground(null)
+            if (!ownWindowOpen()) setForeground(null)
             return null
         }
         val (pkg, root) = found
@@ -434,7 +437,9 @@ class SubtwinService : AccessibilityService() {
     /** Netflix and Crunchyroll: screenshot, crop, OCR on the phone. */
     private fun ocrTick() {
         if (!prefs.enabled || Build.VERSION.SDK_INT < 30) return
-        if (ocrBusy || card != null) return
+        // Not while the word card or the line list covers the screen: it takes focus
+        // from the video app, and its own text must not be read as a subtitle.
+        if (ocrBusy || ownWindowOpen()) return
         if (!(getSystemService(POWER_SERVICE) as PowerManager).isInteractive) return
         val sc = scanNow() ?: return
         if (sc.pkg == YT) return
@@ -604,6 +609,8 @@ class SubtwinService : AccessibilityService() {
         empties = 0
         if (similar(t, current)) return
         current = t
+        // A new caption hides the translation again, even when its text was revealed before.
+        revealed = null
         dlog("line: ${t.take(80)}")
         val gen = ++generation
         val pair = prefs.pair
@@ -695,15 +702,17 @@ class SubtwinService : AccessibilityService() {
      * that pair, after two such lines in a row (one odd line or a song does not).
      */
     private fun autoPair(lang: String): Prefs.Pair? {
-        if (!prefs.pairAuto || lang == "und") return null
+        if (!prefs.pairAuto) return null
         val pairs = prefs.pairs
         val cur = prefs.pair
-        if (Langs.same(lang, cur.learn) || Langs.same(lang, cur.mine)) {
+        val idx = if (lang == "und" || Langs.same(lang, cur.learn) || Langs.same(lang, cur.mine)) -1
+        else pairs.indexOfFirst { Langs.same(it.learn, lang) }
+        if (idx < 0) {
+            // Any line that does not count breaks the streak: two in a row means two in a row.
+            autoLang = ""
             autoCount = 0
             return null
         }
-        val idx = pairs.indexOfFirst { Langs.same(it.learn, lang) }
-        if (idx < 0) return null
         if (autoLang == lang) autoCount++ else {
             autoLang = lang
             autoCount = 1
