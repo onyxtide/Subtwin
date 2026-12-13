@@ -103,4 +103,10 @@
     <string name="chip_voice_off">Φωνή OFF</string>
     <string name="card_close">Κλείσιμο</string>
     <string name="note_phone_fallback">Η Google είναι απασχολημένη, μεταφράζει το κινητό.</string>
+    <string name="bg_opacity">Φόντο πλαισίου</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="reset_position">Επαναφορά θέσης πλαισίου</string>
+    <string name="reset_position_done">Το πλαίσιο γυρίζει στην αρχική του θέση.</string>
+    <string name="sw_duck">Χαμήλωμα του βίντεο όταν μιλάει η φωνή</string>
+    <string name="duck_hint">Το Android χαμηλώνει το βίντεο σε κάθε εκφώνηση και το ξανανεβάζει μετά. Αν κάποια εφαρμογή σταματάει το βίντεο αντί να το χαμηλώνει, απενεργοποίησέ το.</string>
 </resources>

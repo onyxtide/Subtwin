@@ -386,6 +386,26 @@ class MainActivity : Activity() {
                 override fun onStopTrackingTouch(s: SeekBar?) {}
             })
         })
+        heading(getString(R.string.bg_opacity))
+        val opLabel = para(getString(R.string.percent_value, prefs.bgOpacity), ink)
+        body.addView(SeekBar(this).apply {
+            max = 20
+            progress = prefs.bgOpacity / 5
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
+                    prefs.bgOpacity = p * 5
+                    opLabel.text = getString(R.string.percent_value, p * 5)
+                    SubtwinService.instance?.refresh()
+                }
+                override fun onStartTrackingTouch(s: SeekBar?) {}
+                override fun onStopTrackingTouch(s: SeekBar?) {}
+            })
+        })
+        addButton(getString(R.string.reset_position)) {
+            prefs.resetOverlayY()
+            SubtwinService.instance?.refresh()
+            toast(getString(R.string.reset_position_done))
+        }
         heading(getString(R.string.diag_title))
         switch(getString(R.string.sw_diag), prefs.diag) { prefs.diag = it }
         para(getString(R.string.diag_hint))
@@ -585,6 +605,8 @@ class MainActivity : Activity() {
     private fun voiceTab() {
         switch(getString(R.string.sw_tts), prefs.ttsOn) { prefs.ttsOn = it }
         switch(getString(R.string.sw_tap_speak), prefs.tapSpeak) { prefs.tapSpeak = it }
+        switch(getString(R.string.sw_duck), prefs.duck) { prefs.duck = it }
+        para(getString(R.string.duck_hint), dim, 13f)
         heading(getString(R.string.tts_read))
         val reads = listOf("learn", "mine")
         spinner(listOf(getString(R.string.tts_read_learn), getString(R.string.tts_read_mine)), reads.indexOf(prefs.ttsRead)) {
@@ -714,6 +736,12 @@ class MainActivity : Activity() {
             })
             if (w.reading.isNotBlank()) col.addView(TextView(this).apply { text = w.reading; textSize = 14f; setTextColor(teal) })
             if (w.translation.isNotBlank()) col.addView(TextView(this).apply { text = w.translation; textSize = 15f; setTextColor(gold) })
+            if (w.ctx.isNotBlank()) col.addView(TextView(this).apply {
+                text = if (w.ctxTr.isNotBlank()) "${w.ctx}\n${w.ctxTr}" else w.ctx
+                textSize = 13f
+                setTextColor(dim)
+                setPadding(0, dp(2), 0, 0)
+            })
             row.addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             if (w.known) row.addView(TextView(this).apply { text = getString(R.string.known_badge); textSize = 12f; setTextColor(dim); setPadding(dp(6), 0, dp(6), 0) })
             row.addView(button("▶") { speaker().speak(w.word, w.lang, 0.9f) }.apply {

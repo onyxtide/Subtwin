@@ -29,16 +29,20 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
 - A panel over the video with the line in the language you learn (with pinyin
   above each Chinese word, or a romanization line for other non-Latin scripts)
   and the line in your language. Drag it up or down; it remembers the place for
-  upright and fullscreen.
-- Language pairs, e.g. Chinese > Greek and Spanish > Greek. Tap the pair chip on
-  the panel to switch.
+  upright and fullscreen (Reset panel position puts it back). The background
+  opacity is adjustable; below 60% the text gets a shadow.
+- Language pairs, e.g. Chinese > Greek and Spanish > Greek. A fresh install starts
+  with pairs into the phone's language. Tap the pair chip on the panel to switch.
 - Tap a word: word card with pinyin, dictionary gloss (CC-CEDICT), translation,
   Listen, Known, Save and Ask AI.
 - Known words hide their pinyin (optional). Words tab: filter (Known, To study),
-  search, listen, and CSV export to a file you pick.
+  search, listen, and CSV export to a file you pick (UTF-8 with BOM, so Excel
+  shows every script). Each saved word keeps the sentence it came from and its
+  translation.
 - Spoken Captions: reads each line aloud, following the video speed (or a fixed
-  speed). Voices: the phone's own (free), OpenAI-compatible server, Gemini TTS,
-  OpenAI TTS, ElevenLabs.
+  speed), and turns the video down while it speaks (Android audio ducking, can
+  be switched off). Voices: the phone's own (free), OpenAI-compatible server,
+  Gemini TTS, OpenAI TTS, ElevenLabs.
 - Translation: free Google by default. When Google answers "too many requests",
   the phone's offline translator (ML Kit) stands in; its languages download once
   on Wi-Fi. It can also be picked as the main translator. Or your own key for Gemini, Claude,

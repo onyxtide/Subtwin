@@ -175,7 +175,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     override fun onDraw(c: Canvas) {
         val w = width.toFloat()
         panel.set(0f, 0f, w, height.toFloat())
-        c.drawRoundRect(panel, 14 * d, 14 * d, bg)
+        // Background opacity from Settings; below 60% the text gets a shadow so it stays readable.
+        val op = prefs.bgOpacity.coerceIn(0, 100)
+        bg.alpha = op * 255 / 100
+        if (bg.alpha > 0) c.drawRoundRect(panel, 14 * d, 14 * d, bg)
+        val shadow = if (op < 60) 3 * d else 0f
+        for (p in arrayOf(learnP, readP, mineP, noteP, diagP)) {
+            if (shadow > 0f) p.setShadowLayer(shadow, 0f, d, Color.BLACK) else p.clearShadowLayer()
+        }
         // chips, top right; voice ON is filled teal, OFF is dark
         val top = pad * 0.6f
         val vw = chipP.measureText(voiceLabel) + 24 * d
