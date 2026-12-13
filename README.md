@@ -123,6 +123,14 @@ Subtwin is not on the Chrome Web Store yet, so for now you load it yourself:
 
 It works in Chrome, Edge and other Chromium browsers, version 111 or later.
 
+## 📱 Android (preview)
+
+Netflix does not play in Android browsers, so the phone version is a separate
+native app: it reads the subtitles of the Netflix, Crunchyroll and YouTube apps
+(YouTube as text, Netflix and Crunchyroll with on-device OCR) and shows dual
+subtitles with pinyin, word cards and Spoken Captions over the video. It is in
+testing; see [android/README.md](android/README.md).
+
 ## ⚙️ Using it
 
 - **Toolbar icon**: the popup with languages, translation engine, layout and per-line styling.

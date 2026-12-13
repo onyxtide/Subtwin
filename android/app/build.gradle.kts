@@ -4,15 +4,16 @@ plugins {
 }
 
 android {
-    namespace = "app.subtwin.probe"
+    namespace = "app.subtwin"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.subtwin.probe"
+        applicationId = "app.subtwin"
+        // Runs on 8.0+; reading Netflix and Crunchyroll needs Android 11+ (screenshot API).
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0-probe"
+        versionCode = 3
+        versionName = "0.3.0"
         // Phones in use are 64-bit ARM; keeps the bundled OCR model small.
         ndk { abiFilters += listOf("arm64-v8a") }
     }
@@ -35,7 +36,9 @@ android {
 }
 
 dependencies {
-    // On-device text recognition (bundled model, works offline). Chinese model
-    // also covers Latin script.
+    // On-device text recognition (bundled model, works offline). The Chinese
+    // model also covers Latin script.
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    // On-device language detection for subtitle lines.
+    implementation("com.google.mlkit:language-id:17.0.6")
 }
