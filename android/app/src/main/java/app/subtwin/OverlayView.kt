@@ -10,6 +10,7 @@ import android.graphics.Typeface
 import android.text.TextPaint
 import android.util.TypedValue
 import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.view.View
 import android.view.ViewConfiguration
 import kotlin.math.abs
@@ -18,7 +19,8 @@ import kotlin.math.max
 /**
  * The subtitle panel drawn over the video: the learning-language line with pinyin
  * (or romanization) above each word, your-language line below, and two chips
- * (language pair, voice on/off). Tap a word for its card, drag the panel to move it.
+ * (language pair, voice on/off). Tap a word for its card, drag the panel to move it,
+ * pinch it to make it bigger or smaller.
  */
 @SuppressLint("ViewConstructor")
 class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
@@ -49,6 +51,8 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     var windowY: () -> Int = { 0 }
     var onDragTo: ((Int) -> Unit)? = null
     var onDragEnd: (() -> Unit)? = null
+    /** Pinch finished: text size and width are saved in [prefs]. */
+    var onResized: (() -> Unit)? = null
 
     private val d = resources.displayMetrics.density
     private fun sp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, resources.displayMetrics)
@@ -112,7 +116,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private fun base(p: Paint) = -p.fontMetrics.ascent
 
     private fun sizes() {
-        val s = sp(prefs.textSize.toFloat())
+        val s = sp(if (pinchSize > 0f) pinchSize else prefs.textSize.toFloat())
         learnP.textSize = s
         readP.textSize = s * 0.62f
         mineP.textSize = s * 0.9f
@@ -201,7 +205,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val maxW = resources.displayMetrics.widthPixels * 0.92f
+        val maxW = resources.displayMetrics.widthPixels * (if (pinchSize > 0f) pinchWidth else prefs.panelWidth.toFloat()) / 100f
         // Shrink to the content when the line is short, but never narrower than the chips.
         layout(maxW)
         val wantW = maxOf(
@@ -334,8 +338,47 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         return x >= r.left - s && x <= r.right + s && y >= r.top - s && y <= r.bottom + s
     }
 
+    // Pinch: the whole panel grows or shrinks (text size and width together).
+    private var pinchSize = 0f
+    private var pinchWidth = 0f
+    private var pinched = false
+    private val scaler = ScaleGestureDetector(ctx, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScaleBegin(g: ScaleGestureDetector): Boolean {
+            pinched = true
+            dragging = false
+            pinchSize = prefs.textSize.toFloat()
+            pinchWidth = prefs.panelWidth.toFloat()
+            return true
+        }
+
+        override fun onScale(g: ScaleGestureDetector): Boolean {
+            val f = g.scaleFactor
+            pinchSize = (pinchSize * f).coerceIn(12f, 40f)
+            pinchWidth = (pinchWidth * f).coerceIn(40f, 100f)
+            requestLayout()
+            invalidate()
+            return true
+        }
+
+        override fun onScaleEnd(g: ScaleGestureDetector) {
+            prefs.textSize = Math.round(pinchSize)
+            prefs.panelWidth = Math.round(pinchWidth)
+            pinchSize = 0f
+            requestLayout()
+            invalidate()
+            onResized?.invoke()
+        }
+    })
+
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
+        scaler.onTouchEvent(e)
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) pinched = false
+        if (pinched || scaler.isInProgress) {
+            // A pinch is never a tap or a drag, also for the finger that lifts last.
+            if (e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL) pinched = false
+            return true
+        }
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 downRawY = e.rawY

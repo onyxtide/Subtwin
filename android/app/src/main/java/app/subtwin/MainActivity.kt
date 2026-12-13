@@ -437,6 +437,22 @@ class MainActivity : Activity() {
                 override fun onStopTrackingTouch(s: SeekBar?) {}
             })
         })
+        heading(getString(R.string.panel_width))
+        val widthLabel = para(getString(R.string.percent_value, prefs.panelWidth), ink)
+        body.addView(SeekBar(this).apply {
+            max = 12
+            progress = (prefs.panelWidth - 40) / 5
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
+                    if (!user) return
+                    prefs.panelWidth = 40 + p * 5
+                    widthLabel.text = getString(R.string.percent_value, prefs.panelWidth)
+                    SubtwinService.instance?.refresh()
+                }
+                override fun onStartTrackingTouch(s: SeekBar?) {}
+                override fun onStopTrackingTouch(s: SeekBar?) {}
+            })
+        })
         heading(getString(R.string.bg_opacity))
         val opLabel = para(getString(R.string.percent_value, prefs.bgOpacity), ink)
         body.addView(SeekBar(this).apply {

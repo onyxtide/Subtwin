@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Mostra legendas duplas sobre Netflix, Crunchyroll e YouTube. Lê a legenda na tela apenas dentro desses três apps. O que você digita nunca é lido, e as capturas para reconhecer o texto nunca saem do seu celular.</string>
+    <string name="service_desc">Mostra legendas duplas sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili. Lê a legenda na tela apenas dentro desses apps. O que você digita nunca é lido, e as capturas para reconhecer o texto nunca saem do seu telefone.</string>
     <string name="tab_start">Início</string>
     <string name="tab_langs">Idiomas</string>
     <string name="tab_translate">Tradução</string>
@@ -11,7 +11,7 @@
     <string name="open_accessibility">Configurações de acessibilidade</string>
     <string name="open_app_info">Informações do app</string>
     <string name="restricted_hint">Botão acinzentado? Abra Informações do app, toque no menu de três pontos, depois em \"Permitir configurações restritas\", e tente de novo.</string>
-    <string name="how_to">Abra Netflix, Crunchyroll ou YouTube e assista algo com legendas. O Subtwin mostra o idioma que você aprende com pinyin e o seu próprio idioma sobre o vídeo. Toque numa palavra para ver a ficha, arraste o painel para movê-lo, toque na etiqueta do idioma para trocar de par.</string>
+    <string name="how_to">Abra YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili e assista algo com legendas. O Subtwin mostra o idioma que você aprende com pinyin e o seu próprio idioma sobre o vídeo. Toque numa palavra para ver o cartão, arraste o painel para movê-lo, faça pinça para aumentá-lo ou diminuí-lo, toque no botão de idioma para trocar de par.</string>
     <string name="sw_enabled">Subtwin ligado</string>
     <string name="sw_learn">Mostrar a linha do idioma que aprendo</string>
     <string name="sw_mine">Mostrar o meu idioma</string>
@@ -119,4 +119,6 @@
     <string name="tone_pinyin">Pinyin</string>
     <string name="tone_both">Pinyin e caracteres</string>
     <string name="sw_pair_auto">Escolher o par pelo idioma do vídeo</string>
+    <string name="panel_width">Largura do painel</string>
+    <string name="note_kept_off">Movido para cima das legendas para que o Subtwin continue lendo.</string>
 </resources>

@@ -43,6 +43,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import java.util.concurrent.TimeUnit
+import kotlin.math.abs
 
 /**
  * Subtwin for Android. Reads the subtitle the video app is showing (YouTube gives
@@ -61,7 +62,14 @@ class SubtwinService : AccessibilityService() {
         const val YT = "com.google.android.youtube"
         const val NF = "com.netflix.mediaclient"
         const val CR = "com.crunchyroll.crunchyroid"
-        val APPS = setOf(YT, NF, CR)
+        /** Video apps Subtwin works in. YouTube gives captions as text; all others are read by OCR. */
+        val NAMES = linkedMapOf(
+            YT to "YouTube", NF to "Netflix", CR to "Crunchyroll",
+            "com.amazon.avod.thirdpartyclient" to "Prime Video", "com.disney.disneyplus" to "Disney+",
+            "com.vimeo.android.videoapp" to "Vimeo", "tv.danmaku.bili" to "bilibili",
+            "tv.danmaku.bilibilihd" to "bilibili", "com.bstar.intl" to "bilibili",
+        )
+        val APPS: Set<String> = NAMES.keys
 
         @Volatile
         var instance: SubtwinService? = null
@@ -155,11 +163,12 @@ class SubtwinService : AccessibilityService() {
 
     private val scanRunnable = Runnable { onScan() }
     @Volatile private var ocrBusy = false
-    // Android 11-13 allow one accessibility screenshot per second; 14+ are faster.
-    private val ocrPeriod = if (Build.VERSION.SDK_INT >= 34) 850L else 1100L
+    // Android 11-13 allow one accessibility screenshot per second; 14+ allow about three.
+    // A tick is skipped while the last OCR still runs, so this is the gap between reads.
+    private val ocrPeriod = if (Build.VERSION.SDK_INT >= 34) 400L else 1050L
     private val ocrRunnable = object : Runnable {
         override fun run() {
-            if (fg == NF || fg == CR) {
+            if (fg != null && fg != YT) {
                 ocrTick()
                 main.postDelayed(this, ocrPeriod)
             }
@@ -170,9 +179,17 @@ class SubtwinService : AccessibilityService() {
         override fun run() {
             if (fg == null) return
             checkForeground()
-            if (fg != null) main.postDelayed(this, 1500)
+            if (fg != null) main.postDelayed(this, if (lostAt != 0L) 500L else 1500L)
         }
     }
+    /** When the video app stopped being in front; 0 while it is. */
+    private var lostAt = 0L
+
+    // Where the subtitles were last read (screen coordinates), to read a thin strip
+    // instead of half the screen and to keep the panel off them.
+    private var band: Rect? = null
+    private var bandKey = ""
+    private var narrowMiss = 0
     private var ytPending = ""
     private val ytRunnable = Runnable { onCaption(ytPending, fromOcr = false) }
 
@@ -226,10 +243,12 @@ class SubtwinService : AccessibilityService() {
             o.pairLabel = pairLabel()
             o.voiceOn = prefs.ttsOn
             o.invalidate()
-            if (!prefs.enabled) {
+            if (!prefs.enabled || fg == null) {
+                // Changed from the Subtwin screen: nothing to show over it.
                 hideOverlay()
                 return@post
             }
+            o.requestLayout()
             val src = current
             if (src.isNotEmpty()) {
                 current = ""
@@ -256,25 +275,41 @@ class SubtwinService : AccessibilityService() {
         main.postDelayed(scanRunnable, 100)
     }
 
-    private fun short(pkg: String?) = when (pkg) {
-        YT -> "YouTube"
-        NF -> "Netflix"
-        CR -> "Crunchyroll"
-        else -> "-"
-    }
+    private fun short(pkg: String?) = NAMES[pkg] ?: "-"
 
+    /**
+     * The app in front: the top app window that covers most of the screen. System
+     * windows (notification shade, the screenshot toolbar, volume) and small popups
+     * do not count, so taking a screenshot does not hide the panel; going home or to
+     * another app does.
+     */
     private fun foregroundRoot(): kotlin.Pair<String, AccessibilityNodeInfo>? {
         val ws: List<AccessibilityWindowInfo> = try { windows } catch (_: Exception) { emptyList() }
+        val dm = resources.displayMetrics
+        val big = dm.widthPixels.toLong() * dm.heightPixels * 2 / 5
+        var top: AccessibilityWindowInfo? = null
+        val r = Rect()
         for (w in ws) {
             if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
-            val root = w.root ?: continue
-            val pkg = root.packageName?.toString() ?: continue
-            if (pkg in APPS && (w.isActive || w.isFocused)) return pkg to root
+            w.getBoundsInScreen(r)
+            if (r.width().toLong() * r.height() < big) continue
+            if (top == null || w.layer > top.layer) top = w
         }
-        return null
+        val root = top?.root ?: return null
+        val pkg = root.packageName?.toString() ?: return null
+        return if (pkg in APPS) pkg to root else null
+    }
+
+    /** No video app in front: hide after a short grace, so a passing system window does not blink the panel. */
+    private fun lost() {
+        if (fg == null || ownWindowOpen()) return
+        val now = SystemClock.uptimeMillis()
+        if (lostAt == 0L) lostAt = now
+        if (now - lostAt >= 1000) setForeground(null)
     }
 
     private fun setForeground(pkg: String?) {
+        if (pkg != null) lostAt = 0L
         if (fg == pkg) return
         val was = fg
         fg = pkg
@@ -285,6 +320,7 @@ class SubtwinService : AccessibilityService() {
             historyPkg = pkg
         }
         dlog("app ${short(was)} -> ${short(pkg)}")
+        lostAt = 0L
         if (pkg == null) {
             hideOverlay()
             removeCard()
@@ -295,7 +331,7 @@ class SubtwinService : AccessibilityService() {
         main.removeCallbacks(watchRunnable)
         main.postDelayed(watchRunnable, 1500)
         main.removeCallbacks(ocrRunnable)
-        if (pkg == NF || pkg == CR) {
+        if (pkg != YT) {
             if (Build.VERSION.SDK_INT < 30) {
                 diagShot = "needs Android 11+"
                 showNote("Netflix and Crunchyroll need Android 11 or newer (YouTube works).")
@@ -311,7 +347,8 @@ class SubtwinService : AccessibilityService() {
 
     private fun checkForeground() {
         if (fg == null || ownWindowOpen()) return
-        if (foregroundRoot() == null) setForeground(null)
+        val found = foregroundRoot()
+        if (found == null) lost() else setForeground(found.first)
     }
 
     /** Reads the foreground app's tree (main thread). Null when no video app is in front. */
@@ -319,7 +356,7 @@ class SubtwinService : AccessibilityService() {
         if (!prefs.enabled) return null
         val found = foregroundRoot()
         if (found == null) {
-            if (!ownWindowOpen()) setForeground(null)
+            lost()
             return null
         }
         val (pkg, root) = found
@@ -424,14 +461,39 @@ class SubtwinService : AccessibilityService() {
         }
     }
 
-    /** Where subtitles are drawn: Crunchyroll's subtitle view, else the lower part of the player. */
+    private fun statusBar(): Int {
+        val id = resources.getIdentifier("status_bar_height", "dimen", "android")
+        return if (id > 0) resources.getDimensionPixelSize(id) else dp(24)
+    }
+
+    /**
+     * Where subtitles are drawn: the player's subtitle view (Crunchyroll and other
+     * ExoPlayer apps), else the lower part of the player or screen. Never the status bar.
+     */
     private fun ocrRegion(sc: Scan): Rect {
         val w = resources.displayMetrics.widthPixels
         val h = resources.displayMetrics.heightPixels
-        if (sc.pkg == CR && sc.subRect != null) return Rect(sc.subRect)
-        val base = sc.playerRect ?: Rect(0, 0, w, h)
-        val top = base.top + (base.height() * if (sc.pkg == NF) 0.40 else 0.50).toInt()
-        return Rect(base.left, top, base.right, base.bottom)
+        val r = if (sc.subRect != null) Rect(sc.subRect) else {
+            val base = sc.playerRect ?: Rect(0, 0, w, h)
+            val part = when (sc.pkg) {
+                NF -> 0.40
+                CR -> 0.50
+                // Other apps: only the lower part, away from bilibili's flying comments.
+                else -> 0.55
+            }
+            Rect(base.left, base.top + (base.height() * part).toInt(), base.right, base.bottom)
+        }
+        if (!landscape && r.top < statusBar()) r.top = statusBar()
+        return r
+    }
+
+    /** A thin strip around the last subtitle, while it keeps finding text. */
+    private fun narrowed(full: Rect, key: String): Rect? {
+        val b = band ?: return null
+        if (bandKey != key || narrowMiss >= 2) return null
+        val up = maxOf(b.height(), dp(44))
+        val r = Rect(full.left, b.top - up, full.right, b.bottom + dp(20))
+        return if (r.intersect(full) && r.height() >= dp(24)) r else null
     }
 
     /** Netflix and Crunchyroll: screenshot, crop, OCR on the phone. */
@@ -445,24 +507,32 @@ class SubtwinService : AccessibilityService() {
         if (sc.pkg == YT) return
         val seen = playerSeenAt[sc.pkg] ?: 0L
         val inPlayer = SystemClock.uptimeMillis() - seen < 5000 ||
-            (sc.pkg == NF && lastClass[NF]?.contains("PlayerActivity") == true)
+            (sc.pkg == NF && lastClass[NF]?.contains("PlayerActivity") == true) ||
+            // Apps whose player Subtwin does not know: a video plays fullscreen, sideways.
+            (sc.pkg != NF && sc.pkg != CR && landscape)
         diagApp = short(sc.pkg)
         diagPlayer = if (inPlayer) "player yes" + (if (sc.controls) ", controls shown" else "") else "player not found"
         if (!inPlayer) {
             updateDiag()
             return
         }
-        val region = ocrRegion(sc)
+        val full = ocrRegion(sc)
+        val key = sc.pkg + if (landscape) "L" else "P"
+        val thin = narrowed(full, key)
+        val region = thin ?: full
         val exclude = excludedRects()
-        // While the player's buttons are on screen, drop text sitting on them.
-        val labels = if (sc.controls) sc.labelRects else emptyList()
+        // Text the app itself shows (buttons, menus, titles, episode lists) is in its
+        // accessibility tree; subtitles are not. OCR'd text sitting on such a label is dropped.
+        val labels = sc.labelRects
+        val centred = sc.pkg != NF && sc.pkg != CR
         val known = sc.texts
         val rec = recognizer()
         val started = SystemClock.uptimeMillis()
         ocrBusy = true
         try {
             takeScreenshot(Display.DEFAULT_DISPLAY, ocrExec, object : TakeScreenshotCallback {
-                override fun onSuccess(s: ScreenshotResult) = onShot(s, region, exclude, labels, known, rec, started)
+                override fun onSuccess(s: ScreenshotResult) =
+                    onShot(s, region, exclude, labels, known, rec, started, key, thin != null, centred)
 
                 override fun onFailure(code: Int) {
                     ocrBusy = false
@@ -486,7 +556,7 @@ class SubtwinService : AccessibilityService() {
     @androidx.annotation.RequiresApi(30)
     private fun onShot(
         s: AccessibilityService.ScreenshotResult, region0: Rect, exclude: List<Rect>, labels: List<Rect>,
-        known: Set<String>, rec: TextRecognizer, started: Long,
+        known: Set<String>, rec: TextRecognizer, started: Long, key: String, wasThin: Boolean, centred: Boolean,
     ) {
         var full: Bitmap? = null
         var crop: Bitmap? = null
@@ -508,6 +578,7 @@ class SubtwinService : AccessibilityService() {
             val shotMs = SystemClock.uptimeMillis() - started
             val res = Tasks.await(rec.process(InputImage.fromBitmap(c, 0)), 5, TimeUnit.SECONDS)
             val lines = mutableListOf<String>()
+            val found = Rect()
             for (b in res.textBlocks) {
                 for (l in b.lines) {
                     val bb = l.boundingBox
@@ -515,23 +586,35 @@ class SubtwinService : AccessibilityService() {
                         bb.offset(region.left, region.top)
                         val cx = bb.centerX()
                         val cy = bb.centerY()
-                        // Our own panel and card, and the player's buttons when they show.
+                        // Our own panel and card, and the app's own buttons, menus and titles.
                         if (exclude.any { it.contains(cx, cy) } || labels.any { it.contains(cx, cy) }) continue
+                        // Apps without a known player: subtitles sit in the middle, flying comments do not.
+                        if (centred && abs(cx - region.centerX()) > region.width() * 0.3) continue
                     }
                     val t = l.text.trim()
                     if (t.isEmpty() || TIME.matches(t)) continue
                     if (t.count { it.isLetter() } < 1) continue
                     if (norm(t) in known) continue
                     lines.add(t)
+                    if (bb != null) found.union(bb)
                 }
             }
             val total = SystemClock.uptimeMillis() - started
             val text = joinLines(lines)
+            val h = resources.displayMetrics.heightPixels
             main.post {
+                if (lines.isNotEmpty() && !found.isEmpty && lines.size <= 4 && found.height() < h * 0.35) {
+                    band = Rect(found)
+                    bandKey = key
+                    narrowMiss = 0
+                } else if (lines.isEmpty() && wasThin) {
+                    narrowMiss++
+                }
                 diagShot = "shot ok ${shotMs} ms"
-                diagOcr = "OCR ${lines.size} line(s), ${total} ms"
+                diagOcr = "OCR ${lines.size} line(s), ${total} ms" + if (wasThin) " (strip)" else ""
                 onCaption(text, fromOcr = true)
                 updateDiag()
+                keepOffSubtitles(save = false)
             }
         } catch (e: Throwable) {
             dlog("ocr failed: ${e.message}")
@@ -662,6 +745,12 @@ class SubtwinService : AccessibilityService() {
         // Both lines at once, not one after the other.
         val learnF = if (needLearn) start(pair.learn) else null
         val mineF = if (needMine) start(pair.mine) else null
+        if (!needLearn && needMine && Langs.same(lang, pair.learn)) {
+            // The subtitle is already in the learning language: show it (with pinyin) at
+            // once, and your language when the translation arrives.
+            val early = Rendered(src, src, "\u2026", pair.learn)
+            main.post { if (gen == generation && fg != null) render(early) }
+        }
         val learnTr = get(learnF)
         val mineTr = get(mineF)
         if (gen != generation) return
@@ -683,7 +772,7 @@ class SubtwinService : AccessibilityService() {
         if (Translator.lastFallback && note.isEmpty()) note = getString(R.string.note_phone_fallback)
         val r = Rendered(src, learn, mine, learnLang)
         main.post {
-            if (gen != generation) return@post
+            if (gen != generation || fg == null) return@post
             lastLine = r
             if (history.firstOrNull()?.source != r.source) {
                 history.addFirst(r)
@@ -759,6 +848,7 @@ class SubtwinService : AccessibilityService() {
 
     private fun render(r: Rendered, note: String = "") {
         val o = overlay ?: return
+        if (fg == null) return
         val learnLang = r.learnLang
         o.learnTokens = if (prefs.showLearn || r.mine.isBlank()) tokens(r.learn, learnLang) else emptyList()
         // Saved words still to study: dotted underline. Looked up once per line, not per frame.
@@ -815,7 +905,7 @@ class SubtwinService : AccessibilityService() {
 
     private fun diagText(): String {
         val parts = mutableListOf(diagApp.ifEmpty { short(fg) })
-        if (fg == NF || fg == CR) {
+        if (fg != null && fg != YT) {
             parts.add(diagPlayer.ifEmpty { "waiting" })
             if (diagShot.isNotEmpty()) parts.add(diagShot)
             if (diagOcr.isNotEmpty()) parts.add(diagOcr)
@@ -900,7 +990,12 @@ class SubtwinService : AccessibilityService() {
             lp.y = y.coerceIn(0, (resources.displayMetrics.heightPixels - o.height).coerceAtLeast(0))
             try { wm.updateViewLayout(o, lp) } catch (_: Exception) {}
         }
-        o.onDragEnd = { prefs.setOverlayY(landscape, lp.y) }
+        o.onDragEnd = {
+            prefs.setOverlayY(landscape, lp.y)
+            // Let go over the subtitles: it slides back above them, or OCR could not read them.
+            if (keepOffSubtitles(save = true)) showNote(getString(R.string.note_kept_off))
+        }
+        o.onResized = { o.post { keepOffSubtitles(save = false) } }
         o.onWordTap = { token, line -> openCard(token, line) }
         overlay = o
         overlayLp = lp
@@ -924,9 +1019,44 @@ class SubtwinService : AccessibilityService() {
 
     private fun showOverlay() {
         val o = overlay ?: return
+        if (fg == null) return
         o.visibility = View.VISIBLE
         o.requestLayout()
         o.invalidate()
+        o.post { keepOffSubtitles(save = false) }
+    }
+
+    /**
+     * The panel must not cover the subtitles: OCR reads the screen, so a subtitle under
+     * the panel cannot be read and the panel would stop updating. When it overlaps where
+     * subtitles were last read (or, sideways, the bottom quarter where they usually are),
+     * it moves just above them.
+     */
+    private fun keepOffSubtitles(save: Boolean): Boolean {
+        val o = overlay ?: return false
+        val lp = overlayLp ?: return false
+        val app = fg ?: return false
+        if (app == YT || !o.isShown || o.height == 0) return false
+        val dm = resources.displayMetrics
+        val key = app + if (landscape) "L" else "P"
+        val subs = band?.takeIf { bandKey == key }
+            ?: if (landscape) Rect(0, (dm.heightPixels * 0.74).toInt(), dm.widthPixels, dm.heightPixels) else return false
+        val loc = IntArray(2)
+        o.getLocationOnScreen(loc)
+        val panel = Rect(loc[0], loc[1], loc[0] + o.width, loc[1] + o.height)
+        val zone = Rect(subs).apply { inset(0, -dp(4)) }
+        if (!Rect.intersects(panel, zone)) return false
+        val shift = loc[1] - lp.y
+        var y = zone.top - o.height - dp(6) - shift
+        if (y < 0) {
+            val below = zone.bottom + dp(6) - shift
+            if (below + o.height <= dm.heightPixels) y = below else return false
+        }
+        if (y == lp.y) return false
+        lp.y = y
+        try { wm.updateViewLayout(o, lp) } catch (_: Exception) {}
+        if (save) prefs.setOverlayY(landscape, y)
+        return true
     }
 
     private fun hideOverlay() {
