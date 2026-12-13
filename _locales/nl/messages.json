@@ -9,7 +9,7 @@
     "message": "Dubbele ondertitels om talen te leren"
   },
   "disclaimer": {
-    "message": "Niet verbonden met YouTube, Netflix, Crunchyroll of Google."
+    "message": "Niet verbonden met YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili of Google."
   },
   "enableTitle": {
     "message": "Aan / uit"
@@ -630,7 +630,7 @@
     "message": "Geraden uit de taalvoorkeuren van je browser toen de extensie werd geïnstalleerd. Verander het hier als de gok fout is: de popup kan het altijd wijzigen."
   },
   "aboutBlurb": {
-    "message": "Subtwin toont de originele regel en je vertaling samen op YouTube, Netflix en Crunchyroll, met pinyin, een lijst van woorden die je kent en gesproken ondertiteling, zodat je leert terwijl je kijkt. Open source, gratis, zonder advertenties."
+    "message": "Subtwin toont de originele regel en je vertaling samen op YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili, met pinyin, een lijst van woorden die je kent en gesproken ondertiteling, zodat je leert terwijl je kijkt. Open source, gratis, zonder advertenties."
   },
   "aboutPrivacy": {
     "message": "De extensie heeft geen server van ons en verzamelt geen statistieken. Ondertiteltekst gaat alleen naar diensten die jij koos: de vertaaldienst die je kiest en, als je ze aanzet, de spraakaanbieder voor gesproken ondertiteling en de aanbieder die je voor samenvattingen hebt ingesteld. Met je eigen sleutel blijft die alleen op deze computer."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Ondertitels in het beeld lezen"
+  },
+  "menuOcrArea": {
+    "message": "Waar de ondertitels in het beeld staan"
+  },
+  "menuSrcOcr": {
+    "message": "Bron: ondertitels uit het beeld gelezen"
+  },
+  "ocrLoading": {
+    "message": "De beeldlezer wordt klaargezet (eenmalige download van ongeveer 2 MB per taal)."
+  },
+  "ocrBlocked": {
+    "message": "Deze site staat niet toe dat het beeld wordt gelezen."
+  },
+  "ocrBlack": {
+    "message": "Het beeld van deze video is beveiligd en kan niet worden gelezen."
+  },
+  "ocrNoLang": {
+    "message": "De ingebouwde lezer kan deze taal niet lezen. Kies de taal van de ondertitels in Opties."
+  },
+  "ocrAiNoVision": {
+    "message": "Je AI-model kan geen afbeeldingen lezen. Kies er een dat dat wel kan, of de ingebouwde lezer."
+  },
+  "ocrAiSetup": {
+    "message": "De AI-lezer heeft een aanbieder, sleutel en model nodig in Opties."
+  },
+  "ocrFailed": {
+    "message": "De ondertitels in het beeld konden niet worden gelezen. Controleer je verbinding."
+  },
+  "ocrOffer": {
+    "message": "Geen ondertitelspoor. Staan de ondertitels in het beeld, dan kan Subtwin ze lezen."
+  },
+  "ocrOfferBtn": {
+    "message": "Uit het beeld lezen"
+  },
+  "ocrAreaTip": {
+    "message": "Sleep de randen rond de ondertitels. Alleen dit deel van het beeld wordt gelezen."
+  },
+  "ocrAreaReset": {
+    "message": "Herstellen"
+  },
+  "ocrAreaDone": {
+    "message": "Klaar"
+  },
+  "optNavPicture": {
+    "message": "Ondertitels in het beeld"
+  },
+  "pictureIntro": {
+    "message": "Ondertitels die deel van het beeld zijn (ingebrand, zoals bij het meeste op bilibili) worden uit het videobeeld gelezen en vertaald."
+  },
+  "ocrSitesLabel": {
+    "message": "Beeld lezen op"
+  },
+  "ocrSitesHint": {
+    "message": "Alleen voor video's zonder ondertitelspoor. Nooit op Netflix, Prime Video of Disney+: daar zijn ondertitels tekst en is het beeld beveiligd."
+  },
+  "ocrPreferLabel": {
+    "message": "Het beeld ook lezen als er een ondertitelspoor is"
+  },
+  "ocrLangLabel": {
+    "message": "Taal van de ondertitels in het beeld"
+  },
+  "ocrLangAuto": {
+    "message": "De taal die ik leer"
+  },
+  "ocrEngineLabel": {
+    "message": "Lezer"
+  },
+  "ocrEngineLocal": {
+    "message": "Ingebouwd (op deze computer, gratis)"
+  },
+  "ocrEngineAi": {
+    "message": "Mijn AI-model (moet afbeeldingen lezen)"
+  },
+  "ocrEngineHint": {
+    "message": "Ingebouwd: draait op deze computer en downloadt het model van elke taal één keer (ongeveer 2 MB). Mijn AI-model: de ondertitelstrook gaat als afbeelding naar je vertaalmodel, één verzoek per nieuwe regel; beter bij lastige achtergronden."
+  },
+  "ocrAreaHint": {
+    "message": "Alleen de strook met de ondertitels wordt gelezen. Om die te verplaatsen, open je het Subtwin-menu in de speler en kies je \"Waar de ondertitels in het beeld staan\"."
   }
 }

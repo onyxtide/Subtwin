@@ -168,7 +168,19 @@
     transBg: "#080808",
     transBgOpacity: 0.6,
     transStroke: "#000000",
-    transStrokeOpacity: 0
+    transStrokeOpacity: 0,
+    // Subtitles burned into the picture (OCR, ocr.js). Per site: on where
+    // there is no subtitle track (bilibili is on from the start: most of its
+    // uploads burn them in). ocrPrefer reads the picture even when there is
+    // a track. ocrLang: a Tesseract model name, or "auto" (the learning
+    // language). ocrEngine: "local" (built in, offline) or "ai" (the
+    // reader's own model, which must accept images). ocrAreas: the read
+    // area per site, fractions of the frame.
+    ocrSites: { bilibili: true },
+    ocrPrefer: false,
+    ocrLang: "auto",
+    ocrEngine: "local",
+    ocrAreas: {}
   };
 
   // The stored font value -> font-family, through the one builder in fonts.js
@@ -407,6 +419,13 @@
   let lastTransSource = "";
   let lastReqToken = 0;
   const DEBOUNCE_MS = 450;
+
+  // subtitles read from the picture (ocr.js); see the OCR section below
+  let ocr = null;               // the running reader, made on first use
+  let domCaptionAt = 0;         // last time the site's own layer had text
+  let ocrOfferTimer = 0;
+  const ocrOffered = new Set(); // videos the reader was already offered it on
+  let ocrAreaEl = null;         // the read-area editor, while open
 
   // bookkeeping
   let currentVideoId = videoIdFromLocation();
@@ -693,6 +712,15 @@
     // fresh capture is ignored for it, so the file is re-applied under the
     // new languages instead.
     if (needRecue && settings.enabled && fileActive()) applyFileSubs();
+    // The picture switched on or off for this site, or preferred: ask the
+    // adapter again, so a track wins back (or gives way) as the rule now says.
+    if (["ocrSites", "ocrPrefer", "ocrLang", "ocrEngine", "ocrAreas", "learnLang"].some((k) => k in changes)) {
+      if (ocr) ocr.reset();
+      ocrSync();
+      if (("ocrSites" in changes || "ocrPrefer" in changes) && settings.enabled && !fileActive()) {
+        sendConfig();
+      }
+    }
     if (("thirdLine" in changes || moved("targetLang")) && activeCueIdx >= 0 &&
         cueList && cueList[activeCueIdx]) {
       setOriginal(cueList[activeCueIdx].text);
@@ -2753,6 +2781,8 @@
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
     pair: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 7h9M8.5 5v2c0 3.5-2 6-4.5 7M6 10c1 2 3 3.6 5.5 4.4"/><path d="M12.5 19l3.5-9 3.5 9M13.7 16.2h4.6"/></svg>',
     subFile: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 13h6M9.5 16.5h4"/></svg>',
+    ocrSites: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 14.5h8M9.5 11h5"/></svg>',
+    ocrArea: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.5" y="5" width="17" height="14" rx="2"/><rect x="6" y="13" width="12" height="4" rx="1" stroke-dasharray="2 1.6"/></svg>',
     subEarlier: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>',
     subLater: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></svg>',
     subRemove: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 7l10 10M17 7L7 17"/></svg>',
@@ -2961,7 +2991,8 @@
   }
 
   // ---- where the lines come from (menu header) --------------------------------
-  const SITE_NAMES = { youtube: "YouTube", netflix: "Netflix", crunchyroll: "Crunchyroll" };
+  const SITE_NAMES = { youtube: "YouTube", netflix: "Netflix", crunchyroll: "Crunchyroll",
+    bilibili: "bilibili", vimeo: "Vimeo", prime: "Prime Video", disney: "Disney+" };
   function uiLangTag() {
     const u = settings.uiLocale && settings.uiLocale !== "auto" ? settings.uiLocale : "";
     try { return (u || chrome.i18n.getUILanguage() || "en").replace(/_/g, "-"); } catch (_e) { return "en"; }
@@ -2981,6 +3012,8 @@
       try { secs = (fileSubs.offset / 1000).toLocaleString(uiLangTag(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (_e) { /* keep */ }
       const off = fileSubs.offset ? " (" + (fileSubs.offset > 0 ? "+" : "") + secs + " s)" : "";
       src = tsub("menuSrcFile", [fileSubs.name + off], "Source: file $1$");
+    } else if (ocrSupplying()) {
+      src = ct("menuSrcOcr", "Source: subtitles read from the picture");
     } else if (cueList && cueList.length && cueTrackId) {
       src = tsub("menuSrcPlatform", [SITE_NAMES[SITE.id] || SITE.id, langName(trackLang())],
         "Source: $1$ subtitles ($2$)");
@@ -3035,12 +3068,19 @@
         return on ? (hoverSpeakLast || settings.hoverSpeakMode || "browser") : "off";
       } },
     { key: "shadowPause", label: () => ct("menuShadow", "Pause after each line") },
+    // Per site: the stored value is the whole map, this row flips its entry.
+    { key: "ocrSites", label: () => ct("menuOcr", "Read subtitles in the picture"),
+      show: () => ocrSiteOk(),
+      get: () => ocrOnHere(),
+      set: (on) => Object.assign({}, settings.ocrSites || {}, { [SITE.id]: !!on }) },
     { key: "summary", label: () => ct("menuSummary", "总结"), action: true,
       run: () => openSummary() },
     { key: "transcript", label: () => ct("menuTranscript", "Transcript"), action: true,
       run: () => openTranscript() },
     { key: "subFile", label: () => ct("menuSubFile", "Load subtitle file (SRT/VTT)"), action: true,
       run: () => pickSubFile() },
+    { key: "ocrArea", label: () => ct("menuOcrArea", "Where the subtitles are in the picture"), action: true,
+      show: () => ocrSiteOk() && ocrOnHere(), run: () => openOcrArea() },
     { key: "subEarlier", label: () => ct("menuSubEarlier", "Subtitles earlier (−0.5 s)"), action: true,
       keep: true, show: () => fileActive(), run: () => shiftFileSubs(-500) },
     { key: "subLater", label: () => ct("menuSubLater", "Subtitles later (+0.5 s)"), action: true,
@@ -6142,6 +6182,8 @@
     if (typeof data.nonce === "number" && data.nonce !== configNonce) return; // stale (nonce)
     if (Array.isArray(data.cues) && data.cues.length) { noSubsSeen = false; hideNotice(); }
     if (maybeAutoPair(data)) return;      // the new pair re-captures the cues
+    // The reader asked for the picture even where there is a track.
+    if (ocrForced()) { if (!pollTimer) enterFallback(); return; }
     nocuesFallback = false;
     stopFallback();                 // cue mode wins; stop scraping
     blankRecoveries = 0;            // recovery worked (or was never needed):
@@ -6295,9 +6337,213 @@
     }, DEBOUNCE_MS);
   }
 
+
+  // =========================================================================
+  // SUBTITLES IN THE PICTURE (OCR)
+  // =========================================================================
+  // Burned-in subtitles have no track and no text layer: ocr.js reads them
+  // from the video frame (only the read area of it, never the page) and its
+  // text takes the place of the site's own layer in scrape mode below. Not
+  // on Netflix, Prime Video or Disney+: their picture is protected (drawn
+  // black) and their subtitles are always text.
+  function ocrSiteOk() {
+    return !!globalThis.DS_OCR && SITE.pictureReadable !== false && SITE.id !== "netflix";
+  }
+  function ocrOnHere() { return ocrSiteOk() && !!(settings.ocrSites || {})[SITE.id]; }
+  function ocrForced() { return ocrOnHere() && !!settings.ocrPrefer && !fileActive(); }
+  function ocrSupplying() { return !!(ocr && ocr.running && pollTimer && Date.now() - domCaptionAt > 3000); }
+  function ocrLangNow() {
+    const L = globalThis.DS_OCR;
+    if (settings.ocrLang && settings.ocrLang !== "auto") return settings.ocrLang;
+    return L.tessLang(settings.learnLang) || L.tessLang(settings.targetLang) || "eng";
+  }
+  function ocrArea() { return DS_OCR.cleanArea((settings.ocrAreas || {})[SITE.id]); }
+
+  let ocrState = "", ocrLoadTimer = 0;
+  function ocrNotice(state, info) {
+    ocrState = state;
+    clearTimeout(ocrLoadTimer);
+    if (!settings.enabled) return;
+    const lang = (info && info.lang) || "";
+    if (state === "loading") {
+      // Said only when it takes a moment: a model already downloaded is
+      // ready in well under a second, and a notice that flashes is noise.
+      ocrLoadTimer = setTimeout(() => {
+        if (ocrState !== "loading") return;
+        showNotice(ct("ocrLoading", "Getting the picture reader ready (a one-time download of about 2 MB per language)."), false, 20000);
+        if (noticeEl) noticeEl.dataset.ocr = lang || "1";
+      }, 700);
+      return;
+    } else if (state === "ready") {
+      if (noticeEl && noticeEl.dataset.ocr) hideNotice();
+    } else if (state === "blocked") {
+      showNotice(ct("ocrBlocked", "This site does not allow its picture to be read."), false, 15000);
+    } else if (state === "black") {
+      showNotice(ct("ocrBlack", "This video's picture is protected and cannot be read."), false, 15000);
+    } else if (state === "nolang") {
+      showNotice(ct("ocrNoLang", "The built-in reader cannot read this language. Pick the subtitle language in Options."), false, 15000);
+    } else if (state === "error") {
+      const code = (info && info.code) || "";
+      const text = code === "aiNoVision"
+        ? ct("ocrAiNoVision", "Your AI model cannot read images. Pick one that can, or the built-in reader.")
+        : /noKey|noModel|noProvider|auth|http|badBaseUrl|refused/i.test(code)
+          ? ct("ocrAiSetup", "The AI reader needs a provider, key and model in Options.")
+          : ct("ocrFailed", "Could not read the subtitles in the picture. Check your connection.");
+      showNotice(text, false, 15000);
+    }
+    if (noticeEl && state !== "ready") noticeEl.dataset.ocr = lang || "1";
+  }
+
+  function ocrMake() {
+    if (ocr || !globalThis.DS_OCR) return ocr;
+    ocr = DS_OCR.create({
+      // While the site's own layer has text, the picture is not needed.
+      getVideo: () => (Date.now() - domCaptionAt < 3000 ? null : getVideo()),
+      area: ocrArea,
+      lang: ocrLangNow,
+      engine: () => (settings.ocrEngine === "ai" ? "ai" : "local"),
+      send: (msg) => new Promise((resolve) => {
+        if (!extCall(() => chrome.runtime.sendMessage(msg, (r) => {
+          void chrome.runtime.lastError;
+          resolve(r || null);
+        }))) resolve(null);
+      }),
+      onText: () => { if (pollTimer) fallbackTick(); },
+      onState: ocrNotice,
+    });
+    return ocr;
+  }
+  // Running exactly while scrape mode runs on a site where it is on.
+  function ocrSync() {
+    const want = !!pollTimer && settings.enabled && ocrOnHere() && !orphaned;
+    if (want) { ocrMake(); if (ocr && !ocr.running) ocr.start(); }
+    else if (ocr && ocr.running) ocr.stop();
+  }
+  // No track and nothing in the site's layer after a while of playing: if
+  // the subtitles are part of the picture, say that they can be read. Once
+  // per video, and never where the picture is protected.
+  function armOcrOffer() {
+    clearTimeout(ocrOfferTimer);
+    if (!ocrSiteOk() || ocrOnHere()) return;
+    const vid = currentVideoId;
+    ocrOfferTimer = setTimeout(function check() {
+      if (!pollTimer || vid !== currentVideoId || ocrOnHere() || ocrOffered.has(vid) || !settings.enabled) return;
+      const v = getVideo();
+      if (!v || v.paused || Date.now() - domCaptionAt < 8000) { ocrOfferTimer = setTimeout(check, 3000); return; }
+      ocrOffered.add(vid);
+      showNotice(ct("ocrOffer", "No subtitle track. If the subtitles are in the picture, Subtwin can read them."), {
+        label: ct("ocrOfferBtn", "Read them from the picture"),
+        run: () => {
+          const map = Object.assign({}, settings.ocrSites || {}, { [SITE.id]: true });
+          settings.ocrSites = map;
+          ocrSync();
+          paintMenuRows();
+          extCall(() => chrome.storage.sync.set({ ocrSites: map }));
+        }
+      }, 25000);
+    }, 6000);
+  }
+
+  // ---- the read area editor -------------------------------------------------
+  // A frame over the picture itself (letterboxing taken off), with edges to
+  // drag. Saved per site, as fractions of the frame.
+  function videoBox(v) {
+    const r = v.getBoundingClientRect();
+    const vw = v.videoWidth || 16, vh = v.videoHeight || 9;
+    const k = Math.min(r.width / vw, r.height / vh);
+    const w = vw * k, h = vh * k;
+    return { x: r.left + (r.width - w) / 2, y: r.top + (r.height - h) / 2, w, h };
+  }
+  function closeOcrArea() {
+    if (ocrAreaEl) { try { ocrAreaEl.remove(); } catch (_e) { /* ignore */ } ocrAreaEl = null; }
+  }
+  function openOcrArea() {
+    closeOcrArea();
+    const player = getPlayer(), v = getVideo();
+    if (!player || !v) return;
+    const a = Object.assign({}, ocrArea());
+    const el = document.createElement("div");
+    el.className = "ytds-ocr-area";
+    for (const ev of ["mousedown", "pointerdown", "click", "dblclick", "keydown"]) {
+      el.addEventListener(ev, (e) => e.stopPropagation());
+    }
+    const frame = document.createElement("div");
+    frame.className = "ytds-ocr-frame";
+    el.appendChild(frame);
+    const edges = {};
+    for (const side of ["t", "b", "l", "r"]) {
+      const h = document.createElement("div");
+      h.className = "ytds-ocr-edge ytds-ocr-edge-" + side;
+      frame.appendChild(h);
+      edges[side] = h;
+    }
+    const bar = document.createElement("div");
+    bar.className = "ytds-ocr-bar";
+    const tip = document.createElement("span");
+    tip.textContent = ct("ocrAreaTip", "Drag the edges around the subtitles. Only this part of the picture is read.");
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "ytds-notice-btn ytds-ocr-reset";
+    reset.textContent = ct("ocrAreaReset", "Reset");
+    const done = document.createElement("button");
+    done.type = "button";
+    done.className = "ytds-notice-btn";
+    done.textContent = ct("ocrAreaDone", "Done");
+    bar.append(tip, reset, done);
+    el.appendChild(bar);
+    function place() {
+      const pr = player.getBoundingClientRect(), b = videoBox(v);
+      frame.style.left = (b.x - pr.left + a.l * b.w) + "px";
+      frame.style.top = (b.y - pr.top + a.t * b.h) + "px";
+      frame.style.width = ((a.r - a.l) * b.w) + "px";
+      frame.style.height = ((a.b - a.t) * b.h) + "px";
+    }
+    for (const side of Object.keys(edges)) {
+      edges[side].addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        const b = videoBox(v);
+        const move = (ev) => {
+          const fx = Math.min(1, Math.max(0, (ev.clientX - b.x) / b.w));
+          const fy = Math.min(1, Math.max(0, (ev.clientY - b.y) / b.h));
+          if (side === "t") a.t = Math.min(fy, a.b - 0.05);
+          if (side === "b") a.b = Math.max(fy, a.t + 0.05);
+          if (side === "l") a.l = Math.min(fx, a.r - 0.1);
+          if (side === "r") a.r = Math.max(fx, a.l + 0.1);
+          place();
+        };
+        const up = () => {
+          window.removeEventListener("pointermove", move, true);
+          window.removeEventListener("pointerup", up, true);
+        };
+        window.addEventListener("pointermove", move, true);
+        window.addEventListener("pointerup", up, true);
+      });
+    }
+    reset.addEventListener("click", (e) => {
+      e.preventDefault();
+      Object.assign(a, DS_OCR.DEFAULT_AREA);
+      place();
+    });
+    done.addEventListener("click", (e) => {
+      e.preventDefault();
+      const map = Object.assign({}, settings.ocrAreas || {});
+      map[SITE.id] = { t: +a.t.toFixed(3), b: +a.b.toFixed(3), l: +a.l.toFixed(3), r: +a.r.toFixed(3) };
+      settings.ocrAreas = map;
+      if (ocr) ocr.reset();
+      extCall(() => chrome.storage.sync.set({ ocrAreas: map }));
+      closeOcrArea();
+    });
+    player.appendChild(el);
+    ocrAreaEl = el;
+    place();
+  }
+
   function fallbackTick() {
     if (!settings.enabled) return;
-    const text = readNativeCaption();
+    let text = readNativeCaption();
+    // The site's own subtitle layer first; the picture when it is empty.
+    if (text) domCaptionAt = Date.now();
+    else if (ocr && ocr.running) text = ocr.text();
     fallbackPace(!!text);
     if (text === lastSource) return;
     lastSource = text;
@@ -6351,10 +6597,14 @@
     fallbackEmptyRun = 0;
     fallbackEveryMs = FALLBACK_FAST_MS;
     pollTimer = setInterval(fallbackTick, fallbackEveryMs);
+    ocrSync();
+    armOcrOffer();
   }
 
   function stopFallback() {
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    ocrSync();
+    clearTimeout(ocrOfferTimer);
     fallbackEmptyRun = 0;
     fallbackEveryMs = FALLBACK_FAST_MS;
     if (debounceTimer) { clearTimeout(debounceTimer); debounceTimer = null; }
@@ -6382,6 +6632,10 @@
       rearmedForVideo = true;
       return;                       // wait for the capture the toggle forces
     }
+    enterFallback();
+  }
+  // Scrape mode: the site's own subtitle layer, or the picture.
+  function enterFallback() {
     nocuesFallback = true;
     stopCueLoop();
     cueList = null;
@@ -7188,6 +7442,7 @@
   // =========================================================================
   function teardownAll() {
     sumClose();                      // the panel is a surface like the overlay
+    closeOcrArea();
     stopCueLoop();
     stopFallback();
     pendingOrig = null;              // held text belongs to the old video

@@ -6,16 +6,25 @@
 
 **用双语字幕学语言：你在学的语言和你的母语，同时显示在画面上。**
 
-YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 服务
+YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩哔哩 · 识别画面字幕 · 拼音 · 生词卡 · 朗读 · 自选 AI 服务
 
 [English](README.md)
 
 </div>
 
 > [!NOTE]
-> Subtwin 1.7.0 版已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目，与该扩展以及 YouTube、Netflix、Crunchyroll、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.0 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
 
-## 🆕 1.7 版新功能
+## 🆕 1.8 版新功能
+
+- 🖼️ **画面里的字幕**：很多视频（包括哔哩哔哩的大部分视频）的字幕是压在画面上的，没有字幕轨。Subtwin 现在可以从视频画面中识别这些字幕（OCR），并像其他字幕一样显示拼音和你的翻译。它只读取视频里字幕所在的那一条区域，从不读取页面的其他部分；这条区域可以在播放器菜单里拖动调整。内置识别在你的电脑上运行，每种语言的模型只下载一次（约 2 MB）；背景复杂时，也可以改用你自己的 AI 模型来识别。
+- 📺 **新增四个网站**：**哔哩哔哩** 和 **Vimeo**（使用它们的字幕轨，没有字幕轨时识别画面），**Prime Video** 和 **Disney+**（以文本形式读取它们自己的字幕）。每个网站都有播放器按钮、快捷菜单和生词卡。
+- 💬 **先询问，不打扰**：视频没有字幕轨时，Subtwin 会先问一次要不要识别画面。识别画面默认只在哔哩哔哩开启；YouTube、Vimeo 或 Crunchyroll 可以在设置的「画面中的字幕」中开启。
+
+更新时，Chrome 会请求读取这四个新网站的权限。Netflix、Prime Video 和 Disney+ 的画面受保护，Subtwin 不会在这些网站识别画面。
+
+<details>
+<summary>1.7 版新功能</summary>
 
 - 📜 **字幕全文**：视频的每一句和它的翻译都列在画面旁的面板里。当前句高亮，点任意一句就跳过去，还能搜索任何词。从播放器菜单打开。
 - 🧩 **短语查询**：在一个词上按下、在另一个词上松开，生词卡就会显示整个短语，成语和固定搭配也有自己的意思。
@@ -26,6 +35,8 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 - 💾 **备份与恢复**：设置、生词列表和保存的生词卡存成一个文件（不含 API 密钥）。恢复时会把文件里的词加进你现有的列表。
 - 🎨 **外观**：你选的主题现在也会用在播放器菜单和生词卡上。生词卡半透明、轻柔出现、滚动条更细；弹出窗口有快速样式（影院、高对比、暖色）和读音开关；拼音可按声调着色；生词卡显示 HSK 等级。
 - 🔧 **修复**：阿拉伯语以 -an 结尾的词读音正确（marḥaban），你好啊 保持为一句问候，粤语卡片不再显示普通话拼音；打开 AI 模型时，日语、粤语、阿拉伯语、波斯语、乌尔都语和希伯来语的读音会参考整句。设置里的密钥「测试」按钮和语音列表恢复正常。
+
+</details>
 
 <details>
 <summary>1.6 版新功能</summary>
@@ -94,7 +105,8 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 - 随时切换服务商。Key 只保存在你的电脑上（见[隐私](#-隐私)）。
 
 **在你看视频的地方都能用**
-- **YouTube、Netflix 和 Crunchyroll**，播放器里都有开关按钮和快捷菜单。
+- **YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和哔哩哔哩**，播放器里都有开关按钮和快捷菜单。
+- **压在画面上的字幕**（哔哩哔哩和很多上传视频）可以从视频画面中识别，只读取字幕所在的区域，然后像其他字幕一样翻译。
 - **加载自己的字幕文件**（SRT、WebVTT、ASS/SSA），适用于没有字幕的剧集或配音版，每次点击可前后微调 0.5 秒。
 - **拖动和缩放**字幕框，拖动边缘即可调整大小，全屏下同样可用。
 - **逐行设置样式**：字体、字号、颜色、描边、行距和上下顺序，带实时预览。
@@ -111,13 +123,13 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 1. 下载本仓库（绿色 **Code** 按钮 → **Download ZIP**）并解压，或者直接 `git clone`。
 1. 打开 `chrome://extensions`，开启右上角的**开发者模式**。
 1. 点击**加载已解压的扩展程序**，选择能直接看到 `manifest.json` 的那一层文件夹。
-1. 在 YouTube、Netflix 或 Crunchyroll 打开一个视频并开启字幕。
+1. 在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或哔哩哔哩打开一个视频并开启字幕。
 
 支持 Chrome、Edge 及其他 Chromium 浏览器，版本 111 及以上。
 
 ## 🔒 隐私
 
-没有统计分析，没有追踪，没有账号，也没有我们自己的服务器。字幕文本只会发送给你选择的服务：翻译服务，以及你开启后的语音服务和你要求生成摘要时使用的服务商。设置保存在 `chrome.storage.sync`；API Key 和已掌握词表保存在你电脑上的 `chrome.storage.local`，不会同步。完整政策见 [PRIVACY.md](PRIVACY.md)（英文）。
+没有统计分析，没有追踪，没有账号，也没有我们自己的服务器。字幕文本只会发送给你选择的服务：翻译服务，以及你开启后的语音服务和你要求生成摘要时使用的服务商。识别画面字幕在你的电脑上进行；只有当你选择自己的 AI 模型来识别时，字幕那一条区域才会以图片形式发送给它。设置保存在 `chrome.storage.sync`；API Key 和已掌握词表保存在你电脑上的 `chrome.storage.local`，不会同步。完整政策见 [PRIVACY.md](PRIVACY.md)（英文）。
 
 ## 🙏 致谢
 
@@ -128,14 +140,15 @@ YouTube · Netflix · Crunchyroll · 拼音 · 生词卡 · 朗读 · 自选 AI 
 - [维基词典](https://en.wiktionary.org/)贡献者（CC BY-SA 4.0），用于词源，在保存生词卡时获取。
 - 电子词典研究与开发组的 [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project)（CC BY-SA 4.0），通过 [kanjiapi.dev](https://kanjiapi.dev/) 获取，用于日语汉字的读音和含义。
 - [Tatoeba](https://tatoeba.org/) 贡献者（CC BY 2.0 FR），用于例句。
+- [Tesseract.js](https://github.com/naptha/tesseract.js) 和 [Tesseract](https://github.com/tesseract-ocr/tesseract)（Apache 2.0），用于识别画面字幕，内置于 `vendor/tesseract/`；语言模型来自 [tessdata](https://github.com/tesseract-ocr/tessdata_best)，首次使用时下载。
 - Yanis Zafirópulos 的 [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary)（MIT），用于 HSK 3.0 词汇等级，内置于 `vendor/hsk/`。
 
 ## 📜 许可证
 
-代码采用 [MIT 许可证](LICENSE)，其中保留了 Gythiro 原项目的版权声明。`vendor/zhdict/` 中的词典数据沿用各自的许可证（CC BY-SA 4.0 和 LGPL 3.0+），详见 [vendor/zhdict/README.md](vendor/zhdict/README.md)。
+代码采用 [MIT 许可证](LICENSE)，其中保留了 Gythiro 原项目的版权声明。`vendor/zhdict/` 中的词典数据沿用各自的许可证（CC BY-SA 4.0 和 LGPL 3.0+），详见 [vendor/zhdict/README.md](vendor/zhdict/README.md)。`vendor/tesseract/` 中的 Tesseract.js 采用 Apache License 2.0。
 
 问题反馈和建议：[提交 issue](https://github.com/onyxtide/Subtwin/issues)。
 
 ---
 
-<sub>YouTube 是 Google LLC 的商标，Netflix 是 Netflix, Inc. 的商标，Crunchyroll 是 Crunchyroll, LLC 的商标。这些名称仅用于说明 Subtwin 支持哪些网站。Subtwin 与它们均无关联，也未获得其认可或赞助。</sub>
+<sub>YouTube 是 Google LLC 的商标，Netflix 是 Netflix, Inc. 的商标，Crunchyroll 是 Crunchyroll, LLC 的商标，Prime Video 是 Amazon.com, Inc. 的商标，Disney+ 是 Disney Enterprises, Inc. 的商标，Vimeo 是 Vimeo.com, Inc. 的商标，哔哩哔哩是上海宽娱数码科技有限公司的商标。这些名称仅用于说明 Subtwin 支持哪些网站。Subtwin 与它们均无关联，也未获得其认可或赞助。</sub>

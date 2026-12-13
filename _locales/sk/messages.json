@@ -9,7 +9,7 @@
     "message": "Dvojité titulky na učenie jazykov"
   },
   "disclaimer": {
-    "message": "Nesúvisí s YouTube, Netflix, Crunchyroll ani Google."
+    "message": "Nesúvisí s YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ani Google."
   },
   "enableTitle": {
     "message": "Zapnúť / vypnúť"
@@ -630,7 +630,7 @@
     "message": "Odhadnutý podľa jazykových preferencií prehliadača pri inštalácii rozšírenia. Ak odhad nesedí, zmeň ho tu: v okne ho môžeš zmeniť kedykoľvek."
   },
   "aboutBlurb": {
-    "message": "Subtwin zobrazuje pôvodný riadok a váš preklad spolu na YouTube, Netflixe a Crunchyrolle, s pinyinom, zoznamom slov, ktoré poznáte, a čítaním nahlas, takže sa učíte pri pozeraní. Otvorený kód, zadarmo, bez reklám."
+    "message": "Subtwin zobrazuje pôvodný riadok a váš preklad spolu na YouTube, Netflixe, Crunchyrolle, Prime Video, Disney+, Vimeu a bilibili, s pinyinom, zoznamom slov, ktoré poznáte, a čítaním nahlas, takže sa učíte pri pozeraní. Otvorený kód, zadarmo, bez reklám."
   },
   "aboutPrivacy": {
     "message": "Rozšírenie nemá žiadny náš server a nezbiera štatistiky. Text titulkov sa odosiela len službám, ktoré si zvolil: prekladovej službe, ktorú vyberieš, a ak ich zapneš, poskytovateľovi hlasu na čítanie nahlas a poskytovateľovi, ktorého nastavíš na zhrnutia. Vlastný kľúč sa ukladá len v tomto počítači."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Čítať titulky z obrazu"
+  },
+  "menuOcrArea": {
+    "message": "Kde sú titulky v obraze"
+  },
+  "menuSrcOcr": {
+    "message": "Zdroj: titulky prečítané z obrazu"
+  },
+  "ocrLoading": {
+    "message": "Pripravuje sa čítanie obrazu (jednorazové stiahnutie asi 2 MB na jazyk)."
+  },
+  "ocrBlocked": {
+    "message": "Táto stránka nedovoľuje čítať svoj obraz."
+  },
+  "ocrBlack": {
+    "message": "Obraz tohto videa je chránený a nedá sa prečítať."
+  },
+  "ocrNoLang": {
+    "message": "Vstavané čítanie tento jazyk nepodporuje. Vyberte jazyk titulkov v Možnostiach."
+  },
+  "ocrAiNoVision": {
+    "message": "Váš model AI nevie čítať obrázky. Vyberte taký, ktorý to vie, alebo vstavané čítanie."
+  },
+  "ocrAiSetup": {
+    "message": "Čítanie cez AI potrebuje v Možnostiach poskytovateľa, kľúč a model."
+  },
+  "ocrFailed": {
+    "message": "Titulky v obraze sa nepodarilo prečítať. Skontrolujte pripojenie."
+  },
+  "ocrOffer": {
+    "message": "Žiadna stopa titulkov. Ak sú titulky v obraze, Subtwin ich vie prečítať."
+  },
+  "ocrOfferBtn": {
+    "message": "Prečítať ich z obrazu"
+  },
+  "ocrAreaTip": {
+    "message": "Potiahnite okraje okolo titulkov. Číta sa len táto časť obrazu."
+  },
+  "ocrAreaReset": {
+    "message": "Obnoviť"
+  },
+  "ocrAreaDone": {
+    "message": "Hotovo"
+  },
+  "optNavPicture": {
+    "message": "Titulky v obraze"
+  },
+  "pictureIntro": {
+    "message": "Titulky, ktoré sú súčasťou obrazu (vpálené, ako pri väčšine videí na bilibili), sa čítajú zo snímky videa a prekladajú."
+  },
+  "ocrSitesLabel": {
+    "message": "Čítať obraz na"
+  },
+  "ocrSitesHint": {
+    "message": "Len pre videá bez stopy titulkov. Nikdy na Netflixe, Prime Video a Disney+: tam sú titulky text a obraz je chránený."
+  },
+  "ocrPreferLabel": {
+    "message": "Čítať obraz aj vtedy, keď existuje stopa titulkov"
+  },
+  "ocrLangLabel": {
+    "message": "Jazyk titulkov v obraze"
+  },
+  "ocrLangAuto": {
+    "message": "Jazyk, ktorý sa učím"
+  },
+  "ocrEngineLabel": {
+    "message": "Čítanie"
+  },
+  "ocrEngineLocal": {
+    "message": "Vstavané (na tomto počítači, zadarmo)"
+  },
+  "ocrEngineAi": {
+    "message": "Môj model AI (musí čítať obrázky)"
+  },
+  "ocrEngineHint": {
+    "message": "Vstavané: beží na tomto počítači a model každého jazyka stiahne raz (asi 2 MB). Môj model AI: pás s titulkami sa pošle ako obrázok vášmu modelu na preklad, jedna požiadavka na nový riadok; lepšie na náročnom pozadí."
+  },
+  "ocrAreaHint": {
+    "message": "Číta sa len pás s titulkami. Ak ho chcete posunúť, otvorte v prehrávači ponuku Subtwin a zvoľte „Kde sú titulky v obraze“."
   }
 }
