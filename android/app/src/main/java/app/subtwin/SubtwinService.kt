@@ -213,6 +213,7 @@ class SubtwinService : AccessibilityService() {
             val o = overlay ?: return@post
             o.pairLabel = pairLabel()
             o.voiceOn = prefs.ttsOn
+            o.invalidate()
             if (!prefs.enabled) {
                 hideOverlay()
                 return@post
@@ -616,7 +617,9 @@ class SubtwinService : AccessibilityService() {
         val lang = detect(src)
         if (gen != generation) return
         val from = lang.takeIf { it != "und" }
-        val needLearn = prefs.showLearn && !Langs.same(lang, pair.learn)
+        // The learning line is still needed for the voice when it reads that line but the panel hides it.
+        val speakLearn = prefs.ttsOn && prefs.ttsRead == "learn"
+        val needLearn = (prefs.showLearn || speakLearn) && !Langs.same(lang, pair.learn)
         val needMine = prefs.showMine && !Langs.same(lang, pair.mine)
         var note = ""
         fun start(to: String): Future<String> = net.submit<String> { translator.translate(src, to, from) }
@@ -869,6 +872,8 @@ class SubtwinService : AccessibilityService() {
         if (prefs.tapSpeak) speaker.speak(word, lang, 0.9f)
         var translation = ""
         var reading = token.reading ?: ""
+        // The sentence goes into your word list with the word, so you keep its context.
+        val ctxTr = lastLine?.takeIf { it.learn == line }?.mine.orEmpty()
 
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -919,14 +924,14 @@ class SubtwinService : AccessibilityService() {
         row1.addView(btn(getString(R.string.card_listen)) { speaker.speak(word, lang, 0.9f) }, lp)
         lateinit var saveB: Button
         row1.addView(btn(knownLabel()) { b ->
-            Words.save(word, lang, reading, translation, !Words.isKnown(word, lang))
+            Words.save(word, lang, reading, translation, !Words.isKnown(word, lang), line, ctxTr)
             b.text = knownLabel()
             saveB.text = savedLabel()
             rerenderLine()
         }, lp)
         saveB = btn(savedLabel()) { b ->
             val existing = Words.find(word, lang)
-            if (existing != null) Words.remove(existing) else Words.save(word, lang, reading, translation, false)
+            if (existing != null) Words.remove(existing) else Words.save(word, lang, reading, translation, false, line, ctxTr)
             b.text = savedLabel()
             rerenderLine()
         }

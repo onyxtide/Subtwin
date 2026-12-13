@@ -2,10 +2,13 @@ package app.subtwin
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.PlaybackParams
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
@@ -19,7 +22,8 @@ import java.util.concurrent.Executors
 /**
  * Spoken Captions and tap-to-hear. Speaks with the phone's own voices (free) or a
  * cloud voice from Settings, always at [speed] (the video's speed when known).
- * Plays on the media stream, so the volume keys control it.
+ * Plays on the media stream, so the volume keys control it, and asks Android to
+ * lower the video's sound while it speaks (audio focus with ducking).
  */
 class Speaker(private val ctx: Context, private val prefs: Prefs) {
     private val worker = Executors.newSingleThreadExecutor()
@@ -39,15 +43,57 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build()
 
+    // ---- ducking: Android lowers Netflix / YouTube / Crunchyroll while we hold focus ----
+    private val audio = ctx.getSystemService(AudioManager::class.java)
+    private val focusReq = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+        .setAudioAttributes(attrs)
+        .setOnAudioFocusChangeListener { }
+        .build()
+    private var hasFocus = false
+
+    private fun takeFocus() {
+        if (!prefs.duck) return
+        synchronized(focusReq) {
+            if (!hasFocus) hasFocus = audio?.requestAudioFocus(focusReq) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        }
+    }
+
+    private fun dropFocus() {
+        synchronized(focusReq) {
+            if (hasFocus) audio?.abandonAudioFocusRequest(focusReq)
+            hasFocus = false
+        }
+    }
+
+    /** Gives the sound back to the video only when the clip that ended is still the latest. */
+    private fun dropFocusIfCurrent(gen: Int) {
+        if (gen == generation) dropFocus()
+    }
+
     private fun ensurePhone() {
         if (phone == null) {
             phone = TextToSpeech(ctx.applicationContext) { phoneReady = it == TextToSpeech.SUCCESS }.also {
                 it.setAudioAttributes(attrs)
+                it.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    private fun gen(id: String?) = id?.substringAfter("subtwin-", "")?.toIntOrNull() ?: -1
+                    override fun onStart(id: String?) {}
+                    override fun onDone(id: String?) = dropFocusIfCurrent(gen(id))
+                    @Deprecated("Deprecated in Java")
+                    override fun onError(id: String?) = dropFocusIfCurrent(gen(id))
+                    override fun onError(id: String?, code: Int) = dropFocusIfCurrent(gen(id))
+                })
             }
         }
     }
 
+    /** Stops speaking and gives the sound back to the video. */
     fun stop() {
+        halt()
+        dropFocus()
+    }
+
+    /** Stops the current clip but keeps audio focus: a new line follows at once. */
+    private fun halt() {
         generation++
         phone?.stop()
         synchronized(lock) {
@@ -79,7 +125,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     /** Speaks [text] in [lang]. A new call interrupts the previous one. */
     fun speak(text: String, lang: String, speed: Float, providerId: String = prefs.ttsProvider) {
         if (text.isBlank()) return
-        stop()
+        halt()
         val gen = generation
         val rate = speed.coerceIn(0.5f, 2f)
         val p = Providers.tts(providerId)
@@ -89,18 +135,20 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 val tts = phone ?: return@go
                 val r = tts.setLanguage(locale(lang))
                 if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    dropFocusIfCurrent(gen)
                     if (synchronized(warnedLangs) { warnedLangs.add(lang) }) {
                         onError?.invoke("No phone voice for ${Langs.en(lang)}. Add it in Android Settings > Text-to-speech, or pick a cloud voice.")
                     }
                     return@go
                 }
                 tts.setSpeechRate(rate)
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "subtwin")
+                takeFocus()
+                if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "subtwin-$gen") != TextToSpeech.SUCCESS) dropFocusIfCurrent(gen)
             }
             if (phoneReady) go() else worker.execute {
                 // First use: give the engine a moment to start.
                 repeat(30) { if (!phoneReady) Thread.sleep(100) }
-                if (gen == generation && phoneReady) go()
+                if (gen == generation && phoneReady) go() else dropFocusIfCurrent(gen)
             }
             return
         }
@@ -113,6 +161,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 if (gen != generation) return@execute
                 play(bytes, rate, gen)
             } catch (e: Exception) {
+                dropFocusIfCurrent(gen)
                 if (gen == generation) onError?.invoke("${p.name}: ${e.message}")
             }
         }
@@ -135,7 +184,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 Net.request("$base/audio/speech", "POST", h, body.toString().toByteArray(), 20000)
             }
             "elevenlabs" -> {
-                val v = voice.ifBlank { elevenVoices(key).firstOrNull()?.first ?: throw IllegalStateException("no voices on this account") }
+                val v = voice.ifBlank { elevenDefault(key) }
                 val body = JSONObject().put("text", text).put("model_id", model)
                 Net.request(
                     "$base/v1/text-to-speech/$v?output_format=mp3_44100_128", "POST",
@@ -208,6 +257,15 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         return out.toByteArray()
     }
 
+    /** No voice picked: the account's first voice, looked up once per key, not before every line. */
+    private var elevenFirst: kotlin.Pair<String, String>? = null
+    private fun elevenDefault(key: String): String {
+        elevenFirst?.let { if (it.first == key) return it.second }
+        val v = elevenVoices(key).firstOrNull()?.first ?: throw IllegalStateException("no voices on this account. Pick one in Settings")
+        elevenFirst = key to v
+        return v
+    }
+
     /** ElevenLabs voices on the user's account: (id, name). */
     fun elevenVoices(key: String): List<kotlin.Pair<String, String>> {
         val res = JSONObject(String(Net.request("https://api.elevenlabs.io/v1/voices", headers = mapOf("xi-api-key" to key)), Charsets.UTF_8))
@@ -235,6 +293,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             synchronized(lock) { if (player == m) player = null }
             m.release()
             f.delete()
+            dropFocusIfCurrent(gen)
         }
         mp.setOnCompletionListener { done(it) }
         mp.setOnErrorListener { m, _, _ -> done(m); true }
@@ -245,6 +304,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 return
             }
             player = mp
+            takeFocus()
             mp.start()
         }
     }
