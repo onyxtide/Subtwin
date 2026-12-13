@@ -1,0 +1,115 @@
+service_desc|Netflix, Crunchyroll ve YouTube üzerinde çift altyazı gösterir. Ekrandaki altyazıyı yalnızca bu üç uygulamada okur. Yazdıklarınız asla okunmaz ve metin tanıma için alınan ekran görüntüleri telefonunuzdan asla çıkmaz.
+tab_start|Başlangıç
+tab_langs|Diller
+tab_translate|Çeviri
+tab_voice|Sesli altyazı
+tab_words|Kelimeler
+status_on|Subtwin çalışıyor
+status_off|Subtwin kapalı. Erişilebilirlik ayarlarından açın.
+open_accessibility|Erişilebilirlik ayarları
+open_app_info|Uygulama bilgileri
+restricted_hint|Düğme gri mi? Uygulama bilgilerini açın, üç nokta menüsüne dokunun, sonra "Kısıtlı ayarlara izin ver"e dokunup tekrar deneyin.
+how_to|Netflix, Crunchyroll veya YouTube'u açın ve altyazılı bir şey oynatın. Subtwin öğrendiğiniz dili pinyin ile ve kendi dilinizi videonun üzerinde gösterir. Kartı için bir kelimeye dokunun, taşımak için paneli sürükleyin, çifti değiştirmek için dil etiketine dokunun.
+sw_enabled|Subtwin açık
+sw_learn|Öğrendiğim dilin satırını göster
+sw_mine|Kendi dilimi göster
+sw_reading|Pinyin / telaffuz göster
+sw_reading_unknown|Yalnızca henüz bilmediğim kelimelerin üstünde
+text_size|Metin boyutu
+pairs_title|Dil çiftleriniz
+pairs_hint|Birden fazla dil mi öğreniyorsunuz? Her biri için bir çift ekleyin. İzlerken aralarında geçiş yapmak için altyazı panelindeki etikete dokunun.
+pair_learn|Öğrendiğim dil
+pair_mine|Kendi dilim
+pair_add|Çift ekle
+pair_use|Kullan
+pair_active|Kullanımda
+remove|Kaldır
+tr_provider|Satırları şununla çevir
+ai_provider|Kelime kartları ve "Yapay zekaya sor" için yapay zeka
+ai_same|Satır çevirmeniyle aynı
+group_free|Ücretsiz
+group_global|Uluslararası
+group_china|Çin pazarı
+api_key|API anahtarı
+model|Model
+voice|Ses
+server|Sunucu adresi (OpenAI uyumlu, örn. http://192.168.1.10:11434/v1)
+get_key|Anahtar al
+test|Dene
+keys_note|Anahtarlar bu telefonda kalır ve yalnızca seçtiğiniz sağlayıcıya gönderilir.
+default_value|Varsayılan: %1$s
+sw_tts|Sesli altyazı açık
+tts_provider|Ses kaynağı
+tts_read|Sesli oku
+tts_read_learn|Öğrendiğim dilin satırı
+tts_read_mine|Kendi dilimin satırı
+sw_tap_speak|Dokunduğumda kelimeyi söyle
+speed|Ses hızı
+speed_follow|Videoyu takip et
+load_voices|Seslerimi yükle
+words_empty|Henüz kelime yok. Bir altyazıdaki kelimeye dokunun, sonra Kaydet veya Biliyorum.
+words_export|CSV olarak dışa aktar
+known_badge|biliyorum
+card_listen|Dinle
+card_known|Biliyorum
+card_known_yes|Biliyorum ✓
+card_save|Kaydet
+card_saved|Kaydedildi ✓
+card_ask_ai|Yapay zekaya sor
+card_thinking|Düşünüyor…
+version_label|sürüm %1$s
+words_exported|Dosya kaydedildi.
+words_export_failed|Dosya kaydedilemedi.
+no_app|Bu telefonda bunu açabilecek bir uygulama yok.
+old_android|Bu telefonda Android 10 veya daha eskisi var: Netflix ve Crunchyroll Android 11 ister, YouTube çalışır.
+diag_title|Tanılama
+sw_diag|Panelde bir durum satırı göster
+diag_hint|Gri satır Subtwin'in ne gördüğünü söyler: uygulama, oynatıcıyı bulup bulmadığı, ekran görüntüsü ve metin tanıma. Bir şey çalışmazsa bunu (veya bir ekran görüntüsünü) gönderin.
+share_diag|Tanılamayı paylaş
+diag_empty|Henüz kayıt yok. Önce altyazılı bir video oynatın.
+pair_same|İki farklı dil seçin.
+pair_exists|Bu çift zaten var.
+site_pick|Anahtarınız hangi platformdan?
+server_optional|Sunucu adresi (varsayılan için boş bırakın)
+optional|(isteğe bağlı)
+load_models|Modelleri yükle
+no_models|Sağlayıcı hiç model listelemedi.
+tap_model|Kullanmak için bir modele dokunun.
+google_note|Ücretsiz, anahtarsız. Google "çok fazla istek" derse (yoğun ağları sınırlar), bir süre telefonun çevirmeni devreye girer.
+device_note|Ücretsiz ve çevrimdışı, sınırsız. Her dil bir kez indirilir (yaklaşık 30 MB). Kalite Google ve yapay zeka modellerinin altındadır.
+ai_needs_llm|Yapay zekaya sor için bir yapay zeka modeli gerekir: buradan birini seçin.
+speed_note|Videoyu takip et, Netflix'in hız düğmesini ve YouTube'un hız menüsünü açıkken okur.
+words_all|Tümü
+words_study|Çalışılacak
+words_known|Bildiklerim
+words_search|Ara
+words_count|%1$d kelime
+words_remove_q|"%1$s" kelimelerinizden kaldırılsın mı?
+cancel|İptal
+chip_voice_on|Ses açık
+chip_voice_off|Ses kapalı
+card_close|Kapat
+note_phone_fallback|Google meşgul, telefon çeviriyor.
+bg_opacity|Panel arka planı
+reset_position|Panel konumunu sıfırla
+reset_position_done|Panel ilk yerine döner.
+sw_duck|Ses konuşurken videonun sesini kıs
+duck_hint|Android her sesli satırda videonun sesini kısar ve sonra geri açar. Bir uygulama kısmak yerine duraklarsa bunu kapatın.
+azure_region|Bölge (örn. westeurope) veya tam adres
+tap_voice|Seçmek için bir sese dokunun, dinlemek için Dene'ye basın.
+tap_to_show|Çeviri için dokunun
+chip_lines|Satırlar
+lines_title|Son satırlar
+lines_empty|Henüz satır yok. Video oynarken burada görünürler.
+backup_save|Kelimeleri yedekle
+backup_load|Geri yükle
+backup_hint|Yedek dosyası Chrome uzantısınınkiyle aynıdır (Ayarlar > Hakkında), bu yüzden kelimeler iki yönde de taşınır. Geri yükleme kelime ekler, hiçbirini silmez.
+backup_bad|Bu dosya bir Subtwin yedeği değil.
+backup_done|Geri yüklendi. %1$d yeni kelime eklendi.
+words_anki|Anki için dışa aktar
+sw_recall|Dokunana kadar kendi dilimi gizle (aktif hatırlama)
+tone_colors|Çincede ton renkleri
+tone_off|Kapalı
+tone_pinyin|Pinyin
+tone_both|Pinyin ve karakterler
+sw_pair_auto|Çifti videonun diline göre seç

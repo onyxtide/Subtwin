@@ -122,6 +122,122 @@ object Words {
     fun listen(l: () -> Unit) = listeners.add(l)
     fun unlisten(l: () -> Unit) = listeners.remove(l)
 
+    // ---- backup and restore, the same file as the extension's Settings > About ----
+
+    /** Words are keyed as written for Chinese and Japanese, lower-cased for scripts with capitals. */
+    private val CASED = Regex("[A-Za-z\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u0530-\u058f\u10a0-\u10ff\u1c90-\u1cbf\u1e00-\u1eff\u1f00-\u1fff]")
+    private fun keyOf(w: String) = if (CASED.containsMatchIn(w)) w.lowercase() else w
+
+    /**
+     * A Subtwin backup: {app, v, made, version, sync, local: {knownWords, knownInfo,
+     * studyInfo}}. The extension restores it (sync stays empty: the phone's settings
+     * and keys are not the extension's), and so does this app.
+     */
+    @Synchronized
+    fun backupJson(version: String, mineLang: String): String {
+        val known = JSONArray()
+        val info = JSONObject()
+        val study = JSONObject()
+        for (w in list.orEmpty()) {
+            val k = keyOf(w.word)
+            val e = JSONObject().put("tr", w.translation).put("lang", mineLang).put("l", w.lang).put("py", w.reading).put("t", w.time)
+            if (w.ctx.isNotBlank()) e.put("sent", w.ctx)
+            if (w.ctxTr.isNotBlank()) e.put("sentTr", w.ctxTr)
+            if (w.known) {
+                known.put(k)
+                info.put(k, e)
+            } else {
+                study.put(k, e)
+            }
+        }
+        val made = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.ROOT)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date())
+        return JSONObject().put("app", "subtwin").put("v", 1).put("made", made).put("version", "android-$version")
+            .put("sync", JSONObject())
+            .put("local", JSONObject().put("knownWords", known).put("knownInfo", info).put("studyInfo", study))
+            .toString(1)
+    }
+
+    /**
+     * Adds the words of a backup (from this app or the extension) to the list, never
+     * removing any. A word already here keeps what it has and only fills what is
+     * missing; its Known / To study state follows the backup when the backup's entry
+     * is newer. Returns the number of new words, or -1 when the file is no backup.
+     */
+    fun restore(json: String, fallbackLang: String): Int {
+        val o = try {
+            JSONObject(json)
+        } catch (_: Exception) {
+            return -1
+        }
+        if (o.optString("app") != "subtwin") return -1
+        val local = o.optJSONObject("local") ?: return -1
+        val info = local.optJSONObject("knownInfo") ?: JSONObject()
+        val study = local.optJSONObject("studyInfo") ?: JSONObject()
+        val known = local.optJSONArray("knownWords") ?: JSONArray()
+        var added = 0
+        synchronized(this) {
+            val l = list ?: return -1
+            fun take(word: String, e: JSONObject, isKnown: Boolean) {
+                val w = word.trim().take(80)
+                if (w.isEmpty()) return
+                val han = w.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
+                val kana = w.any {
+                    val sc = Character.UnicodeScript.of(it.code)
+                    sc == Character.UnicodeScript.HIRAGANA || sc == Character.UnicodeScript.KATAKANA
+                }
+                val lang = e.optString("l").ifBlank { if (kana) "ja" else if (han) "zh-CN" else fallbackLang }
+                val t = e.optLong("t").takeIf { it > 0 } ?: System.currentTimeMillis()
+                val have = find(w, lang)
+                if (have == null) {
+                    l.add(
+                        Word(
+                            w, lang, e.optString("py"), e.optString("tr"), isKnown, t,
+                            e.optString("sent"), e.optString("sentTr")
+                        )
+                    )
+                    added++
+                } else {
+                    if (have.reading.isBlank()) have.reading = e.optString("py")
+                    if (have.translation.isBlank()) have.translation = e.optString("tr")
+                    if (have.ctx.isBlank() && e.optString("sent").isNotBlank()) {
+                        have.ctx = e.optString("sent")
+                        have.ctxTr = e.optString("sentTr")
+                    }
+                    if (t > have.time) have.known = isKnown
+                }
+            }
+            for (i in 0 until known.length()) {
+                val w = known.optString(i)
+                take(w, info.optJSONObject(w) ?: JSONObject(), true)
+            }
+            for (w in study.keys()) take(w, study.optJSONObject(w) ?: JSONObject(), false)
+            persist()
+        }
+        return added
+    }
+
+    /**
+     * Anki text import (File > Import): tab separated, HTML allowed, Basic note type.
+     * Front is the word, back its reading, meaning and the sentence it came from.
+     */
+    fun anki(): String {
+        fun esc(x: String) = x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("\t", " ").replace("\n", " ")
+        val sb = StringBuilder("#separator:tab\n#html:true\n#notetype:Basic\n#deck:Subtwin\n#columns:Front\tBack\tTags\n#tags column:3\n")
+        for (w in all()) {
+            val back = buildList {
+                if (w.reading.isNotBlank()) add("<div style=\"font-size:1.4em\">${esc(w.reading)}</div>")
+                if (w.translation.isNotBlank()) add("<div>${esc(w.translation)}</div>")
+                if (w.ctx.isNotBlank()) add("<div style=\"margin-top:.8em\"><i>${esc(w.ctx)}</i></div>")
+                if (w.ctxTr.isNotBlank()) add("<div style=\"opacity:.75\">${esc(w.ctxTr)}</div>")
+            }.joinToString("")
+            val tags = "subtwin " + w.lang.substringBefore('-').lowercase() + if (w.known) " known" else " study"
+            sb.append("<div style=\"font-size:2.4em\">${esc(w.word)}</div>").append('\t').append(back).append('\t').append(tags).append('\n')
+        }
+        return sb.toString()
+    }
+
     /**
      * CSV that Anki and spreadsheets can import. Starts with a UTF-8 byte order mark
      * so Excel shows Greek and Chinese correctly.

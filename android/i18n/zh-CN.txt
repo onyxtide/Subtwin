@@ -1,0 +1,115 @@
+service_desc|在 Netflix、Crunchyroll 和 YouTube 上显示双语字幕。只在这三个应用里读取屏幕上的字幕。你输入的文字绝不会被读取，用于文字识别的截图也绝不会离开你的手机。
+tab_start|开始
+tab_langs|语言
+tab_translate|翻译
+tab_voice|字幕朗读
+tab_words|单词
+status_on|Subtwin 正在运行
+status_off|Subtwin 已关闭。请在无障碍设置中开启。
+open_accessibility|无障碍设置
+open_app_info|应用信息
+restricted_hint|开关是灰色的？打开应用信息，点右上角三个点的菜单，再点“允许受限制的设置”，然后重试。
+how_to|打开 Netflix、Crunchyroll 或 YouTube，播放带字幕的内容。Subtwin 会在视频上方显示带拼音的学习语言和你的母语。点单词看卡片，拖动面板可移动，点语言标签可切换语言对。
+sw_enabled|开启 Subtwin
+sw_learn|显示学习语言那一行
+sw_mine|显示我的语言
+sw_reading|显示拼音 / 读音
+sw_reading_unknown|只标在我还不认识的词上
+text_size|字号
+pairs_title|你的语言对
+pairs_hint|在学不止一种语言？为每种语言添加一个语言对。观看时点字幕面板上的标签即可切换。
+pair_learn|我在学
+pair_mine|我的语言
+pair_add|添加语言对
+pair_use|使用
+pair_active|使用中
+remove|删除
+tr_provider|翻译字幕用
+ai_provider|单词卡片和“问 AI”使用的 AI
+ai_same|与字幕翻译相同
+group_free|免费
+group_global|海外
+group_china|中国市场
+api_key|API 密钥
+model|模型
+voice|音色
+server|服务器地址（兼容 OpenAI，例如 http://192.168.1.10:11434/v1）
+get_key|获取密钥
+test|测试
+keys_note|密钥只保存在这部手机上，只会发送给你选择的服务商。
+default_value|默认：%1$s
+sw_tts|开启字幕朗读
+tts_provider|声音来源
+tts_read|朗读哪一行
+tts_read_learn|学习语言那一行
+tts_read_mine|我的语言那一行
+sw_tap_speak|点单词时读出来
+speed|朗读速度
+speed_follow|跟随视频
+load_voices|加载我的音色
+words_empty|还没有单词。点字幕里的一个词，再点保存或认识。
+words_export|导出 CSV
+known_badge|认识
+card_listen|听
+card_known|认识
+card_known_yes|认识 ✓
+card_save|保存
+card_saved|已保存 ✓
+card_ask_ai|问 AI
+card_thinking|思考中…
+version_label|版本 %1$s
+words_exported|文件已保存。
+words_export_failed|无法保存文件。
+no_app|这部手机上没有能打开它的应用。
+old_android|这部手机是 Android 10 或更早版本：Netflix 和 Crunchyroll 需要 Android 11，YouTube 可以用。
+diag_title|诊断
+sw_diag|在面板上显示状态行
+diag_hint|灰色那行显示 Subtwin 看到了什么：应用、是否找到播放器、截图和文字识别。如果有问题，请把它（或一张截图）发过来。
+share_diag|分享诊断信息
+diag_empty|还没有记录。请先播放一个带字幕的视频。
+pair_same|请选择两种不同的语言。
+pair_exists|你已经有这个语言对了。
+site_pick|你的密钥来自哪个平台？
+server_optional|服务器地址（留空使用默认）
+optional|（可选）
+load_models|加载模型
+no_models|服务商没有列出任何模型。
+tap_model|点一个模型来使用它。
+google_note|免费，无需密钥。如果 Google 提示“请求过多”（它会限制繁忙的网络），手机翻译会暂时顶上。
+device_note|免费、离线，没有次数限制。每种语言下载一次（约 30 MB）。质量不如 Google 和 AI 模型。
+ai_needs_llm|“问 AI”需要一个 AI 模型：请在这里选择。
+speed_note|“跟随视频”会读取 Netflix 的倍速按钮，以及 YouTube 打开时的倍速菜单。
+words_all|全部
+words_study|待学习
+words_known|认识
+words_search|搜索
+words_count|%1$d 个单词
+words_remove_q|要从你的单词中删除“%1$s”吗？
+cancel|取消
+chip_voice_on|朗读开
+chip_voice_off|朗读关
+card_close|关闭
+note_phone_fallback|Google 繁忙，正在用手机翻译。
+bg_opacity|面板背景
+reset_position|重置面板位置
+reset_position_done|面板回到初始位置。
+sw_duck|朗读时降低视频音量
+duck_hint|每读一行，Android 都会先调低视频音量，读完再调回。如果某个应用直接暂停而不是调低，请关闭此项。
+azure_region|区域（例如 westeurope）或完整地址
+tap_voice|点一个音色来选择，再点测试试听。
+tap_to_show|点击显示翻译
+chip_lines|记录
+lines_title|最近的字幕
+lines_empty|还没有字幕。视频播放时会显示在这里。
+backup_save|备份单词
+backup_load|恢复
+backup_hint|备份文件与 Chrome 扩展（设置 > 关于）相同，单词可以双向迁移。恢复只会添加单词，绝不删除。
+backup_bad|这个文件不是 Subtwin 备份。
+backup_done|已恢复。新增了 %1$d 个单词。
+words_anki|导出到 Anki
+sw_recall|点之前隐藏我的语言（主动回忆）
+tone_colors|中文声调颜色
+tone_off|关
+tone_pinyin|拼音
+tone_both|拼音和汉字
+sw_pair_auto|按视频的语言选择语言对

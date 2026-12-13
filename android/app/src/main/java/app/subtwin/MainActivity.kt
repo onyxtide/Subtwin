@@ -61,6 +61,9 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQ_CSV = 41
+        private const val REQ_ANKI = 42
+        private const val REQ_BACKUP = 43
+        private const val REQ_RESTORE = 44
     }
 
     private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -164,16 +167,54 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
         val uri = data?.data
-        if (requestCode == REQ_CSV && resultCode == RESULT_OK && uri != null) {
-            val csv = Words.csv()
+        if (resultCode != RESULT_OK || uri == null) return
+        if (requestCode == REQ_RESTORE) {
             io.execute {
-                val ok = try {
-                    contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray()) } != null
+                val text = try {
+                    contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
                 } catch (_: Exception) {
-                    false
+                    null
                 }
-                runOnUiThread { toast(getString(if (ok) R.string.words_exported else R.string.words_export_failed)) }
+                val added = if (text == null) -1 else Words.restore(text, prefs.pair.learn)
+                runOnUiThread {
+                    toast(if (added < 0) getString(R.string.backup_bad) else getString(R.string.backup_done, added))
+                    show(4)
+                }
             }
+            return
+        }
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: ""
+        } catch (_: Exception) {
+            ""
+        }
+        val text = when (requestCode) {
+            REQ_CSV -> Words.csv()
+            REQ_ANKI -> Words.anki()
+            REQ_BACKUP -> Words.backupJson(version, prefs.pair.mine)
+            else -> return
+        }
+        io.execute {
+            val ok = try {
+                contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null
+            } catch (_: Exception) {
+                false
+            }
+            runOnUiThread { toast(getString(if (ok) R.string.words_exported else R.string.words_export_failed)) }
+        }
+    }
+
+    /** Asks where to save a file of [type] named [name], then [onActivityResult] writes it. */
+    private fun saveAs(type: String, name: String, req: Int) {
+        @Suppress("DEPRECATION")
+        try {
+            startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                this.type = type
+                putExtra(Intent.EXTRA_TITLE, name)
+            }, req)
+        } catch (_: ActivityNotFoundException) {
+            toast(getString(R.string.no_app))
         }
     }
 
@@ -370,6 +411,16 @@ class MainActivity : Activity() {
         switch(getString(R.string.sw_mine), prefs.showMine) { prefs.showMine = it }
         switch(getString(R.string.sw_reading), prefs.showReading) { prefs.showReading = it }
         switch(getString(R.string.sw_reading_unknown), prefs.readingUnknownOnly) { prefs.readingUnknownOnly = it }
+        switch(getString(R.string.sw_recall), prefs.blurNative) { prefs.blurNative = it; SubtwinService.instance?.refresh() }
+        heading(getString(R.string.tone_colors))
+        val tones = listOf("off", "pinyin", "both")
+        spinner(
+            listOf(getString(R.string.tone_off), getString(R.string.tone_pinyin), getString(R.string.tone_both)),
+            tones.indexOf(prefs.toneColors).coerceAtLeast(0)
+        ) {
+            prefs.toneColors = tones[it]
+            SubtwinService.instance?.refresh()
+        }
         heading(getString(R.string.text_size))
         val sizeLabel = para(getString(R.string.text_size_value, prefs.textSize), ink)
         body.addView(SeekBar(this).apply {
@@ -423,6 +474,7 @@ class MainActivity : Activity() {
     private fun langsTab() {
         heading(getString(R.string.pairs_title))
         para(getString(R.string.pairs_hint))
+        switch(getString(R.string.sw_pair_auto), prefs.pairAuto) { prefs.pairAuto = it }
         val pairs = prefs.pairs
         pairs.forEachIndexed { i, p ->
             val row = LinearLayout(this).apply {
@@ -486,6 +538,7 @@ class MainActivity : Activity() {
         id: String, kind: String, needsKey: Boolean, editableBase: Boolean, defaultBase: String, defaultModel: String,
         keyUrl: String, models: List<String> = emptyList(), voice: String? = null,
         sites: List<Providers.Site> = emptyList(), modelNote: String = "", tr: Providers.Tr? = null,
+        voices: List<String> = emptyList(), regionField: Boolean = false, hasModel: Boolean = true,
     ) {
         val llm = kind == "llm" || kind == "openai-speech"
         var serverField: EditText? = null
@@ -506,8 +559,9 @@ class MainActivity : Activity() {
                 prefs.baseUrl(id), defaultBase.ifBlank { "http://" }
             ) { prefs.setBaseUrl(id, it) }
         }
+        if (regionField) field(getString(R.string.azure_region), prefs.baseUrl(id), "westeurope") { prefs.setBaseUrl(id, it) }
         if (needsKey || editableBase) field(getString(R.string.api_key), prefs.key(id), if (needsKey) "" else getString(R.string.optional), secret = true) { prefs.setKey(id, it) }
-        if (kind != "deepl") {
+        if (kind != "deepl" && hasModel) {
             val modelHint = if (defaultModel.isNotBlank()) getString(R.string.default_value, defaultModel) else ""
             val modelField = field(getString(R.string.model), prefs.model(id), modelHint) { prefs.setModel(id, it) }
             if (modelNote.isNotBlank()) para(modelNote, dim, 12f)
@@ -547,7 +601,29 @@ class MainActivity : Activity() {
                 body.addView(list)
             }
         }
-        if (voice != null) field(getString(R.string.voice), prefs.voice(id), if (voice.isNotBlank()) getString(R.string.default_value, voice) else "") { prefs.setVoice(id, it) }
+        if (voice != null) {
+            val vf = field(getString(R.string.voice), prefs.voice(id), if (voice.isNotBlank()) getString(R.string.default_value, voice) else "") { prefs.setVoice(id, it) }
+            if (voices.isNotEmpty()) {
+                // Suggested voices: tap one to pick it, then Test to hear it.
+                para(getString(R.string.tap_voice), dim, 12f)
+                val flow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                var row: LinearLayout? = null
+                voices.forEachIndexed { i, v ->
+                    if (i % 2 == 0) row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }.also { flow.addView(it) }
+                    row!!.addView(TextView(this).apply {
+                        text = v.removeSuffix("MultilingualNeural")
+                        textSize = 13f
+                        setTextColor(if (v == prefs.voice(id).ifBlank { voice }) gold else ink)
+                        setPadding(0, dp(8), dp(8), dp(8))
+                        setOnClickListener {
+                            prefs.setVoice(id, v)
+                            vf.setText(v)
+                        }
+                    }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                }
+                body.addView(flow)
+            }
+        }
         if (keyUrl.isNotBlank()) addButton(getString(R.string.get_key)) { open(Intent(Intent.ACTION_VIEW, Uri.parse(keyUrl))) }
     }
 
@@ -627,7 +703,10 @@ class MainActivity : Activity() {
         val p = Providers.tts(prefs.ttsProvider)
         val out = TextView(this).apply { setTextColor(dim); textSize = 13f; setTextIsSelectable(true) }
         if (p.kind != "phone") {
-            providerBlock(p.id, p.kind, p.needsKey, p.editableBase, p.baseUrl, p.defaultModel, p.keyUrl, voice = p.defaultVoice)
+            providerBlock(
+                p.id, p.kind, p.needsKey, p.editableBase, p.baseUrl, p.defaultModel, p.keyUrl, p.models, voice = p.defaultVoice,
+                sites = p.sites, voices = p.voices, regionField = p.needsRegion, hasModel = p.hasModel,
+            )
             if (p.kind == "elevenlabs") {
                 addButton(getString(R.string.load_voices)) {
                     out.setTextColor(dim)
@@ -670,22 +749,38 @@ class MainActivity : Activity() {
 
     private fun wordsTab() {
         val all = Words.all()
+        // Backup and restore: the same file as the extension, so words move between
+        // Chrome and the phone (and survive a new phone).
+        val files = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val day = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(java.util.Date())
+        if (all.isNotEmpty()) {
+            files.addView(button(getString(R.string.backup_save)) { saveAs("application/json", "subtwin-backup-$day.json", REQ_BACKUP) },
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
+        }
+        files.addView(button(getString(R.string.backup_load)) {
+            @Suppress("DEPRECATION")
+            try {
+                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "*/*"
+                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "application/octet-stream"))
+                }, REQ_RESTORE)
+            } catch (_: ActivityNotFoundException) {
+                toast(getString(R.string.no_app))
+            }
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
+        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(files) })
+        para(getString(R.string.backup_hint), dim, 12f)
         if (all.isEmpty()) {
             para(getString(R.string.words_empty), dim, 15f)
             return
         }
-        addButton(getString(R.string.words_export), true) {
-            @Suppress("DEPRECATION")
-            try {
-                startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "text/csv"
-                    putExtra(Intent.EXTRA_TITLE, "subtwin-words.csv")
-                }, REQ_CSV)
-            } catch (_: ActivityNotFoundException) {
-                toast(getString(R.string.no_app))
-            }
-        }
+        val exports = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(6), 0, 0) }
+        exports.addView(button(getString(R.string.words_export), primary = true) { saveAs("text/csv", "subtwin-words.csv", REQ_CSV) },
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
+        exports.addView(button(getString(R.string.words_anki)) { saveAs("text/plain", "subtwin-anki.txt", REQ_ANKI) },
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
+        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(exports) })
         // filter and search
         val filters = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(8), 0, 0) }
         listOf(R.string.words_all, R.string.words_study, R.string.words_known).forEachIndexed { i, res ->

@@ -71,7 +71,7 @@
     <string name="brand_sub" translatable="false">Sub</string>
     <string name="brand_twin" translatable="false">twin</string>
     <string name="version_label">version %1$s</string>
-    <string name="words_exported">Words saved as CSV.</string>
+    <string name="words_exported">File saved.</string>
     <string name="words_export_failed">Could not save the file.</string>
     <string name="no_app">No app on this phone can open that.</string>
     <string name="old_android">This phone runs Android 10 or older: Netflix and Crunchyroll need Android 11, YouTube works.</string>
@@ -112,4 +112,22 @@
     <string name="reset_position_done">The panel goes back to its default place.</string>
     <string name="sw_duck">Lower the video while the voice speaks</string>
     <string name="duck_hint">Android turns the video down during each spoken line and back up after it. If an app pauses instead, turn this off.</string>
+    <string name="azure_region">Region (for example westeurope) or full host</string>
+    <string name="tap_voice">Tap a voice to pick it, then Test to hear it.</string>
+    <string name="tap_to_show">Tap to show the translation</string>
+    <string name="chip_lines">Lines</string>
+    <string name="lines_title">Recent lines</string>
+    <string name="lines_empty">No lines yet. They appear here as the video plays.</string>
+    <string name="backup_save">Back up words</string>
+    <string name="backup_load">Restore</string>
+    <string name="backup_hint">The backup file is the same as the Chrome extension\'s (Settings > About), so words move both ways. Restore adds words and never removes any.</string>
+    <string name="backup_bad">This file is not a Subtwin backup.</string>
+    <string name="backup_done">Restored. %1$d new words added.</string>
+    <string name="words_anki">Export for Anki</string>
+    <string name="sw_recall">Hide my language until I tap it (active recall)</string>
+    <string name="tone_colors">Chinese tone colours</string>
+    <string name="tone_off">Off</string>
+    <string name="tone_pinyin">Pinyin</string>
+    <string name="tone_both">Pinyin and characters</string>
+    <string name="sw_pair_auto">Pick the pair by the video\'s language</string>
 </resources>

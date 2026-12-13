@@ -1,0 +1,115 @@
+service_desc|Zeigt doppelte Untertitel über Netflix, Crunchyroll und YouTube. Liest den Untertitel auf dem Bildschirm nur in diesen drei Apps. Was du tippst, wird nie gelesen, und Bildschirmfotos für die Texterkennung verlassen dein Telefon nie.
+tab_start|Start
+tab_langs|Sprachen
+tab_translate|Übersetzung
+tab_voice|Gesprochene Untertitel
+tab_words|Wörter
+status_on|Subtwin läuft
+status_off|Subtwin ist aus. Schalte es in den Bedienungshilfen ein.
+open_accessibility|Bedienungshilfen
+open_app_info|App-Info
+restricted_hint|Schalter ausgegraut? Öffne die App-Info, tippe auf das Drei-Punkte-Menü, dann auf "Eingeschränkte Einstellungen zulassen", und versuche es erneut.
+how_to|Öffne Netflix, Crunchyroll oder YouTube und spiele etwas mit Untertiteln ab. Subtwin zeigt deine Lernsprache mit Pinyin und deine eigene Sprache über dem Video. Tippe auf ein Wort für seine Karte, ziehe das Feld, um es zu verschieben, und tippe auf das Sprachfeld, um das Paar zu wechseln.
+sw_enabled|Subtwin an
+sw_learn|Zeile der Lernsprache zeigen
+sw_mine|Meine Sprache zeigen
+sw_reading|Pinyin / Aussprache zeigen
+sw_reading_unknown|Nur über Wörtern, die ich noch nicht kenne
+text_size|Textgröße
+pairs_title|Deine Sprachpaare
+pairs_hint|Lernst du mehr als eine Sprache? Lege für jede ein Paar an. Tippe auf das Feld im Untertitelfenster, um beim Schauen zu wechseln.
+pair_learn|Ich lerne
+pair_mine|Meine Sprache
+pair_add|Paar hinzufügen
+pair_use|Verwenden
+pair_active|Aktiv
+remove|Entfernen
+tr_provider|Zeilen übersetzen mit
+ai_provider|KI für Wortkarten und "KI fragen"
+ai_same|Wie der Zeilenübersetzer
+group_free|Kostenlos
+group_global|International
+group_china|Chinesischer Markt
+api_key|API-Schlüssel
+model|Modell
+voice|Stimme
+server|Serveradresse (OpenAI-kompatibel, z. B. http://192.168.1.10:11434/v1)
+get_key|Schlüssel holen
+test|Testen
+keys_note|Schlüssel bleiben auf diesem Telefon und gehen nur an den Anbieter, den du wählst.
+default_value|Standard: %1$s
+sw_tts|Gesprochene Untertitel an
+tts_provider|Stimme von
+tts_read|Vorlesen
+tts_read_learn|Die Zeile der Lernsprache
+tts_read_mine|Die Zeile meiner Sprache
+sw_tap_speak|Wort beim Antippen sprechen
+speed|Sprechtempo
+speed_follow|Dem Video folgen
+load_voices|Meine Stimmen laden
+words_empty|Noch keine Wörter. Tippe auf ein Wort im Untertitel, dann auf Speichern oder Kenne ich.
+words_export|Als CSV exportieren
+known_badge|bekannt
+card_listen|Anhören
+card_known|Kenne ich
+card_known_yes|Kenne ich ✓
+card_save|Speichern
+card_saved|Gespeichert ✓
+card_ask_ai|KI fragen
+card_thinking|Denke nach…
+version_label|Version %1$s
+words_exported|Datei gespeichert.
+words_export_failed|Die Datei konnte nicht gespeichert werden.
+no_app|Keine App auf diesem Telefon kann das öffnen.
+old_android|Auf diesem Telefon läuft Android 10 oder älter: Netflix und Crunchyroll brauchen Android 11, YouTube funktioniert.
+diag_title|Diagnose
+sw_diag|Statuszeile im Feld zeigen
+diag_hint|Die graue Zeile zeigt, was Subtwin sieht: die App, ob es den Player gefunden hat, das Bildschirmfoto und die Texterkennung. Schick sie (oder ein Bildschirmfoto), wenn etwas nicht klappt.
+share_diag|Diagnose teilen
+diag_empty|Noch nichts aufgezeichnet. Spiele zuerst ein Video mit Untertiteln ab.
+pair_same|Wähle zwei verschiedene Sprachen.
+pair_exists|Dieses Paar hast du schon.
+site_pick|Von welcher Plattform ist dein Schlüssel?
+server_optional|Serveradresse (leer lassen für den Standard)
+optional|(optional)
+load_models|Modelle laden
+no_models|Der Anbieter hat keine Modelle aufgelistet.
+tap_model|Tippe auf ein Modell, um es zu verwenden.
+google_note|Kostenlos, ohne Schlüssel. Wenn Google "zu viele Anfragen" meldet (es begrenzt ausgelastete Netze), übernimmt eine Weile der Übersetzer des Telefons.
+device_note|Kostenlos und offline, ohne Limit. Jede Sprache wird einmal geladen (etwa 30 MB). Die Qualität liegt unter Google und KI-Modellen.
+ai_needs_llm|KI fragen braucht ein KI-Modell: wähle hier eines.
+speed_note|Dem Video folgen liest die Tempo-Schaltfläche von Netflix und das Tempo-Menü von YouTube, solange es offen ist.
+words_all|Alle
+words_study|Zum Lernen
+words_known|Bekannt
+words_search|Suchen
+words_count|%1$d Wörter
+words_remove_q|"%1$s" aus deinen Wörtern entfernen?
+cancel|Abbrechen
+chip_voice_on|Stimme an
+chip_voice_off|Stimme aus
+card_close|Schließen
+note_phone_fallback|Google ist ausgelastet, das Telefon übersetzt.
+bg_opacity|Hintergrund des Felds
+reset_position|Feldposition zurücksetzen
+reset_position_done|Das Feld geht an seinen Ausgangsplatz zurück.
+sw_duck|Video leiser stellen, wenn die Stimme spricht
+duck_hint|Android stellt das Video bei jeder gesprochenen Zeile leiser und danach wieder lauter. Wenn eine App stattdessen pausiert, schalte das aus.
+azure_region|Region (z. B. westeurope) oder vollständige Adresse
+tap_voice|Tippe auf eine Stimme, um sie zu wählen, dann auf Testen, um sie zu hören.
+tap_to_show|Tippen für die Übersetzung
+chip_lines|Zeilen
+lines_title|Letzte Zeilen
+lines_empty|Noch keine Zeilen. Sie erscheinen hier, während das Video läuft.
+backup_save|Wörter sichern
+backup_load|Wiederherstellen
+backup_hint|Die Sicherungsdatei ist dieselbe wie die der Chrome-Erweiterung (Einstellungen > Über), Wörter gehen also in beide Richtungen. Wiederherstellen fügt Wörter hinzu und entfernt nie welche.
+backup_bad|Diese Datei ist keine Subtwin-Sicherung.
+backup_done|Wiederhergestellt. %1$d neue Wörter hinzugefügt.
+words_anki|Für Anki exportieren
+sw_recall|Meine Sprache verbergen, bis ich tippe (aktives Erinnern)
+tone_colors|Tonfarben im Chinesischen
+tone_off|Aus
+tone_pinyin|Pinyin
+tone_both|Pinyin und Schriftzeichen
+sw_pair_auto|Paar nach der Sprache des Videos wählen
