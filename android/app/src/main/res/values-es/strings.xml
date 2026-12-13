@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Muestra subtítulos dobles sobre Netflix, Crunchyroll y YouTube. Lee el subtítulo en pantalla solo dentro de estas tres apps. Nunca lee lo que escribes, y las capturas para reconocer el texto nunca salen de tu teléfono.</string>
+    <string name="service_desc">Muestra subtítulos dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo y bilibili. Lee el subtítulo en pantalla solo dentro de estas apps. Nunca lee lo que escribes, y las capturas para reconocer el texto nunca salen de tu teléfono.</string>
     <string name="tab_start">Inicio</string>
     <string name="tab_langs">Idiomas</string>
     <string name="tab_translate">Traducción</string>
@@ -11,7 +11,7 @@
     <string name="open_accessibility">Ajustes de accesibilidad</string>
     <string name="open_app_info">Información de la app</string>
     <string name="restricted_hint">¿El interruptor está gris? Abre Información de la app, toca el menú de tres puntos, luego \"Permitir ajustes restringidos\" y vuelve a intentarlo.</string>
-    <string name="how_to">Abre Netflix, Crunchyroll o YouTube y reproduce algo con subtítulos. Subtwin muestra el idioma que aprendes con pinyin y tu propio idioma sobre el vídeo. Toca una palabra para ver su ficha, arrastra el panel para moverlo y toca la etiqueta de idioma para cambiar de par.</string>
+    <string name="how_to">Abre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili y reproduce algo con subtítulos. Subtwin muestra el idioma que aprendes con pinyin y tu propio idioma sobre el vídeo. Toca una palabra para ver su tarjeta, arrastra el panel para moverlo, pellízcalo para agrandarlo o achicarlo, toca el botón de idioma para cambiar de par.</string>
     <string name="sw_enabled">Subtwin activado</string>
     <string name="sw_learn">Mostrar la línea del idioma que aprendo</string>
     <string name="sw_mine">Mostrar mi idioma</string>
@@ -119,4 +119,6 @@
     <string name="tone_pinyin">Pinyin</string>
     <string name="tone_both">Pinyin y caracteres</string>
     <string name="sw_pair_auto">Elegir el par según el idioma del vídeo</string>
+    <string name="panel_width">Ancho del panel</string>
+    <string name="note_kept_off">Movido encima de los subtítulos para que Subtwin pueda seguir leyéndolos.</string>
 </resources>

@@ -7,4 +7,4 @@
     android:canTakeScreenshot="true"
     android:description="@string/service_desc"
     android:notificationTimeout="80"
-    android:packageNames="com.netflix.mediaclient,com.crunchyroll.crunchyroid,com.google.android.youtube" />
+    android:packageNames="com.netflix.mediaclient,com.crunchyroll.crunchyroid,com.google.android.youtube,com.amazon.avod.thirdpartyclient,com.disney.disneyplus,com.vimeo.android.videoapp,tv.danmaku.bili,tv.danmaku.bilibilihd,com.bstar.intl" />
