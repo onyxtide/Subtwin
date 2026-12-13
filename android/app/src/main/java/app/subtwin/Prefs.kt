@@ -92,6 +92,11 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putBoolean("pairAuto", v).apply()
 
     /** Panel background opacity in percent (0 = text only, with a shadow). */
+    /** Panel width in percent of the screen width (pinch the panel, or Settings). */
+    var panelWidth: Int
+        get() = p.getInt("panelWidth", 92)
+        set(v) = p.edit().putInt("panelWidth", v.coerceIn(40, 100)).apply()
+
     var bgOpacity: Int
         get() = p.getInt("bgOpacity", 85)
         set(v) = p.edit().putInt("bgOpacity", v.coerceIn(0, 100)).apply()

@@ -1,4 +1,4 @@
-service_desc|Netflix, Crunchyroll ve YouTube üzerinde çift altyazı gösterir. Ekrandaki altyazıyı yalnızca bu üç uygulamada okur. Yazdıklarınız asla okunmaz ve metin tanıma için alınan ekran görüntüleri telefonunuzdan asla çıkmaz.
+service_desc|YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili üzerinde çift altyazı gösterir. Ekrandaki altyazıyı yalnızca bu uygulamalarda okur. Yazdıklarınız asla okunmaz ve metin tanıma için alınan ekran görüntüleri telefonunuzdan hiç çıkmaz.
 tab_start|Başlangıç
 tab_langs|Diller
 tab_translate|Çeviri
@@ -9,7 +9,7 @@ status_off|Subtwin kapalı. Erişilebilirlik ayarlarından açın.
 open_accessibility|Erişilebilirlik ayarları
 open_app_info|Uygulama bilgileri
 restricted_hint|Düğme gri mi? Uygulama bilgilerini açın, üç nokta menüsüne dokunun, sonra "Kısıtlı ayarlara izin ver"e dokunup tekrar deneyin.
-how_to|Netflix, Crunchyroll veya YouTube'u açın ve altyazılı bir şey oynatın. Subtwin öğrendiğiniz dili pinyin ile ve kendi dilinizi videonun üzerinde gösterir. Kartı için bir kelimeye dokunun, taşımak için paneli sürükleyin, çifti değiştirmek için dil etiketine dokunun.
+how_to|YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo veya bilibili'yi açın ve altyazılı bir şey oynatın. Subtwin öğrendiğiniz dili pinyin ile ve kendi dilinizi videonun üzerinde gösterir. Kartı için bir kelimeye dokunun, taşımak için paneli sürükleyin, büyütmek veya küçültmek için iki parmakla sıkıştırın, çifti değiştirmek için dil düğmesine dokunun.
 sw_enabled|Subtwin açık
 sw_learn|Öğrendiğim dilin satırını göster
 sw_mine|Kendi dilimi göster
@@ -113,3 +113,5 @@ tone_off|Kapalı
 tone_pinyin|Pinyin
 tone_both|Pinyin ve karakterler
 sw_pair_auto|Çifti videonun diline göre seç
+panel_width|Panel genişliği
+note_kept_off|Subtwin altyazıları okumaya devam edebilsin diye panel altyazıların üstüne taşındı.

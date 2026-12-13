@@ -144,8 +144,9 @@ It works in Chrome, Edge and other Chromium browsers, version 111 or later.
 ## 📱 Android (preview)
 
 Netflix does not play in Android browsers, so the phone version is a separate
-native app: it reads the subtitles of the Netflix, Crunchyroll and YouTube apps
-(YouTube as text, Netflix and Crunchyroll with on-device OCR) and shows dual
+native app: it reads the subtitles of the YouTube, Netflix, Crunchyroll, Prime
+Video, Disney+, Vimeo and bilibili apps (YouTube as text, the others with
+on-device OCR) and shows dual
 subtitles with pinyin and offline readings, word cards, recent lines and Spoken
 Captions over the video. Its word lists back up to the same file as the
 extension, so words move between Chrome and the phone. It is in testing; see
