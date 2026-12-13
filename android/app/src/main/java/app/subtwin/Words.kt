@@ -18,7 +18,7 @@ object Words {
         var reading: String,
         var translation: String,
         var known: Boolean,
-        val time: Long,
+        var time: Long,
         /** The subtitle line the word came from, and that line in your language. */
         var ctx: String = "",
         var ctxTr: String = "",
@@ -150,11 +150,24 @@ object Words {
                 study.put(k, e)
             }
         }
+        // The maps above key a word by its spelling only, so the same spelling in two
+        // languages shares one entry there. This list keeps every word whole for the
+        // app's own restore; the extension ignores keys it does not know.
+        val all = JSONArray()
+        for (w in list.orEmpty()) {
+            all.put(
+                JSONObject().put("w", w.word).put("lang", w.lang).put("r", w.reading).put("t", w.translation)
+                    .put("k", w.known).put("time", w.time).put("ctx", w.ctx).put("ctxTr", w.ctxTr)
+            )
+        }
         val made = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.ROOT)
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date())
         return JSONObject().put("app", "subtwin").put("v", 1).put("made", made).put("version", "android-$version")
             .put("sync", JSONObject())
-            .put("local", JSONObject().put("knownWords", known).put("knownInfo", info).put("studyInfo", study))
+            .put(
+                "local", JSONObject().put("knownWords", known).put("knownInfo", info).put("studyInfo", study)
+                    .put("androidWords", all)
+            )
             .toString(1)
     }
 
@@ -204,14 +217,29 @@ object Words {
                         have.ctx = e.optString("sent")
                         have.ctxTr = e.optString("sentTr")
                     }
-                    if (t > have.time) have.known = isKnown
+                    if (t > have.time) {
+                        have.known = isKnown
+                        have.time = t
+                    }
                 }
             }
-            for (i in 0 until known.length()) {
-                val w = known.optString(i)
-                take(w, info.optJSONObject(w) ?: JSONObject(), true)
+            val whole = local.optJSONArray("androidWords")
+            if (whole != null) {
+                // A backup from this app: every word with its own language.
+                for (i in 0 until whole.length()) {
+                    val a = whole.optJSONObject(i) ?: continue
+                    val e = JSONObject().put("l", a.optString("lang")).put("py", a.optString("r"))
+                        .put("tr", a.optString("t")).put("t", a.optLong("time"))
+                        .put("sent", a.optString("ctx")).put("sentTr", a.optString("ctxTr"))
+                    take(a.optString("w"), e, a.optBoolean("k"))
+                }
+            } else {
+                for (i in 0 until known.length()) {
+                    val w = known.optString(i)
+                    take(w, info.optJSONObject(w) ?: JSONObject(), true)
+                }
+                for (w in study.keys()) take(w, study.optJSONObject(w) ?: JSONObject(), false)
             }
-            for (w in study.keys()) take(w, study.optJSONObject(w) ?: JSONObject(), false)
             persist()
         }
         return added
