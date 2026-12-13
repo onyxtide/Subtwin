@@ -2,59 +2,78 @@ package app.subtwin
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.AudioFormat
-import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.media.PlaybackParams
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.Locale
 import java.util.concurrent.Executors
 
 /**
  * Spoken Captions and tap-to-hear. Speaks with the phone's own voices (free) or a
  * cloud voice from Settings, always at [speed] (the video's speed when known).
+ * Plays on the media stream, so the volume keys control it.
  */
 class Speaker(private val ctx: Context, private val prefs: Prefs) {
     private val worker = Executors.newSingleThreadExecutor()
+    private val lock = Any()
     private var phone: TextToSpeech? = null
-    private var phoneReady = false
+    @Volatile private var phoneReady = false
     private var player: MediaPlayer? = null
-    private var track: AudioTrack? = null
     @Volatile private var generation = 0
+    private val warnedLangs = HashSet<String>()
     private val audioCache = object : LinkedHashMap<String, ByteArray>(32, 0.75f, true) {
         override fun removeEldestEntry(e: MutableMap.MutableEntry<String, ByteArray>?) = size > 40
     }
     var onError: ((String) -> Unit)? = null
 
+    private val attrs = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+
     private fun ensurePhone() {
-        if (phone == null) phone = TextToSpeech(ctx.applicationContext) { phoneReady = it == TextToSpeech.SUCCESS }
+        if (phone == null) {
+            phone = TextToSpeech(ctx.applicationContext) { phoneReady = it == TextToSpeech.SUCCESS }.also {
+                it.setAudioAttributes(attrs)
+            }
+        }
     }
 
     fun stop() {
         generation++
         phone?.stop()
-        try {
-            player?.stop()
-        } catch (_: Exception) {
+        synchronized(lock) {
+            player?.let {
+                try {
+                    it.stop()
+                } catch (_: Exception) {
+                }
+                it.release()
+            }
+            player = null
         }
-        player?.release()
-        player = null
-        try {
-            track?.stop()
-        } catch (_: Exception) {
-        }
-        track?.release()
-        track = null
     }
 
     fun shutdown() {
         stop()
         phone?.shutdown()
+        phone = null
         worker.shutdownNow()
+    }
+
+    /** TTS engines know Hebrew as "he" and Cantonese as "zh-HK". */
+    private fun locale(lang: String): Locale = when (lang.lowercase()) {
+        "iw" -> Locale.forLanguageTag("he")
+        "yue" -> Locale.forLanguageTag("zh-HK")
+        else -> Locale.forLanguageTag(lang)
     }
 
     /** Speaks [text] in [lang]. A new call interrupts the previous one. */
@@ -62,42 +81,49 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         if (text.isBlank()) return
         stop()
         val gen = generation
+        val rate = speed.coerceIn(0.5f, 2f)
         val p = Providers.tts(providerId)
         if (p.kind == "phone") {
             ensurePhone()
-            val tts = phone ?: return
-            val go = {
-                tts.language = Locale.forLanguageTag(lang)
-                tts.setSpeechRate(speed.coerceIn(0.25f, 4f))
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "subtwin")
+            val go = go@{
+                val tts = phone ?: return@go
+                val r = tts.setLanguage(locale(lang))
+                if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    if (synchronized(warnedLangs) { warnedLangs.add(lang) }) {
+                        onError?.invoke("No phone voice for ${Langs.en(lang)}. Add it in Android Settings > Text-to-speech, or pick a cloud voice.")
+                    }
+                    return@go
+                }
+                tts.setSpeechRate(rate)
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "subtwin")
             }
             if (phoneReady) go() else worker.execute {
                 // First use: give the engine a moment to start.
-                repeat(20) { if (!phoneReady) Thread.sleep(100) }
+                repeat(30) { if (!phoneReady) Thread.sleep(100) }
                 if (gen == generation && phoneReady) go()
             }
             return
         }
         worker.execute {
             try {
-                val key = "${p.id}|$lang|$text"
-                val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text, lang).also {
+                val key = "${p.id}|${prefs.model(p.id)}|${prefs.voice(p.id)}|${prefs.baseUrl(p.id)}|$lang|$text"
+                val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text).also {
                     synchronized(audioCache) { audioCache[key] = it }
                 }
                 if (gen != generation) return@execute
-                if (p.kind == "gemini-tts") playPcm(bytes, speed) else playMp3(bytes, speed)
+                play(bytes, rate, gen)
             } catch (e: Exception) {
-                onError?.invoke("${p.name}: ${e.message}")
+                if (gen == generation) onError?.invoke("${p.name}: ${e.message}")
             }
         }
     }
 
-    private fun synth(p: Providers.Tts, text: String, lang: String): ByteArray {
+    private fun synth(p: Providers.Tts, text: String): ByteArray {
         val key = prefs.key(p.id)
         if (p.needsKey && key.isBlank()) throw IllegalStateException("add your key in Settings")
         val model = prefs.model(p.id).ifBlank { p.defaultModel }
         val voice = prefs.voice(p.id).ifBlank { p.defaultVoice }
-        val base = prefs.baseUrl(p.id).ifBlank { p.baseUrl }
+        val base = Net.cleanBase(prefs.baseUrl(p.id)).ifBlank { p.baseUrl }
         return when (p.kind) {
             "openai-speech" -> {
                 require(base.isNotBlank()) { "set the server address in Settings" }
@@ -106,35 +132,80 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 h["Content-Type"] = "application/json"
                 val body = JSONObject().put("model", model).put("voice", voice).put("input", text)
                     .put("response_format", "mp3")
-                Net.request("$base/audio/speech", "POST", h, body.toString().toByteArray())
+                Net.request("$base/audio/speech", "POST", h, body.toString().toByteArray(), 20000)
             }
             "elevenlabs" -> {
                 val v = voice.ifBlank { elevenVoices(key).firstOrNull()?.first ?: throw IllegalStateException("no voices on this account") }
                 val body = JSONObject().put("text", text).put("model_id", model)
                 Net.request(
                     "$base/v1/text-to-speech/$v?output_format=mp3_44100_128", "POST",
-                    mapOf("xi-api-key" to key, "Content-Type" to "application/json"), body.toString().toByteArray()
+                    mapOf("xi-api-key" to key, "Content-Type" to "application/json"), body.toString().toByteArray(), 20000
                 )
             }
-            "gemini-tts" -> {
-                val body = JSONObject()
-                    .put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", text)))))
-                    .put(
-                        "generationConfig", JSONObject()
-                            .put("responseModalities", JSONArray().put("AUDIO"))
-                            .put(
-                                "speechConfig", JSONObject().put(
-                                    "voiceConfig", JSONObject().put("prebuiltVoiceConfig", JSONObject().put("voiceName", voice))
-                                )
-                            )
-                    )
-                val res = Net.json("$base/models/$model:generateContent", body, mapOf("x-goog-api-key" to key))
-                val data = res.getJSONArray("candidates").getJSONObject(0).getJSONObject("content")
-                    .getJSONArray("parts").getJSONObject(0).getJSONObject("inlineData").getString("data")
-                Base64.decode(data, Base64.DEFAULT)
-            }
+            "gemini-tts" -> geminiTts(base, key, model, voice, text)
             else -> throw IllegalStateException("unsupported voice provider")
         }
+    }
+
+    /**
+     * Gemini TTS through the Interactions API, like the extension: one voice reads
+     * every language. The answer is WAV bytes, or JSON carrying base64 audio (WAV,
+     * or raw 16-bit PCM whose rate is in the mime type). Always returns WAV.
+     */
+    private fun geminiTts(base: String, key: String, model: String, voice: String, text: String): ByteArray {
+        val content = JSONArray().put(JSONObject().put("type", "text").put("text", text))
+        val body = JSONObject()
+            .put("model", model)
+            .put("input", JSONArray().put(JSONObject().put("type", "user_input").put("content", content)))
+            .put("response_format", JSONObject().put("type", "audio").put("mime_type", "audio/wav"))
+            .put("generation_config", JSONObject().put("speech_config", JSONArray().put(JSONObject().put("voice", voice))))
+        val raw = Net.request(
+            "$base/interactions", "POST",
+            mapOf("x-goog-api-key" to key, "Content-Type" to "application/json"), body.toString().toByteArray(), 25000
+        )
+        if (isWav(raw)) return raw
+        val json = try {
+            JSONObject(String(raw, Charsets.UTF_8))
+        } catch (_: Exception) {
+            throw IllegalStateException("Gemini sent no audio")
+        }
+        var found: kotlin.Pair<String, String>? = null
+        fun walk(o: Any?, depth: Int) {
+            if (found != null || depth > 8) return
+            when (o) {
+                is JSONObject -> {
+                    val data = o.optString("data")
+                    val mime = o.optString("mimeType").ifBlank { o.optString("mime_type") }
+                    if (data.length > 100 && (mime.startsWith("audio") || mime.isEmpty())) {
+                        found = data to mime
+                        return
+                    }
+                    for (k in o.keys()) walk(o.opt(k), depth + 1)
+                }
+                is JSONArray -> for (i in 0 until o.length()) walk(o.opt(i), depth + 1)
+            }
+        }
+        walk(json, 0)
+        val (b64, mime) = found ?: throw IllegalStateException("Gemini sent no audio")
+        val bytes = Base64.decode(b64, Base64.DEFAULT)
+        if (isWav(bytes)) return bytes
+        val rate = Regex("rate=(\\d+)").find(mime)?.groupValues?.get(1)?.toIntOrNull() ?: 24000
+        return wavFromPcm(bytes, rate)
+    }
+
+    private fun isWav(b: ByteArray) = b.size > 12 && b[0] == 'R'.code.toByte() && b[1] == 'I'.code.toByte() &&
+        b[2] == 'F'.code.toByte() && b[3] == 'F'.code.toByte()
+
+    private fun wavFromPcm(pcm: ByteArray, rate: Int): ByteArray {
+        val n = pcm.size - pcm.size % 2
+        val h = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+        h.put("RIFF".toByteArray()).putInt(36 + n).put("WAVE".toByteArray())
+        h.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(rate).putInt(rate * 2).putShort(2).putShort(16)
+        h.put("data".toByteArray()).putInt(n)
+        val out = ByteArrayOutputStream(44 + n)
+        out.write(h.array())
+        out.write(pcm, 0, n)
+        return out.toByteArray()
     }
 
     /** ElevenLabs voices on the user's account: (id, name). */
@@ -144,33 +215,37 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         return (0 until a.length()).map { a.getJSONObject(it).let { o -> o.getString("voice_id") to o.optString("name") } }
     }
 
-    private fun playMp3(bytes: ByteArray, speed: Float) {
-        val f = File(ctx.cacheDir, "say.mp3")
+    /** MP3 or WAV through MediaPlayer, at [rate]. Each clip gets its own file. */
+    private fun play(bytes: ByteArray, rate: Float, gen: Int) {
+        if (bytes.isEmpty()) throw IllegalStateException("empty audio")
+        val f = File(ctx.cacheDir, "say-$gen" + if (isWav(bytes)) ".wav" else ".mp3")
         f.writeBytes(bytes)
         val mp = MediaPlayer()
-        mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).build())
-        mp.setDataSource(f.absolutePath)
-        mp.prepare()
-        mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.25f, 4f))
-        mp.setOnCompletionListener { it.release(); if (player == it) player = null }
-        player = mp
-        mp.start()
-    }
-
-    /** Gemini returns 16-bit mono PCM at 24 kHz. */
-    private fun playPcm(pcm: ByteArray, speed: Float) {
-        val t = AudioTrack.Builder()
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).build())
-            .setAudioFormat(
-                AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
-            )
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .setBufferSizeInBytes(pcm.size)
-            .build()
-        t.write(pcm, 0, pcm.size)
-        t.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.25f, 4f))
-        track = t
-        t.play()
+        try {
+            mp.setAudioAttributes(attrs)
+            mp.setDataSource(f.absolutePath)
+            mp.prepare()
+            mp.playbackParams = PlaybackParams().setSpeed(rate)
+        } catch (e: Exception) {
+            mp.release()
+            f.delete()
+            throw e
+        }
+        val done = { m: MediaPlayer ->
+            synchronized(lock) { if (player == m) player = null }
+            m.release()
+            f.delete()
+        }
+        mp.setOnCompletionListener { done(it) }
+        mp.setOnErrorListener { m, _, _ -> done(m); true }
+        synchronized(lock) {
+            if (gen != generation) {
+                mp.release()
+                f.delete()
+                return
+            }
+            player = mp
+            mp.start()
+        }
     }
 }

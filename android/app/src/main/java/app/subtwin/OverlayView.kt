@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.text.TextPaint
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -16,7 +17,7 @@ import kotlin.math.max
 
 /**
  * The subtitle panel drawn over the video: the learning-language line with pinyin
- * (or romanization) above each word, your-language line below, and two small chips
+ * (or romanization) above each word, your-language line below, and two chips
  * (language pair, voice on/off). Tap a word for its card, drag the panel to move it.
  */
 @SuppressLint("ViewConstructor")
@@ -28,22 +29,33 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     var mineText: String = ""
     var pairLabel: String = ""
     var voiceOn: Boolean = false
+    var voiceOnLabel: String = "Voice on"
+    var voiceOffLabel: String = "Voice off"
     var note: String = ""
+    /** One grey status line when diagnostics are on in Settings. */
+    var diag: String = ""
 
     var onWordTap: ((Token, String) -> Unit)? = null
     var onPairTap: (() -> Unit)? = null
     var onVoiceTap: (() -> Unit)? = null
+    var windowY: () -> Int = { 0 }
     var onDragTo: ((Int) -> Unit)? = null
     var onDragEnd: (() -> Unit)? = null
 
     private val d = resources.displayMetrics.density
+    private fun sp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, resources.displayMetrics)
+
+    private val teal = Color.rgb(92, 200, 200)
     private val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(215, 18, 14, 38) }
-    private val chipBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 44, 36, 84) }
+    private val chipOn = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = teal }
+    private val chipOff = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 44, 36, 84) }
     private val learnP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; typeface = Typeface.DEFAULT_BOLD }
-    private val readP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(92, 200, 200) }
+    private val readP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = teal }
     private val mineP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(255, 209, 102) }
-    private val chipP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(242, 118, 107); typeface = Typeface.DEFAULT_BOLD }
+    private val chipP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.DEFAULT_BOLD }
     private val noteP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(242, 118, 107) }
+    private val diagP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(170, 164, 200) }
+    private val panel = RectF()
 
     private data class Box(val token: Token, val rect: RectF, val showReading: Boolean)
 
@@ -51,17 +63,39 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private var mineLines = listOf<String>()
     private var readingLines = listOf<String>()
     private var noteLines = listOf<String>()
+    private var diagLines = listOf<String>()
     private val pairChip = RectF()
     private val voiceChip = RectF()
     private val pad get() = 10 * d
+    private val chipH get() = 30 * d
+    private var usedW = 0f
+    private var readH = 0f
+
+    private fun h(p: Paint) = p.fontMetrics.let { it.descent - it.ascent }
+    private fun base(p: Paint) = -p.fontMetrics.ascent
 
     private fun sizes() {
-        val s = prefs.textSize * d
+        val s = sp(prefs.textSize.toFloat())
         learnP.textSize = s
         readP.textSize = s * 0.62f
         mineP.textSize = s * 0.9f
-        chipP.textSize = 11 * d
-        noteP.textSize = 12 * d
+        chipP.textSize = sp(12f)
+        noteP.textSize = sp(12f)
+        diagP.textSize = sp(11f)
+    }
+
+    private val voiceLabel get() = if (voiceOn) voiceOnLabel else voiceOffLabel
+    private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + 2 * 24 * d + 8 * d
+
+    /** Arabic, Hebrew, Persian, Urdu...: words run right to left. */
+    private fun rtl(): Boolean {
+        for (t in learnTokens) for (c in t.text) {
+            when (Character.getDirectionality(c)) {
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return true
+                Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
+            }
+        }
+        return false
     }
 
     /** Lays everything out for [maxW] and returns the needed height. */
@@ -69,33 +103,42 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         sizes()
         boxes.clear()
         val inner = maxW - 2 * pad
-        val chipH = 20 * d
-        var y = pad + chipH + 4 * d
-        val readH = if (learnTokens.any { it.reading != null && showReadingFor(it) }) readP.textSize * 1.25f else 0f
-        val lineH = readH + learnP.textSize * 1.3f
+        var y = pad + chipH + 6 * d
+        val anyReading = learnTokens.any { it.reading != null && showReadingFor(it) }
+        readH = if (anyReading) h(readP) else 0f
+        val lineH = readH + h(learnP)
+        // A little air between words only when pinyin sits above them.
+        val gap = if (anyReading) 4 * d else 0f
         var x = 0f
         var any = false
+        usedW = 0f
+        val right = rtl()
         for (t in learnTokens) {
             val show = t.reading != null && showReadingFor(t)
             val tw = learnP.measureText(t.text)
             val rw = if (show) readP.measureText(t.reading) else 0f
-            val w = max(tw, rw) + (if (t.isWord && t.reading != null) 4 * d else 0f)
+            val w = max(tw, rw) + gap
             if (x > 0 && x + w > inner) {
                 x = 0f
                 y += lineH
             }
-            boxes.add(Box(t, RectF(pad + x, y, pad + x + w, y + lineH), show))
+            if (x == 0f && t.text.isBlank()) continue
+            val left = if (right) pad + inner - x - w else pad + x
+            boxes.add(Box(t, RectF(left, y, left + w, y + lineH), show))
             x += w
+            usedW = max(usedW, x)
             any = true
         }
         if (any) y += lineH
         readingLines = if (lineReading.isNotBlank()) wrap(lineReading, readP, inner) else emptyList()
-        y += readingLines.size * readP.textSize * 1.3f
+        y += readingLines.size * h(readP)
         mineLines = if (mineText.isNotBlank()) wrap(mineText, mineP, inner) else emptyList()
         if (mineLines.isNotEmpty()) y += 4 * d
-        y += mineLines.size * mineP.textSize * 1.3f
+        y += mineLines.size * h(mineP)
         noteLines = if (note.isNotBlank()) wrap(note, noteP, inner) else emptyList()
-        y += noteLines.size * noteP.textSize * 1.3f
+        y += noteLines.size * h(noteP)
+        diagLines = if (diag.isNotBlank()) wrap(diag, diagP, inner) else emptyList()
+        y += diagLines.size * h(diagP)
         return y + pad
     }
 
@@ -116,55 +159,62 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val screenW = resources.displayMetrics.widthPixels
-        val maxW = screenW * 0.92f
-        // Shrink to the content when the line is short.
-        sizes()
-        val natural = learnTokens.sumOf { t ->
-            max(learnP.measureText(t.text), if (t.reading != null && showReadingFor(t)) readP.measureText(t.reading) else 0f).toDouble() + 4 * d
-        }.toFloat()
-        val wantW = maxOf(natural, mineP.measureText(mineText), readP.measureText(lineReading), noteP.measureText(note), 140 * d) + 2 * pad
-        val w = minOf(maxW, wantW + 2 * d)
-        val h = layout(w)
-        setMeasuredDimension(w.toInt(), h.toInt())
+        val maxW = resources.displayMetrics.widthPixels * 0.92f
+        // Shrink to the content when the line is short, but never narrower than the chips.
+        layout(maxW)
+        val wantW = maxOf(
+            maxOf(usedW, mineP.measureText(mineText), readP.measureText(lineReading)),
+            maxOf(noteP.measureText(note), diagP.measureText(diag), chipsW()),
+            140 * d,
+        ) + 2 * pad + 2 * d
+        val w = minOf(maxW, wantW)
+        val hh = layout(w)
+        setMeasuredDimension(w.toInt(), hh.toInt())
     }
 
     override fun onDraw(c: Canvas) {
         val w = width.toFloat()
-        c.drawRoundRect(RectF(0f, 0f, w, height.toFloat()), 14 * d, 14 * d, bg)
-        // chips, top right
-        val chipH = 20 * d
-        val vLabel = if (voiceOn) "VOICE ON" else "VOICE OFF"
-        val vw = chipP.measureText(vLabel) + 14 * d
-        voiceChip.set(w - pad - vw, pad * 0.6f, w - pad, pad * 0.6f + chipH)
-        val pw = chipP.measureText(pairLabel) + 14 * d
-        pairChip.set(voiceChip.left - 6 * d - pw, voiceChip.top, voiceChip.left - 6 * d, voiceChip.bottom)
-        for ((r, label) in listOf(pairChip to pairLabel, voiceChip to vLabel)) {
-            c.drawRoundRect(r, chipH / 2, chipH / 2, chipBg)
-            c.drawText(label, r.left + 7 * d, r.centerY() + chipP.textSize * 0.35f, chipP)
-        }
+        panel.set(0f, 0f, w, height.toFloat())
+        c.drawRoundRect(panel, 14 * d, 14 * d, bg)
+        // chips, top right; voice ON is filled teal, OFF is dark
+        val top = pad * 0.6f
+        val vw = chipP.measureText(voiceLabel) + 24 * d
+        voiceChip.set(w - pad - vw, top, w - pad, top + chipH)
+        val pw = chipP.measureText(pairLabel) + 24 * d
+        pairChip.set(voiceChip.left - 8 * d - pw, top, voiceChip.left - 8 * d, top + chipH)
+        val textOff = base(chipP) - h(chipP) / 2
+        c.drawRoundRect(pairChip, chipH / 2, chipH / 2, chipOff)
+        chipP.color = Color.rgb(242, 118, 107)
+        c.drawText(pairLabel, pairChip.left + 12 * d, pairChip.centerY() + textOff, chipP)
+        c.drawRoundRect(voiceChip, chipH / 2, chipH / 2, if (voiceOn) chipOn else chipOff)
+        chipP.color = if (voiceOn) Color.rgb(18, 14, 38) else Color.rgb(170, 164, 200)
+        c.drawText(voiceLabel, voiceChip.left + 12 * d, voiceChip.centerY() + textOff, chipP)
+
         for (b in boxes) {
-            val textY = b.rect.bottom - learnP.textSize * 0.32f
             val tw = learnP.measureText(b.token.text)
-            c.drawText(b.token.text, b.rect.centerX() - tw / 2, textY, learnP)
+            c.drawText(b.token.text, b.rect.centerX() - tw / 2, b.rect.top + readH + base(learnP), learnP)
             if (b.showReading) {
                 val rw = readP.measureText(b.token.reading)
-                c.drawText(b.token.reading!!, b.rect.centerX() - rw / 2, textY - learnP.textSize * 1.05f, readP)
+                c.drawText(b.token.reading!!, b.rect.centerX() - rw / 2, b.rect.top + base(readP), readP)
             }
         }
-        var y = (boxes.maxOfOrNull { it.rect.bottom } ?: (pad + chipH + 4 * d))
+        var y = boxes.maxOfOrNull { it.rect.bottom } ?: (pad + chipH + 6 * d)
         for (l in readingLines) {
-            y += readP.textSize * 1.3f
-            c.drawText(l, pad, y - readP.textSize * 0.3f, readP)
+            c.drawText(l, pad, y + base(readP), readP)
+            y += h(readP)
         }
         if (mineLines.isNotEmpty()) y += 4 * d
         for (l in mineLines) {
-            y += mineP.textSize * 1.3f
-            c.drawText(l, pad, y - mineP.textSize * 0.3f, mineP)
+            c.drawText(l, pad, y + base(mineP), mineP)
+            y += h(mineP)
         }
         for (l in noteLines) {
-            y += noteP.textSize * 1.3f
-            c.drawText(l, pad, y - noteP.textSize * 0.3f, noteP)
+            c.drawText(l, pad, y + base(noteP), noteP)
+            y += h(noteP)
+        }
+        for (l in diagLines) {
+            c.drawText(l, pad, y + base(diagP), diagP)
+            y += h(diagP)
         }
     }
 
@@ -172,8 +222,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private var downRawY = 0f
     private var downX = 0f
     private var downY = 0f
+    private var startWinY = 0
     private var dragging = false
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop
+
+    private fun hit(r: RectF, x: Float, y: Float): Boolean {
+        val s = 6 * d
+        return x >= r.left - s && x <= r.right + s && y >= r.top - s && y <= r.bottom + s
+    }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
@@ -182,24 +238,30 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                 downRawY = e.rawY
                 downX = e.x
                 downY = e.y
+                startWinY = windowY()
                 dragging = false
             }
             MotionEvent.ACTION_MOVE -> {
                 if (!dragging && abs(e.rawY - downRawY) > slop) dragging = true
-                if (dragging) onDragTo?.invoke((e.rawY - downY).toInt())
+                // Moves by the finger's travel from where the panel was: no jump by the status bar.
+                if (dragging) onDragTo?.invoke(startWinY + (e.rawY - downRawY).toInt())
             }
             MotionEvent.ACTION_UP -> {
                 if (dragging) {
                     onDragEnd?.invoke()
                 } else {
                     when {
-                        pairChip.contains(downX, downY) -> onPairTap?.invoke()
-                        voiceChip.contains(downX, downY) -> onVoiceTap?.invoke()
+                        hit(pairChip, downX, downY) -> onPairTap?.invoke()
+                        hit(voiceChip, downX, downY) -> onVoiceTap?.invoke()
                         else -> boxes.firstOrNull { it.rect.contains(downX, downY) && it.token.isWord }?.let { b ->
                             onWordTap?.invoke(b.token, learnTokens.joinToString("") { it.text })
                         }
                     }
                 }
+                dragging = false
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                if (dragging) onDragEnd?.invoke()
                 dragging = false
             }
         }

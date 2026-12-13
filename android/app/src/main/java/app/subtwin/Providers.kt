@@ -10,8 +10,9 @@ object Providers {
     enum class Tier { FREE, GLOBAL, CHINA }
 
     /**
-     * kind: "google" = free Google endpoint (no key), "llm" = OpenAI-compatible
-     * /chat/completions, "deepl" = DeepL v2.
+     * kind: "google" = free Google endpoint (no key), "device" = the phone's own
+     * translator (ML Kit), "llm" = OpenAI-compatible /chat/completions (Claude and
+     * Gemini through their OpenAI-compatible endpoints), "deepl" = DeepL v2.
      */
     data class Tr(
         val id: String,
@@ -24,10 +25,16 @@ object Providers {
         val keyUrl: String = "",
         val needsKey: Boolean = true,
         val editableBase: Boolean = false,
+        /** Providers with a China and a global platform: (label, base URL, key page). */
+        val sites: List<Site> = emptyList(),
+        val modelNote: String = "",
     )
+
+    data class Site(val label: String, val baseUrl: String, val keyUrl: String)
 
     val TRANSLATE = listOf(
         Tr("google", "Google Translate (free, no key)", "google", Tier.FREE, "https://translate.googleapis.com", "", needsKey = false),
+        Tr("device", "Phone translator (free, offline)", "device", Tier.FREE, "", "", needsKey = false),
         Tr("custom", "Custom (OpenAI-compatible) / Local AI", "llm", Tier.FREE, "", "", needsKey = false, editableBase = true),
         Tr(
             "gemini", "Google Gemini", "llm", Tier.GLOBAL,
@@ -57,17 +64,48 @@ object Providers {
         Tr("grok", "xAI Grok", "llm", Tier.GLOBAL, "https://api.x.ai/v1", "", keyUrl = "https://console.x.ai/"),
         Tr(
             "qwen", "Alibaba Qwen (Model Studio)", "llm", Tier.CHINA,
-            "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "qwen-flash"
+            "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "qwen-flash",
+            listOf("qwen-flash", "qwen3.7-flash"),
+            "https://modelstudio.console.alibabacloud.com/?tab=model#/api-key",
+            sites = listOf(
+                Site("China", "https://dashscope.aliyuncs.com/compatible-mode/v1", "https://bailian.console.aliyun.com/?tab=model#/api-key"),
+                Site("Global", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "https://modelstudio.console.alibabacloud.com/?tab=model#/api-key"),
+            )
         ),
         Tr(
             "deepseek", "DeepSeek", "llm", Tier.CHINA,
             "https://api.deepseek.com/v1", "deepseek-flash", listOf("deepseek-flash", "deepseek-v4-pro"),
             "https://platform.deepseek.com/api_keys"
         ),
-        Tr("glm", "Zhipu GLM", "llm", Tier.CHINA, "https://api.z.ai/api/paas/v4", ""),
-        Tr("kimi", "Kimi (Moonshot)", "llm", Tier.CHINA, "https://api.moonshot.ai/v1", ""),
-        Tr("doubao", "Doubao (Volcengine Ark)", "llm", Tier.CHINA, "https://ark.cn-beijing.volces.com/api/v3", ""),
-        Tr("siliconflow", "SiliconFlow", "llm", Tier.CHINA, "https://api.siliconflow.com/v1", ""),
+        Tr(
+            "glm", "Zhipu GLM", "llm", Tier.CHINA, "https://api.z.ai/api/paas/v4", "",
+            keyUrl = "https://z.ai/manage-apikey/apikey-list",
+            sites = listOf(
+                Site("China", "https://open.bigmodel.cn/api/paas/v4", "https://bigmodel.cn/usercenter/apikeys"),
+                Site("Global", "https://api.z.ai/api/paas/v4", "https://z.ai/manage-apikey/apikey-list"),
+            )
+        ),
+        Tr(
+            "kimi", "Kimi (Moonshot)", "llm", Tier.CHINA, "https://api.moonshot.ai/v1", "",
+            keyUrl = "https://platform.kimi.ai/console/api-keys",
+            sites = listOf(
+                Site("China", "https://api.moonshot.cn/v1", "https://platform.kimi.com/console/api-keys"),
+                Site("Global", "https://api.moonshot.ai/v1", "https://platform.kimi.ai/console/api-keys"),
+            )
+        ),
+        Tr(
+            "doubao", "Doubao (Volcengine Ark)", "llm", Tier.CHINA, "https://ark.cn-beijing.volces.com/api/v3", "",
+            keyUrl = "https://console.volcengine.com/ark/region:ark+cn-beijing/apikey",
+            modelNote = "Doubao needs your endpoint ID (ep-...) or a model name from the Ark console."
+        ),
+        Tr(
+            "siliconflow", "SiliconFlow", "llm", Tier.CHINA, "https://api.siliconflow.com/v1", "",
+            keyUrl = "https://cloud.siliconflow.com/account/ak",
+            sites = listOf(
+                Site("China", "https://api.siliconflow.cn/v1", "https://cloud.siliconflow.cn/account/ak"),
+                Site("Global", "https://api.siliconflow.com/v1", "https://cloud.siliconflow.com/account/ak"),
+            )
+        ),
     )
 
     fun tr(id: String) = TRANSLATE.firstOrNull { it.id == id } ?: TRANSLATE[0]
