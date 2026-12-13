@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Δείχνει διπλούς υπότιτλους πάνω από Netflix, Crunchyroll και YouTube. Διαβάζει τον υπότιτλο της οθόνης μόνο μέσα σε αυτές τις τρεις εφαρμογές. Ό,τι πληκτρολογείς δεν διαβάζεται ποτέ, και τα στιγμιότυπα για την αναγνώριση κειμένου δεν φεύγουν από το κινητό.</string>
+    <string name="service_desc">Δείχνει διπλούς υπότιτλους πάνω από YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo και bilibili. Διαβάζει τον υπότιτλο της οθόνης μόνο μέσα σε αυτές τις εφαρμογές. Ό,τι πληκτρολογείς δεν διαβάζεται ποτέ, και τα στιγμιότυπα για την αναγνώριση κειμένου δεν φεύγουν από το κινητό.</string>
 
     <string name="tab_start">Αρχή</string>
     <string name="tab_langs">Γλώσσες</string>
@@ -13,7 +13,7 @@
     <string name="open_accessibility">Ρυθμίσεις Προσβασιμότητας</string>
     <string name="open_app_info">Πληροφορίες εφαρμογής</string>
     <string name="restricted_hint">Ο διακόπτης είναι γκρι; Άνοιξε τις Πληροφορίες εφαρμογής, πάτα το μενού με τις τρεις τελείες, μετά «Να επιτρέπονται οι περιορισμένες ρυθμίσεις», και ξαναδοκίμασε.</string>
-    <string name="how_to">Άνοιξε Netflix, Crunchyroll ή YouTube και βάλε κάτι με υπότιτλους. Το Subtwin δείχνει πάνω από το βίντεο τη γλώσσα που μαθαίνεις με pinyin και τη δική σου γλώσσα. Πάτα μια λέξη για την κάρτα της, σύρε το πλαίσιο για να το μετακινήσεις, πάτα το κουμπάκι γλώσσας για να αλλάξεις ζευγάρι.</string>
+    <string name="how_to">Άνοιξε YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ή bilibili και βάλε κάτι με υπότιτλους. Το Subtwin δείχνει πάνω από το βίντεο τη γλώσσα που μαθαίνεις με pinyin και τη δική σου γλώσσα. Πάτα μια λέξη για την κάρτα της, σύρε το πλαίσιο για να το μετακινήσεις, άνοιξε ή κλείσε δύο δάχτυλα πάνω του για να το μεγαλώσεις ή να το μικρύνεις, πάτα το κουμπάκι γλώσσας για να αλλάξεις ζευγάρι.</string>
     <string name="sw_enabled">Subtwin ενεργό</string>
     <string name="sw_learn">Γραμμή στη γλώσσα που μαθαίνω</string>
     <string name="sw_mine">Γραμμή στη γλώσσα μου</string>
@@ -127,4 +127,6 @@
     <string name="tone_pinyin">Pinyin</string>
     <string name="tone_both">Pinyin και χαρακτήρες</string>
     <string name="sw_pair_auto">Επιλογή ζεύγους από τη γλώσσα του βίντεο</string>
+    <string name="panel_width">Πλάτος πλαισίου</string>
+    <string name="note_kept_off">Μετακινήθηκε πάνω από τους υπότιτλους, για να μπορεί το Subtwin να τους διαβάζει.</string>
 </resources>

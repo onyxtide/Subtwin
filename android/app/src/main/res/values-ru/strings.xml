@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Показывает двойные субтитры поверх Netflix, Crunchyroll и YouTube. Читает субтитры на экране только в этих трёх приложениях. То, что вы печатаете, никогда не читается, а снимки экрана для распознавания текста никогда не покидают телефон.</string>
+    <string name="service_desc">Показывает двойные субтитры поверх YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Читает субтитры на экране только в этих приложениях. Набранный вами текст никогда не читается, а снимки экрана для распознавания текста не покидают телефон.</string>
     <string name="tab_start">Начало</string>
     <string name="tab_langs">Языки</string>
     <string name="tab_translate">Перевод</string>
@@ -11,7 +11,7 @@
     <string name="open_accessibility">Специальные возможности</string>
     <string name="open_app_info">О приложении</string>
     <string name="restricted_hint">Переключатель серый? Откройте «О приложении», нажмите меню из трёх точек, затем «Разрешить ограниченные настройки» и попробуйте снова.</string>
-    <string name="how_to">Откройте Netflix, Crunchyroll или YouTube и включите что-нибудь с субтитрами. Subtwin показывает изучаемый язык с пиньинем и ваш родной язык поверх видео. Нажмите на слово, чтобы открыть его карточку, перетащите панель, чтобы её переместить, нажмите на метку языка, чтобы сменить пару.</string>
+    <string name="how_to">Откройте YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo или bilibili и включите что-нибудь с субтитрами. Subtwin показывает изучаемый язык с пиньинем и ваш язык поверх видео. Нажмите на слово, чтобы открыть карточку, перетащите панель, чтобы переместить её, сведите или разведите пальцы, чтобы уменьшить или увеличить её, нажмите кнопку языка, чтобы сменить пару.</string>
     <string name="sw_enabled">Subtwin включён</string>
     <string name="sw_learn">Показывать строку изучаемого языка</string>
     <string name="sw_mine">Показывать мой язык</string>
@@ -119,4 +119,6 @@
     <string name="tone_pinyin">Пиньинь</string>
     <string name="tone_both">Пиньинь и иероглифы</string>
     <string name="sw_pair_auto">Выбирать пару по языку видео</string>
+    <string name="panel_width">Ширина панели</string>
+    <string name="note_kept_off">Панель сдвинута над субтитрами, чтобы Subtwin мог их читать.</string>
 </resources>

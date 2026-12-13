@@ -1,6 +1,7 @@
 # Subtwin for Android
 
-Dual subtitles on the phone, over the Netflix, Crunchyroll and YouTube apps.
+Dual subtitles on the phone, over the YouTube, Netflix, Crunchyroll, Prime Video,
+Disney+, Vimeo and bilibili apps.
 Android cannot run browser extensions where Netflix plays, so this is a native
 app built around an accessibility service.
 
@@ -11,10 +12,18 @@ app built around an accessibility service.
 | YouTube | The caption text is in the accessibility tree (`subtitle_window_identifier`). |
 | Netflix | The text is drawn, not exposed. Subtwin takes a screenshot of the display (Netflix blacks out only the video, the subtitle stays visible) and reads it with ML Kit OCR on the phone. |
 | Crunchyroll | Same: screenshot of the `exo_subtitles` area and on-device OCR. |
+| Prime Video, Disney+, Vimeo, bilibili | Same OCR, untested so far: the player's subtitle view when the app has one, else the lower part of the screen while the phone is sideways (fullscreen video). Only lines near the middle count, so bilibili's flying comments are skipped. |
 
-OCR runs about once a second while the player is on screen (Android limits
-accessibility screenshots), off the main thread, and needs Android 11 or newer.
-While the player's buttons show, text on them is dropped. The OCR model follows
+OCR runs while the player is on screen, off the main thread, and needs Android 11
+or newer: about twice a second on Android 14 and newer, once a second before
+(Android limits accessibility screenshots). Once it has found a subtitle it reads
+only a thin strip around it, which is faster, and goes back to the whole area
+when the strip stays empty. Text the app itself shows (buttons, menus, titles,
+episode lists) is in its accessibility tree, so OCR'd text sitting on it is
+dropped; the status bar is never read. The panel cannot sit on the subtitles
+(OCR could not see them under it): dropped there, it slides just above them.
+When the subtitle is already in the language you learn, it shows at once and
+your language follows when the translation arrives. The OCR model follows
 the language you learn: Chinese (also reads Latin script), Japanese, Korean or
 Devanagari (the last three download through Google Play services on first use).
 Screenshots never leave the phone. Text typed into edit or password fields is
@@ -33,8 +42,11 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   Amharic and vowelled Arabic or Hebrew (`Translit.kt`, a port of the
   extension's `translit.js`, checked against it by a unit test). Words it cannot
   read alone (Japanese kanji, Thai...) get Google's reading for the line. Drag it up or down; it remembers the place for
-  upright and fullscreen (Reset panel position puts it back). The background
-  opacity is adjustable; below 60% the text gets a shadow.
+  upright and fullscreen (Reset panel position puts it back). Pinch it to make it
+  bigger or smaller (text size and width together; also in Settings). The background
+  opacity is adjustable; below 60% the text gets a shadow. The panel shows only
+  while a supported video app is in front: system windows such as the screenshot
+  toolbar or the notification shade do not hide it.
 - Language pairs, e.g. Chinese > Greek and Spanish > Greek. A fresh install starts
   with pairs into the phone's language. Tap the pair chip on the panel to switch,
   or let the subtitles pick the pair whose learning language they are in.
