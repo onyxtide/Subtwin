@@ -1,4 +1,4 @@
-service_desc|在 Netflix、Crunchyroll 和 YouTube 上显示双语字幕。只在这三个应用里读取屏幕上的字幕。你输入的文字绝不会被读取，用于文字识别的截图也绝不会离开你的手机。
+service_desc|在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和哔哩哔哩上显示双语字幕。只在这些应用里读取屏幕上的字幕。你输入的文字绝不会被读取，用于文字识别的截图也不会离开你的手机。
 tab_start|开始
 tab_langs|语言
 tab_translate|翻译
@@ -9,7 +9,7 @@ status_off|Subtwin 已关闭。请在无障碍设置中开启。
 open_accessibility|无障碍设置
 open_app_info|应用信息
 restricted_hint|开关是灰色的？打开应用信息，点右上角三个点的菜单，再点“允许受限制的设置”，然后重试。
-how_to|打开 Netflix、Crunchyroll 或 YouTube，播放带字幕的内容。Subtwin 会在视频上方显示带拼音的学习语言和你的母语。点单词看卡片，拖动面板可移动，点语言标签可切换语言对。
+how_to|打开 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或哔哩哔哩，播放带字幕的内容。Subtwin 会在视频上方显示带拼音的学习语言和你的母语。点单词看卡片，拖动面板可移动，双指缩放可放大或缩小，点语言按钮切换语言组合。
 sw_enabled|开启 Subtwin
 sw_learn|显示学习语言那一行
 sw_mine|显示我的语言
@@ -113,3 +113,5 @@ tone_off|关
 tone_pinyin|拼音
 tone_both|拼音和汉字
 sw_pair_auto|按视频的语言选择语言对
+panel_width|面板宽度
+note_kept_off|面板已移到字幕上方，这样 Subtwin 才能继续读取字幕。

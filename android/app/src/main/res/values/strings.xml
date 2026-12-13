@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Subtwin</string>
-    <string name="service_desc">Shows dual subtitles over Netflix, Crunchyroll and YouTube. It reads the subtitle on screen inside these three apps only. Text you type is never read, and screenshots for text recognition never leave your phone.</string>
+    <string name="service_desc">Shows dual subtitles over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili. It reads the subtitle on screen inside these apps only. Text you type is never read, and screenshots for text recognition never leave your phone.</string>
 
     <string name="tab_start">Start</string>
     <string name="tab_langs">Languages</string>
@@ -14,7 +14,7 @@
     <string name="open_accessibility">Accessibility settings</string>
     <string name="open_app_info">App info</string>
     <string name="restricted_hint">Switch greyed out? Open App info, tap the three-dot menu, then "Allow restricted settings", and try again.</string>
-    <string name="how_to">Open Netflix, Crunchyroll or YouTube and play something with subtitles on. Subtwin shows your learning language with pinyin and your own language over the video. Tap a word for its card, drag the panel to move it, tap the language chip to switch pairs.</string>
+    <string name="how_to">Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo or bilibili and play something with subtitles on. Subtwin shows your learning language with pinyin and your own language over the video. Tap a word for its card, drag the panel to move it, pinch it to make it bigger or smaller, tap the language chip to switch pairs.</string>
     <string name="sw_enabled">Subtwin on</string>
     <string name="sw_learn">Show the learning-language line</string>
     <string name="sw_mine">Show my language</string>
@@ -130,4 +130,6 @@
     <string name="tone_pinyin">Pinyin</string>
     <string name="tone_both">Pinyin and characters</string>
     <string name="sw_pair_auto">Pick the pair by the video\'s language</string>
+    <string name="panel_width">Panel width</string>
+    <string name="note_kept_off">Moved above the subtitles, so Subtwin can still read them.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Netflix、Crunchyroll、YouTube の上に二か国語字幕を表示します。画面上の字幕を読むのはこの3つのアプリ内だけです。入力した文字は決して読まれず、文字認識用のスクリーンショットが端末の外に出ることはありません。</string>
+    <string name="service_desc">YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili の上に二か国語字幕を表示します。画面上の字幕を読むのはこれらのアプリ内だけです。入力した文字は読まれず、文字認識用のスクリーンショットが端末の外に出ることはありません。</string>
     <string name="tab_start">ホーム</string>
     <string name="tab_langs">言語</string>
     <string name="tab_translate">翻訳</string>
@@ -11,7 +11,7 @@
     <string name="open_accessibility">ユーザー補助の設定</string>
     <string name="open_app_info">アプリ情報</string>
     <string name="restricted_hint">スイッチがグレーですか？アプリ情報を開き、右上の3点メニューから「制限付き設定を許可」をタップして、もう一度お試しください。</string>
-    <string name="how_to">Netflix、Crunchyroll、YouTube を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルはドラッグで移動、言語チップのタップでペアを切り替えます。</string>
+    <string name="how_to">YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルをドラッグすると移動、ピンチで拡大・縮小、言語ボタンで組み合わせを切り替えます。</string>
     <string name="sw_enabled">Subtwin オン</string>
     <string name="sw_learn">学習中の言語の行を表示</string>
     <string name="sw_mine">自分の言語を表示</string>
@@ -119,4 +119,6 @@
     <string name="tone_pinyin">ピンイン</string>
     <string name="tone_both">ピンインと漢字</string>
     <string name="sw_pair_auto">動画の言語でペアを選ぶ</string>
+    <string name="panel_width">パネルの幅</string>
+    <string name="note_kept_off">Subtwin が字幕を読み続けられるよう、パネルを字幕の上に移動しました。</string>
 </resources>
