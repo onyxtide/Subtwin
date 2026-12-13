@@ -1,4 +1,4 @@
-service_desc|Netflix、Crunchyroll、YouTube の上に二か国語字幕を表示します。画面上の字幕を読むのはこの3つのアプリ内だけです。入力した文字は決して読まれず、文字認識用のスクリーンショットが端末の外に出ることはありません。
+service_desc|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili の上に二か国語字幕を表示します。画面上の字幕を読むのはこれらのアプリ内だけです。入力した文字は読まれず、文字認識用のスクリーンショットが端末の外に出ることはありません。
 tab_start|ホーム
 tab_langs|言語
 tab_translate|翻訳
@@ -9,7 +9,7 @@ status_off|Subtwin はオフです。ユーザー補助の設定でオンにし�
 open_accessibility|ユーザー補助の設定
 open_app_info|アプリ情報
 restricted_hint|スイッチがグレーですか？アプリ情報を開き、右上の3点メニューから「制限付き設定を許可」をタップして、もう一度お試しください。
-how_to|Netflix、Crunchyroll、YouTube を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルはドラッグで移動、言語チップのタップでペアを切り替えます。
+how_to|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルをドラッグすると移動、ピンチで拡大・縮小、言語ボタンで組み合わせを切り替えます。
 sw_enabled|Subtwin オン
 sw_learn|学習中の言語の行を表示
 sw_mine|自分の言語を表示
@@ -113,3 +113,5 @@ tone_off|オフ
 tone_pinyin|ピンイン
 tone_both|ピンインと漢字
 sw_pair_auto|動画の言語でペアを選ぶ
+panel_width|パネルの幅
+note_kept_off|Subtwin が字幕を読み続けられるよう、パネルを字幕の上に移動しました。

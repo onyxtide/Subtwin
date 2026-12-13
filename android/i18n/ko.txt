@@ -1,4 +1,4 @@
-service_desc|Netflix, Crunchyroll, YouTube 위에 이중 자막을 보여 줍니다. 화면의 자막은 이 세 앱 안에서만 읽습니다. 입력한 내용은 절대 읽지 않으며, 글자 인식용 스크린샷은 휴대폰 밖으로 나가지 않습니다.
+service_desc|YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili 위에 이중 자막을 보여 줍니다. 화면의 자막은 이 앱들 안에서만 읽습니다. 입력한 내용은 절대 읽지 않으며, 글자 인식용 스크린샷은 휴대폰 밖으로 나가지 않습니다.
 tab_start|시작
 tab_langs|언어
 tab_translate|번역
@@ -9,7 +9,7 @@ status_off|Subtwin이 꺼져 있습니다. 접근성 설정에서 켜 주세요.
 open_accessibility|접근성 설정
 open_app_info|앱 정보
 restricted_hint|스위치가 회색인가요? 앱 정보를 열고 점 세 개 메뉴에서 "제한된 설정 허용"을 누른 뒤 다시 시도하세요.
-how_to|Netflix, Crunchyroll, YouTube를 열고 자막을 켠 채 재생하세요. Subtwin은 배우는 언어를 병음 등 발음과 함께, 내 언어와 나란히 영상 위에 보여 줍니다. 단어를 누르면 카드가 열리고, 패널은 끌어서 옮기며, 언어 칩을 누르면 언어 쌍이 바뀝니다.
+how_to|YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo 또는 bilibili를 열고 자막을 켠 채 재생하세요. Subtwin은 배우는 언어를 병음 등 발음과 함께, 내 언어와 나란히 영상 위에 보여 줍니다. 단어를 누르면 카드, 패널을 끌면 이동, 두 손가락으로 벌리거나 오므리면 크기 조절, 언어 버튼을 누르면 언어 쌍이 바뀝니다.
 sw_enabled|Subtwin 켜기
 sw_learn|배우는 언어 줄 표시
 sw_mine|내 언어 표시
@@ -113,3 +113,5 @@ tone_off|끔
 tone_pinyin|병음
 tone_both|병음과 한자
 sw_pair_auto|영상 언어로 쌍 고르기
+panel_width|패널 너비
+note_kept_off|Subtwin이 자막을 계속 읽을 수 있도록 패널을 자막 위로 옮겼습니다.

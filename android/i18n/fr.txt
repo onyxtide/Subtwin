@@ -1,4 +1,4 @@
-service_desc|Affiche des sous-titres doubles sur Netflix, Crunchyroll et YouTube. Lit le sous-titre à l'écran uniquement dans ces trois applis. Ce que vous tapez n'est jamais lu, et les captures pour la reconnaissance de texte ne quittent jamais votre téléphone.
+service_desc|Affiche des sous-titres doubles sur YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili. Lit le sous-titre à l'écran uniquement dans ces applis. Ce que vous tapez n'est jamais lu, et les captures pour la reconnaissance du texte ne quittent jamais votre téléphone.
 tab_start|Accueil
 tab_langs|Langues
 tab_translate|Traduction
@@ -9,7 +9,7 @@ status_off|Subtwin est désactivé. Activez-le dans les paramètres d'accessibil
 open_accessibility|Paramètres d'accessibilité
 open_app_info|Infos sur l'appli
 restricted_hint|Interrupteur grisé ? Ouvrez Infos sur l'appli, touchez le menu à trois points, puis "Autoriser les paramètres restreints", et réessayez.
-how_to|Ouvrez Netflix, Crunchyroll ou YouTube et lancez une vidéo avec sous-titres. Subtwin affiche la langue que vous apprenez avec le pinyin et votre propre langue sur la vidéo. Touchez un mot pour sa fiche, faites glisser le panneau pour le déplacer, touchez l'étiquette de langue pour changer de paire.
+how_to|Ouvrez YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili et lancez une vidéo avec sous-titres. Subtwin affiche la langue que vous apprenez avec le pinyin et votre propre langue sur la vidéo. Touchez un mot pour sa fiche, faites glisser le panneau pour le déplacer, pincez-le pour l'agrandir ou le réduire, touchez le bouton de langue pour changer de paire.
 sw_enabled|Subtwin activé
 sw_learn|Afficher la ligne de la langue apprise
 sw_mine|Afficher ma langue
@@ -113,3 +113,5 @@ tone_off|Non
 tone_pinyin|Pinyin
 tone_both|Pinyin et caractères
 sw_pair_auto|Choisir la paire selon la langue de la vidéo
+panel_width|Largeur du panneau
+note_kept_off|Déplacé au-dessus des sous-titres pour que Subtwin puisse encore les lire.
