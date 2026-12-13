@@ -155,7 +155,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         worker.execute {
             try {
                 val key = "${p.id}|${prefs.model(p.id)}|${prefs.voice(p.id)}|${prefs.baseUrl(p.id)}|$lang|$text"
-                val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text).also {
+                val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text, lang).also {
                     synchronized(audioCache) { audioCache[key] = it }
                 }
                 if (gen != generation) return@execute
@@ -167,7 +167,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         }
     }
 
-    private fun synth(p: Providers.Tts, text: String): ByteArray {
+    private fun synth(p: Providers.Tts, text: String, lang: String): ByteArray {
         val key = prefs.key(p.id)
         if (p.needsKey && key.isBlank()) throw IllegalStateException("add your key in Settings")
         val model = prefs.model(p.id).ifBlank { p.defaultModel }
@@ -192,6 +192,9 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 )
             }
             "gemini-tts" -> geminiTts(base, key, model, voice, text)
+            "google-tts" -> googleTts(base, key, voice, text, lang)
+            "azure-speech" -> azureTts(prefs.baseUrl(p.id), key, voice, text)
+            "qwen-tts" -> qwenTts(base, key, model, voice, text, lang)
             else -> throw IllegalStateException("unsupported voice provider")
         }
     }
@@ -255,6 +258,101 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         out.write(h.array())
         out.write(pcm, 0, n)
         return out.toByteArray()
+    }
+
+    // ---- Google Cloud TTS (Chirp 3 HD) ----
+    /** Our language codes onto the Chirp 3 HD locales (the extension's GOOGLE_TTS_LANG). */
+    private val GOOGLE_TTS_LANG = mapOf(
+        "en" to "en-US", "de" to "de-DE", "es" to "es-ES", "fr" to "fr-FR", "it" to "it-IT", "ja" to "ja-JP", "ko" to "ko-KR",
+        "nl" to "nl-NL", "pl" to "pl-PL", "pt" to "pt-BR", "ru" to "ru-RU", "th" to "th-TH", "tr" to "tr-TR", "vi" to "vi-VN",
+        "id" to "id-ID", "hi" to "hi-IN", "ar" to "ar-XA", "uk" to "uk-UA", "sw" to "sw-KE", "bn" to "bn-IN", "mr" to "mr-IN",
+        "ta" to "ta-IN", "te" to "te-IN", "ur" to "ur-IN", "sv" to "sv-SE", "da" to "da-DK", "no" to "nb-NO", "fi" to "fi-FI",
+        "cs" to "cs-CZ", "el" to "el-GR", "hu" to "hu-HU", "ro" to "ro-RO", "bg" to "bg-BG", "sk" to "sk-SK", "sl" to "sl-SI",
+        "hr" to "hr-HR", "sr" to "sr-RS", "lt" to "lt-LT", "lv" to "lv-LV", "et" to "et-EE", "iw" to "he-IL",
+        "zh-CN" to "cmn-CN", "zh-TW" to "cmn-CN", "gu" to "gu-IN", "kn" to "kn-IN", "ml" to "ml-IN", "pa" to "pa-IN", "yue" to "yue-HK",
+    )
+
+    /** Any language tag onto the tables' keys: zh-Hant > zh-TW, he > iw, nb > no. */
+    private fun langKey(code: String): String {
+        val l = code.trim().replace('_', '-').lowercase(Locale.ROOT)
+        if (l.isEmpty()) return ""
+        if (Regex("^(zh|cmn)(-|$)").containsMatchIn(l)) return if (Regex("hant|-tw|-hk|-mo").containsMatchIn(l)) "zh-TW" else "zh-CN"
+        val b = l.substringBefore('-')
+        return mapOf("he" to "iw", "nb" to "no", "nn" to "no", "tl" to "fil", "in" to "id", "ji" to "yi")[b] ?: b
+    }
+
+    private fun googleTts(base: String, key: String, voice: String, text: String, lang: String): ByteArray {
+        val locale = GOOGLE_TTS_LANG[langKey(lang)] ?: throw IllegalStateException("no Chirp 3 voice for ${Langs.en(lang)}")
+        // A full name made for this language is used as it is; a family name ("Kore")
+        // gets the language in front, so one pick follows every language.
+        val carried = Regex("^([a-z]{2,3}-[A-Z]{2})-").find(voice)?.groupValues?.get(1)
+        val name = when {
+            carried == locale -> voice
+            carried != null -> "$locale-Chirp3-HD-Kore"
+            else -> "$locale-Chirp3-HD-${voice.ifBlank { "Kore" }}"
+        }
+        val body = JSONObject()
+            .put("input", JSONObject().put("text", text))
+            .put("voice", JSONObject().put("languageCode", locale).put("name", name))
+            .put("audioConfig", JSONObject().put("audioEncoding", "MP3"))
+        val res = JSONObject(
+            String(
+                Net.request(
+                    "$base/v1/text:synthesize", "POST",
+                    mapOf("X-Goog-Api-Key" to key, "Content-Type" to "application/json"), body.toString().toByteArray(), 20000
+                ), Charsets.UTF_8
+            )
+        )
+        return Base64.decode(res.getString("audioContent"), Base64.DEFAULT)
+    }
+
+    // ---- Azure Speech ----
+    private fun azureTts(regionOrHost: String, key: String, voice: String, text: String): ByteArray {
+        val r = regionOrHost.trim().removePrefix("https://").removePrefix("http://").substringBefore('/')
+        require(r.isNotBlank()) { "type your Azure region (for example westeurope) in Settings" }
+        val host = if (r.contains('.')) r else "$r.tts.speech.microsoft.com"
+        fun esc(x: String) = x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&apos;").replace("\"", "&quot;")
+        // xml:lang names the document; Multilingual voices follow the language of the text.
+        val ssml = "<speak version='1.0' xml:lang='en-US'><voice name='${esc(voice.ifBlank { "en-US-AvaMultilingualNeural" })}'>${esc(text)}</voice></speak>"
+        return Net.request(
+            "https://$host/cognitiveservices/v1", "POST",
+            mapOf(
+                "Ocp-Apim-Subscription-Key" to key,
+                "Content-Type" to "application/ssml+xml",
+                "X-Microsoft-OutputFormat" to "audio-24khz-48kbitrate-mono-mp3",
+                "User-Agent" to "Subtwin",
+            ),
+            ssml.toByteArray(), 20000
+        )
+    }
+
+    // ---- Alibaba Qwen-TTS ----
+    private val QWEN_TTS_LANGS = setOf("zh-CN", "zh-TW", "en", "fr", "de", "ru", "it", "es", "pt", "ja", "ko")
+
+    private fun qwenTts(base: String, key: String, model: String, voice: String, text: String, lang: String): ByteArray {
+        if (langKey(lang) !in QWEN_TTS_LANGS) throw IllegalStateException("Qwen-TTS has no voice for ${Langs.en(lang)}")
+        // qwen3-tts-flash refuses more than 600 characters: cut at a sentence end.
+        var t = text
+        if (t.length > 600) {
+            val cut = t.substring(0, 600)
+            val end = cut.indexOfLast { it in "。！？.!?；;，," }
+            t = if (end > 200) cut.substring(0, end + 1) else cut
+        }
+        val body = JSONObject().put("model", model.ifBlank { "qwen3-tts-flash" })
+            .put("input", JSONObject().put("text", t).put("voice", voice.ifBlank { "Cherry" }))
+        val res = JSONObject(
+            String(
+                Net.request(
+                    "$base/api/v1/services/aigc/multimodal-generation/generation", "POST",
+                    mapOf("Authorization" to "Bearer $key", "Content-Type" to "application/json"), body.toString().toByteArray(), 30000
+                ), Charsets.UTF_8
+            )
+        )
+        val audio = res.optJSONObject("output")?.optJSONObject("audio")
+        audio?.optString("data")?.takeIf { it.isNotBlank() }?.let { return wavFromPcm(Base64.decode(it, Base64.DEFAULT), 24000) }
+        val url = audio?.optString("url").orEmpty()
+        if (url.isBlank()) throw IllegalStateException(res.optString("message").ifBlank { "Qwen-TTS returned no audio" })
+        return Net.request(url, timeoutMs = 20000)
     }
 
     /** No voice picked: the account's first voice, looked up once per key, not before every line. */

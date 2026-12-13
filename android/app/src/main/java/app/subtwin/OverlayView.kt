@@ -32,12 +32,20 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     var voiceOnLabel: String = "Voice on"
     var voiceOffLabel: String = "Voice off"
     var note: String = ""
+    /** Saved words still to study get a dotted gold underline, as in the extension. */
+    var isStudy: (Token) -> Boolean = { false }
+    /** Active recall: the your-language line shows as a "tap to show" pill until tapped. */
+    var mineHidden: Boolean = false
+    var tapToShowLabel: String = "Tap to show"
+    var linesLabel: String = "Lines"
     /** One grey status line when diagnostics are on in Settings. */
     var diag: String = ""
 
     var onWordTap: ((Token, String) -> Unit)? = null
     var onPairTap: (() -> Unit)? = null
     var onVoiceTap: (() -> Unit)? = null
+    var onLinesTap: (() -> Unit)? = null
+    var onReveal: (() -> Unit)? = null
     var windowY: () -> Int = { 0 }
     var onDragTo: ((Int) -> Unit)? = null
     var onDragEnd: (() -> Unit)? = null
@@ -56,6 +64,34 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private val noteP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(242, 118, 107) }
     private val diagP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(170, 164, 200) }
     private val panel = RectF()
+    private val studyP = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.argb(230, 255, 209, 102)
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+    }
+    private val pillP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 44, 36, 84) }
+    private val pillTextP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(255, 209, 102) }
+    private val mineRect = RectF()
+
+    // Tone colours, as the extension's .ytds-t1 to .ytds-t5.
+    private val toneColor = intArrayOf(
+        Color.rgb(255, 123, 114), Color.rgb(255, 200, 87), Color.rgb(79, 209, 197), Color.rgb(122, 167, 255), Color.rgb(185, 179, 214),
+    )
+    private val toneMarks = arrayOf("āēīōūǖĀĒĪŌŪǕ", "áéíóúǘÁÉÍÓÚǗ", "ǎěǐǒǔǚǍĚǏǑǓǙ", "àèìòùǜÀÈÌÒÙǛ")
+
+    private fun toneOf(syl: String): Int {
+        for (t in 0 until 4) if (syl.any { toneMarks[t].indexOf(it) >= 0 }) return t + 1
+        return syl.lastOrNull()?.takeIf { it in '1'..'5' }?.let { it - '0' } ?: 5
+    }
+
+    /** Pinyin syllables of a Chinese word when there is one per character, else null. */
+    private fun syllables(t: Token): List<String>? {
+        if (prefs.toneColors == "off") return null
+        val r = t.reading ?: return null
+        if (t.text.none { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }) return null
+        val syl = r.trim().split(' ').filter { it.isNotEmpty() }
+        return if (syl.size == t.text.codePointCount(0, t.text.length)) syl else null
+    }
 
     private data class Box(val token: Token, val rect: RectF, val showReading: Boolean)
 
@@ -66,6 +102,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private var diagLines = listOf<String>()
     private val pairChip = RectF()
     private val voiceChip = RectF()
+    private val linesChip = RectF()
     private val pad get() = 10 * d
     private val chipH get() = 30 * d
     private var usedW = 0f
@@ -81,11 +118,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         mineP.textSize = s * 0.9f
         chipP.textSize = sp(12f)
         noteP.textSize = sp(12f)
+        pillTextP.textSize = sp(13f)
+        studyP.strokeWidth = 2 * d
+        studyP.pathEffect = android.graphics.DashPathEffect(floatArrayOf(1f, 4 * d), 0f)
         diagP.textSize = sp(11f)
     }
 
     private val voiceLabel get() = if (voiceOn) voiceOnLabel else voiceOffLabel
-    private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + 2 * 24 * d + 8 * d
+    private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + chipP.measureText(linesLabel) + 3 * 24 * d + 16 * d
 
     /** Arabic, Hebrew, Persian, Urdu...: words run right to left. */
     private fun rtl(): Boolean {
@@ -134,7 +174,9 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         y += readingLines.size * h(readP)
         mineLines = if (mineText.isNotBlank()) wrap(mineText, mineP, inner) else emptyList()
         if (mineLines.isNotEmpty()) y += 4 * d
-        y += mineLines.size * h(mineP)
+        val mineTop = y
+        y += if (mineHidden && mineLines.isNotEmpty()) h(pillTextP) + 12 * d else mineLines.size * h(mineP)
+        mineRect.set(pad, mineTop, pad + inner, y)
         noteLines = if (note.isNotBlank()) wrap(note, noteP, inner) else emptyList()
         y += noteLines.size * h(noteP)
         diagLines = if (diag.isNotBlank()) wrap(diag, diagP, inner) else emptyList()
@@ -163,7 +205,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         // Shrink to the content when the line is short, but never narrower than the chips.
         layout(maxW)
         val wantW = maxOf(
-            maxOf(usedW, mineP.measureText(mineText), readP.measureText(lineReading)),
+            maxOf(usedW, if (mineHidden) pillTextP.measureText(tapToShowLabel) + 28 * d else mineP.measureText(mineText), readP.measureText(lineReading)),
             maxOf(noteP.measureText(note), diagP.measureText(diag), chipsW()),
             140 * d,
         ) + 2 * pad + 2 * d
@@ -189,20 +231,65 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         voiceChip.set(w - pad - vw, top, w - pad, top + chipH)
         val pw = chipP.measureText(pairLabel) + 24 * d
         pairChip.set(voiceChip.left - 8 * d - pw, top, voiceChip.left - 8 * d, top + chipH)
+        val lw = chipP.measureText(linesLabel) + 24 * d
+        linesChip.set(pairChip.left - 8 * d - lw, top, pairChip.left - 8 * d, top + chipH)
         val textOff = base(chipP) - h(chipP) / 2
         c.drawRoundRect(pairChip, chipH / 2, chipH / 2, chipOff)
         chipP.color = Color.rgb(242, 118, 107)
         c.drawText(pairLabel, pairChip.left + 12 * d, pairChip.centerY() + textOff, chipP)
+        c.drawRoundRect(linesChip, chipH / 2, chipH / 2, chipOff)
+        chipP.color = Color.rgb(170, 164, 200)
+        c.drawText(linesLabel, linesChip.left + 12 * d, linesChip.centerY() + textOff, chipP)
         c.drawRoundRect(voiceChip, chipH / 2, chipH / 2, if (voiceOn) chipOn else chipOff)
         chipP.color = if (voiceOn) Color.rgb(18, 14, 38) else Color.rgb(170, 164, 200)
         c.drawText(voiceLabel, voiceChip.left + 12 * d, voiceChip.centerY() + textOff, chipP)
 
         for (b in boxes) {
             val tw = learnP.measureText(b.token.text)
-            c.drawText(b.token.text, b.rect.centerX() - tw / 2, b.rect.top + readH + base(learnP), learnP)
+            val tx = b.rect.centerX() - tw / 2
+            val ty = b.rect.top + readH + base(learnP)
+            val syl = syllables(b.token)
+            if (syl != null && prefs.toneColors == "both") {
+                // Each character in its tone's colour.
+                var x = tx
+                var k = 0
+                for ((i, sy) in syl.withIndex()) {
+                    val n = Character.charCount(b.token.text.codePointAt(k))
+                    val ch = b.token.text.substring(k, k + n)
+                    learnP.color = toneColor[toneOf(sy) - 1]
+                    c.drawText(ch, x, ty, learnP)
+                    x += learnP.measureText(ch)
+                    k += n
+                    if (i == syl.size - 1) break
+                }
+                learnP.color = Color.WHITE
+            } else {
+                c.drawText(b.token.text, tx, ty, learnP)
+            }
+            if (isStudy(b.token)) {
+                val uy = ty + learnP.fontMetrics.descent * 0.6f
+                c.drawLine(tx, uy, tx + tw, uy, studyP)
+            }
             if (b.showReading) {
                 val rw = readP.measureText(b.token.reading)
-                c.drawText(b.token.reading!!, b.rect.centerX() - rw / 2, b.rect.top + base(readP), readP)
+                val rx = b.rect.centerX() - rw / 2
+                val ry = b.rect.top + base(readP)
+                if (syl != null) {
+                    // Each pinyin syllable in its tone's colour, spaces kept.
+                    var x = rx
+                    val parts = b.token.reading!!.split(' ')
+                    for ((i, part) in parts.withIndex()) {
+                        if (part.isNotEmpty()) {
+                            readP.color = toneColor[toneOf(part) - 1]
+                            c.drawText(part, x, ry, readP)
+                            x += readP.measureText(part)
+                        }
+                        if (i < parts.size - 1) x += readP.measureText(" ")
+                    }
+                    readP.color = teal
+                } else {
+                    c.drawText(b.token.reading!!, rx, ry, readP)
+                }
             }
         }
         var y = boxes.maxOfOrNull { it.rect.bottom } ?: (pad + chipH + 6 * d)
@@ -211,9 +298,18 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             y += h(readP)
         }
         if (mineLines.isNotEmpty()) y += 4 * d
-        for (l in mineLines) {
-            c.drawText(l, pad, y + base(mineP), mineP)
-            y += h(mineP)
+        if (mineHidden && mineLines.isNotEmpty()) {
+            // Active recall: a pill instead of the translation, until tapped.
+            val pw = pillTextP.measureText(tapToShowLabel) + 28 * d
+            val ph = h(pillTextP) + 10 * d
+            c.drawRoundRect(pad, y + d, pad + pw, y + d + ph, ph / 2, ph / 2, pillP)
+            c.drawText(tapToShowLabel, pad + 14 * d, y + d + 5 * d + base(pillTextP), pillTextP)
+            y += h(pillTextP) + 12 * d
+        } else {
+            for (l in mineLines) {
+                c.drawText(l, pad, y + base(mineP), mineP)
+                y += h(mineP)
+            }
         }
         for (l in noteLines) {
             c.drawText(l, pad, y + base(noteP), noteP)
@@ -260,6 +356,13 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                     when {
                         hit(pairChip, downX, downY) -> onPairTap?.invoke()
                         hit(voiceChip, downX, downY) -> onVoiceTap?.invoke()
+                        hit(linesChip, downX, downY) -> onLinesTap?.invoke()
+                        mineHidden && mineLines.isNotEmpty() && mineRect.contains(downX, downY) -> {
+                            mineHidden = false
+                            onReveal?.invoke()
+                            requestLayout()
+                            invalidate()
+                        }
                         else -> boxes.firstOrNull { it.rect.contains(downX, downY) && it.token.isWord }?.let { b ->
                             onWordTap?.invoke(b.token, learnTokens.joinToString("") { it.text })
                         }
