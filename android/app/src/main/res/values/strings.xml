@@ -106,4 +106,10 @@
     <string name="chip_voice_off">Voice off</string>
     <string name="card_close">Close</string>
     <string name="note_phone_fallback">Google is busy, the phone translator is standing in.</string>
+    <string name="bg_opacity">Panel background</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="reset_position">Reset panel position</string>
+    <string name="reset_position_done">The panel goes back to its default place.</string>
+    <string name="sw_duck">Lower the video while the voice speaks</string>
+    <string name="duck_hint">Android turns the video down during each spoken line and back up after it. If an app pauses instead, turn this off.</string>
 </resources>
