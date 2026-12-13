@@ -9,7 +9,7 @@
     "message": "Manukuu mawili ya kujifunza lugha"
   },
   "disclaimer": {
-    "message": "Haihusiani na YouTube, Netflix, Crunchyroll wala Google."
+    "message": "Haihusiani na YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili wala Google."
   },
   "enableTitle": {
     "message": "Washa / zima"
@@ -630,7 +630,7 @@
     "message": "Ilikisiwa kutoka mapendeleo ya lugha ya kivinjari chako kiendelezi kilipowekwa. Ibadilishe hapa kama kisia si sahihi: ibukizi inaweza kuibadilisha wakati wowote."
   },
   "aboutBlurb": {
-    "message": "Subtwin huonyesha mstari asilia na tafsiri yako pamoja kwenye YouTube, Netflix na Crunchyroll, pamoja na pinyin, orodha ya maneno unayoyajua na kumanukuu ya kusemwa, ili ujifunze unapotazama. Chanzo huria, bure, bila matangazo."
+    "message": "Subtwin huonyesha mstari asilia na tafsiri yako pamoja kwenye YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili, pamoja na pinyin, orodha ya maneno unayoyajua na kumanukuu ya kusemwa, ili ujifunze unapotazama. Chanzo huria, bure, bila matangazo."
   },
   "aboutPrivacy": {
     "message": "Kiendelezi hakina seva yetu wala hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma ulizochagua: huduma ya tafsiri unayochagua na, ukiziwasha, mtoa huduma wa sauti kwa kumanukuu ya kusemwa na mtoa huduma uliyemweka kwa muhtasari. Ukiwa na ufunguo wako, ufunguo huhifadhiwa kwenye kompyuta hii tu."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Soma manukuu yaliyo kwenye picha"
+  },
+  "menuOcrArea": {
+    "message": "Manukuu yako wapi kwenye picha"
+  },
+  "menuSrcOcr": {
+    "message": "Chanzo: manukuu yaliyosomwa kutoka kwenye picha"
+  },
+  "ocrLoading": {
+    "message": "Kisomaji cha picha kinaandaliwa (upakuaji wa mara moja, takriban MB 2 kwa kila lugha)."
+  },
+  "ocrBlocked": {
+    "message": "Tovuti hii hairuhusu picha yake kusomwa."
+  },
+  "ocrBlack": {
+    "message": "Picha ya video hii inalindwa na haiwezi kusomwa."
+  },
+  "ocrNoLang": {
+    "message": "Kisomaji kilichojengewa ndani hakisomi lugha hii. Chagua lugha ya manukuu kwenye Chaguo."
+  },
+  "ocrAiNoVision": {
+    "message": "Modeli yako ya AI haisomi picha. Chagua inayosoma, au kisomaji kilichojengewa ndani."
+  },
+  "ocrAiSetup": {
+    "message": "Kisomaji cha AI kinahitaji mtoa huduma, ufunguo na modeli kwenye Chaguo."
+  },
+  "ocrFailed": {
+    "message": "Manukuu yaliyo kwenye picha hayakuweza kusomwa. Angalia muunganisho wako."
+  },
+  "ocrOffer": {
+    "message": "Hakuna wimbo wa manukuu. Kama manukuu yako ndani ya picha, Subtwin inaweza kuyasoma."
+  },
+  "ocrOfferBtn": {
+    "message": "Soma kutoka kwenye picha"
+  },
+  "ocrAreaTip": {
+    "message": "Buruta kingo kuzunguka manukuu. Sehemu hii tu ya picha ndiyo inasomwa."
+  },
+  "ocrAreaReset": {
+    "message": "Weka upya"
+  },
+  "ocrAreaDone": {
+    "message": "Imekamilika"
+  },
+  "optNavPicture": {
+    "message": "Manukuu kwenye picha"
+  },
+  "pictureIntro": {
+    "message": "Manukuu yaliyo sehemu ya picha (yaliyochomwa ndani, kama video nyingi za bilibili) husomwa kutoka kwenye fremu ya video na kutafsiriwa."
+  },
+  "ocrSitesLabel": {
+    "message": "Soma picha kwenye"
+  },
+  "ocrSitesHint": {
+    "message": "Kwa video zisizo na wimbo wa manukuu tu. Kamwe kwenye Netflix, Prime Video au Disney+: huko manukuu ni maandishi na picha inalindwa."
+  },
+  "ocrPreferLabel": {
+    "message": "Soma picha hata kukiwa na wimbo wa manukuu"
+  },
+  "ocrLangLabel": {
+    "message": "Lugha ya manukuu kwenye picha"
+  },
+  "ocrLangAuto": {
+    "message": "Lugha ninayojifunza"
+  },
+  "ocrEngineLabel": {
+    "message": "Kisomaji"
+  },
+  "ocrEngineLocal": {
+    "message": "Kilichojengewa ndani (kwenye kompyuta hii, bure)"
+  },
+  "ocrEngineAi": {
+    "message": "Modeli yangu ya AI (lazima isome picha)"
+  },
+  "ocrEngineHint": {
+    "message": "Kilichojengewa ndani: hufanya kazi kwenye kompyuta hii na hupakua modeli ya kila lugha mara moja (takriban MB 2). Modeli yangu ya AI: ukanda wa manukuu hutumwa kama picha kwa modeli yako ya tafsiri, ombi moja kwa kila mstari mpya; bora kwenye mandharinyuma magumu."
+  },
+  "ocrAreaHint": {
+    "message": "Ukanda wenye manukuu tu ndio unasomwa. Ili kuusogeza, fungua menyu ya Subtwin kwenye kicheza video na uchague \"Manukuu yako wapi kwenye picha\"."
   }
 }

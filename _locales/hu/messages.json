@@ -9,7 +9,7 @@
     "message": "Kettős feliratok nyelvtanuláshoz"
   },
   "disclaimer": {
-    "message": "Nem áll kapcsolatban a YouTube-bal, a Netflixszel, a Crunchyrollal vagy a Google-lel."
+    "message": "Nem áll kapcsolatban a YouTube-bal, a Netflixszel, a Crunchyrollal, a Prime Videóval, a Disney+-szal, a Vimeóval, a bilibilivel vagy a Google-lel."
   },
   "enableTitle": {
     "message": "Be / ki"
@@ -630,7 +630,7 @@
     "message": "A bővítmény telepítésekor a böngésződ nyelvi beállításaiból tippelte. Itt módosítsd, ha a tipp hibás: a popup bármikor átállíthatja."
   },
   "aboutBlurb": {
-    "message": "A Subtwin együtt mutatja az eredeti sort és a fordításodat a YouTube-on, a Netflixen és a Crunchyrollon, pinjinnel, az ismert szavaid listájával és felolvasott feliratoksal, így nézés közben tanulsz. Nyílt forráskódú, ingyenes, reklámmentes."
+    "message": "A Subtwin együtt mutatja az eredeti sort és a fordításodat a YouTube-on, a Netflixen, a Crunchyrollon, a Prime Videón, a Disney+-on, a Vimeón és a bilibilin, pinjinnel, az ismert szavaid listájával és felolvasott feliratoksal, így nézés közben tanulsz. Nyílt forráskódú, ingyenes, reklámmentes."
   },
   "aboutPrivacy": {
     "message": "A bővítménynek nincs saját szerverünk, és nem gyűjt statisztikát. A felirat szövege csak a választott szolgáltatásokhoz megy: a fordítószolgáltatáshoz, amit kiválasztasz, és ha bekapcsolod őket, a felolvasott feliratok hangszolgáltatójához és az összefoglalóhoz beállított szolgáltatóhoz. Saját kulccsal a kulcs csak ezen a számítógépen tárolódik."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Feliratok olvasása a képről"
+  },
+  "menuOcrArea": {
+    "message": "Hol vannak a feliratok a képen"
+  },
+  "menuSrcOcr": {
+    "message": "Forrás: a képről olvasott feliratok"
+  },
+  "ocrLoading": {
+    "message": "A képolvasó előkészítése (nyelvenként egyszeri, kb. 2 MB-os letöltés)."
+  },
+  "ocrBlocked": {
+    "message": "Ez az oldal nem engedi a képe olvasását."
+  },
+  "ocrBlack": {
+    "message": "A videó képe védett, ezért nem olvasható."
+  },
+  "ocrNoLang": {
+    "message": "A beépített olvasó nem ismeri ezt a nyelvet. Válaszd ki a feliratok nyelvét a Beállításokban."
+  },
+  "ocrAiNoVision": {
+    "message": "Az MI-modelled nem olvas képeket. Válassz olyat, amelyik igen, vagy a beépített olvasót."
+  },
+  "ocrAiSetup": {
+    "message": "Az MI-olvasónak szolgáltató, kulcs és modell kell a Beállításokban."
+  },
+  "ocrFailed": {
+    "message": "Nem sikerült elolvasni a kép feliratait. Ellenőrizd a kapcsolatot."
+  },
+  "ocrOffer": {
+    "message": "Nincs feliratsáv. Ha a felirat a képen van, a Subtwin el tudja olvasni."
+  },
+  "ocrOfferBtn": {
+    "message": "Olvasás a képről"
+  },
+  "ocrAreaTip": {
+    "message": "Húzd a széleket a feliratok köré. Csak a kép ezen része lesz olvasva."
+  },
+  "ocrAreaReset": {
+    "message": "Visszaállítás"
+  },
+  "ocrAreaDone": {
+    "message": "Kész"
+  },
+  "optNavPicture": {
+    "message": "Feliratok a képen"
+  },
+  "pictureIntro": {
+    "message": "A kép részét képező feliratokat (beégetett, mint a legtöbb bilibili-videón) a videó képkockájáról olvassa és fordítja."
+  },
+  "ocrSitesLabel": {
+    "message": "Kép olvasása ezeken"
+  },
+  "ocrSitesHint": {
+    "message": "Csak feliratsáv nélküli videókhoz. Soha a Netflixen, a Prime Videón és a Disney+-on: ott a felirat szöveg, a kép pedig védett."
+  },
+  "ocrPreferLabel": {
+    "message": "A kép olvasása akkor is, ha van feliratsáv"
+  },
+  "ocrLangLabel": {
+    "message": "A képen lévő feliratok nyelve"
+  },
+  "ocrLangAuto": {
+    "message": "A nyelv, amit tanulok"
+  },
+  "ocrEngineLabel": {
+    "message": "Olvasó"
+  },
+  "ocrEngineLocal": {
+    "message": "Beépített (ezen a gépen, ingyenes)"
+  },
+  "ocrEngineAi": {
+    "message": "Saját MI-modell (képet kell tudnia olvasni)"
+  },
+  "ocrEngineHint": {
+    "message": "Beépített: ezen a gépen fut, és minden nyelv modelljét egyszer tölti le (kb. 2 MB). Saját MI-modell: a feliratsáv képként megy a fordítómodelledhez, új soronként egy kérés; nehéz háttéren jobb."
+  },
+  "ocrAreaHint": {
+    "message": "Csak a feliratsáv kerül olvasásra. Áthelyezéséhez nyisd meg a lejátszóban a Subtwin menüt, és válaszd ezt: „Hol vannak a feliratok a képen”."
   }
 }

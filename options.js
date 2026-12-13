@@ -1156,6 +1156,7 @@ const SECTIONS = {
   hover: { el: "secHover", title: "optNavHover", intro: "hoverIntro" },
   words: { el: "secWords", title: "optNavWords", intro: "wtIntro" },
   fonts: { el: "secFonts", title: "optNavFonts", intro: "fontsIntro" },
+  picture: { el: "secPicture", title: "optNavPicture", intro: "pictureIntro" },
   readaloud: { el: "secReadaloud", title: "optNavReadaloud", intro: "ttsIntro" },
   about: { el: "secAbout", title: "optNavAbout", intro: "aboutIntro" }
 };
@@ -2611,6 +2612,61 @@ function initReadaloud() {
   if (pm) {
     chrome.storage.sync.get({ pinyinMode: "unknown" }, (got) => { pm.value = (got && got.pinyinMode) || "unknown"; });
     pm.addEventListener("change", () => { chrome.storage.sync.set({ pinyinMode: pm.value }); });
+  }
+  // Subtitles in the picture (OCR). ocrSites is one map for every site; the
+  // language list is Tesseract's models for the languages Subtwin offers.
+  const OCR_LANGS = [["chi_sim", "zh-Hans"], ["chi_tra", "zh-Hant"], ["jpn", "ja"], ["kor", "ko"],
+    ["eng", "en"], ["spa", "es"], ["fra", "fr"], ["deu", "de"], ["ita", "it"], ["por", "pt"],
+    ["rus", "ru"], ["ukr", "uk"], ["ell", "el"], ["tur", "tr"], ["pol", "pl"], ["nld", "nl"],
+    ["swe", "sv"], ["nor", "no"], ["dan", "da"], ["fin", "fi"], ["ces", "cs"], ["slk", "sk"],
+    ["slv", "sl"], ["hrv", "hr"], ["srp", "sr"], ["bul", "bg"], ["ron", "ro"], ["hun", "hu"],
+    ["est", "et"], ["lav", "lv"], ["lit", "lt"], ["cat", "ca"], ["ind", "id"], ["msa", "ms"],
+    ["vie", "vi"], ["tha", "th"], ["ara", "ar"], ["heb", "he"], ["hin", "hi"], ["ben", "bn"],
+    ["mar", "mr"], ["tam", "ta"], ["tel", "te"], ["tgl", "fil"], ["swa", "sw"], ["fas", "fa"]];
+  const ocrSel = $("ocrLang");
+  if (ocrSel) {
+    let dn = null;
+    try { dn = new Intl.DisplayNames([document.documentElement.lang || navigator.language || "en"], { type: "language" }); } catch (_e) { /* codes then */ }
+    const auto = document.createElement("option");
+    auto.value = "auto";
+    auto.textContent = t("ocrLangAuto", "The language I am learning");
+    ocrSel.appendChild(auto);
+    const rows = OCR_LANGS.map(([v, code]) => {
+      let name = code;
+      try { name = (dn && dn.of(code)) || code; } catch (_e) { /* keep */ }
+      return [v, name.charAt(0).toLocaleUpperCase() + name.slice(1)];
+    }).sort((a, b) => a[1].localeCompare(b[1]));
+    for (const [v, name] of rows) {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = name;
+      ocrSel.appendChild(o);
+    }
+    chrome.storage.sync.get({ ocrLang: "auto" }, (got) => { ocrSel.value = (got && got.ocrLang) || "auto"; });
+    ocrSel.addEventListener("change", () => { chrome.storage.sync.set({ ocrLang: ocrSel.value }); });
+  }
+  const ocrEng = $("ocrEngine");
+  if (ocrEng) {
+    chrome.storage.sync.get({ ocrEngine: "local" }, (got) => { ocrEng.value = (got && got.ocrEngine) === "ai" ? "ai" : "local"; });
+    ocrEng.addEventListener("change", () => { chrome.storage.sync.set({ ocrEngine: ocrEng.value }); });
+  }
+  const ocrPref = $("ocrPrefer");
+  if (ocrPref) {
+    chrome.storage.sync.get({ ocrPrefer: false }, (got) => { ocrPref.checked = !!(got && got.ocrPrefer); });
+    ocrPref.addEventListener("change", () => { chrome.storage.sync.set({ ocrPrefer: ocrPref.checked }); });
+  }
+  const ocrBoxes = document.querySelectorAll("#ocrSites input[data-site]");
+  if (ocrBoxes.length) {
+    const paintOcrSites = (map) => ocrBoxes.forEach((b) => { b.checked = !!map[b.dataset.site]; });
+    chrome.storage.sync.get({ ocrSites: { bilibili: true } }, (got) => paintOcrSites((got && got.ocrSites) || {}));
+    ocrBoxes.forEach((b) => b.addEventListener("change", () => {
+      chrome.storage.sync.get({ ocrSites: { bilibili: true } }, (got) => {
+        const map = Object.assign({}, (got && got.ocrSites) || {}, { [b.dataset.site]: b.checked });
+        chrome.storage.sync.set({ ocrSites: map });
+      });
+    }));
+    chrome.storage.onChanged.addListener((ch, area) => {
+      if (area === "sync" && ch.ocrSites) paintOcrSites(ch.ocrSites.newValue || {});
+    });
   }
   const cp = $("cardPause");
   if (cp) {

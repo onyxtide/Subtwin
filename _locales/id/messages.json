@@ -9,7 +9,7 @@
     "message": "Subtitel ganda untuk belajar bahasa"
   },
   "disclaimer": {
-    "message": "Tidak terafiliasi dengan YouTube, Netflix, Crunchyroll atau Google."
+    "message": "Tidak terafiliasi dengan YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili atau Google."
   },
   "enableTitle": {
     "message": "Nyala / mati"
@@ -630,7 +630,7 @@
     "message": "Ditebak dari preferensi bahasa browser kamu saat ekstensi dipasang. Ubah di sini kalau tebakannya salah: popup bisa mengubahnya kapan saja."
   },
   "aboutBlurb": {
-    "message": "Subtwin menampilkan baris asli dan terjemahan Anda bersamaan di YouTube, Netflix, dan Crunchyroll, dengan pinyin, daftar kata yang sudah Anda kenal, dan bacakan, sehingga Anda belajar sambil menonton. Sumber terbuka, gratis, tanpa iklan."
+    "message": "Subtwin menampilkan baris asli dan terjemahan Anda bersamaan di YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili, dengan pinyin, daftar kata yang sudah Anda kenal, dan bacakan, sehingga Anda belajar sambil menonton. Sumber terbuka, gratis, tanpa iklan."
   },
   "aboutPrivacy": {
     "message": "Ekstensi ini tidak punya server kami dan tidak mengumpulkan statistik. Teks subtitle hanya ke layanan yang kamu pilih: layanan terjemahan yang kamu pilih dan, kalau kamu nyalakan, penyedia suara untuk takarir lisan serta penyedia yang kamu setel untuk ringkasan. Dengan kunci kamu, kuncinya hanya disimpan di komputer ini."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Baca subtitle di gambar"
+  },
+  "menuOcrArea": {
+    "message": "Letak subtitle di gambar"
+  },
+  "menuSrcOcr": {
+    "message": "Sumber: subtitle yang dibaca dari gambar"
+  },
+  "ocrLoading": {
+    "message": "Menyiapkan pembaca gambar (unduhan sekali, sekitar 2 MB per bahasa)."
+  },
+  "ocrBlocked": {
+    "message": "Situs ini tidak mengizinkan gambarnya dibaca."
+  },
+  "ocrBlack": {
+    "message": "Gambar video ini dilindungi dan tidak bisa dibaca."
+  },
+  "ocrNoLang": {
+    "message": "Pembaca bawaan tidak mendukung bahasa ini. Pilih bahasa subtitle di Opsi."
+  },
+  "ocrAiNoVision": {
+    "message": "Model AI Anda tidak bisa membaca gambar. Pilih model yang bisa, atau pembaca bawaan."
+  },
+  "ocrAiSetup": {
+    "message": "Pembaca AI memerlukan penyedia, kunci, dan model di Opsi."
+  },
+  "ocrFailed": {
+    "message": "Subtitle di gambar tidak bisa dibaca. Periksa koneksi Anda."
+  },
+  "ocrOffer": {
+    "message": "Tidak ada trek subtitle. Jika subtitle ada di gambar, Subtwin bisa membacanya."
+  },
+  "ocrOfferBtn": {
+    "message": "Baca dari gambar"
+  },
+  "ocrAreaTip": {
+    "message": "Seret tepi di sekitar subtitle. Hanya bagian gambar ini yang dibaca."
+  },
+  "ocrAreaReset": {
+    "message": "Atur ulang"
+  },
+  "ocrAreaDone": {
+    "message": "Selesai"
+  },
+  "optNavPicture": {
+    "message": "Subtitle di gambar"
+  },
+  "pictureIntro": {
+    "message": "Subtitle yang menyatu dengan gambar (hardsub, seperti kebanyakan video bilibili) dibaca dari bingkai video lalu diterjemahkan."
+  },
+  "ocrSitesLabel": {
+    "message": "Baca gambar di"
+  },
+  "ocrSitesHint": {
+    "message": "Hanya untuk video tanpa trek subtitle. Tidak pernah di Netflix, Prime Video, atau Disney+: di sana subtitle berupa teks dan gambarnya dilindungi."
+  },
+  "ocrPreferLabel": {
+    "message": "Baca gambar walaupun ada trek subtitle"
+  },
+  "ocrLangLabel": {
+    "message": "Bahasa subtitle di gambar"
+  },
+  "ocrLangAuto": {
+    "message": "Bahasa yang sedang saya pelajari"
+  },
+  "ocrEngineLabel": {
+    "message": "Pembaca"
+  },
+  "ocrEngineLocal": {
+    "message": "Bawaan (di komputer ini, gratis)"
+  },
+  "ocrEngineAi": {
+    "message": "Model AI saya (harus bisa membaca gambar)"
+  },
+  "ocrEngineHint": {
+    "message": "Bawaan: berjalan di komputer ini dan mengunduh model tiap bahasa sekali (sekitar 2 MB). Model AI saya: strip subtitle dikirim sebagai gambar ke model terjemahan Anda, satu permintaan per baris baru; lebih baik di latar yang sulit."
+  },
+  "ocrAreaHint": {
+    "message": "Hanya strip tempat subtitle berada yang dibaca. Untuk memindahkannya, buka menu Subtwin di pemutar lalu pilih \"Letak subtitle di gambar\"."
   }
 }

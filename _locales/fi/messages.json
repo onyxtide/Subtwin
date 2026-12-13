@@ -9,7 +9,7 @@
     "message": "Kaksoistekstitykset kielten oppimiseen"
   },
   "disclaimer": {
-    "message": "Ei sidoksissa YouTubeen, Netflixiin, Crunchyrolliin tai Googleen."
+    "message": "Ei sidoksissa YouTubeen, Netflixiin, Crunchyrolliin, Prime Videoon, Disney+:aan, Vimeoon, bilibiliin tai Googleen."
   },
   "enableTitle": {
     "message": "Ota käyttöön / poista käytöstä"
@@ -534,7 +534,7 @@
     "message": "Versio"
   },
   "aboutBlurb": {
-    "message": "Subtwin näyttää alkuperäisen rivin ja käännöksesi yhdessä YouTubessa, Netflixissä ja Crunchyrollissa, mukana pinyin, tuntemiesi sanojen luettelo ja ääneenluku, joten opit katsoessasi. Avoin lähdekoodi, ilmainen, ei mainoksia."
+    "message": "Subtwin näyttää alkuperäisen rivin ja käännöksesi yhdessä YouTubessa, Netflixissä, Crunchyrollissa, Prime Videossa, Disney+:ssa, Vimeossa ja bilibilissä, mukana pinyin, tuntemiesi sanojen luettelo ja ääneenluku, joten opit katsoessasi. Avoin lähdekoodi, ilmainen, ei mainoksia."
   },
   "aboutPrivacy": {
     "message": "Laajennuksella ei ole omaa palvelinta, eikä se kerää tilastoja. Tekstitysteksti lähetetään vain valitsemiisi palveluihin: valitsemaasi käännöspalveluun ja, jos otat ne käyttöön, ääneenlukemisen puhepalveluun sekä yhteenvetoja varten asettamaasi palveluun. Omalla avaimella avain tallennetaan vain tälle tietokoneelle."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Lue tekstitykset kuvasta"
+  },
+  "menuOcrArea": {
+    "message": "Missä tekstitykset ovat kuvassa"
+  },
+  "menuSrcOcr": {
+    "message": "Lähde: kuvasta luetut tekstitykset"
+  },
+  "ocrLoading": {
+    "message": "Kuvanlukijaa valmistellaan (kertalataus noin 2 Mt kieltä kohden)."
+  },
+  "ocrBlocked": {
+    "message": "Tämä sivusto ei salli kuvansa lukemista."
+  },
+  "ocrBlack": {
+    "message": "Tämän videon kuva on suojattu, eikä sitä voi lukea."
+  },
+  "ocrNoLang": {
+    "message": "Sisäänrakennettu lukija ei tue tätä kieltä. Valitse tekstityksen kieli asetuksista."
+  },
+  "ocrAiNoVision": {
+    "message": "Tekoälymallisi ei lue kuvia. Valitse malli, joka lukee, tai sisäänrakennettu lukija."
+  },
+  "ocrAiSetup": {
+    "message": "Tekoälylukija tarvitsee palveluntarjoajan, avaimen ja mallin asetuksissa."
+  },
+  "ocrFailed": {
+    "message": "Kuvan tekstityksiä ei voitu lukea. Tarkista yhteys."
+  },
+  "ocrOffer": {
+    "message": "Ei tekstitysraitaa. Jos tekstitykset ovat kuvassa, Subtwin voi lukea ne."
+  },
+  "ocrOfferBtn": {
+    "message": "Lue ne kuvasta"
+  },
+  "ocrAreaTip": {
+    "message": "Vedä reunat tekstitysten ympärille. Vain tämä osa kuvasta luetaan."
+  },
+  "ocrAreaReset": {
+    "message": "Palauta"
+  },
+  "ocrAreaDone": {
+    "message": "Valmis"
+  },
+  "optNavPicture": {
+    "message": "Tekstitykset kuvassa"
+  },
+  "pictureIntro": {
+    "message": "Kuvaan kuuluvat tekstitykset (poltetut, kuten useimmissa bilibilin videoissa) luetaan videon ruudusta ja käännetään."
+  },
+  "ocrSitesLabel": {
+    "message": "Lue kuva sivustoilla"
+  },
+  "ocrSitesHint": {
+    "message": "Vain videoille, joissa ei ole tekstitysraitaa. Ei koskaan Netflixissä, Prime Videossa tai Disney+:ssa: niissä tekstitykset ovat tekstiä ja kuva on suojattu."
+  },
+  "ocrPreferLabel": {
+    "message": "Lue kuva, vaikka tekstitysraita olisi olemassa"
+  },
+  "ocrLangLabel": {
+    "message": "Kuvan tekstitysten kieli"
+  },
+  "ocrLangAuto": {
+    "message": "Kieli, jota opiskelen"
+  },
+  "ocrEngineLabel": {
+    "message": "Lukija"
+  },
+  "ocrEngineLocal": {
+    "message": "Sisäänrakennettu (tällä tietokoneella, ilmainen)"
+  },
+  "ocrEngineAi": {
+    "message": "Oma tekoälymalli (lukee kuvia)"
+  },
+  "ocrEngineHint": {
+    "message": "Sisäänrakennettu: toimii tällä tietokoneella ja lataa kunkin kielen mallin kerran (noin 2 Mt). Oma tekoälymalli: tekstityskaista lähetetään kuvana käännösmallillesi, yksi pyyntö uutta riviä kohden; parempi vaikeilla taustoilla."
+  },
+  "ocrAreaHint": {
+    "message": "Vain tekstityskaista luetaan. Siirrä sitä avaamalla soittimessa Subtwin-valikko ja valitsemalla \"Missä tekstitykset ovat kuvassa\"."
   }
 }

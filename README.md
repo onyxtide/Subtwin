@@ -6,16 +6,27 @@
 
 **Learn languages with dual subtitles: the line you are learning and your own language, together on screen.**
 
-YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering · Spoken Captions · your own AI providers
+YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili · subtitles read from the picture · word cards in any language · Word Hovering · Spoken Captions · your own AI providers
 
 [简体中文](README.zh-CN.md)
 
 </div>
 
 > [!NOTE]
-> Subtwin 1.7.0 is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.0. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
-## 🆕 New in 1.7
+## 🆕 New in 1.8
+
+| | |
+|---|---|
+| 🖼️ **Subtitles in the picture** | Many videos, most of bilibili among them, have their subtitles burned into the picture instead of a track. Subtwin can now read them from the video frame (OCR) and show them as dual subtitles with pinyin and your translation. It reads only a strip of the video where subtitles sit, never the rest of the page, and you can drag that strip into place from the player menu. The built-in reader runs on your computer and downloads each language's model once (about 2 MB); for hard backgrounds you can let your own AI model read the strip instead. |
+| 📺 **Four more sites** | **bilibili** and **Vimeo** (their subtitle tracks, or the picture when there are none), **Prime Video** and **Disney+** (their own subtitles, read as text). Each gets the player button, the quick menu and the word cards. |
+| 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
+
+When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+<details>
+<summary>New in 1.7</summary>
 
 | | |
 |---|---|
@@ -28,6 +39,8 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 | 💾 **Backup and restore** | Settings, word lists and saved word cards in one file (API keys are never in it). Restoring adds the file's words to yours. |
 | 🎨 **Looks** | The theme you pick now paints the player menu and word cards too. Word cards are see-through with a soft entrance and a thin scrollbar, the popup has quick looks (Cinema, High contrast, Warm) and a pronunciation switch, pinyin can show tone colours, and the live card shows the HSK level. |
 | 🔧 **Fixes** | Arabic words ending in -an read right (marḥaban), 你好啊 stays one greeting, Cantonese cards no longer show Mandarin pinyin, and with your AI model on, Japanese, Cantonese, Arabic, Persian, Urdu and Hebrew readings follow the whole sentence. The key *Test* button and the voice lists in Settings work again. |
+
+</details>
 
 <details>
 <summary>New in 1.6</summary>
@@ -106,7 +119,8 @@ YouTube · Netflix · Crunchyroll · word cards in any language · Word Hovering
 - Switch provider any time. Keys stay on your computer (see [Privacy](#-privacy)).
 
 **Everywhere you watch**
-- **YouTube, Netflix and Crunchyroll**, each with an on/off button in the player and a small menu for quick settings.
+- **YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili**, each with an on/off button in the player and a small menu for quick settings.
+- **Subtitles burned into the picture** (bilibili and many uploads) are read from the video frame, only in the strip where subtitles sit, and translated like any other line.
 - **Your own subtitle files** (SRT, WebVTT, ASS/SSA) for episodes or dubs that come without subtitles, with a timing shift of ±0.5 s per click.
 - **Move and resize** the subtitle box by dragging it or its edges; it works in fullscreen too.
 - **Styling per line**: font, size, colours, outline, spacing and order, with a live preview.
@@ -123,7 +137,7 @@ To run the code from this repository instead:
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or `git clone` it.
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 1. Click **Load unpacked** and select the folder that has `manifest.json` directly inside it.
-1. Open a video on YouTube, Netflix or Crunchyroll and turn on subtitles.
+1. Open a video on YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo or bilibili and turn on subtitles.
 
 It works in Chrome, Edge and other Chromium browsers, version 111 or later.
 
@@ -142,12 +156,12 @@ extension, so words move between Chrome and the phone. It is in testing; see
 
 - **Toolbar icon**: the popup with languages, translation engine, layout and per-line styling.
 - **Gear icon** in the popup: the full settings page (languages, translation service, Word Hovering, Word Thesaurus, Spoken Captions, fonts, about).
-- **Player button**: turns Subtwin on or off. The arrow next to it opens the quick menu (Spoken Captions, load a subtitle file, where the subtitles come from).
+- **Player button**: turns Subtwin on or off. The arrow next to it opens the quick menu (Spoken Captions, load a subtitle file, read the subtitles in the picture and where they are, where the subtitles come from).
 - **Drag** the subtitle box to move it, drag its edges to resize it, and double-click the handle to reset it.
 
 ## 🔒 Privacy
 
-No analytics, no tracking, no accounts and no server of ours. Subtitle text leaves your browser only for the services you choose: the translation service, and only if you turn them on, the voice service and the provider you ask for a summary. Settings live in `chrome.storage.sync`. API keys and your known-words list stay in `chrome.storage.local` on your computer and are never synced. Full policy: [PRIVACY.md](PRIVACY.md) (also at [subtwin.stream/privacy](https://subtwin.stream/privacy)). Website: [subtwin.stream](https://subtwin.stream). Bugs and feedback: bugs@subtwin.stream.
+No analytics, no tracking, no accounts and no server of ours. Subtitle text leaves your browser only for the services you choose: the translation service, and only if you turn them on, the voice service and the provider you ask for a summary. Reading subtitles from the picture happens on your computer; only if you pick your own AI model as the reader is the subtitle strip sent to it as an image. Settings live in `chrome.storage.sync`. API keys and your known-words list stay in `chrome.storage.local` on your computer and are never synced. Full policy: [PRIVACY.md](PRIVACY.md) (also at [subtwin.stream/privacy](https://subtwin.stream/privacy)). Website: [subtwin.stream](https://subtwin.stream). Bugs and feedback: bugs@subtwin.stream.
 
 ## 🛠 Development
 
@@ -156,6 +170,8 @@ Plain JavaScript and CSS, with no build step.
 | Path | Role |
 |---|---|
 | `sites/<site>/site.js` | Site adapter for YouTube, Netflix and Crunchyroll: finds the player and the subtitle tracks |
+| `sites/generic/` | One adapter for bilibili, Vimeo, Prime Video and Disney+ |
+| `ocr.js`, `ocr/offscreen.*` | Reads subtitles from the video picture: the strip's text pixels in the page, Tesseract in an offscreen document |
 | `sites/<site>/inject.js` | Page script that reads the site's own subtitle data |
 | `sites/common/duck.js` | Lowers the video volume while a line is read aloud |
 | `sites/common/subtext.js` | Shared subtitle text rules: language codes, WebVTT/SRT and ASS readers, ruby and line joining |
@@ -163,7 +179,7 @@ Plain JavaScript and CSS, with no build step.
 | `background.js` | Service worker: translation, voices, dictionary lookups |
 | `pinyin.js`, `translit.js`, `zhdict.js` | Word readings (pinyin and romanization of other scripts) and the word card |
 | `subparse.js` | Opens your own SRT, WebVTT and ASS/SSA files |
-| `tools/test-*.js` | Checks for pinyin, romanization and the subtitle readers (`node tools/test-parsers.js`), run in CI |
+| `tools/test-*.js` | Checks for pinyin, romanization, the subtitle readers and the picture reader (`node tools/test-parsers.js`, `node tools/test-ocr.js`), run in CI |
 | `popup.*`, `options.*` | Popup and settings page |
 | `providers.js` | Translation and voice providers |
 | `_locales/` | Interface text in 44 languages |
@@ -181,12 +197,13 @@ Bug reports and ideas: [open an issue](https://github.com/onyxtide/Subtwin/issue
 - [Wiktionary](https://en.wiktionary.org/) contributors (CC BY-SA 4.0) for word etymology, fetched when a word card is saved.
 - [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) by the Electronic Dictionary Research and Development Group (CC BY-SA 4.0), through [kanjiapi.dev](https://kanjiapi.dev/), for kanji readings and meanings.
 - [Tatoeba](https://tatoeba.org/) contributors (CC BY 2.0 FR) for example sentences.
+- [Tesseract.js](https://github.com/naptha/tesseract.js) and [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0) for reading subtitles from the picture, bundled in `vendor/tesseract/`; language models from [tessdata](https://github.com/tesseract-ocr/tessdata_best) are downloaded when first used.
 - [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by Yanis Zafirópulos (MIT) for HSK 3.0 word levels, bundled in `vendor/hsk/`.
 
 ## 📜 License
 
-Subtwin's code is under the [MIT License](LICENSE), which keeps the original copyright notice of Gythiro's project next to ours. The dictionary data in `vendor/zhdict/` keeps its own licenses (CC BY-SA 4.0 and LGPL 3.0+); see [vendor/zhdict/README.md](vendor/zhdict/README.md).
+Subtwin's code is under the [MIT License](LICENSE), which keeps the original copyright notice of Gythiro's project next to ours. The dictionary data in `vendor/zhdict/` keeps its own licenses (CC BY-SA 4.0 and LGPL 3.0+); see [vendor/zhdict/README.md](vendor/zhdict/README.md). Tesseract.js in `vendor/tesseract/` is under the Apache License 2.0.
 
 ---
 
-<sub>YouTube is a trademark of Google LLC, Netflix is a trademark of Netflix, Inc., and Crunchyroll is a trademark of Crunchyroll, LLC. The names are used only to say which sites Subtwin works with. Subtwin is not affiliated with, endorsed by or sponsored by any of them.</sub>
+<sub>YouTube is a trademark of Google LLC, Netflix is a trademark of Netflix, Inc., Crunchyroll is a trademark of Crunchyroll, LLC, Prime Video is a trademark of Amazon.com, Inc., Disney+ is a trademark of Disney Enterprises, Inc., Vimeo is a trademark of Vimeo.com, Inc., and bilibili is a trademark of Shanghai Kuanyu Digital Technology Co., Ltd. The names are used only to say which sites Subtwin works with. Subtwin is not affiliated with, endorsed by or sponsored by any of them.</sub>

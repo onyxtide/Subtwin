@@ -9,7 +9,7 @@
     "message": "雙語字幕，學外語"
   },
   "disclaimer": {
-    "message": "非 YouTube / Netflix / Crunchyroll / Google 官方出品，與其無關聯。"
+    "message": "非 YouTube / Netflix / Crunchyroll / Prime Video / Disney+ / Vimeo / bilibili / Google 官方出品，與其無關聯。"
   },
   "enableTitle": {
     "message": "啟用 / 停用"
@@ -630,7 +630,7 @@
     "message": "安裝時按你瀏覽器的語言偏好猜了一個。不對就在這裡換，之後也隨時能在彈窗裡改。"
   },
   "aboutBlurb": {
-    "message": "Subtwin 在 YouTube、Netflix 和 Crunchyroll 上同時顯示原文和譯文，並提供拼音、已掌握詞彙表和語音字幕，邊看邊學。開源、免費、無廣告。"
+    "message": "Subtwin 在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 上同時顯示原文和譯文，並提供拼音、已掌握詞彙表和語音字幕，邊看邊學。開源、免費、無廣告。"
   },
   "aboutPrivacy": {
     "message": "擴充功能沒有我們的伺服器，也不做任何統計。字幕文字只傳給你選的服務：你選的翻譯服務，以及在你開啟時，語音字幕用的語音服務商和你為總結設定的那一家。用自帶 Key 時，Key 只儲存在這台電腦上。"
@@ -1901,5 +1901,86 @@
         "content": "$2"
       }
     }
+  },
+  "menuOcr": {
+    "message": "讀取畫面中的字幕"
+  },
+  "menuOcrArea": {
+    "message": "字幕在畫面中的位置"
+  },
+  "menuSrcOcr": {
+    "message": "來源：從畫面讀取的字幕"
+  },
+  "ocrLoading": {
+    "message": "正在準備畫面辨識（每種語言只需下載一次，約 2 MB）。"
+  },
+  "ocrBlocked": {
+    "message": "這個網站不允許讀取其畫面。"
+  },
+  "ocrBlack": {
+    "message": "這部影片的畫面受保護，無法讀取。"
+  },
+  "ocrNoLang": {
+    "message": "內建辨識不支援這種語言。請在設定中選擇字幕語言。"
+  },
+  "ocrAiNoVision": {
+    "message": "你的 AI 模型無法讀取圖片。請換一個能讀圖的模型，或使用內建辨識。"
+  },
+  "ocrAiSetup": {
+    "message": "AI 辨識需要在設定中設定服務商、金鑰和模型。"
+  },
+  "ocrFailed": {
+    "message": "無法讀取畫面中的字幕。請檢查網路連線。"
+  },
+  "ocrOffer": {
+    "message": "沒有字幕軌。如果字幕在畫面裡，Subtwin 可以讀取。"
+  },
+  "ocrOfferBtn": {
+    "message": "從畫面讀取"
+  },
+  "ocrAreaTip": {
+    "message": "拖曳邊框，框住字幕。只讀取這部分畫面。"
+  },
+  "ocrAreaReset": {
+    "message": "重設"
+  },
+  "ocrAreaDone": {
+    "message": "完成"
+  },
+  "optNavPicture": {
+    "message": "畫面中的字幕"
+  },
+  "pictureIntro": {
+    "message": "畫面裡自帶的字幕（內嵌字幕，例如 bilibili 上的大多數影片）會從影片畫面中辨識出來並翻譯。"
+  },
+  "ocrSitesLabel": {
+    "message": "在這些網站讀取畫面"
+  },
+  "ocrSitesHint": {
+    "message": "只用於沒有字幕軌的影片。Netflix、Prime Video 和 Disney+ 不會讀取：它們的字幕是文字，畫面受保護。"
+  },
+  "ocrPreferLabel": {
+    "message": "即使有字幕軌也讀取畫面"
+  },
+  "ocrLangLabel": {
+    "message": "畫面中字幕的語言"
+  },
+  "ocrLangAuto": {
+    "message": "我正在學的語言"
+  },
+  "ocrEngineLabel": {
+    "message": "辨識方式"
+  },
+  "ocrEngineLocal": {
+    "message": "內建（在本機執行，免費）"
+  },
+  "ocrEngineAi": {
+    "message": "我的 AI 模型（需能讀圖）"
+  },
+  "ocrEngineHint": {
+    "message": "內建：在本機執行，每種語言的模型只下載一次（約 2 MB）。AI 模型：字幕區域以圖片形式傳送給你的翻譯模型，每出現一句新字幕請求一次；複雜背景下更準確。"
+  },
+  "ocrAreaHint": {
+    "message": "只讀取字幕所在的那一條區域。要移動它，請在播放器中開啟 Subtwin 選單，選擇「字幕在畫面中的位置」。"
   }
 }
