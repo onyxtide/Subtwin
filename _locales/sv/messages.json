@@ -9,7 +9,7 @@
     "message": "Dubbla undertexter för språkinlärning"
   },
   "disclaimer": {
-    "message": "Inte kopplat till YouTube, Netflix, Crunchyroll eller Google."
+    "message": "Inte kopplat till YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili eller Google."
   },
   "enableTitle": {
     "message": "Slå på / av"
@@ -630,7 +630,7 @@
     "message": "Gissat från webbläsarens språkinställningar när tillägget installerades. Ändra det här om gissningen är fel: popupen kan ändra det när som helst."
   },
   "aboutBlurb": {
-    "message": "Subtwin visar originalraden och din översättning tillsammans på YouTube, Netflix och Crunchyroll, med pinyin, en lista över ord du kan och uppläsning, så att du lär dig medan du tittar. Öppen källkod, gratis, inga annonser."
+    "message": "Subtwin visar originalraden och din översättning tillsammans på YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo och bilibili, med pinyin, en lista över ord du kan och uppläsning, så att du lär dig medan du tittar. Öppen källkod, gratis, inga annonser."
   },
   "aboutPrivacy": {
     "message": "Tillägget har ingen server hos oss och samlar ingen statistik. Undertexten går bara till tjänster du valt: översättningstjänsten du väljer och, om du slår på dem, röstleverantören för uppläsning och den du ställt in för sammanfattningar. Med en egen nyckel lagras nyckeln bara på den här datorn."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Läs undertexter i bilden"
+  },
+  "menuOcrArea": {
+    "message": "Var undertexterna finns i bilden"
+  },
+  "menuSrcOcr": {
+    "message": "Källa: undertexter lästa från bilden"
+  },
+  "ocrLoading": {
+    "message": "Bildläsaren förbereds (engångsnedladdning på cirka 2 MB per språk)."
+  },
+  "ocrBlocked": {
+    "message": "Den här webbplatsen tillåter inte att bilden läses."
+  },
+  "ocrBlack": {
+    "message": "Bilden i den här videon är skyddad och kan inte läsas."
+  },
+  "ocrNoLang": {
+    "message": "Den inbyggda läsaren kan inte läsa det här språket. Välj undertextspråk i Inställningar."
+  },
+  "ocrAiNoVision": {
+    "message": "Din AI-modell kan inte läsa bilder. Välj en som kan, eller den inbyggda läsaren."
+  },
+  "ocrAiSetup": {
+    "message": "AI-läsaren behöver leverantör, nyckel och modell i Inställningar."
+  },
+  "ocrFailed": {
+    "message": "Undertexterna i bilden kunde inte läsas. Kontrollera anslutningen."
+  },
+  "ocrOffer": {
+    "message": "Inget undertextspår. Om undertexterna finns i bilden kan Subtwin läsa dem."
+  },
+  "ocrOfferBtn": {
+    "message": "Läs dem från bilden"
+  },
+  "ocrAreaTip": {
+    "message": "Dra kanterna runt undertexterna. Bara den här delen av bilden läses."
+  },
+  "ocrAreaReset": {
+    "message": "Återställ"
+  },
+  "ocrAreaDone": {
+    "message": "Klar"
+  },
+  "optNavPicture": {
+    "message": "Undertexter i bilden"
+  },
+  "pictureIntro": {
+    "message": "Undertexter som är en del av bilden (inbrända, som det mesta på bilibili) läses från videobilden och översätts."
+  },
+  "ocrSitesLabel": {
+    "message": "Läs bilden på"
+  },
+  "ocrSitesHint": {
+    "message": "Bara för videor utan undertextspår. Aldrig på Netflix, Prime Video eller Disney+: där är undertexterna text och bilden skyddad."
+  },
+  "ocrPreferLabel": {
+    "message": "Läs bilden även när det finns ett undertextspår"
+  },
+  "ocrLangLabel": {
+    "message": "Språk för undertexterna i bilden"
+  },
+  "ocrLangAuto": {
+    "message": "Språket jag lär mig"
+  },
+  "ocrEngineLabel": {
+    "message": "Läsare"
+  },
+  "ocrEngineLocal": {
+    "message": "Inbyggd (på den här datorn, gratis)"
+  },
+  "ocrEngineAi": {
+    "message": "Min AI-modell (måste kunna läsa bilder)"
+  },
+  "ocrEngineHint": {
+    "message": "Inbyggd: körs på den här datorn och hämtar varje språks modell en gång (cirka 2 MB). Min AI-modell: undertextremsan skickas som bild till din översättningsmodell, en begäran per ny rad; bättre på svåra bakgrunder."
+  },
+  "ocrAreaHint": {
+    "message": "Bara remsan med undertexterna läses. För att flytta den, öppna Subtwin-menyn i spelaren och välj \"Var undertexterna finns i bilden\"."
   }
 }

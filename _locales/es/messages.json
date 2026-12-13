@@ -9,7 +9,7 @@
     "message": "Subtítulos dobles para aprender idiomas"
   },
   "disclaimer": {
-    "message": "No está afiliado a YouTube, Netflix, Crunchyroll ni a Google."
+    "message": "No está afiliado a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ni a Google."
   },
   "enableTitle": {
     "message": "Activar / desactivar"
@@ -534,7 +534,7 @@
     "message": "Versión"
   },
   "aboutBlurb": {
-    "message": "Subtwin muestra juntas la línea original y tu traducción en YouTube, Netflix y Crunchyroll, con pinyin, una lista de palabras que ya conoces y lectura en voz alta, para que aprendas mientras ves. Código abierto, gratis y sin anuncios."
+    "message": "Subtwin muestra juntas la línea original y tu traducción en YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo y bilibili, con pinyin, una lista de palabras que ya conoces y lectura en voz alta, para que aprendas mientras ves. Código abierto, gratis y sin anuncios."
   },
   "aboutPrivacy": {
     "message": "La extensión no tiene ningún servidor propio y no recopila estadísticas. El texto de los subtítulos solo se envía a los servicios que elijas: el de traducción que selecciones y, si los activas, el proveedor de voz para la lectura en voz alta y el que configures para los resúmenes. Si usas tu propia clave, esta se guarda solo en este ordenador."
@@ -1907,5 +1907,86 @@
         "content": "$2"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Leer subtítulos de la imagen"
+  },
+  "menuOcrArea": {
+    "message": "Dónde están los subtítulos en la imagen"
+  },
+  "menuSrcOcr": {
+    "message": "Fuente: subtítulos leídos de la imagen"
+  },
+  "ocrLoading": {
+    "message": "Preparando la lectura de imagen (una descarga única de unos 2 MB por idioma)."
+  },
+  "ocrBlocked": {
+    "message": "Este sitio no permite leer su imagen."
+  },
+  "ocrBlack": {
+    "message": "La imagen de este vídeo está protegida y no se puede leer."
+  },
+  "ocrNoLang": {
+    "message": "El lector integrado no lee este idioma. Elige el idioma de los subtítulos en Opciones."
+  },
+  "ocrAiNoVision": {
+    "message": "Tu modelo de IA no lee imágenes. Elige uno que sí, o el lector integrado."
+  },
+  "ocrAiSetup": {
+    "message": "El lector con IA necesita proveedor, clave y modelo en Opciones."
+  },
+  "ocrFailed": {
+    "message": "No se pudieron leer los subtítulos de la imagen. Revisa tu conexión."
+  },
+  "ocrOffer": {
+    "message": "No hay pista de subtítulos. Si los subtítulos están en la imagen, Subtwin puede leerlos."
+  },
+  "ocrOfferBtn": {
+    "message": "Leerlos de la imagen"
+  },
+  "ocrAreaTip": {
+    "message": "Arrastra los bordes alrededor de los subtítulos. Solo se lee esta parte de la imagen."
+  },
+  "ocrAreaReset": {
+    "message": "Restablecer"
+  },
+  "ocrAreaDone": {
+    "message": "Listo"
+  },
+  "optNavPicture": {
+    "message": "Subtítulos en la imagen"
+  },
+  "pictureIntro": {
+    "message": "Los subtítulos que forman parte de la imagen (incrustados, como en casi todo bilibili) se leen del fotograma y se traducen."
+  },
+  "ocrSitesLabel": {
+    "message": "Leer la imagen en"
+  },
+  "ocrSitesHint": {
+    "message": "Solo para vídeos sin pista de subtítulos. Nunca en Netflix, Prime Video ni Disney+: sus subtítulos son texto y su imagen está protegida."
+  },
+  "ocrPreferLabel": {
+    "message": "Leer la imagen aunque haya pista de subtítulos"
+  },
+  "ocrLangLabel": {
+    "message": "Idioma de los subtítulos en la imagen"
+  },
+  "ocrLangAuto": {
+    "message": "El idioma que estoy aprendiendo"
+  },
+  "ocrEngineLabel": {
+    "message": "Lector"
+  },
+  "ocrEngineLocal": {
+    "message": "Integrado (en este ordenador, gratis)"
+  },
+  "ocrEngineAi": {
+    "message": "Mi modelo de IA (debe leer imágenes)"
+  },
+  "ocrEngineHint": {
+    "message": "Integrado: funciona en este ordenador y descarga una vez el modelo de cada idioma (unos 2 MB). Mi modelo de IA: la franja de subtítulos se envía como imagen a tu modelo de traducción, una petición por línea nueva; mejor con fondos difíciles."
+  },
+  "ocrAreaHint": {
+    "message": "Solo se lee la franja donde están los subtítulos. Para moverla, abre el menú de Subtwin en el reproductor y elige «Dónde están los subtítulos en la imagen»."
   }
 }

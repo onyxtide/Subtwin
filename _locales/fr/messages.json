@@ -9,7 +9,7 @@
     "message": "Sous-titres doubles pour apprendre les langues"
   },
   "disclaimer": {
-    "message": "Non affilié à YouTube, Netflix, Crunchyroll ni à Google."
+    "message": "Non affilié à YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ni à Google."
   },
   "enableTitle": {
     "message": "Activer / désactiver"
@@ -534,7 +534,7 @@
     "message": "Version"
   },
   "aboutBlurb": {
-    "message": "Subtwin affiche ensemble la ligne originale et votre traduction sur YouTube, Netflix et Crunchyroll, avec le pinyin, une liste des mots que vous connaissez et la lecture à voix haute, pour apprendre en regardant. Open source, gratuit, sans publicité."
+    "message": "Subtwin affiche ensemble la ligne originale et votre traduction sur YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili, avec le pinyin, une liste des mots que vous connaissez et la lecture à voix haute, pour apprendre en regardant. Open source, gratuit, sans publicité."
   },
   "aboutPrivacy": {
     "message": "L’extension n’a aucun serveur de notre part et ne collecte aucune statistique. Le texte des sous-titres n’est envoyé qu’aux services que vous avez choisis : le service de traduction que vous sélectionnez et, si vous les activez, le fournisseur de synthèse vocale pour la lecture à voix haute et le fournisseur configuré pour les résumés. Avec votre propre clé, celle-ci n’est stockée que sur cet ordinateur."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Lire les sous-titres de l'image"
+  },
+  "menuOcrArea": {
+    "message": "Où sont les sous-titres dans l'image"
+  },
+  "menuSrcOcr": {
+    "message": "Source : sous-titres lus dans l'image"
+  },
+  "ocrLoading": {
+    "message": "Préparation de la lecture d'image (téléchargement unique d'environ 2 Mo par langue)."
+  },
+  "ocrBlocked": {
+    "message": "Ce site ne permet pas de lire son image."
+  },
+  "ocrBlack": {
+    "message": "L'image de cette vidéo est protégée et ne peut pas être lue."
+  },
+  "ocrNoLang": {
+    "message": "Le lecteur intégré ne lit pas cette langue. Choisissez la langue des sous-titres dans les Options."
+  },
+  "ocrAiNoVision": {
+    "message": "Votre modèle d'IA ne lit pas les images. Choisissez-en un qui le fait, ou le lecteur intégré."
+  },
+  "ocrAiSetup": {
+    "message": "La lecture par IA demande un fournisseur, une clé et un modèle dans les Options."
+  },
+  "ocrFailed": {
+    "message": "Impossible de lire les sous-titres de l'image. Vérifiez votre connexion."
+  },
+  "ocrOffer": {
+    "message": "Pas de piste de sous-titres. Si les sous-titres sont dans l'image, Subtwin peut les lire."
+  },
+  "ocrOfferBtn": {
+    "message": "Les lire dans l'image"
+  },
+  "ocrAreaTip": {
+    "message": "Faites glisser les bords autour des sous-titres. Seule cette partie de l'image est lue."
+  },
+  "ocrAreaReset": {
+    "message": "Réinitialiser"
+  },
+  "ocrAreaDone": {
+    "message": "Terminé"
+  },
+  "optNavPicture": {
+    "message": "Sous-titres dans l'image"
+  },
+  "pictureIntro": {
+    "message": "Les sous-titres incrustés dans l'image (comme sur la plupart des vidéos bilibili) sont lus dans l'image de la vidéo puis traduits."
+  },
+  "ocrSitesLabel": {
+    "message": "Lire l'image sur"
+  },
+  "ocrSitesHint": {
+    "message": "Seulement pour les vidéos sans piste de sous-titres. Jamais sur Netflix, Prime Video ou Disney+ : leurs sous-titres sont du texte et leur image est protégée."
+  },
+  "ocrPreferLabel": {
+    "message": "Lire l'image même s'il y a une piste de sous-titres"
+  },
+  "ocrLangLabel": {
+    "message": "Langue des sous-titres dans l'image"
+  },
+  "ocrLangAuto": {
+    "message": "La langue que j'apprends"
+  },
+  "ocrEngineLabel": {
+    "message": "Lecteur"
+  },
+  "ocrEngineLocal": {
+    "message": "Intégré (sur cet ordinateur, gratuit)"
+  },
+  "ocrEngineAi": {
+    "message": "Mon modèle d'IA (doit lire les images)"
+  },
+  "ocrEngineHint": {
+    "message": "Intégré : fonctionne sur cet ordinateur et télécharge une fois le modèle de chaque langue (environ 2 Mo). Mon modèle d'IA : la bande des sous-titres est envoyée en image à votre modèle de traduction, une requête par nouvelle ligne ; meilleur sur les fonds difficiles."
+  },
+  "ocrAreaHint": {
+    "message": "Seule la bande où se trouvent les sous-titres est lue. Pour la déplacer, ouvrez le menu Subtwin dans le lecteur et choisissez « Où sont les sous-titres dans l'image »."
   }
 }

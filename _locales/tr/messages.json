@@ -9,7 +9,7 @@
     "message": "Dil öğrenmek için çift altyazı"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll veya Google ile bağlantılı değildir."
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili veya Google ile bağlantılı değildir."
   },
   "enableTitle": {
     "message": "Aç / kapat"
@@ -534,7 +534,7 @@
     "message": "Sürüm"
   },
   "aboutBlurb": {
-    "message": "Subtwin, YouTube, Netflix ve Crunchyroll'da orijinal satırı ve çevirini birlikte gösterir; pinyin, bildiğin kelimelerin listesi ve sesli altyazıma ile izlerken öğrenirsin. Açık kaynak, ücretsiz, reklamsız."
+    "message": "Subtwin, YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili'de orijinal satırı ve çevirini birlikte gösterir; pinyin, bildiğin kelimelerin listesi ve sesli altyazıma ile izlerken öğrenirsin. Açık kaynak, ücretsiz, reklamsız."
   },
   "aboutPrivacy": {
     "message": "Uzantının bize ait bir sunucusu yoktur ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmetlere gider: seçtiğiniz çeviri hizmetine ve, bunları açarsanız, sesli altyazıma için konuşma sağlayıcısına ve özetler için ayarladığınız sağlayıcıya. Kendi anahtarınız kullanıldığında anahtar yalnızca bu bilgisayarda saklanır."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Görüntüdeki altyazıları oku"
+  },
+  "menuOcrArea": {
+    "message": "Altyazılar görüntüde nerede"
+  },
+  "menuSrcOcr": {
+    "message": "Kaynak: görüntüden okunan altyazılar"
+  },
+  "ocrLoading": {
+    "message": "Görüntü okuyucu hazırlanıyor (dil başına bir kez, yaklaşık 2 MB indirme)."
+  },
+  "ocrBlocked": {
+    "message": "Bu site görüntüsünün okunmasına izin vermiyor."
+  },
+  "ocrBlack": {
+    "message": "Bu videonun görüntüsü korumalı ve okunamıyor."
+  },
+  "ocrNoLang": {
+    "message": "Yerleşik okuyucu bu dili desteklemiyor. Altyazı dilini Seçenekler'den seçin."
+  },
+  "ocrAiNoVision": {
+    "message": "Yapay zekâ modeliniz görüntü okuyamıyor. Okuyabilen bir model ya da yerleşik okuyucuyu seçin."
+  },
+  "ocrAiSetup": {
+    "message": "Yapay zekâ okuyucu, Seçenekler'de sağlayıcı, anahtar ve model ister."
+  },
+  "ocrFailed": {
+    "message": "Görüntüdeki altyazılar okunamadı. Bağlantınızı kontrol edin."
+  },
+  "ocrOffer": {
+    "message": "Altyazı parçası yok. Altyazılar görüntünün içindeyse Subtwin onları okuyabilir."
+  },
+  "ocrOfferBtn": {
+    "message": "Görüntüden oku"
+  },
+  "ocrAreaTip": {
+    "message": "Kenarları altyazıların çevresine sürükleyin. Görüntünün yalnızca bu kısmı okunur."
+  },
+  "ocrAreaReset": {
+    "message": "Sıfırla"
+  },
+  "ocrAreaDone": {
+    "message": "Bitti"
+  },
+  "optNavPicture": {
+    "message": "Görüntüdeki altyazılar"
+  },
+  "pictureIntro": {
+    "message": "Görüntünün parçası olan altyazılar (bilibili'deki çoğu videoda olduğu gibi gömülü) video karesinden okunur ve çevrilir."
+  },
+  "ocrSitesLabel": {
+    "message": "Görüntüyü şu sitelerde oku"
+  },
+  "ocrSitesHint": {
+    "message": "Yalnızca altyazı parçası olmayan videolar için. Netflix, Prime Video ve Disney+'ta asla: oradaki altyazılar metindir ve görüntü korumalıdır."
+  },
+  "ocrPreferLabel": {
+    "message": "Altyazı parçası olsa bile görüntüyü oku"
+  },
+  "ocrLangLabel": {
+    "message": "Görüntüdeki altyazıların dili"
+  },
+  "ocrLangAuto": {
+    "message": "Öğrendiğim dil"
+  },
+  "ocrEngineLabel": {
+    "message": "Okuyucu"
+  },
+  "ocrEngineLocal": {
+    "message": "Yerleşik (bu bilgisayarda, ücretsiz)"
+  },
+  "ocrEngineAi": {
+    "message": "Yapay zekâ modelim (görüntü okuyabilmeli)"
+  },
+  "ocrEngineHint": {
+    "message": "Yerleşik: bu bilgisayarda çalışır ve her dilin modelini bir kez indirir (yaklaşık 2 MB). Yapay zekâ modelim: altyazı şeridi görüntü olarak çeviri modelinize gönderilir, her yeni satır için bir istek; zor arka planlarda daha iyi."
+  },
+  "ocrAreaHint": {
+    "message": "Yalnızca altyazıların olduğu şerit okunur. Taşımak için oynatıcıda Subtwin menüsünü açıp \"Altyazılar görüntüde nerede\" seçeneğini seçin."
   }
 }

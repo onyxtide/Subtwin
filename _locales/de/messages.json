@@ -9,7 +9,7 @@
     "message": "Doppelte Untertitel zum Sprachenlernen"
   },
   "disclaimer": {
-    "message": "Nicht mit YouTube, Netflix, Crunchyroll oder Google verbunden."
+    "message": "Nicht mit YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili oder Google verbunden."
   },
   "enableTitle": {
     "message": "Ein- / ausschalten"
@@ -534,7 +534,7 @@
     "message": "Version"
   },
   "aboutBlurb": {
-    "message": "Subtwin zeigt die Originalzeile und deine Übersetzung gemeinsam auf YouTube, Netflix und Crunchyroll, mit Pinyin, einer Liste bekannter Wörter und gesprochenen Untertiteln, damit du beim Zuschauen lernst. Open Source, kostenlos, ohne Werbung."
+    "message": "Subtwin zeigt die Originalzeile und deine Übersetzung gemeinsam auf YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo und bilibili, mit Pinyin, einer Liste bekannter Wörter und gesprochenen Untertiteln, damit du beim Zuschauen lernst. Open Source, kostenlos, ohne Werbung."
   },
   "aboutPrivacy": {
     "message": "Die Erweiterung hat keinen eigenen Server und erfasst keine Statistiken. Untertiteltext wird nur an Dienste gesendet, die du gewählt hast: den Übersetzungsdienst deiner Wahl und, falls aktiviert, den Sprachdienst fürs Gesprochene Untertitel sowie den für Zusammenfassungen eingerichteten Dienst. Ein eigener Schlüssel wird nur auf diesem Computer gespeichert."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Untertitel im Bild lesen"
+  },
+  "menuOcrArea": {
+    "message": "Wo die Untertitel im Bild sind"
+  },
+  "menuSrcOcr": {
+    "message": "Quelle: aus dem Bild gelesene Untertitel"
+  },
+  "ocrLoading": {
+    "message": "Die Bilderkennung wird vorbereitet (einmaliger Download von etwa 2 MB pro Sprache)."
+  },
+  "ocrBlocked": {
+    "message": "Diese Website erlaubt nicht, ihr Bild zu lesen."
+  },
+  "ocrBlack": {
+    "message": "Das Bild dieses Videos ist geschützt und kann nicht gelesen werden."
+  },
+  "ocrNoLang": {
+    "message": "Die eingebaute Erkennung kann diese Sprache nicht lesen. Wähle die Untertitelsprache in den Optionen."
+  },
+  "ocrAiNoVision": {
+    "message": "Dein KI-Modell kann keine Bilder lesen. Wähle eines, das es kann, oder die eingebaute Erkennung."
+  },
+  "ocrAiSetup": {
+    "message": "Die KI-Erkennung braucht Anbieter, Schlüssel und Modell in den Optionen."
+  },
+  "ocrFailed": {
+    "message": "Die Untertitel im Bild konnten nicht gelesen werden. Prüfe deine Verbindung."
+  },
+  "ocrOffer": {
+    "message": "Keine Untertitelspur. Wenn die Untertitel im Bild sind, kann Subtwin sie lesen."
+  },
+  "ocrOfferBtn": {
+    "message": "Aus dem Bild lesen"
+  },
+  "ocrAreaTip": {
+    "message": "Ziehe die Ränder um die Untertitel. Nur dieser Teil des Bildes wird gelesen."
+  },
+  "ocrAreaReset": {
+    "message": "Zurücksetzen"
+  },
+  "ocrAreaDone": {
+    "message": "Fertig"
+  },
+  "optNavPicture": {
+    "message": "Untertitel im Bild"
+  },
+  "pictureIntro": {
+    "message": "Untertitel, die Teil des Bildes sind (eingebrannt, wie bei den meisten bilibili-Videos), werden aus dem Videobild gelesen und übersetzt."
+  },
+  "ocrSitesLabel": {
+    "message": "Bild lesen auf"
+  },
+  "ocrSitesHint": {
+    "message": "Nur für Videos ohne Untertitelspur. Nie auf Netflix, Prime Video oder Disney+: Dort sind die Untertitel Text und das Bild ist geschützt."
+  },
+  "ocrPreferLabel": {
+    "message": "Das Bild auch lesen, wenn es eine Untertitelspur gibt"
+  },
+  "ocrLangLabel": {
+    "message": "Sprache der Untertitel im Bild"
+  },
+  "ocrLangAuto": {
+    "message": "Die Sprache, die ich lerne"
+  },
+  "ocrEngineLabel": {
+    "message": "Erkennung"
+  },
+  "ocrEngineLocal": {
+    "message": "Eingebaut (auf diesem Computer, kostenlos)"
+  },
+  "ocrEngineAi": {
+    "message": "Mein KI-Modell (muss Bilder lesen können)"
+  },
+  "ocrEngineHint": {
+    "message": "Eingebaut: läuft auf diesem Computer und lädt das Modell jeder Sprache einmal herunter (etwa 2 MB). Mein KI-Modell: Der Untertitelstreifen geht als Bild an dein Übersetzungsmodell, eine Anfrage pro neuer Zeile; besser bei schwierigem Hintergrund."
+  },
+  "ocrAreaHint": {
+    "message": "Gelesen wird nur der Streifen mit den Untertiteln. Zum Verschieben öffne im Player das Subtwin-Menü und wähle „Wo die Untertitel im Bild sind“."
   }
 }

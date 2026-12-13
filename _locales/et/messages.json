@@ -9,7 +9,7 @@
     "message": "Topeltsubtiitrid keeleõppeks"
   },
   "disclaimer": {
-    "message": "Ei ole seotud YouTube'i, Netflixi, Crunchyrolli ega Google'iga."
+    "message": "Ei ole seotud YouTube'i, Netflixi, Crunchyrolli, Prime Video, Disney+, Vimeo, bilibili ega Google'iga."
   },
   "enableTitle": {
     "message": "Luba / keela"
@@ -534,7 +534,7 @@
     "message": "Versioon"
   },
   "aboutBlurb": {
-    "message": "Subtwin näitab YouTube'is, Netflixis ja Crunchyrollis algset rida ja sinu tõlget koos, koos pinyini, tuntud sõnade loendi ja ettelugemisega, et saaksid vaadates õppida. Avatud lähtekood, tasuta, reklaamideta."
+    "message": "Subtwin näitab YouTube'is, Netflixis, Crunchyrollis, Prime Videos, Disney+-is, Vimeos ja bilibilis algset rida ja sinu tõlget koos, koos pinyini, tuntud sõnade loendi ja ettelugemisega, et saaksid vaadates õppida. Avatud lähtekood, tasuta, reklaamideta."
   },
   "aboutPrivacy": {
     "message": "Laiendil ei ole meie serverit ja see ei kogu statistikat. Subtiitrite tekst saadetakse ainult sinu valitud teenustele: valitud tõlketeenusele ning, kui need sisse lülitad, ettelugemise kõneteenusepakkujale ja kokkuvõtete jaoks seadistatud teenusepakkujale. Oma võtme kasutamisel salvestatakse võti ainult sellele arvutile."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Loe subtiitreid pildilt"
+  },
+  "menuOcrArea": {
+    "message": "Kus subtiitrid pildil on"
+  },
+  "menuSrcOcr": {
+    "message": "Allikas: pildilt loetud subtiitrid"
+  },
+  "ocrLoading": {
+    "message": "Pildilugejat valmistatakse ette (ühekordne allalaadimine umbes 2 MB keele kohta)."
+  },
+  "ocrBlocked": {
+    "message": "See sait ei luba oma pilti lugeda."
+  },
+  "ocrBlack": {
+    "message": "Selle video pilt on kaitstud ja seda ei saa lugeda."
+  },
+  "ocrNoLang": {
+    "message": "Sisseehitatud lugeja ei toeta seda keelt. Vali subtiitrite keel seadetes."
+  },
+  "ocrAiNoVision": {
+    "message": "Sinu tehisintellekti mudel ei loe pilte. Vali selline, mis loeb, või sisseehitatud lugeja."
+  },
+  "ocrAiSetup": {
+    "message": "Tehisintellekti lugeja vajab seadetes teenusepakkujat, võtit ja mudelit."
+  },
+  "ocrFailed": {
+    "message": "Pildil olevaid subtiitreid ei õnnestunud lugeda. Kontrolli ühendust."
+  },
+  "ocrOffer": {
+    "message": "Subtiitrirada pole. Kui subtiitrid on pildil, saab Subtwin neid lugeda."
+  },
+  "ocrOfferBtn": {
+    "message": "Loe neid pildilt"
+  },
+  "ocrAreaTip": {
+    "message": "Lohista servad ümber subtiitrite. Loetakse ainult seda pildi osa."
+  },
+  "ocrAreaReset": {
+    "message": "Lähtesta"
+  },
+  "ocrAreaDone": {
+    "message": "Valmis"
+  },
+  "optNavPicture": {
+    "message": "Subtiitrid pildil"
+  },
+  "pictureIntro": {
+    "message": "Pildi osaks olevad subtiitrid (sissepõletatud, nagu enamikul bilibili videotel) loetakse videokaadrist ja tõlgitakse."
+  },
+  "ocrSitesLabel": {
+    "message": "Loe pilti saitidel"
+  },
+  "ocrSitesHint": {
+    "message": "Ainult ilma subtiitrirajata videotele. Mitte kunagi Netflixis, Prime Videos ega Disney+-is: seal on subtiitrid tekst ja pilt kaitstud."
+  },
+  "ocrPreferLabel": {
+    "message": "Loe pilti ka siis, kui subtiitrirada on olemas"
+  },
+  "ocrLangLabel": {
+    "message": "Pildil olevate subtiitrite keel"
+  },
+  "ocrLangAuto": {
+    "message": "Keel, mida õpin"
+  },
+  "ocrEngineLabel": {
+    "message": "Lugeja"
+  },
+  "ocrEngineLocal": {
+    "message": "Sisseehitatud (selles arvutis, tasuta)"
+  },
+  "ocrEngineAi": {
+    "message": "Minu tehisintellekti mudel (peab pilte lugema)"
+  },
+  "ocrEngineHint": {
+    "message": "Sisseehitatud: töötab selles arvutis ja laadib iga keele mudeli alla ühe korra (umbes 2 MB). Minu mudel: subtiitririba saadetakse pildina sinu tõlkemudelile, üks päring uue rea kohta; parem raske taustaga."
+  },
+  "ocrAreaHint": {
+    "message": "Loetakse ainult subtiitritega riba. Selle liigutamiseks ava pleieris Subtwini menüü ja vali „Kus subtiitrid pildil on”."
   }
 }

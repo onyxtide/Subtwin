@@ -9,7 +9,7 @@
     "message": "Phụ đề kép để học ngoại ngữ"
   },
   "disclaimer": {
-    "message": "Không liên kết với YouTube, Netflix, Crunchyroll hay Google."
+    "message": "Không liên kết với YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili hay Google."
   },
   "enableTitle": {
     "message": "Bật / tắt"
@@ -534,7 +534,7 @@
     "message": "Phiên bản"
   },
   "aboutBlurb": {
-    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix và Crunchyroll, kèm pinyin, danh sách từ bạn đã biết và phụ đề giọng nói, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
+    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili, kèm pinyin, danh sách từ bạn đã biết và phụ đề giọng nói, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
   },
   "aboutPrivacy": {
     "message": "Tiện ích không có máy chủ của chúng tôi và không thu thập thống kê. Văn bản phụ đề chỉ được gửi tới các dịch vụ bạn chọn: dịch vụ dịch bạn chọn và, nếu bật, nhà cung cấp giọng nói cho phụ đề giọng nói cùng nhà cung cấp bạn thiết lập cho tóm tắt. Khi dùng khóa của riêng bạn, khóa chỉ được lưu trên máy tính này."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Đọc phụ đề trong hình"
+  },
+  "menuOcrArea": {
+    "message": "Vị trí phụ đề trong hình"
+  },
+  "menuSrcOcr": {
+    "message": "Nguồn: phụ đề đọc từ hình"
+  },
+  "ocrLoading": {
+    "message": "Đang chuẩn bị trình đọc hình (tải một lần, khoảng 2 MB mỗi ngôn ngữ)."
+  },
+  "ocrBlocked": {
+    "message": "Trang này không cho phép đọc hình của nó."
+  },
+  "ocrBlack": {
+    "message": "Hình của video này được bảo vệ nên không đọc được."
+  },
+  "ocrNoLang": {
+    "message": "Trình đọc tích hợp không hỗ trợ ngôn ngữ này. Hãy chọn ngôn ngữ phụ đề trong Tùy chọn."
+  },
+  "ocrAiNoVision": {
+    "message": "Mô hình AI của bạn không đọc được ảnh. Hãy chọn mô hình đọc được, hoặc trình đọc tích hợp."
+  },
+  "ocrAiSetup": {
+    "message": "Trình đọc AI cần nhà cung cấp, khóa và mô hình trong Tùy chọn."
+  },
+  "ocrFailed": {
+    "message": "Không đọc được phụ đề trong hình. Hãy kiểm tra kết nối."
+  },
+  "ocrOffer": {
+    "message": "Không có rãnh phụ đề. Nếu phụ đề nằm trong hình, Subtwin có thể đọc chúng."
+  },
+  "ocrOfferBtn": {
+    "message": "Đọc từ hình"
+  },
+  "ocrAreaTip": {
+    "message": "Kéo các cạnh quanh phụ đề. Chỉ phần hình này được đọc."
+  },
+  "ocrAreaReset": {
+    "message": "Đặt lại"
+  },
+  "ocrAreaDone": {
+    "message": "Xong"
+  },
+  "optNavPicture": {
+    "message": "Phụ đề trong hình"
+  },
+  "pictureIntro": {
+    "message": "Phụ đề là một phần của hình (phụ đề cứng, như hầu hết video trên bilibili) được đọc từ khung hình rồi dịch."
+  },
+  "ocrSitesLabel": {
+    "message": "Đọc hình trên"
+  },
+  "ocrSitesHint": {
+    "message": "Chỉ dùng cho video không có rãnh phụ đề. Không bao giờ trên Netflix, Prime Video hay Disney+: ở đó phụ đề là văn bản và hình được bảo vệ."
+  },
+  "ocrPreferLabel": {
+    "message": "Đọc hình kể cả khi có rãnh phụ đề"
+  },
+  "ocrLangLabel": {
+    "message": "Ngôn ngữ của phụ đề trong hình"
+  },
+  "ocrLangAuto": {
+    "message": "Ngôn ngữ tôi đang học"
+  },
+  "ocrEngineLabel": {
+    "message": "Trình đọc"
+  },
+  "ocrEngineLocal": {
+    "message": "Tích hợp (trên máy này, miễn phí)"
+  },
+  "ocrEngineAi": {
+    "message": "Mô hình AI của tôi (phải đọc được ảnh)"
+  },
+  "ocrEngineHint": {
+    "message": "Tích hợp: chạy trên máy này và tải mô hình mỗi ngôn ngữ một lần (khoảng 2 MB). Mô hình AI của tôi: dải phụ đề được gửi dạng ảnh tới mô hình dịch của bạn, mỗi dòng mới một yêu cầu; tốt hơn với nền khó."
+  },
+  "ocrAreaHint": {
+    "message": "Chỉ đọc dải chứa phụ đề. Để di chuyển, hãy mở menu Subtwin trong trình phát và chọn \"Vị trí phụ đề trong hình\"."
   }
 }

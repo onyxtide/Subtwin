@@ -9,7 +9,7 @@
     "message": "Legendas duplas para aprender línguas"
   },
   "disclaimer": {
-    "message": "Não afiliado ao YouTube, Netflix, Crunchyroll nem à Google."
+    "message": "Não afiliado ao YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili nem à Google."
   },
   "enableTitle": {
     "message": "Ativar / desativar"
@@ -534,7 +534,7 @@
     "message": "Versão"
   },
   "aboutBlurb": {
-    "message": "O Subtwin mostra juntas a linha original e a sua tradução no YouTube, Netflix e Crunchyroll, com pinyin, uma lista das palavras que conhece e leitura em voz alta, para aprender enquanto vê. Código aberto, gratuito, sem anúncios."
+    "message": "O Subtwin mostra juntas a linha original e a sua tradução no YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili, com pinyin, uma lista das palavras que conhece e leitura em voz alta, para aprender enquanto vê. Código aberto, gratuito, sem anúncios."
   },
   "aboutPrivacy": {
     "message": "A extensão não tem nenhum servidor nosso e não recolhe estatísticas. O texto das legendas é enviado apenas para os serviços que escolheu: o serviço de tradução que selecionar e, se os ativar, o fornecedor de voz para a leitura em voz alta e o fornecedor que configurou para os resumos. Com a sua própria chave, a chave fica guardada apenas neste computador."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Ler legendas da imagem"
+  },
+  "menuOcrArea": {
+    "message": "Onde estão as legendas na imagem"
+  },
+  "menuSrcOcr": {
+    "message": "Fonte: legendas lidas da imagem"
+  },
+  "ocrLoading": {
+    "message": "A preparar a leitura da imagem (transferência única de cerca de 2 MB por idioma)."
+  },
+  "ocrBlocked": {
+    "message": "Este site não permite ler a imagem."
+  },
+  "ocrBlack": {
+    "message": "A imagem deste vídeo está protegida e não pode ser lida."
+  },
+  "ocrNoLang": {
+    "message": "O leitor integrado não lê este idioma. Escolha o idioma das legendas nas Opções."
+  },
+  "ocrAiNoVision": {
+    "message": "O seu modelo de IA não lê imagens. Escolha um que leia, ou o leitor integrado."
+  },
+  "ocrAiSetup": {
+    "message": "A leitura com IA precisa de fornecedor, chave e modelo nas Opções."
+  },
+  "ocrFailed": {
+    "message": "Não foi possível ler as legendas da imagem. Verifique a ligação."
+  },
+  "ocrOffer": {
+    "message": "Sem faixa de legendas. Se as legendas estão na imagem, o Subtwin consegue lê-las."
+  },
+  "ocrOfferBtn": {
+    "message": "Ler da imagem"
+  },
+  "ocrAreaTip": {
+    "message": "Arraste as margens à volta das legendas. Só esta parte da imagem é lida."
+  },
+  "ocrAreaReset": {
+    "message": "Repor"
+  },
+  "ocrAreaDone": {
+    "message": "Concluído"
+  },
+  "optNavPicture": {
+    "message": "Legendas na imagem"
+  },
+  "pictureIntro": {
+    "message": "As legendas que fazem parte da imagem (gravadas, como na maioria do bilibili) são lidas do fotograma e traduzidas."
+  },
+  "ocrSitesLabel": {
+    "message": "Ler a imagem em"
+  },
+  "ocrSitesHint": {
+    "message": "Só para vídeos sem faixa de legendas. Nunca na Netflix, Prime Video ou Disney+: aí as legendas são texto e a imagem está protegida."
+  },
+  "ocrPreferLabel": {
+    "message": "Ler a imagem mesmo quando há faixa de legendas"
+  },
+  "ocrLangLabel": {
+    "message": "Idioma das legendas na imagem"
+  },
+  "ocrLangAuto": {
+    "message": "O idioma que estou a aprender"
+  },
+  "ocrEngineLabel": {
+    "message": "Leitor"
+  },
+  "ocrEngineLocal": {
+    "message": "Integrado (neste computador, grátis)"
+  },
+  "ocrEngineAi": {
+    "message": "O meu modelo de IA (tem de ler imagens)"
+  },
+  "ocrEngineHint": {
+    "message": "Integrado: funciona neste computador e transfere uma vez o modelo de cada idioma (cerca de 2 MB). O meu modelo de IA: a faixa das legendas é enviada como imagem ao seu modelo de tradução, um pedido por linha nova; melhor em fundos difíceis."
+  },
+  "ocrAreaHint": {
+    "message": "Só é lida a faixa onde estão as legendas. Para a mover, abra o menu do Subtwin no leitor e escolha «Onde estão as legendas na imagem»."
   }
 }

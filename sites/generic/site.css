@@ -1,0 +1,20 @@
+/* bilibili, Vimeo, Prime Video, Disney+: hide the site's own subtitle layer
+   while the overlay is active. Opacity, not display: the fallback still
+   reads its text from the DOM. */
+html.ytds-active[data-ytds-site="bilibili"] .bpx-player-subtitle-wrap,
+html.ytds-active[data-ytds-site="bilibili"] .bili-subtitle-x-subtitle-panel,
+html.ytds-active[data-ytds-site="vimeo"] .vp-captions,
+html.ytds-active[data-ytds-site="prime"] .atvwebplayersdk-captions-overlay,
+html.ytds-active[data-ytds-site="disney"] .hive-subtitle-renderer-wrapper,
+html.ytds-active[data-ytds-site="disney"] .dss-subtitle-renderer-wrapper,
+html.ytds-active[data-ytds-site="disney"] .TimedTextOverlay {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* The overlay mounts beside the players' own control and click layers, so
+   it sits above them; only the grips and words take the pointer. */
+html[data-ytds-site] #ytds-overlay { z-index: 2147483000; }
+.ytds-host:hover #ytds-overlay .ytds-handle,
+.ytds-host:hover #ytds-overlay .ytds-resize {
+  opacity: .9;
+}

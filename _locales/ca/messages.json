@@ -9,7 +9,7 @@
     "message": "Subtítols dobles per aprendre idiomes"
   },
   "disclaimer": {
-    "message": "No està afiliada a YouTube, Netflix, Crunchyroll ni a Google."
+    "message": "No està afiliada a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ni a Google."
   },
   "enableTitle": {
     "message": "Activa / desactiva"
@@ -630,7 +630,7 @@
     "message": "Es va endevinar a partir de les preferències de llengua del teu navegador quan es va instal·lar l'extensió. Canvia-la aquí si l'endevinalla no és correcta: el popup la pot canviar en qualsevol moment."
   },
   "aboutBlurb": {
-    "message": "Subtwin mostra junts la línia original i la teva traducció a YouTube, Netflix i Crunchyroll, amb pinyin, una llista de paraules que ja coneixes i subtítols parlats, perquè aprenguis mentre mires. Codi obert, gratuït i sense anuncis."
+    "message": "Subtwin mostra junts la línia original i la teva traducció a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili, amb pinyin, una llista de paraules que ja coneixes i subtítols parlats, perquè aprenguis mentre mires. Codi obert, gratuït i sense anuncis."
   },
   "aboutPrivacy": {
     "message": "L'extensió no té cap servidor nostre i no recull estadístiques. El text dels subtítols només va als serveis que has triat: el servei de traducció que triïs i, si els actives, el proveïdor de veu per a la subtítols parlats i el que has configurat per als resums. Amb la teva clau, la clau es desa només en aquest ordinador."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Llegeix els subtítols de la imatge"
+  },
+  "menuOcrArea": {
+    "message": "On són els subtítols a la imatge"
+  },
+  "menuSrcOcr": {
+    "message": "Font: subtítols llegits de la imatge"
+  },
+  "ocrLoading": {
+    "message": "S'està preparant el lector d'imatge (baixada única d'uns 2 MB per idioma)."
+  },
+  "ocrBlocked": {
+    "message": "Aquest lloc no permet llegir la seva imatge."
+  },
+  "ocrBlack": {
+    "message": "La imatge d'aquest vídeo està protegida i no es pot llegir."
+  },
+  "ocrNoLang": {
+    "message": "El lector integrat no llegeix aquest idioma. Tria l'idioma dels subtítols a Opcions."
+  },
+  "ocrAiNoVision": {
+    "message": "El teu model d'IA no llegeix imatges. Tria'n un que sí, o el lector integrat."
+  },
+  "ocrAiSetup": {
+    "message": "El lector amb IA necessita proveïdor, clau i model a Opcions."
+  },
+  "ocrFailed": {
+    "message": "No s'han pogut llegir els subtítols de la imatge. Comprova la connexió."
+  },
+  "ocrOffer": {
+    "message": "No hi ha pista de subtítols. Si els subtítols són a la imatge, Subtwin els pot llegir."
+  },
+  "ocrOfferBtn": {
+    "message": "Llegeix-los de la imatge"
+  },
+  "ocrAreaTip": {
+    "message": "Arrossega les vores al voltant dels subtítols. Només es llegeix aquesta part de la imatge."
+  },
+  "ocrAreaReset": {
+    "message": "Restableix"
+  },
+  "ocrAreaDone": {
+    "message": "Fet"
+  },
+  "optNavPicture": {
+    "message": "Subtítols a la imatge"
+  },
+  "pictureIntro": {
+    "message": "Els subtítols que formen part de la imatge (incrustats, com a gairebé tot bilibili) es llegeixen del fotograma i es tradueixen."
+  },
+  "ocrSitesLabel": {
+    "message": "Llegeix la imatge a"
+  },
+  "ocrSitesHint": {
+    "message": "Només per a vídeos sense pista de subtítols. Mai a Netflix, Prime Video ni Disney+: allà els subtítols són text i la imatge està protegida."
+  },
+  "ocrPreferLabel": {
+    "message": "Llegeix la imatge encara que hi hagi pista de subtítols"
+  },
+  "ocrLangLabel": {
+    "message": "Idioma dels subtítols a la imatge"
+  },
+  "ocrLangAuto": {
+    "message": "L'idioma que aprenc"
+  },
+  "ocrEngineLabel": {
+    "message": "Lector"
+  },
+  "ocrEngineLocal": {
+    "message": "Integrat (en aquest ordinador, gratuït)"
+  },
+  "ocrEngineAi": {
+    "message": "El meu model d'IA (ha de llegir imatges)"
+  },
+  "ocrEngineHint": {
+    "message": "Integrat: funciona en aquest ordinador i baixa una vegada el model de cada idioma (uns 2 MB). El meu model d'IA: la franja de subtítols s'envia com a imatge al teu model de traducció, una petició per línia nova; millor amb fons difícils."
+  },
+  "ocrAreaHint": {
+    "message": "Només es llegeix la franja on hi ha els subtítols. Per moure-la, obre el menú de Subtwin al reproductor i tria «On són els subtítols a la imatge»."
   }
 }

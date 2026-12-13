@@ -9,7 +9,7 @@
     "message": "Dvigubi subtitrai kalboms mokytis"
   },
   "disclaimer": {
-    "message": "Nesusiję su YouTube, Netflix, Crunchyroll ar Google."
+    "message": "Nesusiję su YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ar Google."
   },
   "enableTitle": {
     "message": "Įjungti / išjungti"
@@ -630,7 +630,7 @@
     "message": "Atspėta iš naršyklės kalbos nuostatų, kai plėtinys buvo įdiegtas. Pakeisk čia, jei spėjimas netiko: langelyje gali keisti bet kada."
   },
   "aboutBlurb": {
-    "message": "Subtwin kartu rodo originalią eilutę ir jūsų vertimą „YouTube“, „Netflix“ ir „Crunchyroll“, su pinjinu, žinomų žodžių sąrašu ir skaitymu balsu, kad mokytumėtės žiūrėdami. Atvirasis kodas, nemokama, be reklamų."
+    "message": "Subtwin kartu rodo originalią eilutę ir jūsų vertimą „YouTube“, „Netflix“, „Crunchyroll“, „Prime Video“, „Disney+“, „Vimeo“ ir „bilibili“, su pinjinu, žinomų žodžių sąrašu ir skaitymu balsu, kad mokytumėtės žiūrėdami. Atvirasis kodas, nemokama, be reklamų."
   },
   "aboutPrivacy": {
     "message": "Plėtinys neturi mūsų serverio ir nerenka statistikos. Subtitrų tekstas eina tik paslaugoms, kurias pasirinkai: vertimo paslaugai ir, jei jas įjungi, skaitymo balsu teikėjui ir santraukų teikėjui, kurį nustatėi. Su savu raktu raktas saugomas tik šiame kompiuteryje."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Skaityti subtitrus iš vaizdo"
+  },
+  "menuOcrArea": {
+    "message": "Kur subtitrai yra vaizde"
+  },
+  "menuSrcOcr": {
+    "message": "Šaltinis: subtitrai, perskaityti iš vaizdo"
+  },
+  "ocrLoading": {
+    "message": "Ruošiamas vaizdo skaitytuvas (vienkartinis atsisiuntimas, apie 2 MB kiekvienai kalbai)."
+  },
+  "ocrBlocked": {
+    "message": "Ši svetainė neleidžia skaityti savo vaizdo."
+  },
+  "ocrBlack": {
+    "message": "Šio vaizdo įrašo vaizdas apsaugotas ir negali būti perskaitytas."
+  },
+  "ocrNoLang": {
+    "message": "Įtaisytasis skaitytuvas nepalaiko šios kalbos. Subtitrų kalbą pasirinkite nustatymuose."
+  },
+  "ocrAiNoVision": {
+    "message": "Jūsų DI modelis neskaito vaizdų. Pasirinkite tokį, kuris skaito, arba įtaisytąjį skaitytuvą."
+  },
+  "ocrAiSetup": {
+    "message": "DI skaitytuvui nustatymuose reikia teikėjo, rakto ir modelio."
+  },
+  "ocrFailed": {
+    "message": "Nepavyko perskaityti subtitrų vaizde. Patikrinkite ryšį."
+  },
+  "ocrOffer": {
+    "message": "Nėra subtitrų takelio. Jei subtitrai yra vaizde, Subtwin gali juos perskaityti."
+  },
+  "ocrOfferBtn": {
+    "message": "Skaityti iš vaizdo"
+  },
+  "ocrAreaTip": {
+    "message": "Vilkite kraštus aplink subtitrus. Skaitoma tik ši vaizdo dalis."
+  },
+  "ocrAreaReset": {
+    "message": "Atkurti"
+  },
+  "ocrAreaDone": {
+    "message": "Atlikta"
+  },
+  "optNavPicture": {
+    "message": "Subtitrai vaizde"
+  },
+  "pictureIntro": {
+    "message": "Subtitrai, kurie yra vaizdo dalis (įdeginti, kaip daugumoje bilibili vaizdo įrašų), perskaitomi iš kadro ir išverčiami."
+  },
+  "ocrSitesLabel": {
+    "message": "Skaityti vaizdą svetainėse"
+  },
+  "ocrSitesHint": {
+    "message": "Tik vaizdo įrašams be subtitrų takelio. Niekada Netflix, Prime Video ir Disney+: ten subtitrai yra tekstas, o vaizdas apsaugotas."
+  },
+  "ocrPreferLabel": {
+    "message": "Skaityti vaizdą net kai yra subtitrų takelis"
+  },
+  "ocrLangLabel": {
+    "message": "Subtitrų vaizde kalba"
+  },
+  "ocrLangAuto": {
+    "message": "Kalba, kurios mokausi"
+  },
+  "ocrEngineLabel": {
+    "message": "Skaitytuvas"
+  },
+  "ocrEngineLocal": {
+    "message": "Įtaisytasis (šiame kompiuteryje, nemokamas)"
+  },
+  "ocrEngineAi": {
+    "message": "Mano DI modelis (turi skaityti vaizdus)"
+  },
+  "ocrEngineHint": {
+    "message": "Įtaisytasis: veikia šiame kompiuteryje ir kiekvienos kalbos modelį atsisiunčia vieną kartą (apie 2 MB). Mano DI modelis: subtitrų juosta siunčiama kaip vaizdas jūsų vertimo modeliui, viena užklausa naujai eilutei; geriau ant sudėtingo fono."
+  },
+  "ocrAreaHint": {
+    "message": "Skaitoma tik juosta su subtitrais. Norėdami ją perkelti, grotuve atidarykite Subtwin meniu ir pasirinkite „Kur subtitrai yra vaizde“."
   }
 }

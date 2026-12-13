@@ -9,7 +9,7 @@
     "message": "Dvojni podnapisi za učenje jezikov"
   },
   "disclaimer": {
-    "message": "Ni povezano z YouTube, Netflix, Crunchyroll ali Google."
+    "message": "Ni povezano z YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ali Google."
   },
   "enableTitle": {
     "message": "Vklopi / izklopi"
@@ -630,7 +630,7 @@
     "message": "Uganjen iz jezikovnih nastavitev brskalnika ob namestitvi razširitve. Spremeni ga tukaj, če ugibanje ni pravo: v pojavnem oknu ga lahko spremeniš kadarkoli."
   },
   "aboutBlurb": {
-    "message": "Subtwin prikaže izvirno vrstico in vaš prevod skupaj na YouTubu, Netflixu in Crunchyrollu, s pinjinom, seznamom besed, ki jih poznate, in branjem na glas, da se učite med gledanjem. Odprta koda, brezplačno, brez oglasov."
+    "message": "Subtwin prikaže izvirno vrstico in vaš prevod skupaj na YouTubu, Netflixu, Crunchyrollu, Prime Videu, Disney+, Vimeu in bilibiliju, s pinjinom, seznamom besed, ki jih poznate, in branjem na glas, da se učite med gledanjem. Odprta koda, brezplačno, brez oglasov."
   },
   "aboutPrivacy": {
     "message": "Razširitev nima našega strežnika in ne zbira statistik. Besedilo podnapisov gre samo k storitvam, ki si jih izbral: prevajalski storitvi in, če ju vklopiš, ponudniku govora za govorjeni podnapisi in ponudniku za povzetke. Z lastnim ključem se ključ shrani samo na tem računalniku."
@@ -1893,5 +1893,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Beri podnapise s slike"
+  },
+  "menuOcrArea": {
+    "message": "Kje so podnapisi na sliki"
+  },
+  "menuSrcOcr": {
+    "message": "Vir: podnapisi, prebrani s slike"
+  },
+  "ocrLoading": {
+    "message": "Pripravljam branje slike (enkraten prenos približno 2 MB na jezik)."
+  },
+  "ocrBlocked": {
+    "message": "Ta stran ne dovoli branja svoje slike."
+  },
+  "ocrBlack": {
+    "message": "Slika tega videa je zaščitena in je ni mogoče prebrati."
+  },
+  "ocrNoLang": {
+    "message": "Vgrajeno branje ne podpira tega jezika. Jezik podnapisov izberite v nastavitvah."
+  },
+  "ocrAiNoVision": {
+    "message": "Vaš model AI ne bere slik. Izberite takega, ki jih, ali vgrajeno branje."
+  },
+  "ocrAiSetup": {
+    "message": "Branje z AI potrebuje ponudnika, ključ in model v nastavitvah."
+  },
+  "ocrFailed": {
+    "message": "Podnapisov na sliki ni bilo mogoče prebrati. Preverite povezavo."
+  },
+  "ocrOffer": {
+    "message": "Ni sledi podnapisov. Če so podnapisi v sliki, jih Subtwin lahko prebere."
+  },
+  "ocrOfferBtn": {
+    "message": "Preberi jih s slike"
+  },
+  "ocrAreaTip": {
+    "message": "Povlecite robove okoli podnapisov. Bere se samo ta del slike."
+  },
+  "ocrAreaReset": {
+    "message": "Ponastavi"
+  },
+  "ocrAreaDone": {
+    "message": "Končano"
+  },
+  "optNavPicture": {
+    "message": "Podnapisi na sliki"
+  },
+  "pictureIntro": {
+    "message": "Podnapisi, ki so del slike (vžgani, kot pri večini videov na bilibili), se preberejo s sličice in prevedejo."
+  },
+  "ocrSitesLabel": {
+    "message": "Beri sliko na"
+  },
+  "ocrSitesHint": {
+    "message": "Samo za videe brez sledi podnapisov. Nikoli na Netflixu, Prime Video in Disney+: tam so podnapisi besedilo, slika pa je zaščitena."
+  },
+  "ocrPreferLabel": {
+    "message": "Beri sliko tudi, ko obstaja sled podnapisov"
+  },
+  "ocrLangLabel": {
+    "message": "Jezik podnapisov na sliki"
+  },
+  "ocrLangAuto": {
+    "message": "Jezik, ki se ga učim"
+  },
+  "ocrEngineLabel": {
+    "message": "Branje"
+  },
+  "ocrEngineLocal": {
+    "message": "Vgrajeno (na tem računalniku, brezplačno)"
+  },
+  "ocrEngineAi": {
+    "message": "Moj model AI (mora brati slike)"
+  },
+  "ocrEngineHint": {
+    "message": "Vgrajeno: deluje na tem računalniku in model vsakega jezika prenese enkrat (približno 2 MB). Moj model AI: trak s podnapisi se kot slika pošlje vašemu modelu za prevajanje, ena zahteva na novo vrstico; boljše na zahtevnem ozadju."
+  },
+  "ocrAreaHint": {
+    "message": "Bere se samo trak s podnapisi. Če ga želite premakniti, v predvajalniku odprite meni Subtwin in izberite »Kje so podnapisi na sliki«."
   }
 }

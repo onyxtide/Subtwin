@@ -9,7 +9,7 @@
     "message": "Dvojité titulky pro výuku jazyků"
   },
   "disclaimer": {
-    "message": "Není přidruženo k YouTube, Netflix, Crunchyroll ani Google."
+    "message": "Není přidruženo k YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ani Google."
   },
   "enableTitle": {
     "message": "Zapnout / vypnout"
@@ -534,7 +534,7 @@
     "message": "Verze"
   },
   "aboutBlurb": {
-    "message": "Subtwin zobrazuje původní řádek a váš překlad společně na YouTube, Netflixu a Crunchyrollu, s pinyinem, seznamem slov, která znáte, a předčítáním, takže se učíte při sledování. Otevřený kód, zdarma, bez reklam."
+    "message": "Subtwin zobrazuje původní řádek a váš překlad společně na YouTube, Netflixu, Crunchyrollu, Prime Video, Disney+, Vimeu a bilibili, s pinyinem, seznamem slov, která znáte, a předčítáním, takže se učíte při sledování. Otevřený kód, zdarma, bez reklam."
   },
   "aboutPrivacy": {
     "message": "Rozšíření nemá žádný náš server a neshromažďuje statistiky. Text titulků se odesílá jen službám, které jste zvolili: překladové službě, kterou vyberete, a pokud je zapnete, poskytovateli hlasu pro čtení nahlas a poskytovateli, kterého nastavíte pro shrnutí. Vlastní klíč se ukládá jen v tomto počítači."
@@ -1889,5 +1889,86 @@
         "content": "$1"
       }
     }
+  },
+  "menuOcr": {
+    "message": "Číst titulky z obrazu"
+  },
+  "menuOcrArea": {
+    "message": "Kde jsou titulky v obraze"
+  },
+  "menuSrcOcr": {
+    "message": "Zdroj: titulky přečtené z obrazu"
+  },
+  "ocrLoading": {
+    "message": "Připravuje se čtení obrazu (jednorázové stažení asi 2 MB na jazyk)."
+  },
+  "ocrBlocked": {
+    "message": "Tento web nedovoluje číst svůj obraz."
+  },
+  "ocrBlack": {
+    "message": "Obraz tohoto videa je chráněný a nelze ho přečíst."
+  },
+  "ocrNoLang": {
+    "message": "Vestavěné čtení tento jazyk nepodporuje. Vyberte jazyk titulků v Možnostech."
+  },
+  "ocrAiNoVision": {
+    "message": "Váš model AI neumí číst obrázky. Vyberte takový, který to umí, nebo vestavěné čtení."
+  },
+  "ocrAiSetup": {
+    "message": "Čtení přes AI potřebuje v Možnostech poskytovatele, klíč a model."
+  },
+  "ocrFailed": {
+    "message": "Titulky v obraze se nepodařilo přečíst. Zkontrolujte připojení."
+  },
+  "ocrOffer": {
+    "message": "Žádná stopa titulků. Pokud jsou titulky v obraze, Subtwin je umí přečíst."
+  },
+  "ocrOfferBtn": {
+    "message": "Přečíst je z obrazu"
+  },
+  "ocrAreaTip": {
+    "message": "Přetáhněte okraje kolem titulků. Čte se jen tato část obrazu."
+  },
+  "ocrAreaReset": {
+    "message": "Obnovit"
+  },
+  "ocrAreaDone": {
+    "message": "Hotovo"
+  },
+  "optNavPicture": {
+    "message": "Titulky v obraze"
+  },
+  "pictureIntro": {
+    "message": "Titulky, které jsou součástí obrazu (vypálené, jako u většiny videí na bilibili), se čtou ze snímku videa a překládají."
+  },
+  "ocrSitesLabel": {
+    "message": "Číst obraz na"
+  },
+  "ocrSitesHint": {
+    "message": "Jen pro videa bez stopy titulků. Nikdy na Netflixu, Prime Video a Disney+: tam jsou titulky text a obraz je chráněný."
+  },
+  "ocrPreferLabel": {
+    "message": "Číst obraz i tehdy, když existuje stopa titulků"
+  },
+  "ocrLangLabel": {
+    "message": "Jazyk titulků v obraze"
+  },
+  "ocrLangAuto": {
+    "message": "Jazyk, který se učím"
+  },
+  "ocrEngineLabel": {
+    "message": "Čtení"
+  },
+  "ocrEngineLocal": {
+    "message": "Vestavěné (na tomto počítači, zdarma)"
+  },
+  "ocrEngineAi": {
+    "message": "Můj model AI (musí číst obrázky)"
+  },
+  "ocrEngineHint": {
+    "message": "Vestavěné: běží na tomto počítači a model každého jazyka stáhne jednou (asi 2 MB). Můj model AI: pruh s titulky se pošle jako obrázek vašemu modelu pro překlad, jeden požadavek na nový řádek; lepší na obtížném pozadí."
+  },
+  "ocrAreaHint": {
+    "message": "Čte se jen pruh s titulky. Chcete-li ho posunout, otevřete v přehrávači nabídku Subtwin a zvolte „Kde jsou titulky v obraze“."
   }
 }
