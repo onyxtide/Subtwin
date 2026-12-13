@@ -12,12 +12,12 @@ android {
         // Runs on 8.0+; reading Netflix and Crunchyroll needs Android 11+ (screenshot API).
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.4.1"
+        versionCode = 6
+        versionName = "0.5.0"
         // Phones in use are 64-bit ARM; keeps the bundled OCR model small.
         ndk { abiFilters += listOf("arm64-v8a") }
         // The UI is in English and Greek; drop the other locales libraries bring.
-        resourceConfigurations += listOf("en", "el")
+        resourceConfigurations += listOf("en", "el", "es", "fr", "de", "it", "pt", "ru", "tr", "ja", "ko", "zh-rCN")
     }
 
     buildTypes {
@@ -52,4 +52,7 @@ dependencies {
     // language, and never rate limited. Used as a provider and as the fallback
     // when Google's free endpoint says "too many requests".
     implementation("com.google.mlkit:translate:17.0.3")
+
+    // JVM unit tests (offline readings checked against the extension's translit.js).
+    testImplementation("junit:junit:4.13.2")
 }

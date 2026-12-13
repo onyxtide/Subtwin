@@ -1,0 +1,115 @@
+service_desc|Mostra legendas duplas sobre Netflix, Crunchyroll e YouTube. Lê a legenda na tela apenas dentro desses três apps. O que você digita nunca é lido, e as capturas para reconhecer o texto nunca saem do seu celular.
+tab_start|Início
+tab_langs|Idiomas
+tab_translate|Tradução
+tab_voice|Legendas faladas
+tab_words|Palavras
+status_on|O Subtwin está ativo
+status_off|O Subtwin está desligado. Ative-o nas configurações de Acessibilidade.
+open_accessibility|Configurações de acessibilidade
+open_app_info|Informações do app
+restricted_hint|Botão acinzentado? Abra Informações do app, toque no menu de três pontos, depois em "Permitir configurações restritas", e tente de novo.
+how_to|Abra Netflix, Crunchyroll ou YouTube e assista algo com legendas. O Subtwin mostra o idioma que você aprende com pinyin e o seu próprio idioma sobre o vídeo. Toque numa palavra para ver a ficha, arraste o painel para movê-lo, toque na etiqueta do idioma para trocar de par.
+sw_enabled|Subtwin ligado
+sw_learn|Mostrar a linha do idioma que aprendo
+sw_mine|Mostrar o meu idioma
+sw_reading|Mostrar pinyin / pronúncia
+sw_reading_unknown|Só sobre palavras que ainda não conheço
+text_size|Tamanho do texto
+pairs_title|Seus pares de idiomas
+pairs_hint|Aprende mais de um idioma? Adicione um par para cada um. Toque na etiqueta do painel de legendas para alternar enquanto assiste.
+pair_learn|Estou aprendendo
+pair_mine|Meu idioma
+pair_add|Adicionar par
+pair_use|Usar
+pair_active|Em uso
+remove|Remover
+tr_provider|Traduzir as linhas com
+ai_provider|IA para as fichas de palavras e "Perguntar à IA"
+ai_same|O mesmo do tradutor de linhas
+group_free|Grátis
+group_global|Global
+group_china|Mercado chinês
+api_key|Chave de API
+model|Modelo
+voice|Voz
+server|Endereço do servidor (compatível com OpenAI, ex. http://192.168.1.10:11434/v1)
+get_key|Obter uma chave
+test|Testar
+keys_note|As chaves ficam neste celular e só são enviadas ao provedor que você escolher.
+default_value|Padrão: %1$s
+sw_tts|Legendas faladas ligadas
+tts_provider|Voz de
+tts_read|Ler em voz alta
+tts_read_learn|A linha do idioma que aprendo
+tts_read_mine|A linha do meu idioma
+sw_tap_speak|Falar a palavra quando eu tocar nela
+speed|Velocidade da voz
+speed_follow|Seguir o vídeo
+load_voices|Carregar minhas vozes
+words_empty|Ainda não há palavras. Toque numa palavra de uma legenda e depois em Salvar ou Já sei.
+words_export|Exportar CSV
+known_badge|já sei
+card_listen|Ouvir
+card_known|Já sei
+card_known_yes|Já sei ✓
+card_save|Salvar
+card_saved|Salva ✓
+card_ask_ai|Perguntar à IA
+card_thinking|Pensando…
+version_label|versão %1$s
+words_exported|Arquivo salvo.
+words_export_failed|Não foi possível salvar o arquivo.
+no_app|Nenhum app deste celular consegue abrir isso.
+old_android|Este celular tem Android 10 ou anterior: Netflix e Crunchyroll precisam do Android 11, o YouTube funciona.
+diag_title|Diagnóstico
+sw_diag|Mostrar uma linha de status no painel
+diag_hint|A linha cinza diz o que o Subtwin vê: o app, se achou o player, a captura e o reconhecimento de texto. Envie-a (ou uma captura de tela) se algo não funcionar.
+share_diag|Compartilhar diagnóstico
+diag_empty|Nada registrado ainda. Reproduza primeiro um vídeo com legendas.
+pair_same|Escolha dois idiomas diferentes.
+pair_exists|Você já tem este par.
+site_pick|De qual plataforma é a sua chave?
+server_optional|Endereço do servidor (deixe vazio para o padrão)
+optional|(opcional)
+load_models|Carregar modelos
+no_models|O provedor não listou nenhum modelo.
+tap_model|Toque num modelo para usá-lo.
+google_note|Grátis, sem chave. Se o Google disser "muitas solicitações" (ele limita redes movimentadas), o tradutor do celular assume por um tempo.
+device_note|Grátis e offline, sem limite. Cada idioma é baixado uma vez (cerca de 30 MB). A qualidade é inferior à do Google e dos modelos de IA.
+ai_needs_llm|Perguntar à IA precisa de um modelo de IA: escolha um aqui.
+speed_note|Seguir o vídeo lê o botão de velocidade do Netflix e o menu de velocidade do YouTube enquanto está aberto.
+words_all|Todas
+words_study|Para estudar
+words_known|Já sei
+words_search|Buscar
+words_count|%1$d palavras
+words_remove_q|Remover "%1$s" das suas palavras?
+cancel|Cancelar
+chip_voice_on|Voz sim
+chip_voice_off|Voz não
+card_close|Fechar
+note_phone_fallback|O Google está ocupado, o celular está traduzindo.
+bg_opacity|Fundo do painel
+reset_position|Redefinir a posição do painel
+reset_position_done|O painel volta ao lugar inicial.
+sw_duck|Abaixar o vídeo enquanto a voz fala
+duck_hint|O Android abaixa o vídeo durante cada linha falada e depois volta o volume. Se algum app pausar em vez de abaixar, desligue isto.
+azure_region|Região (ex. westeurope) ou endereço completo
+tap_voice|Toque numa voz para escolhê-la e depois em Testar para ouvi-la.
+tap_to_show|Toque para ver a tradução
+chip_lines|Linhas
+lines_title|Linhas recentes
+lines_empty|Ainda não há linhas. Elas aparecem aqui enquanto o vídeo passa.
+backup_save|Backup das palavras
+backup_load|Restaurar
+backup_hint|O arquivo de backup é o mesmo da extensão do Chrome (Configurações > Sobre), então as palavras passam nos dois sentidos. Restaurar adiciona palavras e nunca remove nenhuma.
+backup_bad|Este arquivo não é um backup do Subtwin.
+backup_done|Restaurado. %1$d palavras novas adicionadas.
+words_anki|Exportar para o Anki
+sw_recall|Esconder meu idioma até eu tocar (recordação ativa)
+tone_colors|Cores dos tons do chinês
+tone_off|Não
+tone_pinyin|Pinyin
+tone_both|Pinyin e caracteres
+sw_pair_auto|Escolher o par pelo idioma do vídeo

@@ -68,7 +68,7 @@
     <string name="card_thinking">Σκέφτεται…</string>
 
     <string name="version_label">έκδοση %1$s</string>
-    <string name="words_exported">Οι λέξεις αποθηκεύτηκαν σε CSV.</string>
+    <string name="words_exported">Το αρχείο αποθηκεύτηκε.</string>
     <string name="words_export_failed">Δεν αποθηκεύτηκε το αρχείο.</string>
     <string name="no_app">Καμία εφαρμογή του κινητού δεν μπορεί να το ανοίξει.</string>
     <string name="old_android">Το κινητό έχει Android 10 ή παλιότερο: Netflix και Crunchyroll θέλουν Android 11, το YouTube δουλεύει.</string>
@@ -109,4 +109,22 @@
     <string name="reset_position_done">Το πλαίσιο γυρίζει στην αρχική του θέση.</string>
     <string name="sw_duck">Χαμήλωμα του βίντεο όταν μιλάει η φωνή</string>
     <string name="duck_hint">Το Android χαμηλώνει το βίντεο σε κάθε εκφώνηση και το ξανανεβάζει μετά. Αν κάποια εφαρμογή σταματάει το βίντεο αντί να το χαμηλώνει, απενεργοποίησέ το.</string>
+    <string name="azure_region">Περιοχή (π.χ. westeurope) ή πλήρης διεύθυνση</string>
+    <string name="tap_voice">Πάτα μια φωνή για να τη διαλέξεις και μετά Δοκιμή για να την ακούσεις.</string>
+    <string name="tap_to_show">Πάτα για τη μετάφραση</string>
+    <string name="chip_lines">Γραμμές</string>
+    <string name="lines_title">Πρόσφατες γραμμές</string>
+    <string name="lines_empty">Δεν υπάρχουν γραμμές ακόμα. Εμφανίζονται εδώ όσο παίζει το βίντεο.</string>
+    <string name="backup_save">Αντίγραφο λέξεων</string>
+    <string name="backup_load">Επαναφορά</string>
+    <string name="backup_hint">Το αρχείο είναι ίδιο με του extension στον Chrome (Ρυθμίσεις > Σχετικά), οπότε οι λέξεις περνάνε και προς τις δύο μεριές. Η επαναφορά προσθέτει λέξεις και δεν σβήνει καμία.</string>
+    <string name="backup_bad">Αυτό το αρχείο δεν είναι αντίγραφο του Subtwin.</string>
+    <string name="backup_done">Έγινε επαναφορά. Προστέθηκαν %1$d νέες λέξεις.</string>
+    <string name="words_anki">Εξαγωγή για Anki</string>
+    <string name="sw_recall">Κρυφή η γλώσσα μου μέχρι να την πατήσω (ενεργή ανάκληση)</string>
+    <string name="tone_colors">Χρώματα τόνων στα κινέζικα</string>
+    <string name="tone_off">Όχι</string>
+    <string name="tone_pinyin">Pinyin</string>
+    <string name="tone_both">Pinyin και χαρακτήρες</string>
+    <string name="sw_pair_auto">Επιλογή ζεύγους από τη γλώσσα του βίντεο</string>
 </resources>

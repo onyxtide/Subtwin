@@ -1,0 +1,115 @@
+service_desc|Mostra sottotitoli doppi su Netflix, Crunchyroll e YouTube. Legge il sottotitolo sullo schermo solo dentro queste tre app. Ciò che scrivi non viene mai letto, e gli screenshot per il riconoscimento del testo non lasciano mai il telefono.
+tab_start|Inizio
+tab_langs|Lingue
+tab_translate|Traduzione
+tab_voice|Sottotitoli parlati
+tab_words|Parole
+status_on|Subtwin è attivo
+status_off|Subtwin è spento. Attivalo nelle impostazioni di Accessibilità.
+open_accessibility|Impostazioni di accessibilità
+open_app_info|Info app
+restricted_hint|Interruttore grigio? Apri Info app, tocca il menu con i tre puntini, poi "Consenti impostazioni con limitazioni", e riprova.
+how_to|Apri Netflix, Crunchyroll o YouTube e riproduci qualcosa con i sottotitoli. Subtwin mostra la lingua che impari con il pinyin e la tua lingua sopra il video. Tocca una parola per la sua scheda, trascina il pannello per spostarlo, tocca l'etichetta della lingua per cambiare coppia.
+sw_enabled|Subtwin attivo
+sw_learn|Mostra la riga della lingua che imparo
+sw_mine|Mostra la mia lingua
+sw_reading|Mostra pinyin / pronuncia
+sw_reading_unknown|Solo sopra le parole che non conosco ancora
+text_size|Dimensione del testo
+pairs_title|Le tue coppie di lingue
+pairs_hint|Impari più di una lingua? Aggiungi una coppia per ognuna. Tocca l'etichetta sul pannello dei sottotitoli per passare dall'una all'altra mentre guardi.
+pair_learn|Sto imparando
+pair_mine|La mia lingua
+pair_add|Aggiungi coppia
+pair_use|Usa
+pair_active|In uso
+remove|Rimuovi
+tr_provider|Traduci le righe con
+ai_provider|IA per le schede delle parole e "Chiedi all'IA"
+ai_same|Lo stesso del traduttore delle righe
+group_free|Gratis
+group_global|Internazionale
+group_china|Mercato cinese
+api_key|Chiave API
+model|Modello
+voice|Voce
+server|Indirizzo del server (compatibile OpenAI, es. http://192.168.1.10:11434/v1)
+get_key|Ottieni una chiave
+test|Prova
+keys_note|Le chiavi restano su questo telefono e vengono inviate solo al fornitore che scegli.
+default_value|Predefinito: %1$s
+sw_tts|Sottotitoli parlati attivi
+tts_provider|Voce da
+tts_read|Leggi ad alta voce
+tts_read_learn|La riga della lingua che imparo
+tts_read_mine|La riga della mia lingua
+sw_tap_speak|Pronuncia la parola quando la tocco
+speed|Velocità della voce
+speed_follow|Segui il video
+load_voices|Carica le mie voci
+words_empty|Ancora nessuna parola. Tocca una parola in un sottotitolo, poi Salva o La so.
+words_export|Esporta CSV
+known_badge|la so
+card_listen|Ascolta
+card_known|La so
+card_known_yes|La so ✓
+card_save|Salva
+card_saved|Salvata ✓
+card_ask_ai|Chiedi all'IA
+card_thinking|Sto pensando…
+version_label|versione %1$s
+words_exported|File salvato.
+words_export_failed|Impossibile salvare il file.
+no_app|Nessuna app su questo telefono può aprirlo.
+old_android|Questo telefono ha Android 10 o precedente: Netflix e Crunchyroll richiedono Android 11, YouTube funziona.
+diag_title|Diagnostica
+sw_diag|Mostra una riga di stato sul pannello
+diag_hint|La riga grigia dice cosa vede Subtwin: l'app, se ha trovato il player, lo screenshot e il riconoscimento del testo. Inviala (o uno screenshot) se qualcosa non funziona.
+share_diag|Condividi la diagnostica
+diag_empty|Ancora nulla di registrato. Riproduci prima un video con i sottotitoli.
+pair_same|Scegli due lingue diverse.
+pair_exists|Hai già questa coppia.
+site_pick|Da quale piattaforma viene la tua chiave?
+server_optional|Indirizzo del server (vuoto per quello predefinito)
+optional|(facoltativo)
+load_models|Carica i modelli
+no_models|Il fornitore non ha elencato modelli.
+tap_model|Tocca un modello per usarlo.
+google_note|Gratis, senza chiave. Se Google risponde "troppe richieste" (limita le reti affollate), per un po' traduce il telefono.
+device_note|Gratis e offline, senza limiti. Ogni lingua si scarica una volta (circa 30 MB). La qualità è inferiore a Google e ai modelli di IA.
+ai_needs_llm|Chiedi all'IA richiede un modello di IA: scegline uno qui.
+speed_note|Segui il video legge il pulsante della velocità di Netflix e il menu della velocità di YouTube mentre è aperto.
+words_all|Tutte
+words_study|Da studiare
+words_known|Le so
+words_search|Cerca
+words_count|%1$d parole
+words_remove_q|Rimuovere "%1$s" dalle tue parole?
+cancel|Annulla
+chip_voice_on|Voce sì
+chip_voice_off|Voce no
+card_close|Chiudi
+note_phone_fallback|Google è occupato, traduce il telefono.
+bg_opacity|Sfondo del pannello
+reset_position|Ripristina la posizione del pannello
+reset_position_done|Il pannello torna al suo posto iniziale.
+sw_duck|Abbassa il video mentre parla la voce
+duck_hint|Android abbassa il video durante ogni riga parlata e poi lo rialza. Se un'app va in pausa invece di abbassarsi, disattivalo.
+azure_region|Regione (es. westeurope) o indirizzo completo
+tap_voice|Tocca una voce per sceglierla, poi Prova per ascoltarla.
+tap_to_show|Tocca per vedere la traduzione
+chip_lines|Righe
+lines_title|Righe recenti
+lines_empty|Ancora nessuna riga. Compaiono qui mentre il video scorre.
+backup_save|Backup delle parole
+backup_load|Ripristina
+backup_hint|Il file di backup è lo stesso dell'estensione di Chrome (Impostazioni > Informazioni), quindi le parole passano in entrambe le direzioni. Il ripristino aggiunge parole e non ne toglie mai.
+backup_bad|Questo file non è un backup di Subtwin.
+backup_done|Ripristinato. Aggiunte %1$d parole nuove.
+words_anki|Esporta per Anki
+sw_recall|Nascondi la mia lingua finché non la tocco (richiamo attivo)
+tone_colors|Colori dei toni del cinese
+tone_off|No
+tone_pinyin|Pinyin
+tone_both|Pinyin e caratteri
+sw_pair_auto|Scegli la coppia dalla lingua del video
