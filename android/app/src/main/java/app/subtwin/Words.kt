@@ -4,6 +4,7 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.concurrent.Executors
 
 /**
  * Your word list (the Words tab): every word you save or mark as known, with its
@@ -23,6 +24,7 @@ object Words {
     private var list: MutableList<Word>? = null
     private lateinit var file: File
     private val listeners = mutableListOf<() -> Unit>()
+    private val writer = Executors.newSingleThreadExecutor()
 
     @Synchronized
     fun init(ctx: Context) {
@@ -42,6 +44,8 @@ object Words {
                     )
                 }
             } catch (_: Exception) {
+                // Never drop the user's list silently: keep the unreadable file aside.
+                file.renameTo(File(ctx.filesDir, "words-unreadable-${System.currentTimeMillis()}.json"))
             }
         }
         list = l
@@ -78,6 +82,7 @@ object Words {
         persist()
     }
 
+    /** Snapshot now, write in the background: temp file, then rename (no half-written list). */
     private fun persist() {
         val a = JSONArray()
         for (w in list.orEmpty()) {
@@ -86,9 +91,18 @@ object Words {
                     .put("k", w.known).put("time", w.time)
             )
         }
-        try {
-            file.writeText(a.toString())
-        } catch (_: Exception) {
+        val text = a.toString()
+        val target = file
+        writer.execute {
+            try {
+                val tmp = File(target.parentFile, target.name + ".tmp")
+                tmp.writeText(text)
+                if (!tmp.renameTo(target)) {
+                    target.delete()
+                    tmp.renameTo(target)
+                }
+            } catch (_: Exception) {
+            }
         }
         listeners.toList().forEach { it() }
     }

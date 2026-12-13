@@ -71,40 +71,53 @@ object ZhDict {
         return null
     }
 
-    private fun isHan(c: Char) = Character.UnicodeScript.of(c.code) == Character.UnicodeScript.HAN
+    private fun hanAt(s: String, i: Int) = Character.UnicodeScript.of(s.codePointAt(i)) == Character.UnicodeScript.HAN
+    private fun width(s: String, i: Int) = Character.charCount(s.codePointAt(i))
 
-    /** Splits a line into words (longest dictionary match first); non-Chinese runs stay whole. */
+    /** Characters (code points, so rare Han outside the BMP count as one) from [i], up to [max]. */
+    private fun hanRunEnds(s: String, i: Int, max: Int): IntArray {
+        val ends = ArrayList<Int>()
+        var j = i
+        while (j < s.length && ends.size < max && hanAt(s, j)) {
+            j += width(s, j)
+            ends.add(j)
+        }
+        return ends.toIntArray()
+    }
+
+    /**
+     * Splits a line into words (longest dictionary match first). Non-Chinese runs
+     * are split at spaces so each Latin word can be tapped on its own.
+     */
     fun segment(text: String): List<Token> {
         val out = mutableListOf<Token>()
         var i = 0
         while (i < text.length) {
-            val c = text[i]
-            if (!isHan(c)) {
-                var j = i + 1
-                while (j < text.length && !isHan(text[j])) j++
-                out.add(Token(text.substring(i, j), null, null))
+            if (!hanAt(text, i)) {
+                var j = i + width(text, i)
+                while (j < text.length && !hanAt(text, j)) j += width(text, j)
+                Regex("\\s+|\\S+").findAll(text.substring(i, j)).forEach { out.add(Token(it.value, null, null)) }
                 i = j
                 continue
             }
+            val ends = hanRunEnds(text, i, MAX_WORD)
+            var k = ends.size - 1
             var matched: Entry? = null
-            var len = minOf(MAX_WORD, text.length - i)
-            while (len >= 1) {
-                val cand = text.substring(i, i + len)
-                if (cand.all { isHan(it) }) {
-                    val e = lookup(cand)
-                    if (e != null) {
-                        matched = e
-                        break
-                    }
+            while (k >= 0) {
+                val e = lookup(text.substring(i, ends[k]))
+                if (e != null) {
+                    matched = e
+                    break
                 }
-                len--
+                k--
             }
             if (matched != null) {
-                out.add(Token(text.substring(i, i + len), matched.pinyin, matched.gloss))
-                i += len
+                out.add(Token(text.substring(i, ends[k]), matched.pinyin, matched.gloss))
+                i = ends[k]
             } else {
-                out.add(Token(c.toString(), null, null))
-                i++
+                val e = ends.firstOrNull() ?: (i + width(text, i))
+                out.add(Token(text.substring(i, e), null, null))
+                i = e
             }
         }
         return out

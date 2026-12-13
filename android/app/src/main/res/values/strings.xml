@@ -67,4 +67,43 @@
     <string name="card_saved">Saved ✓</string>
     <string name="card_ask_ai">Ask AI</string>
     <string name="card_thinking">Thinking…</string>
+
+    <string name="brand_sub" translatable="false">Sub</string>
+    <string name="brand_twin" translatable="false">twin</string>
+    <string name="version_label">version %1$s</string>
+    <string name="words_exported">Words saved as CSV.</string>
+    <string name="words_export_failed">Could not save the file.</string>
+    <string name="no_app">No app on this phone can open that.</string>
+    <string name="old_android">This phone runs Android 10 or older: Netflix and Crunchyroll need Android 11, YouTube works.</string>
+    <string name="text_size_value">%1$d sp</string>
+    <string name="diag_title">Diagnostics</string>
+    <string name="sw_diag">Show a status line on the panel</string>
+    <string name="diag_hint">The grey line says what Subtwin sees: the app, whether it found the player, the screenshot and the text recognition. Send it (or a screenshot) if something does not work.</string>
+    <string name="share_diag">Share diagnostics</string>
+    <string name="diag_empty">Nothing recorded yet. Play a video with subtitles first.</string>
+    <string name="pair_row">%1$s\n&gt; %2$s</string>
+    <string name="pair_same">Pick two different languages.</string>
+    <string name="pair_exists">You already have this pair.</string>
+    <string name="site_pick">Which platform is your key from?</string>
+    <string name="server_optional">Server address (leave empty for the default)</string>
+    <string name="optional">(optional)</string>
+    <string name="load_models">Load models</string>
+    <string name="no_models">The provider listed no models.</string>
+    <string name="tap_model">Tap a model to use it.</string>
+    <string name="google_note">Free, no key. If Google says \"too many requests\" (it limits busy networks), the phone translator takes over for a while.</string>
+    <string name="device_note">Free and offline, never rate limited. Each language downloads once (about 30 MB). Quality is below Google and AI models.</string>
+    <string name="test_result">%1$s\n%2$s</string>
+    <string name="ai_needs_llm">Ask AI needs an AI model: pick one here.</string>
+    <string name="speed_note">Follow the video reads Netflix\'s speed button and YouTube\'s speed menu while it is open.</string>
+    <string name="words_all">All</string>
+    <string name="words_study">To study</string>
+    <string name="words_known">Known</string>
+    <string name="words_search">Search</string>
+    <string name="words_count">%1$d words</string>
+    <string name="words_remove_q">Remove \"%1$s\" from your words?</string>
+    <string name="cancel">Cancel</string>
+    <string name="chip_voice_on">Voice on</string>
+    <string name="chip_voice_off">Voice off</string>
+    <string name="card_close">Close</string>
+    <string name="note_phone_fallback">Google is busy, the phone translator is standing in.</string>
 </resources>

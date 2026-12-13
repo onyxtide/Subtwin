@@ -12,9 +12,17 @@ app built around an accessibility service.
 | Netflix | The text is drawn, not exposed. Subtwin takes a screenshot of the display (Netflix blacks out only the video, the subtitle stays visible) and reads it with ML Kit OCR on the phone. |
 | Crunchyroll | Same: screenshot of the `exo_subtitles` area and on-device OCR. |
 
-OCR runs every 0.7 s while the player is on screen and its controls are hidden,
-and needs Android 11 or newer. Screenshots never leave the phone. Text typed
-into edit or password fields is never read.
+OCR runs about once a second while the player is on screen (Android limits
+accessibility screenshots), off the main thread, and needs Android 11 or newer.
+While the player's buttons show, text on them is dropped. The OCR model follows
+the language you learn: Chinese (also reads Latin script), Japanese, Korean or
+Devanagari (the last three download through Google Play services on first use).
+Screenshots never leave the phone. Text typed into edit or password fields is
+never read.
+
+A grey status line on the panel (Settings > Start > Diagnostics, on by default
+in test builds) says what Subtwin sees: the app, whether it found the player,
+the screenshot and the OCR result. Share diagnostics sends the recent log.
 
 ## What it does
 
@@ -26,14 +34,17 @@ into edit or password fields is never read.
   the panel to switch.
 - Tap a word: word card with pinyin, dictionary gloss (CC-CEDICT), translation,
   Listen, Known, Save and Ask AI.
-- Known words hide their pinyin (optional). Words tab lists Known and To study
-  words, with CSV export.
+- Known words hide their pinyin (optional). Words tab: filter (Known, To study),
+  search, listen, and CSV export to a file you pick.
 - Spoken Captions: reads each line aloud, following the video speed (or a fixed
   speed). Voices: the phone's own (free), OpenAI-compatible server, Gemini TTS,
   OpenAI TTS, ElevenLabs.
-- Translation: free Google by default, or your own key for Gemini, Claude,
+- Translation: free Google by default. When Google answers "too many requests",
+  the phone's offline translator (ML Kit) stands in; its languages download once
+  on Wi-Fi. It can also be picked as the main translator. Or your own key for Gemini, Claude,
   OpenAI, Groq, Mistral, DeepL, OpenRouter, Grok, Qwen, DeepSeek, GLM, Kimi,
-  Doubao, SiliconFlow, or any OpenAI-compatible server (local AI). A separate AI
+  Doubao, SiliconFlow, or any OpenAI-compatible server (local AI), with Load
+  models and a China / Global switch where a provider has both. A separate AI
   model can be picked for word cards. Keys stay in the app's private storage.
 
 ## Modules
