@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "关闭双语字幕"
+    "message": "在这个网站关闭双语字幕"
   },
   "toggleTurnOn": {
-    "message": "开启双语字幕"
+    "message": "在这个网站开启双语字幕"
   },
   "handleTitle": {
     "message": "拖动移动字幕 · 双击复位"
@@ -1983,5 +1983,17 @@
   },
   "ocrAreaHint": {
     "message": "只读取字幕所在的那一条区域。要移动它，请在播放器中打开 Subtwin 菜单，选择「字幕在画面中的位置」。"
+  },
+  "byoErrNotChat": {
+    "message": "这个模型不能翻译字幕：它不是对话模型（比如语音转写或语音合成模型）。请从列表里换一个。"
+  },
+  "siteOffNote": {
+    "message": "已在 $SITE$ 用播放器按钮关闭。点这里重新打开。",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

@@ -521,6 +521,27 @@ function sendToTab(tabId, msg, waitMs) {
   });
 }
 
+// ---- switched off for this site ---------------------------------------------
+// The player button turns Subtwin off for one site only (siteOff). The switch
+// at the top of this popup is the master and stays on, so without this line
+// the popup would say "on" over a player that shows nothing.
+function paintSiteOff(r) {
+  const btn = $("siteOff");
+  if (!btn) return;
+  const off = !!(r && r.ok && r.siteOff && r.site);
+  btn.hidden = !off;
+  if (!off) return;
+  btn.textContent = tsub("siteOffNote", [r.siteName || r.site],
+    "Off on " + (r.siteName || r.site) + ". Turn it back on here");
+  btn.onclick = () => {
+    chrome.storage.sync.get({ siteOff: {} }, (got) => {
+      const map = Object.assign({}, (got && got.siteOff) || {});
+      delete map[r.site];
+      chrome.storage.sync.set({ siteOff: map }, () => { btn.hidden = true; });
+    });
+  };
+}
+
 // ---- engine status line ----------------------------------------------------
 // One quiet line under the engine select. Priority: rate-limited (amber, any
 // engine) > auto's per-video decision (muted) > hidden. Reads the limit gate
@@ -598,6 +619,7 @@ async function paintEngineStatus() {
     : null;
   if (r && r.ok) noteTabLang(r.lang);
   paintSumBtn(r);
+  paintSiteOff(r);
 
   const onByo = state.engine === "byo";
   let limited = false;

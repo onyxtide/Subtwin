@@ -1871,6 +1871,51 @@ function anthropicText(data) {
   return blocks.filter((b) => b && b.type === "text").map((b) => b.text || "").join("");
 }
 
+// Request fields a server refused for one model, learned from its own 400s:
+// endpoint|model -> { noTemp, effort }. Lives as long as the worker does.
+const llmParamFix = new Map();
+function isOpenAiHost(endpoint) {
+  try { return new URL(endpoint).hostname === "api.openai.com"; } catch (_e) { return false; }
+}
+// OpenAI's reasoning models think before every answer unless told not to:
+// seconds per subtitle line, and a 400 for any temperature but 1. GPT-5.1 and
+// later (GPT-6 included) take "none"; the first GPT-5 models take "minimal".
+// Anything else gets no field at all, and chatFixFor below corrects a guess
+// the server disagrees with.
+function openAiEffort(model) {
+  const id = String(model || "");
+  if (/^gpt-(?:5\.\d|6)/.test(id)) return "none";
+  if (/^gpt-5(?:-|$)/.test(id)) return "minimal";
+  return "";
+}
+// GPT-OSS (on Groq and elsewhere) reasons too, and takes "low": enough for a
+// subtitle line, and the answer is not spent on thinking.
+function defaultEffort(target) {
+  if (isOpenAiHost(target.endpoint)) return openAiEffort(target.model);
+  return /gpt-oss/i.test(String(target.model || "")) ? "low" : "";
+}
+function chatBody(target, messages, fix) {
+  const body = { model: target.model, messages, stream: false };
+  const effort = fix && fix.effort !== undefined ? fix.effort : defaultEffort(target);
+  if (effort) body.reasoning_effort = effort;
+  if (!(fix && fix.noTemp)) body.temperature = 0.2;
+  return Object.assign(body, target.provider.extraBody || {});
+}
+// After a 400 that names a field we sent: the request to try instead, or null
+// when the refusal is about something else (a wrong model name, a bad key).
+// "Unsupported value: 'temperature' does not support 0.2 with this model" is
+// the shape OpenAI's reasoning models answer with.
+function chatFixFor(detail, body, fix) {
+  const d = String(detail || "");
+  if (/temperature/i.test(d) && "temperature" in body) {
+    return Object.assign({}, fix, { noTemp: true });
+  }
+  if (/reasoning[_ ]?effort/i.test(d) && body.reasoning_effort) {
+    return Object.assign({}, fix, { effort: body.reasoning_effort === "none" ? "minimal" : "" });
+  }
+  return null;
+}
+
 // opts.bareOk   accept a single unnumbered line (single-text calls only)
 // opts.aligned  use the fragment-splitting prompt instead of the plain one
 // opts.messages override the prompt entirely (export's grouped protocol)
@@ -1883,31 +1928,42 @@ async function llmOnce(texts, targetLang, target, opts) {
   const anthropic = isAnthropicApi(target.provider, target.endpoint);
   // extraBody carries provider-specific switches (see providers.js): notably
   // DashScope's enable_thinking:false, worth ~4x on latency.
-  const body = anthropic
-    ? Object.assign(anthropicBody(target.model, messages), target.provider.extraBody || {})
-    : Object.assign({
-      model: target.model,
-      messages,
-      temperature: 0.2,
-      stream: false
-    }, target.provider.extraBody || {});
   const headers = Object.assign({ "Content-Type": "application/json" }, llmAuthHeaders(target));
+  const fixKey = target.endpoint + "|" + target.model;
 
   let res;
-  try {
-    res = await fetch(target.endpoint + (anthropic ? "/messages" : "/chat/completions"), {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-      // Without this a hung socket owns the "Testing…" button, and later the
-      // lane, until the worker is killed. The read-aloud side has had it since
-      // it shipped; this side had none at all.
-      signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
-    });
-  } catch (e) {
-    throw tag(new Error("llm fetch failed"), { netfail: true, timedOut: isTimeout(e), code: "netfail" });
+  // A server that refuses one field by name (a sampling value a reasoning
+  // model will not take, an effort level an older model does not know) gets
+  // the same request again without it, and the answer is remembered for this
+  // model, so the refusal costs one round trip once, not one per line.
+  for (let attempt = 0; ; attempt++) {
+    const fix = llmParamFix.get(fixKey) || {};
+    const body = anthropic
+      ? Object.assign(anthropicBody(target.model, messages), target.provider.extraBody || {})
+      : chatBody(target, messages, fix);
+    try {
+      res = await fetch(target.endpoint + (anthropic ? "/messages" : "/chat/completions"), {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+        // Without this a hung socket owns the "Testing…" button, and later the
+        // lane, until the worker is killed. The read-aloud side has had it since
+        // it shipped; this side had none at all.
+        signal: AbortSignal.timeout(BYO_TIMEOUT_MS)
+      });
+    } catch (e) {
+      throw tag(new Error("llm fetch failed"), { netfail: true, timedOut: isTimeout(e), code: "netfail" });
+    }
+    try {
+      await throwForStatus(res, "llm");
+      break;
+    } catch (err) {
+      const next = !anthropic && attempt < 3 && err && err.code === "badRequest"
+        ? chatFixFor(err.detail, body, fix) : null;
+      if (!next) throw err;
+      llmParamFix.set(fixKey, next);
+    }
   }
-  await throwForStatus(res, "llm");
 
   let data;
   try {
@@ -2371,6 +2427,7 @@ function redactSecrets(text) {
 // been told to allow us). Merging them cost a real user two rounds of checking
 // a key that was never wrong, and cost us the ability to tell from his report
 // which of the two he had actually hit.
+const NOT_CHAT_RE = /not a chat model|not supported in the v1\/chat\/completions|only supported in v1\/responses|use v1\/completions|does not support (?:chat|the chat)/i;
 async function throwForStatus(res, who) {
   if (res.ok) return;
   const s = res.status;
@@ -2410,6 +2467,13 @@ async function throwForStatus(res, who) {
       : (s === 429 || s === 503) ? "limited" : (s >= 500 ? "server" : "limited");
     throw tag(new Error(who + " limited " + s),
       { rateLimited: true, code: code, detail: detail });
+  }
+  // A transcription, speech or completions-only model picked from the list
+  // answers with a sentence about endpoints ("This is not a chat model and
+  // thus not supported in the v1/chat/completions endpoint"). It is the model
+  // that does not fit, not the address: say that.
+  if ((s === 400 || s === 404) && NOT_CHAT_RE.test(detail)) {
+    throw tag(new Error(who + " not a chat model " + s), { badRequest: true, code: "notChat", detail: detail });
   }
   throw tag(new Error(who + " http " + s + " " + detail), {
     badRequest: true, code: s === 400 || s === 404 ? "badRequest" : "http", detail: detail
@@ -3796,10 +3860,11 @@ async function ensureOcrDoc() {
   await ocrDocOpening;
 }
 const OCR_LANG_RE = /^[a-z]{3}(?:_[a-z]{3,4})?$/;
-async function ocrLocal(op, lang, image) {
+async function ocrLocal(op, lang, image, psm) {
   if (!OCR_LANG_RE.test(String(lang || ""))) return { ok: false, code: "nolang" };
   await ensureOcrDoc();
-  const r = await chrome.runtime.sendMessage({ target: "ocr-offscreen", op, lang, image });
+  const r = await chrome.runtime.sendMessage({ target: "ocr-offscreen", op, lang, image,
+    psm: psm === "7" ? "7" : "6" });
   return r || { ok: false, code: "ocr" };
 }
 // One line of instruction, the strip as an image. The answer is the text as
@@ -3836,7 +3901,7 @@ function onOcrMessage(msg, sender, sendResponse) {
   if (msg.type === "ocrPrepare") job = ocrLocal("prepare", msg.lang, "");
   else if (!image) job = Promise.resolve({ ok: false, code: "badImage" });
   else if (msg.engine === "ai") job = cfgReady.then(() => ocrAi(image));
-  else job = ocrLocal("read", msg.lang, image);
+  else job = ocrLocal("read", msg.lang, image, msg.psm);
   job.then((r) => sendResponse(r), (e) => sendResponse({ ok: false, code: (e && e.code) || "ocr" }));
   return true;
 }
@@ -4110,7 +4175,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((err) => sendResponse({
         ok: false,
         code: (err && err.code) || "failed",
-        error: String(err)
+        error: String(err),
+        detail: (err && err.detail) || ""
       }));
     return true;
   }

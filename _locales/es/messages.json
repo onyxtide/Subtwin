@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Desactivar subtítulos duales"
+    "message": "Desactivar subtítulos dobles en este sitio"
   },
   "toggleTurnOn": {
-    "message": "Activar subtítulos duales"
+    "message": "Activar subtítulos dobles en este sitio"
   },
   "handleTitle": {
     "message": "Arrastra para mover · doble clic para restablecer"
@@ -1988,5 +1988,17 @@
   },
   "ocrAreaHint": {
     "message": "Solo se lee la franja donde están los subtítulos. Para moverla, abre el menú de Subtwin en el reproductor y elige «Dónde están los subtítulos en la imagen»."
+  },
+  "byoErrNotChat": {
+    "message": "Este modelo no puede traducir subtítulos: no es un modelo de chat (por ejemplo, uno de transcripción o de voz). Elige otro de la lista."
+  },
+  "siteOffNote": {
+    "message": "Desactivado en $SITE$ con el botón del reproductor. Haz clic para volver a activarlo.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Dezactivează subtitrările bilingve"
+    "message": "Dezactivează subtitrările duble pe acest site"
   },
   "toggleTurnOn": {
-    "message": "Activează subtitrările bilingve"
+    "message": "Activează subtitrările duble pe acest site"
   },
   "handleTitle": {
     "message": "Trage pentru a muta · dublu clic pentru a reseta"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Se citește doar banda cu subtitrări. Ca s-o muți, deschide meniul Subtwin din player și alege „Unde sunt subtitrările în imagine”."
+  },
+  "byoErrNotChat": {
+    "message": "Acest model nu poate traduce subtitrări: nu este un model de chat (de exemplu, unul de transcriere sau de voce). Alege altul din listă."
+  },
+  "siteOffNote": {
+    "message": "Dezactivat pe $SITE$ din butonul playerului. Dă clic pentru a-l reactiva.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

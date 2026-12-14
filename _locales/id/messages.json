@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Matikan subtitle ganda"
+    "message": "Matikan subtitle ganda di situs ini"
   },
   "toggleTurnOn": {
-    "message": "Nyalakan subtitle ganda"
+    "message": "Nyalakan subtitle ganda di situs ini"
   },
   "handleTitle": {
     "message": "Geser untuk pindah · klik ganda untuk reset"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Hanya strip tempat subtitle berada yang dibaca. Untuk memindahkannya, buka menu Subtwin di pemutar lalu pilih \"Letak subtitle di gambar\"."
+  },
+  "byoErrNotChat": {
+    "message": "Model ini tidak bisa menerjemahkan subtitle: ini bukan model chat (misalnya model transkripsi atau suara). Pilih model lain dari daftar."
+  },
+  "siteOffNote": {
+    "message": "Dimatikan di $SITE$ lewat tombol pemutar. Klik untuk menyalakannya lagi.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

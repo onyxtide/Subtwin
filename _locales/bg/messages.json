@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Изключи двойните субтитри"
+    "message": "Изключи двойните субтитри на този сайт"
   },
   "toggleTurnOn": {
-    "message": "Включи двойните субтитри"
+    "message": "Включи двойните субтитри на този сайт"
   },
   "handleTitle": {
     "message": "Влачи · двоен клик нулира"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Чете се само лентата със субтитрите. За да я преместите, отворете менюто на Subtwin в плейъра и изберете „Къде са субтитрите в картината“."
+  },
+  "byoErrNotChat": {
+    "message": "Този модел не може да превежда субтитри: не е чат модел (например модел за транскрипция или реч). Изберете друг от списъка."
+  },
+  "siteOffNote": {
+    "message": "Изключено в $SITE$ с бутона на плейъра. Щракнете, за да се включи отново.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

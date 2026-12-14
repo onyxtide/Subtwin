@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Slå tosprogede undertekster fra"
+    "message": "Slå dobbelte undertekster fra på dette websted"
   },
   "toggleTurnOn": {
-    "message": "Slå tosprogede undertekster til"
+    "message": "Slå dobbelte undertekster til på dette websted"
   },
   "handleTitle": {
     "message": "Træk · dobbeltklik nulstil"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Kun striben med underteksterne læses. Vil du flytte den, så åbn Subtwin-menuen i afspilleren og vælg \"Hvor underteksterne er i billedet\"."
+  },
+  "byoErrNotChat": {
+    "message": "Denne model kan ikke oversætte undertekster: det er ikke en chatmodel (for eksempel en transskriptions- eller talemodel). Vælg en anden fra listen."
+  },
+  "siteOffNote": {
+    "message": "Slået fra på $SITE$ med knappen i afspilleren. Klik for at slå til igen.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

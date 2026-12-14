@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "I-off ang dobleng subtitle"
+    "message": "I-off ang dobleng subtitle sa site na ito"
   },
   "toggleTurnOn": {
-    "message": "I-on ang dobleng subtitle"
+    "message": "I-on ang dobleng subtitle sa site na ito"
   },
   "handleTitle": {
     "message": "I-drag · double-click i-reset"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Ang guhit lang kung nasaan ang subtitle ang binabasa. Para ilipat ito, buksan ang Subtwin menu sa player at piliin ang \"Nasaan ang subtitle sa larawan\"."
+  },
+  "byoErrNotChat": {
+    "message": "Hindi makapagsasalin ng subtitle ang modelong ito: hindi ito chat model (halimbawa, modelo para sa transcription o boses). Pumili ng iba sa listahan."
+  },
+  "siteOffNote": {
+    "message": "Naka-off sa $SITE$ gamit ang button ng player. I-click para i-on ulit.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

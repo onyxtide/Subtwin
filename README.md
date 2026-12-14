@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.1. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.2. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
 ## 🆕 New in 1.8
 
@@ -24,6 +24,14 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 | 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
 
 When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+**Fixed in 1.8.2**
+
+- **Off on one site, on everywhere else.** The player button now turns Subtwin off only on the site you are on, so you can keep YouTube plain and still get dual subtitles on bilibili. When a site is off, the popup on that site says so and turns it back on with one click.
+- **Picture reading keeps up.** A new line in the same place as the last one no longer leaves the previous line on screen. The reader finds the line wherever it sits in the strip, in white, yellow, coloured or dark lettering, and reads it even while the scene behind it moves. On our test videos the right line is on screen about three times as long as in 1.8.1.
+- **OpenAI's newer models work.** Models that accept only their default sampling setting (the GPT 6 family and other reasoning models) no longer fail "Save and test": Subtwin adjusts the request once and remembers it for that model.
+- **Clear words for the wrong kind of model.** Picking a transcription, speech, image or embedding model now says plainly that it is not a chat model Subtwin can use, and those models no longer appear in the list.
+- **Suggested models you can rely on.** The suggested models for each provider were checked against the providers' own pages. Groq now suggests its free-tier gpt-oss models (its Llama models left the free plan), and Gemini, Qwen and Mistral suggest only current model names.
 
 **Fixed in 1.8.1**
 
@@ -163,7 +171,7 @@ extension, so words move between Chrome and the phone. It is in testing; see
 
 - **Toolbar icon**: the popup with languages, translation engine, layout and per-line styling.
 - **Gear icon** in the popup: the full settings page (languages, translation service, Word Hovering, Word Thesaurus, Spoken Captions, fonts, about).
-- **Player button**: turns Subtwin on or off. The arrow next to it opens the quick menu (Spoken Captions, load a subtitle file, read the subtitles in the picture and where they are, where the subtitles come from).
+- **Player button**: turns Subtwin on or off on that site (the other sites keep their own setting). The arrow next to it opens the quick menu (Spoken Captions, load a subtitle file, read the subtitles in the picture and where they are, where the subtitles come from).
 - **Drag** the subtitle box to move it, drag its edges to resize it, and double-click the handle to reset it.
 
 ## 🔒 Privacy

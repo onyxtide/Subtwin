@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Kétnyelvű feliratok kikapcsolása"
+    "message": "Kettős felirat kikapcsolása ezen az oldalon"
   },
   "toggleTurnOn": {
-    "message": "Kétnyelvű feliratok bekapcsolása"
+    "message": "Kettős felirat bekapcsolása ezen az oldalon"
   },
   "handleTitle": {
     "message": "Húzd · duplaklikk vissza"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Csak a feliratsáv kerül olvasásra. Áthelyezéséhez nyisd meg a lejátszóban a Subtwin menüt, és válaszd ezt: „Hol vannak a feliratok a képen”."
+  },
+  "byoErrNotChat": {
+    "message": "Ez a modell nem tud feliratot fordítani: nem csevegőmodell (például átírási vagy beszédmodell). Válassz másikat a listából."
+  },
+  "siteOffNote": {
+    "message": "A lejátszó gombjával kikapcsolva itt: $SITE$. Kattints a visszakapcsoláshoz.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }
