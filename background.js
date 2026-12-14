@@ -1808,33 +1808,94 @@ function llmMessages(texts, targetLang) {
   ];
 }
 
+// Anthropic's Messages API. The named Claude provider declares it; a custom
+// endpoint pointed at api.anthropic.com gets it too, because that host's
+// OpenAI-compatible layer is the one that refused our requests.
+function isAnthropicApi(provider, endpoint) {
+  if (provider && provider.protocol === "anthropic") return true;
+  try { return /(^|\.)anthropic\.com$/i.test(new URL(endpoint).hostname); } catch (_e) { return false; }
+}
+// Auth for a chat endpoint. Anthropic takes the key in x-api-key and needs a
+// version header; everyone else takes a Bearer token. No key (keyless custom
+// endpoint) means no auth header at all: "Bearer " with nothing after it is
+// the shape some servers 401 on.
+function llmAuthHeaders(target) {
+  const extra = target.provider.extraHeaders || {};
+  if (isAnthropicApi(target.provider, target.endpoint)) {
+    return Object.assign({ "anthropic-version": "2023-06-01" },
+      target.key ? { "x-api-key": target.key } : {}, extra);
+  }
+  return Object.assign(target.key ? { Authorization: "Bearer " + target.key } : {}, extra);
+}
+// An OpenAI-shaped image part ({type:"image_url", image_url:{url:"data:..."}})
+// as an Anthropic image block. Text parts already share a shape.
+function anthropicContent(content) {
+  if (!Array.isArray(content)) return String(content == null ? "" : content);
+  return content.map((part) => {
+    const url = part && part.type === "image_url" && part.image_url && part.image_url.url;
+    const m = url && /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(url);
+    if (m) return { type: "image", source: { type: "base64", media_type: m[1], data: m[2] } };
+    return part;
+  });
+}
+// Thinking settings that keep a subtitle call fast on every Claude model the
+// list can offer. No temperature: Haiku 5.5 and Sonnet 5.5 answer a 400 to any
+// non-default value, and the API is retiring the field on every model.
+// Haiku 5.x may switch thinking off. Models from 4.6 on that think by default
+// (and refuse "disabled") are kept short with effort low. Older ones (Haiku
+// 4.5, Sonnet/Opus 4.5 and before) do not think unless asked and reject effort.
+function anthropicThinking(model) {
+  const id = String(model || "");
+  if (/^claude-haiku-5/.test(id)) return { thinking: { type: "disabled" } };
+  const old = /^claude-(?:[23]|instant|(?:haiku|sonnet|opus)-4-5|opus-4-1|(?:sonnet|opus)-4-(?:0|20\d{6}))/.test(id);
+  return old ? {} : { output_config: { effort: "low" } };
+}
+function anthropicBody(model, messages) {
+  const system = messages.filter((m) => m.role === "system")
+    .map((m) => (typeof m.content === "string" ? m.content : "")).filter(Boolean).join("\n\n");
+  const rest = messages.filter((m) => m.role !== "system")
+    .map((m) => ({ role: m.role, content: anthropicContent(m.content) }));
+  // max_tokens is required here. It is a ceiling, not a spend: thinking (when
+  // the model does any) counts against it, so leave room.
+  return Object.assign({ model, max_tokens: 8192, messages: rest },
+    system ? { system } : {}, anthropicThinking(model));
+}
+// The answer's text blocks. A refusal is a stop reason, not an error status,
+// and a reply cut at max_tokens is half an answer: both get a code of their own.
+function anthropicText(data) {
+  if (data && data.stop_reason === "refusal") {
+    throw tag(new Error("llm refused"), { badShape: true, code: "badShape" });
+  }
+  const blocks = Array.isArray(data && data.content) ? data.content : null;
+  if (!blocks) throw tag(new Error("llm bad shape"), { badShape: true, code: "badShape" });
+  return blocks.filter((b) => b && b.type === "text").map((b) => b.text || "").join("");
+}
+
 // opts.bareOk   accept a single unnumbered line (single-text calls only)
 // opts.aligned  use the fragment-splitting prompt instead of the plain one
 // opts.messages override the prompt entirely (export's grouped protocol)
 // opts.unpack   override the reply parser to match those messages
 async function llmOnce(texts, targetLang, target, opts) {
   const bareOk = !!(opts && opts.bareOk);
+  const messages = (opts && opts.messages) ? opts.messages
+    : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
+    : llmMessages(texts, targetLang);
+  const anthropic = isAnthropicApi(target.provider, target.endpoint);
   // extraBody carries provider-specific switches (see providers.js): notably
   // DashScope's enable_thinking:false, worth ~4x on latency.
-  const body = Object.assign({
-    model: target.model,
-    messages: (opts && opts.messages) ? opts.messages
-      : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
-      : llmMessages(texts, targetLang),
-    temperature: 0.2,
-    stream: false
-  }, target.provider.extraBody || {});
-  const headers = Object.assign(
-    { "Content-Type": "application/json" },
-    // No key (keyless custom endpoint) means no Authorization header at all:
-    // "Bearer " with nothing after it is the shape some servers 401 on.
-    target.key ? { Authorization: "Bearer " + target.key } : {},
-    target.provider.extraHeaders || {}
-  );
+  const body = anthropic
+    ? Object.assign(anthropicBody(target.model, messages), target.provider.extraBody || {})
+    : Object.assign({
+      model: target.model,
+      messages,
+      temperature: 0.2,
+      stream: false
+    }, target.provider.extraBody || {});
+  const headers = Object.assign({ "Content-Type": "application/json" }, llmAuthHeaders(target));
 
   let res;
   try {
-    res = await fetch(target.endpoint + "/chat/completions", {
+    res = await fetch(target.endpoint + (anthropic ? "/messages" : "/chat/completions"), {
       method: "POST",
       headers,
       body: JSON.stringify(body),
@@ -1863,9 +1924,9 @@ async function llmOnce(texts, targetLang, target, opts) {
     }
     throw tag(new Error("llm bad json"), { badShape: true, code: "badShape" });
   }
-  const choice = data && data.choices && data.choices[0];
+  const choice = !anthropic && data && data.choices && data.choices[0];
   const msg = (choice && choice.message) || null;
-  const content = stripThinking((msg && msg.content) || "");
+  const content = stripThinking(anthropic ? anthropicText(data) : ((msg && msg.content) || ""));
   // A reasoning model can spend the whole answer on its chain of thought and
   // hand back an empty content field. Splitting the batch cannot fix that:
   // it is a model choice, so say which problem it is and stop.
@@ -3203,13 +3264,11 @@ async function byoTest(targetLang) {
 async function byoModels(providerId) {
   const t = await resolveByo({ needModel: false, provider: providerId });
   if (t.provider.kind === "deepl") return { models: [] };
-  const headers = Object.assign(
-    t.key ? { Authorization: "Bearer " + t.key } : {},   // keyless custom: no header
-    t.provider.extraHeaders || {}
-  );
+  // Anthropic's /models wants the same x-api-key + version headers as a call.
+  const headers = llmAuthHeaders(t);
   let res;
   try {
-    res = await fetch(t.endpoint + "/models",
+    res = await fetch(t.endpoint + "/models" + (isAnthropicApi(t.provider, t.endpoint) ? "?limit=100" : ""),
       { headers, signal: AbortSignal.timeout(BYO_LIST_TIMEOUT_MS) });
   } catch (_e) {
     throw tag(new Error("models fetch failed"), { netfail: true, code: "netfail" });

@@ -121,4 +121,8 @@
     <string name="sw_pair_auto">Escolher o par pelo idioma do vídeo</string>
     <string name="panel_width">Largura do painel</string>
     <string name="note_kept_off">Movido para cima das legendas para que o Subtwin continue lendo.</string>
+    <string name="prov_google">Google Tradutor (grátis, sem chave)</string>
+    <string name="prov_device">Tradutor do celular (grátis, offline)</string>
+    <string name="prov_custom">Personalizado (compatível com OpenAI) / IA local</string>
+    <string name="tts_phone">As vozes do seu celular (grátis)</string>
 </resources>

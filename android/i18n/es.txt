@@ -115,3 +115,7 @@ tone_both|Pinyin y caracteres
 sw_pair_auto|Elegir el par según el idioma del vídeo
 panel_width|Ancho del panel
 note_kept_off|Movido encima de los subtítulos para que Subtwin pueda seguir leyéndolos.
+prov_google|Google Translate (gratis, sin clave)
+prov_device|Traductor del móvil (gratis, sin conexión)
+prov_custom|Personalizado (compatible con OpenAI) / IA local
+tts_phone|Las voces de tu móvil (gratis)

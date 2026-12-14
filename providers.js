@@ -80,8 +80,14 @@
       models: ["claude-haiku-5-5", "claude-sonnet-5-5"],
       keyUrl: "https://platform.claude.com/settings/keys",
       pricingUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-      // Anthropic blocks browser-originated calls unless this opt-in is present.
-      // UNVERIFIED: no key on hand; see 01-S3实测结果.md §3.
+      // Spoken to in Anthropic's own Messages API (POST /messages, x-api-key,
+      // anthropic-version), not the OpenAI-compatible layer: that layer passed
+      // our temperature through, and Haiku 5.5 / Sonnet 5.5 answer a 400 to any
+      // non-default sampling value, which the user saw as "the endpoint refused
+      // the request". background.js builds the request from this flag.
+      protocol: "anthropic",
+      // Anthropic blocks browser-originated calls unless this opt-in is present
+      // (the worker's fetch still carries the extension's Origin).
       extraHeaders: { "anthropic-dangerous-direct-browser-access": "true" },
       tint: "#D97757", initials: "C"
     },

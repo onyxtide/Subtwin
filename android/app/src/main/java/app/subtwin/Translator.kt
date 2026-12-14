@@ -19,6 +19,23 @@ import java.util.concurrent.TimeUnit
 object Net {
     class HttpError(val code: Int, val body: String) : Exception(describe(code, body))
 
+    /**
+     * A request that can be called off from another thread. A subtitle that has
+     * already gone by must not hold a connection open for its full timeout: the
+     * phone test showed new lines stuck on "…" behind answers nobody would see.
+     */
+    class Call {
+        @Volatile var cancelled = false
+            private set
+        @Volatile internal var conn: HttpURLConnection? = null
+        fun cancel() {
+            cancelled = true
+            runCatching { conn?.disconnect() }
+        }
+    }
+    /** The call the current thread's requests belong to, if any. */
+    val current = ThreadLocal<Call?>()
+
     /** A short, readable message: never a web page dumped into the subtitle panel. */
     fun describe(code: Int, body: String): String {
         val why = when (code) {
@@ -49,7 +66,10 @@ object Net {
         body: ByteArray? = null,
         timeoutMs: Int = 15000,
     ): ByteArray {
+        val call = current.get()
+        if (call?.cancelled == true) throw java.io.InterruptedIOException("superseded")
         val c = URL(url).openConnection() as HttpURLConnection
+        call?.conn = c
         try {
             c.requestMethod = method
             c.connectTimeout = timeoutMs
@@ -66,6 +86,7 @@ object Net {
             if (code !in 200..299) throw HttpError(code, out.toString("UTF-8"))
             return out.toByteArray()
         } finally {
+            if (call?.conn === c) call.conn = null
             c.disconnect()
         }
     }
@@ -80,7 +101,7 @@ object Net {
     /** A pasted full endpoint (".../v1/chat/completions") becomes the base the app adds paths to. */
     fun cleanBase(url: String): String {
         var u = url.trim().trimEnd('/')
-        for (suffix in listOf("/chat/completions", "/completions", "/audio/speech", "/models")) {
+        for (suffix in listOf("/chat/completions", "/completions", "/messages", "/audio/speech", "/models")) {
             if (u.endsWith(suffix)) u = u.removeSuffix(suffix)
         }
         return u.trimEnd('/')
@@ -269,9 +290,24 @@ class Translator(private val prefs: Prefs) {
 
     private fun base(p: Providers.Tr) = Net.cleanBase(prefs.baseUrl(p.id)).ifBlank { p.baseUrl }
 
+    /**
+     * Claude is spoken to in Anthropic's own Messages API (POST /messages, x-api-key,
+     * anthropic-version). Its OpenAI-compatible layer passed our temperature through,
+     * and Haiku 5.5 / Sonnet 5.5 answer any non-default sampling value with HTTP 400.
+     * A custom endpoint on api.anthropic.com gets the same treatment.
+     */
+    private fun isAnthropic(p: Providers.Tr): Boolean =
+        p.id == "claude" || Regex("(^|\\.)anthropic\\.com$", RegexOption.IGNORE_CASE)
+            .containsMatchIn(runCatching { java.net.URI(base(p)).host.orEmpty() }.getOrDefault(""))
+
     private fun headers(p: Providers.Tr): Map<String, String> {
         val key = prefs.key(p.id)
         require(key.isNotBlank() || !p.needsKey) { "Add your ${p.name} key in Settings" }
+        if (isAnthropic(p)) {
+            val h = mutableMapOf("anthropic-version" to "2023-06-01")
+            if (key.isNotBlank()) h["x-api-key"] = key
+            return h
+        }
         return if (key.isNotBlank()) mapOf("Authorization" to "Bearer $key") else emptyMap()
     }
 
@@ -279,7 +315,8 @@ class Translator(private val prefs: Prefs) {
     fun listModels(p: Providers.Tr): List<String> {
         val b = base(p)
         require(b.isNotBlank()) { "Set the server address for ${p.name} first" }
-        val res = JSONObject(String(Net.request("$b/models", headers = headers(p)), Charsets.UTF_8))
+        val path = if (isAnthropic(p)) "/models?limit=100" else "/models"
+        val res = JSONObject(String(Net.request("$b$path", headers = headers(p)), Charsets.UTF_8))
         val a = res.optJSONArray("data") ?: res.optJSONArray("models") ?: JSONArray()
         return (0 until a.length()).mapNotNull { i ->
             a.optJSONObject(i)?.let { o -> o.optString("id").ifBlank { o.optString("name").removePrefix("models/") } }
@@ -292,6 +329,7 @@ class Translator(private val prefs: Prefs) {
         require(b.isNotBlank()) { "Set the server address for ${p.name} in Settings" }
         val model = prefs.model(p.id).ifBlank { p.defaultModel }
         require(model.isNotBlank()) { "Pick a model for ${p.name} in Settings (Load models)" }
+        if (isAnthropic(p)) return noDash(stripThinking(anthropicCall(p, b, model, system, user)).trim().trim('"'))
         val body = JSONObject().put("model", model)
         // OpenAI's reasoning models (any route: OpenAI, OpenRouter, custom) take only
         // the default temperature and the newer token field.
@@ -310,6 +348,35 @@ class Translator(private val prefs: Prefs) {
         val res = Net.json("$b/chat/completions", body, headers(p))
         val content = res.getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content")
         return noDash(stripThinking(content).trim().trim('"'))
+    }
+
+    /**
+     * One Messages API call. No temperature (Haiku 5.5 and Sonnet 5.5 refuse any
+     * non-default value). Thinking is kept out of the way: Haiku 5.x can switch it
+     * off; models from 4.6 on that think by default get effort "low"; older ones
+     * (Haiku 4.5, Sonnet/Opus 4.5 and before) do not think unless asked. max_tokens
+     * is required, and thinking counts against it, so it gets headroom.
+     */
+    private fun anthropicCall(p: Providers.Tr, b: String, model: String, system: String, user: String): String {
+        val body = JSONObject()
+            .put("model", model)
+            .put("max_tokens", 4096)
+            .put("system", system)
+            .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", user)))
+        val old = Regex("^claude-(?:[23]|instant|(?:haiku|sonnet|opus)-4-5|opus-4-1|(?:sonnet|opus)-4-(?:0|20\\d{6}))")
+        when {
+            model.startsWith("claude-haiku-5") -> body.put("thinking", JSONObject().put("type", "disabled"))
+            !old.containsMatchIn(model) -> body.put("output_config", JSONObject().put("effort", "low"))
+        }
+        val res = Net.json("$b/messages", body, headers(p))
+        if (res.optString("stop_reason") == "refusal") throw IllegalStateException("${p.name} declined this line")
+        val blocks = res.optJSONArray("content") ?: JSONArray()
+        return buildString {
+            for (i in 0 until blocks.length()) {
+                val o = blocks.optJSONObject(i) ?: continue
+                if (o.optString("type") == "text") append(o.optString("text"))
+            }
+        }
     }
 
     private fun llmTranslate(p: Providers.Tr, text: String, to: String): String = llmCall(

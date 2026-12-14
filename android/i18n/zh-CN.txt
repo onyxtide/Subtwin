@@ -115,3 +115,7 @@ tone_both|拼音和汉字
 sw_pair_auto|按视频的语言选择语言对
 panel_width|面板宽度
 note_kept_off|面板已移到字幕上方，这样 Subtwin 才能继续读取字幕。
+prov_google|Google 翻译（免费，无需密钥）
+prov_device|手机翻译（免费，离线）
+prov_custom|自定义（兼容 OpenAI）/ 本地 AI
+tts_phone|手机自带语音（免费）
