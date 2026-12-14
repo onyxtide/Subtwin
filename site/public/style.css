@@ -120,9 +120,9 @@ h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; margin: 0; line-
 .feats h3 { margin: 0; font-size: 19px; letter-spacing: -.01em; font-weight: 700; }
 .feats p { margin: 0; color: var(--muted); }
 .new { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--coral); border: 1px solid rgba(242, 118, 107, .45); border-radius: 6px; padding: 1px 7px; letter-spacing: .01em; }
-.shot { margin: 40px auto 0; max-width: 720px; }
+.shot { margin: 40px auto 0; max-width: 556px; }
 .shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; }
-.shot figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.shot figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
 .feats ruby { color: var(--text); font-weight: 600; }
 .feats rt { color: var(--gold); }
 
@@ -207,15 +207,19 @@ footer p { margin: 4px 0; }
 
 /* New in 1.7 */
 .feats.plain li { grid-template-columns: 1fr 1.3fr; }
-.shots { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; margin-top: 40px; align-items: start; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; align-items: start; }
 .shots .shot { margin: 0; max-width: none; }
-.shots .shot.wide { grid-column: 1 / -1; max-width: 640px; }
+/* the pair shares one frame shape, so both pictures end on the same line */
+.shots .shot:not(.wide) img { aspect-ratio: 742 / 690; object-fit: cover; object-position: top center; }
+/* the wide one sits centred below, one column wide */
+.shots .shot.wide { grid-column: 1 / -1; justify-self: center; width: calc((100% - 28px) / 2); }
 details.earlier { margin-top: 18px; }
 details.earlier > summary { cursor: pointer; color: var(--teal); font-weight: 600; padding: 10px 0; }
 @media (max-width: 920px) {
   .feats.plain li { grid-template-columns: 1fr; }
   .feats.plain li p { grid-column: 1; }
   .shots { grid-template-columns: 1fr; }
+  .shots .shot.wide { width: 100%; }
 }
 
 /* What's new page */
