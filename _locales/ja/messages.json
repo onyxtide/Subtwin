@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "バイリンガル字幕をオフ"
+    "message": "このサイトで二言語字幕をオフにする"
   },
   "toggleTurnOn": {
-    "message": "バイリンガル字幕をオン"
+    "message": "このサイトで二言語字幕をオンにする"
   },
   "handleTitle": {
     "message": "ドラッグで移動 · ダブルクリックでリセット"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "字幕のある帯だけを読み取ります。位置を変えるには、プレーヤーで Subtwin のメニューを開き「映像内の字幕の位置」を選びます。"
+  },
+  "byoErrNotChat": {
+    "message": "このモデルは字幕を翻訳できません。チャットモデルではありません（文字起こしや音声合成のモデルなど）。リストから別のモデルを選んでください。"
+  },
+  "siteOffNote": {
+    "message": "プレーヤーのボタンで $SITE$ ではオフにしています。クリックするとオンに戻ります。",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

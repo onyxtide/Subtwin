@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Izslēgt divvalodu subtitrus"
+    "message": "Izslēgt dubultos subtitrus šajā vietnē"
   },
   "toggleTurnOn": {
-    "message": "Ieslēgt divvalodu subtitrus"
+    "message": "Ieslēgt dubultos subtitrus šajā vietnē"
   },
   "handleTitle": {
     "message": "Velc · dubultklikšķis"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Tiek lasīta tikai josla ar subtitriem. Lai to pārvietotu, atskaņotājā atveriet Subtwin izvēlni un izvēlieties “Kur subtitri ir attēlā”."
+  },
+  "byoErrNotChat": {
+    "message": "Šis modelis nevar tulkot subtitrus: tas nav tērzēšanas modelis (piemēram, transkripcijas vai runas modelis). Izvēlies citu no saraksta."
+  },
+  "siteOffNote": {
+    "message": "Izslēgts vietnē $SITE$ ar atskaņotāja pogu. Noklikšķini, lai ieslēgtu atkal.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

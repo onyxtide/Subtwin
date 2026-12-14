@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Slå av tospråklige undertekster"
+    "message": "Slå av doble undertekster på dette nettstedet"
   },
   "toggleTurnOn": {
-    "message": "Slå på tospråklige undertekster"
+    "message": "Slå på doble undertekster på dette nettstedet"
   },
   "handleTitle": {
     "message": "Dra · dobbeltklikk nullstill"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Bare stripen med undertekstene leses. For å flytte den, åpne Subtwin-menyen i spilleren og velg «Hvor undertekstene er i bildet»."
+  },
+  "byoErrNotChat": {
+    "message": "Denne modellen kan ikke oversette undertekster: den er ikke en chatmodell (for eksempel en transkripsjons- eller talemodell). Velg en annen fra listen."
+  },
+  "siteOffNote": {
+    "message": "Slått av på $SITE$ med knappen i spilleren. Klikk for å slå på igjen.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

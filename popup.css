@@ -794,3 +794,6 @@ select { font-size: 15px; }
 /* Chrome injects body { font-size: 75% } into every extension page, so any
    text without its own size came out at about 11px. Pin the base here. */
 body { font-size: 14px; }
+/* Off for this site (player button): a button, so it needs a button's reset. */
+.whatsnew.siteoff { width: calc(100% - 30px); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.whatsnew.siteoff[hidden] { display: none; }

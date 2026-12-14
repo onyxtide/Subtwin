@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Turn off dual subtitles"
+    "message": "Turn off dual subtitles on this site"
   },
   "toggleTurnOn": {
-    "message": "Turn on dual subtitles"
+    "message": "Turn on dual subtitles on this site"
   },
   "handleTitle": {
     "message": "Drag to move · double-click to reset"
@@ -2065,5 +2065,19 @@
   "ocrAreaHint": {
     "message": "Only the strip where subtitles sit is read. To move it, open the Subtwin menu in the player and choose \"Where the subtitles are in the picture\".",
     "description": "Must name the player menu row menuOcrArea in quotes."
+  },
+  "byoErrNotChat": {
+    "message": "This model cannot translate subtitles: it is not a chat model (for example a transcription or speech model). Pick another one from the list.",
+    "description": "Options page: the chosen model is not a chat model (e.g. gpt-4o-transcribe)."
+  },
+  "siteOffNote": {
+    "message": "Switched off on $SITE$ from the player button. Click to turn it back on.",
+    "description": "Popup: shown when the player button switched Subtwin off on this site. $SITE$ = YouTube, bilibili...",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Disattiva i sottotitoli bilingue"
+    "message": "Disattiva i sottotitoli doppi su questo sito"
   },
   "toggleTurnOn": {
-    "message": "Attiva i sottotitoli bilingue"
+    "message": "Attiva i sottotitoli doppi su questo sito"
   },
   "handleTitle": {
     "message": "Trascina per spostare · doppio clic per reimpostare"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Viene letta solo la striscia dei sottotitoli. Per spostarla, apri il menu di Subtwin nel player e scegli «Dove sono i sottotitoli nell'immagine»."
+  },
+  "byoErrNotChat": {
+    "message": "Questo modello non può tradurre i sottotitoli: non è un modello di chat (per esempio di trascrizione o di voce). Scegline un altro dall'elenco."
+  },
+  "siteOffNote": {
+    "message": "Disattivato su $SITE$ con il pulsante del player. Fai clic per riattivarlo.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

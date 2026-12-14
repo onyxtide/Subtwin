@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Išjungti dvikalbius subtitrus"
+    "message": "Išjungti dvigubus subtitrus šioje svetainėje"
   },
   "toggleTurnOn": {
-    "message": "Įjungti dvikalbius subtitrus"
+    "message": "Įjungti dvigubus subtitrus šioje svetainėje"
   },
   "handleTitle": {
     "message": "Vilk · dukart spustelėk"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Skaitoma tik juosta su subtitrais. Norėdami ją perkelti, grotuve atidarykite Subtwin meniu ir pasirinkite „Kur subtitrai yra vaizde“."
+  },
+  "byoErrNotChat": {
+    "message": "Šis modelis negali versti subtitrų: tai ne pokalbių modelis (pavyzdžiui, transkripcijos ar kalbos modelis). Pasirinkite kitą iš sąrašo."
+  },
+  "siteOffNote": {
+    "message": "Išjungta svetainėje $SITE$ grotuvo mygtuku. Spustelėkite, kad vėl įjungtumėte.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

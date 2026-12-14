@@ -411,13 +411,21 @@ function renderModelField(p) {
   }
 }
 
-function showModelMsg(text, kind) {
+function showModelMsg(text, kind, detail) {
   const el = $("modelMsg");
   el.textContent = text || "";
   // "warn" is set by the retired-model notice below and was not in this list,
   // so the next message inherited its colour.
   el.classList.remove("ok", "err", "warn");
   if (kind) el.classList.add(kind);
+  // The provider's own words under ours, as showMsg does: "the endpoint
+  // refused" alone gave no way to tell a wrong address from a wrong key.
+  if (text && detail) {
+    const line = document.createElement("span");
+    line.className = "omsg-raw";
+    line.textContent = detail;
+    el.appendChild(line);
+  }
   el.hidden = !text;
 }
 
@@ -960,7 +968,7 @@ async function runFetchModels(pl) {
     } else {
       showModelMsg(resp && resp.code
         ? listErrText(resp.code, pl.provider)
-        : t("optModelsFailed", "拉取失败，可以直接手填模型名。"), "err");
+        : t("optModelsFailed", "拉取失败，可以直接手填模型名。"), "err", resp && resp.detail);
     }
   } finally {
     paintKeyField(pl.provider);

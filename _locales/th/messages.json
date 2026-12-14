@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "ปิดคำบรรยายคู่"
+    "message": "ปิดคำบรรยายสองภาษาบนเว็บไซต์นี้"
   },
   "toggleTurnOn": {
-    "message": "เปิดคำบรรยายคู่"
+    "message": "เปิดคำบรรยายสองภาษาบนเว็บไซต์นี้"
   },
   "handleTitle": {
     "message": "ลากเพื่อย้าย · ดับเบิลคลิกเพื่อรีเซ็ต"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "ระบบอ่านเฉพาะแถบที่มีซับไตเติล หากต้องการย้าย ให้เปิดเมนู Subtwin ในเครื่องเล่นแล้วเลือก \"ตำแหน่งซับไตเติลในภาพ\""
+  },
+  "byoErrNotChat": {
+    "message": "โมเดลนี้แปลคำบรรยายไม่ได้ เพราะไม่ใช่โมเดลแชต (เช่น โมเดลถอดเสียงหรือโมเดลเสียงพูด) โปรดเลือกโมเดลอื่นจากรายการ"
+  },
+  "siteOffNote": {
+    "message": "ปิดไว้บน $SITE$ ด้วยปุ่มในเครื่องเล่น คลิกเพื่อเปิดอีกครั้ง",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

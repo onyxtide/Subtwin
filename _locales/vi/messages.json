@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Tắt phụ đề song ngữ"
+    "message": "Tắt phụ đề song ngữ trên trang này"
   },
   "toggleTurnOn": {
-    "message": "Bật phụ đề song ngữ"
+    "message": "Bật phụ đề song ngữ trên trang này"
   },
   "handleTitle": {
     "message": "Kéo để di chuyển · nhấp đúp để đặt lại"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Chỉ đọc dải chứa phụ đề. Để di chuyển, hãy mở menu Subtwin trong trình phát và chọn \"Vị trí phụ đề trong hình\"."
+  },
+  "byoErrNotChat": {
+    "message": "Mô hình này không dịch được phụ đề: đây không phải mô hình trò chuyện (ví dụ mô hình chép lời hoặc giọng nói). Hãy chọn mô hình khác trong danh sách."
+  },
+  "siteOffNote": {
+    "message": "Đã tắt trên $SITE$ bằng nút trong trình phát. Nhấp để bật lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }
