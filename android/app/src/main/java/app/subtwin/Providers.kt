@@ -11,8 +11,9 @@ object Providers {
 
     /**
      * kind: "google" = free Google endpoint (no key), "device" = the phone's own
-     * translator (ML Kit), "llm" = OpenAI-compatible /chat/completions (Claude and
-     * Gemini through their OpenAI-compatible endpoints), "deepl" = DeepL v2.
+     * translator (ML Kit), "llm" = OpenAI-compatible /chat/completions (Gemini through
+     * its OpenAI-compatible endpoint; Claude through Anthropic's Messages API, see
+     * Translator.isAnthropic), "deepl" = DeepL v2.
      */
     data class Tr(
         val id: String,

@@ -5,7 +5,7 @@
     <string name="tab_start">Αρχή</string>
     <string name="tab_langs">Γλώσσες</string>
     <string name="tab_translate">Μετάφραση</string>
-    <string name="tab_voice">Spoken Captions</string>
+    <string name="tab_voice">Εκφώνηση</string>
     <string name="tab_words">Λέξεις</string>
 
     <string name="status_on">Το Subtwin τρέχει</string>
@@ -129,4 +129,9 @@
     <string name="sw_pair_auto">Επιλογή ζεύγους από τη γλώσσα του βίντεο</string>
     <string name="panel_width">Πλάτος πλαισίου</string>
     <string name="note_kept_off">Μετακινήθηκε πάνω από τους υπότιτλους, για να μπορεί το Subtwin να τους διαβάζει.</string>
+
+    <string name="prov_google">Google Μετάφραση (δωρεάν, χωρίς κλειδί)</string>
+    <string name="prov_device">Μεταφραστής του κινητού (δωρεάν, χωρίς σύνδεση)</string>
+    <string name="prov_custom">Δικό σου (συμβατό με OpenAI) / Τοπικό AI</string>
+    <string name="tts_phone">Οι φωνές του κινητού σου (δωρεάν)</string>
 </resources>

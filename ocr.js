@@ -56,6 +56,12 @@
     return TESS[c.split("-")[0].toLowerCase()] || "";
   }
   const CJK_TESS = /^(chi_sim|chi_tra|jpn|kor)$/;
+  // A reader language back to a language code ("chi_sim" -> "zh-CN"): the
+  // first entry of the table above wins, so each gets its plain form.
+  function langOfTess(t) {
+    for (const k of Object.keys(TESS)) if (TESS[k] === t) return k;
+    return "";
+  }
 
   // ---- the image: which pixels are subtitle text --------------------------------
   // Subtitle text is bright (white, or the yellow some uploads use) and has a
@@ -261,6 +267,8 @@
     let lastSig = null;          // the previous look
     let readSig = null;          // the strip the current text came from
     let pendingSig = null;       // changed while a read was in flight
+    let emptyLooks = 0;          // looks in a row with no text in the strip
+    let blankedMidRead = false;  // the strip went blank while a read was out
     let text = "";
     let blackSince = 0, readyLang = "", warmed = "", stateSent = "";
     let gen = 0;                 // stop() invalidates reads in flight
@@ -393,6 +401,9 @@
           return;
         }
         if (stateSent === "error") state("ready", { lang });
+        // The line left the picture while this read was out: painting it now
+        // would put a subtitle on screen that the video no longer shows.
+        if (blankedMidRead) { blankedMidRead = false; return; }
         readSig = sig;
         setText(acceptLines(r.lines || [{ text: r.text || "", conf: null }], ai ? "" : lang));
       } finally {
@@ -423,13 +434,20 @@
       const box = count ? textBox(mask, g.w, g.h) : null;
       const sig = box ? signature(mask, g.w, g.h) : null;
       if (!box) {
-        // The line went away: clear at once (the next line will be read
-        // when it has settled).
-        lastSig = null; readSig = null; pendingSig = null;
-        setText("");
-        schedule(v.paused ? 700 : 200);
+        // The line went away: clear on the second empty look in a row. One
+        // bright frame (a beach, a white wall behind the text) used to blank
+        // the line, cancel its translation on the page and force a fresh read
+        // of the same subtitle a moment later.
+        if (++emptyLooks >= 2) {
+          lastSig = null; readSig = null; pendingSig = null;
+          if (busy) blankedMidRead = true;
+          setText("");
+        }
+        schedule(v.paused ? 700 : (emptyLooks >= 2 ? 200 : 120));
         return;
       }
+      emptyLooks = 0;
+      if (!busy) blankedMidRead = false;
       const stable = sigDiff(sig, lastSig) < 0.08;
       lastSig = sig;
       if (readSig && sigDiff(sig, readSig) < 0.12) { schedule(v.paused ? 700 : 200); return; }   // same line
@@ -466,7 +484,7 @@
   }
 
   const api = Object.freeze({
-    DEFAULT_AREA, cleanArea, tessLang, textMask, textBox, signature, sigDiff, tidy, acceptLines, create,
+    DEFAULT_AREA, cleanArea, tessLang, langOfTess, textMask, textBox, signature, sigDiff, tidy, acceptLines, create,
   });
   try {
     Object.defineProperty(globalThis, "DS_OCR", { value: api, writable: false, configurable: false });

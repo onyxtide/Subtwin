@@ -123,6 +123,9 @@ class MainActivity : Activity() {
         }
         root.addView(HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
+            // A tab that runs past the edge fades out instead of looking cut off.
+            isHorizontalFadingEdgeEnabled = true
+            setFadingEdgeLength(dp(24))
             addView(tabs)
         })
         root.addView(View(this).apply { setBackgroundColor(line) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)))
@@ -317,8 +320,31 @@ class MainActivity : Activity() {
         setTextColor(ink)
         isChecked = value
         setPadding(0, dp(10), 0, dp(10))
+        // Explicit colours: on Samsung One UI the device theme drew a switch that is ON
+        // almost black, invisible on this dark background, while OFF looked lit.
+        val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+        thumbTintList = ColorStateList(states, intArrayOf(coral, Color.rgb(184, 178, 212)))
+        trackTintList = ColorStateList(states, intArrayOf(Color.argb(136, 242, 118, 107), Color.rgb(64, 56, 108)))
         setOnCheckedChangeListener { _, b -> onChange(b); SubtwinService.instance?.refresh() }
     })
+
+    /** The app's own colours on a slider, not the phone theme's blue. */
+    private fun styled(sb: SeekBar): SeekBar = sb.apply {
+        progressTintList = ColorStateList.valueOf(teal)
+        thumbTintList = ColorStateList.valueOf(coral)
+        progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(64, 56, 108))
+    }
+
+    /** A provider's name in the app's language, for the ones whose name is a description. */
+    private fun provLabel(id: String, name: String): String = when (id) {
+        "google" -> getString(R.string.prov_google)
+        "device" -> getString(R.string.prov_device)
+        "custom", "custom-speech" -> getString(R.string.prov_custom)
+        "phone" -> getString(R.string.tts_phone)
+        else -> name
+    }
+
+
 
     private fun field(label: String, value: String, hint: String = "", secret: Boolean = false, onChange: (String) -> Unit): EditText {
         body.addView(TextView(this).apply {
@@ -423,7 +449,7 @@ class MainActivity : Activity() {
         }
         heading(getString(R.string.text_size))
         val sizeLabel = para(getString(R.string.text_size_value, prefs.textSize), ink)
-        body.addView(SeekBar(this).apply {
+        body.addView(styled(SeekBar(this)).apply {
             max = 20
             progress = prefs.textSize - 12
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -439,7 +465,7 @@ class MainActivity : Activity() {
         })
         heading(getString(R.string.panel_width))
         val widthLabel = para(getString(R.string.percent_value, prefs.panelWidth), ink)
-        body.addView(SeekBar(this).apply {
+        body.addView(styled(SeekBar(this)).apply {
             max = 12
             progress = (prefs.panelWidth - 40) / 5
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -455,7 +481,7 @@ class MainActivity : Activity() {
         })
         heading(getString(R.string.bg_opacity))
         val opLabel = para(getString(R.string.percent_value, prefs.bgOpacity), ink)
-        body.addView(SeekBar(this).apply {
+        body.addView(styled(SeekBar(this)).apply {
             max = 20
             progress = prefs.bgOpacity / 5
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -528,7 +554,7 @@ class MainActivity : Activity() {
             divider()
         }
         heading(getString(R.string.pair_add))
-        val labels = Langs.ALL.map { "${it.native} (${it.en})" }
+        val labels = Langs.ALL.map { Langs.label(it.code) }
         val device = Locale.getDefault().language
         var mine = Langs.ALL.indexOfFirst { Langs.same(it.code, device) }.let { if (it >= 0) it else Langs.ALL.indexOfFirst { l -> l.code == "en" } }
         var learn = Langs.ALL.indexOfFirst { it.code == if (Langs.same(device, "en")) "es" else "en" }.coerceAtLeast(0)
@@ -651,7 +677,7 @@ class MainActivity : Activity() {
     private fun translateTab() {
         heading(getString(R.string.tr_provider))
         val list = Providers.TRANSLATE
-        spinner(list.map { "${groupName(it.tier)} · ${it.name}" }, list.indexOfFirst { it.id == prefs.trProvider }) {
+        spinner(list.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" }, list.indexOfFirst { it.id == prefs.trProvider }) {
             prefs.trProvider = list[it].id
             show(2)
         }
@@ -684,7 +710,7 @@ class MainActivity : Activity() {
         divider()
         heading(getString(R.string.ai_provider))
         val ai = Providers.AI
-        val labels = listOf(getString(R.string.ai_same)) + ai.map { "${groupName(it.tier)} · ${it.name}" }
+        val labels = listOf(getString(R.string.ai_same)) + ai.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" }
         spinner(labels, ai.indexOfFirst { it.id == prefs.aiProvider } + 1) {
             prefs.aiProvider = if (it == 0) "" else ai[it - 1].id
             show(2)
@@ -712,7 +738,7 @@ class MainActivity : Activity() {
         para(getString(R.string.speed_note), dim, 12f)
         heading(getString(R.string.tts_provider))
         val list = Providers.SPEECH
-        spinner(list.map { "${groupName(it.tier)} · ${it.name}" }, list.indexOfFirst { it.id == prefs.ttsProvider }) {
+        spinner(list.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" }, list.indexOfFirst { it.id == prefs.ttsProvider }) {
             prefs.ttsProvider = list[it].id
             show(3)
         }

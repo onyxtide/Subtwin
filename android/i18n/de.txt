@@ -115,3 +115,7 @@ tone_both|Pinyin und Schriftzeichen
 sw_pair_auto|Paar nach der Sprache des Videos wählen
 panel_width|Breite des Felds
 note_kept_off|Über die Untertitel verschoben, damit Subtwin sie weiter lesen kann.
+prov_google|Google Übersetzer (kostenlos, ohne Schlüssel)
+prov_device|Übersetzer des Handys (kostenlos, offline)
+prov_custom|Eigener Server (OpenAI-kompatibel) / Lokale KI
+tts_phone|Die Stimmen deines Handys (kostenlos)

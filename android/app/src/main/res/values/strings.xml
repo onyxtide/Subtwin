@@ -132,4 +132,9 @@
     <string name="sw_pair_auto">Pick the pair by the video\'s language</string>
     <string name="panel_width">Panel width</string>
     <string name="note_kept_off">Moved above the subtitles, so Subtwin can still read them.</string>
+
+    <string name="prov_google">Google Translate (free, no key)</string>
+    <string name="prov_device">Phone translator (free, offline)</string>
+    <string name="prov_custom">Custom (OpenAI-compatible) / Local AI</string>
+    <string name="tts_phone">Your phone\'s own voices (free)</string>
 </resources>

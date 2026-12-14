@@ -121,4 +121,8 @@
     <string name="sw_pair_auto">動画の言語でペアを選ぶ</string>
     <string name="panel_width">パネルの幅</string>
     <string name="note_kept_off">Subtwin が字幕を読み続けられるよう、パネルを字幕の上に移動しました。</string>
+    <string name="prov_google">Google 翻訳（無料、キー不要）</string>
+    <string name="prov_device">スマホの翻訳（無料、オフライン）</string>
+    <string name="prov_custom">カスタム（OpenAI 互換）/ ローカル AI</string>
+    <string name="tts_phone">スマホの音声（無料）</string>
 </resources>

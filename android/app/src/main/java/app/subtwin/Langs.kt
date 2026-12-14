@@ -97,7 +97,8 @@ object Langs {
 
     fun en(code: String) = get(code)?.en ?: code
 
-    fun label(code: String) = get(code)?.let { "${it.native} (${it.en})" } ?: code
+    /** "English", not "English (English)"; one set of brackets for Chinese. */
+    fun label(code: String) = get(code)?.let { if (it.native.equals(it.en, true)) it.native else "${it.native} · ${it.en}" } ?: code
 
     /** Same base language, ignoring script/region: zh-CN ~ zh, es ~ es-419. */
     fun same(a: String?, b: String?): Boolean {

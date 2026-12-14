@@ -115,3 +115,7 @@ tone_both|ピンインと漢字
 sw_pair_auto|動画の言語でペアを選ぶ
 panel_width|パネルの幅
 note_kept_off|Subtwin が字幕を読み続けられるよう、パネルを字幕の上に移動しました。
+prov_google|Google 翻訳（無料、キー不要）
+prov_device|スマホの翻訳（無料、オフライン）
+prov_custom|カスタム（OpenAI 互換）/ ローカル AI
+tts_phone|スマホの音声（無料）

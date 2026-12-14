@@ -20,7 +20,13 @@ or newer: about twice a second on Android 14 and newer, once a second before
 only a thin strip around it, which is faster, and goes back to the whole area
 when the strip stays empty. Text the app itself shows (buttons, menus, titles,
 episode lists) is in its accessibility tree, so OCR'd text sitting on it is
-dropped; the status bar is never read. The panel cannot sit on the subtitles
+dropped. The panel, the word card and the status bar (clock, battery) are blacked
+out of the screenshot before OCR, so they are never read, and only lines near the
+middle that look like words count (no age rating, no clock). While Netflix or
+Crunchyroll show their player controls or menus, OCR waits and the line on screen
+stays. A line that differs from the last one by an OCR slip (one character, or
+满/滿) is not translated again, and a translation that is no longer needed is
+cancelled the moment the next subtitle arrives. The panel cannot sit on the subtitles
 (OCR could not see them under it): dropped there, it slides just above them.
 When the subtitle is already in the language you learn, it shows at once and
 your language follows when the translation arrives. The OCR model follows
@@ -29,8 +35,8 @@ Devanagari (the last three download through Google Play services on first use).
 Screenshots never leave the phone. Text typed into edit or password fields is
 never read.
 
-A grey status line on the panel (Settings > Start > Diagnostics, on by default
-in test builds) says what Subtwin sees: the app, whether it found the player,
+A grey status line on the panel (Settings > Start > Diagnostics, off by default
+since 0.6.1) says what Subtwin sees: the app, whether it found the player,
 the screenshot and the OCR result. Share diagnostics sends the recent log.
 
 ## What it does

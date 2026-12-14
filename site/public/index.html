@@ -232,13 +232,22 @@
 <section id="fixes" class="fixes">
   <div class="sec-head">
     <h2>Latest fixes</h2>
-    <p>What 1.7 fixed, and below it the two passes after an outside review of 1.6.</p>
+    <p>What 1.8.1 fixed, and below it the fixes in 1.7 and 1.6.</p>
   </div>
+  <ul class="fixlist">
+    <li><strong>Claude works.</strong> Your own Anthropic key now talks to Claude through Anthropic's own API. Haiku 5.5 and Sonnet 5.5 refused every request before.</li>
+    <li><strong>The second line under subtitles in the picture.</strong> Chinese read from the picture is no longer "translated" into Chinese after a video with English auto-captions, and the translation starts half a second sooner.</li>
+    <li><strong>Steadier picture reading.</strong> A bright frame behind the text no longer blanks the line, and a line that has already left the picture is not shown late.</li>
+    <li><strong>One sentence at a time.</strong> On fast YouTube talkers with YouTube's own translation, the learning line no longer piles up three sentences over one fragment of the original.</li>
+  </ul>
+  <details class="earlier">
+    <summary>Fixes in 1.7</summary>
   <ul class="fixlist">
     <li><strong>Readings that fit the word.</strong> Arabic words ending in -an read right (marḥaban), 你好啊 stays one greeting, and Cantonese cards no longer show Mandarin pinyin.</li>
     <li><strong>Readings from the whole sentence.</strong> With your own AI model on, Japanese, Cantonese, Arabic, Persian, Urdu and Hebrew readings follow the whole sentence, not single words.</li>
     <li><strong>Settings that answer.</strong> The key Test button and the voice lists in Settings work again.</li>
   </ul>
+  </details>
   <details class="earlier">
     <summary>Earlier fixes in 1.6</summary>
   <ul class="fixlist">
