@@ -121,4 +121,8 @@
     <string name="sw_pair_auto">Выбирать пару по языку видео</string>
     <string name="panel_width">Ширина панели</string>
     <string name="note_kept_off">Панель сдвинута над субтитрами, чтобы Subtwin мог их читать.</string>
+    <string name="prov_google">Google Переводчик (бесплатно, без ключа)</string>
+    <string name="prov_device">Переводчик телефона (бесплатно, офлайн)</string>
+    <string name="prov_custom">Свой сервер (совместимый с OpenAI) / Локальный ИИ</string>
+    <string name="tts_phone">Голоса вашего телефона (бесплатно)</string>
 </resources>

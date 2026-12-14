@@ -3,6 +3,8 @@ package app.subtwin
 import android.accessibilityservice.AccessibilityService
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Rect
@@ -191,7 +193,9 @@ class SubtwinService : AccessibilityService() {
     private var bandKey = ""
     private var narrowMiss = 0
     private var ytPending = ""
-    private val ytRunnable = Runnable { onCaption(ytPending, fromOcr = false) }
+    /** When the caption now waiting first changed; 0 when nothing waits. */
+    private var ytPendingSince = 0L
+    private val ytRunnable = Runnable { ytPendingSince = 0L; onCaption(ytPending, fromOcr = false) }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -428,7 +432,14 @@ class SubtwinService : AccessibilityService() {
             if (caption != ytPending) {
                 ytPending = caption
                 main.removeCallbacks(ytRunnable)
-                main.postDelayed(ytRunnable, if (caption.isEmpty()) 600L else 400L)
+                // A fast talker's captions change every 150-300 ms, so a plain 400 ms
+                // wait kept restarting until the speaker paused, and lines arrived late
+                // and stacked. Wait for a pause, but never longer than 1.2 s in all.
+                val now = SystemClock.uptimeMillis()
+                if (ytPendingSince == 0L) ytPendingSince = now
+                val left = 1200L - (now - ytPendingSince)
+                val wait = if (caption.isEmpty()) 600L else minOf(400L, left.coerceAtLeast(0L))
+                main.postDelayed(ytRunnable, wait)
             }
         }
     }
@@ -516,15 +527,25 @@ class SubtwinService : AccessibilityService() {
             updateDiag()
             return
         }
+        // Player controls up (a tap, a pause, the audio and subtitles menu): their
+        // titles, menus and the clock are what OCR would read. The line on screen stays.
+        if (sc.controls && (sc.pkg == NF || sc.pkg == CR)) {
+            updateDiag()
+            return
+        }
         val full = ocrRegion(sc)
         val key = sc.pkg + if (landscape) "L" else "P"
         val thin = narrowed(full, key)
         val region = thin ?: full
-        val exclude = excludedRects()
+        // Our own panel and card, and the status bar (clock, battery), are blacked out
+        // of the picture before OCR, so they cannot be read as a subtitle.
+        val exclude = excludedRects() + Rect(0, 0, resources.displayMetrics.widthPixels, statusBar())
         // Text the app itself shows (buttons, menus, titles, episode lists) is in its
         // accessibility tree; subtitles are not. OCR'd text sitting on such a label is dropped.
         val labels = sc.labelRects
-        val centred = sc.pkg != NF && sc.pkg != CR
+        // Subtitles sit in the middle. Off-centre text is bilibili's flying comments, or
+        // on Netflix the age rating ("16+") at the top left.
+        val centred = true
         val known = sc.texts
         val rec = recognizer()
         val started = SystemClock.uptimeMillis()
@@ -564,13 +585,22 @@ class SubtwinService : AccessibilityService() {
             val hb = s.hardwareBuffer
             full = try {
                 val hw = Bitmap.wrapHardwareBuffer(hb, s.colorSpace)
-                val copy = hw?.copy(Bitmap.Config.ARGB_8888, false)
+                val copy = hw?.copy(Bitmap.Config.ARGB_8888, true)
                 hw?.recycle()
                 copy
             } finally {
                 hb.close()
             }
             val f = full ?: throw IllegalStateException("empty screenshot")
+            if (f.isMutable) {
+                val pad = dp(6)
+                val canvas = Canvas(f)
+                val black = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
+                for (r in exclude) {
+                    canvas.drawRect((r.left - pad).toFloat(), (r.top - pad).toFloat(),
+                        (r.right + pad).toFloat(), (r.bottom + pad).toFloat(), black)
+                }
+            }
             val region = Rect(region0)
             if (!region.intersect(0, 0, f.width, f.height) || region.height() < 20) throw IllegalStateException("no subtitle area")
             val c = Bitmap.createBitmap(f, region.left, region.top, region.width(), region.height())
@@ -589,11 +619,11 @@ class SubtwinService : AccessibilityService() {
                         // Our own panel and card, and the app's own buttons, menus and titles.
                         if (exclude.any { it.contains(cx, cy) } || labels.any { it.contains(cx, cy) }) continue
                         // Apps without a known player: subtitles sit in the middle, flying comments do not.
-                        if (centred && abs(cx - region.centerX()) > region.width() * 0.3) continue
+                        if (centred && abs(cx - region.centerX()) > region.width() * 0.32) continue
                     }
                     val t = l.text.trim()
                     if (t.isEmpty() || TIME.matches(t)) continue
-                    if (t.count { it.isLetter() } < 1) continue
+                    if (!plausible(t)) continue
                     if (norm(t) in known) continue
                     lines.add(t)
                     if (bb != null) found.union(bb)
@@ -645,8 +675,12 @@ class SubtwinService : AccessibilityService() {
 
     /**
      * Same subtitle as before? OCR misreads a letter now and then, so one changed
-     * character in a longer Latin line still counts as the same line. Chinese and
-     * Japanese OCR is steady, and one character there can be a different word (他/她).
+     * character in a longer Latin line still counts as the same line. Chinese OCR
+     * also flips a character between its simplified and traditional form from one
+     * frame to the next (满/滿): the phone test asked the AI four times in three
+     * seconds for one line. So one changed character in a Chinese line of four or
+     * more, two in one of ten or more, is the same line. Shorter ones stay exact,
+     * where one character can be a different word (他/她).
      */
     private fun similar(a: String, b: String): Boolean {
         if (a == b) return true
@@ -654,9 +688,27 @@ class SubtwinService : AccessibilityService() {
         val x = norm(a)
         val y = norm(b)
         if (x == y) return true
-        if (x.any { isCjk(it) } || y.any { isCjk(it) }) return false
+        if (x.isEmpty() || y.isEmpty()) return false
+        if (x.any { isCjk(it) } || y.any { isCjk(it) }) {
+            val n = minOf(x.length, y.length)
+            if (n < 4 || abs(x.length - y.length) > 1) return false
+            return editDistance(x, y) <= if (n >= 10) 2 else 1
+        }
         if (minOf(x.length, y.length) < 12) return false
         return editDistance(x, y) <= 1
+    }
+
+    /**
+     * Looks like words, not a clock, a battery level or OCR noise: more letters than
+     * digits, and mostly letters among what is not a space.
+     */
+    private fun plausible(t: String): Boolean {
+        val letters = t.count { it.isLetter() }
+        if (letters < 1) return false
+        val digits = t.count { it.isDigit() }
+        val nonSpace = t.count { !it.isWhitespace() }
+        if (digits > letters) return false
+        return letters * 2 >= nonSpace
     }
 
     private fun editDistance(a: String, b: String): Int {
@@ -731,15 +783,41 @@ class SubtwinService : AccessibilityService() {
         val needLearn = (prefs.showLearn || speakLearn) && !Langs.same(lang, pair.learn)
         val needMine = prefs.showMine && !Langs.same(lang, pair.mine)
         var note = ""
-        fun start(to: String): Future<String> = net.submit<String> { translator.translate(src, to, from) }
+        val calls = ArrayList<Net.Call>()
+        fun start(to: String): Future<String> {
+            val call = Net.Call()
+            calls.add(call)
+            return net.submit<String> {
+                Net.current.set(call)
+                try { translator.translate(src, to, from) } finally { Net.current.remove() }
+            }
+        }
+        // Waits in short steps, so a newer subtitle releases this thread (and closes
+        // this line's connections) at once instead of after a 25 s timeout. With two
+        // workers, two stale lines used to keep the current one waiting in the queue.
         fun get(f: Future<String>?): String {
             if (f == null) return ""
-            return try {
-                f.get(25, TimeUnit.SECONDS)
-            } catch (e: Exception) {
-                val cause = e.cause ?: e
-                if (note.isEmpty()) note = cause.message ?: "translation failed"
-                ""
+            val until = SystemClock.uptimeMillis() + 25_000L
+            while (true) {
+                if (gen != generation) {
+                    calls.forEach { it.cancel() }
+                    f.cancel(true)
+                    return ""
+                }
+                try {
+                    return f.get(150, TimeUnit.MILLISECONDS)
+                } catch (_: java.util.concurrent.TimeoutException) {
+                    if (SystemClock.uptimeMillis() > until) {
+                        calls.forEach { it.cancel() }
+                        f.cancel(true)
+                        if (note.isEmpty()) note = "translation timed out"
+                        return ""
+                    }
+                } catch (e: Exception) {
+                    val cause = e.cause ?: e
+                    if (note.isEmpty()) note = cause.message ?: "translation failed"
+                    return ""
+                }
             }
         }
         // Both lines at once, not one after the other.

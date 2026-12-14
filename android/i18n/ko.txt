@@ -115,3 +115,7 @@ tone_both|병음과 한자
 sw_pair_auto|영상 언어로 쌍 고르기
 panel_width|패널 너비
 note_kept_off|Subtwin이 자막을 계속 읽을 수 있도록 패널을 자막 위로 옮겼습니다.
+prov_google|Google 번역 (무료, 키 불필요)
+prov_device|휴대폰 번역기 (무료, 오프라인)
+prov_custom|사용자 지정 (OpenAI 호환) / 로컬 AI
+tts_phone|휴대폰 기본 음성 (무료)

@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.0 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.1 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
 
 ## 🆕 1.8 版新功能
 
@@ -22,6 +22,13 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 - 💬 **先询问，不打扰**：视频没有字幕轨时，Subtwin 会先问一次要不要识别画面。识别画面默认只在哔哩哔哩开启；YouTube、Vimeo 或 Crunchyroll 可以在设置的「画面中的字幕」中开启。
 
 更新时，Chrome 会请求读取这四个新网站的权限。Netflix、Prime Video 和 Disney+ 的画面受保护，Subtwin 不会在这些网站识别画面。
+
+**1.8.1 版修复**
+
+- **Claude 可以用了**：你自己的 Anthropic 密钥现在通过 Anthropic 自己的 API 调用 Claude。之前 Haiku 5.5 和 Sonnet 5.5 会拒绝每个请求（「接口拒绝了请求」），因为它们不接受 Subtwin 发送的采样参数。
+- **画面字幕下面的第二行**：看过带英文自动字幕的视频后，从画面识别的中文会被「翻译」成中文，第二行一直是空的。现在按识别语言选择翻译目标，翻译返回前显示「…」，也不再多等半秒才开始翻译。
+- **亮背景不再闪烁**：文字后面出现一帧亮画面时，字幕不会被清空；还在识别中的字幕如果已经从画面上消失，也不会再显示出来。
+- **YouTube 语速快时一次只显示一句**：使用 YouTube 自带的自动字幕翻译时，学习语言那一行可能在一小段原文上方堆出三句话。现在遇到译文句号、三段字幕或约 16 个词就断开。字幕朗读仍按整句朗读。
 
 <details>
 <summary>1.7 版新功能</summary>

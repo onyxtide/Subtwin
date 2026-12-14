@@ -121,4 +121,8 @@
     <string name="sw_pair_auto">Paar nach der Sprache des Videos wählen</string>
     <string name="panel_width">Breite des Felds</string>
     <string name="note_kept_off">Über die Untertitel verschoben, damit Subtwin sie weiter lesen kann.</string>
+    <string name="prov_google">Google Übersetzer (kostenlos, ohne Schlüssel)</string>
+    <string name="prov_device">Übersetzer des Handys (kostenlos, offline)</string>
+    <string name="prov_custom">Eigener Server (OpenAI-kompatibel) / Lokale KI</string>
+    <string name="tts_phone">Die Stimmen deines Handys (kostenlos)</string>
 </resources>
