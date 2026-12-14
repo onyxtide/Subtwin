@@ -115,3 +115,7 @@ tone_both|Pinyin ve karakterler
 sw_pair_auto|Çifti videonun diline göre seç
 panel_width|Panel genişliği
 note_kept_off|Subtwin altyazıları okumaya devam edebilsin diye panel altyazıların üstüne taşındı.
+prov_google|Google Çeviri (ücretsiz, anahtarsız)
+prov_device|Telefonun çevirmeni (ücretsiz, çevrimdışı)
+prov_custom|Özel sunucu (OpenAI uyumlu) / Yerel yapay zekâ
+tts_phone|Telefonunun kendi sesleri (ücretsiz)

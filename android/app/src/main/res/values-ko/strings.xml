@@ -121,4 +121,8 @@
     <string name="sw_pair_auto">영상 언어로 쌍 고르기</string>
     <string name="panel_width">패널 너비</string>
     <string name="note_kept_off">Subtwin이 자막을 계속 읽을 수 있도록 패널을 자막 위로 옮겼습니다.</string>
+    <string name="prov_google">Google 번역 (무료, 키 불필요)</string>
+    <string name="prov_device">휴대폰 번역기 (무료, 오프라인)</string>
+    <string name="prov_custom">사용자 지정 (OpenAI 호환) / 로컬 AI</string>
+    <string name="tts_phone">휴대폰 기본 음성 (무료)</string>
 </resources>

@@ -355,6 +355,14 @@
   // gtx request path, all of which must keep working per-cue under tlang.
   let speechSpans = null;       // [{startIdx,endIdx}] | null
   let cueToSpan = null;         // cue idx -> span idx | null
+  // The same idea for what is DRAWN, with tight limits. Painting the voice's
+  // spans (up to 32 words) on the learning line put three sentences of
+  // translation over one fragment of original on a fast YouTube talker, whose
+  // auto-captions have no full stops and no pauses long enough to cut on.
+  // These cut at a short sentence, three fragments, or a full stop in the
+  // TRANSLATION (YouTube's Chinese has them where the English ASR has none).
+  let displaySpans = null;      // [{startIdx,endIdx,text}] | null
+  let cueToDisplaySpan = null;  // cue idx -> display span idx | null
   let activeGroupIdx = -1;      // group of the active cue (-1 when none/per-cue)
   let cueTrackKind = "";        // "asr" | "manual" | "": from inject's captured URL
   let cueSameLang = false;      // track already speaks the target language:
@@ -411,6 +419,7 @@
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
   const SENT_END_RE = /[.!?…。！？]["'""''」』》】)）\]]?\s*$/;
+  const DISPLAY_SPAN = { maxWords: 16, maxChars: 120, maxCues: 3, transPunct: true };
 
   // fallback (rendered-scrape) mode
   let pollTimer = null;
@@ -5754,7 +5763,11 @@
     activeGroupIdx = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
 
     const cue = cueList[idx];
-    setOriginal(cue.text);
+    // Third-language mode puts the reader's own language on this line. When
+    // the learning line shows a span's sentence, this one translates the same
+    // span, so the two lines say the same thing.
+    const dspan = thirdLangMode() ? displaySpanAt(idx) : null;
+    setOriginal(dspan ? dspan.text : cue.text);
     renderTranslationForCue(idx, cue);
     // The reader's own line (third language) first: one request for a dozen
     // lines, so it delays the learning line's look-ahead by one turn only.
@@ -5804,6 +5817,11 @@
     return trans;
   }
 
+  function displaySpanAt(idx) {
+    if (!cueToDisplaySpan || !displaySpans || cueToDisplaySpan[idx] == null) return null;
+    return displaySpans[cueToDisplaySpan[idx]] || null;
+  }
+
   function renderTranslationForCue(idx, cue) {
     const origText = cue.text;
 
@@ -5825,9 +5843,9 @@
       // This is what the gtx path has always done with its own sentence groups
       // (see (2) below), so the two engines now read the same way; the original
       // line still scrolls fragment by fragment underneath.
-      if (cueToSpan && speechSpans && cueToSpan[idx] != null) {
-        const span = speechSpans[cueToSpan[idx]];
-        const whole = span ? tlangSpanText(span) : "";
+      const span = displaySpanAt(idx);
+      if (span) {
+        const whole = tlangSpanText(span);
         if (whole) { setTranslation(whole, origText); return; }
       }
       // Spans only exist on a scrolling track (they are built for the voice),
@@ -6004,7 +6022,13 @@
     cueToGroup = built.cueToGroup;
   }
 
-  function computeSentenceGroups(list) {
+  // o (optional): { maxWords, maxChars, maxCues, transPunct }. Without it the
+  // limits are the sentence caps above (gtx groups, the voice's spans).
+  function computeSentenceGroups(list, o) {
+    const maxWords = (o && o.maxWords) || MAX_GROUP_WORDS;
+    const maxChars = (o && o.maxChars) || MAX_GROUP_CHARS;
+    const maxCues = (o && o.maxCues) || Infinity;
+    const transPunct = !!(o && o.transPunct);
     const groups = [];
     const toGroup = new Array(list.length);
     const wc = (t2) => t2.split(/\s+/).filter(Boolean).length;
@@ -6031,15 +6055,17 @@
       const anchor = Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
       const pause = isLast ? Infinity : list[i + 1].start - anchor;
 
-      if (isLast || pause > PAUSE_BREAK_MS || SENT_END_RE.test(c.text)) {
+      if (isLast || pause > PAUSE_BREAK_MS || SENT_END_RE.test(c.text) ||
+          (transPunct && typeof c.trans === "string" && SENT_END_RE.test(c.trans)) ||
+          i - s + 1 >= maxCues) {
         flush(i);
         continue;
       }
       if (pause > maxPause) { maxPause = pause; maxPauseAt = i; }
 
       const next = list[i + 1];
-      if (words + wc(next.text) > MAX_GROUP_WORDS ||
-          chars + next.text.length > MAX_GROUP_CHARS) {
+      if (words + wc(next.text) > maxWords ||
+          chars + next.text.length > maxChars) {
         // over cap: cut at the best pause recorded inside this group, then
         // REPLAY from the cut (s advances every flush ⟹ the loop terminates)
         const cut = maxPauseAt >= s ? maxPauseAt : i;
@@ -6307,7 +6333,10 @@
       const built = computeSentenceGroups(cueList);
       speechSpans = built.groups;
       cueToSpan = built.cueToGroup;
-    } else { speechSpans = null; cueToSpan = null; }
+      const shown = computeSentenceGroups(cueList, DISPLAY_SPAN);
+      displaySpans = shown.groups;
+      cueToDisplaySpan = shown.cueToGroup;
+    } else { speechSpans = null; cueToSpan = null; displaySpans = null; cueToDisplaySpan = null; }
     startCueLoop();
     if (txEl) txBuild();               // the open transcript follows the new lines
   }
@@ -6315,14 +6344,14 @@
   // =========================================================================
   // FALLBACK MODE (v1 rendered-scrape)
   // =========================================================================
-  function scheduleTranslate(text) {
+  function scheduleTranslate(text, delay, targetLang) {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       if (text !== lastSource) return;        // caption already moved on
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
       extCall(() => chrome.runtime.sendMessage(
-        { type: "translate", text, targetLang: transLang() },
+        { type: "translate", text, targetLang: targetLang || transLang() },
         (resp) => {
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
@@ -6331,10 +6360,12 @@
             // scrape mode never knows the track language, so the identical-
             // output dedupe is the only same-language guard on this path
             setTranslation(dedupeTrans(resp.translated, text), text);
+          } else if (transEl && transEl.classList.contains("ytds-wait")) {
+            setTranslation("");               // no answer: no "…" left for good
           }
         }
       ));
-    }, DEBOUNCE_MS);
+    }, delay == null ? DEBOUNCE_MS : delay);
   }
 
 
@@ -6542,8 +6573,9 @@
     if (!settings.enabled) return;
     let text = readNativeCaption();
     // The site's own subtitle layer first; the picture when it is empty.
+    let fromOcr = false;
     if (text) domCaptionAt = Date.now();
-    else if (ocr && ocr.running) text = ocr.text();
+    else if (ocr && ocr.running) { text = ocr.text(); fromOcr = true; }
     fallbackPace(!!text);
     if (text === lastSource) return;
     lastSource = text;
@@ -6556,7 +6588,33 @@
     }
 
     setOriginal(text);
-    scheduleTranslate(text);
+    if (fromOcr) {
+      // A line read from the picture has already settled (ocr.js reads only a
+      // strip that held still), so the typing debounce below is pure delay
+      // there. And the old translation must not sit under the new line.
+      // "" as the source: this line is not translated yet, so the request below
+      // must go out even if the same text was translated a moment ago.
+      setTranslation("…", "");
+      scheduleTranslate(text, 0, ocrTransLang());
+    } else {
+      scheduleTranslate(text, DEBOUNCE_MS);
+    }
+  }
+
+  // The translation target for a line read from the picture. transLang() asks
+  // the caption TRACK what language it is, and burned-in text has no track:
+  // what it found was whatever a track on this page had left in cueTrackId
+  // (the video's English auto-captions, say). That made the target the
+  // learning language, so Chinese was "translated" into Chinese, the echo
+  // guard blanked it, and the second line stayed empty. The built-in reader
+  // knows the language it reads; the AI reader does not, which counts as
+  // unknown and means the reader's own language.
+  function ocrTransLang() {
+    let src = "";
+    if (settings.ocrEngine !== "ai" && globalThis.DS_OCR && globalThis.DS_OCR.langOfTess) {
+      src = globalThis.DS_OCR.langOfTess(ocrLangNow());
+    }
+    return effTransLang(src);
   }
 
   // The on-screen scrape runs five times a second so a caption that appears is
@@ -6644,6 +6702,8 @@
     cueToGroup = null;
     speechSpans = null;
     cueToSpan = null;
+    displaySpans = null;
+    cueToDisplaySpan = null;
     activeGroupIdx = -1;
     cueTrackKind = "";
     cueSameLang = false;
@@ -7457,6 +7517,8 @@
     cueToGroup = null;
     speechSpans = null;
     cueToSpan = null;
+    displaySpans = null;
+    cueToDisplaySpan = null;
     activeGroupIdx = -1;
     cueTrackKind = "";
     cueSameLang = false;

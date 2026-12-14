@@ -121,4 +121,8 @@
     <string name="sw_pair_auto">Çifti videonun diline göre seç</string>
     <string name="panel_width">Panel genişliği</string>
     <string name="note_kept_off">Subtwin altyazıları okumaya devam edebilsin diye panel altyazıların üstüne taşındı.</string>
+    <string name="prov_google">Google Çeviri (ücretsiz, anahtarsız)</string>
+    <string name="prov_device">Telefonun çevirmeni (ücretsiz, çevrimdışı)</string>
+    <string name="prov_custom">Özel sunucu (OpenAI uyumlu) / Yerel yapay zekâ</string>
+    <string name="tts_phone">Telefonunun kendi sesleri (ücretsiz)</string>
 </resources>

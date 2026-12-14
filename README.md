@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.0. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.1. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
 ## 🆕 New in 1.8
 
@@ -24,6 +24,13 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 | 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
 
 When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+**Fixed in 1.8.1**
+
+- **Claude works.** Your own Anthropic key now talks to Claude through Anthropic's own API. Haiku 5.5 and Sonnet 5.5 refused every request before ("the endpoint refused the request"), because they do not accept the sampling setting Subtwin sent.
+- **The second line under subtitles read from the picture.** After a video with English auto-captions, Chinese read from the picture was "translated" into Chinese and the line stayed empty. It now follows the language the reader reads, shows "…" while the translation is on its way, and starts the translation without the half-second typing wait.
+- **No flicker on bright frames.** One bright frame behind the text no longer blanks the line, and a line that leaves the picture while it is still being read is not painted afterwards.
+- **One sentence at a time on fast YouTube talkers.** With YouTube's own translation of auto-captions, the learning line could pile up three sentences over one fragment of the original. It now stops at a full stop in the translation, three fragments or about 16 words. Spoken Captions still read whole sentences.
 
 <details>
 <summary>New in 1.7</summary>

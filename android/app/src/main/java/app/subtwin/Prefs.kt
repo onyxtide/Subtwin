@@ -75,7 +75,9 @@ class Prefs(ctx: Context) {
 
     /** Grey status line on the panel: what Subtwin sees (player, controls, OCR). */
     var diag: Boolean
-        get() = p.getBoolean("diag", true)
+        // Off by default since 0.6.1: OCR works on the tested phones, and the line
+        // made the panel taller (and was itself read by OCR). Settings can turn it on.
+        get() = p.getBoolean("diag", false)
         set(v) = p.edit().putBoolean("diag", v).apply()
 
     /** Chinese tone colours: "off", "pinyin" (the pinyin only) or "both" (pinyin and characters). */

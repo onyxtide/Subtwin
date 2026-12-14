@@ -118,7 +118,9 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private fun sizes() {
         val s = sp(if (pinchSize > 0f) pinchSize else prefs.textSize.toFloat())
         learnP.textSize = s
-        readP.textSize = s * 0.62f
+        // Half the character size, as in the extension: a wider reading pushed the
+        // characters of a Chinese line far apart.
+        readP.textSize = s * 0.5f
         mineP.textSize = s * 0.9f
         chipP.textSize = sp(12f)
         noteP.textSize = sp(12f)
@@ -161,7 +163,15 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             val show = t.reading != null && showReadingFor(t)
             val tw = learnP.measureText(t.text)
             val rw = if (show) readP.measureText(t.reading) else 0f
-            val w = max(tw, rw) + gap
+            // Air after a word with its reading, none after punctuation (，。！？),
+            // and the full gap after other words, which carry no space of their own.
+            val air = when {
+                gap == 0f -> 0f
+                t.text.none { it.isLetterOrDigit() } -> 0f
+                show -> 3 * d
+                else -> gap
+            }
+            val w = max(tw, rw) + air
             if (x > 0 && x + w > inner) {
                 x = 0f
                 y += lineH
