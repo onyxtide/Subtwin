@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Tweetalige ondertitels uit"
+    "message": "Dubbele ondertitels uitzetten op deze site"
   },
   "toggleTurnOn": {
-    "message": "Tweetalige ondertitels aan"
+    "message": "Dubbele ondertitels aanzetten op deze site"
   },
   "handleTitle": {
     "message": "Slepen · dubbelklik reset"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Alleen de strook met de ondertitels wordt gelezen. Om die te verplaatsen, open je het Subtwin-menu in de speler en kies je \"Waar de ondertitels in het beeld staan\"."
+  },
+  "byoErrNotChat": {
+    "message": "Dit model kan geen ondertitels vertalen: het is geen chatmodel (bijvoorbeeld een transcriptie- of spraakmodel). Kies een ander model uit de lijst."
+  },
+  "siteOffNote": {
+    "message": "Uitgezet op $SITE$ met de knop in de speler. Klik om het weer aan te zetten.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

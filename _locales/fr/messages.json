@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Désactiver les sous-titres bilingues"
+    "message": "Désactiver les sous-titres doubles sur ce site"
   },
   "toggleTurnOn": {
-    "message": "Activer les sous-titres bilingues"
+    "message": "Activer les sous-titres doubles sur ce site"
   },
   "handleTitle": {
     "message": "Glisser pour déplacer · double-clic pour réinitialiser"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Seule la bande où se trouvent les sous-titres est lue. Pour la déplacer, ouvrez le menu Subtwin dans le lecteur et choisissez « Où sont les sous-titres dans l'image »."
+  },
+  "byoErrNotChat": {
+    "message": "Ce modèle ne peut pas traduire les sous-titres : ce n'est pas un modèle de chat (par exemple un modèle de transcription ou de voix). Choisissez-en un autre dans la liste."
+  },
+  "siteOffNote": {
+    "message": "Désactivé sur $SITE$ avec le bouton du lecteur. Cliquez pour le réactiver.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

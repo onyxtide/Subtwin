@@ -129,5 +129,18 @@ eq("diag other path dropped", D.diagPageRef("https://www.youtube.com/@someone/vi
   eq("player skins count", Object.keys(table).length, n);
 }
 
+// ---- model lists: only models the extension can talk to (chat completions)
+{
+  const P = load("providers.js").YTDS_PROVIDERS;
+  const ids = ["gpt-6-luna", "gpt-4o-transcribe", "gpt-4o-mini-tts", "whisper-1", "text-embedding-3-small",
+    "dall-e-3", "o3-pro", "gpt-6.1-terra", "gpt-6.1-terra-pro", "gpt-realtime", "gpt-3.5-turbo-instruct", "davinci-002", "gpt-6-luna"];
+  eq("usable models: chat ones, once", [...P.usableModels(ids)].sort(), ["gpt-6-luna", "gpt-6.1-terra"]);
+  eq("not a chat model has its message", P.errorKey("notChat"), "byoErrNotChat");
+  const groq = P.get("groq");
+  eq("Groq suggests only free-tier models", !!groq && groq.models.every((m) => /gpt-oss/.test(m)), true);
+  const mistral = P.get("mistral");
+  eq("Mistral suggests nothing unverified", mistral && mistral.models.length, 0);
+}
+
 console.log(fails ? `${fails} of ${checks} checks failed` : `integrity: all ${checks} checks pass`);
 process.exit(fails ? 1 : 0);

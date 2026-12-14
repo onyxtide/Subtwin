@@ -232,14 +232,24 @@
 <section id="fixes" class="fixes">
   <div class="sec-head">
     <h2>Latest fixes</h2>
-    <p>What 1.8.1 fixed, and below it the fixes in 1.7 and 1.6.</p>
+    <p>What 1.8.2 fixed, and below it the fixes in 1.8.1, 1.7 and 1.6.</p>
   </div>
+  <ul class="fixlist">
+    <li><strong>Off on one site only.</strong> The player button turns Subtwin off on the site you are on and nowhere else: plain YouTube, dual subtitles on bilibili. The popup on that site turns it back on.</li>
+    <li><strong>Picture reading keeps up.</strong> A new line in the same place no longer leaves the previous one on screen, and lines in any position, colour or font are found and read even over a moving scene.</li>
+    <li><strong>OpenAI's newer models work.</strong> Models that accept only their default sampling setting no longer fail "Save and test".</li>
+    <li><strong>Clear words for the wrong model.</strong> Transcription, speech, image and embedding models are left out of the list, and picking one says it is not a chat model.</li>
+    <li><strong>Suggested models checked.</strong> Each provider suggests only current models, and Groq suggests its free-tier ones.</li>
+  </ul>
+  <details class="earlier">
+    <summary>Fixes in 1.8.1</summary>
   <ul class="fixlist">
     <li><strong>Claude works.</strong> Your own Anthropic key now talks to Claude through Anthropic's own API. Haiku 5.5 and Sonnet 5.5 refused every request before.</li>
     <li><strong>The second line under subtitles in the picture.</strong> Chinese read from the picture is no longer "translated" into Chinese after a video with English auto-captions, and the translation starts half a second sooner.</li>
     <li><strong>Steadier picture reading.</strong> A bright frame behind the text no longer blanks the line, and a line that has already left the picture is not shown late.</li>
     <li><strong>One sentence at a time.</strong> On fast YouTube talkers with YouTube's own translation, the learning line no longer piles up three sentences over one fragment of the original.</li>
   </ul>
+  </details>
   <details class="earlier">
     <summary>Fixes in 1.7</summary>
   <ul class="fixlist">

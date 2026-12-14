@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Vypnúť dvojjazyčné titulky"
+    "message": "Vypnúť dvojité titulky na tejto stránke"
   },
   "toggleTurnOn": {
-    "message": "Zapnúť dvojjazyčné titulky"
+    "message": "Zapnúť dvojité titulky na tejto stránke"
   },
   "handleTitle": {
     "message": "Ťahaním presunúť · dvojklik obnoví"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Číta sa len pás s titulkami. Ak ho chcete posunúť, otvorte v prehrávači ponuku Subtwin a zvoľte „Kde sú titulky v obraze“."
+  },
+  "byoErrNotChat": {
+    "message": "Tento model nevie prekladať titulky: nie je to chatovací model (napríklad model na prepis alebo reč). Vyberte iný zo zoznamu."
+  },
+  "siteOffNote": {
+    "message": "Vypnuté na $SITE$ tlačidlom v prehrávači. Kliknite a znova sa zapne.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

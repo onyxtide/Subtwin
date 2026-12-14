@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "দুই ভাষার সাবটাইটেল বন্ধ"
+    "message": "এই সাইটে দ্বৈত সাবটাইটেল বন্ধ করুন"
   },
   "toggleTurnOn": {
-    "message": "দুই ভাষার সাবটাইটেল চালু"
+    "message": "এই সাইটে দ্বৈত সাবটাইটেল চালু করুন"
   },
   "handleTitle": {
     "message": "টেনে সরাও · ডবল-ক্লিক পুনঃস্থাপন"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "শুধু সাবটাইটেলের ফালিটুকু পড়া হয়। সরাতে প্লেয়ারে Subtwin মেনু খুলে \"ছবিতে সাবটাইটেল কোথায়\" বেছে নিন।"
+  },
+  "byoErrNotChat": {
+    "message": "এই মডেল সাবটাইটেল অনুবাদ করতে পারে না: এটি চ্যাট মডেল নয় (যেমন ট্রান্সক্রিপশন বা ভয়েস মডেল)। তালিকা থেকে অন্য একটি বেছে নিন।"
+  },
+  "siteOffNote": {
+    "message": "প্লেয়ারের বোতাম দিয়ে $SITE$-এ বন্ধ করা আছে। আবার চালু করতে ক্লিক করুন।",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

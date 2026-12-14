@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "द्विभाषिक सबटायटल बंद कर"
+    "message": "या साइटवर दुहेरी सबटायटल्स बंद करा"
   },
   "toggleTurnOn": {
-    "message": "द्विभाषिक सबटायटल चालू कर"
+    "message": "या साइटवर दुहेरी सबटायटल्स सुरू करा"
   },
   "handleTitle": {
     "message": "ओढ · डबल-क्लिक रीसेट"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "फक्त उपशीर्षकांची पट्टी वाचली जाते. ती हलवण्यासाठी प्लेअरमध्ये Subtwin मेनू उघडा आणि \"चित्रात उपशीर्षके कुठे आहेत\" निवडा."
+  },
+  "byoErrNotChat": {
+    "message": "हे मॉडेल सबटायटल्सचे भाषांतर करू शकत नाही: हे चॅट मॉडेल नाही (उदा. ट्रान्सक्रिप्शन किंवा आवाजाचे मॉडेल). यादीतून दुसरे निवडा."
+  },
+  "siteOffNote": {
+    "message": "प्लेयरच्या बटणाने $SITE$ वर बंद केले आहे. पुन्हा सुरू करण्यासाठी क्लिक करा.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

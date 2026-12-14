@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Çift altyazıyı kapat"
+    "message": "Bu sitede çift altyazıyı kapat"
   },
   "toggleTurnOn": {
-    "message": "Çift altyazıyı aç"
+    "message": "Bu sitede çift altyazıyı aç"
   },
   "handleTitle": {
     "message": "Sürükleyerek taşı · sıfırlamak için çift tıklayın"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Yalnızca altyazıların olduğu şerit okunur. Taşımak için oynatıcıda Subtwin menüsünü açıp \"Altyazılar görüntüde nerede\" seçeneğini seçin."
+  },
+  "byoErrNotChat": {
+    "message": "Bu model altyazı çeviremez: bir sohbet modeli değil (örneğin bir yazıya dökme veya ses modeli). Listeden başka bir model seçin."
+  },
+  "siteOffNote": {
+    "message": "$SITE$ için oynatıcı düğmesiyle kapatıldı. Yeniden açmak için tıklayın.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

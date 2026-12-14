@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Isključi dvojezične titlove"
+    "message": "Isključi dvostruke titlove na ovoj stranici"
   },
   "toggleTurnOn": {
-    "message": "Uključi dvojezične titlove"
+    "message": "Uključi dvostruke titlove na ovoj stranici"
   },
   "handleTitle": {
     "message": "Povuci · dvoklik vraća"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Čita se samo traka u kojoj su titlovi. Da je pomaknete, otvorite izbornik Subtwin u playeru i odaberite \"Gdje su titlovi na slici\"."
+  },
+  "byoErrNotChat": {
+    "message": "Ovaj model ne može prevoditi titlove: nije model za razgovor (na primjer model za transkripciju ili govor). Odaberite drugi s popisa."
+  },
+  "siteOffNote": {
+    "message": "Isključeno na $SITE$ gumbom u playeru. Kliknite da ponovno uključite.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

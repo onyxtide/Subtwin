@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Zima manukuu mawili"
+    "message": "Zima manukuu ya lugha mbili kwenye tovuti hii"
   },
   "toggleTurnOn": {
-    "message": "Washa manukuu mawili"
+    "message": "Washa manukuu ya lugha mbili kwenye tovuti hii"
   },
   "handleTitle": {
     "message": "Buruta · bofya mara mbili"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Ukanda wenye manukuu tu ndio unasomwa. Ili kuusogeza, fungua menyu ya Subtwin kwenye kicheza video na uchague \"Manukuu yako wapi kwenye picha\"."
+  },
+  "byoErrNotChat": {
+    "message": "Modeli hii haiwezi kutafsiri manukuu: si modeli ya mazungumzo (kwa mfano modeli ya kunukuu sauti au ya sauti). Chagua nyingine kwenye orodha."
+  },
+  "siteOffNote": {
+    "message": "Imezimwa kwenye $SITE$ kwa kitufe cha kicheza video. Bofya ili kuiwasha tena.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

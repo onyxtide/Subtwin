@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "दोहरे उपशीर्षक बंद करो"
+    "message": "इस साइट पर दोहरे सबटाइटल बंद करें"
   },
   "toggleTurnOn": {
-    "message": "दोहरे उपशीर्षक चालू करो"
+    "message": "इस साइट पर दोहरे सबटाइटल चालू करें"
   },
   "handleTitle": {
     "message": "खींचो · डबल-क्लिक रीसेट"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "सिर्फ़ वह पट्टी पढ़ी जाती है जहाँ सबटाइटल होते हैं। उसे हटाने के लिए प्लेयर में Subtwin मेनू खोलें और \"तस्वीर में सबटाइटल कहाँ हैं\" चुनें।"
+  },
+  "byoErrNotChat": {
+    "message": "यह मॉडल सबटाइटल का अनुवाद नहीं कर सकता: यह चैट मॉडल नहीं है (जैसे ट्रांसक्रिप्शन या आवाज़ वाला मॉडल)। सूची से कोई दूसरा चुनें।"
+  },
+  "siteOffNote": {
+    "message": "$SITE$ पर प्लेयर के बटन से बंद किया गया है। फिर से चालू करने के लिए क्लिक करें।",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

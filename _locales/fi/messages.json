@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Poista kaksikieliset tekstitykset"
+    "message": "Poista kaksoistekstitys käytöstä tällä sivustolla"
   },
   "toggleTurnOn": {
-    "message": "Ota kaksikieliset tekstitykset käyttöön"
+    "message": "Ota kaksoistekstitys käyttöön tällä sivustolla"
   },
   "handleTitle": {
     "message": "Vedä siirtääksesi · kaksoisnapsauta nollataksesi"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Vain tekstityskaista luetaan. Siirrä sitä avaamalla soittimessa Subtwin-valikko ja valitsemalla \"Missä tekstitykset ovat kuvassa\"."
+  },
+  "byoErrNotChat": {
+    "message": "Tämä malli ei osaa kääntää tekstityksiä: se ei ole keskustelumalli (esimerkiksi litterointi- tai puhemalli). Valitse luettelosta toinen."
+  },
+  "siteOffNote": {
+    "message": "Poistettu käytöstä sivustolla $SITE$ soittimen painikkeella. Ota käyttöön napsauttamalla.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

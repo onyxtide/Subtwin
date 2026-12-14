@@ -36,6 +36,8 @@
       baseUrl: "https://api.deepseek.com/v1",
       origin: "https://api.deepseek.com",
       // deepseek-chat left the price list in 2026; deepseek-flash is V4.1 Flash.
+      // Both ids are on DeepSeek's price list (checked 2026-12-14). No per-minute
+      // cap, only concurrency (2500 for Flash), which subtitles never reach.
       defaultModel: "deepseek-flash",
       models: ["deepseek-flash", "deepseek-v4-pro"],
       keyUrl: "https://platform.deepseek.com/api_keys",
@@ -46,8 +48,11 @@
       id: "openai", name: "OpenAI", short: "OpenAI", kind: "llm",
       baseUrl: "https://api.openai.com/v1",
       origin: "https://api.openai.com",
-      // Deliberately blank: the GPT line moves fast and a stale default reads as
-      // a broken extension. The options page pulls the live list instead.
+      // Both on Chat Completions per OpenAI's model pages (checked 2026-12-14).
+      // They reason by default (effort medium) and then refuse any temperature
+      // but 1: background.js asks for reasoning_effort "none", which is also
+      // what keeps a line under a second. Luna: $0.10/$0.50, 5,000 RPM at the
+      // first paid tier.
       defaultModel: "gpt-6-luna",
       models: ["gpt-6-luna", "gpt-6.1-terra"],
       keyUrl: "https://platform.openai.com/api-keys",
@@ -65,8 +70,11 @@
       // Flash-Lite first: subtitles are short lines, and Lite has the lowest
       // price with a free tier. The "-latest" aliases follow Google's current
       // models, so this list does not go stale.
-      defaultModel: "gemini-flash-lite-latest",
-      models: ["gemini-flash-lite-latest", "gemini-flash-latest"],
+      // Named versions, not "-latest" aliases: Google's model page (2026-10-28)
+      // no longer documents a Flash-Lite alias. 3.1 Flash-Lite is stable and on
+      // the free tier per the pricing page; 3.5 Flash-Lite is the newer stable.
+      defaultModel: "gemini-3.1-flash-lite",
+      models: ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"],
       keyUrl: "https://aistudio.google.com/apikey",
       pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
       tint: "#4285F4", initials: "G"
@@ -163,10 +171,11 @@
       // verified R3-S3, so users never need the custom-endpoint path for it.
       baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
       origin: "https://dashscope.aliyuncs.com",
-      defaultModel: "qwen-flash",
-      // Verified working on this endpoint (R3-S3). deepseek-v4-flash only keeps
-      // its 1.8s figure because of extraBody below.
-      models: ["qwen-flash", "deepseek-v4-flash", "qwen3.7-flash"],
+      // The one fast model on Model Studio's own list (updated 2026-12-09).
+      // qwen-flash, qwen3.7-flash and deepseek-v4-flash are no longer on it, so
+      // they are not offered: "Fetch models" shows the rest for this key.
+      defaultModel: "qwen3.8-flash",
+      models: ["qwen3.8-flash"],
       keyUrl: "https://bailian.console.aliyun.com/?tab=model#/api-key",
       pricingUrl: "https://help.aliyun.com/zh/model-studio/model-pricing",
       extraBody: { enable_thinking: false },
@@ -224,20 +233,26 @@
       id: "mistral", name: "Mistral AI", short: "Mistral", kind: "llm",
       baseUrl: "https://api.mistral.ai/v1",
       origin: "https://api.mistral.ai",
-      defaultModel: "mistral-small-latest",
-      models: ["mistral-small-latest", "mistral-large-latest"],
+      // No suggestion: Mistral's model list (2026-12-14) no longer names the
+      // "-latest" aliases we shipped, and nothing else here has been checked.
+      // "Fetch models" lists what this key can use.
+      defaultModel: "",
+      models: [],
       keyUrl: "https://console.mistral.ai/api-keys",
       pricingUrl: "https://mistral.ai/pricing#api-pricing",
       tint: "#FA520F", initials: "M"
     },
     {
-      // Groq serves open models (Llama, Qwen, GPT-OSS) very fast on its own
-      // chips, with a free tier that is enough for subtitles.
-      id: "groq", freeTier: true, name: "Groq", short: "Groq", kind: "llm",
+      // Groq serves open models very fast on its own chips. Llama left the
+      // free and developer plans on 2026-08-16, and the free plan is now 10
+      // requests a minute and 100 a day: an episode or two, not a free tier
+      // worth a badge. GPT-OSS answers at ~1,000 tokens/s; background.js asks
+      // it for reasoning_effort "low".
+      id: "groq", name: "Groq", short: "Groq", kind: "llm",
       baseUrl: "https://api.groq.com/openai/v1",
       origin: "https://api.groq.com",
-      defaultModel: "llama-3.3-70b-versatile",
-      models: ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "openai/gpt-oss-120b"],
+      defaultModel: "openai/gpt-oss-20b",
+      models: ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
       keyUrl: "https://console.groq.com/keys",
       pricingUrl: "https://groq.com/pricing",
       tint: "#F55036", initials: "GQ"
@@ -430,14 +445,17 @@
   // translate a line of text (embeddings, TTS, image, rerank) or that would be
   // far too slow (reasoning/thinking variants: see the reasoning error code).
   const MODEL_REJECT =
-    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|search|live|realtime|codex|thinking|reasoner|-r1\b/i;
+    /embed|rerank|tts|audio|speech|image|vision|ocr|video|guard|moderation|whisper|transcri|diariz|search|live|realtime|codex|thinking|reasoner|-r1\b|dall-e|sora|computer-use|deep-research|turbo-instruct|^(?:davinci|babbage)/i;
+  // OpenAI's "-pro" models answer only on the Responses API. Other providers'
+  // "pro" models (deepseek-v4-pro) are ordinary chat models.
+  const RESPONSES_ONLY = /^(?:o\d+|gpt-[\d.]+(?:-[a-z]+)?)-pro(?:-|$)/i;
 
   function usableModels(ids) {
     const seen = new Set();
     const out = [];
     for (const raw of ids || []) {
       const id = String(raw || "").replace(/^models\//, "");
-      if (!id || MODEL_REJECT.test(id) || seen.has(id)) continue;
+      if (!id || MODEL_REJECT.test(id) || RESPONSES_ONLY.test(id) || seen.has(id)) continue;
       seen.add(id);
       out.push(id);
     }
@@ -875,6 +893,9 @@
     limited: "byoErrLimited",
     quota: "byoErrQuota",
     badRequest: "byoErrBadRequest",
+    // A model from the list that is not a chat model (transcription, speech,
+    // completions-only): the address and the key are fine.
+    notChat: "byoErrNotChat",
     badShape: "byoErrBadShape",
     reasoning: "byoErrReasoning",
     netfail: "byoErrNetfail",

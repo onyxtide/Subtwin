@@ -78,6 +78,29 @@ const pole = O.textMask(strip(W, H, (put) => {
 eq("strip-tall bright edge dropped", pole.count, 0);
 eq("no text line in an empty strip", O.textBox(pole.mask, W, H), null);
 
+// ---- other kinds of lettering, and finding the line among scenery
+const cyanStrip = strip(W, H, (put) => letters(put, 100, 20, 6, [40, 220, 240]));
+ok("cyan lettering is not white text", O.textMask(cyanStrip, W, H, 0).count < 100);
+ok("cyan lettering is coloured text", O.textMask(cyanStrip, W, H, 1).count >= 400);
+const darkStrip = strip(W, H, (put) => {
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) put(x, y, 230, 230, 230);
+  for (let k = 0; k < 6; k++) for (let y = 20; y < 40; y++) for (let x = 100 + k * 14; x < 104 + k * 14; x++) put(x, y, 20, 20, 20);
+});
+ok("dark lettering on a light scene", O.textMask(darkStrip, W, H, 2).count >= 400);
+ok("three kinds of lettering", O.MASK_MODES === 3);
+
+// A line off to one side, with scenery (tall bars, specks) across the strip.
+function maskOf(paint) { const m = new Uint8Array(W * H); paint((x, y) => { if (x >= 0 && y >= 0 && x < W && y < H) m[y * W + x] = 1; }); return m; }
+const scene = maskOf((on) => {
+  for (let k = 0; k < 5; k++) for (let y = 38; y < 52; y++) for (let x = 12 + k * 13; x < 21 + k * 13; x++) if ((x + y) % 3) on(x, y);
+  for (let x = 250; x < 390; x += 9) for (let y = 2; y < 58; y++) on(x, y);
+  for (let k = 0; k < 40; k++) on((k * 97) % W, (k * 37) % H);
+});
+const found = O.findText(scene, W, H);
+ok("line at the bottom left found", found && found.x <= 14 && found.x + found.w <= 80 && found.y >= 36 && found.y <= 40);
+ok("one line", found && found.lines === 1);
+eq("stripes alone are not a line", O.findText(maskOf((on) => { for (let x = 250; x < 390; x += 9) for (let y = 2; y < 58; y++) on(x, y); }), W, H), null);
+
 // ---- change detection
 const s1 = O.signature(m1.mask, W, H);
 const again = O.signature(O.textMask(subs, W, H).mask, W, H);
