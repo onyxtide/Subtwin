@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Lülita kakskeelsed subtiitrid välja"
+    "message": "Lülita topeltsubtiitrid sellel saidil välja"
   },
   "toggleTurnOn": {
-    "message": "Lülita kakskeelsed subtiitrid sisse"
+    "message": "Lülita topeltsubtiitrid sellel saidil sisse"
   },
   "handleTitle": {
     "message": "Lohista liigutamiseks · topeltklõps lähtestamiseks"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Loetakse ainult subtiitritega riba. Selle liigutamiseks ava pleieris Subtwini menüü ja vali „Kus subtiitrid pildil on”."
+  },
+  "byoErrNotChat": {
+    "message": "See mudel ei oska subtiitreid tõlkida: see pole vestlusmudel (näiteks transkriptsiooni- või kõnemudel). Vali loendist teine."
+  },
+  "siteOffNote": {
+    "message": "Lülitatud välja saidil $SITE$ pleieri nupuga. Klõpsa, et uuesti sisse lülitada.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

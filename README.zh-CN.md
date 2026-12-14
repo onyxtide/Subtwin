@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.1 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.2 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
 
 ## 🆕 1.8 版新功能
 
@@ -22,6 +22,14 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 - 💬 **先询问，不打扰**：视频没有字幕轨时，Subtwin 会先问一次要不要识别画面。识别画面默认只在哔哩哔哩开启；YouTube、Vimeo 或 Crunchyroll 可以在设置的「画面中的字幕」中开启。
 
 更新时，Chrome 会请求读取这四个新网站的权限。Netflix、Prime Video 和 Disney+ 的画面受保护，Subtwin 不会在这些网站识别画面。
+
+**1.8.2 版修复**
+
+- **只在一个网站关闭**：播放器按钮现在只关闭当前网站上的 Subtwin。比如可以在 YouTube 上不用双语字幕，在哔哩哔哩上照常使用。网站关闭后，在该网站打开弹出窗口会看到提示，点一下即可重新打开。
+- **画面识别跟得上**：新字幕出现在上一句的同一位置时，不会再一直显示上一句。识别器能在识别区域的任何位置找到字幕，白色、黄色、彩色或深色文字都可以，背景在动也能识别。在我们的测试视频上，正确字幕的显示时间约为 1.8.1 版的三倍。
+- **OpenAI 的新模型可以用了**：只接受默认采样参数的模型（GPT 6 系列和其他推理模型）不再在「保存并测试」时失败。Subtwin 会自动调整一次请求，并为该模型记住这个设置。
+- **选错模型时说清楚**：选择转写、语音、图像或向量模型时，会直接提示这不是 Subtwin 可用的聊天模型，这些模型也不再出现在列表里。
+- **推荐的模型都经过核对**：每家服务商的推荐模型都对照了官方页面。Groq 现在推荐免费档的 gpt-oss 模型（Llama 已不在免费档），Gemini、通义千问和 Mistral 只推荐当前的模型名。
 
 **1.8.1 版修复**
 

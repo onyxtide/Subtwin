@@ -67,6 +67,9 @@
   // same list (see the note there). ttsComplete lives here and not there.
   const DEFAULTS = {
     enabled: true,
+    // Sites the reader switched off with the player button: { youtube: true }.
+    // The popup's switch (enabled) is the master; this one is per site.
+    siteOff: {},
     targetLang: "zh-CN",
     uiLocale: "auto",          // interface language (popup/options); the four
                                // strings this file shows follow the browser
@@ -549,6 +552,28 @@
   }
 
   // ---- settings ------------------------------------------------------------
+  // settings.enabled is what this page acts on: the popup's master switch AND
+  // not switched off for this site. masterOn holds the master alone.
+  let masterOn = true;
+  function effectiveOn() { return masterOn && !(settings.siteOff || {})[SITE.id]; }
+  // The player button and the menu's Subtitles row: on or off for THIS site
+  // only. Someone who wants no second line on YouTube may still want it on
+  // bilibili, and switching the whole extension off from one player took it
+  // away everywhere. Turning it on from a player also turns the master on:
+  // the press says "I want it here".
+  function setOnHere(on) {
+    const map = Object.assign({}, settings.siteOff || {});
+    if (on) delete map[SITE.id]; else map[SITE.id] = true;
+    settings.siteOff = map;
+    const patch = { siteOff: map };
+    if (on && !masterOn) { masterOn = true; patch.enabled = true; }
+    settings.enabled = effectiveOn();
+    updateToggleState();
+    applyStateToDom();
+    syncCaptions();
+    if (!settings.enabled) closeMenu();
+    extCall(() => chrome.storage.sync.set(patch));
+  }
   function loadSettings() {
     return new Promise((resolve) => {
       // get(null): fetch only what is actually stored, so normalizeEngine can
@@ -556,6 +581,8 @@
       chrome.storage.sync.get(null, (got) => {
         got = got || {};
         settings = { ...DEFAULTS, ...got };
+        masterOn = settings.enabled !== false;
+        settings.enabled = effectiveOn();
         // The interface-language table is asked of the worker only when an
         // override is set. On "auto" (every fresh install) nothing is
         // asked: a plain video must be able to play without one worker call
@@ -598,7 +625,12 @@
     }
     if (area !== "sync") return;
     let needRecue = false;
+    const wasOn = !!settings.enabled;
     for (const k of Object.keys(changes)) {
+      if (k === "enabled") {
+        masterOn = ("newValue" in changes[k]) ? changes[k].newValue !== false : true;
+        continue;
+      }
       if (k in settings) {
         const oldV = settings[k];
         // A removed key (the popup's reset removes a few) arrives with no
@@ -610,21 +642,25 @@
         }
       }
     }
+    // The master switch or this site's switch: whichever moved, what counts is
+    // whether this page went from on to off or back.
+    if ("enabled" in changes || "siteOff" in changes) settings.enabled = effectiveOn();
+    const flipped = !!settings.enabled !== wasOn;
     // Cues are asked for again only when the switch turned on; a RECUE key
     // asks below, and anything else is style.
-    applyStateToDom("enabled" in changes && !!settings.enabled);
+    applyStateToDom(flipped && !!settings.enabled);
     if (overlay) styleOverlay();   // position/fonts/colors/bg/stroke/sizes apply live
-    if ("enabled" in changes) syncCaptions();   // master switch flipped from popup
+    if (flipped) { updateToggleState(); syncCaptions(); }   // flipped from popup or another tab
     // …and switching ON re-arms the still-blank watch, which stops re-arming
     // itself while the extension is off (armBlankWatch checks before looping).
-    if ("enabled" in changes && settings.enabled) armBlankWatch();
+    if (flipped && settings.enabled) armBlankWatch();
     // The in-player menu shows these same keys. Flipped from the popup or
     // another tab while it is open, its ticks went stale and the next press
     // acted on what the screen showed: the opposite of what was wanted. And
     // with the whole extension switched off elsewhere, a live menu was left
     // floating over a player whose overlay had just been torn down.
     paintMenuRows();
-    if ("enabled" in changes && !settings.enabled) closeMenu();
+    if (flipped && !settings.enabled) closeMenu();
     // Read-aloud off, or a different voice/provider: what is queued or sounding
     // belongs to the old setting: stop it rather than letting it finish wrong.
     // targetLang belongs here too, and did not use to: it goes down the recue
@@ -2863,12 +2899,7 @@
     guessTextLang(cues.slice(0, 80).map((c) => c.text).join("\n"), (lang) => {
       fileSubs = { videoId: currentVideoId, name: String(name || "subtitles").slice(0, 80), lang, cues, offset: 0 };
       hideNotice();
-      if (!settings.enabled) {
-        settings.enabled = true;
-        updateToggleState();
-        applyStateToDom();
-        extCall(() => chrome.storage.sync.set({ enabled: true }));
-      }
+      if (!settings.enabled) setOnHere(true);
       applyFileSubs();
     });
   }
@@ -3235,6 +3266,11 @@
           settings[row.key] = val;
           paintMenuRows();
           extCall(() => chrome.storage.sync.set({ [row.key]: val }));
+          return;
+        }
+        if (row.key === "enabled") {           // this site only, like the button
+          setOnHere(!settings.enabled);
+          paintMenuRows();
           return;
         }
         const next = !settings[row.key];
@@ -3611,11 +3647,9 @@
       if (menuEl) closeMenu(); else openMenu();
       return;
     }
-    settings.enabled = !settings.enabled;   // optimistic
-    updateToggleState();                     // instant button feedback
-    applyStateToDom();                       // add/remove overlay immediately
-    syncCaptions();                          // turn YouTube CC on/off to match
-    extCall(() => chrome.storage.sync.set({ enabled: settings.enabled }));
+    // Instant button feedback, overlay added/removed at once, YouTube CC to
+    // match, and only for this site (see setOnHere).
+    setOnHere(!settings.enabled);
   }
 
   // ArrowDown / ArrowUp / Alt+ArrowDown open it, the way a menu button is
@@ -6759,6 +6793,11 @@
       sendResponse({
         ok: true,
         engine,
+        // Switched off for this site with the player button: the popup offers
+        // the way back, since its own switch is on and says nothing of it.
+        site: SITE.id,
+        siteName: SITE_NAMES[SITE.id] || SITE.id,
+        siteOff: !!(settings.siteOff || {})[SITE.id],
         provider: settings.engine === "byo" ? settings.byoProvider : "",
         same: !!(cueList && cueList.length && cueSameLang),
         track: cueTrackKind || "none",

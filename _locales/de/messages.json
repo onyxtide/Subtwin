@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Zweisprachige Untertitel aus"
+    "message": "Zweisprachige Untertitel auf dieser Website ausschalten"
   },
   "toggleTurnOn": {
-    "message": "Zweisprachige Untertitel ein"
+    "message": "Zweisprachige Untertitel auf dieser Website einschalten"
   },
   "handleTitle": {
     "message": "Ziehen zum Verschieben · Doppelklick zum Zurücksetzen"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Gelesen wird nur der Streifen mit den Untertiteln. Zum Verschieben öffne im Player das Subtwin-Menü und wähle „Wo die Untertitel im Bild sind“."
+  },
+  "byoErrNotChat": {
+    "message": "Dieses Modell kann keine Untertitel übersetzen: Es ist kein Chat-Modell (zum Beispiel ein Transkriptions- oder Sprachmodell). Wähle ein anderes aus der Liste."
+  },
+  "siteOffNote": {
+    "message": "Auf $SITE$ über den Player-Knopf ausgeschaltet. Klicken, um es wieder einzuschalten.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Wyłącz podwójne napisy"
+    "message": "Wyłącz podwójne napisy na tej stronie"
   },
   "toggleTurnOn": {
-    "message": "Włącz podwójne napisy"
+    "message": "Włącz podwójne napisy na tej stronie"
   },
   "handleTitle": {
     "message": "Przeciągnij, aby przenieść · dwuklik, aby zresetować"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Odczytywany jest tylko pasek z napisami. Aby go przesunąć, otwórz menu Subtwin w odtwarzaczu i wybierz „Gdzie są napisy na obrazie”."
+  },
+  "byoErrNotChat": {
+    "message": "Ten model nie przetłumaczy napisów: to nie jest model czatu (na przykład model transkrypcji lub mowy). Wybierz inny z listy."
+  },
+  "siteOffNote": {
+    "message": "Wyłączono na $SITE$ przyciskiem w odtwarzaczu. Kliknij, aby włączyć ponownie.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

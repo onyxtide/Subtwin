@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Desativar legendas duplas"
+    "message": "Desativar legendas duplas neste site"
   },
   "toggleTurnOn": {
-    "message": "Ativar legendas duplas"
+    "message": "Ativar legendas duplas neste site"
   },
   "handleTitle": {
     "message": "Arraste para mover · clique duplo para redefinir"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "Só a faixa onde ficam as legendas é lida. Para movê-la, abra o menu do Subtwin no player e escolha \"Onde as legendas estão na imagem\"."
+  },
+  "byoErrNotChat": {
+    "message": "Este modelo não traduz legendas: não é um modelo de chat (por exemplo, de transcrição ou de voz). Escolha outro na lista."
+  },
+  "siteOffNote": {
+    "message": "Desativado no $SITE$ pelo botão do player. Clique para ativar de novo.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

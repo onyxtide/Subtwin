@@ -11,6 +11,7 @@
 (() => {
   "use strict";
   const workers = new Map();      // lang -> Promise<worker>
+  const psmOf = new Map();        // lang -> page layout the worker is set to
   let lastUse = Date.now();
   const IDLE_MS = 3 * 60 * 1000;  // memory back after three quiet minutes
 
@@ -25,6 +26,7 @@
       });
       // One block of text, one or two lines: how subtitles are laid out.
       await w.setParameters({ tessedit_pageseg_mode: "6", preserve_interword_spaces: "1" });
+      psmOf.set(lang, "6");
       return w;
     })();
     workers.set(lang, p);
@@ -52,6 +54,12 @@
         const w = await workerFor(String(msg.lang || ""));
         if (msg.op === "prepare") { reply({ ok: true }); return; }
         if (msg.op === "read") {
+          // "7" (one line) when the strip holds a single line: Tesseract then
+          // skips looking for a page layout, which is most of its time on a
+          // strip this small. "6" (a block) for two lines.
+          const psm = msg.psm === "7" ? "7" : "6";
+          const lang = String(msg.lang || "");
+          if (psmOf.get(lang) !== psm) { await w.setParameters({ tessedit_pageseg_mode: psm }); psmOf.set(lang, psm); }
           const r = await w.recognize(msg.image, {}, { text: true, blocks: true });
           reply({ ok: true, lines: linesOf(r.data) });
           return;
@@ -69,6 +77,7 @@
     if (!workers.size || Date.now() - lastUse < IDLE_MS) return;
     const all = [...workers.values()];
     workers.clear();
+    psmOf.clear();
     for (const p of all) { try { (await p).terminate(); } catch (_e) { /* ignore */ } }
   }, 30000);
 })();

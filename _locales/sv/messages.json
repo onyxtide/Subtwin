@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Stäng av tvåspråkiga undertexter"
+    "message": "Stäng av dubbla undertexter på den här webbplatsen"
   },
   "toggleTurnOn": {
-    "message": "Slå på tvåspråkiga undertexter"
+    "message": "Slå på dubbla undertexter på den här webbplatsen"
   },
   "handleTitle": {
     "message": "Dra · dubbelklicka återställ"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Bara remsan med undertexterna läses. För att flytta den, öppna Subtwin-menyn i spelaren och välj \"Var undertexterna finns i bilden\"."
+  },
+  "byoErrNotChat": {
+    "message": "Den här modellen kan inte översätta undertexter: den är ingen chattmodell (till exempel en transkriptions- eller talmodell). Välj en annan i listan."
+  },
+  "siteOffNote": {
+    "message": "Avstängt på $SITE$ med knappen i spelaren. Klicka för att slå på igen.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

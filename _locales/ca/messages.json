@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Desactiva els subtítols bilingües"
+    "message": "Desactiva els subtítols dobles en aquest lloc"
   },
   "toggleTurnOn": {
-    "message": "Activa els subtítols bilingües"
+    "message": "Activa els subtítols dobles en aquest lloc"
   },
   "handleTitle": {
     "message": "Arrossega · doble clic"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Només es llegeix la franja on hi ha els subtítols. Per moure-la, obre el menú de Subtwin al reproductor i tria «On són els subtítols a la imatge»."
+  },
+  "byoErrNotChat": {
+    "message": "Aquest model no pot traduir subtítols: no és un model de xat (per exemple, de transcripció o de veu). Tria'n un altre de la llista."
+  },
+  "siteOffNote": {
+    "message": "Desactivat a $SITE$ amb el botó del reproductor. Fes clic per tornar-lo a activar.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

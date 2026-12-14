@@ -212,10 +212,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "이중 자막 끄기"
+    "message": "이 사이트에서 이중 자막 끄기"
   },
   "toggleTurnOn": {
-    "message": "이중 자막 켜기"
+    "message": "이 사이트에서 이중 자막 켜기"
   },
   "handleTitle": {
     "message": "드래그하여 이동 · 더블클릭으로 초기화"
@@ -1970,5 +1970,17 @@
   },
   "ocrAreaHint": {
     "message": "자막이 있는 띠만 읽습니다. 옮기려면 플레이어에서 Subtwin 메뉴를 열고 \"화면에서 자막의 위치\"를 선택하세요."
+  },
+  "byoErrNotChat": {
+    "message": "이 모델은 자막을 번역할 수 없습니다. 채팅 모델이 아닙니다(예: 음성 인식 또는 음성 합성 모델). 목록에서 다른 모델을 고르세요."
+  },
+  "siteOffNote": {
+    "message": "플레이어 버튼으로 $SITE$에서 꺼 두었습니다. 클릭하면 다시 켜집니다.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

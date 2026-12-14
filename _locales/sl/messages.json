@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Izklopi dvojne podnapise"
+    "message": "Izklopi dvojne podnapise na tem spletnem mestu"
   },
   "toggleTurnOn": {
-    "message": "Vklopi dvojne podnapise"
+    "message": "Vklopi dvojne podnapise na tem spletnem mestu"
   },
   "handleTitle": {
     "message": "Povleci · dvojni klik ponastavi"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Bere se samo trak s podnapisi. Če ga želite premakniti, v predvajalniku odprite meni Subtwin in izberite »Kje so podnapisi na sliki«."
+  },
+  "byoErrNotChat": {
+    "message": "Ta model ne more prevajati podnapisov: ni model za klepet (na primer model za prepis ali govor). Izberite drugega s seznama."
+  },
+  "siteOffNote": {
+    "message": "Izklopljeno na $SITE$ z gumbom v predvajalniku. Kliknite, da ga znova vklopite.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }

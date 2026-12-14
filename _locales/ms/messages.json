@@ -237,10 +237,10 @@
     "description": "Popup: the destructive button on the reset panel: performs the reset."
   },
   "toggleTurnOff": {
-    "message": "Matikan sari kata dwibahasa"
+    "message": "Matikan sari kata dwibahasa di laman ini"
   },
   "toggleTurnOn": {
-    "message": "Hidupkan sari kata dwibahasa"
+    "message": "Hidupkan sari kata dwibahasa di laman ini"
   },
   "handleTitle": {
     "message": "Seret · dwi-klik set semula"
@@ -1974,5 +1974,17 @@
   },
   "ocrAreaHint": {
     "message": "Hanya jalur sari kata dibaca. Untuk mengalihkannya, buka menu Subtwin dalam pemain dan pilih \"Kedudukan sari kata dalam gambar\"."
+  },
+  "byoErrNotChat": {
+    "message": "Model ini tidak boleh menterjemah sari kata: ia bukan model sembang (contohnya model transkripsi atau suara). Pilih model lain daripada senarai."
+  },
+  "siteOffNote": {
+    "message": "Dimatikan di $SITE$ melalui butang pemain. Klik untuk menghidupkannya semula.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "YouTube"
+      }
+    }
   }
 }
