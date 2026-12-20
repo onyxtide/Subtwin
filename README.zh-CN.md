@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.4 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.5 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
 
 ## 🆕 1.8 版新功能
 
@@ -22,6 +22,10 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 - 💬 **先询问，不打扰**：视频没有字幕轨时，Subtwin 会先问一次要不要识别画面。识别画面默认只在哔哩哔哩开启；YouTube、Vimeo 或 Crunchyroll 可以在设置的「画面中的字幕」中开启。
 
 更新时，Chrome 会请求读取这四个新网站的权限。Netflix、Prime Video 和 Disney+ 的画面受保护，Subtwin 不会在这些网站识别画面。
+
+**1.8.5 版新功能**
+
+- **你的 AI 模型会跟上对话**：使用你自己的 AI 模型或 DeepL 时，每一行现在都会连同前面两三句话以及它们的译文一起发送。这样「你」「她」「他」以及敬称或随意的称呼在前后行之间保持一致，人名也沿用之前的译法。看视频时、识别画面时、第三语言模式下你的语言那一行，以及下载 SRT 时（每一段都以前一段的结尾开头）都是如此。静默 20 秒后上下文重新开始。每次请求会多几行，所以使用付费模型时费用略有增加。
 
 **1.8.4 版修复**
 

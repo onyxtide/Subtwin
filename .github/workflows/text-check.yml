@@ -17,3 +17,4 @@ jobs:
       - run: node tools/test-integrity.js
       - run: node tools/test-ocr.js
       - run: node tools/test-groups.js
+      - run: node tools/test-context.js

@@ -742,7 +742,7 @@ async function pump(lane, only) {
         const nsBefore = cacheNs();
         const outs = batch[0].send
           ? await batch[0].send()
-          : await lane.send(batch.map((j) => j.text), batch[0].targetLang);
+          : await lane.send(batch.map((j) => j.text), batch[0].targetLang, batchContext(batch));
         // Recovered, but only if this reply is news. A request that left
         // before a refusal was recorded says nothing about the state the
         // refusal put the lane in, and with two pumps the look-ahead's 200
@@ -800,15 +800,16 @@ async function pump(lane, only) {
 // behaviour the shedding exists to prevent. A worker is killed after thirty
 // seconds idle and a deep backoff outlasts that, so this is the ordinary case
 // rather than a corner of one.
-async function translate(text, targetLang, urgent) {
+async function translate(text, targetLang, urgent, context) {
   await cfgReady;
   await hydrated;
   const lane = laneFor();
   const cacheKey = `${cacheNs()}|${targetLang}|${text}`;
   const cached = cacheGet(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);  // hits skip the gate
+  const ctx = lane === byoLane ? cleanContext(context) : [];
   return new Promise((resolve, reject) =>
-    enqueue(lane, { text, targetLang, cacheKey, urgent: !!urgent, resolve, reject }));
+    enqueue(lane, { text, targetLang, cacheKey, ctx, urgent: !!urgent, resolve, reject }));
 }
 
 // ---------------------------------------------------------------------------
@@ -1582,12 +1583,12 @@ async function withNetRetry(run) {
   }
 }
 
-async function byoSend(texts, targetLang) {
+async function byoSend(texts, targetLang, ctx) {
   const t = await resolveByo();
   // DeepL retries per request inside deeplTranslate.
   return t.provider.kind === "deepl"
-    ? deeplTranslate(texts, targetLang, t)
-    : withNetRetry(() => llmTranslate(texts, targetLang, t));
+    ? deeplTranslate(texts, targetLang, t, contextText(ctx) || undefined)
+    : withNetRetry(() => llmTranslate(texts, targetLang, t, ctx));
 }
 
 // ---------------------------------------------------------------------------
@@ -1666,7 +1667,46 @@ const SOURCE_RULES =
   "a colon that introduces it, question and exclamation marks, so quoted speech " +
   "never blurs with the sentence that reports it.\n";
 
-function alignedMessages(texts, targetLang) {
+// Rolling context: the sentences just before the lines being translated, with
+// the translations they got, so the model can tell who speaks to whom
+// (pronouns, gender, formality) and keeps names and terms as it rendered them
+// a moment ago. Sent only to the own-key engines and never translated again:
+// an LLM reads it in the prompt, DeepL takes it in its `context` field.
+const CTX_MAX_LINES = 3, CTX_MAX_CHARS = 240;
+function cleanContext(ctx) {
+  if (!Array.isArray(ctx)) return [];
+  const one = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, CTX_MAX_CHARS);
+  const out = [];
+  for (const c of ctx.slice(-CTX_MAX_LINES)) {
+    const src = one(c && c.s);
+    if (!src) continue;
+    const tr = one(c && c.t);
+    out.push(tr ? { s: src, t: tr } : { s: src });
+  }
+  return out;
+}
+// The context a batch goes out with: the head job's (the oldest line asked
+// for), minus anything the batch itself is translating.
+function batchContext(batch) {
+  const ctx = batch[0] && batch[0].ctx;
+  if (!ctx || !ctx.length) return [];
+  const asked = new Set(batch.map((j) => j.text));
+  return ctx.filter((c) => !asked.has(c.s));
+}
+function contextBlock(ctx, lang) {
+  if (!ctx || !ctx.length) return "";
+  return "\nThe lines just before these in the same video, for context only. Never " +
+    "translate, repeat or number them. Use them to tell who speaks to whom, to " +
+    "settle pronouns, gender and formality, and to keep names and terms as they " +
+    "were translated before:\n" +
+    ctx.map((c) => "Earlier: " + c.s + (c.t ? "\nIn " + lang + ": " + c.t : "")).join("\n");
+}
+// DeepL's context is plain source text.
+function contextText(ctx) {
+  return (ctx || []).map((c) => c.s).join(" ");
+}
+
+function alignedMessages(texts, targetLang, ctx) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = texts.length;
   const system =
@@ -1680,7 +1720,8 @@ function alignedMessages(texts, targetLang) {
     "- Every line must be non-empty. Never merge, split, reorder or drop lines.\n" +
     "- No notes, no markdown. Keep names and numbers as-is. Spoken register.\n" +
     SOURCE_RULES +
-    NO_DASH_RULE;
+    NO_DASH_RULE +
+    contextBlock(ctx, lang);
   return [
     { role: "system", content: system },
     { role: "user", content: packNumbered(texts) }
@@ -1690,31 +1731,33 @@ function alignedMessages(texts, targetLang) {
 // Returns the per-fragment lines, or null when the model ignored the shape.
 // Deliberately does NOT split-and-retry: halving the sentence would destroy the
 // alignment this mode exists for. The caller falls back to one whole line.
-async function llmAligned(texts, targetLang, target) {
-  return llmOnce(texts, targetLang, target, { aligned: true });
+async function llmAligned(texts, targetLang, target, ctx) {
+  return llmOnce(texts, targetLang, target, { aligned: true, ctx });
 }
 
-async function byoAlignedSend(texts, targetLang) {
+async function byoAlignedSend(texts, targetLang, ctx) {
   const t = await resolveByo();
   if (t.provider.kind === "deepl") {
     // One request: the fragments as the payload, the whole sentence as
     // context, so each line is translated knowing the rest. Retried per
     // request inside deeplTranslate.
-    const values = await deeplTranslate(texts, targetLang, t, texts.join(" "));
+    const values = await deeplTranslate(texts, targetLang, t,
+      (contextText(ctx) + " " + texts.join(" ")).trim());
     return { aligned: true, values };
   }
   // Each request retried on its own: a dropped connection on the fallback
   // must not send the aligned request (already answered and billed) again.
-  const values = await withNetRetry(() => llmAligned(texts, targetLang, t));
+  const values = await withNetRetry(() => llmAligned(texts, targetLang, t, ctx));
   if (values) return { aligned: true, values };
-  const whole = await withNetRetry(() => llmTranslate([texts.join(" ")], targetLang, t));
+  const whole = await withNetRetry(() => llmTranslate([texts.join(" ")], targetLang, t, ctx));
   return { aligned: false, translated: whole[0] || "" };
 }
 
 // Queued on the byo lane as a solo job so it still respects pacing and backoff.
 // Not cached here: the caller owns per-cue caching (the same fragment can mean
 // different things in a different sentence).
-function translateAligned(texts, targetLang, urgent) {
+function translateAligned(texts, targetLang, urgent, context) {
+  const ctx = cleanContext(context);
   return cfgReady.then(() => hydrated).then(() => {
     if (cfg.engine !== "byo") return { aligned: false, translated: "" };
     return new Promise((resolve, reject) => enqueue(byoLane, {
@@ -1723,7 +1766,7 @@ function translateAligned(texts, targetLang, urgent) {
       urgent: !!urgent,
       solo: true,
       cacheKey: "",
-      send: () => byoAlignedSend(texts, targetLang).then((r) => [r]),
+      send: () => byoAlignedSend(texts, targetLang, ctx).then((r) => [r]),
       resolve,
       reject
     }));
@@ -1827,7 +1870,7 @@ function unpackGrouped(raw, groups) {
   return out;
 }
 
-function llmMessages(texts, targetLang) {
+function llmMessages(texts, targetLang, ctx) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const system =
     "You translate video subtitles. Translate each numbered input line into " + lang + ".\n" +
@@ -1837,7 +1880,8 @@ function llmMessages(texts, targetLang) {
     "- Never merge, split, reorder or drop lines. Never add notes or markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.\n" +
     SOURCE_RULES +
-    NO_DASH_RULE;
+    NO_DASH_RULE +
+    contextBlock(ctx, lang);
   return [
     { role: "system", content: system },
     { role: "user", content: packNumbered(texts) }
@@ -1956,11 +2000,13 @@ function chatFixFor(detail, body, fix) {
 // opts.aligned  use the fragment-splitting prompt instead of the plain one
 // opts.messages override the prompt entirely (export's grouped protocol)
 // opts.unpack   override the reply parser to match those messages
+// opts.ctx      earlier lines for context (cleanContext shape)
 async function llmOnce(texts, targetLang, target, opts) {
   const bareOk = !!(opts && opts.bareOk);
+  const ctx = (opts && opts.ctx) || null;
   const messages = (opts && opts.messages) ? opts.messages
-    : (opts && opts.aligned) ? alignedMessages(texts, targetLang)
-    : llmMessages(texts, targetLang);
+    : (opts && opts.aligned) ? alignedMessages(texts, targetLang, ctx)
+    : llmMessages(texts, targetLang, ctx);
   const anthropic = isAnthropicApi(target.provider, target.endpoint);
   // extraBody carries provider-specific switches (see providers.js): notably
   // DashScope's enable_thinking:false, worth ~4x on latency.
@@ -2044,17 +2090,19 @@ async function llmOnce(texts, targetLang, target, opts) {
 // Shape failure is not a transport failure: halve the batch and retry, down to
 // a single line, before giving up. A 200ms gap keeps the split from bursting
 // past the lane's pacing.
-async function llmTranslate(texts, targetLang, target) {
+async function llmTranslate(texts, targetLang, target, ctx) {
   if (!texts.length) return [];
-  const out = await llmOnce(texts, targetLang, target, { bareOk: texts.length === 1 });
+  const out = await llmOnce(texts, targetLang, target, { bareOk: texts.length === 1, ctx });
   if (out) return out;
   if (texts.length === 1) {
     throw tag(new Error("llm line shape"), { badShape: true, code: "badShape" });
   }
   const mid = Math.ceil(texts.length / 2);
-  const a = await llmTranslate(texts.slice(0, mid), targetLang, target);
+  const a = await llmTranslate(texts.slice(0, mid), targetLang, target, ctx);
   await sleep(200);
-  const b = await llmTranslate(texts.slice(mid), targetLang, target);
+  // The second half follows the first: its context is what was just translated.
+  const b = await llmTranslate(texts.slice(mid), targetLang, target,
+    tailContext(texts.slice(0, mid).map((x) => [x]), a.map((x) => [x])));
   return a.concat(b);
 }
 
@@ -2068,7 +2116,7 @@ async function llmTranslate(texts, targetLang, target) {
 // track in a single call: output caps (4k–8k tokens on most services) and the
 // line-count discipline both break down long before that, and one dropped line
 // invalidates the entire file.
-function exportMessages(groups, targetLang) {
+function exportMessages(groups, targetLang, ctx) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = groups.reduce((sum, g) => sum + g.length, 0);
   const system =
@@ -2083,18 +2131,19 @@ function exportMessages(groups, targetLang) {
     "- Repeat every G.K label exactly. Never merge, split, reorder or drop lines.\n" +
     "- Every line must be non-empty. No notes, no markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register.\n" +
-    NO_DASH_RULE;
+    NO_DASH_RULE +
+    contextBlock(ctx, lang);
   return [
     { role: "system", content: system },
     { role: "user", content: packGrouped(groups) }
   ];
 }
 
-async function llmOnceGrouped(groups, targetLang, target) {
+async function llmOnceGrouped(groups, targetLang, target, ctx) {
   const flat = [];
   for (const g of groups) for (const s of g) flat.push(s);
   return llmOnce(flat, targetLang, target, {
-    messages: exportMessages(groups, targetLang),
+    messages: exportMessages(groups, targetLang, ctx),
     unpack: (content) => unpackGrouped(content, groups)
   });
 }
@@ -2117,6 +2166,14 @@ async function llmOnceGrouped(groups, targetLang, target) {
 let groupedMisses = 0;
 const GROUPED_GIVE_UP = 2;
 
+// The last sentences of a finished piece, as context for the piece after it.
+function tailContext(groups, values) {
+  return cleanContext(groups.slice(-CTX_MAX_LINES).map((g, k, tail) => {
+    const row = values[groups.length - tail.length + k] || [];
+    return { s: g.join(" "), t: row.filter(Boolean).join(" ") };
+  }));
+}
+
 function reshapeLike(values, groups) {
   const out = [];
   let i = 0;
@@ -2124,16 +2181,16 @@ function reshapeLike(values, groups) {
   return out;
 }
 
-async function llmExport(groups, targetLang, target) {
+async function llmExport(groups, targetLang, target, ctx) {
   if (!groups.length) return [];
   if (groupedMisses < GROUPED_GIVE_UP) {
-    const out = await llmOnceGrouped(groups, targetLang, target);
+    const out = await llmOnceGrouped(groups, targetLang, target, ctx);
     if (out) { groupedMisses = 0; return out; }
     groupedMisses++;
   }
   const flat = [];
   for (const g of groups) for (const s of g) flat.push(s);
-  const plain = await llmOnce(flat, targetLang, target, { bareOk: flat.length === 1 });
+  const plain = await llmOnce(flat, targetLang, target, { bareOk: flat.length === 1, ctx });
   if (plain) return reshapeLike(plain, groups);
 
   // Neither shape held. Halve, but only ever at a SENTENCE boundary (aligned
@@ -2144,9 +2201,10 @@ async function llmExport(groups, targetLang, target) {
   // must not cost the whole download.
   if (groups.length === 1) return [groups[0].map(() => "")];
   const mid = Math.ceil(groups.length / 2);
-  const a = await llmExport(groups.slice(0, mid), targetLang, target);
+  const a = await llmExport(groups.slice(0, mid), targetLang, target, ctx);
   await sleep(200);
-  const b = await llmExport(groups.slice(mid), targetLang, target);
+  const b = await llmExport(groups.slice(mid), targetLang, target,
+    tailContext(groups.slice(0, mid), a));
   return a.concat(b);
 }
 
@@ -2156,26 +2214,28 @@ async function llmExport(groups, targetLang, target) {
 // Its API caps a request at 50 text items, so a larger chunk splits.
 const DEEPL_MAX_TEXTS = 50;
 
-async function deeplExport(groups, targetLang, target) {
+async function deeplExport(groups, targetLang, target, ctx) {
   if (!groups.length) return [];
   const flat = [];
   for (const g of groups) for (const s of g) flat.push(s);
   if (flat.length > DEEPL_MAX_TEXTS && groups.length > 1) {
     const mid = Math.ceil(groups.length / 2);
-    const a = await deeplExport(groups.slice(0, mid), targetLang, target);
+    const a = await deeplExport(groups.slice(0, mid), targetLang, target, ctx);
     await sleep(200);
-    const b = await deeplExport(groups.slice(mid), targetLang, target);
+    const b = await deeplExport(groups.slice(mid), targetLang, target,
+      tailContext(groups.slice(0, mid), a));
     return a.concat(b);
   }
-  return reshapeLike(await deeplTranslate(flat, targetLang, target, flat.join(" ")), groups);
+  return reshapeLike(await deeplTranslate(flat, targetLang, target,
+    (contextText(ctx) + " " + flat.join(" ")).trim()), groups);
 }
 
-async function byoExportSend(groups, targetLang) {
+async function byoExportSend(groups, targetLang, ctx) {
   const t = await resolveByo();
   // DeepL retries per request (an export is several), never the whole chunk.
   return t.provider.kind === "deepl"
-    ? deeplExport(groups, targetLang, t)
-    : withNetRetry(() => llmExport(groups, targetLang, t));
+    ? deeplExport(groups, targetLang, t, ctx)
+    : withNetRetry(() => llmExport(groups, targetLang, t, ctx));
 }
 
 // One chunk = one solo job on the byo lane, so a download obeys the same pacing
@@ -2183,7 +2243,8 @@ async function byoExportSend(groups, targetLang) {
 // chunk that is dropped is a hole in the file, not a cue that will be re-asked
 // for a second later. Not urgent either: a video playing in the tab keeps
 // priority over a download the user is watching a progress line for.
-function translateExport(groups, targetLang) {
+function translateExport(groups, targetLang, context) {
+  const ctx = cleanContext(context);
   return cfgReady.then(() => {
     if (cfg.engine !== "byo") {
       throw tag(new Error("export needs an own-key engine"), { code: "noProvider" });
@@ -2195,7 +2256,7 @@ function translateExport(groups, targetLang) {
       solo: true,
       noShed: true,
       cacheKey: "",
-      send: () => byoExportSend(groups, targetLang).then((r) => [r]),
+      send: () => byoExportSend(groups, targetLang, ctx).then((r) => [r]),
       resolve,
       reject
     }));
@@ -4101,7 +4162,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;                                            // async reply
   }
   if (msg && msg.type === "translate") {
-    translate(msg.text, msg.targetLang, msg.urgent)
+    translate(msg.text, msg.targetLang, msg.urgent, msg.context)
       .then((translated) => sendResponse({ ok: true, translated }))
       .catch((err) => sendResponse({
         ok: false,
@@ -4117,7 +4178,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true; // keep the message channel open for the async response
   }
   if (msg && msg.type === "translateAligned") {
-    translateAligned(msg.texts, msg.targetLang, msg.urgent)
+    translateAligned(msg.texts, msg.targetLang, msg.urgent, msg.context)
       .then((r) => sendResponse(Object.assign({ ok: true }, r)))
       .catch((err) => sendResponse({
         ok: false,
@@ -4133,7 +4194,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg && msg.type === "exportTranslate") {
-    translateExport(msg.groups || [], msg.targetLang)
+    translateExport(msg.groups || [], msg.targetLang, msg.context)
       .then((values) => sendResponse({ ok: true, values }))
       .catch((err) => sendResponse({
         ok: false,
