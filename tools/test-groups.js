@@ -36,7 +36,7 @@ function eq(name, got, want) {
 const content = fs.readFileSync(path.join(root, "content.js"), "utf8");
 const g = { console };
 vm.createContext(g);
-vm.runInContext(["PAUSE_BREAK_MS", "MAX_GROUP_WORDS", "MAX_GROUP_CHARS", "SENT_END_RE", "DISPLAY_SPAN"]
+vm.runInContext(["PAUSE_BREAK_MS", "MAX_GROUP_WORDS", "MAX_GROUP_CHARS", "SENT_END_RE", "ABBREV_RE", "CONT_PUNCT_RE", "DISPLAY_SPAN"]
   .map((n) => grabConst(content, n)).join("\n") + "\n" + grab(content, "computeSentenceGroups") +
   "\nthis.cg = computeSentenceGroups; this.DS = DISPLAY_SPAN;", g);
 
@@ -62,6 +62,32 @@ const long = Array.from({ length: 8 }, (_, i) => ({ text: "one two three four fi
 eq("screen: long run stays within limits", limitsHold(g.cg(long, g.DS)), true);
 eq("voice: same run is one wider span", spans(g.cg(noPunct)), [[0, 5]]);
 eq("cue map covers every fragment", g.cg(list, g.DS).cueToGroup, [0, 1, 1, 2, 2, 3]);
+
+// Manual tracks (no word timing): a sentence runs on only when the line says so.
+const man = (texts, gap) => texts.map((text, i) => ({ text, start: i * 2500, end: i * 2500 + 2500 - (gap || 200), lastOff: i * 2500 }));
+eq("manual: colon hands on to the quote", spans(g.cg(man(["He told me:", "\"Don't do that.\""]))), [[0, 1]]);
+eq("manual: Greek colon and quote", spans(g.cg(man(["Αυτός μου είπε:", "«Μη το κάνεις αυτό.»", "Εντάξει."]))), [[0, 1], [2, 2]]);
+eq("manual: full stops stay apart", spans(g.cg(man(["Hello.", "How are you?", "Fine."]))), [[0, 0], [1, 1], [2, 2]]);
+eq("manual: lower-case run-on", spans(g.cg(man(["When you open", "the door, look left.", "Then go."]))), [[0, 1], [2, 2]]);
+eq("manual: Chinese without punctuation stays per line", spans(g.cg(man(["你好", "我们走吧"]))), [[0, 0], [1, 1]]);
+eq("manual: a long silence still cuts", spans(g.cg(man(["He told me:", "nothing."], 1800))), [[0, 0], [1, 1]]);
+eq("manual: Greek question mark ends", spans(g.cg(man(["Πού ήσουν;", "μόλις ήρθα."]))), [[0, 0], [1, 1]]);
+eq("manual: open quote waits for its close", spans(g.cg(man(["She said \"wait", "for me", "here.\"", "Then left."]))), [[0, 2], [3, 3]]);
+eq("manual: at most three lines", spans(g.cg(man(["one,", "two,", "three,", "four."]))), [[0, 2], [3, 3]]);
+
+// Auto-captions: "mm" is a hesitation, fragments join with the right spacing.
+const a = { console };
+vm.createContext(a);
+vm.runInContext(grabConst(content, "NOSPACE_CH") + "\n" + grab(content, "joinGap") + "\n" + grab(content, "cleanAsrText") +
+  "\nthis.jg = (x, y) => x + joinGap(x, y) + y; this.clean = cleanAsrText;", a);
+eq("join: Greek words keep a space", a.jg("Θα το φτιάξω", "μόνος μου"), "Θα το φτιάξω μόνος μου");
+eq("join: Chinese runs on", a.jg("从", "旁观者的角度来看"), "从旁观者的角度来看");
+eq("join: no space before a comma", a.jg("Hello", ", world"), "Hello, world");
+eq("join: after a full stop", a.jg("Bien.", "Ça va"), "Bien. Ça va");
+eq("asr: mm alone", a.clean("mm"), "hmm");
+eq("asr: mm inside", a.clean("so mm I think"), "so hmm I think");
+eq("asr: 5 mm stays", a.clean("it is 5 mm wide"), "it is 5 mm wide");
+eq("asr: words with mm stay", a.clean("summer comment"), "summer comment");
 
 // ---- Claude request shape (background.js)
 const bg = fs.readFileSync(path.join(root, "background.js"), "utf8");

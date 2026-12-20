@@ -116,6 +116,11 @@ eq("leading comma and quote noise", O.tidy("， ”我们走吧", "chi_sim"), "�
 eq("bar read for I", O.tidy("Well, | don't know.", "eng"), "Well, I don't know.");
 eq("bar kept in Chinese", O.tidy("| 你好", "chi_sim").includes("你好"), true);
 eq("edge noise", O.tidy("~ Hello there _", "eng"), "Hello there");
+eq("opening quote kept", O.tidy("\u201cDon't do that.\u201d", "eng"), "\u201cDon't do that.\u201d");
+eq("guillemets kept", O.tidy("\u00abΜη το κάνεις αυτό\u00bb", "ell"), "\u00abΜη το κάνεις αυτό\u00bb");
+eq("paired straight quote kept", O.tidy("\"Wait for me.\"", "eng"), "\"Wait for me.\"");
+eq("lone straight quote dropped", O.tidy("' Wait for me.", "eng"), "Wait for me.");
+eq("Chinese corner bracket kept", O.tidy("\u300c别这么做\u300d", "chi_sim"), "\u300c别这么做\u300d");
 
 eq("low confidence dropped", O.acceptLines([{ text: "Hello there", conf: 40 }], "eng"), "");
 eq("good line kept", O.acceptLines([{ text: "Hello there", conf: 88 }], "eng"), "Hello there");

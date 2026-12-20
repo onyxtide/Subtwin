@@ -421,7 +421,11 @@
   const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
-  const SENT_END_RE = /[.!?…。！？]["'""''」』》】)）\]]?\s*$/;
+  const SENT_END_RE = /[.!?…。！？\u037e؟।]["'""''」』》】)）\]»]?\s*$/;
+  // A full stop that ends a short form, not a sentence: "Dr." "e.g." "π.χ."
+  const ABBREV_RE = /(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|Fig|e\.g|i\.e|π\.χ|κ\.ά|κ|Sra|Sr|Dra|Hr|Fr|z\.B|d\.h)\.\s*$/i;
+  // A line that hands on to the next: "He told me:", "Although I said,"
+  const CONT_PUNCT_RE = /[,:;，：；、\-–]\s*$/;
   const DISPLAY_SPAN = { maxWords: 16, maxChars: 120, maxCues: 3, transPunct: true };
 
   // fallback (rendered-scrape) mode
@@ -1735,9 +1739,14 @@
     const urgent = nativeAhead < idx;
     const end = Math.min(cueList.length - 1, nativeAhead + NATIVE_CHUNK);
     const texts = [];
+    // What the line will ask for: the span's text where the line shows a
+    // span (auto-captions), else the cue's. Asking for the cue alone there
+    // missed the cache every time and the line came late.
     for (let i = nativeAhead + 1; i <= end; i++) {
       const c = cueList[i];
-      if (c && c.text) texts.push(c.text);
+      const sp = displaySpanAt(i);
+      const x = sp ? sp.text : c && c.text;
+      if (x && texts[texts.length - 1] !== x) texts.push(x);
     }
     nativeAhead = end;
     nativeBatch(texts, urgent);
@@ -4645,6 +4654,31 @@
   // "旁观者的角度来看" is the sentence YouTube would have given for the whole
   // thing. A space goes in only where both sides are wordy scripts: putting
   // one between two CJK characters would be a word break that is not there.
+  // A space between two fragments only where both sides are written with
+  // spaces (Latin, Greek, Cyrillic...), never between CJK characters, and
+  // never before closing punctuation.
+  const NOSPACE_CH = /[\u0e00-\u0fff\u1000-\u109f\u1780-\u17ff\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+  // Auto-captions write a thinking sound as "mm", which every translator
+  // reads as millimetres (毫米, "μμ."). Written "hmm", it translates as the
+  // hesitation it is; "5 mm" (a number before it) stays a unit.
+  function cleanAsrText(text) {
+    let t2 = String(text || "");
+    if (/^\s*m{2,}[.!?…]*\s*$/i.test(t2)) return t2.replace(/m{2,}/i, "hmm");
+    return t2.replace(/(^|[^\d\s]\s+|^\s+)(m{2,})(?=$|[\s,.;:!?…])/gi, (all, pre) => pre + "hmm");
+  }
+  // A line that is only a hesitation: nothing to translate. The tlang track
+  // still has YouTube's own reading of it ("毫米"), which is left out.
+  const FILLER_RE = /^(?:h?m{2,}|hm+|uh+|um+|erm)[.,!?…]*$/i;
+  function asrFiller(text) {
+    return cueTrackKind === "asr" && FILLER_RE.test(String(text || "").trim());
+  }
+  function joinGap(a, b) {
+    const x = a.slice(-1), y = b.charAt(0);
+    if (!x || !y || /\s/.test(x) || /\s/.test(y)) return "";
+    if (NOSPACE_CH.test(x) && NOSPACE_CH.test(y)) return "";
+    if (/[,.;:!?)\]\u00bb\u201d\u2019]/.test(y)) return "";
+    return /[\p{L}\p{N}.,;:!?)\]\u00bb\u201d\u2019"']/u.test(x) && /[\p{L}\p{N}(\[\u00ab\u201c"']/u.test(y) ? " " : "";
+  }
   function tlangSpanText(span) {
     let out = "";
     for (let k = span.startIdx; k <= span.endIdx; k++) {
@@ -4656,14 +4690,14 @@
         const m = nearestTcue(c.start);
         part = m ? m.text : "";
       }
+      // A hesitation ("mm") that YouTube translated as millimetres.
+      if (asrFiller(c.text)) continue;
       part = dedupeTrans(part || "", c.text);
       if (!part) continue;
       // A fragment repeated verbatim by the scrolling track says nothing new.
       if (out.endsWith(part)) continue;
       if (!out) { out = part; continue; }
-      out += (/[A-Za-z0-9)\]]$/.test(out) && /^[A-Za-z0-9(\[]/.test(part))
-        ? " " : "";
-      out += part;
+      out += joinGap(out, part) + part;
     }
     return out;
   }
@@ -5963,7 +5997,9 @@
     // Third-language mode puts the reader's own language on this line. When
     // the learning line shows a span's sentence, this one translates the same
     // span, so the two lines say the same thing.
-    const dspan = thirdLangMode() ? displaySpanAt(idx) : null;
+    // On auto-captions both lines show the span (the translation line shows
+    // its sentence), so the two always say the same thing at the same time.
+    const dspan = displaySpanAt(idx);
     setOriginal(dspan ? dspan.text : cue.text);
     renderTranslationForCue(idx, cue);
     // The reader's own line (third language) first: one request for a dozen
@@ -6029,6 +6065,14 @@
       setTranslation(sameLangLine(origText), origText);
       return;
     }
+    // A hesitation alone ("mm", "uh"): shown as one, not as YouTube's
+    // "millimetre" or a translator's guess.
+    // (YouTube's translation only: smart sentences translate "hmm" in its
+    // sentence, and a span shows its whole sentence.)
+    if (cueAligned != null && asrFiller(origText) && !displaySpanAt(idx)) {
+      setTranslation("…", origText);
+      return;
+    }
 
     // (1) aligned tlang translation: paired by event order in inject.js and
     // carried on the cue itself, so re-sorting cueList cannot desync it.
@@ -6061,6 +6105,13 @@
     // Pick the tcue whose start is closest to this cue's start within a
     // tolerance; if none qualifies, fall through to the gtx/cache path.
     if (tcueList && cueAligned === false) {
+      // The same sentence span as the aligned case: the other line shows the
+      // span too, and one fragment under it read as a different sentence.
+      const span = displaySpanAt(idx);
+      if (span) {
+        const whole = tlangSpanText(span);
+        if (whole) { setTranslation(whole, origText); return; }
+      }
       const m = nearestTcue(cue.start);
       if (m) {
         // Same cut, matched by timestamp instead of by index.
@@ -6250,16 +6301,49 @@
       s = endIdx + 1; words = 0; chars = 0; maxPause = -1; maxPauseAt = -1;
     };
 
+    // Word timing (auto-captions) tells real pauses apart; a manual track
+    // (lastOff === start on every cue) does not, and used to cut after every
+    // cue: "He told me:" and "\"Don't do that.\"" were translated apart, the
+    // second without its subject. There a sentence runs on only when the line
+    // says so: it hands on (":" ","), a quote is still open, or it stops
+    // mid-word with the next line going on in lower case.
+    const wordTimed = list.some((c) => typeof c.lastOff === "number" && c.lastOff > c.start);
+    // ";" is the Greek question mark: a sentence end in Greek text only.
+    const ends = (t2) => (SENT_END_RE.test(t2) && !ABBREV_RE.test(t2)) ||
+      (/;\s*$/.test(t2) && /[\u0370-\u03ff\u1f00-\u1fff]/.test(t2));
+    const openQuote = (t2) => (t2.split('"').length - 1) % 2 === 1 ||
+      [["\u201c", "\u201d"], ["\u00ab", "\u00bb"], ["\u300c", "\u300d"], ["\u300e", "\u300f"]]
+        .some(([a, b]) => t2.split(a).length > t2.split(b).length);
+    const runsOn = (i, gap) => {
+      const c = list[i], next = list[i + 1];
+      if (gap > 1000 || i - s + 1 >= Math.min(maxCues, 3)) return false;
+      const t2 = c.text.trim(), n = next.text.trim();
+      if (/(\.\.\.|…)$/.test(t2)) return /^(\.\.\.|…|\p{Ll})/u.test(n);
+      let acc = "";
+      for (let k = s; k <= i; k++) acc += list[k].text + " ";
+      if (openQuote(acc) && !/["\u201d\u00bb\u300d\u300f]$/.test(t2)) return true;
+      if (ends(t2)) return false;
+      if (CONT_PUNCT_RE.test(t2) && !/[\u0370-\u03ff\u1f00-\u1fff];$/.test(t2)) return true;
+      return /\p{L}$/u.test(t2) && /^\p{Ll}/u.test(n);
+    };
+
     for (let i = 0; i < list.length; i++) {
       const c = list[i];
       words += wc(c.text);
       chars += c.text.length + 1;
       const isLast = i === list.length - 1;
-      // clamp: defends against a corrupt lastOff earlier than the cue start
-      const anchor = Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
-      const pause = isLast ? Infinity : list[i + 1].start - anchor;
-
-      if (isLast || pause > PAUSE_BREAK_MS || SENT_END_RE.test(c.text) ||
+      let pause, brk;
+      if (wordTimed) {
+        // clamp: defends against a corrupt lastOff earlier than the cue start
+        const anchor = Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
+        pause = isLast ? Infinity : list[i + 1].start - anchor;
+        brk = pause > PAUSE_BREAK_MS || ends(c.text);
+      } else {
+        const cEnd = typeof c.end === "number" ? c.end : c.start + (c.dur > 0 ? c.dur : 0);
+        pause = isLast ? Infinity : list[i + 1].start - cEnd;
+        brk = isLast || !runsOn(i, pause);
+      }
+      if (isLast || brk ||
           (transPunct && typeof c.trans === "string" && SENT_END_RE.test(c.trans)) ||
           i - s + 1 >= maxCues) {
         flush(i);
@@ -6466,6 +6550,7 @@
     cueVideoId = data.videoId || currentVideoId;
     cueTrackKind = data.trackKind === "asr" ? "asr"
                  : data.trackKind ? "manual" : "";
+    if (cueTrackKind === "asr") for (const c of cueList) c.text = cleanAsrText(c.text);
     // Answers computed for a target the reader has since changed away from are
     // not answers. A capture in flight when the language changed carries a
     // sameLang verdict about the OLD target and aligned translations in the OLD

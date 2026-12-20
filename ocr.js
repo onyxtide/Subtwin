@@ -385,8 +385,20 @@
     }
     // A capital I alone is read as a bar: "Well, | don't".
     if (!CJK_TESS.test(lang || "")) s = s.replace(/(^|[\s"'(])\|(?=[\s'\u2019,.!?]|$)/gm, "$1I");
-    // Edge noise the outline turns into: bars, tildes, stray quotes.
-    s = s.split("\n").map((l) => l.replace(/^[\s|_~`'"\u2018\u2019\u201c\u201d^.,:;=\-\u3001\u3002\uff0c\uff1a\uff1b\u00bb\u00ab]+|[\s|_~`^=\-\u2018\u201c]+$/g, "").replace(/\s{2,}/g, " ")).filter(Boolean).join("\n");
+    // Edge noise the outline turns into: bars, tildes, stray quotes. Not an
+    // opening quote (“ « 「 ‘): that is speech starting, and without it the
+    // translation cannot tell the quoted words from the speaker's. A straight
+    // quote stays when it closes later on the line.
+    const LEAD = /^[\s|_~`^.,:;=\-\u2019\u201d\u3001\u3002\uff0c\uff1a\uff1b\u00bb]+/;
+    s = s.split("\n").map((l) => {
+      for (let k = 0; k < 4; k++) {
+        l = l.replace(LEAD, "");
+        const q = l.charAt(0);
+        if ((q === '"' || q === "'") && l.indexOf(q, 1) < 0) l = l.slice(1);
+        else break;
+      }
+      return l.replace(/[\s|_~`^=\-\u2018\u201c]+$/g, "").replace(/\s{2,}/g, " ");
+    }).filter(Boolean).join("\n");
     return s.trim();
   }
   // Is this a subtitle in the language being read, or noise? lines:

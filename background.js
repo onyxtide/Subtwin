@@ -1654,6 +1654,18 @@ function firstJsonObject(raw) {
   return null;
 }
 
+// Lines from automatic captions carry hearing slips and thinking sounds; and
+// any subtitle's punctuation says who speaks: keep it.
+const SOURCE_RULES =
+  "- The lines may come from automatic speech recognition: little punctuation, " +
+  "the odd misheard word, and thinking sounds such as mm, hmm, uh, um. Translate a " +
+  "thinking sound as a natural hesitation in the target language (never as a unit: " +
+  "mm is not millimetres) and read an obvious mishearing as what was meant, " +
+  "without adding anything that was not said.\n" +
+  "- Keep the punctuation that carries meaning: quotation marks around speech, " +
+  "a colon that introduces it, question and exclamation marks, so quoted speech " +
+  "never blurs with the sentence that reports it.\n";
+
 function alignedMessages(texts, targetLang) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = texts.length;
@@ -1667,6 +1679,7 @@ function alignedMessages(texts, targetLang) {
     "- Output exactly " + n + " line(s), nothing else, each as N|translation\n" +
     "- Every line must be non-empty. Never merge, split, reorder or drop lines.\n" +
     "- No notes, no markdown. Keep names and numbers as-is. Spoken register.\n" +
+    SOURCE_RULES +
     NO_DASH_RULE;
   return [
     { role: "system", content: system },
@@ -1823,6 +1836,7 @@ function llmMessages(texts, targetLang) {
     '- Keep the numbering and the "|" separator: N|translation\n' +
     "- Never merge, split, reorder or drop lines. Never add notes or markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.\n" +
+    SOURCE_RULES +
     NO_DASH_RULE;
   return [
     { role: "system", content: system },
