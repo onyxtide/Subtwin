@@ -9,7 +9,8 @@
 const fs = require("fs");
 const { execSync } = require("child_process");
 
-const SKIP = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|zip|pdf)$/i;
+const SKIP = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|zip|pdf|license)$/i;
+const SKIP_LICENSE = /(^|\/)(LICENSE|LICENSES\/.*)$/i;
 const BAD = [
   { re: /—/g, what: "em dash" },
   { re: / – /g, what: "spaced en dash" },
@@ -22,7 +23,8 @@ if (!files.length) {
 }
 let hits = 0;
 for (const f of files) {
-  if (SKIP.test(f) || f === "tools/check-text.js") continue;
+  const norm = f.replace(/\\/g, "/");
+  if (SKIP.test(norm) || SKIP_LICENSE.test(norm) || norm === "tools/check-text.js") continue;
   let text;
   try { text = fs.readFileSync(f, "utf8"); } catch { continue; }
   const lines = text.split("\n");
