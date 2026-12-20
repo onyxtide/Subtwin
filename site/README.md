@@ -4,7 +4,7 @@ The small public site for Subtwin: a landing page, the privacy policy and a 404 
 It runs as a Cloudflare Worker with static assets on the `subtwin.stream` zone.
 
 - `public/` holds the pages. Plain HTML, CSS and a tiny demo script: no cookies, no analytics, no third-party requests.
-- `worker.js` redirects `www.` to the bare domain and adds security headers.
+- `worker.js` redirects `www.` to the bare domain, sends `/page.html`, `/index.html` and trailing slashes to the clean URL with a permanent 301 (the assets layer alone would answer 307), answers `/404` with a real 404 status and adds security headers.
 - `build-privacy.mjs` renders `../PRIVACY.md` into `public/privacy.html`. Run it after the policy changes.
 
 ## Deploy
