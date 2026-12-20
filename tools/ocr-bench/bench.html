@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset=utf-8></head><body>
+<canvas id=c width=1280 height=720></canvas>
+<script src="/repo/vendor/tesseract/tesseract.min.js"></script>
+<script src="/ocr.js"></script>
+<script>
+// Fake <video>: the canvas, with the properties ocr.js reads.
+const cv = document.getElementById('c');
+Object.defineProperty(cv, 'videoWidth', { get: () => cv.width });
+Object.defineProperty(cv, 'videoHeight', { get: () => cv.height });
+cv.readyState = 4; cv.paused = false;
+const g = cv.getContext('2d');
+function rnd(seed){ let s = seed>>>0; return () => (s = (s*1664525+1013904223)>>>0) / 4294967296; }
+// Backgrounds: 0 dark gradient, 1 mid noisy texture, 2 bright sky + white roof, 3 busy cartoon edges, 4 semi-transparent black box
+function drawBg(kind, t, seed) {
+  const W = cv.width, H = cv.height, r = rnd(seed);
+  if (kind === 0) { const gr = g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#203040'); gr.addColorStop(1,'#101418'); g.fillStyle = gr; g.fillRect(0,0,W,H); }
+  else if (kind === 1 || kind === 4) {
+    g.fillStyle = '#6a6458'; g.fillRect(0,0,W,H);
+    for (let i = 0; i < 900; i++) { const x = (r()*W + t*40) % W, y = r()*H; const c = 60 + r()*140|0; g.fillStyle = `rgb(${c},${c*0.9|0},${c*0.8|0})`; g.fillRect(x, y, 4+r()*30, 4+r()*30); }
+  } else if (kind === 2) {
+    const gr = g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#9cc8f0'); gr.addColorStop(1,'#e8f2fb'); g.fillStyle = gr; g.fillRect(0,0,W,H);
+    g.fillStyle = '#f4f4f0'; g.fillRect(((t*30)%400)+200, H*0.78, 500, 120);
+    g.fillStyle = '#3a3020'; g.fillRect(0, H*0.93, W, H*0.07);
+  } else if (kind === 3) {
+    g.fillStyle = '#3d7a4a'; g.fillRect(0,0,W,H);
+    g.lineWidth = 3;
+    for (let i = 0; i < 260; i++) { g.strokeStyle = r() < 0.5 ? '#111' : '#ddd'; g.beginPath(); const x = (r()*W + t*60) % W, y = r()*H; g.moveTo(x,y); g.lineTo(x+(r()-0.5)*90, y+(r()-0.5)*90); g.stroke(); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = ['#e33','#fd3','#fff','#36f'][i%4]; g.beginPath(); g.arc((r()*W + t*50)%W, r()*H, 6+r()*20, 0, 7); g.fill(); }
+  }
+}
+function drawText(lines, st) {
+  const W = cv.width, H = cv.height;
+  let y = H * (st.y || 0.9);
+  for (let k = lines.length - 1; k >= 0; k--) {
+    const L = lines[k];
+    g.font = `${L.weight||500} ${L.px}px ${L.font}`;
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    if (st.box) { const m = g.measureText(L.text); g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(W/2 - m.width/2 - 10, y - L.px*1.0, m.width + 20, L.px*1.3); }
+    if (st.outline) { g.lineJoin = 'round'; g.lineWidth = st.outline; g.strokeStyle = '#000'; g.strokeText(L.text, W/2, y); }
+    if (st.shadow) { g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = st.shadow; g.shadowOffsetX = 2; g.shadowOffsetY = 2; }
+    g.fillStyle = L.color || '#fff'; g.fillText(L.text, W/2, y);
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = g.shadowOffsetY = 0;
+    y -= L.px * 1.35;
+  }
+}
+// Tesseract in the page, as the offscreen document runs it.
+const workers = {};
+async function workerFor(lang) {
+  if (!workers[lang]) workers[lang] = (async () => {
+    const w = await Tesseract.createWorker(lang, 1, { workerPath: '/repo/vendor/tesseract/worker.min.js', corePath: '/repo/vendor/tesseract/tesseract-core-simd-lstm.wasm.js', workerBlobURL: false });
+    await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+    w.__psm = '6';
+    return w;
+  })();
+  return workers[lang];
+}
+let PARAMS = {};
+async function send(msg) {
+  if (msg.type === 'ocrPrepare') { await workerFor(msg.lang); return { ok: true }; }
+  if (msg.type === 'ocr') {
+    window.__reads = (window.__reads||0) + 1;
+    if (window.__keepImg) window.__imgs.push(msg.image);
+    const w = await workerFor(msg.lang);
+    const psm = msg.psm === '7' ? '7' : '6';
+    if (w.__psm !== psm) { await w.setParameters(Object.assign({ tessedit_pageseg_mode: psm }, PARAMS)); w.__psm = psm; }
+    const r = await w.recognize(msg.image, {}, { text: true, blocks: true });
+    const out = [];
+    for (const b of r.data.blocks || []) for (const p of b.paragraphs || []) for (const ln of p.lines || []) out.push({ text: ln.text || '', conf: ln.confidence, words: (ln.words||[]).map(x=>({text:x.text,conf:x.confidence})) });
+    return { ok: true, lines: out };
+  }
+}
+// Run one case: animate the frame for ms, return the last text shown.
+async function runCase(cs, ms) {
+  const shown = [];
+  let cur = '';
+  window.__reads = 0;
+  const o = DS_OCR.create({ getVideo: () => cv, area: () => null, lang: () => cs.lang, engine: () => 'local', send,
+    onText: (t) => { cur = t; shown.push(t); }, onState: () => {} });
+  const t0 = performance.now();
+  let t = 0;
+  drawBg(cs.bg, 0, cs.seed); drawText(cs.lines, cs.style);
+  o.start();
+  while (performance.now() - t0 < ms) {
+    await new Promise(r => setTimeout(r, 60));
+    t += 0.06; if (cs.still) t = 0;
+    drawBg(cs.bg, t, cs.seed); drawText(cs.lines, cs.style);
+  }
+  const final = cur;
+  o.stop();
+  return { text: final, shown: shown.filter(Boolean), reads: window.__reads };
+}
+window.bench = { runCase, workerFor, setParams: (p) => { PARAMS = p; } };
+</script></body></html>
