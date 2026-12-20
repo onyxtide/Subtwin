@@ -184,3 +184,28 @@ words_select_all|Selecionar tudo
 words_clear|Limpar esta lista
 words_clear_q|Remover todas as %1$d palavras desta lista?
 backup_settings_hint|O backup também guarda suas configurações (nunca suas chaves), e Restaurar as traz de volta.
+card_meaning|significado
+card_sound|som
+card_example|Exemplo: %1$s
+sw_word_ai|Usar meu modelo de IA nos cartões de palavras
+word_ai_hint|Desligado: respondem dicionários gratuitos. Ligado: o modelo de IA acima dá a cada cartão a pronúncia, os significados, uma frase de exemplo e a origem da palavra. Cada palavra nova custa um pequeno pedido.
+phrase_hint|Toque em uma palavra e deslize para o lado até a última palavra de uma expressão para consultar a expressão inteira.
+word_voice|Voz para palavras
+word_voice_same|A mesma das legendas faladas
+word_voice_field|Voz para palavras (opcional)
+word_voice_hint|As palavras tocadas e a lista de palavras usam esta voz. Deixe o campo vazio para usar a voz definida nesse serviço.
+area_btn|Área de leitura
+area_hint|Arraste a caixa sobre as legendas. Arraste as bordas para ajustá-la.
+area_save|Salvar
+area_auto|Automática
+area_cancel|Cancelar
+ocr_title|Ler legendas da imagem
+ocr_local|Leitor integrado (grátis, offline)
+ocr_ai|Meu modelo de IA (precisa ler imagens)
+ocr_ai_hint|Netflix, Crunchyroll e os outros apps (não o YouTube) são lidos da imagem. O leitor de IA também lê grego, cirílico, árabe, tailandês e qualquer outra escrita, e só consulta seu modelo quando a linha muda. Cada linha nova custa um pequeno pedido com imagem.
+ocr_auto|Letras: pelo idioma que aprendo
+ocr_zh|Chinês e letras latinas
+ocr_ja|Japonês
+ocr_ko|Coreano
+ocr_deva|Hindi e outros devanágari
+ocr_area_hint|Para definir a área de leitura à mão: reproduza um vídeo, toque em Linhas no painel e depois em Área de leitura. Ela fica salva para esse app.

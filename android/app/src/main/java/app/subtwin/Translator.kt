@@ -262,6 +262,73 @@ class Translator(private val prefs: Prefs) {
         throw RateLimited("Google's free translation is busy (too many requests). It tries again by itself in a minute.")
     }
 
+    /**
+     * An example sentence from Tatoeba (CC BY 2.0 FR, no key), as the extension's
+     * word card: a short sentence that really contains the word, with its
+     * translation in your language when Tatoeba has one, else in English.
+     * "" when there is none.
+     */
+    fun example(word: String, lang: String, mine: String): String {
+        val from = tatoeba(lang) ?: return ""
+        val to = tatoeba(mine)
+        val k = "tt|$lang|$mine|$word"
+        cached(k)?.let { return it }
+        var ex = ""
+        try {
+            val want = listOfNotNull(to, "eng").distinct().joinToString(",")
+            val url = "https://api.tatoeba.org/unstable/sentences?lang=$from&q=" + Net.enc("\"$word\"") +
+                "&sort=words&limit=30&showtrans:lang=$want"
+            val j = JSONObject(String(Net.request(url), Charsets.UTF_8))
+            val data = j.optJSONArray("data") ?: JSONArray()
+            val low = word.lowercase()
+            var best: kotlin.Pair<String, String>? = null
+            var bestScore = Int.MAX_VALUE
+            for (i in 0 until data.length()) {
+                val o = data.optJSONObject(i) ?: continue
+                val text = o.optString("text")
+                if (text.isEmpty() || text.length > 80 || !text.lowercase().contains(low)) continue
+                val tr = o.optJSONArray("translations") ?: continue
+                var mineTr: String? = null
+                var engTr: String? = null
+                fun scan(a: JSONArray) {
+                    for (t in 0 until a.length()) {
+                        val x = a.opt(t)
+                        if (x is JSONArray) scan(x) else if (x is JSONObject) {
+                            if (x.optString("lang") == to && mineTr == null) mineTr = x.optString("text")
+                            if (x.optString("lang") == "eng" && engTr == null) engTr = x.optString("text")
+                        }
+                    }
+                }
+                scan(tr)
+                val pick = mineTr ?: engTr ?: continue
+                // Your language first, then the shortest sentence.
+                val score = (if (mineTr != null) 0 else 1000) + text.length
+                if (score < bestScore) {
+                    bestScore = score
+                    best = text to pick
+                }
+            }
+            best?.let { ex = noDash("${it.first} (${it.second})") }
+        } catch (_: Exception) {
+        }
+        put(k, ex)
+        return ex
+    }
+
+    private fun tatoeba(l: String): String? {
+        val m = mapOf(
+            "zh" to "cmn", "yue" to "yue", "ja" to "jpn", "ko" to "kor", "es" to "spa", "fr" to "fra", "de" to "deu",
+            "it" to "ita", "pt" to "por", "ru" to "rus", "uk" to "ukr", "el" to "ell", "en" to "eng", "ar" to "ara",
+            "iw" to "heb", "he" to "heb", "hi" to "hin", "th" to "tha", "vi" to "vie", "tr" to "tur", "nl" to "nld",
+            "pl" to "pol", "sv" to "swe", "da" to "dan", "no" to "nob", "nb" to "nob", "fi" to "fin", "cs" to "ces",
+            "hu" to "hun", "ro" to "ron", "bg" to "bul", "hr" to "hrv", "sr" to "srp", "sk" to "slk", "sl" to "slv",
+            "lt" to "lit", "lv" to "lvs", "et" to "est", "fa" to "pes", "id" to "ind", "ms" to "zsm", "bn" to "ben",
+            "ta" to "tam", "te" to "tel", "mr" to "mar", "ur" to "urd", "fil" to "tgl", "tl" to "tgl", "sw" to "swh",
+            "ca" to "cat", "eu" to "eus", "is" to "isl", "af" to "afr", "ka" to "kat", "hy" to "hye", "la" to "lat",
+        )
+        return m[l] ?: m[l.substringBefore('-').lowercase()]
+    }
+
     /** Free Google endpoint: (translation, romanization of the source or ""). */
     fun google(text: String, to: String, from: String = "auto"): Pair<String, String> {
         val url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=${Net.enc(from)}&tl=${Net.enc(to)}" +
@@ -351,7 +418,10 @@ class Translator(private val prefs: Prefs) {
         return if (model.contains("gpt-oss", ignoreCase = true)) "low" else ""
     }
 
-    private fun chatBody(base: String, model: String, system: String, user: String, maxTokens: Int, fix: ParamFix, p: Providers.Tr): JSONObject {
+    private fun chatBody(
+        base: String, model: String, system: String, user: String, maxTokens: Int, fix: ParamFix, p: Providers.Tr,
+        image: String? = null,
+    ): JSONObject {
         val body = JSONObject().put("model", model)
         val effort = fix.effort ?: defaultEffort(base, model)
         if (effort.isNotEmpty()) body.put("reasoning_effort", effort)
@@ -363,7 +433,9 @@ class Translator(private val prefs: Prefs) {
         body.put(
             "messages", JSONArray()
                 .put(JSONObject().put("role", "system").put("content", system))
-                .put(JSONObject().put("role", "user").put("content", user))
+                .put(JSONObject().put("role", "user").put("content", if (image == null) user else JSONArray()
+                    .put(JSONObject().put("type", "text").put("text", user))
+                    .put(JSONObject().put("type", "image_url").put("image_url", JSONObject().put("url", "data:image/jpeg;base64,$image")))))
         )
         // DashScope "flash" models think by default, which triples latency.
         if (p.id == "qwen") body.put("enable_thinking", false)
@@ -381,12 +453,17 @@ class Translator(private val prefs: Prefs) {
         return null
     }
 
-    private fun llmCall(p: Providers.Tr, system: String, user: String, maxTokens: Int = 400): String {
+    private fun llmCall(p: Providers.Tr, system: String, user: String, maxTokens: Int = 400, keepQuotes: Boolean = false): String {
+        val out = llmRaw(p, system, user, maxTokens)
+        return if (keepQuotes) out else out.trim('"')
+    }
+
+    private fun llmRaw(p: Providers.Tr, system: String, user: String, maxTokens: Int, image: String? = null): String {
         val b = base(p)
         require(b.isNotBlank()) { "Set the server address for ${p.name} in Settings" }
         val model = prefs.model(p.id).ifBlank { p.defaultModel }
         require(model.isNotBlank()) { "Pick a model for ${p.name} in Settings (Load models)" }
-        if (isAnthropic(p)) return noDash(stripThinking(anthropicCall(p, b, model, system, user)).trim().trim('"'))
+        if (isAnthropic(p)) return noDash(stripThinking(anthropicCall(p, b, model, system, user, image)).trim())
         val fixKey = "$b|$model"
         // A server that refuses one field by name gets the same request again without
         // it, and the answer is kept for this model: one extra round trip once, not one
@@ -394,7 +471,7 @@ class Translator(private val prefs: Prefs) {
         var res: JSONObject? = null
         for (attempt in 0..2) {
             val fix = paramFix[fixKey] ?: ParamFix()
-            val body = chatBody(b, model, system, user, maxTokens, fix, p)
+            val body = chatBody(b, model, system, user, maxTokens, fix, p, image)
             try {
                 res = Net.json("$b/chat/completions", body, headers(p))
                 break
@@ -406,7 +483,7 @@ class Translator(private val prefs: Prefs) {
         }
         res!!
         val content = res.getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content")
-        return noDash(stripThinking(content).trim().trim('"'))
+        return noDash(stripThinking(content).trim())
     }
 
     /**
@@ -416,12 +493,15 @@ class Translator(private val prefs: Prefs) {
      * (Haiku 4.5, Sonnet/Opus 4.5 and before) do not think unless asked. max_tokens
      * is required, and thinking counts against it, so it gets headroom.
      */
-    private fun anthropicCall(p: Providers.Tr, b: String, model: String, system: String, user: String): String {
+    private fun anthropicCall(p: Providers.Tr, b: String, model: String, system: String, user: String, image: String? = null): String {
+        val content: Any = if (image == null) user else JSONArray()
+            .put(JSONObject().put("type", "image").put("source", JSONObject().put("type", "base64").put("media_type", "image/jpeg").put("data", image)))
+            .put(JSONObject().put("type", "text").put("text", user))
         val body = JSONObject()
             .put("model", model)
             .put("max_tokens", 4096)
             .put("system", system)
-            .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", user)))
+            .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
         val old = Regex("^claude-(?:[23]|instant|(?:haiku|sonnet|opus)-4-5|opus-4-1|(?:sonnet|opus)-4-(?:0|20\\d{6}))")
         when {
             model.startsWith("claude-haiku-5") -> body.put("thinking", JSONObject().put("type", "disabled"))
@@ -458,6 +538,76 @@ class Translator(private val prefs: Prefs) {
             form.toByteArray(),
         )
         return JSONObject(String(res, Charsets.UTF_8)).getJSONArray("translations").getJSONObject(0).optString("text")
+    }
+
+    /**
+     * The AI reader for subtitles in the picture, as the extension's ocrAi: the
+     * subtitle strip as a JPEG, the text back line for line ("" = no subtitle).
+     * The model must accept images.
+     */
+    fun readImage(jpeg: ByteArray): List<String> {
+        val p = aiModel() ?: throw IllegalStateException("Pick an AI model in Settings > Translation")
+        val out = llmRaw(
+            p,
+            "You read subtitles from video frames. Answer with the subtitle text exactly as written, one line per " +
+                "subtitle line, in its original language and script. No translation, no comments, no quotes, no dashes " +
+                "added. If the image holds no subtitle text, answer NONE.",
+            "The subtitle text in this image:", 300, android.util.Base64.encodeToString(jpeg, android.util.Base64.NO_WRAP),
+        ).replace(Regex("^```[^\n]*\n?|\n?```$"), "").trim()
+        if (out.isEmpty() || Regex("^NONE\\.?$", RegexOption.IGNORE_CASE).matches(out)) return emptyList()
+        return out.lines().map { it.trim() }.filter { it.isNotEmpty() }
+    }
+
+    /** A word card from the AI model, as the extension's aiWordInfo. */
+    data class WordInfo(
+        val roman: String, val tr: String, val senses: List<Pair<String, List<String>>>,
+        val example: String, val roots: String,
+    )
+
+    private val wordInfoCache = object : LinkedHashMap<String, WordInfo>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, WordInfo>?) = size > 200
+    }
+
+    /** The AI model word cards use: the one picked for word cards, or the translation model. */
+    fun aiModel(): Providers.Tr? = Providers.tr(prefs.aiProvider.ifBlank { prefs.trProvider }).takeIf { it.kind == "llm" }
+
+    /** Reading, meaning, senses, example and roots of [word] from the AI model, or null. */
+    fun wordInfo(word: String, sl: String, tl: String): WordInfo? {
+        val p = aiModel() ?: return null
+        val k = "$sl|$tl|$word"
+        synchronized(wordInfoCache) { wordInfoCache[k] }?.let { return it }
+        val from = Langs.en(sl)
+        val to = Langs.en(tl)
+        val system = "You give the pronunciation of $from words in Latin letters, the way a learner's dictionary " +
+            "does (pinyin with tone marks for Chinese, Jyutping for Cantonese, Hepburn romaji for Japanese, Revised " +
+            "Romanization for Korean, standard scholarly transliteration with vowels for Arabic, Hebrew, Persian and " +
+            "the rest).\nFor the $from word you get, answer with ONLY a JSON object, no markdown:\n" +
+            "{\"roman\": reading in Latin letters, \"tr\": the most common meaning in $to (1 to 4 words), " +
+            "\"senses\": [{\"pos\": part of speech in $to, \"terms\": [up to 4 meanings in $to]}] (at most 3), " +
+            "\"example\": one short $from example sentence with its $to translation in parentheses, " +
+            "\"roots\": one or two sentences in $to on where the word comes from, to help remember it (its Ancient " +
+            "Greek or Katharevousa root for Greek, Latin root for Romance languages, the characters and their " +
+            "components for Chinese and Japanese kanji, the root letters for Arabic and Hebrew), or \"\" if unsure}\n" +
+            "Never use em dashes."
+        val raw = llmCall(p, system, word, 700, keepQuotes = true)
+        val a = raw.indexOf('{')
+        val b = raw.lastIndexOf('}')
+        if (a < 0 || b <= a) return null
+        val j = try { JSONObject(raw.substring(a, b + 1)) } catch (_: Exception) { return null }
+        fun str(v: Any?, n: Int) = noDash(if (v == null || v == JSONObject.NULL) "" else v.toString()).trim().take(n)
+        val senses = ArrayList<Pair<String, List<String>>>()
+        j.optJSONArray("senses")?.let { arr ->
+            for (i in 0 until minOf(arr.length(), 3)) {
+                val o = arr.optJSONObject(i) ?: continue
+                val t = o.optJSONArray("terms") ?: continue
+                val terms = (0 until minOf(t.length(), 4)).map { str(t.opt(it), 60) }.filter { it.isNotBlank() }
+                if (terms.isNotEmpty()) senses.add(str(o.opt("pos"), 40) to terms)
+            }
+        }
+        val info = WordInfo(str(j.opt("roman"), 120), str(j.opt("tr"), 120), senses, str(j.opt("example"), 240), str(j.opt("roots"), 400))
+        if (info.tr.isBlank() && info.roman.isBlank()) return null
+        synchronized(wordInfoCache) { wordInfoCache[k] = info }
+        return info
     }
 
     /** Short explanation of a word in context, in the user's language, from the chosen AI model. */

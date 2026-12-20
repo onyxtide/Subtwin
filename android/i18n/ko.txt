@@ -184,3 +184,28 @@ words_select_all|모두 선택
 words_clear|이 목록 비우기
 words_clear_q|이 목록의 단어 %1$d개를 모두 삭제할까요?
 backup_settings_hint|백업에는 설정도 들어가며(키는 제외), 복원하면 다시 적용됩니다.
+card_meaning|뜻
+card_sound|소리
+card_example|예문: %1$s
+sw_word_ai|단어 카드에 내 AI 모델 사용
+word_ai_hint|끄면: 무료 사전이 답합니다. 켜면: 위의 AI 모델이 단어 카드마다 발음, 뜻, 예문, 어원을 알려 줍니다. 새 단어마다 작은 요청이 한 번 듭니다.
+phrase_hint|단어를 누른 채 옆으로 밀어 구절의 마지막 단어까지 가면 구절 전체를 찾아봅니다.
+word_voice|단어 음성
+word_voice_same|자막 읽어 주기와 같게
+word_voice_field|단어 목소리(선택)
+word_voice_hint|누른 단어와 단어 목록은 이 음성을 씁니다. 목소리 칸을 비우면 그 서비스에 설정한 목소리를 씁니다.
+area_btn|읽을 영역
+area_hint|상자를 자막 위로 끌어 놓고, 가장자리를 끌어 크기를 맞추세요.
+area_save|저장
+area_auto|자동
+area_cancel|취소
+ocr_title|화면에서 자막 읽기
+ocr_local|내장 인식기(무료, 오프라인)
+ocr_ai|내 AI 모델(이미지를 읽을 수 있어야 함)
+ocr_ai_hint|Netflix, Crunchyroll 등 다른 앱(YouTube 제외)은 화면에서 자막을 읽습니다. AI 인식기는 그리스 문자, 키릴 문자, 아랍 문자, 태국 문자 등 모든 문자를 읽고, 줄이 바뀔 때만 모델에 묻습니다. 새 줄마다 이미지가 담긴 작은 요청이 한 번 듭니다.
+ocr_auto|문자: 배우는 언어에 맞춤
+ocr_zh|중국어와 라틴 문자
+ocr_ja|일본어
+ocr_ko|한국어
+ocr_deva|힌디어 등 데바나가리
+ocr_area_hint|읽을 영역을 직접 정하려면: 동영상을 재생하고 패널에서 줄 기록을 누른 다음 읽을 영역을 누르세요. 그 앱에 저장됩니다.

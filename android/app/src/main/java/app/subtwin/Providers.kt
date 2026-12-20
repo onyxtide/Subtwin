@@ -186,6 +186,28 @@ object Providers {
             models = listOf("eleven_multilingual_v2", "eleven_turbo_v2_5", "eleven_flash_v2_5", "eleven_v3"),
         ),
         Tts(
+            "speechify", "Speechify", "speechify", Tier.GLOBAL,
+            "https://api.speechify.ai", "simba-3.5", "geffen_32", keyUrl = "https://platform.speechify.ai/api-keys",
+            voices = listOf("geffen_32", "george", "henry", "carly", "sabrina"),
+            models = listOf("simba-3.5", "simba-3.2", "simba-3.0"),
+        ),
+        Tts(
+            "fish-audio", "Fish Audio", "fish-audio", Tier.GLOBAL,
+            "https://api.fish.audio", "s3-pro", "9a9cf47702da476aa4629e2506d4a857", keyUrl = "https://fish.audio/app/api-keys/",
+            voices = listOf("9a9cf47702da476aa4629e2506d4a857", "ca3007f96ae7499ab87d27ea3599956a"),
+            models = listOf("s3-pro", "s2.1-pro", "s2-pro", "s1"),
+        ),
+        Tts(
+            "soniox", "Soniox", "soniox", Tier.GLOBAL,
+            "https://tts-rt.soniox.com", "tts-rt-v2", "Maya", keyUrl = "https://console.soniox.com",
+            voices = listOf(
+                "Maya", "Daniel", "Noah", "Nina", "Emma", "Jack", "Adrian", "Claire", "Grace", "Owen", "Mina", "Kenji",
+                "Rafael", "Mateo", "Lucia", "Sofia", "Oliver", "Arthur", "Isla", "Victoria", "Cooper", "Mason", "Ruby",
+                "Elise", "Arjun", "Rohan", "Priya", "Meera",
+            ),
+            models = listOf("tts-rt-v2"),
+        ),
+        Tts(
             "qwen-tts", "Alibaba Qwen-TTS", "qwen-tts", Tier.CHINA,
             "https://dashscope.aliyuncs.com", "qwen3-tts-flash", "Cherry",
             keyUrl = "https://bailian.console.aliyun.com/?apiKey=1",

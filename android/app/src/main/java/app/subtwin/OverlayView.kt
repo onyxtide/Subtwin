@@ -331,6 +331,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         chipP.color = if (voiceOn) Color.rgb(18, 14, 38) else Color.rgb(170, 164, 200)
         c.drawText(voiceLabel, voiceChip.left + 12 * d, voiceChip.centerY() + textOff, chipP)
 
+        if (phrasing && phraseFrom >= 0 && phraseTo >= 0) {
+            val a = minOf(phraseFrom, phraseTo)
+            val z = maxOf(phraseFrom, phraseTo)
+            for (b in boxes) {
+                val i = learnTokens.indexOfFirst { it === b.token }
+                if (i in a..z) c.drawRoundRect(b.rect, 6 * d, 6 * d, phraseP)
+            }
+        }
         for (b in boxes) {
             val tw = learnP.measureText(b.token.text)
             val tx = b.rect.centerX() - tw / 2
@@ -435,6 +443,31 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private var downY = 0f
     private var startWinY = 0
     private var dragging = false
+    // Phrase lookup: press a word and slide sideways to the last word of the phrase.
+    private var phraseFrom = -1
+    private var phraseTo = -1
+    private var phrasing = false
+    private val phraseP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(90, 92, 200, 200) }
+    private fun tokenIndexAt(x: Float, y: Float): Int {
+        val b = boxes.firstOrNull { it.rect.contains(x, y) && it.token.isWord }
+            // Between two words or past the end of a row: the nearest word on that row.
+            ?: boxes.filter { it.token.isWord && y >= it.rect.top && y <= it.rect.bottom }
+                .minByOrNull { minOf(abs(it.rect.left - x), abs(it.rect.right - x)) }
+            ?: return -1
+        return learnTokens.indexOfFirst { it === b.token }
+    }
+    private fun phraseToken(): Token? {
+        if (phraseFrom < 0 || phraseTo < 0) return null
+        val a = minOf(phraseFrom, phraseTo)
+        val z = maxOf(phraseFrom, phraseTo)
+        val part = learnTokens.subList(a, z + 1)
+        val text = part.joinToString("") { it.text }.trim()
+        if (text.isEmpty()) return null
+        if (a == z) return part[0]
+        val words = part.filter { it.isWord }
+        val reading = if (words.all { !it.reading.isNullOrBlank() }) words.joinToString(" ") { it.reading!! } else null
+        return Token(text, reading, null)
+    }
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop
 
     private fun hit(r: RectF, x: Float, y: Float): Boolean {
@@ -492,9 +525,27 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                 startWinY = windowY()
                 dragging = false
                 longPressed = false
+                phrasing = false
+                phraseFrom = if (boxes.any { it.rect.contains(e.x, e.y) && it.token.isWord }) tokenIndexAt(e.x, e.y) else -1
+                phraseTo = phraseFrom
                 postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
+                // A sideways slide that starts on a word marks a phrase; it never moves the panel.
+                if (!dragging && !phrasing && !longPressed && phraseFrom >= 0 &&
+                    abs(e.x - downX) > slop && abs(e.x - downX) >= abs(e.y - downY)
+                ) {
+                    phrasing = true
+                    removeCallbacks(longPress)
+                }
+                if (phrasing) {
+                    val i = tokenIndexAt(e.x, e.y)
+                    if (i >= 0 && i != phraseTo) {
+                        phraseTo = i
+                        invalidate()
+                    }
+                    return true
+                }
                 if (!dragging && abs(e.rawY - downRawY) > slop) {
                     dragging = true
                     removeCallbacks(longPress)
@@ -504,6 +555,12 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             }
             MotionEvent.ACTION_UP -> {
                 removeCallbacks(longPress)
+                if (phrasing) {
+                    phrasing = false
+                    phraseToken()?.let { onWordTap?.invoke(it, learnTokens.joinToString("") { t -> t.text }) }
+                    invalidate()
+                    return true
+                }
                 if (longPressed) {
                     longPressed = false
                     dragging = false
@@ -532,6 +589,10 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             }
             MotionEvent.ACTION_CANCEL -> {
                 removeCallbacks(longPress)
+                if (phrasing) {
+                    phrasing = false
+                    invalidate()
+                }
                 if (dragging) onDragEnd?.invoke()
                 dragging = false
             }

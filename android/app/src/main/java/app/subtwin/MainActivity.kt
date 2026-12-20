@@ -461,6 +461,7 @@ class MainActivity : Activity() {
                 prefs.appOff = if (on) prefs.appOff - pkgs.toSet() else prefs.appOff + pkgs
             }
         }
+        ocrOptions()
         lineStyle()
         heading(getString(R.string.tone_colors))
         val tones = listOf("off", "pinyin", "both")
@@ -582,6 +583,7 @@ class MainActivity : Activity() {
             SubtwinService.instance?.refresh()
         }
         para(getString(R.string.copy_hint), dim, 12f)
+        para(getString(R.string.phrase_hint), dim, 12f)
     }
 
     private fun link(label: String, url: String) = addButton(label) { open(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -817,6 +819,24 @@ class MainActivity : Activity() {
         val aiP = prefs.aiProvider
         if (aiP.isNotBlank() && aiP != prefs.trProvider) trBlock(Providers.tr(aiP))
         else if (aiP.isBlank() && p.kind != "llm") para(getString(R.string.ai_needs_llm), dim, 13f)
+        switch(getString(R.string.sw_word_ai), prefs.wordAi) { prefs.wordAi = it }
+        para(getString(R.string.word_ai_hint), dim, 13f)
+    }
+
+    /** Netflix, Crunchyroll and the other apps are read from the picture: which reader, which letters, which area. */
+    private fun ocrOptions() {
+        heading(getString(R.string.ocr_title))
+        val engines = listOf("local", "ai")
+        spinner(listOf(getString(R.string.ocr_local), getString(R.string.ocr_ai)), engines.indexOf(prefs.ocrEngine).coerceAtLeast(0)) {
+            prefs.ocrEngine = engines[it]
+        }
+        para(getString(R.string.ocr_ai_hint), dim, 12f)
+        val scripts = listOf("auto", "zh", "ja", "ko", "deva")
+        spinner(
+            listOf(getString(R.string.ocr_auto), getString(R.string.ocr_zh), getString(R.string.ocr_ja), getString(R.string.ocr_ko), getString(R.string.ocr_deva)),
+            scripts.indexOf(prefs.ocrScript).coerceAtLeast(0)
+        ) { prefs.ocrScript = scripts[it] }
+        para(getString(R.string.ocr_area_hint), dim, 12f)
     }
 
     private fun voiceTab() {
@@ -888,6 +908,32 @@ class MainActivity : Activity() {
         }
         body.addView(out)
         para(getString(R.string.keys_note))
+
+        // A voice of its own for single words, as the extension's word voice.
+        divider()
+        heading(getString(R.string.word_voice))
+        val wl = Providers.SPEECH
+        spinner(listOf(getString(R.string.word_voice_same)) + wl.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" },
+            wl.indexOfFirst { it.id == prefs.wordTts } + 1) {
+            prefs.wordTts = if (it == 0) "" else wl[it - 1].id
+            show(3)
+        }
+        val wp = prefs.wordTts
+        if (wp.isNotBlank()) {
+            val w = Providers.tts(wp)
+            if (wp != prefs.ttsProvider && w.kind != "phone") providerBlock(
+                w.id, w.kind, w.needsKey, w.editableBase, w.baseUrl, w.defaultModel, w.keyUrl, w.models, voice = w.defaultVoice,
+                sites = w.sites, voices = w.voices, regionField = w.needsRegion, hasModel = w.hasModel,
+            )
+            if (w.kind != "phone") field(getString(R.string.word_voice_field), prefs.wordVoice) { prefs.wordVoice = it }
+            addButton(getString(R.string.test)) {
+                val sp = speaker()
+                sp.fallback = false
+                sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
+                sp.speakWord(if (Langs.isZh(prefs.pair.learn)) "你好" else "hello", if (Langs.isZh(prefs.pair.learn)) prefs.pair.learn else "en")
+            }
+        }
+        para(getString(R.string.word_voice_hint), dim, 12f)
     }
 
     private fun wordsTab() {
@@ -1070,7 +1116,7 @@ class MainActivity : Activity() {
             })
             row.addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             if (w.known) row.addView(TextView(this).apply { text = getString(R.string.known_badge); textSize = 12f; setTextColor(dim); setPadding(dp(6), 0, dp(6), 0) })
-            row.addView(button("▶") { speaker().speak(w.word, w.lang, 0.9f) }.apply {
+            row.addView(button("▶") { speaker().speakWord(w.word, w.lang) }.apply {
                 contentDescription = getString(R.string.card_listen)
             }, LinearLayout.LayoutParams(dp(48), dp(44)).apply { marginEnd = dp(4) })
             row.addView(button("✕") {

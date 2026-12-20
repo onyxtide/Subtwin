@@ -134,7 +134,13 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     }
 
     /** Speaks [text] in [lang]. A new call interrupts the previous one. */
-    fun speak(text: String, lang: String, speed: Float, providerId: String = prefs.ttsProvider) {
+    /** One word (a tapped word, the word list): the word voice when one is set. */
+    fun speakWord(text: String, lang: String, speed: Float = 0.9f) {
+        val id = prefs.wordTts
+        if (id.isBlank()) speak(text, lang, speed) else speak(text, lang, speed, id, prefs.wordVoice.trim())
+    }
+
+    fun speak(text: String, lang: String, speed: Float, providerId: String = prefs.ttsProvider, voiceOverride: String = "") {
         if (text.isBlank()) return
         halt()
         val gen = generation
@@ -167,8 +173,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         }
         worker.execute {
             try {
-                val key = "${p.id}|${prefs.model(p.id)}|${prefs.voice(p.id)}|${prefs.baseUrl(p.id)}|$lang|$text"
-                val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text, lang).also {
+                val key = "${p.id}|${prefs.model(p.id)}|${voiceOverride.ifBlank { prefs.voice(p.id) }}|${prefs.baseUrl(p.id)}|$lang|$text"
+                val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text, lang, voiceOverride).also {
                     synchronized(audioCache) { audioCache[key] = it }
                 }
                 if (gen != generation) return@execute
@@ -192,11 +198,11 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         }
     }
 
-    private fun synth(p: Providers.Tts, text: String, lang: String): ByteArray {
+    private fun synth(p: Providers.Tts, text: String, lang: String, voiceOverride: String = ""): ByteArray {
         val key = prefs.key(p.id)
         if (p.needsKey && key.isBlank()) throw IllegalStateException("add your key in Settings")
         val model = prefs.model(p.id).ifBlank { p.defaultModel }
-        val voice = prefs.voice(p.id).ifBlank { p.defaultVoice }
+        val voice = voiceOverride.ifBlank { prefs.voice(p.id) }.ifBlank { p.defaultVoice }
         val base = Net.cleanBase(prefs.baseUrl(p.id)).ifBlank { p.baseUrl }
         return when (p.kind) {
             "openai-speech" -> {
@@ -220,6 +226,39 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             "google-tts" -> googleTts(base, key, voice, text, lang)
             "azure-speech" -> azureTts(prefs.baseUrl(p.id), key, voice, text)
             "qwen-tts" -> qwenTts(base, key, model, voice, text, lang)
+            "speechify" -> {
+                // Answers JSON with base64 audio_data. One voice speaks every language,
+                // routed by "language".
+                val body = JSONObject().put("input", text).put("voice_id", voice).put("model", model).put("audio_format", "mp3")
+                speechifyLang(lang)?.let { body.put("language", it) }
+                val res = JSONObject(String(Net.request(
+                    "$base/v1/audio/speech", "POST",
+                    mapOf("Authorization" to "Bearer $key", "Content-Type" to "application/json"), body.toString().toByteArray(), 20000
+                ), Charsets.UTF_8))
+                val b64 = res.optString("audio_data")
+                if (b64.isBlank()) throw IllegalStateException("no audio")
+                Base64.decode(b64, Base64.DEFAULT)
+            }
+            "fish-audio" -> {
+                // The model rides in a header; the voice is a library model id (reference_id).
+                val body = JSONObject().put("text", text).put("format", "mp3")
+                if (voice.isNotBlank()) body.put("reference_id", voice)
+                Net.request(
+                    "$base/v1/tts", "POST",
+                    mapOf("Authorization" to "Bearer $key", "Content-Type" to "application/json", "model" to model),
+                    body.toString().toByteArray(), 20000
+                )
+            }
+            "soniox" -> {
+                // Every voice speaks every language, but the language of the text is required.
+                val body = JSONObject().put("text", text).put("model", model).put("language", langKey(lang).substringBefore('-').ifBlank { "en" }
+                    .let { mapOf("iw" to "he", "fil" to "tl", "no" to "nb")[it] ?: it })
+                    .put("voice", voice).put("audio_format", "mp3")
+                Net.request(
+                    "$base/tts", "POST",
+                    mapOf("Authorization" to "Bearer $key", "Content-Type" to "application/json"), body.toString().toByteArray(), 20000
+                )
+            }
             else -> throw IllegalStateException("unsupported voice provider")
         }
     }
@@ -304,6 +343,13 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         if (Regex("^(zh|cmn)(-|$)").containsMatchIn(l)) return if (Regex("hant|-tw|-hk|-mo").containsMatchIn(l)) "zh-TW" else "zh-CN"
         val b = l.substringBefore('-')
         return mapOf("he" to "iw", "nb" to "no", "nn" to "no", "tl" to "fil", "in" to "id", "ji" to "yi")[b] ?: b
+    }
+
+    /** Speechify's language field: zh-CN / zh-TW, else the Chirp locale (ar-XA > ar-SA). */
+    private fun speechifyLang(lang: String): String? {
+        val k = langKey(lang)
+        if (k.startsWith("zh-")) return k
+        return GOOGLE_TTS_LANG[k]?.let { if (it == "ar-XA") "ar-SA" else it }
     }
 
     private fun googleTts(base: String, key: String, voice: String, text: String, lang: String): ByteArray {

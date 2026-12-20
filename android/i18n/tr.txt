@@ -184,3 +184,28 @@ words_select_all|Tümünü seç
 words_clear|Bu listeyi temizle
 words_clear_q|Bu listedeki %1$d kelimenin tümü kaldırılsın mı?
 backup_settings_hint|Yedek ayarlarını da tutar (anahtarlarını asla), Geri yükle onları geri koyar.
+card_meaning|anlam
+card_sound|ses
+card_example|Örnek: %1$s
+sw_word_ai|Kelime kartları için kendi yapay zekâ modelimi kullan
+word_ai_hint|Kapalı: ücretsiz sözlükler cevap verir. Açık: yukarıdaki yapay zekâ modeli her kelime kartına okunuşu, anlamları, bir örnek cümleyi ve kelimenin kökenini verir. Her yeni kelime küçük bir istek tutar.
+phrase_hint|Bir kelimeye bas ve bir ifadenin son kelimesine kadar yana kaydırarak ifadenin tamamına bak.
+word_voice|Kelimeler için ses
+word_voice_same|Sesli altyazıyla aynı
+word_voice_field|Kelimeler için ses (isteğe bağlı)
+word_voice_hint|Dokunduğun kelimeler ve kelime listesi bu sesi kullanır. O hizmette ayarlı sesi kullanmak için ses alanını boş bırak.
+area_btn|Okuma alanı
+area_hint|Kutuyu altyazıların üstüne sürükle. Kenarlarını sürükleyerek boyutunu ayarla.
+area_save|Kaydet
+area_auto|Otomatik
+area_cancel|İptal
+ocr_title|Altyazıları görüntüden okuma
+ocr_local|Yerleşik okuyucu (ücretsiz, çevrimdışı)
+ocr_ai|Kendi yapay zekâ modelim (görüntü okuyabilmeli)
+ocr_ai_hint|Netflix, Crunchyroll ve diğer uygulamalar (YouTube hariç) görüntüden okunur. Yapay zekâ okuyucu Yunan, Kiril, Arap, Tay ve diğer tüm yazıları da okur ve modeline yalnızca satır değişince sorar. Her yeni satır görüntülü küçük bir istek tutar.
+ocr_auto|Harfler: öğrendiğim dile göre
+ocr_zh|Çince ve Latin harfleri
+ocr_ja|Japonca
+ocr_ko|Korece
+ocr_deva|Hintçe ve diğer Devanagari
+ocr_area_hint|Okuma alanını elle ayarlamak için: bir video oynat, paneldeki Satırlar'a, ardından Okuma alanı'na dokun. O uygulama için saklanır.
