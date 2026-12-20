@@ -603,7 +603,19 @@ function laneBackoff(lane) {
 // and a rate limit they meet shuts it for everyone, as a queued job's would.
 async function laneDirect(lane, fn) {
   await hydrated;
-  if (Date.now() < lane.gateUntil) {
+  // A real backoff (the provider said stop) refuses at once. The gate is also
+  // set after every ordinary batch, for the lane's 250 ms pacing: that is not
+  // a refusal, so wait it out. Refusing there turned a word card or an AI
+  // picture read asked just after a translation into "rate limited", and the
+  // picture reader then paused for twenty seconds.
+  if (lane.backoffMs > 0 && Date.now() < lane.gateUntil) {
+    throw tag(new Error(lane.id + " backoff"), { shed: true, code: "limited" });
+  }
+  for (let wait = lane.gateUntil - Date.now(); wait > 0 && !(lane.backoffMs > 0);
+       wait = lane.gateUntil - Date.now()) {
+    await sleep(Math.min(wait, lane.minIntervalMs || wait));
+  }
+  if (lane.backoffMs > 0 && Date.now() < lane.gateUntil) {
     throw tag(new Error(lane.id + " backoff"), { shed: true, code: "limited" });
   }
   const era = lane.era;

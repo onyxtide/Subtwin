@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.5. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.6. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
 ## 🆕 New in 1.8
 
@@ -24,6 +24,13 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 | 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
 
 When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+**Fixed in 1.8.6**
+
+- A word card or an AI picture read asked right after a translation no longer fails as "rate limited" (and the AI picture reader no longer pauses for 20 seconds because of it). It now waits the quarter second between requests instead.
+- An "mm" alone between two pauses in YouTube's automatic captions shows as a hesitation, no longer as YouTube's "millimetres".
+- After switching the language in picture or page-text mode, the AI model is no longer shown earlier lines translated into the old language.
+- The AI picture reader gets the whole subtitle strip, so a first or last letter the line finder missed is still in what it reads.
 
 **New in 1.8.5**
 

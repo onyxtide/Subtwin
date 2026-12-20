@@ -130,5 +130,40 @@ eq("native: earlier distinct lines with what is in hand",
   C.nativeContextBefore(3), [{ s: "Hola.", t: "Γεια." }, { s: "¿Qué tal?" }]);
 eq("native: first line", C.nativeContextBefore(0), undefined);
 
+// ---- content.js: a span of nothing but hesitations
+const f = { console };
+vm.createContext(f);
+vm.runInContext([
+  grabConst(content, "FILLER_RE"),
+  "let cueTrackKind = 'asr', cueList = [{ text: 'so' }, { text: 'mm.' }, { text: 'uh' }, { text: 'right' }];",
+  grab(content, "asrFiller"), grab(content, "fillerSpan"),
+  "this.api = { fillerSpan };"
+].join("\n"), f);
+eq("filler span: only hesitations", f.api.fillerSpan({ startIdx: 1, endIdx: 2 }), true);
+eq("filler span: with words", f.api.fillerSpan({ startIdx: 0, endIdx: 1 }), false);
+
+// ---- background.js: the direct lane waits on pacing, refuses on backoff
+(async () => {
+  const l = { console, Date, setTimeout };
+  vm.createContext(l);
+  vm.runInContext([
+    "const hydrated = Promise.resolve();",
+    "const sleep = (ms) => new Promise((r) => setTimeout(r, ms));",
+    "function tag(e, o) { return Object.assign(e, o); }",
+    "function laneBackoff() {}",
+    "async " + grab(bg, "laneDirect"),
+    "this.api = { laneDirect };"
+  ].join("\n"), l);
+  const lane = { id: "byo", gateUntil: Date.now() + 200, backoffMs: 0, minIntervalMs: 250, era: 0 };
+  const t0 = Date.now();
+  const got = await l.api.laneDirect(lane, async () => "ok").catch((e) => e.code);
+  eq("lane: pacing gate is waited out", got, "ok");
+  ok("lane: and it did wait", Date.now() - t0 >= 150);
+  lane.gateUntil = Date.now() + 5000; lane.backoffMs = 3000;
+  eq("lane: a real backoff refuses", await l.api.laneDirect(lane, async () => "ok").catch((e) => e.code), "limited");
+  done();
+})();
+function done() {
 console.log(fails ? "context: " + fails + " of " + checks + " checks FAILED" : "context: all " + checks + " checks pass");
 process.exit(fails ? 1 : 0);
+}
