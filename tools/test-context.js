@@ -81,7 +81,7 @@ eq("aligned: user message", al[1].content, "1|She\n2|left.");
 const ex = B.exportMessages([["She left."]], "el", ctx);
 ok("export: context in the system prompt", ex[0].content.includes("Earlier: Where is Maria?"));
 eq("export: user message", ex[1].content, "1.1|She left.");
-ok("no em dash in the block", !/\u2014/.test(blk));
+ok("no em dash in the block", !blk.includes(String.fromCharCode(0x2014)));
 
 // ---- content.js: which lines ride along
 const content = fs.readFileSync(path.join(root, "content.js"), "utf8");
