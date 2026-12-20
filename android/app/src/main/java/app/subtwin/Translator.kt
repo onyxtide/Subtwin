@@ -66,6 +66,33 @@ object Net {
         }
     }
 
+    /**
+     * Plain http only to this phone or the home network (Ollama, LM Studio on the Wi-Fi):
+     * a mistyped http://api.openai.com must never send a key over the internet unencrypted.
+     * The manifest still allows cleartext, since Android's network rules cannot list
+     * private address ranges.
+     */
+    private fun requireSafeScheme(u: URL) {
+        if (!u.protocol.equals("http", true)) return
+        val host = u.host.lowercase().trim('[', ']')
+        if (host == "localhost" || host.endsWith(".local") || host.endsWith(".lan") || host.endsWith(".home.arpa")) return
+        val addrs = try {
+            java.net.InetAddress.getAllByName(host).toList()
+        } catch (_: Exception) {
+            emptyList()
+        }
+        fun local(a: java.net.InetAddress): Boolean {
+            if (a.isLoopbackAddress || a.isSiteLocalAddress || a.isLinkLocalAddress) return true
+            val b = a.address
+            // IPv6 unique local (fc00::/7) and the 100.64/10 range VPNs such as Tailscale use.
+            if (b.size == 16 && (b[0].toInt() and 0xfe) == 0xfc) return true
+            return b.size == 4 && (b[0].toInt() and 0xff) == 100 && (b[1].toInt() and 0xc0) == 64
+        }
+        if (addrs.isEmpty() || !addrs.all { local(it) }) {
+            throw IllegalArgumentException("http:// is only for a server on this phone or your home network. Use https:// for $host")
+        }
+    }
+
     fun request(
         url: String,
         method: String = "GET",
@@ -75,7 +102,9 @@ object Net {
     ): ByteArray {
         val call = current.get()
         if (call?.cancelled == true) throw java.io.InterruptedIOException("superseded")
-        val c = URL(url).openConnection() as HttpURLConnection
+        val u = URL(url)
+        requireSafeScheme(u)
+        val c = u.openConnection() as HttpURLConnection
         call?.conn = c
         try {
             c.requestMethod = method
@@ -120,6 +149,9 @@ object Net {
  * letters "null" for a null value: a model answering "content": null showed "null"
  * as a subtitle, and a backup with "py": null saved "null" as a reading.
  */
+/** An earlier line ([s]) and its translation ([t]) into the language now asked for. */
+data class Ctx(val s: String, val t: String = "")
+
 fun JSONObject.str(k: String): String = if (isNull(k)) "" else optString(k, "")
 fun JSONArray.str(i: Int): String = if (isNull(i)) "" else optString(i, "")
 
@@ -214,6 +246,48 @@ class Translator(private val prefs: Prefs) {
     @Synchronized private fun put(k: String, v: String) { cache[k] = v }
 
     companion object {
+        /**
+         * Lines from automatic captions carry hearing slips and thinking sounds; and any
+         * subtitle's punctuation says who speaks: keep it. (The extension's SOURCE_RULES.)
+         */
+        const val SOURCE_RULES =
+            "- The line may come from automatic speech recognition: little punctuation, " +
+                "the odd misheard word, and thinking sounds such as mm, hmm, uh, um. Translate a " +
+                "thinking sound as a natural hesitation in the target language (never as a unit: " +
+                "mm is not millimetres) and read an obvious mishearing as what was meant, " +
+                "without adding anything that was not said.\n" +
+                "- Keep the punctuation that carries meaning: quotation marks around speech, " +
+                "a colon that introduces it, question and exclamation marks, so quoted speech " +
+                "never blurs with the sentence that reports it.\n"
+
+        /** "mm" alone or as a word becomes "hmm"; "5 mm" (a number before it) stays a unit. */
+        fun cleanAsr(t: String): String {
+            if (Regex("^\\s*[mM]{2,}[.!?…]*\\s*$").matches(t)) return t.replaceFirst(Regex("[mM]{2,}"), "hmm")
+            return Regex("(^|[^\\d\\s]\\s+)([mM]{2,})(?=$|[\\s,.;:!?…])").replace(t) { it.groupValues[1] + "hmm" }
+        }
+
+        /** A line that is only a hesitation (mm, hmm, uh, um, erm). */
+        private val FILLER = Regex("^(?:h?m{2,}|hm+|uh+|um+|erm)[.,!?…]*$", RegexOption.IGNORE_CASE)
+        fun isFiller(t: String) = FILLER.matches(t.trim())
+
+        private const val CTX_MAX_LINES = 3
+        private const val CTX_MAX_CHARS = 240
+
+        /** At most the last three lines, each cut to 240 characters, never the line itself. */
+        fun cleanContext(ctx: List<Ctx>, text: String): List<Ctx> {
+            fun one(v: String) = v.replace(Regex("\\s+"), " ").trim().take(CTX_MAX_CHARS)
+            return ctx.filter { one(it.s).isNotEmpty() && one(it.s) != one(text) }
+                .takeLast(CTX_MAX_LINES).map { Ctx(one(it.s), one(it.t)) }
+        }
+
+        fun contextBlock(ctx: List<Ctx>, lang: String): String {
+            if (ctx.isEmpty()) return ""
+            return "The lines just before this one in the same video, for context only. Never " +
+                "translate or repeat them. Use them to tell who speaks to whom, to settle pronouns, " +
+                "gender and formality, and to keep names and terms as they were translated before:\n" +
+                ctx.joinToString("\n") { "Earlier: " + it.s + if (it.t.isNotEmpty()) "\nIn $lang: " + it.t else "" }
+        }
+
         // Shared by every Translator: Google limits the phone, not the object.
         @Volatile private var restUntil = 0L
         @Volatile private var restMs = 30_000L
@@ -232,15 +306,22 @@ class Translator(private val prefs: Prefs) {
         restMs = (restMs * 2).coerceAtMost(5 * 60_000L)
     }
 
-    /** Translates [text] (in [from] when known) into [to]. Throws on network or key errors. */
-    fun translate(text: String, to: String, from: String? = null, providerId: String = prefs.trProvider): String {
+    /**
+     * Translates [text] (in [from] when known) into [to]. Throws on network or key errors.
+     * [ctx] holds the lines just before it with their translations into [to]: the own-key
+     * engines (AI models, DeepL) read it to keep pronouns, formality and names consistent.
+     */
+    fun translate(
+        text: String, to: String, from: String? = null, providerId: String = prefs.trProvider,
+        ctx: List<Ctx> = emptyList(),
+    ): String {
         val p = Providers.tr(providerId)
         // The source language is part of the key: 手紙 is a letter in Japanese, toilet paper in Chinese.
         val k = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|${from.orEmpty()}|$to|$text"
         cached(k)?.let { return it }
         val out = when (p.kind) {
-            "llm" -> llmTranslate(p, text, to)
-            "deepl" -> deepl(p, text, to)
+            "llm" -> llmTranslate(p, text, to, cleanContext(ctx, text))
+            "deepl" -> deepl(p, text, to, cleanContext(ctx, text))
             "device" -> OnDevice.translate(text, from ?: throw IllegalStateException("language not recognised"), to)
             else -> googleOrPhone(text, to, from)
         }
@@ -540,20 +621,26 @@ class Translator(private val prefs: Prefs) {
         }
     }
 
-    private fun llmTranslate(p: Providers.Tr, text: String, to: String): String = llmCall(
+    private fun llmTranslate(p: Providers.Tr, text: String, to: String, ctx: List<Ctx>): String = llmCall(
         p,
         "You translate subtitles for a language learner. Translate the user's line into ${Langs.en(to)}. " +
-            "Keep it natural and short, keep names as they are. Output only the translation, no quotes, " +
-            "no notes. Never use em dashes.",
+            "Keep it natural and short, keep names as they are. Output only the translation, no notes. " +
+            "Never use em dashes.\n" + SOURCE_RULES + contextBlock(ctx, Langs.en(to)),
         text,
+        // Quotation marks that belong to the line stay (quoted speech); ones the model
+        // put around its answer go.
+        keepQuotes = text.trim().let { it.startsWith('"') && it.endsWith('"') },
     )
 
-    private fun deepl(p: Providers.Tr, text: String, to: String): String {
+    private fun deepl(p: Providers.Tr, text: String, to: String, ctx: List<Ctx> = emptyList()): String {
         val key = prefs.key(p.id)
         require(key.isNotBlank()) { "Add your DeepL key in Settings" }
         val target = Langs.get(to)?.deepl ?: throw IllegalArgumentException("DeepL cannot translate into ${Langs.en(to)}")
         val host = if (key.endsWith(":fx")) "https://api-free.deepl.com" else "https://api.deepl.com"
-        val form = "text=${Net.enc(text)}&target_lang=${Net.enc(target)}"
+        // DeepL's context field: the lines before, as plain source text (not translated, not billed).
+        val context = ctx.joinToString(" ") { it.s }
+        val form = "text=${Net.enc(text)}&target_lang=${Net.enc(target)}" +
+            if (context.isNotEmpty()) "&context=${Net.enc(context)}" else ""
         val res = Net.request(
             "$host/v2/translate", "POST",
             mapOf("Authorization" to "DeepL-Auth-Key $key", "Content-Type" to "application/x-www-form-urlencoded"),
