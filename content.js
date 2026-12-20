@@ -416,6 +416,9 @@
                                 // (0 = it does / never asked, 429 = rate limit)
   let pendingTimer = null;      // delayed "…" placeholder for the active group
   const PAUSE_BREAK_MS = 600;   // word-level silence that ends a sentence
+  // Rolling context for the own-key engines (see groupContext): how many
+  // earlier sentences ride along, and the silence after which they stop.
+  const CTX_LINES = 3, CTX_GAP_MS = 20000;
   const MAX_GROUP_WORDS = 32;   // sentence cap (space-separated word count)
   const MAX_GROUP_CHARS = 280;  // second cap: CJK sources (no spaces) + URL safety
   const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
@@ -1659,7 +1662,7 @@
             if (origWant !== src || !overlay || !origEl) return;
             if (tr && thirdLangMode()) paintOriginal(tr);
             else origEl.classList.remove("ytds-wait");
-          });
+          }, nativeContextBefore(activeCueIdx));
         });
       }
     }
@@ -1696,13 +1699,33 @@
     return !sameLangCode(settings.learnLang, settings.targetLang);
   }
   function nativeKey(text) { return settings.targetLang + "|" + text; }
-  function nativeTranslate(text, urgent, cb) {
+  // The reader's own line in third-language mode gets the same rolling
+  // context: the lines before cue idx, with the translations already in hand.
+  function nativeContextBefore(idx) {
+    if (settings.engine !== "byo" || !cueList || !(idx > 0)) return undefined;
+    const out = [];
+    let prev = null, after = cueList[idx] ? cueList[idx].start : 0;
+    for (let i = idx - 1; i >= 0 && out.length < CTX_LINES; i--) {
+      const c = cueList[i];
+      if (!c || !c.text) continue;
+      if (after - (c.start + (c.dur || 0)) > CTX_GAP_MS) break;
+      after = c.start;
+      const sp = displaySpanAt(i);
+      const x = sp ? sp.text : c.text;
+      if (x === prev) continue;
+      prev = x;
+      const t = nativeCache.get(nativeKey(x));
+      out.unshift(t ? { s: x, t } : { s: x });
+    }
+    return out.length ? out : undefined;
+  }
+  function nativeTranslate(text, urgent, cb, context) {
     const key = nativeKey(text);
     if (nativeCache.has(key)) { if (cb) cb(nativeCache.get(key)); return; }
     if (nativeWaiting.has(key)) { if (cb) nativeWaiting.get(key).push(cb); return; }
     nativeWaiting.set(key, cb ? [cb] : []);
     const sent = extCall(() => chrome.runtime.sendMessage(
-      { type: "translate", text, targetLang: settings.targetLang, urgent: !!urgent }, (resp) => {
+      { type: "translate", text, targetLang: settings.targetLang, urgent: !!urgent, context }, (resp) => {
         void chrome.runtime.lastError;
         const tr = resp && resp.ok && resp.translated ? String(resp.translated).trim() : "";
         const cbs = nativeWaiting.get(key) || [];
@@ -1748,8 +1771,9 @@
       const x = sp ? sp.text : c && c.text;
       if (x && texts[texts.length - 1] !== x) texts.push(x);
     }
+    const ctx = nativeContextBefore(nativeAhead + 1);
     nativeAhead = end;
-    nativeBatch(texts, urgent);
+    nativeBatch(texts, urgent, ctx);
   }
   // The free engine sends ONE line per request, 1.2 seconds apart, so a
   // dozen lines asked one by one held its queue for fifteen seconds while the
@@ -1760,12 +1784,12 @@
   // A reply whose rows do not match one for one is not guessed at: the lines
   // are then asked again one by one when they show.
   const NATIVE_BATCH_CHARS = 700;
-  function nativeBatch(texts, urgent) {
+  function nativeBatch(texts, urgent, ctx) {
     const want = [...new Set(texts)].filter((x) => x &&
       !nativeCache.has(nativeKey(x)) && !nativeWaiting.has(nativeKey(x)));
     if (!want.length) return;
     if (settings.engine === "byo" || want.length === 1) {
-      want.forEach((x, i) => nativeTranslate(x, !!urgent && i === 0, null));
+      want.forEach((x, i) => nativeTranslate(x, !!urgent && i === 0, null, i === 0 ? ctx : undefined));
       return;
     }
     let chunk = [], chars = 0;
@@ -6366,6 +6390,43 @@
 
   function groupKey(gIdx) { return cueVideoId + " g" + gIdx; }
 
+  // Rolling context for the own-key engines: the sentences just before this
+  // one ride along, with their translations where we already have them, so
+  // the model can tell who speaks to whom (pronouns, gender, formality) and
+  // keeps names and terms as it translated them a moment ago. They are not
+  // translated again. A long silence is a new scene: the context stops there.
+  // The free engine has nowhere to put context, so it is not sent.
+  function joinParts(parts) {
+    return parts.reduce((a, b) => (a ? a + joinGap(a, b) + b : b), "");
+  }
+  function groupTrans(j) {
+    const g = sentGroups && sentGroups[j];
+    if (!g) return "";
+    const whole = transCache.get(groupKey(j));
+    if (whole) return whole;
+    const parts = [];
+    for (let i = g.startIdx; i <= g.endIdx; i++) {
+      const p = transCache.get(cueVideoId + " " + i);
+      if (!p) return "";
+      parts.push(p);
+    }
+    return joinParts(parts);
+  }
+  function groupContext(gIdx) {
+    if (settings.engine !== "byo" || !sentGroups) return undefined;
+    const out = [];
+    let after = sentGroups[gIdx] ? sentGroups[gIdx].start : 0;
+    for (let j = gIdx - 1; j >= 0 && out.length < CTX_LINES; j--) {
+      const g = sentGroups[j];
+      if (!g || !g.text) continue;
+      if (after - g.end > CTX_GAP_MS) break;
+      after = g.start;
+      const t = groupTrans(j);
+      out.unshift(t ? { s: g.text, t } : { s: g.text });
+    }
+    return out.length ? out : undefined;
+  }
+
   function clearPendingTimer() {
     if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
   }
@@ -6436,9 +6497,11 @@
           type: "translateAligned",
           texts: cueList.slice(g.startIdx, g.endIdx + 1).map((c) => c.text),
           targetLang: transLang(),
-          urgent: !!urgent
+          urgent: !!urgent,
+          context: groupContext(gIdx)
         }
-      : { type: "translate", text: g.text, targetLang: transLang(), urgent: !!urgent };
+      : { type: "translate", text: g.text, targetLang: transLang(), urgent: !!urgent,
+          context: groupContext(gIdx) };
     const sent = extCall(() => chrome.runtime.sendMessage(
       request,
       (resp) => {
@@ -6633,6 +6696,23 @@
   // =========================================================================
   // FALLBACK MODE (v1 rendered-scrape)
   // =========================================================================
+  // Scrape and picture modes have no track to look back in: the lines they
+  // translated are the context, kept for the video they came from.
+  const fbHistory = [];
+  function fbContext(text) {
+    if (settings.engine !== "byo") return undefined;
+    const vid = currentVideoId || location.href;
+    const out = fbHistory.filter((h) => h.vid === vid && h.s !== text && Date.now() - h.at < 60000)
+      .slice(-CTX_LINES).map((h) => ({ s: h.s, t: h.t }));
+    return out.length ? out : undefined;
+  }
+  function fbRemember(s, t) {
+    const vid = currentVideoId || location.href;
+    const last = fbHistory[fbHistory.length - 1];
+    if (last && last.vid === vid && last.s === s) { last.t = t; last.at = Date.now(); return; }
+    fbHistory.push({ vid, s, t, at: Date.now() });
+    if (fbHistory.length > CTX_LINES) fbHistory.shift();
+  }
   function scheduleTranslate(text, delay, targetLang) {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
@@ -6640,12 +6720,13 @@
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
       extCall(() => chrome.runtime.sendMessage(
-        { type: "translate", text, targetLang: targetLang || transLang() },
+        { type: "translate", text, targetLang: targetLang || transLang(), context: fbContext(text) },
         (resp) => {
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
           if (text !== lastSource) return;
           if (resp && resp.ok && resp.translated) {
+            fbRemember(text, resp.translated);
             // scrape mode never knows the track language, so the identical-
             // output dedupe is the only same-language guard on this path
             setTranslation(dedupeTrans(resp.translated, text), text);
@@ -7470,10 +7551,10 @@
       exportPlan.targetLang === transLang();
   }
 
-  function sendExportChunk(groups) {
+  function sendExportChunk(groups, context) {
     return new Promise((resolve) => {
       const sent = extCall(() => chrome.runtime.sendMessage(
-        { type: "exportTranslate", groups, targetLang: transLang() },
+        { type: "exportTranslate", groups, targetLang: transLang(), context },
         (resp) => {
           if (chrome.runtime.lastError) { resolve({ ok: false, code: "worker" }); return; }
           resolve(resp || { ok: false, code: "worker" });
@@ -7543,6 +7624,9 @@
           return finishExport(run, { ok: false, reason: "cancelled" });
         }
       }
+      // Each chunk starts with the last sentences of the one before (and how
+      // they came out), so a chunk boundary does not reset who is "you".
+      let ctx;
       for (const chunk of plan.chunks) {
         // Replaced as well as cancelled: a run that is no longer the current
         // one has nobody waiting for its file, and every chunk it still sends
@@ -7551,13 +7635,20 @@
           return finishExport(run, { ok: false, reason: "cancelled" });
         }
         const groups = chunk.map((idxs) => idxs.map((i) => cues[i].text));
-        const resp = await sendExportChunk(groups);
+        const resp = await sendExportChunk(groups, ctx);
         if (resp && resp.ok && Array.isArray(resp.values) && resp.values.length === chunk.length) {
           for (let g = 0; g < chunk.length; g++) {
             const row = resp.values[g] || [];
             chunk[g].forEach((i, k) => { if (row[k]) cues[i].trans = row[k]; });
           }
+          ctx = groups.slice(-CTX_LINES).map((g, k, tail) => {
+            const row = resp.values[groups.length - tail.length + k] || [];
+            const t = joinParts(row.filter(Boolean));
+            const s = joinParts(g);
+            return t ? { s, t } : { s };
+          });
         } else {
+          ctx = groups.slice(-CTX_LINES).map((g) => ({ s: joinParts(g) }));
           failed++;
           code = (resp && resp.code) || "failed";
           // Falling back to YouTube's line for one chunk is a degraded file;
