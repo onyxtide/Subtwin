@@ -2418,7 +2418,7 @@ function exportErrText(resp) {
   return t("exportNoCues", "没有可下载的字幕，先播放几秒让字幕加载，再试一次。");
 }
 
-const NOT_YOUTUBE = () => t("exportNotYoutube", "请在 YouTube 视频页面使用导出。");
+const NOT_YOUTUBE = () => t("exportNotYoutube", "请在视频页面使用导出。");
 
 // The download itself. useByo has already been confirmed by the caller.
 async function runExport(useByo) {
@@ -2886,7 +2886,7 @@ function wire() {
     // being an explanation. Clearing the pending timer stops the two from
     // racing as well.
     clearTimeout(posHintTimer);
-    hint.textContent = t("posTryNoVideo", "请先打开 YouTube 视频页");
+    hint.textContent = t("posTryNoVideo", "请先打开一个视频");
     posHintTimer = setTimeout(() => {
       hint.textContent = t("posHint", "也可直接在视频上拖动字幕框");
     }, 2600);

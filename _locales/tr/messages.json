@@ -137,7 +137,7 @@
     "message": "dene"
   },
   "posTryNoVideo": {
-    "message": "Önce bir YouTube videosu açın"
+    "message": "Önce bir video açın"
   },
   "resetPos": {
     "message": "Konumu sıfırla"
@@ -257,7 +257,7 @@
     "message": "İndirilebilir altyazı yok: altyazıların yüklenmesi için birkaç saniye oynatın, sonra tekrar deneyin."
   },
   "exportNotYoutube": {
-    "message": "Dışa aktarmak için bir YouTube video sayfası açın."
+    "message": "Dışa aktarılacak bir video sayfası açın."
   },
   "exportFailed": {
     "message": "Dışa aktarma başarısız: sayfayı yenileyip tekrar deneyin."
@@ -291,7 +291,7 @@
     "message": "Sağlayıcı"
   },
   "byoSiteLabel": {
-    "message": "Site"
+    "message": "sitesi"
   },
   "byoSiteHint": {
     "message": "Kayıt olduğunuz siteyi seçin: ikisi ayrı platformlar ve birinin anahtarı diğerinde kabul edilmez."
@@ -306,7 +306,7 @@
     "message": "Endpoint adresi"
   },
   "byoModelLabel": {
-    "message": "Model"
+    "message": "Modeli"
   },
   "byoModelRequired": {
     "message": "Zorunlu: model adı"
@@ -507,7 +507,7 @@
     "message": "Bir video açın: bu kadar"
   },
   "startS1Body": {
-    "message": "Altyazısı olan herhangi bir YouTube videosu: iki satır kendiliğinden görünür."
+    "message": "YouTube, Netflix ve desteklenen diğer sitelerdeki altyazılı tüm videolar: iki satır kendi başına görünür."
   },
   "startS2Title": {
     "message": "İstediğin yere koy"
@@ -641,7 +641,7 @@
     "message": "Web sitesi"
   },
   "ftSiteLabel": {
-    "message": "Site"
+    "message": "sitesi"
   },
   "ftFeedbackLabel": {
     "message": "Geri bildirim"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Çeviri hizmeti hız sınırlayıcıdır; Lütfen bekleyin."
   },
   "optTtsBaseHint": {
     "message": "Temel URL de tam uç nokta da olur, örn. http://localhost:8880/v1 veya http://localhost:8880/v1/audio/speech (Kokoro veya openai-edge-tts gibi yerel konuşma sunucuları). Anahtar boş kalabilir; düz http yalnızca geri döngü adreslerinde çalışır."
@@ -1354,7 +1354,7 @@
     "message": "Kelimelerin üstünde telaffuz"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Kendi dilinizdeki telaffuzunu ve anlamını görmek için öğrendiğiniz dildeki bir kelimenin üzerine gelin (Çince için pinyin, Japonca için romaji, Arapça, İbranice, Rusça, Hintçe ve diğerleri için Latin harfleri). Kelimeyi bildiğinizde o karttaki Bilinen tuşuna basın: okunuşu kaybolur. Geri almak için tekrar basın."
   },
   "hoverSpeakLabel": {
     "message": "Üzerine gelince kelimeyi seslendir"
@@ -1375,7 +1375,7 @@
     "message": "Kelime kartları ve telaffuz için AI modelimi kullan"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Kapalı: ücretsiz bir sözlük cevapları. Açık: Çeviri yaptığınız sohbet modeli (Çeviri hizmeti) okunuşu, anlamı ve örnek cümleyi verir. Her yeni kelimenin küçük bir talebi vardır."
   },
   "optNavWords": {
     "message": "Kelime hazinesi"
@@ -1411,28 +1411,28 @@
     "message": "Biliyorum"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "İzlerken topladığınız kelimeler, kendi dilinizde okunuşları ve anlamları ile iki liste halinde."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Boşluklarla ayırarak sözcükler ekleyin"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Kelime kartında Bilinen olarak işaretlediğiniz kelimeler. Okudukları artık üzerlerinde gösterilmiyor."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Oynatıcıdaki kelime kartına yıldız eklediğiniz kelimeler. Siz bunları bilinen olarak işaretleyene kadar altyazılarda altı çizili olarak gösterilir."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Henüz bilinen bir kelime yok. Altyazılarda bir kelimenin üzerine gelin ve Bilinen'e basın veya yukarıya bir kelime ekleyin."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Henüz araştırılacak bir şey yok. Altyazılarda bir kelimenin üzerine gelin ve kartındaki yıldıza basın."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Çalışmak için'deki tüm kelimeler kaldırılsın mı?"
   },
   "aboutPrivacyLink": {
     "message": "Gizlilik politikası"
@@ -1450,10 +1450,10 @@
     "message": "Çifti videonun diline göre seç"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Öğrendiğiniz her dili kendi dilinizle birlikte kaydedin; örneğin Rusça konuşan biri için Arapça ve Çince. Açılır pencereye veya oynatıcı menüsüne tek bir tıklama her ikisini de değiştirir. Kutu işaretlendiğinde, kaydedilmiş bir öğrenme dilinde konuşulan bir video, çiftini kendisi seçer."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Yukarıda öğrenmekte olduğunuz dili seçin ve ardından çifti kaydedin."
   },
   "pairSwitched": {
     "message": "$PAIR$ çiftine geçildi",
@@ -1465,52 +1465,52 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Kelime Gezinti"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "İmleci altyazılardaki bir kelimenin üzerine getirdiğinizde ne olur: okunuşu, kartı ve sesi."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Kelime kartı ve okuma"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Kelimeyi yüksek sesle söyle"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Üzerine geldiğimde her kelimeyi söyle"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Yalnızca okumak istiyorsanız kapatın: kartta hâlâ okuma ve anlam gösteriliyor."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Kelimeler için ses"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Sadece kelimeler için bir ses"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "sağlayıcı"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Dil için otomatik"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Önce bu sağlayıcının anahtarını Sözlü Altyazılar sayfasına ekleyin. O zamana kadar tarayıcı sesi sözcüğü söyler."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Bir kelime duy"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Bu ses yanıt vermedi, bu yüzden onun yerine tarayıcının sesi konuştu."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Word Thesaurus, sözlerini aynı sesle söylüyor."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Bu sesi sözcük üzerinde gezinmek için de kullanın"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "Hiragana"
   },
   "wcScript_k": {
     "message": "katakana"
@@ -1519,19 +1519,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Kökler"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Kelime kartını göster"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Kart oluşturuluyor…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Bu kelime için henüz kart yok."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Bina kartları: $N$ / $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "$N$ saniye içinde kaldırılıyor",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Geri al"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Bu kelime kaldırılsın mı?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Kaldır"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Tut"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "$LANG$ kelimenin tümünü kaldır",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Bu listeden $N$ $LANG$ kelimenin tamamı kaldırılsın mı?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Seç"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Bitti"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Tümünü seç"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Seçileni kaldır ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "$N$ kelime kaldırılsın mı?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Bu altyazılar ne $L$ ne de $N$ değil, $S$ dilindedir. Her satır iki kez çevrilir ($L$'e ve $N$'a), böylece AI modeliniz isteklerin iki katını alır ve alt satır gecikebilir. İpucu: varsa oynatıcıda $L$ altyazı seçin.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Bu altyazılar ne $L$ ne de $N$ değil, $S$ dilindedir. Her satır iki kez çevrilir ($L$'e ve $N$'a), böylece alt satır biraz gecikebilir. İpucu: varsa oynatıcıda $L$ altyazı seçin.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Bunun yerine $S$ göster (bir çeviri)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Çeviriler yavaş yavaş geliyor: her satır iki dile çevriliyor. Yakalayacaklar. Beklemeyi yarıya indirmek için alt satırda orijinal altyazıları gösterin (Seçenekler, Çeviri dilleri)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Çeviriler yavaş yavaş geliyor. Yakalayacaklar. Bu durum sürekli oluyorsa çeviri hizmetiniz meşgul olabilir veya istekleri sınırlıyor olabilir (Seçenekler, Çeviri hizmeti)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Menşei"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "$N$ kelime $S$ saniyede kaldırılıyor",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Sadece yeni kelimeler"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Her kelime"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Varsayılan"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Bilinen kelimeleri unut"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ bilinen kelime",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Bilinen olarak işaretlenen her kelimeyi unuttunuz mu?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Öğrendiğim dil"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Öğrendiğiniz dil her zaman iki satırdan biridir. Zaten içinde bulunan altyazılar dilinizi altına alır; diğer altyazıların çevirisi de buna dahil edilir. Netflix ve Crunchyroll'da altyazılar dizide mevcut olduğunda otomatik olarak açılır. Ayarlanmadı: her şey dilinize çevrildi."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Ses ile aynı"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Ses hızı = video hızı, tam olarak"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Her ses (tarayıcı veya bulut, ElevenLabs dahil) tam olarak videonun hızında, 0,25x'ten 4x'e kadar, aynı perdede konuşur. Uzun bir çizgi, sesi hızlandırmak yerine videoyu kısa süreliğine yavaşlatır. Kapalı: Ses normal hızda konuşur ve uzun satırlara uyacak şekilde hızlanır."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "öğreniyorum"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Ayarlanmadı"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "benim dilim"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Ses konuşuyor"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Öğrendiğim dil"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "benim dilim"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Altyazıları büyütmek veya küçültmek için sürükleyin"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Kelime ekle: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Ara"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSV'yi dışa aktar"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Anki için ihracat"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Dosya › İçe Aktar, .txt dosyasını seçin. Ön: kelime. Geri: pinyin ve anlam."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Kaldır"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "sayısal sınıflandırıcı"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "anlam"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "ses"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Altyazı dosyasını yükle (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Altyazılar daha erken (−0,5 sn)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Daha sonra altyazı (+0,5 sn)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Altyazı dosyasını kaldır"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Bu dosyadaki altyazılar okunamadı."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Bu video için altyazı dosyasını seçin:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Bu versiyonda altyazı bulunmamaktadır. Başka bir ses veya altyazı parçası seçin veya kendi dosyanızı yükleyin."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Kaynak: altyazı bulunamadı"
   },
   "thirdLineHint": {
     "message": "Örneğin Çince öğrenirken yalnızca İngilizce altyazı varsa: üstte Çince, altta senin dilin. Bu durumda her satır iki kez çevrilir, bu yüzden maliyet (ücretli bir yapay zekâ modeliyle) ve gecikme artabilir. Kapalı: altta altyazının kendi dili kalır."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Kaynak: $SITE$ altyazı ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Kaynak: dosya $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Gösterilen: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

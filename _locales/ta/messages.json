@@ -162,7 +162,7 @@
     "message": "முயலு"
   },
   "posTryNoVideo": {
-    "message": "முதலில் ஒரு YouTube வீடியோவைத் திற"
+    "message": "முதலில் ஒரு வீடியோவைத் திறக்கவும்"
   },
   "resetPos": {
     "message": "இடத்தை மீட்டமை"
@@ -282,7 +282,7 @@
     "message": "பதிவிறக்க வசனம் இல்லை: கேப்ஷன் ஏற சில வினாடிகள் ஓட்டிவிட்டு மீண்டும் முயலு."
   },
   "exportNotYoutube": {
-    "message": "ஏற்றுமதி செய்ய ஒரு YouTube வீடியோ பக்கத்தைத் திற."
+    "message": "ஏற்றுமதி செய்ய வீடியோ பக்கத்தைத் திறக்கவும்."
   },
   "exportFailed": {
     "message": "ஏற்றுமதி ஆகவில்லை: பக்கத்தை புதுப்பி செய்து மீண்டும் முயலு."
@@ -543,7 +543,7 @@
     "message": "ஒரு வீடியோவைத் திற: அவ்வளவுதான்"
   },
   "startS1Body": {
-    "message": "வசனம் உள்ள எந்த YouTube வீடியோவும்: இரண்டு வரிகளும் தாமாக வரும்."
+    "message": "YouTube, Netflix மற்றும் பிற ஆதரிக்கப்படும் தளங்களில் வசன வரிகள் கொண்ட எந்த வீடியோவும்: இரண்டு வரிகளும் தனித்தனியாகத் தோன்றும்."
   },
   "startS2Title": {
     "message": "விரும்பும் இடத்தில் வை"
@@ -591,16 +591,16 @@
     "message": "Neon Terminal"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "எரிமலை"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "மோக்கா"
   },
   "skinInk": {
     "message": "Ink"
   },
   "skinDusk": {
-    "message": "Dusk"
+    "message": "அந்தி"
   },
   "cmdToggleSubs": {
     "message": "வசனம் இயக்கு/அணை"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "மொழிபெயர்ப்புச் சேவையானது விகிதத்தைக் கட்டுப்படுத்துகிறது; தயவுசெய்து காத்திருங்கள்."
   },
   "optTtsBaseHint": {
     "message": "பேஸ் URL அல்லது முழு முனையம் இரண்டும் ஆகும், எ.கா. http://localhost:8880/v1 அல்லது http://localhost:8880/v1/audio/speech (Kokoro அல்லது openai-edge-tts போன்ற உள்ளக பேச்சு சர்வர்கள்). விசை காலியாக இருக்கலாம்; சாதாரண http லூப்பேக் முகவரிகளுக்கு மட்டுமே ஆகும்."
@@ -1358,7 +1358,7 @@
     "message": "சொற்களின் மேல் உச்சரிப்பு"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "உங்கள் மொழியில் அதன் உச்சரிப்பு மற்றும் அர்த்தத்தைக் காண நீங்கள் கற்றுக் கொள்ளும் மொழியில் ஒரு வார்த்தையை வட்டமிடுங்கள் (சீனத்திற்கான பின்யின், ஜப்பானிய மொழிக்கான ரோமாஜி, அரபு, ஹீப்ரு, ரஷ்யன், ஹிந்தி மற்றும் பிறவற்றிற்கான லத்தீன் எழுத்துக்கள்). இந்த வார்த்தை உங்களுக்குத் தெரிந்தவுடன் அந்த அட்டையில் அறியப்பட்டதை அழுத்தவும்: அதன் வாசிப்பு மறைந்துவிடும். செயல்தவிர்க்க அதை மீண்டும் அழுத்தவும்."
   },
   "hoverSpeakLabel": {
     "message": "சுட்டியை வைத்தால் சொல்லை உச்சரி"
@@ -1379,7 +1379,7 @@
     "message": "சொல் அட்டைகள், உச்சரிப்புக்கு என் AI மாதிரியைப் பயன்படுத்து"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "ஆஃப்: இலவச அகராதி பதில்கள். ஆன்: நீங்கள் மொழிபெயர்க்கும் அரட்டை மாதிரி (மொழிபெயர்ப்பு சேவை) வாசிப்பு, பொருள் மற்றும் எடுத்துக்காட்டு வாக்கியத்தை வழங்குகிறது. ஒவ்வொரு புதிய வார்த்தைக்கும் ஒரு சிறிய கோரிக்கை செலவாகும்."
   },
   "optNavWords": {
     "message": "சொற்களஞ்சியம்"
@@ -1415,28 +1415,28 @@
     "message": "தெரியும்"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "பார்க்கும் போது நீங்கள் சேகரிக்கும் வார்த்தைகள், உங்கள் மொழியில் அவற்றின் வாசிப்பு மற்றும் அர்த்தத்துடன் இரண்டு பட்டியல்களில்."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "இடைவெளிகளால் பிரிக்கப்பட்ட சொற்களைச் சேர்க்கவும்"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "வேர்ட் கார்டில் தெரிந்தவை என நீங்கள் குறித்த வார்த்தைகள். அவர்களின் வாசிப்பு இனி அவர்கள் மீது காட்டப்படாது."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "பிளேயரில் உள்ள வார்த்தை அட்டையில் நீங்கள் நட்சத்திரமிட்ட வார்த்தைகள். உங்களுக்குத் தெரிந்ததாகக் குறிக்கும் வரை அவை வசன வரிகளில் அடிக்கோடிடப்பட்டிருக்கும்."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "இன்னும் அறியப்பட்ட வார்த்தைகள் இல்லை. வசனத்தில் ஒரு வார்த்தையை வைத்து, தெரிந்ததை அழுத்தவும் அல்லது மேலே சிலவற்றைச் சேர்க்கவும்."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "இன்னும் படிக்க எதுவும் இல்லை. வசன வரிகளில் ஒரு வார்த்தையை வட்டமிட்டு அதன் அட்டையில் உள்ள நட்சத்திரத்தை அழுத்தவும்."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "படிப்பதற்காக ஒவ்வொரு வார்த்தையையும் நீக்கவா?"
   },
   "aboutPrivacyLink": {
     "message": "தனியுரிமைக் கொள்கை"
@@ -1454,10 +1454,10 @@
     "message": "வீடியோவின் மொழியால் இணையைத் தேர்ந்தெடு"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "நீங்கள் கற்றுக் கொள்ளும் ஒவ்வொரு மொழியையும் உங்கள் சொந்த மொழியுடன் சேமிக்கவும், எடுத்துக்காட்டாக, ரஷ்ய மொழி பேசுபவருக்கு அரபு மற்றும் சீனம். பாப்அப்பில் ஒரு கிளிக் அல்லது பிளேயர் மெனு இரண்டையும் மாற்றும். டிக் செய்யப்பட்ட பெட்டியுடன், சேமித்த கற்றல் மொழியில் பேசப்படும் வீடியோ அதன் ஜோடியைத் தானாகவே தேர்ந்தெடுக்கும்."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "மேலே நீங்கள் கற்கும் மொழியைத் தேர்வுசெய்து, ஜோடியைச் சேமிக்கவும்."
   },
   "pairSwitched": {
     "message": "$PAIR$ க்கு மாற்றப்பட்டது",
@@ -1469,73 +1469,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "வார்த்தை வட்டமிடுதல்"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "சப்டைட்டில்களில் உள்ள ஒரு வார்த்தையின் மீது சுட்டியை வைக்கும்போது என்ன நடக்கும்: அதன் வாசிப்பு, அதன் அட்டை மற்றும் அதன் ஒலி."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "வார்த்தை அட்டை மற்றும் வாசிப்பு"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "வார்த்தையை உரக்கச் சொல்லுங்கள்"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "நான் அதன் மேல் வட்டமிடும்போது ஒவ்வொரு வார்த்தையையும் சொல்லுங்கள்"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "நீங்கள் படிக்க விரும்பினால் அதை அணைக்கவும்: அட்டை இன்னும் வாசிப்பையும் அர்த்தத்தையும் காட்டுகிறது."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "வார்த்தைகளுக்கான குரல்"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "வெறும் வார்த்தைகளுக்கு ஒரு குரல்"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "வழங்குபவர்"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "மொழிக்கு தானியங்கி"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "முதலில் பேசப்படும் தலைப்புகள் பக்கத்தில் இந்த வழங்குநரின் விசையைச் சேர்க்கவும். அதுவரை உலாவி குரல் வார்த்தை சொல்கிறது."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "ஒரு வார்த்தை கேள்"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "அந்தக் குரல் பதிலளிக்காததால், உலாவிக் குரல் அதற்குப் பதிலாகப் பேசியது."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "வார்த்தையான Thesaurus தனது வார்த்தைகளை இதே குரலில் கூறுகிறது."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "வார்த்தை வட்டமிடுவதற்கும் இந்தக் குரலைப் பயன்படுத்தவும்"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "ஹிரகனா"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "கடகனா"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "கஞ்சி"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "வேர்கள்"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "வார்த்தை அட்டையைக் காட்டு"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "அட்டையை உருவாக்குகிறது…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "இந்த வார்த்தைக்கு இன்னும் அட்டை இல்லை."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "கட்டிட அட்டைகள்: $TOTAL$ இல் $N$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "$N$ வினாடிகளில் அகற்றப்படும்",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "செயல்தவிர்"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "இந்த வார்த்தையை அகற்றவா?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "அகற்று"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "வைத்துக்கொள்"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "அனைத்து $LANG$ வார்த்தைகளையும் அகற்று",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "இந்தப் பட்டியலிலிருந்து எல்லா $N$ $LANG$ சொற்களையும் அகற்றவா?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "தேர்ந்தெடு"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "முடிந்தது"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "அனைத்தையும் தேர்ந்தெடுக்கவும்"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "தேர்ந்தெடுக்கப்பட்ட ($N$) அகற்று",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "$N$ வார்த்தைகளை அகற்றவா?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "இந்த வசனங்கள் $S$ இல் உள்ளன, $L$ அல்லது $N$ இல்லை. ஒவ்வொரு வரியும் இரண்டு முறை ($L$ மற்றும் $N$) மொழிபெயர்க்கப்பட்டுள்ளது, எனவே உங்கள் AI மாதிரி இரண்டு மடங்கு கோரிக்கைகளைப் பெறுகிறது மற்றும் கீழ் வரி தாமதமாகலாம். உதவிக்குறிப்பு: பிளேயரில் ஏதேனும் இருந்தால் $L$ வசனங்களைத் தேர்ந்தெடுக்கவும்.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "இந்த வசனங்கள் $S$ இல் உள்ளன, $L$ அல்லது $N$ இல்லை. ஒவ்வொரு வரியும் இரண்டு முறை ($L$ மற்றும் $N$) மொழிபெயர்க்கப்பட்டுள்ளது, எனவே கீழ் வரி சிறிது தாமதமாகலாம். உதவிக்குறிப்பு: பிளேயரில் ஏதேனும் இருந்தால் $L$ வசனங்களைத் தேர்ந்தெடுக்கவும்.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "அதற்கு பதிலாக $S$ ஐக் காட்டு (ஒரு மொழிபெயர்ப்பு)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "மொழிபெயர்ப்புகள் மெதுவாக வருகின்றன: ஒவ்வொரு வரியும் இரண்டு மொழிகளில் மொழிபெயர்க்கப்படுகிறது. பிடித்து விடுவார்கள். காத்திருப்பை பாதியாக குறைக்க, அசல் வசனங்களை கீழ் வரியில் காட்டவும் (விருப்பங்கள், மொழிபெயர்ப்பு மொழிகள்)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "மொழிபெயர்ப்புகள் மெதுவாக வருகின்றன. பிடித்து விடுவார்கள். இது தொடர்ந்து நடந்தால், உங்கள் மொழிபெயர்ப்பு சேவை பிஸியாக இருக்கலாம் அல்லது கோரிக்கைகளை வரம்பிடலாம் (விருப்பங்கள், மொழிபெயர்ப்பு சேவை)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "தோற்றம்"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "$S$ வினாடிகளில் $N$ சொற்களை நீக்குகிறது",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "புதிய வார்த்தைகள் மட்டுமே"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "ஒவ்வொரு வார்த்தையும்"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "இயல்புநிலை"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "தெரிந்த வார்த்தைகளை மறந்து விடுங்கள்"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ தெரிந்த சொற்கள்",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "தெரிந்ததாகக் குறிக்கப்பட்ட ஒவ்வொரு வார்த்தையையும் மறந்துவிடலாமா?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "நான் கற்கும் மொழி"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "நீங்கள் கற்கும் மொழி எப்போதும் இரண்டு வரிகளில் ஒன்றாகும். ஏற்கனவே உள்ள வசனங்கள் உங்கள் மொழியைக் கீழே பெறுகின்றன; வேறு ஏதேனும் வசன வரிகள் அதில் மொழிபெயர்ப்பு கிடைக்கும். Netflix மற்றும் Crunchyroll இல், நிகழ்ச்சி இருக்கும் போது அதன் வசனங்கள் தானாகவே இயக்கப்படும். அமைக்கப்படவில்லை: அனைத்தும் உங்கள் மொழியில் மொழிபெயர்க்கப்பட்டுள்ளது."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "ஆடியோவைப் போலவே"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "குரல் வேகம் = வீடியோ வேகம், சரியாக"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "ஒவ்வொரு குரலும் (உலாவி அல்லது கிளவுட், ElevenLabs உட்பட) வீடியோவின் வேகத்தில் 0.25x முதல் 4x வரை ஒரே சுருதியுடன் பேசுகிறது. ஒரு நீண்ட கோடு, குரலை விரைவுபடுத்துவதற்குப் பதிலாக வீடியோவைச் சுருக்கமாகக் குறைக்கிறது. ஆஃப்: குரல் சாதாரண வேகத்தில் பேசுகிறது மற்றும் நீண்ட கோடுகளுக்கு ஏற்றவாறு வேகமடைகிறது."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "நான் கற்றுக் கொண்டிருக்கிறேன்"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "அமைக்கப்படவில்லை"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "என் மொழி"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "குரல் பேசுகிறது"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "நான் கற்கும் மொழி"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "என் மொழி"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "வசனங்களை பெரிதாக்க அல்லது சிறியதாக மாற்ற இழுக்கவும்"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "வார்த்தைகளைச் சேர்க்கவும்: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "தேடு"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "ஏற்றுமதி CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "அங்கிக்கு ஏற்றுமதி"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: கோப்பு › இறக்குமதி, .txt கோப்பைத் தேர்ந்தெடுக்கவும். முன்: வார்த்தை. பின்: பின்யின் மற்றும் பொருள்."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "அகற்று"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "எண் வகைப்படுத்தி"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "பொருள்"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "ஒலி"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "வசனக் கோப்பை ஏற்றவும் (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "முந்தைய வசனங்கள் (−0.5 வி)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "வசனங்கள் பின்னர் (+0.5 வி)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "வசன கோப்பை அகற்று"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "இந்தக் கோப்பிலிருந்து வசனங்களைப் படிக்க முடியவில்லை."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "இந்த வீடியோவிற்கான வசனக் கோப்பைத் தேர்ந்தெடுக்கவும்:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "இந்தப் பதிப்பில் வசனங்கள் இல்லை. மற்றொரு ஆடியோ அல்லது வசன வரியைத் தேர்ந்தெடுக்கவும் அல்லது உங்கள் சொந்த கோப்பை ஏற்றவும்."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "ஆதாரம்: வசனங்கள் எதுவும் இல்லை"
   },
   "thirdLineHint": {
     "message": "உதாரணமாக சீனம் கற்கும்போது ஆங்கில வசனங்கள் மட்டும்: மேலே சீனம், கீழே உங்கள் மொழி. அப்போது ஒவ்வொரு வரியும் இருமுறை மொழிபெயர்க்கப்படும், எனவே செலவும் (கட்டண AI மாதிரியுடன்) தாமதமும் அதிகரிக்கலாம். அணைத்தால்: கீழே வசனங்களின் சொந்த மொழியே இருக்கும்."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "ஆதாரம்: $SITE$ வசன வரிகள் ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "ஆதாரம்: கோப்பு $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "காட்டுகிறது: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

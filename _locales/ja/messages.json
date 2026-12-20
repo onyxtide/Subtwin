@@ -137,7 +137,7 @@
     "message": "試す"
   },
   "posTryNoVideo": {
-    "message": "先にYouTube動画を開いてください"
+    "message": "まずビデオを開いてください"
   },
   "resetPos": {
     "message": "位置をリセット"
@@ -257,7 +257,7 @@
     "message": "ダウンロードできる字幕がありません。数秒再生して字幕を読み込んでから、もう一度お試しください。"
   },
   "exportNotYoutube": {
-    "message": "エクスポートするにはYouTubeの動画ページを開いてください。"
+    "message": "エクスポートするビデオ ページを開きます。"
   },
   "exportFailed": {
     "message": "エクスポートに失敗しました。ページを再読み込みして、もう一度お試しください。"
@@ -507,7 +507,7 @@
     "message": "動画を開くだけ"
   },
   "startS1Body": {
-    "message": "字幕のあるYouTube動画なら、2行の字幕が自動で表示されます。"
+    "message": "YouTube、Netflix、およびその他のサポートされているサイトの字幕付きビデオ: 2 つの線が単独で表示されます。"
   },
   "startS2Title": {
     "message": "好きな位置に置けます"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "翻訳サービスには速度制限があります。お待ちください。"
   },
   "optTtsBaseHint": {
     "message": "ベース URL でも完全なエンドポイントでも構いません。例: http://localhost:8880/v1、http://localhost:8880/v1/audio/speech（Kokoro や openai-edge-tts などのローカル読み上げサーバー）。キーは空でも構いません。http はループバックアドレスのみ使えます。"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "新しい単語だけ"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "すべての言葉"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "デフォルト"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "既知の単語を忘れる"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ 個の既知の単語",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "既知としてマークされたすべての単語を忘れますか?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "私が学んでいる言語"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "あなたが学んでいる言語は常に 2 つの行のいずれかです。すでに字幕が含まれていると、その下にあなたの言語が表示されます。他の字幕は翻訳されます。 Netflix と Crunchyroll では、番組に字幕があると自動的に字幕がオンになります。未設定: すべてがあなたの言語に翻訳されます。"
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "オーディオと同じ"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "音声速度 = ビデオ速度、正確に"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "すべての音声（ブラウザまたはクラウド、イレブンラボを含む）は、ビデオの速度とまったく同じ速度（0.25 倍から 4 倍）で、同じピッチで話します。セリフが長いと、音声が速くなるのではなく、ビデオが一時的に遅くなります。オフ: 音声は通常の速度で話され、長い行に合わせて速度が上がります。"
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "勉強中です"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "未設定"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "私の言語"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "声が話す"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "私が学んでいる言語"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "私の言語"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "ドラッグして字幕を拡大または縮小します"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "単語を追加: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "検索"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSVのエクスポート"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Anki 用にエクスポート"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: ファイル › インポート、.txt ファイルを選択します。前：言葉。戻る: ピンインと意味。"
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "削除する"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "量詞"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "意味"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "音"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "字幕ファイル(SRT/VTT)の読み込み"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "字幕を早める (-0.5 秒)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "後で字幕 (+0.5 秒)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "字幕ファイルを削除する"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "このファイルから字幕を読み取れませんでした。"
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "このビデオの字幕ファイルを選択してください:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "このバージョンには字幕がありません。別のオーディオまたは字幕トラックを選択するか、独自のファイルをロードします。"
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "出典: 字幕が見つかりませんでした"
   },
   "thirdLineHint": {
     "message": "たとえば中国語を学んでいて英語字幕しかない場合：上に中国語、下にあなたの言語。各行を2回翻訳するため、費用（有料のAIモデルの場合）と遅延が増えることがあります。オフ：下には字幕そのものの言語が表示されます。"
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "出典: $SITE$ 字幕 ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "ソース: ファイル $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "表示中: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

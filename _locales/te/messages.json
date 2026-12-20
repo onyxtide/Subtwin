@@ -162,7 +162,7 @@
     "message": "ప్రయత్నించు"
   },
   "posTryNoVideo": {
-    "message": "ముందు ఒక YouTube వీడియో తెరువు"
+    "message": "ముందుగా ఒక వీడియోను తెరవండి"
   },
   "resetPos": {
     "message": "స్థానం ఉపసంహరణ"
@@ -282,7 +282,7 @@
     "message": "డౌన్‌లోడ్ చేసే ఉపశీర్షికలు లేవు: క్యాప్షన్లు లోడ్ కావడానికి కొన్ని సెకన్లు ప్లే చేసి, మళ్లీ ప్రయత్నించు."
   },
   "exportNotYoutube": {
-    "message": "ఎగుమతి చేయడానికి ఒక YouTube వీడియో పేజీ తెరువు."
+    "message": "ఎగుమతి చేయడానికి వీడియో పేజీని తెరవండి."
   },
   "exportFailed": {
     "message": "ఎగుమతి కాలేదు: పేజీ రిఫ్రెష్ చేసి మళ్లీ ప్రయత్నించు."
@@ -543,7 +543,7 @@
     "message": "వీడియో తెరువు: అంతే"
   },
   "startS1Body": {
-    "message": "ఉపశీర్షికలున్న ఏ YouTube వీడియో అయినా: రెండు లైన్లు తమంతట తామే వస్తాయి."
+    "message": "YouTube, Netflix మరియు ఇతర మద్దతు ఉన్న సైట్‌లలో ఉపశీర్షికలతో కూడిన ఏదైనా వీడియో: రెండు పంక్తులు వాటంతట అవే కనిపిస్తాయి."
   },
   "startS2Title": {
     "message": "నచ్చిన చోట పెట్టు"
@@ -591,16 +591,16 @@
     "message": "Neon Terminal"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "ఎంబర్"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "మోచా"
   },
   "skinInk": {
     "message": "Ink"
   },
   "skinDusk": {
-    "message": "Dusk"
+    "message": "సంధ్య"
   },
   "cmdToggleSubs": {
     "message": "ఉపశీర్షికలు ఆన్/ఆఫ్"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "అనువాద సేవ రేటు-పరిమితి; దయచేసి వేచి ఉండండి."
   },
   "optTtsBaseHint": {
     "message": "బేస్ URL లేదా పూర్తి ఎండ్‌పాయింట్ రెండూ పని చేస్తాయి, ఉదా. http://localhost:8880/v1 లేదా http://localhost:8880/v1/audio/speech (Kokoro లేదా openai-edge-tts లాంటి లోకల్ స్పీచ్ సర్వర్లు). కీ ఖాళీగా ఉండవచ్చు; సాధారణ http లూప్‌బ్యాక్ అడ్రస్‌లకు మాత్రమే పని చేస్తుంది."
@@ -1358,7 +1358,7 @@
     "message": "పదాల పైన ఉచ్చారణ"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "మీరు నేర్చుకుంటున్న భాషలోని పదాన్ని మీ భాషలో దాని ఉచ్చారణ మరియు అర్థాన్ని (చైనీస్‌కు పిన్యిన్, జపనీస్‌కు రోమాజీ, అరబిక్, హీబ్రూ, రష్యన్, హిందీ మరియు మిగిలిన వాటికి లాటిన్ అక్షరాలు) చూసేందుకు నేర్చుకుంటున్న భాషలో ఉంచండి. పదం మీకు తెలిసినప్పుడు ఆ కార్డ్‌పై తెలిసిన బటన్‌ను నొక్కండి: దాని రీడింగ్ అదృశ్యమవుతుంది. చర్యరద్దు చేయడానికి దాన్ని మళ్లీ నొక్కండి."
   },
   "hoverSpeakLabel": {
     "message": "హోవర్ చేస్తే పదాన్ని పలుకు"
@@ -1379,7 +1379,7 @@
     "message": "పద కార్డులు, ఉచ్చారణకు నా AI మోడల్ వాడు"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "ఆఫ్: ఉచిత నిఘంటువు సమాధానాలు. ఆన్: మీరు అనువదించే చాట్ మోడల్ (అనువాద సేవ) పఠనం, అర్థం మరియు ఉదాహరణ వాక్యాన్ని అందిస్తుంది. ప్రతి కొత్త పదానికి ఒక చిన్న అభ్యర్థన ఖర్చవుతుంది."
   },
   "optNavWords": {
     "message": "పద సంపద"
@@ -1415,28 +1415,28 @@
     "message": "తెలుసు"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "మీరు చూస్తున్నప్పుడు సేకరించిన పదాలు, మీ భాషలో వాటి పఠనం మరియు అర్థంతో రెండు జాబితాలలో."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "ఖాళీలతో వేరు చేయబడిన పదాలను జోడించండి"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "వర్డ్ కార్డ్‌లో మీరు తెలిసిన పదాలతో గుర్తు పెట్టబడిన పదాలు. వారి పఠనం ఇకపై వారిపై చూపబడదు."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "ప్లేయర్‌లోని వర్డ్ కార్డ్‌లో మీరు స్టార్ చేసిన పదాలు. మీరు వాటిని తెలిసినట్లుగా గుర్తించే వరకు అవి ఉపశీర్షికలలో అండర్‌లైన్ చేయబడతాయి."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "ఇంకా తెలియని పదాలు లేవు. ఉపశీర్షికలలో ఒక పదాన్ని ఉంచండి మరియు తెలిసినది నొక్కండి లేదా పైన కొన్ని జోడించండి."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "ఇంకా చదువుకోవడానికి ఏమీ లేదు. ఉపశీర్షికలలో ఒక పదాన్ని ఉంచండి మరియు దాని కార్డ్‌పై నక్షత్రాన్ని నొక్కండి."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "అధ్యయనం చేయడానికి నుండి ప్రతి పదాన్ని తీసివేయాలా?"
   },
   "aboutPrivacyLink": {
     "message": "గోప్యతా విధానం"
@@ -1454,10 +1454,10 @@
     "message": "వీడియో భాషను బట్టి జతను ఎంచుకో"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "మీరు నేర్చుకునే ప్రతి భాషను మీ స్వంత భాషతో సేవ్ చేసుకోండి, ఉదాహరణకు రష్యన్ స్పీకర్ కోసం అరబిక్ మరియు చైనీస్. పాప్‌అప్‌లో ఒక క్లిక్ లేదా ప్లేయర్ మెను రెండింటినీ మారుస్తుంది. పెట్టె టిక్ చేయడంతో, సేవ్ చేయబడిన లెర్నింగ్ లాంగ్వేజ్‌లో మాట్లాడే వీడియో దాని జోడిని స్వయంగా ఎంచుకుంటుంది."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "మీరు పైన నేర్చుకుంటున్న భాషను ఎంచుకుని, ఆపై జతని సేవ్ చేయండి."
   },
   "pairSwitched": {
     "message": "$PAIR$ కి మార్చబడింది",
@@ -1469,73 +1469,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "పదం కొట్టుమిట్టాడుతోంది"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "మీరు ఉపశీర్షికలలోని పదంపై పాయింటర్‌ను ఉంచినప్పుడు ఏమి జరుగుతుంది: దాని పఠనం, దాని కార్డ్ మరియు దాని ధ్వని."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "వర్డ్ కార్డ్ మరియు పఠనం"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "పదాన్ని గట్టిగా చెప్పండి"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "నేను దానిపై హోవర్ చేసినప్పుడు ప్రతి పదాన్ని చెప్పండి"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "మీరు చదవాలనుకుంటే మాత్రమే దాన్ని ఆఫ్ చేయండి: కార్డ్ ఇప్పటికీ పఠనం మరియు అర్థాన్ని చూపుతుంది."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "మాటలకు వాయిస్"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "కేవలం మాటల కోసం ఒక స్వరం"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "ప్రొవైడర్"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "భాష కోసం ఆటోమేటిక్"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "ముందుగా మాట్లాడే శీర్షికల పేజీలో ఈ ప్రొవైడర్ కీని జోడించండి. అప్పటి వరకు బ్రౌజర్ వాయిస్ పదం చెబుతుంది."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "ఒక మాట విను"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "ఆ వాయిస్ సమాధానం ఇవ్వలేదు, కాబట్టి బ్రౌజర్ వాయిస్ బదులుగా మాట్లాడింది."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "పద థెసారస్ తన పదాలను ఇదే స్వరంతో చెబుతుంది."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "వర్డ్ హోవర్ కోసం కూడా ఈ వాయిస్‌ని ఉపయోగించండి"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "హిరాగానా"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "కటకానా"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "కంజి"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "మూలాలు"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "పదం కార్డ్ చూపించు"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "కార్డ్‌ని రూపొందిస్తోంది…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "ఈ పదానికి ఇంకా కార్డ్ లేదు."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "బిల్డింగ్ కార్డ్‌లు: $TOTAL$లో $N$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "$N$ సెకన్లలో తీసివేయబడుతుంది",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "అన్డు"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "ఈ పదాన్ని తీసివేయాలా?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "తొలగించు"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "ఉంచండి"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "అన్ని $LANG$ పదాలను తీసివేయండి",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "ఈ జాబితా నుండి అన్ని $N$ $LANG$ పదాలను తీసివేయాలా?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "ఎంచుకోండి"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "పూర్తయింది"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "అన్నింటినీ ఎంచుకోండి"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "ఎంచుకున్న ($N$)ని తీసివేయండి",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "$N$ పదాలను తీసివేయాలా?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "ఈ ఉపశీర్షికలు $S$లో ఉన్నాయి, $L$ లేదా $N$ కాదు. ప్రతి పంక్తి రెండుసార్లు ($L$లోకి మరియు $N$లోకి) అనువదించబడింది, కాబట్టి మీ AI మోడల్ రెండు రెట్లు అభ్యర్థనలను పొందుతుంది మరియు దిగువ పంక్తి వెనుకబడి ఉంటుంది. చిట్కా: ప్లేయర్‌లో $L$ ఉపశీర్షికలు ఏవైనా ఉంటే వాటిని ఎంచుకోండి.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "ఈ ఉపశీర్షికలు $S$లో ఉన్నాయి, $L$ లేదా $N$ కాదు. ప్రతి పంక్తి రెండుసార్లు ($L$ మరియు $N$లోకి) అనువదించబడుతుంది, కాబట్టి దిగువ పంక్తి కొద్దిగా వెనుకబడి ఉంటుంది. చిట్కా: ప్లేయర్‌లో $L$ ఉపశీర్షికలు ఏవైనా ఉంటే వాటిని ఎంచుకోండి.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "బదులుగా $S$ని చూపు (ఒక అనువాదం)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "అనువాదాలు నెమ్మదిగా వస్తున్నాయి: ప్రతి పంక్తి రెండు భాషల్లోకి అనువదించబడుతోంది. వారు పట్టుకుంటారు. నిరీక్షణను సగానికి తగ్గించడానికి, దిగువ లైన్‌లో అసలు ఉపశీర్షికలను చూపండి (ఎంపికలు, అనువాద భాషలు)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "అనువాదాలు నెమ్మదిగా వస్తున్నాయి. వారు పట్టుకుంటారు. ఇలాగే జరుగుతూ ఉంటే, మీ అనువాద సేవ బిజీగా ఉండవచ్చు లేదా అభ్యర్థనలను పరిమితం చేయవచ్చు (ఎంపికలు, అనువాద సేవ)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "మూలం"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "$S$ సెకన్లలో $N$ పదాలను తొలగిస్తోంది",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "కొత్త పదాలు మాత్రమే"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "ప్రతి పదం"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "డిఫాల్ట్"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "తెలిసిన పదాలను మర్చిపో"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ తెలిసిన పదాలు",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "తెలిసినట్లుగా గుర్తించబడిన ప్రతి పదాన్ని మరచిపోయారా?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "నేను నేర్చుకుంటున్న భాష"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "మీరు నేర్చుకుంటున్న భాష ఎల్లప్పుడూ రెండు లైన్లలో ఒకటి. ఇందులో ఇప్పటికే ఉన్న ఉపశీర్షికలు మీ భాషను కింద పొందుతాయి; ఏదైనా ఇతర ఉపశీర్షికలు దానికి అనువాదం పొందుతాయి. Netflix మరియు Crunchyrollలో దాని ఉపశీర్షికలు షో కలిగి ఉన్నప్పుడు స్వయంచాలకంగా ఆన్ చేయబడతాయి. సెట్ చేయబడలేదు: ప్రతిదీ మీ భాషలోకి అనువదించబడింది."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "అదే ఆడియో"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "వాయిస్ వేగం = వీడియో వేగం, సరిగ్గా"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "ప్రతి వాయిస్ (బ్రౌజర్ లేదా క్లౌడ్, ఎలెవెన్‌ల్యాబ్స్‌తో సహా) సరిగ్గా వీడియో వేగంతో 0.25x నుండి 4x వరకు ఒకే పిచ్‌తో మాట్లాడుతుంది. పొడవైన లైన్ వాయిస్‌ని వేగవంతం చేయడానికి బదులుగా వీడియోను క్లుప్తంగా నెమ్మదిస్తుంది. ఆఫ్: వాయిస్ సాధారణ వేగంతో మాట్లాడుతుంది మరియు పొడవైన లైన్‌లకు సరిపోయేలా వేగాన్ని పెంచుతుంది."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "నేను నేర్చుకుంటున్నాను"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "సెట్ కాలేదు"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "నా భాష"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "వాయిస్ మాట్లాడుతుంది"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "నేను నేర్చుకుంటున్న భాష"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "నా భాష"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "ఉపశీర్షికలను పెద్దదిగా లేదా చిన్నదిగా చేయడానికి లాగండి"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "పదాలను జోడించండి: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "శోధించండి"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSVని ఎగుమతి చేయండి"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "అంకి కోసం ఎగుమతి చేయండి"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "అంకి: ఫైల్ › దిగుమతి, .txt ఫైల్‌ని ఎంచుకోండి. ముందు: పదం. వెనుక: పిన్యిన్ మరియు అర్థం."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "తొలగించు"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "సంఖ్యా వర్గీకరణ"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "అర్థం"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "ధ్వని"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "ఉపశీర్షిక ఫైల్‌ను లోడ్ చేయండి (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "మునుపటి ఉపశీర్షికలు (−0.5 సె)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "తర్వాత ఉపశీర్షికలు (+0.5 సె)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "ఉపశీర్షిక ఫైల్‌ను తీసివేయండి"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "ఈ ఫైల్ నుండి ఉపశీర్షికలను చదవడం సాధ్యపడలేదు."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "ఈ వీడియో కోసం ఉపశీర్షిక ఫైల్‌ను ఎంచుకోండి:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "ఈ సంస్కరణకు ఉపశీర్షికలు లేవు. మరొక ఆడియో లేదా ఉపశీర్షిక ట్రాక్‌ని ఎంచుకోండి లేదా మీ స్వంత ఫైల్‌ను లోడ్ చేయండి."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "మూలం: ఉపశీర్షికలు ఏవీ కనుగొనబడలేదు"
   },
   "thirdLineHint": {
     "message": "ఉదాహరణకు చైనీస్ నేర్చుకుంటున్నప్పుడు ఇంగ్లీష్ ఉపశీర్షికలు మాత్రమే ఉంటే: పైన చైనీస్, కింద మీ భాష. అప్పుడు ప్రతి లైన్ రెండుసార్లు అనువదించబడుతుంది, కాబట్టి ఖర్చు (చెల్లింపు AI మోడల్‌తో) మరియు ఆలస్యం పెరగవచ్చు. ఆఫ్: కింద ఉపశీర్షికల స్వంత భాషే ఉంటుంది."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "మూలం: $SITE$ ఉపశీర్షికలు ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "మూలం: ఫైల్ $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "చూపుతోంది: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

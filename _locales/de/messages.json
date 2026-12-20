@@ -71,7 +71,7 @@
     "message": "Übersetzungssprache"
   },
   "backendLabel": {
-    "message": "Engine"
+    "message": "Übersetzungsmaschine"
   },
   "backendInfo": {
     "message": "Engine-Info"
@@ -137,7 +137,7 @@
     "message": "ausprobieren"
   },
   "posTryNoVideo": {
-    "message": "Zuerst ein YouTube-Video öffnen"
+    "message": "Öffnen Sie zuerst ein Video"
   },
   "resetPos": {
     "message": "Position zurücksetzen"
@@ -224,7 +224,7 @@
     "message": "Ziehen, um Untertitel zu verschieben, Doppelklick zum Zurücksetzen"
   },
   "secExport": {
-    "message": "Export"
+    "message": "Exportieren"
   },
   "exportContent": {
     "message": "Inhalt"
@@ -257,7 +257,7 @@
     "message": "Keine herunterladbaren Untertitel: spiele ein paar Sekunden, damit die Untertitel laden, und versuche es erneut."
   },
   "exportNotYoutube": {
-    "message": "Öffne eine YouTube-Videoseite zum Exportieren."
+    "message": "Öffnen Sie eine Videoseite zum Exportieren."
   },
   "exportFailed": {
     "message": "Export fehlgeschlagen: Seite aktualisieren und erneut versuchen."
@@ -507,7 +507,7 @@
     "message": "Ein Video öffnen: das war’s"
   },
   "startS1Body": {
-    "message": "Jedes YouTube-Video mit Untertiteln: die zwei Zeilen erscheinen von selbst."
+    "message": "Jedes Video mit Untertiteln auf YouTube, Netflix und den anderen unterstützten Websites: Die beiden Zeilen erscheinen einzeln."
   },
   "startS2Title": {
     "message": "Beliebig platzieren"
@@ -644,7 +644,7 @@
     "message": "Seite"
   },
   "ftFeedbackLabel": {
-    "message": "Feedback"
+    "message": "Rückmeldung"
   },
   "ftReviewLabel": {
     "message": "Bewerten"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Der Übersetzungsdienst ist gebührenbegrenzend; Bitte warten."
   },
   "optTtsBaseHint": {
     "message": "Eine Base-URL oder ein vollständiger Endpunkt gehen beide, z. B. http://localhost:8880/v1 oder http://localhost:8880/v1/audio/speech (lokale Sprachserver wie Kokoro oder openai-edge-tts). Der Schlüssel darf leer bleiben; einfaches http geht nur für Loopback-Adressen."
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Nur neue Wörter"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Jedes Wort"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Standard"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Vergessen Sie bekannte Wörter"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ bekannte Wörter",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Jedes als bekannt markierte Wort vergessen?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Sprache, die ich lerne"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Die Sprache, die Sie lernen, ist immer eine der beiden Zeilen. Bereits enthaltene Untertitel erhalten Ihre Sprache darunter; Alle anderen Untertitel erhalten eine Übersetzung. Bei Netflix und Crunchyroll werden die Untertitel automatisch eingeschaltet, wenn die Sendung sie hat. Nicht festgelegt: Alles wird in Ihre Sprache übersetzt."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Das Gleiche wie der Ton"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Sprachgeschwindigkeit = Videogeschwindigkeit, genau"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Jede Stimme (Browser oder Cloud, ElevenLabs eingeschlossen) spricht genau mit der Geschwindigkeit des Videos, von 0,25x bis 4x, mit der gleichen Tonhöhe. Eine lange Schlange verlangsamt das Video kurz, anstatt die Stimme zu beschleunigen. Aus: Die Stimme spricht mit normaler Geschwindigkeit und wird dann schneller, um in lange Leitungen zu passen."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Ich lerne"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nicht festgelegt"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Meine Sprache"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Stimme spricht"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Die Sprache, die ich lerne"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Meine Sprache"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Ziehen Sie, um die Untertitel zu vergrößern oder zu verkleinern"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Wörter hinzufügen: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Suchen"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSV exportieren"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Export für Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Datei › Importieren, .txt-Datei auswählen. Vorderseite: das Wort. Rückseite: Pinyin und Bedeutung."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Entfernen"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "Zählwort"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "Bedeutung"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "Ton"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Untertiteldatei laden (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Untertitel früher (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Untertitel später (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Untertiteldatei entfernen"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Untertitel aus dieser Datei konnten nicht gelesen werden."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Wählen Sie die Untertiteldatei für dieses Video:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Diese Version hat keine Untertitel. Wählen Sie eine andere Audio- oder Untertitelspur oder laden Sie Ihre eigene Datei."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Quelle: Keine Untertitel gefunden"
   },
   "thirdLineHint": {
     "message": "Zum Beispiel nur englische Untertitel, während du Chinesisch lernst: oben Chinesisch und unten deine Sprache. Jede Zeile wird dann zweimal übersetzt, daher können Kosten (mit einem kostenpflichtigen KI-Modell) und Verzögerung steigen. Aus: unten bleibt die Sprache der Untertitel selbst."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Quelle: $SITE$ Untertitel ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Quelle: Datei $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Angezeigt: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

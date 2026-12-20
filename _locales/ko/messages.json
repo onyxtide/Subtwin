@@ -137,7 +137,7 @@
     "message": "해보기"
   },
   "posTryNoVideo": {
-    "message": "먼저 YouTube 동영상을 여세요"
+    "message": "먼저 영상을 열어주세요"
   },
   "resetPos": {
     "message": "위치 초기화"
@@ -257,7 +257,7 @@
     "message": "다운로드할 자막이 없습니다: 몇 초 재생해 자막이 불러와지게 한 뒤 다시 시도하세요."
   },
   "exportNotYoutube": {
-    "message": "내보내려면 YouTube 동영상 페이지를 여세요."
+    "message": "내보낼 비디오 페이지를 엽니다."
   },
   "exportFailed": {
     "message": "내보내기에 실패했습니다: 페이지를 새로고침한 뒤 다시 시도하세요."
@@ -507,7 +507,7 @@
     "message": "동영상만 열면 됩니다"
   },
   "startS1Body": {
-    "message": "자막이 있는 YouTube 동영상이면 두 줄이 알아서 나타납니다."
+    "message": "YouTube, Netflix 및 기타 지원 사이트에서 자막이 있는 모든 비디오: 두 줄이 따로 나타납니다."
   },
   "startS2Title": {
     "message": "원하는 곳으로 옮기세요"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "번역 서비스는 속도가 제한되어 있습니다. 기다리세요."
   },
   "optTtsBaseHint": {
     "message": "베이스 URL이든 전체 엔드포인트든 모두 됩니다. 예: http://localhost:8880/v1 또는 http://localhost:8880/v1/audio/speech (Kokoro, openai-edge-tts 같은 로컬 음성 서버). 키는 비워 둬도 됩니다. http는 루프백 주소에서만 사용할 수 있습니다."
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "새로운 단어만"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "모든 단어"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "기본값"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "알려진 단어는 잊어버리세요"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ 알려진 단어",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "알려진 것으로 표시된 모든 단어를 잊어버리셨나요?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "내가 배우고 있는 언어"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "당신이 배우고 있는 언어는 항상 두 줄 중 하나입니다. 이미 포함된 자막에는 해당 언어가 아래에 표시됩니다. 다른 자막은 번역됩니다. Netflix 및 Crunchyroll에서는 프로그램에 자막이 있으면 자동으로 켜집니다. 설정되지 않음: 모든 것이 귀하의 언어로 번역됩니다."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "오디오와 동일"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "음성 속도 = 비디오 속도, 정확히는"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "모든 음성(브라우저 또는 클라우드, ElevenLabs 포함)은 0.25x에서 4x까지 동일한 피치로 정확히 비디오 속도로 말합니다. 줄이 길면 음성 속도가 빨라지는 대신 비디오 속도가 잠시 느려집니다. 꺼짐: 음성이 일반 속도로 말하고 긴 줄에 맞게 속도가 빨라집니다."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "나는 배우고 있다"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "설정되지 않음"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "내 언어"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "음성으로 말한다"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "내가 배우고 있는 언어"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "내 언어"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "드래그하여 자막을 더 크게 또는 더 작게 만드세요."
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "단어 추가: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "검색"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSV 내보내기"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Anki용으로 내보내기"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: 파일 › 가져오기, .txt 파일을 선택하세요. 앞: 단어. 뒤 : 병음과 의미."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "제거"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "양사"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "의미"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "소리"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "자막 파일 로드(SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "이전 자막(−0.5초)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "나중에 자막 제공(+0.5초)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "자막 파일 제거"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "이 파일에서 자막을 읽을 수 없습니다."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "이 비디오의 자막 파일을 선택하십시오:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "이 버전에는 자막이 없습니다. 다른 오디오 또는 자막 트랙을 선택하거나 자신의 파일을 로드하세요."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "출처: 자막을 찾을 수 없습니다."
   },
   "thirdLineHint": {
     "message": "예를 들어 중국어를 배우는데 영어 자막만 있을 때: 위에는 중국어, 아래에는 내 언어. 이때 각 줄이 두 번 번역되므로 비용(유료 AI 모델 사용 시)과 지연이 늘 수 있습니다. 끔: 아래에는 자막 원래 언어가 그대로 표시됩니다."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "출처: $SITE$ 자막($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "소스: 파일 $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "표시: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"
