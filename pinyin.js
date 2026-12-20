@@ -391,7 +391,7 @@
       span.className = "ytds-w" + (isKnown ? " ytds-known" : "") + (study.has(keyOf(w)) ? " ytds-study" : "");
       span.dataset.w = w;
       span.dataset.l = lang;
-      const reading = (mode === "all" || !isKnown) ? readingFor(w, lang, text) : "";
+      const reading = mode !== "off" && (mode === "all" || !isKnown) ? readingFor(w, lang, text) : "";
       if (reading) {
         span.dataset.py = reading;
         const ruby = document.createElement("ruby");
@@ -444,7 +444,9 @@
   }
   function render(el, text, mode, learnLang) {
     el.__dsRaw = text;
-    if (!mode || mode === "off" || !text) { el.textContent = text; return false; }
+    // "off" turns the readings off, not the words: they stay words, so the
+    // word card, phrase lookup and hover speech keep working.
+    if (!mode || !text) { el.textContent = text; return false; }
     const lineLang = el.getAttribute("lang") || "";
     // Pinyin is for a reader learning Chinese. Learning Japanese or Spanish
     // with Chinese as the reader's own language, the Chinese translation line
@@ -481,7 +483,7 @@
       if (ctxPy) span.dataset.py = ctxPy;
       const chars = Array.from(w);
       const tones = toneColors !== "off" && tok.py.length === chars.length;
-      if ((mode === "all" || !isKnown) && wordPy) {
+      if (mode !== "off" && (mode === "all" || !isKnown) && wordPy) {
         const ruby = document.createElement("ruby");
         if (tones && toneColors === "both") toneSpans(ruby, chars, tok.py);
         else ruby.appendChild(document.createTextNode(w));

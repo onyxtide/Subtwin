@@ -125,10 +125,15 @@
   function getPlayer() {
     const v = getVideo();
     if (!v) return null;
+    // Inside a shadow root (Disney+) the page's stylesheets do not reach, and
+    // a child added to a shadow host is not drawn: start from the outermost
+    // host, in the light DOM, and mount beside it.
+    let lightV = v;
+    for (let r = v.getRootNode(); r && r.host; r = lightV.getRootNode()) lightV = r.host;
     const fs = document.fullscreenElement;
-    if (fs && fs !== v && fs.contains(v)) return fs;
+    if (fs && fs !== lightV && fs.contains(lightV)) return fs;
     const vr = v.getBoundingClientRect();
-    let best = v.parentElement;
+    let best = lightV.parentElement;
     if (!best || vr.width < 50 || vr.height < 50) return best;
     for (let el = best.parentElement; el && el !== document.body && el !== document.documentElement;
          el = el.parentElement) {

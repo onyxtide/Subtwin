@@ -156,12 +156,14 @@
     let cues = [], used = tr;
     for (const t of tries) {
       let text;
-      try { text = await fetchText(t.url); } catch (_e) { postNocues(vid, nonce); return; }
+      // A failed fetch of the "sub" track still leaves its [CC] sibling to try.
+      try { text = await fetchText(t.url); } catch (_e) { continue; }
       if (!cfg || videoIdFromLocation() !== vid || nonce !== reqNonce) return;
       cues = parseAny(text, t.format);
       used = t;
       if (cues.length) break;
     }
+    if (!cfg || videoIdFromLocation() !== vid || nonce !== reqNonce) return;
     if (!cues.length) { postNocues(vid, nonce); return; }
     shown = { videoId: vid, url: used.url, lang: used.lang, format: used.format };
     currentVideoId = vid;

@@ -14,6 +14,11 @@ html.ytds-active[data-ytds-site="disney"] .TimedTextOverlay {
 /* The overlay mounts beside the players' own control and click layers, so
    it sits above them; only the grips and words take the pointer. */
 html[data-ytds-site] #ytds-overlay { z-index: 2147483000; }
+
+/* Panels that open over the player must sit above the lines, which sit at
+   the top of the stacking order here (on YouTube everything stays low). */
+.ytds-host > .ytds-sum { z-index: 2147483002; }
+.ytds-host > .ytds-toast, .ytds-host > .ytds-menu-bubble { z-index: 2147483003; }
 .ytds-host:hover #ytds-overlay .ytds-handle,
 .ytds-host:hover #ytds-overlay .ytds-resize {
   opacity: .9;
