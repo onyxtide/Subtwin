@@ -3,6 +3,11 @@
    it has to sit above them to be grabbed. The box itself stays
    pointer-events:none; only the grips and words take the pointer. */
 #ytds-overlay { z-index: 2147483000; }
+
+/* Panels that open over the player must sit above the lines, which sit at
+   the top of the stacking order here (on YouTube everything stays low). */
+.ytds-host > .ytds-sum { z-index: 2147483002; }
+.ytds-host > .ytds-toast, .ytds-host > .ytds-menu-bubble { z-index: 2147483003; }
 /* Grips show while the pointer is over the player, as on Netflix. */
 .ytds-host:hover #ytds-overlay .ytds-handle,
 .ytds-host:hover #ytds-overlay .ytds-resize {

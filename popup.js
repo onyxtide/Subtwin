@@ -2370,12 +2370,21 @@ function stopPoll() {
   if (exportPoll) { clearInterval(exportPoll); exportPoll = null; }
 }
 
-function startPoll(tabId) {
+// resumed: this popup re-attached to a download it did not start, so no
+// pending reply will put the button back: the poll has to, with the result.
+function startPoll(tabId, resumed) {
   stopPoll();
   exportPoll = setInterval(async () => {
     const s = await sendToTab(tabId, { type: "exportStatus" }, 1500);
     if (!s || !s.ok) return;
-    if (!s.running) { stopPoll(); return; }
+    if (!s.running) {
+      stopPoll();
+      if (resumed) {
+        setExportBusy(false);
+        showExportResult(s.result);
+      }
+      return;
+    }
     // Rate-limit waits get a live countdown: a frozen "generating…" over a
     // 2-minute gate reads as a hang (reported from the real machine). The seconds come from the
     // run's own waitUntil (whole-track gate) or the BYO lane's session gate.
@@ -2504,12 +2513,14 @@ async function resumeExport() {
     setExportBusy(true, true);
     showExportMsg(tsub("exportProgress", [String(s.done), String(s.total)],
       "翻译中… " + s.done + "/" + s.total), null);
-    startPoll(tab.id);
+    startPoll(tab.id, true);
     return;
   }
+  showExportResult(s.result);
+}
+function showExportResult(r) {
   // Stale results are worse than none: a line from ten minutes ago reads as if
   // it described the click just made.
-  const r = s.result;
   if (!r || !r.ts || Date.now() - r.ts > 60000) return;
   if (r.ok) {
     showExportMsg(t("exportDone", "已下载字幕") + " (" + (r.count || 0) + ")", "ok");
@@ -3038,6 +3049,11 @@ function wire() {
       chrome.storage.sync.remove(["ttsComplete", "byoModelBy", "ttsModelBy", "byoSiteBy",
         "thirdLine", "pinyinMode", "ttsFollowSpeed", "hoverSpeakMode",
         "hoverTtsProvider", "hoverTtsVoice", "toneColors", "cardPause"]);
+      // The player's per-site switches and the picture reader: written by the
+      // player menu, so DEFAULTS above never reached them. Set back to the
+      // installed values (picture reading on for bilibili only).
+      chrome.storage.sync.set({ siteOff: {}, ocrSites: { bilibili: true }, ocrPrefer: false,
+        ocrLang: "auto", ocrEngine: "local", ocrAreas: {} });
       paintByoPanel();               // the summary must stop claiming a key
       paintTtsCard();                // …and so must the read-aloud card
     } catch (_e) { /* ignore */ }
@@ -3134,6 +3150,12 @@ function initWhatsNew() {
 // read (and, only under an override, one fetch of a packaged file).
 self.YTDS_I18N.init().then(() => {
   applyI18n();                     // localize static markup before first paint
+  // A footer label too long for its quarter of the row is cut with an
+  // ellipsis; the whole of it stays on hover.
+  for (const a of document.querySelectorAll(".ficon")) {
+    const sp = a.querySelector("span");
+    if (sp && !a.title) a.title = sp.textContent.trim();
+  }
   initFooterLinks();
   initWhatsNew();
   initCompleteHint();
