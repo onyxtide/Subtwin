@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.3 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.4 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
 
 ## 🆕 1.8 版新功能
 
@@ -22,6 +22,17 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 - 💬 **先询问，不打扰**：视频没有字幕轨时，Subtwin 会先问一次要不要识别画面。识别画面默认只在哔哩哔哩开启；YouTube、Vimeo 或 Crunchyroll 可以在设置的「画面中的字幕」中开启。
 
 更新时，Chrome 会请求读取这四个新网站的权限。Netflix、Prime Video 和 Disney+ 的画面受保护，Subtwin 不会在这些网站识别画面。
+
+**1.8.4 版修复**
+
+- **画面识别更准**：细黑边里的小号白字、句首的大写字母（I、Θ、Π）、细笔画（「情」的竖心旁、句号）以及亮场景里灰底框上的白字，现在都能识别。在我们用中文、英文、希腊文和日文合成的 30 帧字幕测试中，完全识别正确的有 27 帧（1.8.3 版为 22 帧），字符错误率从 20% 降到 4%；没有字幕的画面仍然不会识别出文字。识别过程中字幕已离开画面的，不会再延迟显示。
+- **YouTube 自动生成字幕上下同步**：两行现在显示同一段话。YouTube 的翻译与字幕切分不同时，译文行不会再只显示三段话中的一段；你的语言那一行会同时出现，不再晚一秒；希腊文或西里尔文片段拼接时保留空格。写成 "mm" 的思考声不会再被译成「毫米」（μμ.）。
+- **标点说明谁在说话**："He told me:" 和后面引号里的话会作为一句翻译（行尾是冒号或逗号、引号未闭合，或句子以小写延续到下一行）；希腊文问号 ";" 算作句末；画面识别保留开引号（“ « 「）。你自己的 AI 模型也会被要求区分引语，并正确理解自动字幕里的语气词和听错的词。
+- **「优先识别画面」名副其实**：某个网站设为优先识别画面后，即使网站自己有字幕层，Subtwin 也会识别画面。
+- **Vimeo、Prime Video 和 Disney+**：Vimeo 上预加载的相关视频设置不会再替换你正在看的视频的字幕；Prime Video 支持 amazon.nl、amazon.se 和 amazon.pl；Disney+ 上字幕层挂在播放器旁边，语音字幕播放时视频声音会再次自动降低。
+- **更少误报**：还没读出就被跳过的句子不再算作语音服务出错，只有服务真的出错时才改用浏览器的声音。
+- **导出和设置更可靠**：旧的导出不会再取消新的导出，重新打开弹出窗口能看到结果，加载了字幕文件时导出的就是该文件。设置页：自定义语音服务器的试听、删除 Key 后的模型、切换语言后的声音列表、备份恢复以及生词本的高亮都已修好。
+- **更好用**：逐句暂停会停在刚播完的那一句；关闭注音后仍可查词卡；在所有网站上，面板和提示都显示在字幕上方；播放器按钮跟随全屏；识别区域编辑器有「取消」、Esc 和可调大小；字幕文本列表可以用键盘操作。界面中约 3,400 条仍显示为英文的文字，现已在所有语言中翻译（机器翻译，初版）。
 
 **1.8.3 版新功能与修复**
 

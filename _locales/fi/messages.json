@@ -137,7 +137,7 @@
     "message": "kokeile"
   },
   "posTryNoVideo": {
-    "message": "Avaa ensin YouTube-video"
+    "message": "Avaa ensin video"
   },
   "resetPos": {
     "message": "Nollaa sijainti"
@@ -257,7 +257,7 @@
     "message": "Ei ladattavia tekstityksiä: toista muutama sekunti, jotta tekstitykset latautuvat, ja yritä sitten uudelleen."
   },
   "exportNotYoutube": {
-    "message": "Avaa YouTube-videon sivu viedäksesi."
+    "message": "Avaa videosivu vientiä varten."
   },
   "exportFailed": {
     "message": "Vienti epäonnistui: päivitä sivu ja yritä uudelleen."
@@ -507,7 +507,7 @@
     "message": "Avaa video: siinä kaikki"
   },
   "startS1Body": {
-    "message": "Mikä tahansa YouTube-video, jossa on tekstitys: kaksi riviä ilmestyy itsestään."
+    "message": "Kaikki tekstitetyt videot YouTubessa, Netflixissä ja muilla tuetuilla sivustoilla: kaksi riviä näkyvät yksinään."
   },
   "startS2Title": {
     "message": "Sijoita ne minne haluat"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Käännöspalvelu on nopeutta rajoittava; odota."
   },
   "optTtsBaseHint": {
     "message": "Sekä perus-URL että täysi päätepiste käyvät, esim. http://localhost:8880/v1 tai http://localhost:8880/v1/audio/speech (paikalliset puhepalvelimet kuten Kokoro tai openai-edge-tts). Avaimen voi jättää tyhjäksi; pelkkä http toimii vain loopback-osoitteille."
@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Avaa YouTube-video, niin kaksi riviä ilmestyy sille. Jos olet jo sellaisella, päivitä välilehti."
+    "message": "Avaa video, ja siihen ilmestyvät kaksi riviä. Jos olet jo käytössä, lataa välilehti uudelleen."
   },
   "popupSummarize": {
     "message": "Tiivistä tämä video",
@@ -1354,7 +1354,7 @@
     "message": "Ääntämys sanojen yllä"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Vie hiiri opittavalla kielellä, jotta näet sen ääntämisen ja merkityksen kielelläsi (pinyin kiinalle, romaji japanille, latinalaiset kirjaimet arabialle, heprealle, venäjälle, hindille ja muille). Paina Tunnettu kyseisellä kortilla, kun tiedät sanan: sen lukema katoaa. Kumoa painamalla sitä uudelleen."
   },
   "hoverSpeakLabel": {
     "message": "Lausu sana osoitettaessa"
@@ -1375,7 +1375,7 @@
     "message": "Käytä omaa tekoälymalliani sanakortteihin ja ääntämiseen"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Off: ilmainen sanakirja vastaa. Päällä: chat-malli, jolla käännät (Käännöspalvelu), antaa lukeman, merkityksen ja esimerkkilauseen. Jokainen uusi sana maksaa pienen pyynnön."
   },
   "optNavWords": {
     "message": "Sanavarasto"
@@ -1411,28 +1411,28 @@
     "message": "Tuttu"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Sanat, jotka keräät katsellessasi, kahdessa luettelossa, niiden lukemisella ja merkityksellä omalla kielelläsi."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Lisää sanoja välilyönnillä erotettuina"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Sanat, jotka merkitsit sanakortilla Tunnettu. Niiden lukema ei enää näy niiden päällä."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Sanat, jotka merkitsit tähdellä soittimen sanakorttiin. Ne on alleviivattu tekstityksessä, kunnes merkitset ne tunnetuiksi."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Ei vielä tunnettuja sanoja. Vie hiiri tekstityksissä olevaan sanaan ja paina Tunnettu tai lisää sana yläpuolelle."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Ei vielä mitään opittavaa. Vie hiiri tekstityksessä olevaan sanaan ja paina sen kortissa olevaa tähteä."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Poistetaanko jokainen sana opiskella?"
   },
   "aboutPrivacyLink": {
     "message": "Tietosuojakäytäntö"
@@ -1450,10 +1450,10 @@
     "message": "Valitse pari videon kielen mukaan"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Tallenna jokainen oppimasi kieli omasi kanssa, esimerkiksi arabia ja kiina venäjänkieliselle. Yksi napsautus ponnahdusikkunassa tai soitinvalikko vaihtaa molempia. Kun valintaruutu on valittuna, tallennetulla oppimiskielellä puhuttu video valitsee itse parinsa."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Valitse ylhäältä kieli, jota opit, ja tallenna sitten pari."
   },
   "pairSwitched": {
     "message": "Vaihdettu: $PAIR$",
@@ -1465,49 +1465,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Sana leijuu"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Mitä tapahtuu, kun asetat osoittimen tekstityksessä olevan sanan päälle: sen lukema, sen kortti ja sen ääni."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Sanakortti ja lukeminen"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Sano sana ääneen"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Sano jokainen sana, kun vie hiiri sen päälle"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Sammuta se, jos haluat vain lukea: kortti näyttää silti lukeman ja merkityksen."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Ääni sanoille"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Ääni vain sanoja varten"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Palveluntarjoaja"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automaattinen kielelle"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Lisää ensin tämän palveluntarjoajan avain Puhutut tekstitykset -sivulle. Siihen asti selaimen ääni sanoo sanan."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Kuuntele sana"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Se ääni ei vastannut, joten selaimen ääni puhui sen sijaan."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Sanan tesaurus sanoo sanansa tällä samalla äänellä."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Käytä tätä ääntä myös sanan leijumiseen"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1519,19 +1519,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Juuret"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Näytä sanakortti"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Kortin rakentaminen…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Tälle sanalle ei ole vielä korttia."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Rakennuskortit: $N$/$TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Poistetaan $N$ s kuluttua",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Kumoa"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Poistetaanko tämä sana?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Poista"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Pidä"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Poista kaikki $LANG$ sanaa",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Poistetaanko kaikki $N$ $LANG$ sanaa tästä luettelosta?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Valitse"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Valmis"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Valitse kaikki"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Poista valitut ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Poistetaanko $N$ sanaa?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Nämä tekstitykset ovat kielellä $S$, eivät $L$ eikä $N$. Jokainen rivi käännetään kahdesti (kieleksi $L$ ja $N$), joten tekoälymallisi saa kaksinkertaisen määrän pyyntöjä ja alempi rivi voi viivästyä. Vinkki: valitse soittimesta $L$ tekstitystä, jos sellaisia ​​on.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Nämä tekstitykset ovat kielellä $S$, eivät $L$ eikä $N$. Jokainen rivi käännetään kahdesti (kieleksi $L$ ja $N$), joten alempi rivi voi viivästyä hieman. Vinkki: valitse soittimesta $L$ tekstitystä, jos sellaisia ​​on.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Näytä sen sijaan $S$ (yksi käännös)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Käännökset saapuvat hitaasti: jokainen rivi käännetään kahdelle kielelle. He saavat kiinni. Voit puolittaa odotuksen näyttämällä alkuperäiset tekstitykset alimmalla rivillä (Asetukset, Käännöskielet)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Käännökset saapuvat hitaasti. He saavat kiinni. Jos tämä toistuu, käännöspalvelusi voi olla varattu tai rajoittaa pyyntöjä (Valinnat, Käännöspalvelu)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Alkuperä"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Poistetaan $N$ sanaa $S$ sekunnissa",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Vain uusia sanoja"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Jokainen sana"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Oletus"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Unohda tunnetut sanat"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ tunnettua sanaa",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Unohditko jokaisen tunnetuksi merkityn sanan?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Kieli, jota opiskelen"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Opittava kieli on aina toinen kahdesta linjasta. Siinä jo olevat tekstitykset saavat kielen alle; kaikki muut tekstitykset saavat käännöksen siihen. Netflixissä ja Crunchyrollissa sen tekstitykset kytkeytyvät automaattisesti päälle, kun ohjelmassa on niitä. Ei asetettu: kaikki käännetään kielellesi."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Sama kuin ääni"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Äänen nopeus = videon nopeus, täsmälleen"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Jokainen ääni (selain tai pilvi, mukaan lukien ElevenLabs) puhuu täsmälleen videon nopeudella, 0,25-4x, samalla äänenkorkeudella. Pitkä rivi hidastaa videota hetkeksi äänen nopeuttamisen sijaan. Pois päältä: ääni puhuu normaalilla nopeudella ja nopeuttaa pitkiä jonoja."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Olen oppimassa"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Ei asetettu"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Minun kieleni"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Ääni puhuu"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Kieli, jota opin"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Minun kieleni"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Suurenna tai pienennä tekstitystä vetämällä"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Lisää sanoja: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Etsi"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Vie CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Vienti Ankille"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Tiedosto › Tuo, valitse .txt-tiedosto. Edessä: sana. Selkä: pinyin ja merkitys."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Poista"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "numeroluokitus"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "merkitys"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "ääni"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Lataa tekstitystiedosto (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Tekstitykset aikaisemmin (-0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Tekstitys myöhemmin (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Poista tekstitystiedosto"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Tästä tiedostosta ei voitu lukea tekstityksiä."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Valitse tämän videon tekstitystiedosto:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Tässä versiossa ei ole tekstitystä. Valitse toinen ääni- tai tekstitysraita tai lataa oma tiedostosi."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Lähde: tekstityksiä ei löytynyt"
   },
   "thirdLineHint": {
     "message": "Esimerkiksi vain englanninkieliset tekstitykset, kun opiskelet kiinaa: kiina ylhäällä ja oma kielesi alhaalla. Jokainen rivi käännetään silloin kahdesti, joten hinta (maksullisella tekoälymallilla) ja viive voivat kasvaa. Pois: alle jää tekstityksen oma kieli."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Lähde: $SITE$ tekstitystä ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Lähde: tiedosto $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Näytetään: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

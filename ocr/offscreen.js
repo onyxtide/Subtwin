@@ -12,6 +12,7 @@
   "use strict";
   const workers = new Map();      // lang -> Promise<worker>
   const psmOf = new Map();        // lang -> page layout the worker is set to
+  const queueOf = new Map();      // lang -> the read in progress (one at a time per worker)
   let lastUse = Date.now();
   const IDLE_MS = 3 * 60 * 1000;  // memory back after three quiet minutes
 
@@ -59,8 +60,15 @@
           // strip this small. "6" (a block) for two lines.
           const psm = msg.psm === "7" ? "7" : "6";
           const lang = String(msg.lang || "");
-          if (psmOf.get(lang) !== psm) { await w.setParameters({ tessedit_pageseg_mode: psm }); psmOf.set(lang, psm); }
-          const r = await w.recognize(msg.image, {}, { text: true, blocks: true });
+          // One read at a time per worker: two tabs reading at once could
+          // otherwise switch the layout mode under each other's reading.
+          const job = (queueOf.get(lang) || Promise.resolve()).catch(() => {}).then(async () => {
+            if (psmOf.get(lang) !== psm) { await w.setParameters({ tessedit_pageseg_mode: psm }); psmOf.set(lang, psm); }
+            return w.recognize(msg.image, {}, { text: true, blocks: true });
+          });
+          queueOf.set(lang, job);
+          const r = await job;
+          if (queueOf.get(lang) === job) queueOf.delete(lang);
           reply({ ok: true, lines: linesOf(r.data) });
           return;
         }
@@ -78,6 +86,7 @@
     const all = [...workers.values()];
     workers.clear();
     psmOf.clear();
+    queueOf.clear();
     for (const p of all) { try { (await p).terminate(); } catch (_e) { /* ignore */ } }
   }, 30000);
 })();

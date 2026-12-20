@@ -137,7 +137,7 @@
     "message": "vyzkoušet"
   },
   "posTryNoVideo": {
-    "message": "Nejprve otevřete video na YouTube"
+    "message": "Nejprve otevřete video"
   },
   "resetPos": {
     "message": "Obnovit pozici"
@@ -257,7 +257,7 @@
     "message": "Žádné titulky ke stažení: přehrajte pár sekund, ať se titulky načtou, a zkuste to znovu."
   },
   "exportNotYoutube": {
-    "message": "Pro export otevřete stránku videa na YouTube."
+    "message": "Otevřete stránku videa, kterou chcete exportovat."
   },
   "exportFailed": {
     "message": "Export se nezdařil: obnovte stránku a zkuste to znovu."
@@ -507,7 +507,7 @@
     "message": "Otevřete video: a hotovo"
   },
   "startS1Body": {
-    "message": "U jakéhokoli videa na YouTube s titulky se oba řádky zobrazí samy."
+    "message": "Jakékoli video s titulky na YouTube, Netflix a dalších podporovaných webech: dva řádky se zobrazí samy o sobě."
   },
   "startS2Title": {
     "message": "Umístěte je, kam chcete"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Překladatelská služba je omezena sazbou; prosím čekejte."
   },
   "optTtsBaseHint": {
     "message": "Funguje základní URL i úplný endpoint, např. http://localhost:8880/v1 nebo http://localhost:8880/v1/audio/speech (místní hlasové servery jako Kokoro nebo openai-edge-tts). Klíč může zůstat prázdný; prosté http funguje jen pro adresy zpětné smyčky."
@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Otevřete video na YouTube a zobrazí se v něm dva řádky. Pokud už na něm jste, obnovte kartu."
+    "message": "Otevřete video a objeví se na něm dva řádky. Pokud již na některém jste, načtěte kartu znovu."
   },
   "popupSummarize": {
     "message": "Shrň toto video",
@@ -1354,7 +1354,7 @@
     "message": "Výslovnost nad slovy"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Umístěním kurzoru na slovo v jazyce, který se učíte, uvidíte jeho výslovnost a význam ve svém jazyce (pchin-jin pro čínštinu, romaji pro japonštinu, latinská písmena pro arabštinu, hebrejštinu, ruštinu, hindštinu a ostatní). Když slovo znáte, stiskněte na kartě Známý: jeho text zmizí. Opětovným stisknutím jej vrátíte zpět."
   },
   "hoverSpeakLabel": {
     "message": "Vyslovit slovo po najetí myší"
@@ -1375,7 +1375,7 @@
     "message": "Použít můj model AI pro karty slov a výslovnost"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Vypnuto: Odpovídá bezplatný slovník. Zapnuto: model chatu, pomocí kterého překládáte (služba překladu), poskytuje čtení, význam a příklad věty. Každé nové slovo stojí malý požadavek."
   },
   "optNavWords": {
     "message": "Slovník"
@@ -1411,28 +1411,28 @@
     "message": "Známé"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Slova, která při sledování shromažďujete, ve dvou seznamech s jejich čtením a významem ve vašem jazyce."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Přidejte slova oddělená mezerami"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Slova, která jste na kartě slova označili jako Známá. Jejich čtení se nad nimi již nezobrazuje."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Slova, která jste označili hvězdičkou na kartě se slovy v přehrávači. V titulcích jsou podtržené, dokud je neoznačíte jako známé."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Zatím žádná známá slova. Umístěte kurzor na slovo v titulcích a stiskněte Známé nebo přidejte nějaké výše."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Zatím není co studovat. Umístěte kurzor na slovo v titulcích a stiskněte hvězdičku na jeho kartě."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Odebrat všechna slova z Chcete studovat?"
   },
   "aboutPrivacyLink": {
     "message": "Zásady ochrany osobních údajů"
@@ -1450,10 +1450,10 @@
     "message": "Vybírat pár podle jazyka videa"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Každý jazyk, který se naučíte, si uložte spolu se svým vlastním, například arabštinu a čínštinu pro rusky mluvící. Jedním kliknutím ve vyskakovacím okně nebo v nabídce přehrávače přepnete obojí. Když je políčko zaškrtnuté, video namluvené v uloženém výukovém jazyce samo vybere svůj pár."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Výše vyberte jazyk, který se učíte, a poté dvojici uložte."
   },
   "pairSwitched": {
     "message": "Přepnuto na $PAIR$",
@@ -1465,49 +1465,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Slovo vznášející se"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Co se stane, když položíte ukazatel na slovo v titulcích: jeho čtení, jeho karta a jeho zvuk."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Slovo karta a čtení"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Řekněte to slovo nahlas"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Řekni každé slovo, když na něj najedu"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Pokud chcete pouze číst, vypněte jej: karta stále zobrazuje čtení a význam."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Hlas pro slova"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Hlas jen pro slova"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Poskytovatel"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automaticky pro daný jazyk"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Nejprve přidejte klíč tohoto poskytovatele na stránku Mluvené titulky. Do té doby hlas prohlížeče říká slovo."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Slyšet slovo"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Ten hlas neodpověděl, takže místo toho promluvil hlas prohlížeče."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Slovní tezaurus říká svá slova stejným hlasem."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Použijte tento hlas také pro vznášení slova"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1519,19 +1519,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Kořeny"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Ukažte kartu se slovem"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Sestavení karty…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Pro toto slovo zatím není žádná karta."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Karty budov: $N$ z $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Odebírání za $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Vrátit zpět"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Odstranit toto slovo?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Odebrat"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Nechat"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Odebrat všechna slova ($LANG$).",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Odebrat všech $N$ $LANG$ slov z tohoto seznamu?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Vyberte"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Hotovo"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Vyberte vše"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Odebrat vybrané ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Odebrat $N$ slov?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Tyto titulky jsou v jazyce $S$, nikoli v jazyce $L$ ani $N$. Každý řádek je přeložen dvakrát (do $L$ a do $N$), takže váš model umělé inteligence dostane dvakrát více požadavků a spodní řádek se může zpožďovat. Tip: Vyberte v přehrávači titulky ($L$), pokud nějaké jsou.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Tyto titulky jsou v jazyce $S$, nikoli v jazyce $L$ ani $N$. Každý řádek je přeložen dvakrát (do $L$ a do $N$), takže spodní řádek může trochu zaostávat. Tip: Vyberte v přehrávači titulky ($L$), pokud nějaké jsou.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Zobrazit místo toho $S$ (jeden překlad)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Překlady přicházejí pomalu: každý řádek je přeložen do dvou jazyků. Oni to doženou. Chcete-li zkrátit čekání na polovinu, zobrazte původní titulky na spodním řádku (Možnosti, Jazyky překladu)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Překlady přicházejí pomalu. Oni to doženou. Pokud se to bude opakovat, vaše překladatelská služba může být vytížená nebo omezuje požadavky (Možnosti, Překladatelská služba)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Původ"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Odebírání $N$ slov za $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Pouze nová slova"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Každé slovo"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Výchozí"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Zapomeňte na známá slova"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ známých slov",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Zapomenout na každé slovo označené jako známé?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Jazyk, který se učím"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Jazyk, který se učíte, je vždy jednou ze dvou linií. Titulky, které jsou v něm již obsaženy, podsouvají váš jazyk; všechny ostatní titulky do něj budou přeloženy. Na Netflixu a Crunchyrollu se titulky zapnou automaticky, když je pořad má. Nenastaveno: vše je přeloženo do vašeho jazyka."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Stejné jako zvuk"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Rychlost hlasu = rychlost videa, přesně"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Každý hlas (prohlížeč nebo cloud, včetně ElevenLabs) mluví přesně rychlostí videa, od 0,25x do 4x, se stejnou výškou. Dlouhá čára video krátce zpomalí místo zrychlení hlasu. Vypnuto: hlas mluví normální rychlostí a zrychlí se, aby se vešel do dlouhých řádků."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "učím se"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nenastaveno"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Můj jazyk"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Hlas mluví"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Jazyk, který se učím"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Můj jazyk"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Přetažením můžete titulky zvětšit nebo zmenšit"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Přidejte slova: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Hledat"
   },
   "knownExportCsv": {
     "message": "Export CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Export pro Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Soubor › Import, vyberte soubor .txt. Přední strana: slovo. Zpět: pchin-jin a význam."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Odebrat"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "číselný klasifikátor"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "význam"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "zvuk"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Načíst soubor titulků (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Titulky dříve (-0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Titulky později (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Odstraňte soubor s titulky"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Titulky z tohoto souboru nelze přečíst."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Vyberte soubor titulků pro toto video:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Tato verze nemá titulky. Vyberte jinou zvukovou stopu nebo stopu titulků nebo načtěte svůj vlastní soubor."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Zdroj: Nebyly nalezeny žádné titulky"
   },
   "thirdLineHint": {
     "message": "Například jen anglické titulky, když se učíte čínsky: nahoře čínština a dole váš jazyk. Každý řádek se pak překládá dvakrát, takže cena (s placeným AI modelem) i zpoždění mohou vzrůst. Vypnuto: dole zůstane jazyk samotných titulků."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Zdroj: $SITE$ titulků ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Zdroj: soubor $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Zobrazuje se: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

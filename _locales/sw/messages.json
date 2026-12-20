@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Fungua video ya YouTube na mistari miwili itatokea juu yake. Kama tayari uko kwenye video, pakia upya kichupo."
+    "message": "Fungua video na mistari miwili itaonekana juu yake. Ikiwa tayari uko kwenye moja, pakia upya kichupo."
   },
   "secLayout": {
     "message": "Muundo"
@@ -162,7 +162,7 @@
     "message": "jaribu"
   },
   "posTryNoVideo": {
-    "message": "Fungua video ya YouTube kwanza"
+    "message": "Fungua video kwanza"
   },
   "resetPos": {
     "message": "Weka nafasi upya"
@@ -282,7 +282,7 @@
     "message": "Hakuna manukuu ya kupakua: cheza sekunde chache ili manukuu yapakie, kisha jaribu tena."
   },
   "exportNotYoutube": {
-    "message": "Fungua ukurasa wa video ya YouTube ili uhamishe."
+    "message": "Fungua ukurasa wa video ili kuhamisha."
   },
   "exportFailed": {
     "message": "Kuhamisha kumeshindikana: onyesha upya ukurasa na ujaribu tena."
@@ -543,7 +543,7 @@
     "message": "Fungua video: ndiyo tu"
   },
   "startS1Body": {
-    "message": "Video yoyote ya YouTube yenye manukuu: mistari miwili inaonekana yenyewe."
+    "message": "Video yoyote iliyo na manukuu kwenye YouTube, Netflix na tovuti zingine zinazotumika: mistari miwili inaonekana yenyewe."
   },
   "startS2Title": {
     "message": "Viweke popote upendapo"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Huduma ya kutafsiri inapunguza viwango; tafadhali subiri."
   },
   "optTtsBaseHint": {
     "message": "URL msingi au anwani kamili zote zinafaa, k.m. http://localhost:8880/v1 au http://localhost:8880/v1/audio/speech (seva za sauti za ndani kama Kokoro au openai-edge-tts). Ufunguo unaweza kubaki tupu; http tupu hufanya kazi kwa anwani za localhost tu."
@@ -1358,7 +1358,7 @@
     "message": "Matamshi juu ya maneno"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Elea neno katika lugha unayojifunza ili kuona matamshi na maana yake katika lugha yako (pinyin kwa Kichina, romaji kwa Kijapani, herufi za Kilatini kwa Kiarabu, Kiebrania, Kirusi, Kihindi na zingine). Bonyeza Inajulikana kwenye kadi hiyo unapojua neno: usomaji wake hupotea. Bonyeza tena ili kutendua."
   },
   "hoverSpeakLabel": {
     "message": "Tamka neno ukielekeza kipanya"
@@ -1379,7 +1379,7 @@
     "message": "Tumia modeli yangu ya AI kwa kadi za maneno na matamshi"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Imezimwa: majibu ya kamusi bila malipo. Washa: muundo wa gumzo unaotafsiri nao (Huduma ya Tafsiri) unatoa usomaji, maana na sentensi ya mfano. Kila neno jipya linagharimu ombi dogo."
   },
   "optNavWords": {
     "message": "Hazina ya maneno"
@@ -1415,28 +1415,28 @@
     "message": "Najua"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Maneno unayokusanya unapotazama, katika orodha mbili, pamoja na usomaji na maana yake katika lugha yako."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Ongeza maneno, yakitenganishwa na nafasi"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Maneno uliyoweka alama ya Kujulikana kwenye kadi ya neno. Usomaji wao hauonyeshwa tena juu yao."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Maneno uliyoweka nyota kwenye kadi ya maneno katika kichezaji. Yamepigiwa mstari katika manukuu hadi uyaweke alama kama yanajulikana."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Hakuna maneno yanayojulikana bado. Elea neno katika manukuu na ubonyeze Inajulikana, au ongeza baadhi hapo juu."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Hakuna cha kujifunza bado. Elea neno katika manukuu na ubonyeze nyota kwenye kadi yake."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Ungependa kuondoa kila neno kwenye Kusoma?"
   },
   "aboutPrivacyLink": {
     "message": "Sera ya faragha"
@@ -1454,10 +1454,10 @@
     "message": "Chagua jozi kwa lugha ya video"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Hifadhi kila lugha unayojifunza pamoja na yako mwenyewe, kwa mfano Kiarabu na Kichina kwa mzungumzaji wa Kirusi. Mbofyo mmoja kwenye kidukizo au menyu ya kicheza hubadilisha zote mbili. Kisanduku kikiwa na tiki, video inayozungumzwa katika lugha ya kujifunza iliyohifadhiwa itachagua jozi yake yenyewe."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Chagua lugha unayojifunza hapo juu, kisha uhifadhi jozi."
   },
   "pairSwitched": {
     "message": "Imebadilishwa kuwa $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Neno Hovering"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Nini kinatokea unapoweka pointer kwenye neno katika manukuu: usomaji wake, kadi yake na sauti yake."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Kadi ya maneno na kusoma"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Sema neno kwa sauti"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Sema kila neno ninapoelea juu yake"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Zima ikiwa unataka kusoma tu: kadi bado inaonyesha usomaji na maana."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Sauti kwa maneno"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Sauti ya maneno tu"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Mtoa huduma"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Otomatiki kwa lugha"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Ongeza ufunguo wa mtoa huduma huyu kwenye ukurasa wa Manukuu Zilizosemwa kwanza. Hadi wakati huo sauti ya kivinjari inasema neno."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Sikia neno"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Sauti hiyo haikujibu, kwa hivyo sauti ya kivinjari ilizungumza badala yake."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Neno Thesaurus linasema maneno yake kwa sauti hii hiyo."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Tumia sauti hii kwa kuelea kwa neno pia"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Mizizi"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Onyesha kadi ya neno"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Kutengeneza kadi…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Bado hakuna kadi ya neno hili."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Kadi za ujenzi: $N$ kati ya $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Inaondoa katika $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Tendua"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Ungependa kuondoa neno hili?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Ondoa"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Weka"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Ondoa maneno $LANG$ yote",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Je, ungependa kuondoa maneno yote $N$ $LANG$ kutoka kwenye orodha hii?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Chagua"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Imekamilika"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Chagua zote"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Ondoa iliyochaguliwa ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Ungependa kuondoa maneno $N$?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Manukuu haya yako katika $S$, si $L$ wala $N$. Kila mstari umetafsiriwa mara mbili (katika $L$ na kwa $N$), kwa hivyo muundo wako wa AI unapata maombi mara mbili na laini ya chini inaweza kubaki. Kidokezo: chagua manukuu $L$ katika kichezaji ikiwa yapo.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Manukuu haya yako katika $S$, si $L$ wala $N$. Kila mstari umetafsiriwa mara mbili (katika $L$ na $N$), hivyo mstari wa chini unaweza kubaki kidogo. Kidokezo: chagua manukuu $L$ katika kichezaji ikiwa yapo.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Onyesha $S$ badala yake (tafsiri moja)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Tafsiri zinawasili polepole: kila mstari unatafsiriwa katika lugha mbili. Watashikana. Ili kupunguza kusubiri kwa nusu, onyesha manukuu asili kwenye mstari wa chini (Chaguo, Lugha za Tafsiri)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Tafsiri zinakuja polepole. Watashikana. Hili likiendelea kutokea, huduma yako ya utafsiri inaweza kuwa na shughuli nyingi au inazuia maombi (Chaguo, Huduma ya Tafsiri)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Asili"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Inaondoa $N$ maneno katika $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Maneno mapya tu"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Kila neno"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Chaguo-msingi"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Kusahau maneno yanayojulikana"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ maneno yanayojulikana",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Umesahau kila neno lililowekwa alama kama linajulikana?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Lugha ninayojifunza"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Lugha unayojifunza daima ni mojawapo ya mistari miwili. Manukuu tayari ndani yake yanapata lugha yako chini; manukuu mengine yoyote hupata tafsiri ndani yake. Kwenye Netflix na Crunchyroll manukuu yake huwashwa kiotomatiki wakati onyesho lina yao. Haijawekwa: kila kitu kinatafsiriwa kwa lugha yako."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Sawa na sauti"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Kasi ya sauti = kasi ya video, haswa"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Kila sauti (kivinjari au wingu, ElevenLabs ikijumuishwa) huzungumza kwa kasi hasa ya video, kutoka 0.25x hadi 4x, kwa sauti sawa. Mstari mrefu hupunguza video kwa muda mfupi badala ya kuongeza kasi ya sauti. Imezimwa: sauti huzungumza kwa kasi ya kawaida na huharakisha ili kutoshea mistari mirefu."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Ninajifunza"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Haijawekwa"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Lugha yangu"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Sauti inazungumza"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Lugha ninayojifunza"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Lugha yangu"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Buruta ili kufanya manukuu kuwa makubwa au madogo"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Ongeza maneno: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Tafuta"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Hamisha CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Hamisha kwa Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Faili › Leta, chagua faili ya .txt. Mbele: neno. Nyuma: pinyin na maana."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Ondoa"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "kiainisha nambari"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "maana"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "sauti"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Pakia faili ya manukuu (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Manukuu mapema (−0.5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Manukuu baadaye (+0.5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Ondoa faili ya manukuu"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Haikuweza kusoma manukuu kutoka kwa faili hii."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Chagua faili ya manukuu ya video hii:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Toleo hili halina manukuu. Chagua wimbo mwingine wa sauti au manukuu, au pakia faili yako mwenyewe."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Chanzo: hakuna manukuu yaliyopatikana"
   },
   "thirdLineHint": {
     "message": "Kwa mfano manukuu ya Kiingereza tu wakati unajifunza Kichina: Kichina juu na lugha yako chini. Kila mstari hutafsiriwa mara mbili, kwa hivyo gharama (kwa modeli ya AI ya kulipia) na ucheleweshaji vinaweza kuongezeka. Imezimwa: lugha ya manukuu yenyewe inabaki chini."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Chanzo: $SITE$ manukuu ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Chanzo: faili $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Inaonyesha: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Open a YouTube video and the two lines appear on it. If you are already on one, reload the tab."
+    "message": "Open a video and the two lines appear on it. If you are already on one, reload the tab."
   },
   "secLayout": {
     "message": "Layout"
@@ -162,7 +162,7 @@
     "message": "try it"
   },
   "posTryNoVideo": {
-    "message": "Open a YouTube video first"
+    "message": "Open a video first"
   },
   "resetPos": {
     "message": "Reset position"
@@ -282,7 +282,7 @@
     "message": "No downloadable subtitles: play a few seconds so captions load, then try again."
   },
   "exportNotYoutube": {
-    "message": "Open a YouTube video page to export."
+    "message": "Open a video page to export."
   },
   "exportFailed": {
     "message": "Export failed: refresh the page and try again."
@@ -543,7 +543,7 @@
     "message": "Open a video: that's it"
   },
   "startS1Body": {
-    "message": "Any YouTube video that has subtitles: the two lines appear on their own."
+    "message": "Any video with subtitles on YouTube, Netflix and the other supported sites: the two lines appear on their own."
   },
   "startS2Title": {
     "message": "Put them wherever you like"

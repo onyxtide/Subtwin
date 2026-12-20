@@ -499,7 +499,7 @@ function renderSiteRow(p, which) {
     const siteName = site.nameKey === "byoSiteCn"
       ? t("byoSiteCn", "中国大陆")
       : t("byoSiteGlobal", "国际");
-    o.textContent = siteName + "（" + site.host + "）";
+    o.textContent = siteName + " (" + site.host + ")";
     o.selected = site.host === chosen;
     sel.appendChild(o);
   }
@@ -2015,7 +2015,10 @@ function paintTtsKeyField(p) {
     input: "ttsKey", show: "ttsShowKey", showWrap: "ttsShowKeyWrap",
     held: "ttsKeyHeld", heldText: "ttsKeyHeldText",
     placeholder: p.keyHint != null ? p.keyHint : "sk-…",
-    onKey: (has) => { ttsStored[p.id] = has; }
+    // A custom server is set up by its address; a key is optional there.
+    onKey: (has) => {
+      ttsStored[p.id] = has || (!!p.custom && !!P.parseCustomBase(($("ttsBaseUrl") && $("ttsBaseUrl").value) || ""));
+    }
   });
   // Azure's key is bound to a region that becomes the request host; only a
   // provider that says so gets the field.
@@ -2568,8 +2571,10 @@ function initReadaloud() {
       learn.appendChild(o);
     }
     chrome.storage.sync.get({ learnLang: "" }, (got) => { learn.value = (got && got.learnLang) || ""; });
+    // state moves in the storage listener, which also repaints the voice menu
+    // when the language the voice reads changes: setting it here first left
+    // that listener seeing no change.
     learn.addEventListener("change", () => {
-      state.learnLang = learn.value;
       chrome.storage.sync.set({ learnLang: learn.value });
     });
     chrome.storage.onChanged.addListener((c, area) => {
@@ -2591,7 +2596,6 @@ function initReadaloud() {
     }
     chrome.storage.sync.get({ targetLang: "zh-CN" }, (got) => { nat.value = (got && got.targetLang) || "zh-CN"; });
     nat.addEventListener("change", () => {
-      state.targetLang = nat.value;
       chrome.storage.sync.set({ targetLang: nat.value });
     });
     chrome.storage.onChanged.addListener((c, area) => {
@@ -2604,6 +2608,9 @@ function initReadaloud() {
   if (rd) {
     chrome.storage.sync.get({ ttsRead: "learn" }, (got) => { rd.value = (got && got.ttsRead) || "learn"; });
     rd.addEventListener("change", () => { chrome.storage.sync.set({ ttsRead: rd.value }); });
+    chrome.storage.onChanged.addListener((c, area) => {
+      if (area === "sync" && c.ttsRead && rd.value !== (c.ttsRead.newValue || "learn")) rd.value = c.ttsRead.newValue || "learn";
+    });
   }
   const tl3 = $("thirdLine");
   if (tl3) {
@@ -2715,10 +2722,16 @@ function initReadaloud() {
       r.value = got && got[id] != null ? got[id] : defV;
       paint();
     });
+    // Dragging fires input on every pixel; sync storage takes 120 writes a
+    // minute. One write per pause in the drag, and the last one on release.
+    let wt = 0;
+    const write = () => { wt = 0; chrome.storage.sync.set({ [id]: Number(r.value) }); };
     r.addEventListener("input", () => {
       paint();
-      chrome.storage.sync.set({ [id]: Number(r.value) });
+      clearTimeout(wt);
+      wt = setTimeout(write, 180);
     });
+    r.addEventListener("change", () => { clearTimeout(wt); write(); });
   }
   // Azure region: stored normalized (it is spliced into the request host, and
   // the worker refuses anything that is not a plain hostname label).
@@ -3105,7 +3118,11 @@ function initReadaloud() {
     // honest "nothing to synthesize" arrived here as a bare no-audio reply and
     // was painted "connection failed", for a request that never left the
     // machine. Reproduced 2026-08-24 with the storage row to prove it.
-    sendToBackground({ type: "ttsTest", voice: $("ttsVoiceSel").value,
+    // A custom server's voice is the typed name; its select stays empty.
+    const voiceNow = p.custom
+      ? (($("ttsVoiceInput") && $("ttsVoiceInput").value) || "").trim()
+      : $("ttsVoiceSel").value;
+    sendToBackground({ type: "ttsTest", voice: voiceNow,
       provider: p.id, targetLang: voiceLang() })
       .then((resp) => {
         if (!resp || !resp.ok) {
@@ -3420,7 +3437,6 @@ function initStartTarget() {
     sel.value = want;
   }
   sel.addEventListener("change", () => {
-    state.targetLang = sel.value;
     chrome.storage.sync.set({ targetLang: sel.value });
   });
 }
@@ -3690,8 +3706,12 @@ function wire() {
     if (state.byoProvider === p.id) {
       moved = successorFor(p);
       if (moved) {
+        // The model goes with it: the worker reads byoModel for the provider
+        // in use, and the old one's model id (deepseek-chat) sent to the next
+        // provider is a refused request.
         state.byoProvider = moved.id;
-        chrome.storage.sync.set({ byoProvider: moved.id });
+        state.byoModel = modelsBy[moved.id] || "";
+        chrome.storage.sync.set({ byoProvider: moved.id, byoModel: state.byoModel });
       }
     }
     paintKeyField(p);
@@ -4137,9 +4157,12 @@ function wcClock(sec) {
 }
 function wcSourceHtml(r, st) {
   if (!r || !r.sent) return "";
-  let sent = wcEsc(r.sent);
-  const w = wcEsc(r.w);
-  if (w && sent.indexOf(w) >= 0) sent = sent.split(w).join("<b" + st("color:#c0563d") + ">" + w + "</b>");
+  // Split the raw sentence on the raw word, then escape each piece: marking
+  // the escaped text broke entities (the word "a" turned &amp; into &<b>a</b>mp;).
+  const raw = String(r.sent), rw = String(r.w || "");
+  const sent = rw && raw.indexOf(rw) >= 0
+    ? raw.split(rw).map(wcEsc).join("<b" + st("color:#c0563d") + ">" + wcEsc(rw) + "</b>")
+    : wcEsc(raw);
   const out = ['<div class="wc-from"' + st("margin:6px 0 8px;padding:6px 10px;border-left:3px solid #c0563d;background:#faf6f4;color:#333") + ">",
     '<div class="wc-sent">' + sent + "</div>"];
   if (r.sentTr) out.push('<div class="wc-senttr"' + st("color:#666;font-size:.92em") + ">" + wcEsc(r.sentTr) + "</div>");
@@ -4261,15 +4284,16 @@ function initKnownList() {
       for (const it of items) pending.delete(it.list + "|" + it.w);
       purge(items);
     }, UNDO_MS);
-    for (const it of items) pending.set(it.list + "|" + it.w, { timer, until, items });
-    paint();
-    // Repaint each second for the countdown.
+    // Repaint each second for the countdown; undo stops it too.
     const tick = setInterval(() => { if (Date.now() > until) clearInterval(tick); paint(); }, 1000);
+    for (const it of items) pending.set(it.list + "|" + it.w, { timer, tick, until, items });
+    paint();
   };
   const undo = (key) => {
     const p = pending.get(key);
     if (!p) return;
     clearTimeout(p.timer);
+    clearInterval(p.tick);
     for (const it of p.items) pending.delete(it.list + "|" + it.w);
     paint();
   };
@@ -4532,7 +4556,13 @@ function initKnownList() {
   const ankiCell = (v) => String(v || "").replace(/[\t\r\n]+/g, " ");
   // Cards the export needs and does not have yet are built first, two at a
   // time, with a count on screen.
+  // One export at a time: both buttons wait while cards are being built.
   const ensureCards = async (rows) => {
+    for (const b of [$("knownCsv"), $("knownAnki")]) if (b) b.disabled = true;
+    try { return await ensureCardsNow(rows); }
+    finally { for (const b of [$("knownCsv"), $("knownAnki")]) if (b) b.disabled = false; }
+  };
+  const ensureCardsNow = async (rows) => {
     let cards = await wcardLoad();
     const missing = rows.filter((r) => !wcardFor(cards, r));
     let done = 0;
@@ -4607,23 +4637,35 @@ function initBackup() {
     if (!f) return;
     let data = null;
     try { data = JSON.parse(await f.text()); } catch (_e) { data = null; }
-    if (!data || data.app !== "subtwin" || typeof data.sync !== "object" || typeof data.local !== "object") {
+    const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+    if (!isObj(data) || data.app !== "subtwin" || !isObj(data.sync) || !isObj(data.local)) {
       say(t("backupBad", "This file is not a Subtwin backup."), true);
       return;
     }
-    // Settings: plain values only, one by one, so one that no longer fits
-    // (sync's per-item limit) does not stop the rest.
-    const sync = data.sync || {};
-    for (const k of Object.keys(sync)) {
-      const v = sync[k];
-      if (v === null || typeof v === "function") continue;
-      await new Promise((r) => chrome.storage.sync.set({ [k]: v }, () => { void chrome.runtime.lastError; r(); }));
-    }
+    // Words first: a file the worker refuses changes nothing at all.
     const local = {};
     for (const k of BACKUP_LOCAL) if (data.local[k] != null) local[k] = data.local[k];
     const resp = await sendToBackground({ type: "vocabImport", data: local });
     if (!resp || !resp.ok) { say(t("backupBad", "This file is not a Subtwin backup."), true); return; }
+    // Settings: plain data under plain names only, in one write (sync allows
+    // 120 writes a minute); one by one only if that write is refused, so a
+    // value that no longer fits (the per-item limit) does not stop the rest.
+    const clean = {};
+    for (const k of Object.keys(data.sync)) {
+      const v = data.sync[k];
+      if (!/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(k) || v === null || v === undefined) continue;
+      if (!["string", "number", "boolean", "object"].includes(typeof v)) continue;
+      clean[k] = v;
+    }
+    const bulk = await new Promise((r) => chrome.storage.sync.set(clean, () => r(!chrome.runtime.lastError)));
+    if (!bulk) {
+      for (const k of Object.keys(clean)) {
+        await new Promise((r) => chrome.storage.sync.set({ [k]: clean[k] }, () => { void chrome.runtime.lastError; r(); }));
+      }
+    }
     say(tfill("backupDone", "Restored. $1 new words added.", [String(resp.added || 0)]));
+    // Every pane painted from the old settings: show the restored ones.
+    setTimeout(() => location.reload(), 1800);
   });
 }
 

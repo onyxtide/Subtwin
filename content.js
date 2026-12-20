@@ -421,7 +421,11 @@
   const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
-  const SENT_END_RE = /[.!?…。！？]["'""''」』》】)）\]]?\s*$/;
+  const SENT_END_RE = /[.!?…。！？\u037e؟।]["'""''」』》】)）\]»]?\s*$/;
+  // A full stop that ends a short form, not a sentence: "Dr." "e.g." "π.χ."
+  const ABBREV_RE = /(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|Fig|e\.g|i\.e|π\.χ|κ\.ά|κ|Sra|Sr|Dra|Hr|Fr|z\.B|d\.h)\.\s*$/i;
+  // A line that hands on to the next: "He told me:", "Although I said,"
+  const CONT_PUNCT_RE = /[,:;，：；、\-–]\s*$/;
   const DISPLAY_SPAN = { maxWords: 16, maxChars: 120, maxCues: 3, transPunct: true };
 
   // fallback (rendered-scrape) mode
@@ -609,7 +613,7 @@
   // The BYO keys belong here too: a different provider/model/endpoint is a
   // different translator, so cached lines from the previous one must go.
   const RECUE_KEYS = new Set([
-    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl",
+    "engine", "backend", "targetLang", "byoProvider", "byoModel", "byoBaseUrl", "byoSiteBy",
     // The learning language decides which language the second line is in
     // (see transLang), so it re-captures exactly like the target does.
     "learnLang"
@@ -865,6 +869,12 @@
     buildHandle();                  // drag grip (its listeners die with overlay)
     buildResizeGrips();
     overlay.classList.toggle("ytds-shorts", isShorts());
+    // Everything we put on the player is positioned against it. A wrapper the
+    // adapter picked that is not positioned itself would let the lines and the
+    // button land against some outer box instead.
+    if (SITE.id !== "youtube") {
+      try { if (getComputedStyle(player).position === "static") player.style.position = "relative"; } catch (_e) { /* ignore */ }
+    }
     player.appendChild(overlay);
     // A site-neutral hook for "the pointer is over the player": the grips'
     // visibility on sites whose own player classes say nothing usable.
@@ -1405,6 +1415,16 @@
   }
 
   function trackLang(id) {
+    // Reading the site's caption layer or the picture: the track id left over
+    // from before belongs to a track that is no longer on screen (an English
+    // track tagged the OCR'd Chinese line "en", and pinyin hid itself). The
+    // built-in picture reader knows its language; nothing else here does.
+    if (typeof id !== "string" && pollTimer && !fileActive()) {
+      if (settings.ocrEngine !== "ai" && ocrSupplying() && globalThis.DS_OCR && DS_OCR.langOfTess) {
+        return langTag(DS_OCR.langOfTess(ocrLangNow()));
+      }
+      return "";
+    }
     const tid = typeof id === "string" ? id : cueTrackId;
     if (tid.indexOf("file:") === 0) {
       return langTag(tid.slice(tid.lastIndexOf("|") + 1));
@@ -1668,7 +1688,8 @@
   // The situation itself, whatever the switch says: the player menu offers
   // its checkbox only then, since anywhere else it would do nothing.
   function thirdLangCase() {
-    if (!settings.learnLang) return false;
+    // The picture and the site's caption layer are shown as read: no third line.
+    if (!settings.learnLang || pollTimer) return false;
     if (cueSameLang || !learnIsTrans()) return false;
     const tl = trackLang();
     if (!tl || sameLangCode(tl, settings.targetLang)) return false;
@@ -1718,9 +1739,14 @@
     const urgent = nativeAhead < idx;
     const end = Math.min(cueList.length - 1, nativeAhead + NATIVE_CHUNK);
     const texts = [];
+    // What the line will ask for: the span's text where the line shows a
+    // span (auto-captions), else the cue's. Asking for the cue alone there
+    // missed the cache every time and the line came late.
     for (let i = nativeAhead + 1; i <= end; i++) {
       const c = cueList[i];
-      if (c && c.text) texts.push(c.text);
+      const sp = displaySpanAt(i);
+      const x = sp ? sp.text : c && c.text;
+      if (x && texts[texts.length - 1] !== x) texts.push(x);
     }
     nativeAhead = end;
     nativeBatch(texts, urgent);
@@ -1849,7 +1875,6 @@
   // nothing. The click is still the word's alone and must not reach the
   // player (play/pause).
   function wordAt(e) {
-    if (!settings.pinyinMode || settings.pinyinMode === "off") return null;
     const w = e.target && e.target.closest && e.target.closest(".ytds-w");
     return w && overlay && overlay.contains(w) ? w : null;
   }
@@ -2388,7 +2413,8 @@
     });
   }
   function onLineMouseDown(e) {
-    phraseFrom = e.button === 0 ? wordAt(e) : null;
+    // With select-and-copy on, a drag selects text: no phrase card on top.
+    phraseFrom = (!settings.selectText && e.button === 0) ? wordAt(e) : null;
     phraseMarked = false;
     // A drag across words is a phrase lookup, not a text selection (unless
     // select-and-copy is on, where selecting is the point).
@@ -2847,7 +2873,7 @@
       if (v) return v;
     } catch (_e) { /* fall through to the inline fallback */ }
     let out = String(fb || "");
-    (subs || []).forEach((x, i) => { out = out.replace("$" + (i + 1) + "$", x); });
+    (subs || []).forEach((x, i) => { out = out.split("$" + (i + 1) + "$").join(String(x)); });
     return out;
   }
 
@@ -2864,6 +2890,8 @@
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
     pair: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 7h9M8.5 5v2c0 3.5-2 6-4.5 7M6 10c1 2 3 3.6 5.5 4.4"/><path d="M12.5 19l3.5-9 3.5 9M13.7 16.2h4.6"/></svg>',
+    shadowPause: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="5" width="4" height="14" rx="1.2"/><rect x="11.5" y="5" width="4" height="14" rx="1.2"/><path d="M19 8.5v7"/></svg>',
+    transcript: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 6.5h2M8.5 6.5h11.5M4 12h2M8.5 12h11.5M4 17.5h2M8.5 17.5h8"/></svg>',
     subFile: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 13h6M9.5 16.5h4"/></svg>',
     ocrSites: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 14.5h8M9.5 11h5"/></svg>',
     ocrArea: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.5" y="5" width="17" height="14" rx="2"/><rect x="6" y="13" width="12" height="4" rx="1" stroke-dasharray="2 1.6"/></svg>',
@@ -2962,7 +2990,9 @@
     if (cueTrackId === id) activeCueIdx = -1;    // same track, new timing: redraw
     onCues({
       cues, tcues: null, aligned: null, trackKind: "manual",
-      sameLang: !settings.learnLang && sameLangCode(fileSubs.lang, forLang),
+      // isSameLang, not "same base language": Simplified to Traditional is a
+      // real conversion, as it is for the sites' own tracks.
+      sameLang: !settings.learnLang && globalThis.__dsSubText.isSameLang(fileSubs.lang, forLang),
       forLang, tlangStatus: 0, trackId: id,
       nonce: configNonce, videoId: currentVideoId
     });
@@ -3017,7 +3047,7 @@
     x.type = "button";
     x.className = "ytds-notice-x";
     x.textContent = "×";
-    x.setAttribute("aria-label", ct("close", "Close"));
+    x.setAttribute("aria-label", ct("sumClose", "Close"));
     x.addEventListener("click", (e) => { e.preventDefault(); hideNotice(); });
     noticeEl.appendChild(x);
     player.appendChild(noticeEl);
@@ -3455,6 +3485,7 @@
     const c = cueList && cueList[idx];
     if (!c) return;
     shadowDone = -1;
+    shadowHold = -1;
     SITE.seek(Math.max(0, (c.start || 0) / 1000 + 0.05));
   }
   function txFill(from, to) {
@@ -3512,6 +3543,8 @@
       if (!text) { txRows.push(null); return; }
       const row = sumNode("div", "ytds-tx-row");
       row.dataset.i = String(i);
+      row.setAttribute("role", "button");
+      row.tabIndex = 0;
       const stamp = sumNode("span", "ytds-tx-at", sumStamp((c.start || 0) / 1000));
       const body = sumNode("div", "ytds-tx-text");
       const o = sumNode("div", "ytds-tx-o", text);
@@ -3576,6 +3609,17 @@
       txUserAt = 0;
       txSeek(+row.dataset.i);
     });
+    // Enter or Space on a row jumps there, like a click; neither reaches the
+    // player (Space would also pause it).
+    txListEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target && e.target.closest && e.target.closest(".ytds-tx-row");
+      if (!row) return;
+      e.preventDefault();
+      e.stopPropagation();
+      txUserAt = 0;
+      txSeek(+row.dataset.i);
+    });
     txEl.append(head, search, txListEl);
     player.appendChild(txEl);
     txBuild();
@@ -3588,22 +3632,41 @@
   // letters): A the line before, R this line again, D the next line, by key
   // position, so they sit in the same place on any keyboard layout.
   let shadowDone = -1;
+  // The line the video stopped on. A tick can land just past its end (2x
+  // speed, a throttled tab), where the playhead already sits in the next
+  // line: that line must not take the screen while the video waits for the
+  // reader to say this one back.
+  let shadowHold = -1;
   function shadowTick(video, t) {
-    if (!settings.shadowPause || activeCueIdx < 0 || !cueList || video.paused) return;
-    if (shadowDone === activeCueIdx) return;
+    if (shadowHold >= 0) {
+      const h = cueList && cueList[shadowHold];
+      const hEnd = h ? (h.end != null ? h.end : (h.start || 0) + (h.dur || 0)) : 0;
+      if (video.paused && h && Math.abs(t - hEnd) < 1500) return true;
+      shadowHold = -1;
+    }
+    if (!settings.shadowPause || activeCueIdx < 0 || !cueList || video.paused) return false;
+    if (shadowDone === activeCueIdx) return false;
     const c = cueList[activeCueIdx];
-    if (!c) return;
+    if (!c) return false;
     const end = c.end != null ? c.end : (c.start || 0) + (c.dur || 0);
-    if (!(end > 0) || t < end - 160 || t > end + 800) return;
+    if (!(end > 0) || t < end - 160 || t > end + 800) return false;
     shadowDone = activeCueIdx;
+    shadowHold = activeCueIdx;
     try { video.pause(); } catch (_e) { /* ignore */ }
+    return true;
   }
   function studyJump(step) {
     const video = getVideo();
     if (!video || !cueList || !cueList.length) return;
     const t = video.currentTime * 1000;
     let idx = activeCueIdx >= 0 ? activeCueIdx : activeCueIdxAt(t);
-    if (step === 0 && idx < 0) return;
+    if (step === 0 && idx < 0) {
+      // In the gap after a line, "again" means the line that just ended.
+      for (let k = cueList.length - 1; k >= 0; k--) {
+        if (cueList[k].start <= t && String(cueList[k].text || "").trim()) { idx = k; break; }
+      }
+      if (idx < 0) return;
+    }
     if (idx < 0) {
       // Between lines: "next" is the first line after now, "previous" the last
       // one before it. After the last line there is no next: stay put.
@@ -3616,6 +3679,7 @@
     while (j >= 0 && j < cueList.length && !String(cueList[j].text || "").trim()) j += step || 1;
     if (j < 0 || j >= cueList.length) return;
     shadowDone = -1;
+    shadowHold = -1;
     SITE.seek(Math.max(0, (cueList[j].start || 0) / 1000 + 0.05));
     if (video.paused) video.play().catch(() => {});
   }
@@ -3626,7 +3690,13 @@
   }
   function onStudyKey(e) {
     if (orphaned) return;
-    if ((e.key === "Escape" || e.key === "Esc") && phrasePinned) { hideWordCard(); return; }
+    if ((e.key === "Escape" || e.key === "Esc") && phrasePinned) {
+      // Ours: the site's own Escape (leave the player, close its panel) must
+      // not fire as well.
+      e.stopPropagation();
+      hideWordCard();
+      return;
+    }
     if (!settings.studyKeys || !settings.enabled || !cueList) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat || typingTarget(e)) return;
     const step = e.code === "KeyA" ? -1 : e.code === "KeyR" ? 0 : e.code === "KeyD" ? 1 : null;
@@ -3656,7 +3726,17 @@
       if (retries > 0) setTimeout(() => ensureToggleButton(retries - 1), 500);
       return;
     }
-    if (toggleBtn && toggleBtn.isConnected) { updateToggleState(); return; }
+    if (toggleBtn && toggleBtn.isConnected) {
+      // Fullscreen (or the site) handed us a different player: the button
+      // goes with it, or it stays outside the fullscreen element, unseen.
+      if (rc.classList && rc.classList.contains("ytds-floatbar") && toggleBtn.parentNode !== rc) {
+        const old = toggleBtn.parentNode;
+        rc.appendChild(toggleBtn);
+        if (old && old !== rc && old.classList && old.classList.contains("ytds-floatbar") && !old.children.length) old.remove();
+      }
+      updateToggleState();
+      return;
+    }
     toggleBtn = document.createElement("button");
     toggleBtn.className = SITE.toggleButtonClass + " ytds-toggle";
     toggleBtn.type = "button";
@@ -3851,6 +3931,8 @@
 
   function startCueLoop() {
     stopCueLoop();
+    shadowDone = -1;
+    shadowHold = -1;
     activeCueIdx = -1;
     activeGroupIdx = -1;
     clearPendingTimer();
@@ -4572,6 +4654,31 @@
   // "旁观者的角度来看" is the sentence YouTube would have given for the whole
   // thing. A space goes in only where both sides are wordy scripts: putting
   // one between two CJK characters would be a word break that is not there.
+  // A space between two fragments only where both sides are written with
+  // spaces (Latin, Greek, Cyrillic...), never between CJK characters, and
+  // never before closing punctuation.
+  const NOSPACE_CH = /[\u0e00-\u0fff\u1000-\u109f\u1780-\u17ff\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+  // Auto-captions write a thinking sound as "mm", which every translator
+  // reads as millimetres (毫米, "μμ."). Written "hmm", it translates as the
+  // hesitation it is; "5 mm" (a number before it) stays a unit.
+  function cleanAsrText(text) {
+    let t2 = String(text || "");
+    if (/^\s*m{2,}[.!?…]*\s*$/i.test(t2)) return t2.replace(/m{2,}/i, "hmm");
+    return t2.replace(/(^|[^\d\s]\s+|^\s+)(m{2,})(?=$|[\s,.;:!?…])/gi, (all, pre) => pre + "hmm");
+  }
+  // A line that is only a hesitation: nothing to translate. The tlang track
+  // still has YouTube's own reading of it ("毫米"), which is left out.
+  const FILLER_RE = /^(?:h?m{2,}|hm+|uh+|um+|erm)[.,!?…]*$/i;
+  function asrFiller(text) {
+    return cueTrackKind === "asr" && FILLER_RE.test(String(text || "").trim());
+  }
+  function joinGap(a, b) {
+    const x = a.slice(-1), y = b.charAt(0);
+    if (!x || !y || /\s/.test(x) || /\s/.test(y)) return "";
+    if (NOSPACE_CH.test(x) && NOSPACE_CH.test(y)) return "";
+    if (/[,.;:!?)\]\u00bb\u201d\u2019]/.test(y)) return "";
+    return /[\p{L}\p{N}.,;:!?)\]\u00bb\u201d\u2019"']/u.test(x) && /[\p{L}\p{N}(\[\u00ab\u201c"']/u.test(y) ? " " : "";
+  }
   function tlangSpanText(span) {
     let out = "";
     for (let k = span.startIdx; k <= span.endIdx; k++) {
@@ -4583,14 +4690,14 @@
         const m = nearestTcue(c.start);
         part = m ? m.text : "";
       }
+      // A hesitation ("mm") that YouTube translated as millimetres.
+      if (asrFiller(c.text)) continue;
       part = dedupeTrans(part || "", c.text);
       if (!part) continue;
       // A fragment repeated verbatim by the scrolling track says nothing new.
       if (out.endsWith(part)) continue;
       if (!out) { out = part; continue; }
-      out += (/[A-Za-z0-9)\]]$/.test(out) && /^[A-Za-z0-9(\[]/.test(part))
-        ? " " : "";
-      out += part;
+      out += joinGap(out, part) + part;
     }
     return out;
   }
@@ -4870,7 +4977,8 @@
   // the user's own rate). Still not enough? The line runs long and the next
   // line's start wins.
   function ttsFitFor(audio, cue, next) {
-    const durMs = (audio.duration || 0) * 1000;
+    // Infinity is what some streamed blobs report until they have played.
+    const durMs = isFinite(audio.duration) ? audio.duration * 1000 : 0;
     const v = getVideo();
     // The USER'S rate, not the live one: the live one may be our own
     // slowdown, and sizing against it declares the next line "fits unaided",
@@ -5277,6 +5385,11 @@
     const onDead = () => {
       clearTimeout(metaTimer);
       clearTimeout(takeoverTimer); takeoverTimer = 0;
+      // Freed before it went on air (the sweep for lines behind, a stop):
+      // revoking its blob makes the element fire "error", and that is our
+      // own doing, not the voice service failing. Counting it ran two quick
+      // lines into the browser-voice fallback on a service that was fine.
+      if (!owned && ttsAudio !== audio) return;
       release();
       if (myEpoch !== ttsEpoch) return;
       if (ttsAudio === audio) ttsDuck(false);
@@ -5855,7 +5968,7 @@
       ttsTickWall = wall; ttsTickVid = t;
     }
 
-    shadowTick(video, t);
+    if (shadowTick(video, t)) return;
     // Translations arrive after their line is drawn: pick them up in the
     // open transcript too, about once a second (a paused line included).
     if (txRows && txActive >= 0 && Date.now() - txFillAt > 1000) {
@@ -5884,7 +5997,9 @@
     // Third-language mode puts the reader's own language on this line. When
     // the learning line shows a span's sentence, this one translates the same
     // span, so the two lines say the same thing.
-    const dspan = thirdLangMode() ? displaySpanAt(idx) : null;
+    // On auto-captions both lines show the span (the translation line shows
+    // its sentence), so the two always say the same thing at the same time.
+    const dspan = displaySpanAt(idx);
     setOriginal(dspan ? dspan.text : cue.text);
     renderTranslationForCue(idx, cue);
     // The reader's own line (third language) first: one request for a dozen
@@ -5950,6 +6065,14 @@
       setTranslation(sameLangLine(origText), origText);
       return;
     }
+    // A hesitation alone ("mm", "uh"): shown as one, not as YouTube's
+    // "millimetre" or a translator's guess.
+    // (YouTube's translation only: smart sentences translate "hmm" in its
+    // sentence, and a span shows its whole sentence.)
+    if (cueAligned != null && asrFiller(origText) && !displaySpanAt(idx)) {
+      setTranslation("…", origText);
+      return;
+    }
 
     // (1) aligned tlang translation: paired by event order in inject.js and
     // carried on the cue itself, so re-sorting cueList cannot desync it.
@@ -5982,6 +6105,13 @@
     // Pick the tcue whose start is closest to this cue's start within a
     // tolerance; if none qualifies, fall through to the gtx/cache path.
     if (tcueList && cueAligned === false) {
+      // The same sentence span as the aligned case: the other line shows the
+      // span too, and one fragment under it read as a different sentence.
+      const span = displaySpanAt(idx);
+      if (span) {
+        const whole = tlangSpanText(span);
+        if (whole) { setTranslation(whole, origText); return; }
+      }
       const m = nearestTcue(cue.start);
       if (m) {
         // Same cut, matched by timestamp instead of by index.
@@ -6091,11 +6221,18 @@
   // closest tcue within tolerance, or null.
   function nearestTcue(startMs) {
     if (!tcueList || !tcueList.length) return null;
+    // tcueList is sorted by start (see onCues): binary search, then the
+    // neighbour on each side. The earliest of equal starts wins, as before.
+    let lo = 0, hi = tcueList.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (tcueList[mid].start < startMs) lo = mid + 1; else hi = mid; }
     let best = null, bestDelta = Infinity;
-    for (const tc of tcueList) {
+    for (const j of [lo - 1, lo]) {
+      const tc = tcueList[j];
+      if (!tc) continue;
       const d = Math.abs(tc.start - startMs);
       if (d < bestDelta) { bestDelta = d; best = tc; }
     }
+    if (best) { let j = tcueList.indexOf(best); while (j > 0 && tcueList[j - 1].start === best.start) j--; best = tcueList[j]; }
     // Only trust a match within ~1.2s; re-segmentation shifts starts a little
     // but a far-off match is almost certainly the wrong sentence.
     if (best && bestDelta <= 1200 && best.text) return best;
@@ -6164,16 +6301,49 @@
       s = endIdx + 1; words = 0; chars = 0; maxPause = -1; maxPauseAt = -1;
     };
 
+    // Word timing (auto-captions) tells real pauses apart; a manual track
+    // (lastOff === start on every cue) does not, and used to cut after every
+    // cue: "He told me:" and "\"Don't do that.\"" were translated apart, the
+    // second without its subject. There a sentence runs on only when the line
+    // says so: it hands on (":" ","), a quote is still open, or it stops
+    // mid-word with the next line going on in lower case.
+    const wordTimed = list.some((c) => typeof c.lastOff === "number" && c.lastOff > c.start);
+    // ";" is the Greek question mark: a sentence end in Greek text only.
+    const ends = (t2) => (SENT_END_RE.test(t2) && !ABBREV_RE.test(t2)) ||
+      (/;\s*$/.test(t2) && /[\u0370-\u03ff\u1f00-\u1fff]/.test(t2));
+    const openQuote = (t2) => (t2.split('"').length - 1) % 2 === 1 ||
+      [["\u201c", "\u201d"], ["\u00ab", "\u00bb"], ["\u300c", "\u300d"], ["\u300e", "\u300f"]]
+        .some(([a, b]) => t2.split(a).length > t2.split(b).length);
+    const runsOn = (i, gap) => {
+      const c = list[i], next = list[i + 1];
+      if (gap > 1000 || i - s + 1 >= Math.min(maxCues, 3)) return false;
+      const t2 = c.text.trim(), n = next.text.trim();
+      if (/(\.\.\.|…)$/.test(t2)) return /^(\.\.\.|…|\p{Ll})/u.test(n);
+      let acc = "";
+      for (let k = s; k <= i; k++) acc += list[k].text + " ";
+      if (openQuote(acc) && !/["\u201d\u00bb\u300d\u300f]$/.test(t2)) return true;
+      if (ends(t2)) return false;
+      if (CONT_PUNCT_RE.test(t2) && !/[\u0370-\u03ff\u1f00-\u1fff];$/.test(t2)) return true;
+      return /\p{L}$/u.test(t2) && /^\p{Ll}/u.test(n);
+    };
+
     for (let i = 0; i < list.length; i++) {
       const c = list[i];
       words += wc(c.text);
       chars += c.text.length + 1;
       const isLast = i === list.length - 1;
-      // clamp: defends against a corrupt lastOff earlier than the cue start
-      const anchor = Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
-      const pause = isLast ? Infinity : list[i + 1].start - anchor;
-
-      if (isLast || pause > PAUSE_BREAK_MS || SENT_END_RE.test(c.text) ||
+      let pause, brk;
+      if (wordTimed) {
+        // clamp: defends against a corrupt lastOff earlier than the cue start
+        const anchor = Math.max(c.start, typeof c.lastOff === "number" ? c.lastOff : c.start);
+        pause = isLast ? Infinity : list[i + 1].start - anchor;
+        brk = pause > PAUSE_BREAK_MS || ends(c.text);
+      } else {
+        const cEnd = typeof c.end === "number" ? c.end : c.start + (c.dur > 0 ? c.dur : 0);
+        pause = isLast ? Infinity : list[i + 1].start - cEnd;
+        brk = isLast || !runsOn(i, pause);
+      }
+      if (isLast || brk ||
           (transPunct && typeof c.trans === "string" && SENT_END_RE.test(c.trans)) ||
           i - s + 1 >= maxCues) {
         flush(i);
@@ -6380,6 +6550,7 @@
     cueVideoId = data.videoId || currentVideoId;
     cueTrackKind = data.trackKind === "asr" ? "asr"
                  : data.trackKind ? "manual" : "";
+    if (cueTrackKind === "asr") for (const c of cueList) c.text = cleanAsrText(c.text);
     // Answers computed for a target the reader has since changed away from are
     // not answers. A capture in flight when the language changed carries a
     // sameLang verdict about the OLD target and aligned translations in the OLD
@@ -6500,7 +6671,7 @@
   }
   function ocrOnHere() { return ocrSiteOk() && !!(settings.ocrSites || {})[SITE.id]; }
   function ocrForced() { return ocrOnHere() && !!settings.ocrPrefer && !fileActive(); }
-  function ocrSupplying() { return !!(ocr && ocr.running && pollTimer && Date.now() - domCaptionAt > 3000); }
+  function ocrSupplying() { return !!(ocr && ocr.running && pollTimer && (ocrForced() || Date.now() - domCaptionAt > 3000)); }
   function ocrLangNow() {
     const L = globalThis.DS_OCR;
     if (settings.ocrLang && settings.ocrLang !== "auto") return settings.ocrLang;
@@ -6547,7 +6718,7 @@
     if (ocr || !globalThis.DS_OCR) return ocr;
     ocr = DS_OCR.create({
       // While the site's own layer has text, the picture is not needed.
-      getVideo: () => (Date.now() - domCaptionAt < 3000 ? null : getVideo()),
+      getVideo: () => (!ocrForced() && Date.now() - domCaptionAt < 3000 ? null : getVideo()),
       area: ocrArea,
       lang: ocrLangNow,
       engine: () => (settings.ocrEngine === "ai" ? "ai" : "local"),
@@ -6623,7 +6794,9 @@
     const w = vw * k, h = vh * k;
     return { x: r.left + (r.width - w) / 2, y: r.top + (r.height - h) / 2, w, h };
   }
+  let ocrAreaCleanup = null;
   function closeOcrArea() {
+    if (ocrAreaCleanup) { try { ocrAreaCleanup(); } catch (_e) { /* ignore */ } ocrAreaCleanup = null; }
     if (ocrAreaEl) { try { ocrAreaEl.remove(); } catch (_e) { /* ignore */ } ocrAreaEl = null; }
   }
   function openOcrArea() {
@@ -6654,11 +6827,15 @@
     reset.type = "button";
     reset.className = "ytds-notice-btn ytds-ocr-reset";
     reset.textContent = ct("ocrAreaReset", "Reset");
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "ytds-notice-btn ytds-ocr-reset";
+    cancel.textContent = ct("exportConfirmBack", "Cancel");
     const done = document.createElement("button");
     done.type = "button";
     done.className = "ytds-notice-btn";
     done.textContent = ct("ocrAreaDone", "Done");
-    bar.append(tip, reset, done);
+    bar.append(tip, reset, cancel, done);
     el.appendChild(bar);
     function place() {
       const pr = player.getBoundingClientRect(), b = videoBox(v);
@@ -6666,7 +6843,27 @@
       frame.style.top = (b.y - pr.top + a.t * b.h) + "px";
       frame.style.width = ((a.r - a.l) * b.w) + "px";
       frame.style.height = ((a.b - a.t) * b.h) + "px";
+      // The bar sits at the top, unless the box is up there too: then at the
+      // bottom, so it never covers the top edge's handle.
+      el.classList.toggle("ytds-ocr-bar-low", a.t < 0.3);
     }
+    // Escape leaves without saving; the player resizing (fullscreen, a
+    // window resize) moves the box with the picture.
+    const onKey = (e) => {
+      if (e.key !== "Escape" && e.key !== "Esc") return;
+      e.stopPropagation();
+      closeOcrArea();
+    };
+    window.addEventListener("keydown", onKey, true);
+    let ro = null;
+    try { ro = new ResizeObserver(() => place()); ro.observe(player); } catch (_e) { ro = null; }
+    let dragEnd = null;
+    ocrAreaCleanup = () => {
+      window.removeEventListener("keydown", onKey, true);
+      if (ro) ro.disconnect();
+      if (dragEnd) dragEnd();
+    };
+    cancel.addEventListener("click", (e) => { e.preventDefault(); closeOcrArea(); });
     for (const side of Object.keys(edges)) {
       edges[side].addEventListener("pointerdown", (e) => {
         e.preventDefault();
@@ -6683,9 +6880,14 @@
         const up = () => {
           window.removeEventListener("pointermove", move, true);
           window.removeEventListener("pointerup", up, true);
+          window.removeEventListener("pointercancel", up, true);
+          dragEnd = null;
         };
+        if (dragEnd) dragEnd();
+        dragEnd = up;
         window.addEventListener("pointermove", move, true);
         window.addEventListener("pointerup", up, true);
+        window.addEventListener("pointercancel", up, true);
       });
     }
     reset.addEventListener("click", (e) => {
@@ -6709,11 +6911,13 @@
 
   function fallbackTick() {
     if (!settings.enabled) return;
-    let text = readNativeCaption();
-    // The site's own subtitle layer first; the picture when it is empty.
+    // The site's own subtitle layer first; the picture when it is empty, or
+    // always when the reader asked for the picture even with a track.
+    let text = ocrForced() ? "" : readNativeCaption();
     let fromOcr = false;
     if (text) domCaptionAt = Date.now();
     else if (ocr && ocr.running) { text = ocr.text(); fromOcr = true; }
+    if (fromOcr && text && text !== lastSource) paintLineLangs();
     fallbackPace(!!text);
     if (text === lastSource) return;
     lastSource = text;
@@ -6850,6 +7054,7 @@
     cueTransLang = "";
     clearPendingTimer();
     if (settings.enabled) startFallback();
+    paintLineLangs();
   }
 
   // =========================================================================
@@ -7335,7 +7540,7 @@
         }
         run.waitUntil = 0;
         if (run.cancel || exportRun !== run) {
-          return finishExport({ ok: false, reason: "cancelled" });
+          return finishExport(run, { ok: false, reason: "cancelled" });
         }
       }
       for (const chunk of plan.chunks) {
@@ -7343,7 +7548,7 @@
         // one has nobody waiting for its file, and every chunk it still sends
         // spends the reader's quota on a download they abandoned.
         if (run.cancel || exportRun !== run) {
-          return finishExport({ ok: false, reason: "cancelled" });
+          return finishExport(run, { ok: false, reason: "cancelled" });
         }
         const groups = chunk.map((idxs) => idxs.map((i) => cues[i].text));
         const resp = await sendExportChunk(groups);
@@ -7358,7 +7563,7 @@
           // Falling back to YouTube's line for one chunk is a degraded file;
           // carrying on past a key/permission problem is 30 doomed requests.
           if (EXPORT_FATAL.has(code)) {
-            return finishExport({ ok: false, reason: "byofail", code });
+            return finishExport(run, { ok: false, reason: "byofail", code });
           }
         }
         run.done++;
@@ -7370,27 +7575,31 @@
     // Stop pressed while the last chunk was in flight: that request cannot be
     // recalled, but handing over the file anyway would ignore the button. The
     // loop's own check only covers a stop between chunks.
-    if (run.cancel) return finishExport({ ok: false, reason: "cancelled" });
+    if (run.cancel) return finishExport(run, { ok: false, reason: "cancelled" });
 
     // Every chunk failed and nothing was translated earlier: the download would
     // be YouTube's translation under a label that promises the user's engine.
     if (failed && failed === plan.chunks.length && !cues.some((c) => c.trans)) {
-      return finishExport({ ok: false, reason: "byofail", code: code || "failed" });
+      return finishExport(run, { ok: false, reason: "byofail", code: code || "failed" });
     }
-    if (!cues.some((c) => c.trans)) return finishExport({ ok: false, reason: "notrans" });
+    if (!cues.some((c) => c.trans)) return finishExport(run, { ok: false, reason: "notrans" });
 
     const v = variant === "trans" ? "trans" : "bi";
     const built = buildSrt(cues, v);
-    if (!built.count) return finishExport({ ok: false, reason: "notrans" });
+    if (!built.count) return finishExport(run, { ok: false, reason: "notrans" });
     exportPlan = null;               // consumed: the next download re-plans
-    return finishExport(
+    return finishExport(run, 
       triggerDownload(built.text, srtFilename(v))
         ? { ok: true, count: built.count, variant: v, byo: true, failedChunks: failed, code }
         : { ok: false, reason: "notrans" }
     );
   }
 
-  function finishExport(result) {
+  // Only the run that is still the current one may clear the slot and leave
+  // its result: an older run finishing (cancelled, replaced) used to null out
+  // the newer one mid-flight, and its "cancelled" replaced the newer result.
+  function finishExport(run, result) {
+    if (exportRun && exportRun !== run) return result;
     exportRun = null;
     exportLast = Object.assign({ ts: Date.now() }, result);
     return result;
@@ -7404,6 +7613,9 @@
   let exportTransLimited = false;
 
   async function exportCues() {
+    // A subtitle file the reader loaded is the track on screen: export that,
+    // not the site's own track.
+    if (fileActive() && cueList && cueList.length) return cueList.map((c) => Object.assign({}, c));
     const data = await requestExportData(transLang());
     exportTransLimited = !!(data && data.transStatus === 429);
     // The export leg is allowed through the gate (someone is waiting for a
@@ -7648,6 +7860,8 @@
   // STATE / TEARDOWN / SPA NAV
   // =========================================================================
   function teardownAll() {
+    shadowDone = -1;
+    shadowHold = -1;
     sumClose();                      // the panel is a surface like the overlay
     closeOcrArea();
     stopCueLoop();
@@ -7767,6 +7981,7 @@
   // mounts into (Crunchyroll fullscreens a wrapper, not the video's parent).
   function onFullscreenChange() {
     if (overlay && settings.enabled) setTimeout(() => { if (overlay && !orphaned) ensureOverlay(); }, 50);
+    if (SITE.id !== "youtube") setTimeout(() => { if (!orphaned) ensureToggleButton(2); }, 60);
   }
   document.addEventListener("fullscreenchange", onFullscreenChange, true);
   window.addEventListener("message", onInjectMessage, false);

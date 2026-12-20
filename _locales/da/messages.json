@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Åbn en YouTube-video, så vises de to linjer på den. Hvis du allerede er på en, så genindlæs fanen."
+    "message": "Åbn en video, og de to linjer vises på den. Hvis du allerede er på en, genindlæs fanen."
   },
   "secLayout": {
     "message": "Opstilling"
@@ -162,7 +162,7 @@
     "message": "prøv"
   },
   "posTryNoVideo": {
-    "message": "Åbn en YouTube-video først"
+    "message": "Åbn en video først"
   },
   "resetPos": {
     "message": "Nulstil placering"
@@ -282,7 +282,7 @@
     "message": "Ingen undertekster at hente: afspil et par sekunder, så de indlæses, og prøv så igen."
   },
   "exportNotYoutube": {
-    "message": "Åbn en YouTube-videoside for at eksportere."
+    "message": "Åbn en videoside for at eksportere."
   },
   "exportFailed": {
     "message": "Eksport mislykkedes: opdater siden og prøv igen."
@@ -543,7 +543,7 @@
     "message": "Åbn en video: det er det"
   },
   "startS1Body": {
-    "message": "Enhver YouTube-video med undertekster: de to linjer kommer af sig selv."
+    "message": "Enhver video med undertekster på YouTube, Netflix og de andre understøttede websteder: De to linjer vises hver for sig."
   },
   "startS2Title": {
     "message": "Læg dem, hvor du vil"
@@ -567,7 +567,7 @@
     "message": "Hvad det her er, og hvor din tekst tager hen."
   },
   "aboutVersion": {
-    "message": "Version"
+    "message": "version"
   },
   "uiLocaleLabel": {
     "message": "Sprog i grænsefladen"
@@ -639,7 +639,7 @@
     "message": "Ændringslog"
   },
   "aboutRoadmap": {
-    "message": "Roadmap"
+    "message": "Køreplan"
   },
   "optFeedbackLink": {
     "message": "Rapportér et problem"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Oversættelsestjenesten er hastighedsbegrænsende; vent venligst."
   },
   "optTtsBaseHint": {
     "message": "En basis-URL eller et fuldt slutpunkt virker begge, f.eks. http://localhost:8880/v1 eller http://localhost:8880/v1/audio/speech (lokale taleservere som Kokoro eller openai-edge-tts). Nøglen må stå tom; almindelig http virker kun til loopback-adresser."
@@ -1358,7 +1358,7 @@
     "message": "Udtale over ordene"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Hold musen over et ord på det sprog, du lærer, for at se dets udtale og betydning på dit sprog (pinyin for kinesisk, romaji for japansk, latinske bogstaver for arabisk, hebraisk, russisk, hindi og resten). Tryk på Kendt på det kort, når du kender ordet: dets læsning forsvinder. Tryk igen for at fortryde."
   },
   "hoverSpeakLabel": {
     "message": "Sig ordet, når du peger på det"
@@ -1379,7 +1379,7 @@
     "message": "Brug min AI-model til ordkort og udtale"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Fra: en gratis ordbog svarer. På: chatmodellen du oversætter med (Oversættelsestjeneste) giver læsning, mening og en eksempelsætning. Hvert nyt ord koster en lille anmodning."
   },
   "optNavWords": {
     "message": "Ordforråd"
@@ -1415,28 +1415,28 @@
     "message": "Kendt"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "De ord, du samler, mens du ser, i to lister, med deres læsning og betydning på dit sprog."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Tilføj ord adskilt af mellemrum"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Ord du har markeret med Kendt på ordkortet. Deres læsning vises ikke længere over dem."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Ord du har stjernemarkeret på ordkortet i afspilleren. De er understreget i underteksterne, indtil du markerer dem som kendte."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Ingen kendte ord endnu. Hold markøren over et ord i underteksterne, og tryk på Kendt, eller tilføj nogle ovenfor."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Intet at studere endnu. Hold markøren over et ord i underteksterne, og tryk på stjernen på dets kort."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Fjerne hvert ord fra At studere?"
   },
   "aboutPrivacyLink": {
     "message": "Privatlivspolitik"
@@ -1454,10 +1454,10 @@
     "message": "Vælg par efter videoens sprog"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Gem hvert sprog, du lærer, sammen med dit eget, for eksempel arabisk og kinesisk for en russisktalende. Et klik i pop op-vinduet eller afspillermenuen skifter begge. Når boksen er markeret, vælger en video, der tales på et gemt læringssprog, sit par af sig selv."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Vælg et sprog, du lærer ovenfor, og gem derefter parret."
   },
   "pairSwitched": {
     "message": "Skiftet til $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Ordet svæver"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Hvad sker der, når du hviler markøren på et ord i underteksterne: dets læsning, dets kort og dets lyd."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Ordkort og læsning"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Sig ordet højt"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Sig hvert ord, når jeg holder musemarkøren over det"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Sluk den, hvis du kun vil læse: kortet viser stadig læsningen og betydningen."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Stemme for ord"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "En stemme kun for ord"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Udbyder"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automatisk til sproget"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Tilføj først denne udbyders nøgle på siden Talte billedtekster. Indtil da siger browserstemmen ordet."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Hør et ord"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Den stemme svarede ikke, så browserstemmen talte i stedet."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Ordets tesaurus siger sine ord med den samme stemme."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Brug også denne stemme til at svæve ord"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Rødder"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Vis ordkortet"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "At bygge kortet..."
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Intet kort for dette ord endnu."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Byggekort: $N$ af $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Fjerner om $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Fortryd"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Vil du fjerne dette ord?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Fjern"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Behold"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Fjern alle $LANG$ ord",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Vil du fjerne alle $N$ $LANG$ ord fra denne liste?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Vælg"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Færdig"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Vælg alle"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Fjern valgte ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Vil du fjerne $N$ ord?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Disse undertekster er i $S$, hverken $L$ eller $N$. Hver linje oversættes to gange (til $L$ og til $N$), så din AI-model får dobbelt så mange anmodninger, og den nederste linje kan halte. Tip: vælg $L$ undertekster i afspilleren, hvis der er nogen.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Disse undertekster er i $S$, hverken $L$ eller $N$. Hver linje oversættes to gange (til $L$ og til $N$), så den nederste linje kan halte lidt. Tip: vælg $L$ undertekster i afspilleren, hvis der er nogen.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Vis $S$ i stedet (én oversættelse)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Oversættelserne kommer langsomt: hver linje bliver oversat til to sprog. De vil indhente det. For at halvere ventetiden skal du vise de originale undertekster på den nederste linje (Indstillinger, Oversættelsessprog)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Oversættelserne kommer langsomt. De vil indhente det. Hvis dette bliver ved med at ske, kan din oversættelsestjeneste være optaget eller begrænse anmodninger (Valgmuligheder, Oversættelsestjeneste)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Oprindelse"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Fjerner $N$ ord i $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Kun nye ord"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Hvert ord"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Standard"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Glem kendte ord"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ kendte ord",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Har du glemt hvert ord, der er markeret som kendt?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Sprog jeg lærer"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Det sprog, du lærer, er altid en af de to linjer. Undertekster, der allerede er i det, får dit sprog nedenunder; alle andre undertekster får en oversættelse til det. På Netflix og Crunchyroll tændes dens undertekster automatisk, når serien har dem. Ikke indstillet: alt er oversat til dit sprog."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Samme som lyden"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Stemmehastighed = videohastighed, præcis"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Hver stemme (browser eller sky, ElevenLabs inkluderet) taler med nøjagtig videoens hastighed, fra 0,25x til 4x, med samme tonehøjde. En lang linje sænker videoen kort i stedet for at sætte fart på stemmen. Fra: Stemmen taler med normal hastighed og hastigheder op for at passe til lange linjer."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Jeg er ved at lære"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Ikke indstillet"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Mit sprog"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Stemmen taler"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Sproget jeg lærer"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Mit sprog"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Træk for at gøre underteksterne større eller mindre"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Tilføj ord: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Søg"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Eksporter CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Eksport til Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Fil › Importer, vælg .txt-filen. Forside: ordet. Bagside: pinyin og betydning."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Fjern"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "talklassificerer"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "betydning"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "lyd"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Indlæs undertekstfil (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Undertekster tidligere (-0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Undertekster senere (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Fjern undertekstfil"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Kunne ikke læse undertekster fra denne fil."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Vælg undertekstfilen til denne video:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Denne version har ingen undertekster. Vælg et andet lyd- eller undertekstspor, eller indlæs din egen fil."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Kilde: ingen undertekster fundet"
   },
   "thirdLineHint": {
     "message": "For eksempel kun engelske undertekster, mens du lærer kinesisk: kinesisk øverst og dit sprog nederst. Hver linje oversættes så to gange, så prisen (med en betalt AI-model) og forsinkelsen kan stige. Fra: undertekstens eget sprog bliver stående nederst."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Kilde: $SITE$ undertekster ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Kilde: fil $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Viser: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

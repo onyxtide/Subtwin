@@ -588,6 +588,33 @@ function dropPlaybackJobs(lane, why) {
   }
 }
 
+function laneBackoff(lane) {
+  lane.era++;
+  lane.backoffMs = lane.backoffMs
+    ? Math.min(lane.backoffMs * 2, lane.backoffMaxMs)
+    : lane.backoffBaseMs;
+  // 0–25% jitter so parallel tabs don't retry in lockstep
+  lane.gateUntil = Date.now() + Math.round(lane.backoffMs * (1 + Math.random() * 0.25));
+  persistGate(lane);
+}
+// One-off requests a reader asked for (a word card, a reading, a frame for
+// the AI reader) go straight out rather than queue behind the look-ahead,
+// but they still answer to the lane's gate: none is sent while it is shut,
+// and a rate limit they meet shuts it for everyone, as a queued job's would.
+async function laneDirect(lane, fn) {
+  await hydrated;
+  if (Date.now() < lane.gateUntil) {
+    throw tag(new Error(lane.id + " backoff"), { shed: true, code: "limited" });
+  }
+  const era = lane.era;
+  try {
+    return await fn();
+  } catch (err) {
+    if (err && err.rateLimited && era === lane.era) laneBackoff(lane);
+    throw err;
+  }
+}
+
 function enqueue(lane, job) {
   // A job with no text poisons takeBatch (`head.text.length`) rather than
   // failing here, and takeBatch runs OUTSIDE the try that catches a failed
@@ -743,15 +770,7 @@ async function pump(lane, only) {
         // it would leave these jobs held by a promise nobody settles: from
         // the content script's side, the worker simply stops answering.
         for (const job of batch) job.reject(err);
-        if (err && err.rateLimited && era === lane.era) {
-          lane.era++;
-          lane.backoffMs = lane.backoffMs
-            ? Math.min(lane.backoffMs * 2, lane.backoffMaxMs)
-            : lane.backoffBaseMs;
-          // 0–25% jitter so parallel tabs don't retry in lockstep
-          lane.gateUntil = Date.now() + Math.round(lane.backoffMs * (1 + Math.random() * 0.25));
-          persistGate(lane);
-        }
+        if (err && err.rateLimited && era === lane.era) laneBackoff(lane);
         if (lane.id === "byo") noteByoStatus((err && err.code) || "failed");
       }
     }
@@ -1104,16 +1123,18 @@ function cardScripts(word) {
 async function kanjiInfo(ch) {
   const k = "kj|" + ch;
   if (wordCache.has(k)) return wordCache.get(k);
-  let out = null;
+  let out = null, answered = false;
   try {
     const res = await fetch("https://kanjiapi.dev/v1/kanji/" + encodeURIComponent(ch), { signal: AbortSignal.timeout(6000) });
+    answered = res.ok || res.status === 404;
     if (res.ok) {
       const j = await res.json();
       out = { meanings: (j.meanings || []).slice(0, 3), on: (j.on_readings || []).slice(0, 3),
         kun: (j.kun_readings || []).slice(0, 3), jlpt: j.jlpt || 0, grade: j.grade || 0 };
     }
   } catch (_e) { /* the card keeps its components */ }
-  wordCacheSet(k, out);
+  // A timeout or an outage is not "this kanji has no entry": ask again later.
+  if (answered) wordCacheSet(k, out);
   return out;
 }
 // An example sentence for readers without the AI model: Tatoeba (CC BY 2.0
@@ -1141,12 +1162,13 @@ async function tatoebaExample(word, l, tl) {
   if (!from) return "";
   const k = "tt|" + l + "|" + tl + "|" + word;
   if (wordCache.has(k)) return wordCache.get(k);
-  let ex = "";
+  let ex = "", answered = false;
   try {
     const want = [...new Set([to, "eng"].filter(Boolean))].join(",");
     const url = "https://api.tatoeba.org/unstable/sentences?lang=" + from + "&q=" + encodeURIComponent('"' + word + '"') +
       "&sort=words&limit=30&showtrans:lang=" + want;
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    answered = res.ok;
     if (res.ok) {
       const j = await res.json();
       const low = word.toLowerCase();
@@ -1159,7 +1181,7 @@ async function tatoebaExample(word, l, tl) {
     }
   } catch (_e) { /* no example */ }
   ex = noDash(ex);
-  wordCacheSet(k, ex);
+  if (answered) wordCacheSet(k, ex);
   return ex;
 }
 // HSK 3.0 level of a Chinese word (vendor/hsk, from complete-hsk-vocabulary,
@@ -1495,7 +1517,7 @@ async function aiRomanize(words, sl, context) {
       NO_DASH_RULE },
     { role: "user", content: packNumbered(words) }
   ];
-  const out = await llmOnce(words, "", target, { messages });
+  const out = await laneDirect(byoLane, () => llmOnce(words, "", target, { messages }));
   if (!out || out.length !== words.length) return null;
   const map = {};
   words.forEach((w, i) => { map[w] = noDash(String(out[i] || "").trim()); });
@@ -1517,13 +1539,13 @@ async function aiWordInfo(word, sl, tl) {
       'letters for Arabic and Hebrew), or "" if unsure}\n' + NO_DASH_RULE },
     { role: "user", content: word }
   ];
-  const out = await llmOnce([word], "", target, {
+  const out = await laneDirect(byoLane, () => llmOnce([word], "", target, {
     messages,
     unpack: (raw) => {
       const j = firstJsonObject(raw);
       return j ? [j] : null;
     }
-  });
+  }));
   const j = out && out[0];
   if (!j || typeof j !== "object") return null;
   const str = (v, n) => noDash(String(v == null ? "" : v)).trim().slice(0, n);
@@ -1632,6 +1654,18 @@ function firstJsonObject(raw) {
   return null;
 }
 
+// Lines from automatic captions carry hearing slips and thinking sounds; and
+// any subtitle's punctuation says who speaks: keep it.
+const SOURCE_RULES =
+  "- The lines may come from automatic speech recognition: little punctuation, " +
+  "the odd misheard word, and thinking sounds such as mm, hmm, uh, um. Translate a " +
+  "thinking sound as a natural hesitation in the target language (never as a unit: " +
+  "mm is not millimetres) and read an obvious mishearing as what was meant, " +
+  "without adding anything that was not said.\n" +
+  "- Keep the punctuation that carries meaning: quotation marks around speech, " +
+  "a colon that introduces it, question and exclamation marks, so quoted speech " +
+  "never blurs with the sentence that reports it.\n";
+
 function alignedMessages(texts, targetLang) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = texts.length;
@@ -1645,6 +1679,7 @@ function alignedMessages(texts, targetLang) {
     "- Output exactly " + n + " line(s), nothing else, each as N|translation\n" +
     "- Every line must be non-empty. Never merge, split, reorder or drop lines.\n" +
     "- No notes, no markdown. Keep names and numbers as-is. Spoken register.\n" +
+    SOURCE_RULES +
     NO_DASH_RULE;
   return [
     { role: "system", content: system },
@@ -1680,7 +1715,7 @@ async function byoAlignedSend(texts, targetLang) {
 // Not cached here: the caller owns per-cue caching (the same fragment can mean
 // different things in a different sentence).
 function translateAligned(texts, targetLang, urgent) {
-  return cfgReady.then(() => {
+  return cfgReady.then(() => hydrated).then(() => {
     if (cfg.engine !== "byo") return { aligned: false, translated: "" };
     return new Promise((resolve, reject) => enqueue(byoLane, {
       text: texts.join(" "),
@@ -1801,6 +1836,7 @@ function llmMessages(texts, targetLang) {
     '- Keep the numbering and the "|" separator: N|translation\n' +
     "- Never merge, split, reorder or drop lines. Never add notes or markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.\n" +
+    SOURCE_RULES +
     NO_DASH_RULE;
   return [
     { role: "system", content: system },
@@ -3883,7 +3919,7 @@ async function ocrAi(image) {
   ];
   let out;
   try {
-    out = await llmOnce([""], "", target, { messages, unpack: (c) => [String(c || "")] });
+    out = await laneDirect(byoLane, () => llmOnce([""], "", target, { messages, unpack: (c) => [String(c || "")] }));
   } catch (e) {
     const code = (e && e.code) || "ocr";
     // A model without eyes answers 400 about the image part.
@@ -3995,7 +4031,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       // honest reset point: the next refusal starts again from the base,
       // which also restores the probing cadence instead of freezing it at the
       // cap. (A refusal DURING the window still doubles, as before.)
-      if (!gated) tlangCleared();
+      // Expired AND quiet for one more window: only then is the backoff put
+      // down. Clearing it at the first look after expiry (the old rule) meant
+      // tlangLimited never saw a backoff to double, so it never grew past the
+      // base two minutes however often the door was shut again.
+      if (!gated && tlangGate.gateUntil &&
+          Date.now() - tlangGate.gateUntil > tlangGate.backoffMs) tlangCleared();
       sendResponse({ ok: true, gated, gateUntil: tlangGate.gateUntil });
     }).catch(() => sendResponse({ ok: false }));
     return true;
@@ -4084,7 +4125,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         code: (err && err.code) || "",
         netfail: !!(err && err.netfail),
         shed: !!(err && err.shed),
-        stale: !!(err && err.stale)
+        stale: !!(err && err.stale),
+        authFailed: !!(err && err.authFailed),
+        noPerm: !!(err && err.noPerm),
+        noKey: !!(err && err.noKey)
       }));
     return true;
   }
@@ -4149,7 +4193,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg && msg.type === "ttsVoices") {
-    cfgReady
+    cfgReady.then(cfgRefresh)
       .then(() => ttsVoices({ provider: msg.provider, targetLang: msg.targetLang }))
       // `names` rides along or the picker shows ids. ElevenLabs identifies a
       // voice by an opaque token and sends the human name separately, which
@@ -4168,7 +4212,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg && msg.type === "byoModels") {
-    cfgReady
+    cfgReady.then(cfgRefresh)
       .then(() => byoModels(msg.provider))
       .then((r) => sendResponse({ ok: true, models: r.models,
         forKey: r.forKey || "", forBase: r.forBase || "" }))
@@ -4186,7 +4230,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // way to read a key: the fingerprint cannot be turned back into one, and
   // the settings page has never held key values.
   if (msg && msg.type === "catalogTag") {
-    cfgReady
+    cfgReady.then(cfgRefresh)
       .then(async () => {
         const kind = msg.kind === "tts" ? "tts" : "byo";
         if (kind === "tts") {

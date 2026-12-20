@@ -137,7 +137,7 @@
     "message": "provalo"
   },
   "posTryNoVideo": {
-    "message": "Apri prima un video YouTube"
+    "message": "Apri prima un video"
   },
   "resetPos": {
     "message": "Reimposta posizione"
@@ -257,7 +257,7 @@
     "message": "Nessun sottotitolo da scaricare: riproduci qualche secondo per caricare i sottotitoli, poi riprova."
   },
   "exportNotYoutube": {
-    "message": "Apri una pagina video YouTube per esportare."
+    "message": "Apri una pagina video da esportare."
   },
   "exportFailed": {
     "message": "Esportazione non riuscita: aggiorna la pagina e riprova."
@@ -507,7 +507,7 @@
     "message": "Apri un video: e basta"
   },
   "startS1Body": {
-    "message": "Qualsiasi video YouTube con i sottotitoli: le due righe appaiono da sole."
+    "message": "Qualsiasi video con sottotitoli su YouTube, Netflix e gli altri siti supportati: le due righe appaiono da sole."
   },
   "startS2Title": {
     "message": "Mettili dove vuoi"
@@ -783,7 +783,7 @@
     "message": "Brace"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "Moka"
   },
   "skinInk": {
     "message": "Inchiostro"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Il servizio di traduzione è a tariffa limitata; attendere prego."
   },
   "optTtsBaseHint": {
     "message": "Vanno bene sia un URL base sia un endpoint completo, ad es. http://localhost:8880/v1 o http://localhost:8880/v1/audio/speech (server vocali locali come Kokoro o openai-edge-tts). La chiave può restare vuota; il semplice http funziona solo con indirizzi di loopback."
@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Apri un video di YouTube e appariranno le due righe. Se ci sei già, ricarica la scheda."
+    "message": "Apri un video e su di esso appaiono le due linee. Se ne hai già uno, ricarica la scheda."
   },
   "popupSummarize": {
     "message": "Riassumi questo video",
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Solo parole nuove"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Ogni parola"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Predefinito"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Dimentica le parole conosciute"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ parole conosciute",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Dimenticare ogni parola contrassegnata come conosciuta?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Lingua che sto imparando"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "La lingua che stai imparando è sempre una delle due linee. I sottotitoli già presenti riportano la tua lingua sotto; tutti gli altri sottotitoli ricevono una traduzione. Su Netflix e Crunchyroll i sottotitoli vengono attivati ​​automaticamente quando lo spettacolo li ha. Non impostato: tutto è tradotto nella tua lingua."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Uguale all'audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Velocità voce = velocità video, appunto"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Ogni voce (browser o cloud, ElevenLabs compreso) parla esattamente alla velocità del video, da 0,25x a 4x, con la stessa tonalità. Una lunga fila rallenta brevemente il video invece di accelerare la voce. Disattivato: la voce parla a velocità normale e accelera per adattarsi alle lunghe file."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Sto imparando"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Non impostato"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "La mia lingua"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "La voce parla"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "La lingua che sto imparando"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "La mia lingua"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Trascina per ingrandire o ridurre i sottotitoli"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Aggiungere parole: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Cerca"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Esporta CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Esportazione per Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: File › Importa, scegli il file .txt. Davanti: la parola. Dietro: pinyin e significato."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Rimuovi"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "classificatore"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "significato"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "suono"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Carica il file dei sottotitoli (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Sottotitoli precedenti (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Sottotitoli successivi (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Rimuovi il file dei sottotitoli"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Impossibile leggere i sottotitoli da questo file."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Scegli il file dei sottotitoli per questo video:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Questa versione non ha sottotitoli. Scegli un'altra traccia audio o sottotitoli oppure carica il tuo file."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Fonte: nessun sottotitolo trovato"
   },
   "thirdLineHint": {
     "message": "Per esempio solo sottotitoli in inglese mentre impari il cinese: cinese sopra e la tua lingua sotto. Ogni riga viene allora tradotta due volte, quindi il costo (con un modello di IA a pagamento) e il ritardo possono aumentare. Disattivato: sotto resta la lingua dei sottotitoli."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Fonte: $SITE$ sottotitoli ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Fonte: file $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Mostrati: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

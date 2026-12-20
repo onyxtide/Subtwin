@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "कोई YouTube वीडियो खोलो और उस पर दो लाइनें दिखाई देंगी। अगर तुम पहले से ही किसी वीडियो पर हो, तो टैब को रीलोड करो।"
+    "message": "एक वीडियो खोलें और उस पर दो पंक्तियाँ दिखाई देंगी। यदि आप पहले से ही एक पर हैं, तो टैब पुनः लोड करें।"
   },
   "secLayout": {
     "message": "लेआउट"
@@ -162,7 +162,7 @@
     "message": "आज़माओ"
   },
   "posTryNoVideo": {
-    "message": "पहले कोई YouTube वीडियो खोलो"
+    "message": "सबसे पहले एक वीडियो खोलें"
   },
   "resetPos": {
     "message": "जगह रीसेट"
@@ -282,7 +282,7 @@
     "message": "डाउनलोड करने को उपशीर्षक नहीं: कुछ सेकंड चलाओ ताकि कैप्शन लोड हों, फिर कोशिश करो।"
   },
   "exportNotYoutube": {
-    "message": "निर्यात के लिए कोई YouTube वीडियो पेज खोलो।"
+    "message": "निर्यात करने के लिए एक वीडियो पृष्ठ खोलें."
   },
   "exportFailed": {
     "message": "निर्यात नहीं हुआ: पेज रीफ़्रेश करके फिर कोशिश करो।"
@@ -543,7 +543,7 @@
     "message": "वीडियो खोलो: बस इतना"
   },
   "startS1Body": {
-    "message": "जिस YouTube वीडियो में उपशीर्षक हों: दोनों पंक्तियाँ अपने आप आ जाती हैं।"
+    "message": "YouTube, Netflix और अन्य समर्थित साइटों पर उपशीर्षक वाला कोई भी वीडियो: दो पंक्तियाँ अपने आप दिखाई देती हैं।"
   },
   "startS2Title": {
     "message": "जिधर चाहो उधर रखो"
@@ -591,16 +591,16 @@
     "message": "Neon Terminal"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "अंगारा"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "मोचा"
   },
   "skinInk": {
     "message": "Ink"
   },
   "skinDusk": {
-    "message": "Dusk"
+    "message": "गोधूलि बेला"
   },
   "cmdToggleSubs": {
     "message": "उपशीर्षक चालू या बंद"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "अनुवाद सेवा दर-सीमित है; कृपया प्रतीक्षा करें।"
   },
   "optTtsBaseHint": {
     "message": "बेस URL या पूरा एंडपॉइंट दोनों चलते हैं, जैसे http://localhost:8880/v1 या http://localhost:8880/v1/audio/speech (लोकल स्पीच सर्वर जैसे Kokoro या openai-edge-tts)। कुंजी खाली रह सकती है; सादा http सिर्फ़ लूपबैक पतों पर चलता है।"
@@ -1358,7 +1358,7 @@
     "message": "शब्दों के ऊपर उच्चारण"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "आप जिस भाषा में शब्द सीख रहे हैं, उसके उच्चारण और अर्थ को अपनी भाषा में देखने के लिए उस पर होवर करें (चीनी के लिए पिनयिन, जापानी के लिए रोमाजी, अरबी, हिब्रू, रूसी, हिंदी और बाकी के लिए लैटिन अक्षर)। जब आप शब्द जानते हैं तो उस कार्ड पर ज्ञात दबाएँ: उसकी रीडिंग गायब हो जाती है। पूर्ववत करने के लिए इसे फिर से दबाएँ।"
   },
   "hoverSpeakLabel": {
     "message": "होवर पर शब्द बोलें"
@@ -1379,7 +1379,7 @@
     "message": "शब्द कार्ड और उच्चारण के लिए मेरा AI मॉडल इस्तेमाल करें"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "बंद: एक निःशुल्क शब्दकोश उत्तर। चालू: जिस चैट मॉडल से आप अनुवाद करते हैं (अनुवाद सेवा) वह रीडिंग, अर्थ और एक उदाहरण वाक्य देता है। प्रत्येक नए शब्द का एक छोटा सा अनुरोध होता है।"
   },
   "optNavWords": {
     "message": "शब्द भंडार"
@@ -1415,28 +1415,28 @@
     "message": "ज्ञात"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "देखते समय आप जो शब्द एकत्र करते हैं, उन्हें दो सूचियों में, उनके पढ़ने और अपनी भाषा में अर्थ के साथ।"
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "रिक्त स्थान से अलग किए गए शब्द जोड़ें"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "शब्द कार्ड पर आपने जिन शब्दों को ज्ञात के साथ चिह्नित किया है। उनका पढ़ना अब उन पर नहीं दिखाया जाता है।"
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "आपके द्वारा प्लेयर में शब्द कार्ड पर तारांकित शब्द। उन्हें उपशीर्षक में तब तक रेखांकित किया जाता है जब तक आप उन्हें ज्ञात के रूप में चिह्नित नहीं करते।"
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "अभी तक कोई ज्ञात शब्द नहीं है. उपशीर्षक में किसी शब्द पर होवर करें और ज्ञात दबाएँ, या ऊपर कुछ जोड़ें।"
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "अभी पढ़ाई के लिए कुछ नहीं है. उपशीर्षक में किसी शब्द पर होवर करें और उसके कार्ड पर स्टार दबाएँ।"
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "अध्ययन करने के लिए से प्रत्येक शब्द हटाएँ?"
   },
   "aboutPrivacyLink": {
     "message": "गोपनीयता नीति"
@@ -1454,10 +1454,10 @@
     "message": "वीडियो की भाषा से जोड़ा चुनें"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "आप जो भी भाषा सीखते हैं उसे अपनी भाषा के साथ सहेजें, उदाहरण के लिए रूसी बोलने वाले के लिए अरबी और चीनी। पॉपअप या प्लेयर मेनू में एक क्लिक से दोनों स्विच हो जाते हैं। बॉक्स पर टिक लगाने पर, सहेजी गई शिक्षण भाषा में बोला गया वीडियो स्वयं अपना जोड़ा चुन लेता है।"
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "वह भाषा चुनें जिसे आप ऊपर सीख रहे हैं, फिर जोड़ी को सहेजें।"
   },
   "pairSwitched": {
     "message": "$PAIR$ पर बदला गया",
@@ -1469,73 +1469,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "शब्द मंडराना"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "जब आप उपशीर्षक में किसी शब्द पर सूचक को रखते हैं तो क्या होता है: इसकी रीडिंग, इसका कार्ड और इसकी ध्वनि।"
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "वर्ड कार्ड और पढ़ना"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "शब्द ज़ोर से बोलो"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "जब मैं उस पर मंडराऊं तो प्रत्येक शब्द बोलें"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "यदि आप केवल पढ़ना चाहते हैं तो इसे बंद कर दें: कार्ड अभी भी पठन और अर्थ दिखाता है।"
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "शब्दों के लिए आवाज"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "सिर्फ शब्दों के लिए एक आवाज"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "प्रदाता"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "भाषा के लिए स्वचालित"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "इस प्रदाता की कुंजी को पहले स्पोकन कैप्शन पेज पर जोड़ें। तब तक ब्राउजर की आवाज शब्द बोलती है।"
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "एक शब्द सुनो"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "उस आवाज़ ने उत्तर नहीं दिया, इसलिए उसके बजाय ब्राउज़र की आवाज़ बोली।"
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "वर्ड थिसारस इसी स्वर में अपनी बात कहता है।"
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "शब्द मँडराने के लिए भी इस आवाज़ का उपयोग करें"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "हीरागाना"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "कटकाना"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "कांजी"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "जड़ें"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "शब्द कार्ड दिखाएँ"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "कार्ड बनाना..."
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "इस शब्द के लिए अभी तक कोई कार्ड नहीं है."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "बिल्डिंग कार्ड: $TOTAL$ में से $N$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "$N$ सेकंड में हटाया जा रहा है",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "पूर्ववत करें"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "यह शब्द हटाएँ?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "हटाओ"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "रखें"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "सभी $LANG$ शब्द हटाएँ",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "इस सूची से सभी $N$ $LANG$ शब्द हटा दें?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "चयन करें"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "हो गया"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "सभी का चयन करें"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "चयनित हटाएँ ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "$N$ शब्द हटाएँ?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "ये उपशीर्षक न तो $S$ में हैं, न ही $L$ में और न ही $N$ में। प्रत्येक पंक्ति का दो बार अनुवाद किया जाता है ($L$ और $N$ में), इसलिए आपके एआई मॉडल को दोगुने अनुरोध मिलते हैं और निचली पंक्ति पिछड़ सकती है। युक्ति: यदि कोई हो तो प्लेयर में $L$ उपशीर्षक चुनें।",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "ये उपशीर्षक न तो $S$ में हैं, न ही $L$ में और न ही $N$ में। प्रत्येक पंक्ति का दो बार अनुवाद किया जाता है ($L$ और $N$ में), इसलिए निचली पंक्ति थोड़ी पिछड़ सकती है। युक्ति: यदि कोई हो तो प्लेयर में $L$ उपशीर्षक चुनें।",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "इसके बजाय $S$ दिखाएँ (एक अनुवाद)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "अनुवाद धीरे-धीरे आ रहे हैं: प्रत्येक पंक्ति का दो भाषाओं में अनुवाद किया जा रहा है। वे पकड़ लेंगे. प्रतीक्षा को आधा करने के लिए, मूल उपशीर्षक को निचली पंक्ति (विकल्प, अनुवाद भाषाएँ) पर दिखाएँ।"
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "अनुवाद धीरे-धीरे आ रहे हैं. वे पकड़ लेंगे. यदि ऐसा होता रहता है, तो आपकी अनुवाद सेवा व्यस्त हो सकती है या अनुरोध सीमित कर सकती है (विकल्प, अनुवाद सेवा)।"
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "उत्पत्ति"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "$S$ सेकंड में $N$ शब्द हटाना",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "केवल नए शब्द"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "हर शब्द"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "डिफ़ॉल्ट"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "ज्ञात शब्दों को भूल जाओ"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ ज्ञात शब्द",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "ज्ञात के रूप में चिह्नित प्रत्येक शब्द भूल गए?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "भाषा मैं सीख रहा हूँ"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "आप जो भाषा सीख रहे हैं वह हमेशा दो पंक्तियों में से एक होती है। इसमें पहले से मौजूद उपशीर्षक के नीचे आपकी भाषा मिलती है; किसी भी अन्य उपशीर्षक का इसमें अनुवाद मिलता है। नेटफ्लिक्स और क्रंच्यरोल पर इसके उपशीर्षक शो में होने पर स्वचालित रूप से चालू हो जाते हैं। सेट नहीं: हर चीज़ का आपकी भाषा में अनुवाद किया गया है।"
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "ऑडियो के समान"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "आवाज की गति = वीडियो की गति, बिल्कुल"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "प्रत्येक आवाज़ (ब्राउज़र या क्लाउड, इलेवनलैब्स शामिल) बिल्कुल वीडियो की गति से, 0.25x से 4x तक, समान पिच के साथ बोलती है। एक लंबी लाइन आवाज को तेज करने के बजाय वीडियो को कुछ देर के लिए धीमा कर देती है। बंद: आवाज़ सामान्य गति से बोलती है और लंबी लाइनों में फिट होने के लिए तेज़ हो जाती है।"
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "मैं सीख रहा हूँ"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "सेट नहीं"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "मेरी भाषा"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "आवाज़ बोलती है"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "मैं जो भाषा सीख रहा हूं"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "मेरी भाषा"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "उपशीर्षक को बड़ा या छोटा करने के लिए खींचें"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "शब्द जोड़ें: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "खोजें"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "सीएसवी निर्यात करें"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "अंकी के लिए निर्यात करें"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "अंकी: फ़ाइल › आयात करें, .txt फ़ाइल चुनें। सामने: शब्द. पीछे: पिनयिन और अर्थ."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "हटाओ"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "अंक वर्गीकारक"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "अर्थ"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "ध्वनि"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "उपशीर्षक फ़ाइल लोड करें (एसआरटी/वीटीटी)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "पहले उपशीर्षक (−0.5 सेकंड)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "बाद में उपशीर्षक (+0.5 सेकंड)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "उपशीर्षक फ़ाइल हटाएँ"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "इस फ़ाइल से उपशीर्षक नहीं पढ़ा जा सका."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "इस वीडियो के लिए उपशीर्षक फ़ाइल चुनें:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "इस संस्करण में कोई उपशीर्षक नहीं है. कोई अन्य ऑडियो या उपशीर्षक ट्रैक चुनें, या अपनी स्वयं की फ़ाइल लोड करें।"
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "स्रोत: कोई उपशीर्षक नहीं मिला"
   },
   "thirdLineHint": {
     "message": "उदाहरण के लिए, चीनी सीखते समय सिर्फ़ अंग्रेज़ी सबटाइटल: ऊपर चीनी और नीचे आपकी भाषा। तब हर पंक्ति का दो बार अनुवाद होता है, इसलिए लागत (पेड AI मॉडल के साथ) और देरी बढ़ सकती है। बंद होने पर: नीचे सबटाइटल की अपनी भाषा रहती है।"
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "स्रोत: $SITE$ उपशीर्षक ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "स्रोत: फ़ाइल $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "दिखाया जा रहा है: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"
