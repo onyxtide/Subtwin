@@ -212,3 +212,7 @@ ocr_area_hint|Ak chcete nastaviť oblasť čítania ručne: prehrajte video, ťu
 skin_title|Vzhľad týchto obrazoviek
 skin_default|Predvolený
 about_credits2|Časti znakov: Make Me a Hanzi (LGPL-3.0). Vzorové vety: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll a ďalšie aplikácie sa čítajú z obrazovky, ktorá vyžaduje Android 11 alebo novší. YouTube funguje na tomto telefóne.
+note_secure|Táto aplikácia blokuje snímky obrazovky, takže Subtwin tu nemôže čítať svoje titulky. YouTube titulkov stále funguje.
+words_more|Zobraziť viac (zostáva %1$d)
+ocr_script_missing|Čítačka telefónu pozná iba latinské, čínske, japonské, kórejské a dévanágarské písmená, takže nedokáže prečítať %1$s. Vyššie si vyberte čítačku AI.

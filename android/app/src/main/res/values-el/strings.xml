@@ -227,4 +227,8 @@
     <string name="skin_title">Εμφάνιση αυτών των οθονών</string>
     <string name="skin_default">Προεπιλογή</string>
     <string name="about_credits2">Μέρη χαρακτήρων: Make Me a Hanzi (LGPL-3.0). Παραδείγματα προτάσεων: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Το Netflix, το Crunchyroll και οι άλλες εφαρμογές διαβάζονται από την οθόνη, κάτι που θέλει Android 11 ή νεότερο. Το YouTube δουλεύει σε αυτό το κινητό.</string>
+    <string name="note_secure">Αυτή η εφαρμογή μπλοκάρει τα στιγμιότυπα οθόνης, οπότε το Subtwin δεν μπορεί να διαβάσει τους υπότιτλούς της εδώ. Οι υπότιτλοι του YouTube δουλεύουν κανονικά.</string>
+    <string name="words_more">Περισσότερα (απομένουν %1$d)</string>
+    <string name="ocr_script_missing">Ο αναγνώστης του κινητού ξέρει μόνο λατινικά, κινεζικά, ιαπωνικά, κορεατικά και ντεβαναγκάρι γράμματα, οπότε δεν μπορεί να διαβάσει %1$s. Διάλεξε τον αναγνώστη AI παραπάνω.</string>
 </resources>

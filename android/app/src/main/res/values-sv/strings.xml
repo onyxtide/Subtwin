@@ -218,4 +218,8 @@
     <string name="skin_title">Utseende för de här skärmarna</string>
     <string name="skin_default">Standard</string>
     <string name="about_credits2">Teckendelar: Make Me a Hanzi (LGPL-3.0). Exempelmeningar: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll och de andra apparna läses från skärmen, som kräver Android 11 eller senare. YouTube fungerar på den här telefonen.</string>
+    <string name="note_secure">Den här appen blockerar skärmdumpar, så Subtwin kan inte läsa dess undertexter här. YouTube bildtexter fungerar fortfarande.</string>
+    <string name="words_more">Visa mer (%1$d kvar)</string>
+    <string name="ocr_script_missing">Telefonens läsare kan bara latinska, kinesiska, japanska, koreanska och devanagari bokstäver, så den kan inte läsa %1$s. Välj AI-läsaren ovan.</string>
 </resources>

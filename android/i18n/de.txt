@@ -212,3 +212,7 @@ ocr_area_hint|Lesebereich von Hand setzen: Spiel ein Video ab, tippe im Panel au
 skin_title|Aussehen dieser Seiten
 skin_default|Standard
 about_credits2|Bestandteile der Schriftzeichen: Make Me a Hanzi (LGPL-3.0). Beispielsätze: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll und die anderen Apps werden vom Bildschirm gelesen, und das braucht Android 11 oder neuer. YouTube funktioniert auf diesem Telefon.
+note_secure|Diese App blockiert Bildschirmfotos, deshalb kann Subtwin ihre Untertitel hier nicht lesen. Die Untertitel von YouTube funktionieren weiterhin.
+words_more|Mehr anzeigen (noch %1$d)
+ocr_script_missing|Die Texterkennung des Telefons kennt nur lateinische, chinesische, japanische, koreanische und Devanagari-Schrift und kann daher %1$s nicht lesen. Wähle oben den KI-Leser.

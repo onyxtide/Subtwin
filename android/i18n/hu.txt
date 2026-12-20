@@ -212,3 +212,7 @@ ocr_area_hint|Az olvasási terület kézzel történő beállítása: játsszon 
 skin_title|A képernyők kinézete
 skin_default|Alapértelmezett
 about_credits2|Írásjegyek részei: Make Me a Hanzi (LGPL-3.0). Példamondatok: Tatoeba (CC BY 2.0 FR).
+note_old_android|A(z) Netflix, Crunchyroll és a többi alkalmazás beolvasása a képernyőről történik, amelyhez Android 11 vagy újabb verzió szükséges. A(z) YouTube működik ezen a telefonon.
+note_secure|Ez az alkalmazás blokkolja a képernyőképeket, így Subtwin nem tudja itt elolvasni a feliratait. A(z) YouTube felirat továbbra is működik.
+words_more|Továbbiak megjelenítése (%1$d maradt)
+ocr_script_missing|A telefon olvasója csak latin, kínai, japán, koreai és dévanagari betűket ismer, így nem tudja olvasni a %1$s nyelvet. Válassza ki a fenti AI-olvasót.

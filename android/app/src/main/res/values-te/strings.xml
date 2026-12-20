@@ -218,4 +218,8 @@
     <string name="skin_title">ఈ స్క్రీన్‌ల రూపం</string>
     <string name="skin_default">డిఫాల్ట్</string>
     <string name="about_credits2">అక్షరాల భాగాలు: Make Me a Hanzi (LGPL-3.0). ఉదాహరణ వాక్యాలు: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll మరియు ఇతర యాప్‌లు స్క్రీన్ నుండి చదవబడతాయి, దీనికి Android 11 లేదా కొత్తది అవసరం. YouTube ఈ ఫోన్‌లో పని చేస్తుంది.</string>
+    <string name="note_secure">ఈ యాప్ స్క్రీన్‌షాట్‌లను బ్లాక్ చేస్తుంది, కాబట్టి Subtwin దాని ఉపశీర్షికలను ఇక్కడ చదవలేరు. YouTube శీర్షికలు ఇప్పటికీ పని చేస్తున్నాయి.</string>
+    <string name="words_more">మరిన్ని చూపించు (%1$d మిగిలి ఉంది)</string>
+    <string name="ocr_script_missing">ఫోన్ రీడర్‌కు లాటిన్, చైనీస్, జపనీస్, కొరియన్ మరియు దేవనాగరి అక్షరాలు మాత్రమే తెలుసు, కనుక ఇది %1$sని చదవదు. ఎగువన AI రీడర్‌ను ఎంచుకోండి.</string>
 </resources>

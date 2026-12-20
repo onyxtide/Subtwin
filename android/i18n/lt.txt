@@ -212,3 +212,7 @@ ocr_area_hint|Norėdami ranka nustatyti skaitymo sritį: paleiskite vaizdo įra�
 skin_title|Šių ekranų išvaizda
 skin_default|Numatytoji
 about_credits2|Rašmenų dalys: Make Me a Hanzi (LGPL-3.0). Sakinių pavyzdžiai: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll ir kitos programos nuskaitomos iš ekrano, kuriam reikia 11 ar naujesnės versijos „Android“. YouTube veikia šiame telefone.
+note_secure|Ši programa blokuoja ekrano kopijas, todėl Subtwin negali čia skaityti jos subtitrų. YouTube subtitrai vis dar veikia.
+words_more|Rodyti daugiau (liko %1$d)
+ocr_script_missing|Telefono skaitytuvas žino tik lotyniškas, kinų, japonų, korėjiečių ir devanagarų raides, todėl negali skaityti %1$s. Pasirinkite aukščiau esantį AI skaitytuvą.

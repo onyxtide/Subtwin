@@ -212,3 +212,7 @@ ocr_area_hint|읽을 영역을 직접 정하려면: 동영상을 재생하고 �
 skin_title|이 화면의 모양
 skin_default|기본
 about_credits2|한자 구성 요소: Make Me a Hanzi (LGPL-3.0). 예문: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll 등 다른 앱은 화면에서 읽기 때문에 Android 11 이상이 필요합니다. 이 휴대전화에서도 YouTube는 작동합니다.
+note_secure|이 앱은 스크린샷을 막기 때문에 Subtwin이 여기서 자막을 읽을 수 없습니다. YouTube 자막은 계속 작동합니다.
+words_more|더 보기(%1$d개 남음)
+ocr_script_missing|휴대전화의 문자 인식은 라틴 문자, 중국어, 일본어, 한국어, 데바나가리 문자만 알아서 %1$s을(를) 읽을 수 없습니다. 위에서 AI 리더를 선택하세요.

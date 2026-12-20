@@ -212,3 +212,7 @@ ocr_area_hint|Lugemisala käsitsi määramiseks: esitage videot, puudutage panee
 skin_title|Nende ekraanide välimus
 skin_default|Vaikimisi
 about_credits2|Märkide osad: Make Me a Hanzi (LGPL-3.0). Näitelaused: Tatoeba (CC BY 2.0 FR).
+note_old_android|Rakendusi Netflix, Crunchyroll ja teisi rakendusi loetakse ekraanilt, mis vajab Android 11 või uuemat versiooni. YouTube töötab selles telefonis.
+note_secure|See rakendus blokeerib ekraanipildid, nii et Subtwin ei saa siin oma subtiitreid lugeda. YouTube subtiitrid töötavad endiselt.
+words_more|Kuva rohkem (%1$d jäänud)
+ocr_script_missing|Telefoni lugeja teab ainult ladina, hiina, jaapani, korea ja devanagari tähti, seega ei saa see lugeda %1$s. Valige ülaltoodud AI-lugeja.

@@ -212,3 +212,7 @@ ocr_area_hint|Za ručno postavljanje područja za čitanje: reproducirajte video
 skin_title|Izgled ovih zaslona
 skin_default|Zadano
 about_credits2|Dijelovi znakova: Make Me a Hanzi (LGPL-3.0). Primjeri rečenica: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll i ostale aplikacije čitaju se sa zaslona za koji je potreban Android 11 ili noviji. YouTube radi na ovom telefonu.
+note_secure|Ova aplikacija blokira snimke zaslona, tako da Subtwin ovdje ne može čitati svoje titlove. YouTube titlovi i dalje rade.
+words_more|Prikaži više (preostalo %1$d)
+ocr_script_missing|Čitač telefona poznaje samo latinična, kineska, japanska, korejska i devanagari slova, tako da ne može čitati %1$s. Odaberite AI čitač iznad.

@@ -38,6 +38,8 @@ object ZhDict {
     private fun cmp(b: ByteArray, start: Int, key: ByteArray): Int {
         var i = 0
         while (true) {
+            // A malformed last line (no tab before the end of the file) ends the key.
+            if (start + i >= b.size) return if (i == key.size) 0 else -1
             val c = b[start + i]
             val atEnd = c == '\t'.code.toByte()
             if (i == key.size) return if (atEnd) 0 else 1
