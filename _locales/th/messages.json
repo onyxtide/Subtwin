@@ -137,7 +137,7 @@
     "message": "ลองเลย"
   },
   "posTryNoVideo": {
-    "message": "เปิดวิดีโอ YouTube ก่อน"
+    "message": "เปิดวิดีโอก่อน"
   },
   "resetPos": {
     "message": "รีเซ็ตตำแหน่ง"
@@ -257,7 +257,7 @@
     "message": "ไม่มีคำบรรยายให้ดาวน์โหลด: เล่นสักสองสามวินาทีให้คำบรรยายโหลด แล้วลองอีกครั้ง"
   },
   "exportNotYoutube": {
-    "message": "เปิดหน้าวิดีโอ YouTube เพื่อส่งออก"
+    "message": "เปิดหน้าวิดีโอเพื่อส่งออก"
   },
   "exportFailed": {
     "message": "ส่งออกไม่สำเร็จ: รีเฟรชหน้าแล้วลองอีกครั้ง"
@@ -507,7 +507,7 @@
     "message": "เปิดวิดีโอ: แค่นั้น"
   },
   "startS1Body": {
-    "message": "วิดีโอ YouTube ที่มีคำบรรยาย: สองบรรทัดจะปรากฏขึ้นเอง"
+    "message": "วิดีโอใด ๆ ที่มีคำบรรยายบน YouTube, Netflix และไซต์อื่น ๆ ที่รองรับ: สองบรรทัดจะปรากฏด้วยตัวมันเอง"
   },
   "startS2Title": {
     "message": "วางตรงไหนก็ได้ที่ชอบ"
@@ -780,7 +780,7 @@
     "message": "นีออนเทอร์มินัล"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "ถ่าน"
   },
   "skinMocha": {
     "message": "มอคค่า"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "บริการแปลมีการจำกัดอัตรา; โปรดรอ."
   },
   "optTtsBaseHint": {
     "message": "ใส่ได้ทั้ง Base URL หรือปลายทางแบบเต็ม เช่น http://localhost:8880/v1 หรือ http://localhost:8880/v1/audio/speech (เซิร์ฟเวอร์เสียงในเครื่องอย่าง Kokoro หรือ openai-edge-tts) คีย์เว้นว่างได้ ส่วน http ธรรมดาใช้ได้เฉพาะที่อยู่ loopback เท่านั้น"
@@ -1354,7 +1354,7 @@
     "message": "คำอ่านเหนือคำ"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "เลื่อนคำในภาษาที่คุณกำลังเรียนรู้เพื่อดูการออกเสียงและความหมายในภาษาของคุณ (พินอินสำหรับภาษาจีน โรมาจิสำหรับภาษาญี่ปุ่น ตัวอักษรละตินสำหรับอารบิก ฮิบรู รัสเซีย ฮินดี และอื่นๆ) กด Know บนการ์ดใบนั้นเมื่อคุณรู้คำนั้น การอ่านจะหายไป กดอีกครั้งเพื่อยกเลิก"
   },
   "hoverSpeakLabel": {
     "message": "อ่านคำเมื่อชี้เมาส์"
@@ -1375,7 +1375,7 @@
     "message": "ใช้โมเดล AI ของฉันสำหรับบัตรคำและการออกเสียง"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "ปิด: คำตอบจากพจนานุกรมฟรี เปิด: โมเดลแชทที่คุณแปลด้วย (บริการแปล) จะให้การอ่าน ความหมาย และประโยคตัวอย่าง คำใหม่แต่ละคำมีค่าใช้จ่ายคำขอเล็กน้อย"
   },
   "optNavWords": {
     "message": "คลังคำศัพท์"
@@ -1411,28 +1411,28 @@
     "message": "รู้แล้ว"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "คำที่คุณรวบรวมขณะรับชมเป็นสองรายการพร้อมการอ่านและความหมายในภาษาของคุณ"
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "เพิ่มคำโดยคั่นด้วยช่องว่าง"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "คำที่คุณทำเครื่องหมายด้วยคำว่า Know บนการ์ดคำ การอ่านของพวกเขาจะไม่ปรากฏเหนือพวกเขาอีกต่อไป"
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "คำที่คุณติดดาวบนบัตรคำในเครื่องเล่น คำบรรยายจะถูกขีดเส้นใต้จนกว่าคุณจะทำเครื่องหมายว่ารู้จัก"
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "ยังไม่มีคำศัพท์ที่รู้จัก เลื่อนคำในคำบรรยายแล้วกด Known หรือเพิ่มคำบางส่วนไว้ด้านบน"
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "ยังไม่มีอะไรจะเรียนเลย เลื่อนคำในคำบรรยายแล้วกดดาวบนการ์ด"
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "ลบทุกคำออกจาก เพื่อศึกษา?"
   },
   "aboutPrivacyLink": {
     "message": "นโยบายความเป็นส่วนตัว"
@@ -1450,10 +1450,10 @@
     "message": "เลือกคู่ตามภาษาของวิดีโอ"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "บันทึกแต่ละภาษาที่คุณเรียนรู้ร่วมกับภาษาของคุณเอง เช่น ภาษาอาหรับและภาษาจีน สำหรับผู้พูดภาษารัสเซีย คลิกเพียงครั้งเดียวในป๊อปอัปหรือเมนูผู้เล่นจะสลับทั้งสองอย่าง เมื่อทำเครื่องหมายในช่อง วิดีโอที่พูดในภาษาการเรียนรู้ที่บันทึกไว้จะเลือกคู่ของมันเอง"
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "เลือกภาษาที่คุณกำลังเรียนรู้ด้านบน จากนั้นบันทึกคู่"
   },
   "pairSwitched": {
     "message": "เปลี่ยนเป็น $PAIR$ แล้ว",
@@ -1465,73 +1465,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "การโฮเวอร์คำ"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "จะเกิดอะไรขึ้นเมื่อคุณวางตัวชี้บนคำในคำบรรยาย: คำที่อ่าน การ์ด และเสียง"
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "บัตรคำและการอ่าน"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "พูดคำออกมาดัง ๆ"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "พูดแต่ละคำเมื่อฉันวางเมาส์เหนือมัน"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "ปิดหากคุณต้องการอ่านเท่านั้น การ์ดยังคงแสดงการอ่านและความหมาย"
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "เสียงสำหรับคำพูด"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "เสียงเพียงเพื่อคำพูด"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "ผู้ให้บริการ"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "อัตโนมัติสำหรับภาษา"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "เพิ่มรหัสของผู้ให้บริการรายนี้ในหน้าคำบรรยายเสียงก่อน จนกระทั่งถึงตอนนั้นเสียงเบราว์เซอร์ก็พูดคำนั้น"
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "ได้ยินคำพูด"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "เสียงนั้นไม่ตอบ ดังนั้นเสียงของเบราว์เซอร์จึงพูดแทน"
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "อรรถาภิธานคำกล่าวคำต่างๆ ด้วยเสียงเดียวกันนี้"
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "ใช้เสียงนี้สำหรับคำที่ลอยอยู่ด้วย"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "ฮิระงะนะ"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "คาตาคานะ"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "คันจิ"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "ราก"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "แสดงบัตรคำ"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "กำลังสร้างการ์ด..."
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "ยังไม่มีบัตรสำหรับคำนี้"
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "การ์ดอาคาร: $N$ จาก $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "กำลังนำออกใน $N$ วินาที",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "เลิกทำ"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "ลบคำนี้ใช่ไหม"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "ลบ"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "เก็บ"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "ลบคำทั้งหมด $LANG$ คำ",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "ลบคำทั้งหมด $N$ $LANG$ คำออกจากรายการนี้หรือไม่",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "เลือก"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "เสร็จแล้ว"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "เลือกทั้งหมด"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "ลบที่เลือก ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "ลบ $N$ คำใช่ไหม",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "คำบรรยายเหล่านี้เป็นภาษา $S$ ไม่ใช่ $L$ หรือ $N$ แต่ละบรรทัดจะถูกแปลสองครั้ง (เป็น $L$ และ $N$) ดังนั้นโมเดล AI ของคุณจึงได้รับคำขอเป็นสองเท่า และบรรทัดล่างอาจล่าช้า เคล็ดลับ: เลือก $L$ คำบรรยายในโปรแกรมเล่น หากมี",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "คำบรรยายเหล่านี้เป็นภาษา $S$ ไม่ใช่ $L$ หรือ $N$ แต่ละบรรทัดมีการแปลสองครั้ง (เป็น $L$ และ $N$) ดังนั้นบรรทัดล่างอาจล่าช้าเล็กน้อย เคล็ดลับ: เลือก $L$ คำบรรยายในโปรแกรมเล่น หากมี",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "แสดง $S$ แทน (หนึ่งคำแปล)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "การแปลมาถึงช้า: แต่ละบรรทัดถูกแปลเป็นสองภาษา พวกเขาจะตามทัน เพื่อลดการรอลงครึ่งหนึ่ง ให้แสดงคำบรรยายต้นฉบับที่บรรทัดล่าง (ตัวเลือก, ภาษาการแปล)"
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "การแปลมาถึงอย่างช้าๆ พวกเขาจะตามทัน หากสิ่งนี้ยังคงเกิดขึ้น บริการแปลของคุณอาจไม่ว่างหรือจำกัดคำขอ (ตัวเลือก บริการแปล)"
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "ต้นกำเนิด"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "การลบคำ $N$ คำใน $S$ วิ",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "มีแต่คำศัพท์ใหม่ๆ"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "ทุกคำ"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "ค่าเริ่มต้น"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "ลืมคำศัพท์ที่รู้จัก"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ คำที่รู้จัก",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "ลืมทุกคำที่ทำเครื่องหมายว่ารู้จักแล้วใช่ไหม"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "ภาษาที่ฉันเรียนอยู่"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "ภาษาที่คุณกำลังเรียนมักจะเป็นหนึ่งในสองบรรทัดเสมอ คำบรรยายอยู่ในนั้นแล้วทำให้ภาษาของคุณอยู่ข้างใต้ คำบรรยายอื่น ๆ จะได้รับคำแปล บน Netflix และ Crunchyroll คำบรรยายจะเปิดโดยอัตโนมัติเมื่อมีการแสดง ไม่ได้ตั้งค่า: ทุกอย่างได้รับการแปลเป็นภาษาของคุณ"
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "เช่นเดียวกับเสียง"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "ความเร็วเสียง = ความเร็ววิดีโอ นั่นเอง"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "ทุกเสียง (เบราว์เซอร์หรือคลาวด์ รวมถึง ElevenLabs ด้วย) พูดด้วยความเร็วของวิดีโอตั้งแต่ 0.25x ถึง 4x ด้วยระดับเสียงเดียวกัน เส้นยาวจะทำให้วิดีโอช้าลงในช่วงสั้นๆ แทนที่จะเร่งเสียงให้ดังขึ้น ปิด: เสียงพูดด้วยความเร็วปกติและเร็วขึ้นเพื่อให้พอดีกับสายยาว"
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "ฉันกำลังเรียนรู้"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "ไม่ได้ตั้งค่า"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "ภาษาของฉัน"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "เสียงพูด"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "ภาษาที่ฉันเรียนอยู่"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "ภาษาของฉัน"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "ลากเพื่อทำให้คำบรรยายใหญ่ขึ้นหรือเล็กลง"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "เพิ่มคำ: คุณ好谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "ค้นหา"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "ส่งออก CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "ส่งออกสำหรับ Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: ไฟล์ › นำเข้า เลือกไฟล์ .txt ด้านหน้า: คำว่า. ด้านหลัง: พินอินและความหมาย"
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "ลบ"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "ลักษณนามตัวเลข"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "ความหมาย"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "เสียง"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "โหลดไฟล์คำบรรยาย (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "คำบรรยายก่อนหน้า (−0.5 วินาที)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "คำบรรยายภายหลัง (+0.5 วิ)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "ลบไฟล์คำบรรยาย"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "ไม่สามารถอ่านคำบรรยายจากไฟล์นี้ได้"
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "เลือกไฟล์คำบรรยายสำหรับวิดีโอนี้:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "เวอร์ชันนี้ไม่มีคำบรรยาย เลือกแทร็กเสียงหรือคำบรรยายอื่น หรือโหลดไฟล์ของคุณเอง"
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "ที่มา: ไม่พบคำบรรยาย"
   },
   "thirdLineHint": {
     "message": "เช่น มีแต่คำบรรยายภาษาอังกฤษขณะที่คุณเรียนภาษาจีน: ภาษาจีนอยู่ด้านบนและภาษาของคุณอยู่ด้านล่าง แต่ละบรรทัดจะถูกแปลสองครั้ง ค่าใช้จ่าย (เมื่อใช้โมเดล AI แบบเสียเงิน) และความล่าช้าจึงอาจเพิ่มขึ้น ปิด: ด้านล่างจะเป็นภาษาของคำบรรยายเอง"
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "ที่มา: $SITE$ คำบรรยาย ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "ที่มา: ไฟล์ $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "กำลังแสดง: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

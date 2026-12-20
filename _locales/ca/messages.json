@@ -162,7 +162,7 @@
     "message": "prova-ho"
   },
   "posTryNoVideo": {
-    "message": "Obre primer un vídeo de YouTube"
+    "message": "Obriu primer un vídeo"
   },
   "resetPos": {
     "message": "Restableix la posició"
@@ -282,7 +282,7 @@
     "message": "No hi ha subtítols per descarregar: reprodueix uns quants segons perquè es carreguin i torna-ho a provar."
   },
   "exportNotYoutube": {
-    "message": "Obre una pàgina de vídeo de YouTube per exportar."
+    "message": "Obriu una pàgina de vídeo per exportar."
   },
   "exportFailed": {
     "message": "Ha fallat l'exportació: actualitza la pàgina i torna-ho a provar."
@@ -543,7 +543,7 @@
     "message": "Obre un vídeo: i ja està"
   },
   "startS1Body": {
-    "message": "Qualsevol vídeo de YouTube que tingui subtítols: les dues línies apareixen soles."
+    "message": "Qualsevol vídeo amb subtítols a YouTube, Netflix i altres llocs compatibles: les dues línies apareixen soles."
   },
   "startS2Title": {
     "message": "Posa'ls on vulguis"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "El servei de traducció limita la tarifa; si us plau, espereu."
   },
   "optTtsBaseHint": {
     "message": "Una URL base o un endpoint complet serveixen tots dos, p. ex. http://localhost:8880/v1 o http://localhost:8880/v1/audio/speech (servidors de veu locals com Kokoro o openai-edge-tts). La clau pot quedar buida; l'http simple només funciona amb adreces de loopback."
@@ -1358,7 +1358,7 @@
     "message": "Pronúncia sobre les paraules"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Passeu el cursor d'una paraula en l'idioma que esteu aprenent per veure'n la pronunciació i el significat en el vostre idioma (pinyin per al xinès, romaji per al japonès, lletres llatines per a l'àrab, hebreu, rus, hindi i la resta). Premeu Conegut en aquesta targeta quan conegueu la paraula: la seva lectura desapareix. Premeu-lo de nou per desfer."
   },
   "hoverSpeakLabel": {
     "message": "Pronuncia la paraula en passar-hi el ratolí"
@@ -1379,7 +1379,7 @@
     "message": "Fes servir el meu model d'IA per a les fitxes de paraules i la pronúncia"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Off: un diccionari gratuït respon. Activat: el model de xat amb el qual tradueixes (servei de traducció) dóna la lectura, el significat i una frase d'exemple. Cada paraula nova costa una petita petició."
   },
   "optNavWords": {
     "message": "Vocabulari"
@@ -1415,28 +1415,28 @@
     "message": "Coneguda"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Les paraules que reculls mentre mires, en dues llistes, amb la seva lectura i significat en la teva llengua."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Afegeix paraules, separades per espais"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Paraules que heu marcat amb Known a la targeta de paraules. La seva lectura ja no es mostra sobre ells."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Paraules que heu destacat a la targeta de paraules del reproductor. Estan subratllats als subtítols fins que els marqueu com a coneguts."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Encara no hi ha paraules conegudes. Passeu el cursor d'una paraula als subtítols i premeu Conegut, o afegiu-ne alguna més amunt."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Encara no hi ha res a estudiar. Passeu el cursor d'una paraula als subtítols i premeu l'estrella de la seva targeta."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Eliminar totes les paraules de Per estudiar?"
   },
   "aboutPrivacyLink": {
     "message": "Política de privadesa"
@@ -1454,10 +1454,10 @@
     "message": "Tria el parell segons l'idioma del vídeo"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Deseu cada idioma que apreneu juntament amb el vostre, per exemple l'àrab i el xinès per a un parlant rus. Un clic a la finestra emergent o al menú del reproductor canvia tots dos. Amb la casella marcada, un vídeo parlat en un idioma d'aprenentatge desat tria el seu parell per si mateix."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Trieu un idioma que esteu aprenent més amunt i deseu el parell."
   },
   "pairSwitched": {
     "message": "Canviat a $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Paraula flotant"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Què passa quan recolzes el punter sobre una paraula dels subtítols: la seva lectura, la seva targeta i el seu so."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Targeta de paraula i lectura"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Digueu la paraula en veu alta"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Digueu cada paraula quan la passi el cursor"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Apagueu-lo si només voleu llegir: la targeta encara mostra la lectura i el significat."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Veu per paraules"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Una veu només per a paraules"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Proveïdor"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automàtic per a l'idioma"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Afegiu primer la clau d'aquest proveïdor a la pàgina Subtítols parlats. Fins aleshores, la veu del navegador diu la paraula."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Escolta una paraula"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Aquesta veu no va respondre, de manera que la veu del navegador va parlar."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "El Tesaurus de paraules diu les seves paraules amb aquesta mateixa veu."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Utilitzeu aquesta veu també per a la paraula flotant"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Arrels"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Mostra la targeta de paraules"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Construint la targeta..."
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Encara no hi ha cap targeta per a aquesta paraula."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Targetes de construcció: $N$ de $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "S'eliminarà d'aquí a $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Desfer"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Vols suprimir aquesta paraula?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Eliminar"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Mantenir"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Elimina les $LANG$ paraules",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Eliminar totes les $N$ $LANG$ paraules d'aquesta llista?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Seleccioneu"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Fet"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Seleccioneu-ho tot"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Elimina els seleccionats ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Vols suprimir $N$ paraules?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Aquests subtítols es troben a $S$, ni a $L$ ni a $N$. Cada línia es tradueix dues vegades (a $L$ i a $N$), de manera que el vostre model d'IA rep el doble de sol·licituds i la línia inferior es pot retardar. Consell: trieu $L$ subtítols al reproductor si n'hi ha.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Aquests subtítols es troben a $S$, ni a $L$ ni a $N$. Cada línia es tradueix dues vegades (a $L$ i a $N$), de manera que la línia inferior es pot endarrerir una mica. Consell: trieu $L$ subtítols al reproductor si n'hi ha.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Mostra $S$ (una traducció)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Les traduccions arriben a poc a poc: cada línia es tradueix a dos idiomes. Es posaran al dia. Per reduir a la meitat l'espera, mostra els subtítols originals a la línia inferior (Opcions, Idiomes de traducció)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Les traduccions arriben lentament. Es posaran al dia. Si això continua passant, el vostre servei de traducció pot estar ocupat o limitant les sol·licituds (Opcions, Servei de traducció)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Origen"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "S'estan eliminant $N$ paraules en $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Només paraules noves"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Cada paraula"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Per defecte"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Oblida les paraules conegudes"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ paraules conegudes",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Oblides cada paraula marcada com a coneguda?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Idioma que estic aprenent"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "La llengua que estàs aprenent és sempre una de les dues línies. Els subtítols que ja hi tenen inclouen el vostre idioma a sota; qualsevol altre subtítol té una traducció. A Netflix i Crunchyroll, els seus subtítols s'activen automàticament quan el programa els té. No definit: tot està traduït al vostre idioma."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Igual que l'àudio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Velocitat de la veu = velocitat del vídeo, exactament"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Cada veu (navegador o núvol, ElevenLabs inclòs) parla exactament a la velocitat del vídeo, de 0,25x a 4x, amb el mateix to. Una llarga línia retarda el vídeo breument en lloc d'accelerar la veu. Apagat: la veu parla a velocitat normal i s'accelera per adaptar-se a línies llargues."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Estic aprenent"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "No configurat"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "La meva llengua"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "La veu parla"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "La llengua que estic aprenent"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "La meva llengua"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Arrossegueu per fer que els subtítols siguin més grans o més petits"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Afegeix paraules: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Cerca"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Exporta CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Exportació per a Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Fitxer › Importa, selecciona el fitxer .txt. Davant: la paraula. Esquena: pinyin i significat."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Eliminar"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "classificador numeral"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "significat"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "so"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Carrega el fitxer de subtítols (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Subtítols anteriors (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Subtítols més tard (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Elimina el fitxer de subtítols"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "No s'han pogut llegir els subtítols d'aquest fitxer."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Trieu el fitxer de subtítols per a aquest vídeo:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Aquesta versió no té subtítols. Trieu una altra pista d'àudio o subtítols, o carregueu el vostre propi fitxer."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Font: no s'han trobat subtítols"
   },
   "thirdLineHint": {
     "message": "Per exemple, només subtítols en anglès mentre aprens xinès: xinès a dalt i la teva llengua a baix. Llavors cada línia es tradueix dues vegades, així que el cost (amb un model d'IA de pagament) i el retard poden augmentar. Desactivat: a baix queda la llengua dels subtítols."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Font: $SITE$ subtítols ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Font: fitxer $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Mostrant: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

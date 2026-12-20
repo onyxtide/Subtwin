@@ -137,7 +137,7 @@
     "message": "попробовать"
   },
   "posTryNoVideo": {
-    "message": "Сначала откройте видео на YouTube"
+    "message": "Сначала откройте видео"
   },
   "resetPos": {
     "message": "Сбросить положение"
@@ -257,7 +257,7 @@
     "message": "Нет субтитров для скачивания: воспроизведите несколько секунд, чтобы они загрузились, и попробуйте снова."
   },
   "exportNotYoutube": {
-    "message": "Откройте страницу видео YouTube, чтобы экспортировать."
+    "message": "Откройте страницу видео для экспорта."
   },
   "exportFailed": {
     "message": "Не удалось экспортировать: обновите страницу и попробуйте снова."
@@ -507,7 +507,7 @@
     "message": "Откройте видео: и всё"
   },
   "startS1Body": {
-    "message": "Любое видео YouTube с субтитрами: две строки появятся сами."
+    "message": "Любое видео с субтитрами на YouTube, Netflix и других поддерживаемых сайтах: две строки отображаются отдельно."
   },
   "startS2Title": {
     "message": "Перетащите куда угодно"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Услуги перевода являются лимитирующими; пожалуйста, подождите."
   },
   "optTtsBaseHint": {
     "message": "Подойдёт и базовый URL, и полный адрес, например http://localhost:8880/v1 или http://localhost:8880/v1/audio/speech (локальные озвучивающие серверы вроде Kokoro или openai-edge-tts). Ключ можно оставить пустым; обычный http работает только для loopback-адресов."
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Только новые слова"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Каждое слово"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "По умолчанию"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Забудьте известные слова"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ известных слов",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Забыли каждое слово, помеченное как известное?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Язык, который я изучаю"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Язык, который вы изучаете, всегда находится на одной из двух линий. Субтитры, уже имеющиеся в нем, отображают ваш язык; любые другие субтитры переводятся в него. На Netflix и Crunchyroll субтитры включаются автоматически, когда они есть в сериале. Не установлено: все переведено на ваш язык."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "То же, что и аудио"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Скорость голоса = скорость видео, ровно"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Каждый голос (браузер или облако, включая ElevenLabs) говорит со скоростью видео, от 0,25x до 4x, с одинаковой высотой тона. Длинная строка ненадолго замедляет видео вместо ускорения голоса. Выкл.: голос говорит с нормальной скоростью и ускоряется, чтобы соответствовать длинным строкам."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "я учусь"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Не установлено"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Мой язык"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Голос говорит"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Язык, который я изучаю"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Мой язык"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Перетащите, чтобы увеличить или уменьшить субтитры"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Добавить слова: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Поиск"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Экспорт CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Экспорт для Анки"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Файл › Импорт, выберите файл .txt. Лицевая сторона: слово. Сзади: пиньинь и значение."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Удалить"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "счётное слово"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "смысл"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "звук"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Загрузить файл субтитров (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Субтитры раньше (−0,5 с)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Субтитры позже (+0,5 с)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Удалить файл субтитров"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Не удалось прочитать субтитры из этого файла."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Выберите файл субтитров для этого видео:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "В этой версии нет субтитров. Выберите другую аудиодорожку или дорожку субтитров или загрузите собственный файл."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Источник: субтитров не найдено"
   },
   "thirdLineHint": {
     "message": "Например, только английские субтитры, пока вы учите китайский: китайский сверху, ваш язык снизу. Тогда каждая строка переводится дважды, поэтому стоимость (с платной моделью ИИ) и задержка могут вырасти. Выключено: снизу остаётся язык самих субтитров."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Источник: субтитры $SITE$ ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Источник: файл $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Показывается: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

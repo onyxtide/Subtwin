@@ -137,7 +137,7 @@
     "message": "thử ngay"
   },
   "posTryNoVideo": {
-    "message": "Hãy mở video YouTube trước"
+    "message": "Trước tiên hãy mở video"
   },
   "resetPos": {
     "message": "Đặt lại vị trí"
@@ -257,7 +257,7 @@
     "message": "Không có phụ đề để tải: phát vài giây để phụ đề tải xong, rồi thử lại."
   },
   "exportNotYoutube": {
-    "message": "Mở trang video YouTube để xuất."
+    "message": "Mở một trang video để xuất."
   },
   "exportFailed": {
     "message": "Xuất thất bại: tải lại trang rồi thử lại."
@@ -507,7 +507,7 @@
     "message": "Mở một video: thế thôi"
   },
   "startS1Body": {
-    "message": "Mọi video YouTube có phụ đề: hai dòng tự hiện ra."
+    "message": "Bất kỳ video nào có phụ đề trên YouTube, Netflix và các trang được hỗ trợ khác: hai dòng này sẽ tự xuất hiện."
   },
   "startS2Title": {
     "message": "Đặt chúng ở bất kỳ đâu"
@@ -780,10 +780,10 @@
     "message": "Neon Terminal"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "than hồng"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "mocha"
   },
   "skinInk": {
     "message": "Mực"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Dịch vụ dịch thuật có giới hạn về tỷ lệ; Vui lòng chờ."
   },
   "optTtsBaseHint": {
     "message": "Điền Base URL hoặc địa chỉ endpoint đầy đủ đều được, ví dụ http://localhost:8880/v1 hoặc http://localhost:8880/v1/audio/speech (máy chủ đọc cục bộ như Kokoro hay openai-edge-tts). Khóa có thể để trống; http thường chỉ dùng được với địa chỉ loopback."
@@ -1354,7 +1354,7 @@
     "message": "Phát âm trên từ"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Di chuột qua một từ trong ngôn ngữ bạn đang học để xem cách phát âm và ý nghĩa của nó trong ngôn ngữ của bạn (bính âm cho tiếng Trung, romaji cho tiếng Nhật, các chữ cái Latinh cho tiếng Ả Rập, tiếng Do Thái, tiếng Nga, tiếng Hindi và các chữ cái còn lại). Nhấn Đã biết trên thẻ đó khi bạn biết từ đó: cách đọc của nó biến mất. Nhấn lại lần nữa để hoàn tác."
   },
   "hoverSpeakLabel": {
     "message": "Đọc từ khi rê chuột"
@@ -1375,7 +1375,7 @@
     "message": "Dùng mô hình AI của tôi cho thẻ từ và cách đọc"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Tắt: một câu trả lời từ điển miễn phí. Bật: mô hình trò chuyện mà bạn dịch (Dịch vụ dịch thuật) đưa ra cách đọc, ý nghĩa và câu ví dụ. Mỗi từ mới tốn một yêu cầu nhỏ."
   },
   "optNavWords": {
     "message": "Kho từ"
@@ -1411,28 +1411,28 @@
     "message": "Đã biết"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Các từ bạn thu thập trong khi xem, được chia thành hai danh sách, kèm theo cách đọc và ý nghĩa trong ngôn ngữ của bạn."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Thêm từ, cách nhau bằng dấu cách"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Những từ bạn đã đánh dấu là Đã biết trên thẻ từ. Việc đọc của họ không còn được hiển thị trên họ nữa."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Những từ bạn đánh dấu sao trên thẻ từ trong trình phát. Chúng được gạch chân trong phụ đề cho đến khi bạn đánh dấu chúng là đã biết."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Chưa có từ nào được biết đến. Di chuột vào một từ trong phụ đề và nhấn Đã biết hoặc thêm một số từ ở trên."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Chưa có gì để nghiên cứu. Di chuột vào một từ trong phụ đề và nhấn ngôi sao trên thẻ của từ đó."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Xóa mọi từ khỏi Để học?"
   },
   "aboutPrivacyLink": {
     "message": "Chính sách quyền riêng tư"
@@ -1450,10 +1450,10 @@
     "message": "Chọn cặp theo ngôn ngữ của video"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Lưu từng ngôn ngữ bạn học cùng với ngôn ngữ của bạn, ví dụ như tiếng Ả Rập và tiếng Trung cho người nói tiếng Nga. Một cú nhấp chuột vào cửa sổ bật lên hoặc menu trình phát sẽ chuyển đổi cả hai. Khi hộp được đánh dấu, video được nói bằng ngôn ngữ học tập đã lưu sẽ tự chọn cặp video đó."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Chọn ngôn ngữ bạn đang học ở trên, sau đó lưu cặp."
   },
   "pairSwitched": {
     "message": "Đã chuyển sang $PAIR$",
@@ -1465,73 +1465,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Di chuột từ"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Điều gì sẽ xảy ra khi bạn đặt con trỏ lên một từ trong phụ đề: cách đọc, thẻ và âm thanh của từ đó."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Thẻ từ và đọc"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Nói to từ đó"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Nói từng từ khi tôi di chuột qua nó"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Tắt nó đi nếu bạn chỉ muốn đọc: thẻ vẫn hiển thị cách đọc và ý nghĩa."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Giọng nói thay lời nói"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Một giọng nói chỉ dành cho lời nói"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "nhà cung cấp"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Tự động cho ngôn ngữ"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Trước tiên, hãy thêm khóa của nhà cung cấp này vào trang Phụ đề. Cho đến lúc đó giọng nói của trình duyệt sẽ nói từ đó."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Nghe một lời"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Giọng nói đó không trả lời, thay vào đó là giọng nói của trình duyệt."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Từ điển đồng nghĩa nói những lời của nó với cùng một giọng nói."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Sử dụng giọng nói này để di chuyển từ"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "chữ hiragana"
   },
   "wcScript_k": {
     "message": "katakana"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "chữ Hán"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Rễ"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Hiển thị thẻ từ"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Xây dựng thẻ…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Chưa có thẻ cho từ này."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Thẻ công trình: $N$/$TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Xóa sau $N$ giây",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Hoàn tác"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Xóa từ này?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Xóa"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Giữ"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Xóa tất cả $LANG$ từ",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Xóa tất cả $N$ $LANG$ từ khỏi danh sách này?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "chọn"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Xong"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Chọn tất cả"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Xóa đã chọn ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Xóa $N$ từ?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Những phụ đề này ở dạng $S$, không phải $L$ hay $N$. Mỗi dòng được dịch hai lần (sang $L$ và sang $N$), do đó, mô hình AI của bạn nhận được yêu cầu gấp đôi và dòng dưới có thể bị trễ. Mẹo: chọn $L$ phụ đề trong trình phát nếu có.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Những phụ đề này ở dạng $S$, không phải $L$ hay $N$. Mỗi dòng được dịch hai lần (sang $L$ và sang $N$), nên dòng dưới có thể bị trễ một chút. Mẹo: chọn $L$ phụ đề trong trình phát nếu có.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Thay vào đó hãy hiển thị $S$ (một bản dịch)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Các bản dịch đang đến chậm: mỗi dòng đang được dịch sang hai ngôn ngữ. Họ sẽ bắt kịp. Để giảm một nửa thời gian chờ đợi, hãy hiển thị phụ đề gốc ở dòng bên dưới (Tùy chọn, Ngôn ngữ dịch)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Các bản dịch đang đến chậm. Họ sẽ bắt kịp. Nếu điều này tiếp tục xảy ra, dịch vụ dịch thuật của bạn có thể đang bận hoặc bị hạn chế yêu cầu (Tùy chọn, Dịch vụ dịch thuật)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Xuất xứ"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Đang xóa $N$ từ trong $S$ giây",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Chỉ có từ mới"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Mỗi từ"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Mặc định"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Quên những từ đã biết"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ từ đã biết",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Quên mọi từ được đánh dấu là đã biết?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Ngôn ngữ tôi đang học"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Ngôn ngữ bạn đang học luôn là một trong hai dòng. Phụ đề đã có trong đó sẽ có ngôn ngữ của bạn bên dưới; bất kỳ phụ đề nào khác đều có bản dịch sang đó. Trên Netflix và Crunchyroll, phụ đề của nó được bật tự động khi chương trình có chúng. Chưa được đặt: mọi thứ đều được dịch sang ngôn ngữ của bạn."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Tương tự như âm thanh"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Chính xác thì tốc độ giọng nói = tốc độ video"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Mọi giọng nói (trình duyệt hoặc đám mây, bao gồm cả ElevenLabs) đều phát ra chính xác tốc độ của video, từ 0,25x đến 4x, với cùng cao độ. Một dòng dài làm chậm video trong giây lát thay vì tăng tốc độ giọng nói. Tắt: giọng nói nói ở tốc độ bình thường và tăng tốc để phù hợp với những dòng dài."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "tôi đang học"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Chưa đặt"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Ngôn ngữ của tôi"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Giọng nói nói"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Ngôn ngữ tôi đang học"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Ngôn ngữ của tôi"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Kéo để phóng to hoặc thu nhỏ phụ đề"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Thêm từ: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Tìm kiếm"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Xuất CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Xuất khẩu cho Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: File > Import, chọn file .txt. Mặt trước: chữ. Mặt sau: bính âm và ý nghĩa."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Xóa"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "lượng từ"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "ý nghĩa"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "âm thanh"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Tải tập tin phụ đề (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Phụ đề trước đó (−0,5 giây)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Phụ đề sau (+0,5 giây)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Xóa tập tin phụ đề"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Không thể đọc phụ đề từ tập tin này."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Chọn file phụ đề cho video này:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Phiên bản này không có phụ đề. Chọn một bản âm thanh hoặc phụ đề khác hoặc tải tệp của riêng bạn."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Nguồn: không tìm thấy phụ đề"
   },
   "thirdLineHint": {
     "message": "Ví dụ chỉ có phụ đề tiếng Anh trong khi bạn học tiếng Trung: tiếng Trung ở trên và ngôn ngữ của bạn ở dưới. Khi đó mỗi dòng được dịch hai lần, nên chi phí (với mô hình AI trả phí) và độ trễ có thể tăng. Tắt: bên dưới giữ nguyên ngôn ngữ của phụ đề."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Nguồn: $SITE$ phụ đề ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Nguồn: tệp $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Đang hiển thị: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

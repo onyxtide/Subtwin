@@ -162,7 +162,7 @@
     "message": "isprobaj"
   },
   "posTryNoVideo": {
-    "message": "Prvo otvori YouTube video"
+    "message": "Prvo otvorite video"
   },
   "resetPos": {
     "message": "Vrati položaj"
@@ -282,7 +282,7 @@
     "message": "Nema titlova za preuzimanje: pusti par sekundi da se titlovi učitaju, pa pokušaj ponovno."
   },
   "exportNotYoutube": {
-    "message": "Za izvoz otvori stranicu YouTube videa."
+    "message": "Otvorite video stranicu za izvoz."
   },
   "exportFailed": {
     "message": "Izvoz nije uspio: osvježi stranicu i pokušaj ponovno."
@@ -543,7 +543,7 @@
     "message": "Otvori video: to je to"
   },
   "startS1Body": {
-    "message": "Bilo koji YouTube video koji ima titlove: oba retka pojave se sama."
+    "message": "Bilo koji videozapis s titlovima na YouTubeu, Netflixu i drugim podržanim stranicama: dvije se crte pojavljuju same od sebe."
   },
   "startS2Title": {
     "message": "Stavi ih kamo hoćeš"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Usluga prevođenja ima ograničenje brzine; molim pričekajte."
   },
   "optTtsBaseHint": {
     "message": "Radi i osnovni URL i puni endpoint, npr. http://localhost:8880/v1 ili http://localhost:8880/v1/audio/speech (lokalni govorni poslužitelji kao Kokoro ili openai-edge-tts). Ključ može ostati prazan; obični http radi samo za loopback adrese."
@@ -1358,7 +1358,7 @@
     "message": "Izgovor iznad riječi"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Zadržite pokazivač miša nad riječju na jeziku koji učite da biste vidjeli njen izgovor i značenje na svom jeziku (pinyin za kineski, romaji za japanski, latinična slova za arapski, hebrejski, ruski, hindi i ostalo). Pritisnite Known na toj kartici kada znate riječ: njezino čitanje nestaje. Pritisnite ponovno za poništavanje."
   },
   "hoverSpeakLabel": {
     "message": "Izgovori riječ pri prelasku mišem"
@@ -1379,7 +1379,7 @@
     "message": "Koristi moj AI model za kartice riječi i izgovor"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Isključeno: besplatni rječnik odgovara. Uključeno: model chata s kojim prevodite (Prevoditeljska usluga) daje čitanje, značenje i primjer rečenice. Svaka nova riječ košta mali zahtjev."
   },
   "optNavWords": {
     "message": "Rječnik"
@@ -1415,28 +1415,28 @@
     "message": "Poznato"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Riječi koje skupljate dok gledate, u dvije liste, s njihovim čitanjem i značenjem na vašem jeziku."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Dodajte riječi odvojene razmacima"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Riječi koje ste označili s Poznato na kartici riječi. Njihovo čitanje više nije prikazano iznad njih."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Riječi koje ste označili zvjezdicom na kartici riječi u playeru. U podnaslovima su podvučeni dok ih ne označite kao poznate."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Još nema poznatih riječi. Zadržite pokazivač miša nad riječju u podnaslovima i pritisnite Poznato ili dodajte nešto iznad."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Još ništa za proučavanje. Zadržite pokazivač miša nad riječju u titlovima i pritisnite zvjezdicu na njezinoj kartici."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Ukloniti svaku riječ iz Za proučavanje?"
   },
   "aboutPrivacyLink": {
     "message": "Pravila o privatnosti"
@@ -1454,10 +1454,10 @@
     "message": "Odaberi par prema jeziku videa"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Spremite svaki jezik koji naučite zajedno sa svojim, na primjer arapski i kineski za govornika ruskog. Jednim klikom u skočnom prozoru ili izborniku playera mijenjate oboje. Kad je okvir označen, video izgovoren na spremljenom jeziku za učenje sam bira svoj par."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Gore odaberite jezik koji učite, a zatim spremite par."
   },
   "pairSwitched": {
     "message": "Prebačeno na $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Riječ lebdi"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Što se događa kada postavite pokazivač na riječ u titlovima: njezino čitanje, njezina kartica i njezin zvuk."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Kartica s riječima i čitanje"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Izgovori riječ naglas"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Izgovori svaku riječ kad prijeđem iznad nje"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Isključite je ako želite samo čitati: kartica i dalje prikazuje čitanje i značenje."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Glas za riječi"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Glas samo za riječi"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Davatelj"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automatski za jezik"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Najprije dodajte ključ ovog pružatelja usluga na stranici Govorni titlovi. Do tada glas preglednika izgovara riječ."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Čuj riječ"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Taj glas nije odgovorio, pa je umjesto njega progovorio glas preglednika."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Riječ tezaurus izgovara svoje riječi ovim istim glasom."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Koristite ovaj glas i za lebdenje riječi"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Korijenje"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Pokažite karticu s riječima"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Izrada kartice…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Još nema kartice za ovu riječ."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Kartice za izgradnju: $N$ od $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Uklanjanje za $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Poništi"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Ukloniti ovu riječ?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Ukloniti"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Zadrži"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Ukloni sve riječi ($LANG$).",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Ukloniti sve $N$ $LANG$ riječi s ovog popisa?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Odaberite"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Gotovo"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Odaberite sve"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Ukloni odabrano ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Ukloniti $N$ riječi?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Ovi su titlovi na $S$, a ne na $L$ ni na $N$. Svaki se redak dvaput prevodi (u $L$ i u $N$), tako da vaš AI model dobiva dvostruko više zahtjeva i donji redak može kasniti. Savjet: odaberite $L$ titlova u playeru ako ih ima.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Ovi su titlovi na $S$, a ne na $L$ ni na $N$. Svaki redak se dvaput prevodi (u $L$ i u $N$), tako da donji redak može malo zaostajati. Savjet: odaberite $L$ titlova u playeru ako ih ima.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Umjesto toga prikaži $S$ (jedan prijevod)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Prijevodi sporo stižu: svaki redak se prevodi na dva jezika. Oni će ih sustići. Kako biste prepolovili čekanje, prikažite originalne titlove u donjem retku (Opcije, jezici prijevoda)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Prijevodi polako stižu. Oni će ih sustići. Ako se to nastavi događati, vaša je prevoditeljska služba možda zauzeta ili ograničava zahtjeve (Opcije, Usluga prevođenja)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Podrijetlo"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Uklanjanje $N$ riječi u $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Samo nove riječi"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Svaka riječ"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Zadano"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Zaboravite poznate riječi"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ poznatih riječi",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Zaboraviti svaku riječ označenu kao poznata?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Jezik koji učim"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Jezik koji učite uvijek je jedna od dvije linije. Podnaslovi koji se već nalaze u njemu prikazuju vaš jezik ispod; svi drugi titlovi dobivaju prijevod. Na Netflixu i Crunchyrollu njegovi se titlovi automatski uključuju kada ih emisija ima. Nije postavljeno: sve je prevedeno na vaš jezik."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Isto kao i zvuk"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Brzina glasa = brzina videa, točno"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Svaki glas (preglednik ili oblak, uključujući ElevenLabs) govori točno brzinom videozapisa, od 0,25x do 4x, s istom visinom. Dugi niz nakratko usporava video umjesto da ubrza glas. Isključeno: glas govori normalnom brzinom i ubrzava se kako bi odgovarao dugim redovima."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "ja učim"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nije postavljeno"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Moj jezik"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Glas govori"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Jezik koji učim"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Moj jezik"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Povucite kako biste povećali ili smanjili titlove"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Dodajte riječi: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Traži"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Izvezi CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Izvoz za Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Datoteka › Uvoz, odaberite .txt datoteku. Prednja strana: riječ. Stražnja strana: pinyin i značenje."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Ukloniti"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "numerički klasifikator"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "značenje"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "zvuk"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Učitaj datoteku titlova (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Raniji titlovi (–0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Titlovi kasnije (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Uklonite datoteku titlova"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Nije moguće pročitati titlove iz ove datoteke."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Odaberite datoteku titlova za ovaj video:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Ova verzija nema titlove. Odaberite drugi audio zapis ili zapis titlova ili učitajte vlastitu datoteku."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Izvor: titlovi nisu pronađeni"
   },
   "thirdLineHint": {
     "message": "Na primjer samo engleski titlovi dok učiš kineski: kineski gore i tvoj jezik dolje. Svaki se redak tada prevodi dvaput, pa cijena (s plaćenim AI modelom) i kašnjenje mogu porasti. Isključeno: dolje ostaje jezik samih titlova."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Izvor: $SITE$ titlovi ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Izvor: datoteka $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Prikazujem: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

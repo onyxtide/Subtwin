@@ -74,7 +74,7 @@
     "message": "Vertimo kalba"
   },
   "backendLabel": {
-    "message": "Engine"
+    "message": "Vertimo variklis"
   },
   "backendInfo": {
     "message": "Apie Engine"
@@ -162,7 +162,7 @@
     "message": "išbandyk"
   },
   "posTryNoVideo": {
-    "message": "Pirmiau atidaryk YouTube vaizdo įrašą"
+    "message": "Pirmiausia atidarykite vaizdo įrašą"
   },
   "resetPos": {
     "message": "Atkurti vietą"
@@ -282,7 +282,7 @@
     "message": "Nėra subtitrų atsisiuntimui: paleisk kelias sekundes, kad subtitrai įsikeltų, tada bandyk vėl."
   },
   "exportNotYoutube": {
-    "message": "Eksportui atidaryk YouTube vaizdo įrašo puslapį."
+    "message": "Atidarykite vaizdo įrašo puslapį, kurį norite eksportuoti."
   },
   "exportFailed": {
     "message": "Eksportuoti nepavyko: atnaujink puslapį ir bandyk vėl."
@@ -543,7 +543,7 @@
     "message": "Atidaryk vaizdo įrašą: ir viskas"
   },
   "startS1Body": {
-    "message": "Bet kuris YouTube vaizdo įrašas su subtitrais: abi eilutės atsiranda pačios."
+    "message": "Bet koks vaizdo įrašas su subtitrais „YouTube“, „Netflix“ ir kitose palaikomose svetainėse: dvi eilutės rodomos atskirai."
   },
   "startS2Title": {
     "message": "Padėk juos kur nori"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Vertimo paslauga yra ribojama; prašau palaukti."
   },
   "optTtsBaseHint": {
     "message": "Tinka ir bazinis URL, ir visas endpointas, pvz. http://localhost:8880/v1 arba http://localhost:8880/v1/audio/speech (vietiniai kalbos serveriai kaip Kokoro ar openai-edge-tts). Raktas gali likti tuščias; paprastas http veikia tik loopback adresams."
@@ -1358,7 +1358,7 @@
     "message": "Tarimas virš žodžių"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Užveskite pelės žymeklį kalbos, kurią mokate, žodžio, kad pamatytumėte jo tarimą ir reikšmę savo kalba (pinyin, kinų, romaji, japonų, lotyniškos raidės, arabų, hebrajų, rusų, hindi ir kt.). Paspauskite Known toje kortelėje, kai žinote žodį: jo skaitymas dingsta. Norėdami anuliuoti, paspauskite dar kartą."
   },
   "hoverSpeakLabel": {
     "message": "Ištarti žodį užvedus pelę"
@@ -1379,7 +1379,7 @@
     "message": "Naudoti mano DI modelį žodžių kortelėms ir tarimui"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Išjungta: atsako nemokamas žodynas. Įjungta: pokalbio modelis, su kuriuo verčiate (vertimo paslauga), pateikia skaitymą, prasmę ir sakinio pavyzdį. Kiekvienas naujas žodis kainuoja nedidelį prašymą."
   },
   "optNavWords": {
     "message": "Žodynas"
@@ -1415,28 +1415,28 @@
     "message": "Žinomas"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Žodžiai, kuriuos renkate žiūrėdami, du sąrašai su jų skaitymu ir reikšme jūsų kalba."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Pridėkite žodžių, atskirtų tarpais"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Žodžiai, kuriuos žodžių kortelėje pažymėjote Žinoma. Jų skaitymas virš jų neberodomas."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Žodžiai, kuriuos pažymėjote žvaigždute grotuvo žodžių kortelėje. Subtitruose jie pabraukti, kol nepažymėsite kaip žinomi."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Dar nėra žinomų žodžių. Subtitruose užveskite pelės žymeklį ir paspauskite Žinomas arba pridėkite keletą žodžių aukščiau."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Dar nėra ko mokytis. Užveskite pelės žymeklį subtitruose ir paspauskite žvaigždutę jo kortelėje."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Pašalinti kiekvieną žodį iš Studijuoti?"
   },
   "aboutPrivacyLink": {
     "message": "Privatumo politika"
@@ -1454,10 +1454,10 @@
     "message": "Rinktis porą pagal vaizdo įrašo kalbą"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Išsaugokite kiekvieną kalbą, kurią mokotės kartu su savo kalba, pavyzdžiui, arabų ir kinų kalbomis rusakalbiams. Vienu spustelėjimu iškylančiajame lange arba grotuvo meniu perjungiami abu. Pažymėjus langelį, vaizdo įrašas, pasakytas išsaugota mokymosi kalba, pats pasirenka porą."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Aukščiau pasirinkite kalbą, kurią mokotės, tada išsaugokite porą."
   },
   "pairSwitched": {
     "message": "Perjungta į $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Žodžių svyravimas"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Kas nutinka, kai nukreipiate žymeklį ant žodžio subtitre: jo skaitymas, kortelė ir garsas."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Word kortelė ir skaitymas"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Ištarkite žodį garsiai"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Pasakykite kiekvieną žodį, kai užvedu pelės žymeklį virš jo"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Išjunkite, jei norite tik skaityti: kortelė vis tiek rodo skaitymą ir reikšmę."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Balsas žodžiams"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Balsas tik žodžiams"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Teikėjas"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automatinis kalbai"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Pirmiausia pridėkite šio teikėjo raktą žodinių antraščių puslapyje. Iki tol naršyklės balsas pasako žodį."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Išgirsti žodį"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Tas balsas neatsiliepė, todėl vietoj to kalbėjo naršyklės balsas."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Žodžio tezauras sako savo žodžius tuo pačiu balsu."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Šį balsą naudokite ir žodžiams svyruoti"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Šaknys"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Parodykite žodžių kortelę"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Kortos kūrimas…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Dar nėra šio žodžio kortelės."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Kortelių kūrimas: $N$ iš $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Pašalinama po $N$ sek",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Anuliuoti"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Pašalinti šį žodį?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Pašalinti"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Laikyti"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Pašalinti visus $LANG$ žodžius",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Pašalinti visus $N$ $LANG$ žodžius iš šio sąrašo?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Pasirinkite"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Atlikta"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Pasirinkite viską"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Pašalinti pasirinktus ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Pašalinti $N$ žodžius?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Šie subtitrai yra $S$, nei $L$, nei $N$. Kiekviena eilutė verčiama du kartus (į $L$ ir į $N$), todėl jūsų AI modelis gauna dvigubai daugiau užklausų, o apatinė eilutė gali vėluoti. Patarimas: grotuve pasirinkite $L$ subtitrus, jei tokių yra.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Šie subtitrai yra $S$, nei $L$, nei $N$. Kiekviena eilutė išversta du kartus (į $L$ ir į $N$), todėl apatinė eilutė gali šiek tiek atsilikti. Patarimas: grotuve pasirinkite $L$ subtitrus, jei tokių yra.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Vietoj to rodyti $S$ (vienas vertimas)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Vertimai ateina lėtai: kiekviena eilutė verčiama į dvi kalbas. Jie pasivys. Jei norite laukti perpus, apatinėje eilutėje (Parinktys, Vertimo kalbos) parodykite originalius subtitrus."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Vertimai ateina lėtai. Jie pasivys. Jei tai kartojasi, jūsų vertimo tarnyba gali būti užimta arba riboti užklausas (parinktys, vertimo paslauga)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Kilmė"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Pašalinama $N$ žodžių per $S$ sek",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Tik nauji žodžiai"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Kiekvienas žodis"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Numatytasis"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Pamirškite žinomus žodžius"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ žinomi žodžiai",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Pamiršote kiekvieną žodį, pažymėtą kaip žinoma?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Kalbą aš mokausi"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Kalba, kurią mokotės, visada yra viena iš dviejų eilučių. Jame jau esantys subtitrai pateikia jūsų kalbą; bet kokie kiti subtitrai bus išversti į juos. „Netflix“ ir „Crunchyroll“ jos subtitrai įjungiami automatiškai, kai laidoje jie yra. Nenustatyta: viskas išversta į jūsų kalbą."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Tas pats kaip ir garsas"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Balso greitis = vaizdo greitis, tiksliai"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Kiekvienas balsas (naršyklė arba debesis, įskaitant „ElevenLabs“) kalba tiksliai vaizdo įrašo greičiu, nuo 0,25 iki 4 kartų, tuo pačiu tonu. Ilga eilutė trumpam sulėtina vaizdo įrašą, o ne pagreitina balsą. Išjungta: balsas kalba įprastu greičiu ir pagreitėja, kad tilptų ilgos eilės."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "aš mokausi"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nenustatyta"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Mano kalba"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Balsas kalba"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Kalba, kurią mokausi"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Mano kalba"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Vilkite, kad subtitrai būtų didesni arba mažesni"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Pridėti žodžius: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Ieškoti"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Eksportuoti CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Eksportas Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Failas › Importuoti, pasirinkite .txt failą. Priekyje: žodis. Nugara: pinyin ir prasmė."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Pašalinti"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "skaitinis klasifikatorius"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "prasmė"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "garsas"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Įkelti subtitrų failą (SRT / VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Subtitrai anksčiau (–0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Subtitrai vėliau (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Pašalinti subtitrų failą"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Nepavyko nuskaityti subtitrų iš šio failo."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Pasirinkite šio vaizdo įrašo subtitrų failą:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Ši versija neturi subtitrų. Pasirinkite kitą garso ar subtitrų takelį arba įkelkite savo failą."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Šaltinis: subtitrų nerasta"
   },
   "thirdLineHint": {
     "message": "Pavyzdžiui, tik angliški subtitrai, kai mokaisi kinų kalbos: viršuje kinų kalba, apačioje tavo kalba. Tada kiekviena eilutė verčiama du kartus, todėl kaina (su mokamu DI modeliu) ir delsa gali padidėti. Išjungta: apačioje lieka pačių subtitrų kalba."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Šaltinis: $SITE$ subtitrai ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Šaltinis: failas $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Rodoma: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

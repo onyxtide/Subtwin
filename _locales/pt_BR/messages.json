@@ -107,7 +107,7 @@
     "message": "As legendas deste vídeo já estão no idioma da tradução: nada a traduzir."
   },
   "secLayout": {
-    "message": "Layout"
+    "message": "Disposição"
   },
   "orderLabel": {
     "message": "Ordem"
@@ -137,7 +137,7 @@
     "message": "experimente"
   },
   "posTryNoVideo": {
-    "message": "Abra um vídeo do YouTube primeiro"
+    "message": "Abra um vídeo primeiro"
   },
   "resetPos": {
     "message": "Redefinir posição"
@@ -149,7 +149,7 @@
     "message": "Tradução"
   },
   "tabOrig": {
-    "message": "Original"
+    "message": "Originais"
   },
   "lineTabsAria": {
     "message": "Linha da legenda"
@@ -233,7 +233,7 @@
     "message": "Bilíngue"
   },
   "exportOrig": {
-    "message": "Original"
+    "message": "Originais"
   },
   "exportTrans": {
     "message": "Tradução"
@@ -257,7 +257,7 @@
     "message": "Nenhuma legenda para baixar: reproduza alguns segundos para as legendas carregarem e tente de novo."
   },
   "exportNotYoutube": {
-    "message": "Abra uma página de vídeo do YouTube para exportar."
+    "message": "Abra uma página de vídeo para exportar."
   },
   "exportFailed": {
     "message": "Falha ao exportar: atualize a página e tente de novo."
@@ -291,7 +291,7 @@
     "message": "Provedor"
   },
   "byoSiteLabel": {
-    "message": "Site"
+    "message": "Local"
   },
   "byoSiteHint": {
     "message": "Escolha o site em que você se cadastrou: os dois são plataformas distintas e a chave de um não é aceita pelo outro."
@@ -507,7 +507,7 @@
     "message": "Abra um vídeo: é só isso"
   },
   "startS1Body": {
-    "message": "Qualquer vídeo do YouTube com legendas: as duas linhas aparecem sozinhas."
+    "message": "Qualquer vídeo com legenda no YouTube, Netflix e demais sites suportados: as duas linhas aparecem sozinhas."
   },
   "startS2Title": {
     "message": "Coloque onde quiser"
@@ -641,10 +641,10 @@
     "message": "Site"
   },
   "ftSiteLabel": {
-    "message": "Site"
+    "message": "Local"
   },
   "ftFeedbackLabel": {
-    "message": "Feedback"
+    "message": "Comentários"
   },
   "ftReviewLabel": {
     "message": "Avaliar"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "O serviço de tradução é limitado; por favor, aguarde."
   },
   "optTtsBaseHint": {
     "message": "Tanto uma URL base quanto um endpoint completo funcionam, por ex. http://localhost:8880/v1 ou http://localhost:8880/v1/audio/speech (servidores de voz locais como Kokoro ou openai-edge-tts). A chave pode ficar vazia; http simples só funciona em endereços de loopback."
@@ -1513,7 +1513,7 @@
     "message": "hiragana"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "Katakana"
   },
   "wcScript_j": {
     "message": "kanji"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Apenas palavras novas"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Cada palavra"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1701,7 +1701,7 @@
     "message": "Desfocar a linha no meu idioma até eu apontar para ela"
   },
   "backupTitle": {
-    "message": "Backup"
+    "message": "Cópia de segurança"
   },
   "backupExport": {
     "message": "Salvar backup"
@@ -1748,10 +1748,10 @@
     "message": "Padrão"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Esqueça palavras conhecidas"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ palavras conhecidas",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Esqueceu todas as palavras marcadas como conhecidas?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Idioma que estou aprendendo"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "O idioma que você está aprendendo é sempre uma das duas linhas. As legendas já contidas colocam o seu idioma por baixo; quaisquer outras legendas recebem uma tradução. No Netflix e no Crunchyroll, suas legendas são ativadas automaticamente quando o programa as possui. Não definido: tudo está traduzido para o seu idioma."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Igual ao áudio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Velocidade da voz = velocidade do vídeo, exatamente"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Cada voz (navegador ou nuvem, incluindo ElevenLabs) fala exatamente na velocidade do vídeo, de 0,25x a 4x, com o mesmo tom. Uma linha longa retarda o vídeo brevemente em vez de acelerar a voz. Desligado: a voz fala em velocidade normal e acelera para caber em filas longas."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "estou aprendendo"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Não definido"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Minha língua"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Voz fala"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "A língua que estou aprendendo"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Minha língua"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Arraste para aumentar ou diminuir as legendas"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Adicione palavras: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Pesquisar"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Exportar CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Exportar para Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Arquivo › Importar, escolha o arquivo .txt. Frente: a palavra. Verso: pinyin e significado."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Remover"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "classificador"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "significado"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "som"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Carregar arquivo de legenda (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Legendas anteriores (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Legendas mais tarde (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Remover arquivo de legenda"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Não foi possível ler as legendas deste arquivo."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Escolha o arquivo de legenda para este vídeo:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Esta versão não possui legendas. Escolha outra faixa de áudio ou legenda ou carregue seu próprio arquivo."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Fonte: nenhuma legenda encontrada"
   },
   "thirdLineHint": {
     "message": "Por exemplo, só legendas em inglês enquanto você aprende chinês: chinês em cima e o seu idioma embaixo. Cada linha é então traduzida duas vezes, então o custo (com um modelo de IA pago) e o atraso podem aumentar. Desligado: embaixo fica o idioma das próprias legendas."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Fonte: $SITE$ legendas ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Fonte: arquivo $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Exibindo: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

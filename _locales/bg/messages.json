@@ -162,7 +162,7 @@
     "message": "пробвай"
   },
   "posTryNoVideo": {
-    "message": "Първо отвори видео в YouTube"
+    "message": "Първо отворете видеоклип"
   },
   "resetPos": {
     "message": "Нулирай позицията"
@@ -282,7 +282,7 @@
     "message": "Няма субтитри за изтегляне: пусни няколко секунди, за да се заредят, и пробвай пак."
   },
   "exportNotYoutube": {
-    "message": "Отвори страница с видео в YouTube, за да експортираш."
+    "message": "Отворете видео страница за експортиране."
   },
   "exportFailed": {
     "message": "Експортът се провали: опресни страницата и пробвай пак."
@@ -543,7 +543,7 @@
     "message": "Отвори видео: толкова"
   },
   "startS1Body": {
-    "message": "Всяко YouTube видео със субтитри: двата реда се появяват сами."
+    "message": "Всеки видеоклип със субтитри в YouTube, Netflix и другите поддържани сайтове: двата реда се появяват сами."
   },
   "startS2Title": {
     "message": "Сложи ги където искаш"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Услугата за превод е с ограничение на скоростта; моля изчакайте"
   },
   "optTtsBaseHint": {
     "message": "Работи и базов URL, и пълен endpoint, напр. http://localhost:8880/v1 или http://localhost:8880/v1/audio/speech (локални сървъри за реч като Kokoro или openai-edge-tts). Ключът може да остане празен; обикновен http работи само за loopback адреси."
@@ -1358,7 +1358,7 @@
     "message": "Произношение над думите"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Задръжте дума на езика, който изучавате, за да видите нейното произношение и значение на вашия език (пинин за китайски, ромаджи за японски, латински букви за арабски, иврит, руски, хинди и останалите). Натиснете Known на тази карта, когато знаете думата: нейното четене изчезва. Натиснете го отново, за да отмените."
   },
   "hoverSpeakLabel": {
     "message": "Изговаряне на думата при посочване"
@@ -1379,7 +1379,7 @@
     "message": "Моят AI модел за карти на думи и произношение"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Off: безплатен речник отговори. Включено: моделът на чат, с който превеждате (Услуга за превод), дава четенето, значението и примерно изречение. Всяка нова дума струва малка заявка."
   },
   "optNavWords": {
     "message": "Речник"
@@ -1415,28 +1415,28 @@
     "message": "Позната"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Думите, които събирате, докато гледате, в два списъка, с тяхното четене и значение на вашия език."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Добавете думи, разделени с интервали"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Думи, които сте маркирали с Известни на картата с думи. Четенето им вече не се показва над тях."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Думи, които сте отбелязали със звезда на картата с думи в плейъра. Те са подчертани в субтитрите, докато не ги маркирате като известни."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Все още няма известни думи. Задръжте дума в субтитрите и натиснете Известни или добавете някои по-горе."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Все още няма нищо за изучаване. Задръжте дума в субтитрите и натиснете звездата на нейната карта."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Премахнете всяка дума от За изучаване?"
   },
   "aboutPrivacyLink": {
     "message": "Политика за поверителност"
@@ -1454,10 +1454,10 @@
     "message": "Избор на двойка по езика на видеото"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Запазете всеки език, който изучавате, заедно с вашия собствен, например арабски и китайски за рускоезични. Едно щракване в изскачащия прозорец или менюто на плейъра превключва и двете. С поставена отметка в квадратчето, видеоклип, говорен на запазен учебен език, избира своята двойка сам."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Изберете език, който изучавате по-горе, след което запазете двойката."
   },
   "pairSwitched": {
     "message": "Превключено на $PAIR$",
@@ -1469,73 +1469,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Летане на думи"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Какво се случва, когато поставите показалеца върху дума в субтитрите: нейното четене, нейната карта и нейният звук."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Карта с думи и четене"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Кажете думата на глас"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Кажете всяка дума, когато задържа курсора на мишката върху нея"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Изключете го, ако искате само да четете: картата все още показва четенето и значението."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Глас за думи"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Глас само за думите"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Доставчик"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Автоматично за езика"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Първо добавете ключа на този доставчик на страницата с говорени надписи. Дотогава гласът на браузъра казва думата."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Чуйте дума"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Този глас не отговори, така че вместо него проговори гласът на браузъра."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Тезаурусът на думите казва думите си със същия този глас."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Използвайте този глас и за надписване на думи"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "хирагана"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "катакана"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "канджи"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "корени"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Покажете картата с думата"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Изграждане на картата…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Все още няма карта за тази дума."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Карти за изграждане: $N$ от $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Премахване след $N$ сек",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Отмяна"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Премахване на тази дума?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Премахнете"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Запазете"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Премахнете всички $LANG$ думи",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Да се премахнат ли всички $N$ $LANG$ думи от този списък?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Изберете"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Готово"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Изберете всички"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Премахване на избраните ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Премахване на $N$ думи?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Тези субтитри са на $S$, нито на $L$, нито на $N$. Всеки ред се превежда два пъти (в $L$ и в $N$), така че вашият AI модел получава два пъти повече заявки и долният ред може да изостава. Съвет: изберете $L$ субтитри в плейъра, ако има такива.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Тези субтитри са на $S$, нито на $L$, нито на $N$. Всеки ред се превежда два пъти (в $L$ и в $N$), така че долният ред може да изостава малко. Съвет: изберете $L$ субтитри в плейъра, ако има такива.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Показване на $S$ вместо това (един превод)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Преводите пристигат бавно: всеки ред се превежда на два езика. Те ще наваксат. За да намалите наполовина чакането, покажете оригиналните субтитри на долния ред (Опции, Езици за превод)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Преводите пристигат бавно. Те ще наваксат. Ако това продължава да се случва, вашата услуга за превод може да е заета или да ограничава заявките (Опции, услуга за превод)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Произход"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Премахване на $N$ думи за $S$ сек",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Само нови думи"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Всяка дума"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "По подразбиране"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Забравете познатите думи"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ известни думи",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Да забравите всяка дума, маркирана като известна?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Език, който уча"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Езикът, който изучавате, винаги е една от двете линии. Субтитрите, които вече са в него, получават вашия език отдолу; всички други субтитри получават превод в него. В Netflix и Crunchyroll субтитрите му се включват автоматично, когато шоуто ги има. Не е зададено: всичко е преведено на вашия език."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Същото като аудиото"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Скорост на глас = скорост на видео, точно"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Всеки глас (браузър или облак, включително ElevenLabs) говори точно със скоростта на видеото, от 0,25x до 4x, със същата височина. Дългата линия забавя за кратко видеото, вместо да ускорява гласа. Изкл.: гласът говори с нормална скорост и се ускорява, за да пасне на дълги редове."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "аз се уча"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Не е зададено"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Моят език"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Гласът говори"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Езикът, който уча"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Моят език"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Плъзнете, за да увеличите или намалите субтитрите"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Добавете думи: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Търсене"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Експортиране на CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Експорт за Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Файл › Импортиране, изберете .txt файла. Отпред: думата. Гръб: пинин и значение."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Премахнете"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "числителен класификатор"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "значение"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "звук"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Зареждане на файл със субтитри (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Субтитри по-рано (–0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Субтитри по-късно (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Премахнете файла със субтитрите"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Не можах да прочета субтитри от този файл."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Изберете файла със субтитрите за това видео:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Тази версия няма субтитри. Изберете друг звук или запис със субтитри или заредете свой собствен файл."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Източник: няма намерени субтитри"
   },
   "thirdLineHint": {
     "message": "Например само английски субтитри, докато учиш китайски: китайски отгоре и твоят език отдолу. Тогава всеки ред се превежда два пъти, така че цената (с платен AI модел) и забавянето може да се увеличат. Изключено: отдолу остава езикът на самите субтитри."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Източник: $SITE$ субтитри ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Източник: файл $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Показани са: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

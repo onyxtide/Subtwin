@@ -162,7 +162,7 @@
     "message": "δοκίμασέ το"
   },
   "posTryNoVideo": {
-    "message": "Άνοιξε πρώτα ένα βίντεο YouTube"
+    "message": "Άνοιξε πρώτα ένα βίντεο"
   },
   "resetPos": {
     "message": "Επαναφορά θέσης"
@@ -189,7 +189,7 @@
     "message": "Προεπιλογή συστήματος"
   },
   "fontMono": {
-    "message": "Monospace"
+    "message": "Σταθερού πλάτους"
   },
   "fontCjk": {
     "message": "Φιλική προς CJK"
@@ -282,7 +282,7 @@
     "message": "Δεν υπάρχουν υπότιτλοι για λήψη: παίξε μερικά δευτερόλεπτα ώστε να φορτωθούν, και ξαναδοκίμασε."
   },
   "exportNotYoutube": {
-    "message": "Άνοιξε μια σελίδα βίντεο YouTube για εξαγωγή."
+    "message": "Άνοιξε μια σελίδα βίντεο για εξαγωγή."
   },
   "exportFailed": {
     "message": "Η εξαγωγή απέτυχε: ανανέωσε τη σελίδα και ξαναδοκίμασε."
@@ -543,7 +543,7 @@
     "message": "Άνοιξε ένα βίντεο: αυτό είναι"
   },
   "startS1Body": {
-    "message": "Οποιοδήποτε βίντεο YouTube που έχει υπότιτλους: οι δύο γραμμές εμφανίζονται μόνες τους."
+    "message": "Οποιοδήποτε βίντεο με υπότιτλους στο YouTube, στο Netflix και στους άλλους υποστηριζόμενους ιστότοπους: οι δύο γραμμές εμφανίζονται μόνες τους."
   },
   "startS2Title": {
     "message": "Βάλ’ τες όπου θέλεις"
@@ -639,7 +639,7 @@
     "message": "Αρχείο αλλαγών"
   },
   "aboutRoadmap": {
-    "message": "Roadmap"
+    "message": "Πλάνο"
   },
   "optFeedbackLink": {
     "message": "Αναφορά προβλήματος"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Η υπηρεσία μετάφρασης περιορίζει τα αιτήματα, περίμενε λίγο."
   },
   "optTtsBaseHint": {
     "message": "Δουλεύουν και το βασικό URL και το πλήρες τελικό σημείο, π.χ. http://localhost:8880/v1 ή http://localhost:8880/v1/audio/speech (τοπικοί διακομιστές ομιλίας όπως Kokoro ή openai-edge-tts). Το κλειδί μπορεί να μείνει άδειο· το σκέτο http δουλεύει μόνο για διευθύνσεις loopback."

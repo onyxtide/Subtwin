@@ -74,7 +74,7 @@
     "message": "Tulkojuma valoda"
   },
   "backendLabel": {
-    "message": "Engine"
+    "message": "Tulkošanas dzinējs"
   },
   "backendInfo": {
     "message": "Par Engine"
@@ -162,7 +162,7 @@
     "message": "pamēģini"
   },
   "posTryNoVideo": {
-    "message": "Vispirms atver YouTube video"
+    "message": "Vispirms atveriet videoklipu"
   },
   "resetPos": {
     "message": "Atiestatīt vietu"
@@ -282,7 +282,7 @@
     "message": "Nav subtitru lejupielādei: atskaņo dažas sekundes, lai subtitri ielādētos, tad mēģini vēlreiz."
   },
   "exportNotYoutube": {
-    "message": "Eksportam atver YouTube video lapu."
+    "message": "Atveriet video lapu, lai to eksportētu."
   },
   "exportFailed": {
     "message": "Eksports neizdevās: atsvaidzini lapu un mēģini vēlreiz."
@@ -543,7 +543,7 @@
     "message": "Atver video: tas arī viss"
   },
   "startS1Body": {
-    "message": "Jebkurš YouTube video ar subtitriem: abas rindas parādās pašas."
+    "message": "Jebkurš videoklips ar subtitriem pakalpojumā YouTube, Netflix un citās atbalstītajās vietnēs: abas rindiņas parādās atsevišķi."
   },
   "startS2Title": {
     "message": "Liec tos, kur gribi"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Tulkošanas pakalpojums ir ierobežots; lūdzu uzgaidiet."
   },
   "optTtsBaseHint": {
     "message": "Der gan bāzes URL, gan pilns endpoints, piem. http://localhost:8880/v1 vai http://localhost:8880/v1/audio/speech (vietējie runas serveri kā Kokoro vai openai-edge-tts). Atslēga var palikt tukša; parastais http darbojas tikai loopback adresēm."
@@ -1358,7 +1358,7 @@
     "message": "Izruna virs vārdiem"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Virziet kursoru uz vārda valodā, kuru mācāties, lai redzētu tā izrunu un nozīmi savā valodā (pinyin ķīniešu valodā, romaji japāņu valodā, latīņu burti arābu, ebreju, krievu, hindi un pārējās valodās). Nospiediet Zināms uz šīs kartītes, kad zināt vārdu: tā nolasījums pazūd. Nospiediet to vēlreiz, lai atsauktu."
   },
   "hoverSpeakLabel": {
     "message": "Izrunāt vārdu, uzvirzot peli"
@@ -1379,7 +1379,7 @@
     "message": "Izmantot manu MI modeli vārdu kartītēm un izrunai"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Izslēgts: bezmaksas vārdnīca atbild. Ieslēgts: tērzēšanas modelis, ar kuru jūs tulkojat (tulkošanas pakalpojums), norāda teikuma lasīšanu, nozīmi un piemēru. Katrs jauns vārds maksā nelielu pieprasījumu."
   },
   "optNavWords": {
     "message": "Vārdu krājums"
@@ -1415,28 +1415,28 @@
     "message": "Zināms"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Vārdi, ko apkopojat skatīšanās laikā, divos sarakstos, ar to lasīšanu un nozīmi jūsu valodā."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Pievienojiet vārdus, atdalot tos ar atstarpēm"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Vārdi, kurus vārdu kartītē atzīmējāt ar Zināms. Viņu lasījums vairs netiek rādīts virs tiem."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Vārdi, kurus atzīmējāt ar zvaigznīti atskaņotāja vārdu kartītē. Subtitros tie ir pasvītroti, līdz tos atzīmējat kā zināmus."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Vēl nav zināmu vārdu. Virziet kursoru kādu vārdu subtitros un nospiediet Zināms vai pievienojiet kādu vārdu iepriekš."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Vēl nav ko pētīt. Virziet kādu vārdu subtitros un nospiediet zvaigznīti uz tā kartītes."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Vai noņemt katru vārdu no Studēt?"
   },
   "aboutPrivacyLink": {
     "message": "Privātuma politika"
@@ -1454,10 +1454,10 @@
     "message": "Izvēlēties pāri pēc video valodas"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Saglabājiet katru apgūstamo valodu kopā ar savu valodu, piemēram, arābu un ķīniešu valodu krievvalodīgajam. Viens klikšķis uznirstošajā logā vai atskaņotāja izvēlnē pārslēdz abus. Ja izvēles rūtiņa ir atzīmēta, videoklips, kas tiek runāts saglabātā mācību valodā, pats izvēlas savu pāri."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Izvēlieties valodu, kuru apgūstat iepriekš, un pēc tam saglabājiet pāri."
   },
   "pairSwitched": {
     "message": "Pārslēgts uz $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Vārds lidinās"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Kas notiek, kad novietojat rādītāju uz vārda subtitros: tā lasījums, kartīte un tā skaņa."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Word karte un lasīšana"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Izrunājiet vārdu skaļi"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Izrunājiet katru vārdu, kad virzu kursoru virs tā"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Izslēdziet to, ja vēlaties tikai lasīt: kartīte joprojām parāda lasīšanu un nozīmi."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Balss vārdiem"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Balss tikai vārdiem"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Pakalpojumu sniedzējs"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automātiski valodai"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Vispirms pievienojiet šī nodrošinātāja atslēgu lapā Izrunātie paraksti. Līdz tam brīdim pārlūkprogrammas balss saka vārdu."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Klausieties vārdu"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Šī balss neatbildēja, tāpēc tā vietā runāja pārlūkprogrammas balss."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Vārdu tēzaurs saka savus vārdus ar šo pašu balsi."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Izmantojiet šo balsi arī vārda pārvietošanai"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Saknes"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Parādiet vārdu karti"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Kartes veidošana…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Šim vārdam vēl nav kartītes."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Veidošanas kartes: $N$ no $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Noņems pēc $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Atsaukt"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Vai noņemt šo vārdu?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Noņemt"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Saglabāt"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Noņemt visus $LANG$ vārdus",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Vai noņemt visus $N$ $LANG$ vārdus no šī saraksta?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Izvēlieties"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Gatavs"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Atlasiet visu"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Noņemt atlasīto ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Vai noņemt $N$ vārdus?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Šie subtitri ir šādā valodā: $S$, ne $L$, ne $N$. Katra rindiņa tiek tulkota divreiz (valodā $L$ un $N$), tāpēc jūsu AI modelis saņem divreiz vairāk pieprasījumu, un apakšējā rinda var aizkavēties. Padoms: izvēlieties $L$ subtitrus atskaņotājā, ja tādi ir.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Šie subtitri ir šādā valodā: $S$, ne $L$, ne $N$. Katra rindiņa tiek tulkota divreiz (valodā $L$ un $N$), tāpēc apakšējā rinda var nedaudz aizkavēties. Padoms: izvēlieties $L$ subtitrus atskaņotājā, ja tādi ir.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Tā vietā rādīt $S$ (viens tulkojums)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Tulkojumi nāk lēnām: katra rinda tiek tulkota divās valodās. Viņi panāks. Lai uz pusi samazinātu gaidīšanas laiku, apakšējā rindā rādiet oriģinālos subtitrus (Opcijas, Tulkošanas valodas)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Tulkojumi nāk lēnām. Viņi panāks. Ja tas turpinās, jūsu tulkošanas pakalpojums var būt aizņemts vai ierobežot pieprasījumu skaitu (Opcijas, Tulkošanas pakalpojums)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Izcelsme"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Notiek $N$ vārdu noņemšana $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Tikai jauni vārdi"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Katrs vārds"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Noklusējums"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Aizmirstiet zināmos vārdus"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ zināmi vārdi",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Vai aizmirsāt katru vārdu, kas atzīmēts kā zināms?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Valoda, kuru es mācos"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Valoda, kuru jūs mācāties, vienmēr ir viena no divām līnijām. Subtitri, kas jau atrodas tajā, iegūst jūsu valodu; citiem subtitriem tiek nodrošināts tulkojums. Pakalpojumos Netflix un Crunchyroll tā subtitri tiek automātiski ieslēgti, kad tie ir pārraidei. Nav iestatīts: viss ir tulkots jūsu valodā."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Tas pats, kas audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Balss ātrums = video ātrums, tieši tā"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Katra balss (pārlūkprogramma vai mākonis, ElevenLabs iekļauta) runā tieši video ātrumā ,  no 0,25 x līdz 4 x, ar tādu pašu skaļumu. Gara rinda īslaicīgi palēnina video, nevis paātrina balsi. Izslēgts: balss runā normālā ātrumā un paātrina, lai ietilptu garās rindās."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "es mācos"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nav iestatīts"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Mana valoda"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Balss runā"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Valoda, kuru es mācos"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Mana valoda"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Velciet, lai palielinātu vai samazinātu subtitrus"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Pievienot vārdus: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Meklēt"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Eksportēt CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Eksportēt Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Fails › Importēt, izvēlieties .txt failu. Priekšpusē: vārds. Mugura: pinjins un nozīme."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Noņemt"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "ciparu klasifikators"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "nozīmē"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "skaņu"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Ielādēt subtitru failu (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Subtitri agrāk (-0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Subtitri vēlāk (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Noņemiet subtitru failu"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Nevarēja nolasīt subtitrus no šī faila."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Izvēlieties šī videoklipa subtitru failu:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Šai versijai nav subtitru. Izvēlieties citu audio vai subtitru celiņu vai ielādējiet savu failu."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Avots: subtitri nav atrasti"
   },
   "thirdLineHint": {
     "message": "Piemēram, tikai angļu subtitri, kamēr mācies ķīniešu valodu: augšā ķīniešu valoda, apakšā tava valoda. Tad katra rinda tiek tulkota divreiz, tāpēc izmaksas (ar maksas MI modeli) un aizkave var pieaugt. Izslēgts: apakšā paliek pašu subtitru valoda."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Avots: $SITE$ subtitri ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Avots: fails $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Rāda: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"
