@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.3. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.4. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
 ## 🆕 New in 1.8
 
@@ -24,6 +24,15 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 | 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
 
 When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+**Fixed in 1.8.4**
+
+- **Sharper picture reading.** Small white lettering in a thin black border, a capital at the start of a line (I, Θ, Π), thin strokes (the left part of 情, a full stop) and white text on a grey box over a bright scene are now read. On our benchmark of 30 synthetic subtitle frames in Chinese, English, Greek and Japanese, 27 read exactly (22 in 1.8.3), the character error rate fell from 20% to 4%, and frames with no subtitles still give no reading. A line that leaves the picture while it is being read is no longer shown late.
+- **"Prefer the picture" means it.** With picture reading preferred for a site, Subtwin reads the picture even when the site has a subtitle layer of its own.
+- **Vimeo, Prime Video and Disney+.** A related video's preloaded settings on Vimeo no longer replace the subtitles of the one you watch; Prime Video works on amazon.nl, amazon.se and amazon.pl; on Disney+ the overlay mounts beside the player and the video's sound ducks under Spoken Captions again.
+- **Fewer false alarms.** A line skipped before it was spoken no longer counts as a voice failure, so the browser voice takes over only when the service really fails.
+- **Export and settings that keep their word.** An older export can no longer cancel a newer one, a reopened popup shows the result, and a loaded subtitle file is what gets exported. Settings: the custom voice server's preview, the model after deleting a key, the voice list after a language change, backup restore and the Thesaurus highlighting all behave.
+- **Easier to use.** Pause after each line holds the line it stopped on; pronunciation off keeps word cards; panels and toasts sit above the lines on every site; the player button follows full screen; the read area editor has Cancel, Escape and resizing; transcript rows work from the keyboard. About 3,400 interface strings that still showed in English are now translated (machine translated, a first pass) in every language.
 
 **New and fixed in 1.8.3**
 
