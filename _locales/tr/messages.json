@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Bir YouTube videosu açın, iki satır altyazı üzerinde belirecektir. Zaten bir videodaysanız sekmeyi yenileyin."
+    "message": "Bir video açın ve üzerinde iki çizgi belirir. Zaten bir tane kullanıyorsanız sekmeyi yeniden yükleyin."
   },
   "popupSummarize": {
     "message": "Bu videoyu özetle",

@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Ava YouTube'i video ja kaks rida ilmuvad sellele. Kui sa juba oled videolehel, värskenda vahelehte."
+    "message": "Avage video ja sellele ilmuvad kaks rida. Kui olete juba ühel, laadige vahekaart uuesti."
   },
   "popupSummarize": {
     "message": "Tee videost kokkuvõte",

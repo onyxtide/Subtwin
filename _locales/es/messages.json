@@ -1438,7 +1438,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Abre un vídeo de YouTube y aparecerán las dos líneas. Si ya estás en uno, recarga la pestaña."
+    "message": "Abre un vídeo y aparecen las dos líneas en él. Si ya estás en uno, recarga la pestaña."
   },
   "popupSummarize": {
     "message": "Resumir este vídeo",

@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "YouTube動画を開くと2行の字幕が表示されます。すでに動画ページにいる場合はタブを再読み込みしてください。"
+    "message": "ビデオを開くと、2 本の線が表示されます。すでにタブを使用している場合は、タブをリロードします。"
   },
   "popupSummarize": {
     "message": "この動画を要約",

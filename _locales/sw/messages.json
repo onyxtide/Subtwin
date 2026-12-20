@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Fungua video ya YouTube na mistari miwili itatokea juu yake. Kama tayari uko kwenye video, pakia upya kichupo."
+    "message": "Fungua video na mistari miwili itaonekana juu yake. Ikiwa tayari uko kwenye moja, pakia upya kichupo."
   },
   "secLayout": {
     "message": "Muundo"

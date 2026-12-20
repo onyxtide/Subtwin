@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "एखादा YouTube व्हिडिओ उघड आणि त्यावर दोन ओळी दिसतील. तू आधीच एखाद्या व्हिडिओवर असशील, तर टॅब रीलोड कर."
+    "message": "व्हिडिओ उघडा आणि त्यावर दोन ओळी दिसतात. तुम्ही आधीच एकावर असल्यास, टॅब रीलोड करा."
   },
   "secLayout": {
     "message": "मांडणी"

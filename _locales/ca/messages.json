@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Obre un vídeo de YouTube i les dues línies hi apareixeran. Si ja hi ets, torna a carregar la pestanya."
+    "message": "Obriu un vídeo i hi apareixeran les dues línies. Si ja esteu en un, torneu a carregar la pestanya."
   },
   "secLayout": {
     "message": "Disposició"

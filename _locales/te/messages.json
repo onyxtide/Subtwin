@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "ఒక YouTube వీడియోను తెరువు, దానిపై రెండు లైన్లు కనిపిస్తాయి. నువ్వు అప్పటికే ఒక వీడియోలో ఉంటే, ట్యాబ్‌ను రీలోడ్ చెయ్."
+    "message": "వీడియోను తెరవండి మరియు దానిపై రెండు పంక్తులు కనిపిస్తాయి. మీరు ఇప్పటికే ఒకదానిలో ఉంటే, ట్యాబ్‌ను మళ్లీ లోడ్ చేయండి."
   },
   "secLayout": {
     "message": "లేఅవుట్"

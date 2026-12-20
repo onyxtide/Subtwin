@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Open een YouTube-video en de twee regels verschijnen erop. Als je er al op een bent, vernieuw dan het tabblad."
+    "message": "Open een video en de twee lijnen verschijnen erop. Als u er al een heeft, laadt u het tabblad opnieuw."
   },
   "secLayout": {
     "message": "Indeling"

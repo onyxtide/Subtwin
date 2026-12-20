@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Buka video YouTube dan dua baris akan muncul di sana. Jika kamu sudah berada di halaman video, muat ulang tab."
+    "message": "Buka video dan dua garis muncul di sana. Jika Anda sudah menggunakannya, muat ulang tabnya."
   },
   "secLayout": {
     "message": "Tata letak"

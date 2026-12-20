@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Отвори YouTube видео и две линије ће се појавити на њему. Ако си већ на једном, поново учитај картицу."
+    "message": "Отворите видео и две линије се појављују на њему. Ако сте већ на једном, поново учитајте картицу."
   },
   "secLayout": {
     "message": "Распоред"
