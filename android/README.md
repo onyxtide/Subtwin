@@ -134,6 +134,14 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   OpenAI GPT-5 and GPT-6 are asked for no reasoning (GPT-OSS for low), and a
   field a server refuses is dropped and remembered for that model, as in the
   extension.
+  As in extension 1.8.5, the own-key engines (AI models, DeepL) also get the
+  up to three lines before, with the translations they got in the same
+  language, so pronouns, formality and names stay consistent (nothing after a
+  20 s pause; nothing for the free engine). The AI prompt knows automatic
+  captions (thinking sounds, mishearings) and keeps quotation marks. On YouTube
+  "mm" becomes "hmm" (not millimetres) and a line that is only a hesitation is
+  not translated. Plain `http://` addresses work only for a server on the
+  phone or the home network; anything else needs `https://`.
 
 - About tab: website, privacy policy, Chrome extension, source, feedback by
   email, and the PayPal and Ko-fi support links.
