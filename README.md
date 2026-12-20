@@ -163,7 +163,9 @@ native app: it reads the subtitles of the YouTube, Netflix, Crunchyroll, Prime
 Video, Disney+, Vimeo and bilibili apps (YouTube as text, the others with
 on-device OCR) and shows dual
 subtitles with pinyin and offline readings, word cards, recent lines and Spoken
-Captions over the video. Its word lists back up to the same file as the
+Captions over the video. Like the extension, it can translate subtitles that are
+in neither of your languages into yours, and tells you when a video shows no
+subtitles. Its word lists back up to the same file as the
 extension, so words move between Chrome and the phone. It is in testing; see
 [android/README.md](android/README.md).
 

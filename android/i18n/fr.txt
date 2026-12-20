@@ -119,3 +119,8 @@ prov_google|Google Traduction (gratuit, sans clé)
 prov_device|Traducteur du téléphone (gratuit, hors ligne)
 prov_custom|Personnalisé (compatible OpenAI) / IA locale
 tts_phone|Les voix de votre téléphone (gratuit)
+sw_third|Traduire dans ma langue quand les sous-titres ne sont dans aucune de mes langues
+third_hint|Par exemple, seulement des sous-titres en anglais pendant que vous apprenez le chinois : le chinois en haut et votre langue en bas. Chaque ligne est alors traduite deux fois, donc le coût (avec un modèle d'IA payant) et le délai peuvent augmenter. Désactivé : la langue des sous-titres reste en bas. Le panneau affiche la même case dans ce cas.
+third_check|Traduire dans ma langue (%1$s)
+note_no_subs|Aucun sous-titre trouvé. Activez les sous-titres dans l'appli vidéo (par exemple Audio et sous-titres sur Netflix) : Subtwin les lit à l'écran et ne peut pas les ajouter.
+note_no_subs_yt|Aucun sous-titre trouvé. Touchez CC dans le lecteur YouTube pour les activer : Subtwin les lit à l'écran et ne peut pas les ajouter.
