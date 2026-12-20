@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "เปิดวิดีโอ YouTube แล้วคำบรรยายสองบรรทัดจะปรากฏขึ้น หากคุณอยู่ในหน้าวิดีโออยู่แล้วให้รีเฟรชแท็บ"
+    "message": "เปิดวิดีโอแล้วเส้นสองเส้นปรากฏขึ้น หากคุณอยู่ในแท็บนั้นแล้ว ให้โหลดแท็บใหม่"
   },
   "popupSummarize": {
     "message": "สรุปวิดีโอนี้",

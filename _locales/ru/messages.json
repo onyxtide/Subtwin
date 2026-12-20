@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Откройте видео на YouTube, и на нем появятся две строчки субтитров. Если вы уже на странице с видео, обновите вкладку."
+    "message": "Откройте видео, и на нем появятся две линии. Если вы уже используете одну из них, перезагрузите вкладку."
   },
   "popupSummarize": {
     "message": "Краткое содержание видео",

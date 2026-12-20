@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "YouTube 동영상을 열면 두 줄의 자막이 나타납니다. 이미 동영상 페이지에 있다면 이 탭을 새로고침하세요."
+    "message": "비디오를 열면 두 줄이 나타납니다. 이미 탭을 사용 중이라면 탭을 다시 로드하세요."
   },
   "popupSummarize": {
     "message": "이 동영상 요약하기",

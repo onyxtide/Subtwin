@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Avaa YouTube-video, niin kaksi riviä ilmestyy sille. Jos olet jo sellaisella, päivitä välilehti."
+    "message": "Avaa video, ja siihen ilmestyvät kaksi riviä. Jos olet jo käytössä, lataa välilehti uudelleen."
   },
   "popupSummarize": {
     "message": "Tiivistä tämä video",

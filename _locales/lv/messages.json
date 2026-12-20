@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Atver YouTube video, un abas rindiņas parādīsies uz tā. Ja jau esi video lapā, pārlādē cilni."
+    "message": "Atveriet videoklipu, un tajā parādās divas rindiņas. Ja jau izmantojat vienu, atkārtoti ielādējiet cilni."
   },
   "secLayout": {
     "message": "Izkārtojums"

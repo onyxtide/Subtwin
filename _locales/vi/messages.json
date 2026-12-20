@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Mở một video YouTube và hai dòng phụ đề sẽ hiện lên. Nếu bạn đã ở trang video, hãy tải lại tab này."
+    "message": "Mở một video và hai dòng xuất hiện trên đó. Nếu bạn đã sử dụng một tab, hãy tải lại tab đó."
   },
   "popupSummarize": {
     "message": "Tóm tắt video này",

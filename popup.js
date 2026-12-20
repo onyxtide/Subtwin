@@ -680,7 +680,7 @@ async function paintEngineStatus() {
   // and staying quiet there is what this line used to do everywhere.
   if (!r || !r.ok || r.video === false) {
     el.textContent = t("backendStatusNoVideo",
-      "打开一个 YouTube 视频，两行字幕就会出现在上面。已经在视频页上的话，刷新一下这个标签页。");
+      "打开一个视频，两行字幕就会出现在上面。已经在视频页上的话，刷新一下这个标签页。");
     el.hidden = false;
     return;
   }

@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Deschide un videoclip YouTube și cele două rânduri vor apărea pe el. Dacă ești deja pe unul, reîncarcă fila."
+    "message": "Deschideți un videoclip și pe el apar cele două linii. Dacă sunteți deja pe unul, reîncărcați fila."
   },
   "popupSummarize": {
     "message": "Rezumă acest videoclip",
