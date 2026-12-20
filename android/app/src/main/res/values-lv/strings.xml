@@ -218,4 +218,8 @@
     <string name="skin_title">Šo ekrānu izskats</string>
     <string name="skin_default">Noklusējums</string>
     <string name="about_credits2">Rakstzīmju daļas: Make Me a Hanzi (LGPL-3.0). Teikumu piemēri: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll un citas lietotnes tiek nolasītas no ekrāna, kam nepieciešama operētājsistēma Android 11 vai jaunāka versija. YouTube darbojas šajā tālrunī.</string>
+    <string name="note_secure">Šī lietotne bloķē ekrānuzņēmumus, tāpēc Subtwin nevar šeit lasīt tās subtitrus. YouTube titri joprojām darbojas.</string>
+    <string name="words_more">Rādīt vairāk (palikuši %1$d)</string>
+    <string name="ocr_script_missing">Tālruņa lasītājs zina tikai latīņu, ķīniešu, japāņu, korejiešu un devanagaru burtus, tāpēc tas nevar lasīt %1$s. Izvēlieties iepriekš minēto AI lasītāju.</string>
 </resources>

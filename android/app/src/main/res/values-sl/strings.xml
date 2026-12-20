@@ -218,4 +218,8 @@
     <string name="skin_title">Videz teh zaslonov</string>
     <string name="skin_default">Privzeto</string>
     <string name="about_credits2">Deli pismenk: Make Me a Hanzi (LGPL-3.0). Zgledni stavki: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll in druge aplikacije se berejo z zaslona, ki potrebuje Android 11 ali novejši. YouTube deluje na tem telefonu.</string>
+    <string name="note_secure">Ta aplikacija blokira posnetke zaslona, zato Subtwin tukaj ne more brati svojih podnapisov. YouTube podnapisi še vedno delujejo.</string>
+    <string name="words_more">Pokaži več (še %1$d)</string>
+    <string name="ocr_script_missing">Čitalnik telefona pozna le latinske, kitajske, japonske, korejske in devanagarske črke, zato ne more brati %1$s. Zgoraj izberite bralnik AI.</string>
 </resources>

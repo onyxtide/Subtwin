@@ -218,4 +218,8 @@
     <string name="skin_title">Вигляд цих екранів</string>
     <string name="skin_default">Типовий</string>
     <string name="about_credits2">Частини ієрогліфів: Make Me a Hanzi (LGPL-3.0). Приклади речень: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll та інші програми зчитуються з екрана, для цього потрібна версія Android 11 або новіша. YouTube працює на цьому телефоні.</string>
+    <string name="note_secure">Ця програма блокує знімки екрана, тому Subtwin не може прочитати її субтитри тут. YouTube субтитри все ще працюють.</string>
+    <string name="words_more">Показати більше (залишилося %1$d)</string>
+    <string name="ocr_script_missing">Зчитувач телефону знає лише латинські, китайські, японські, корейські літери та літери деванагарі, тому він не може прочитати %1$s. Виберіть зчитувач AI вище.</string>
 </resources>

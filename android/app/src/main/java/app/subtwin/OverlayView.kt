@@ -5,8 +5,10 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.os.Build
 import android.text.TextPaint
 import android.util.TypedValue
 import android.view.MotionEvent
@@ -26,6 +28,15 @@ import kotlin.math.max
 class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
 
     var learnTokens: List<Token> = emptyList()
+        set(v) {
+            field = v
+            // A new line while a phrase is being marked: its word indexes belong to the old line.
+            if (phrasing || phraseFrom >= 0) {
+                phrasing = false
+                phraseFrom = -1
+                phraseTo = -1
+            }
+        }
     var showReadingFor: (Token) -> Boolean = { true }
     var lineReading: String = ""
     var mineText: String = ""
@@ -131,7 +142,8 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private val voiceChip = RectF()
     private val linesChip = RectF()
     private val pad get() = 10 * d
-    private val chipH get() = 30 * d
+    // 34 dp: easier to hit than 30 over a moving video, still small on the panel.
+    private val chipH get() = 34 * d
     private var usedW = 0f
     private var mineTopY = 0f
     private var readingTopY = 0f
@@ -185,7 +197,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private fun thirdW() = if (thirdLabel.isBlank()) 0f else thirdBox + 8 * d + thirdP.measureText(thirdLabel)
 
     private val voiceLabel get() = if (voiceOn) voiceOnLabel else voiceOffLabel
-    private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + chipP.measureText(linesLabel) + 3 * 24 * d + 16 * d
+    private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + chipP.measureText(linesLabel) + 3 * 24 * d + 20 * d
 
     /** Arabic, Hebrew, Persian, Urdu...: words run right to left. */
     private fun rtl(): Boolean {
@@ -296,9 +308,21 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             maxOf(noteP.measureText(note), diagP.measureText(diag), chipsW(), thirdW()),
             140 * d,
         ) + 2 * pad + 2 * d
-        val w = minOf(maxW, wantW)
+        // Never narrower than the three chips (a narrow panel pushed "Lines" off its left edge).
+        val w = maxOf(minOf(maxW, wantW), minOf(chipsW() + 2 * pad, resources.displayMetrics.widthPixels.toFloat()))
         val hh = layout(w)
         setMeasuredDimension(w.toInt(), hh.toInt())
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        // A sideways slide over the words marks a phrase; near the screen's side Android
+        // took it as the back gesture and closed the video. The words are kept from it.
+        if (Build.VERSION.SDK_INT >= 29) {
+            val u = RectF()
+            for (b in boxes) if (b.token.isWord) u.union(b.rect)
+            systemGestureExclusionRects = if (u.isEmpty) emptyList() else listOf(Rect(u.left.toInt(), u.top.toInt(), u.right.toInt(), u.bottom.toInt()))
+        }
     }
 
     override fun onDraw(c: Canvas) {
@@ -317,9 +341,9 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         val vw = chipP.measureText(voiceLabel) + 24 * d
         voiceChip.set(w - pad - vw, top, w - pad, top + chipH)
         val pw = chipP.measureText(pairLabel) + 24 * d
-        pairChip.set(voiceChip.left - 8 * d - pw, top, voiceChip.left - 8 * d, top + chipH)
+        pairChip.set(voiceChip.left - 10 * d - pw, top, voiceChip.left - 10 * d, top + chipH)
         val lw = chipP.measureText(linesLabel) + 24 * d
-        linesChip.set(pairChip.left - 8 * d - lw, top, pairChip.left - 8 * d, top + chipH)
+        linesChip.set(pairChip.left - 10 * d - lw, top, pairChip.left - 10 * d, top + chipH)
         val textOff = base(chipP) - h(chipP) / 2
         c.drawRoundRect(pairChip, chipH / 2, chipH / 2, chipOff)
         chipP.color = Color.rgb(242, 118, 107)
@@ -460,6 +484,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         if (phraseFrom < 0 || phraseTo < 0) return null
         val a = minOf(phraseFrom, phraseTo)
         val z = maxOf(phraseFrom, phraseTo)
+        if (z >= learnTokens.size) return null
         val part = learnTokens.subList(a, z + 1)
         val text = part.joinToString("") { it.text }.trim()
         if (text.isEmpty()) return null
@@ -471,8 +496,10 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop
 
     private fun hit(r: RectF, x: Float, y: Float): Boolean {
-        val s = 6 * d
-        return x >= r.left - s && x <= r.right + s && y >= r.top - s && y <= r.bottom + s
+        // Wider above and below than sideways, so two chips never share a touch.
+        val sx = 4 * d
+        val sy = 8 * d
+        return x >= r.left - sx && x <= r.right + sx && y >= r.top - sy && y <= r.bottom + sy
     }
 
     // Pinch: the whole panel grows or shrinks (text size and width together).

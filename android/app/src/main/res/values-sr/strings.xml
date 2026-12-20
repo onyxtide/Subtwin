@@ -218,4 +218,8 @@
     <string name="skin_title">Изглед ових екрана</string>
     <string name="skin_default">Подразумевано</string>
     <string name="about_credits2">Делови знакова: Make Me a Hanzi (LGPL-3.0). Примери реченица: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll и друге апликације се читају са екрана, за шта је потребан Андроид 11 или новији. YouTube ради на овом телефону.</string>
+    <string name="note_secure">Ова апликација блокира снимке екрана, тако да Subtwin не може овде да чита своје титлове. YouTube титлова и даље ради.</string>
+    <string name="words_more">Прикажи још (преостало %1$d)</string>
+    <string name="ocr_script_missing">Читач телефона зна само латинична, кинеска, јапанска, корејска и деванагари слова, тако да не може да чита %1$s. Изаберите АИ читач изнад.</string>
 </resources>

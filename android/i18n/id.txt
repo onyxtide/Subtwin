@@ -212,3 +212,7 @@ ocr_area_hint|Untuk mengatur area baca secara manual: putar video, ketuk Garis p
 skin_title|Tampilan layar ini
 skin_default|Bawaan
 about_credits2|Bagian karakter: Make Me a Hanzi (LGPL-3.0). Contoh kalimat: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll dan aplikasi lainnya dibaca dari layar, yang memerlukan Android 11 atau lebih baru. YouTube berfungsi di ponsel ini.
+note_secure|Aplikasi ini memblokir tangkapan layar, jadi Subtwin tidak dapat membaca subjudulnya di sini. YouTube teks masih berfungsi.
+words_more|Tampilkan lagi (%1$d tersisa)
+ocr_script_missing|Pembaca ponsel hanya mengetahui huruf Latin, China, Jepang, Korea, dan Dewanagari, sehingga tidak dapat membaca %1$s. Pilih pembaca AI di atas.

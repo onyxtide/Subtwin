@@ -212,3 +212,7 @@ ocr_area_hint|Okuma alanını elle ayarlamak için: bir video oynat, paneldeki S
 skin_title|Bu ekranların görünümü
 skin_default|Varsayılan
 about_credits2|Karakter parçaları: Make Me a Hanzi (LGPL-3.0). Örnek cümleler: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll ve diğer uygulamalar ekrandan okunur; bunun için Android 11 veya daha yenisi gerekir. YouTube bu telefonda çalışır.
+note_secure|Bu uygulama ekran görüntüsünü engelliyor, bu yüzden Subtwin altyazılarını burada okuyamıyor. YouTube altyazıları çalışmaya devam ediyor.
+words_more|Daha fazla göster (%1$d kaldı)
+ocr_script_missing|Telefonun okuyucusu yalnızca Latin, Çin, Japon, Kore ve Devanagari harflerini tanır, bu yüzden %1$s okuyamaz. Yukarıdan yapay zekâ okuyucusunu seçin.

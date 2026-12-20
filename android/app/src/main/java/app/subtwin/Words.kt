@@ -26,7 +26,7 @@ object Words {
 
     private var list: MutableList<Word>? = null
     private lateinit var file: File
-    private val listeners = mutableListOf<() -> Unit>()
+    private val listeners = java.util.concurrent.CopyOnWriteArrayList<() -> Unit>()
     private val writer = Executors.newSingleThreadExecutor()
 
     @Synchronized
@@ -41,8 +41,8 @@ object Words {
                     val o = a.getJSONObject(i)
                     l.add(
                         Word(
-                            o.getString("w"), o.optString("lang"), o.optString("r"), o.optString("t"),
-                            o.optBoolean("k"), o.optLong("time"), o.optString("ctx"), o.optString("ctxTr")
+                            o.getString("w"), o.str("lang"), o.str("r"), o.str("t"),
+                            o.optBoolean("k"), o.optLong("time"), o.str("ctx"), o.str("ctxTr")
                         )
                     )
                 }
@@ -137,7 +137,7 @@ object Words {
             } catch (_: Exception) {
             }
         }
-        listeners.toList().forEach { it() }
+        listeners.forEach { it() }
     }
 
     fun listen(l: () -> Unit) = listeners.add(l)
@@ -207,7 +207,7 @@ object Words {
         } catch (_: Exception) {
             return -1
         }
-        if (o.optString("app") != "subtwin") return -1
+        if (o.str("app") != "subtwin") return -1
         val local = o.optJSONObject("local") ?: return -1
         val info = local.optJSONObject("knownInfo") ?: JSONObject()
         val study = local.optJSONObject("studyInfo") ?: JSONObject()
@@ -223,23 +223,23 @@ object Words {
                     val sc = Character.UnicodeScript.of(it.code)
                     sc == Character.UnicodeScript.HIRAGANA || sc == Character.UnicodeScript.KATAKANA
                 }
-                val lang = e.optString("l").ifBlank { if (kana) "ja" else if (han) "zh-CN" else fallbackLang }
+                val lang = e.str("l").ifBlank { if (kana) "ja" else if (han) "zh-CN" else fallbackLang }
                 val t = e.optLong("t").takeIf { it > 0 } ?: System.currentTimeMillis()
                 val have = find(w, lang)
                 if (have == null) {
                     l.add(
                         Word(
-                            w, lang, e.optString("py"), e.optString("tr"), isKnown, t,
-                            e.optString("sent"), e.optString("sentTr")
+                            w, lang, e.str("py"), e.str("tr"), isKnown, t,
+                            e.str("sent"), e.str("sentTr")
                         )
                     )
                     added++
                 } else {
-                    if (have.reading.isBlank()) have.reading = e.optString("py")
-                    if (have.translation.isBlank()) have.translation = e.optString("tr")
-                    if (have.ctx.isBlank() && e.optString("sent").isNotBlank()) {
-                        have.ctx = e.optString("sent")
-                        have.ctxTr = e.optString("sentTr")
+                    if (have.reading.isBlank()) have.reading = e.str("py")
+                    if (have.translation.isBlank()) have.translation = e.str("tr")
+                    if (have.ctx.isBlank() && e.str("sent").isNotBlank()) {
+                        have.ctx = e.str("sent")
+                        have.ctxTr = e.str("sentTr")
                     }
                     if (t > have.time) {
                         have.known = isKnown
@@ -252,14 +252,14 @@ object Words {
                 // A backup from this app: every word with its own language.
                 for (i in 0 until whole.length()) {
                     val a = whole.optJSONObject(i) ?: continue
-                    val e = JSONObject().put("l", a.optString("lang")).put("py", a.optString("r"))
-                        .put("tr", a.optString("t")).put("t", a.optLong("time"))
-                        .put("sent", a.optString("ctx")).put("sentTr", a.optString("ctxTr"))
-                    take(a.optString("w"), e, a.optBoolean("k"))
+                    val e = JSONObject().put("l", a.str("lang")).put("py", a.str("r"))
+                        .put("tr", a.str("t")).put("t", a.optLong("time"))
+                        .put("sent", a.str("ctx")).put("sentTr", a.str("ctxTr"))
+                    take(a.str("w"), e, a.optBoolean("k"))
                 }
             } else {
                 for (i in 0 until known.length()) {
-                    val w = known.optString(i)
+                    val w = known.str(i)
                     take(w, info.optJSONObject(w) ?: JSONObject(), true)
                 }
                 for (w in study.keys()) take(w, study.optJSONObject(w) ?: JSONObject(), false)

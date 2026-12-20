@@ -212,3 +212,7 @@ ocr_area_hint|若要手動設定閱讀區域：播放視頻，點擊面板上的
 skin_title|這些頁面的外觀
 skin_default|預設
 about_credits2|漢字部件：Make Me a Hanzi（LGPL-3.0）。例句：Tatoeba（CC BY 2.0 FR）。
+note_old_android|從螢幕讀取 Netflix、Crunchyroll 和其他應用程序，需要 Android 11 或更高版本。 YouTube 可以在這支手機上使用。
+note_secure|此應用程式會阻止螢幕截圖，因此 Subtwin 無法在此處讀取其字幕。 YouTube 字幕仍然有效。
+words_more|顯示更多（剩下 %1$d 個）
+ocr_script_missing|手機內建的辨識只認得拉丁、中文、日文、韓文和天城文字母，所以讀不了%1$s。請在上方選擇 AI 辨識。

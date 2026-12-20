@@ -8,7 +8,9 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
@@ -23,12 +25,14 @@ import kotlin.math.abs
  * this orientation; Automatic goes back to Subtwin's own guess.
  *
  * [start] is the area in screen pixels; [onDone] gets the area in screen pixels,
- * null for Automatic, and is not called on Cancel.
+ * null for Automatic, and is not called on Cancel. [skin] colours it as the app's
+ * screens; [top] keeps the buttons below the status bar and the camera. Back cancels.
  */
 @SuppressLint("ViewConstructor")
 class AreaView(
     ctx: Context, start: Rect, hint: String, save: String, auto: String, cancel: String,
     private val onDone: (Rect?) -> Unit, private val onCancel: () -> Unit,
+    skin: Skins.Skin = Skins.get("default"), top: Int = 0,
 ) : FrameLayout(ctx) {
     private val d = resources.displayMetrics.density
     private val box = RectF(start)
@@ -37,11 +41,11 @@ class AreaView(
     private val frame = object : View(ctx) {
         private val dim = Paint().apply { color = Color.argb(120, 0, 0, 0) }
         private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(92, 200, 200)
+            color = skin.second
             style = Paint.Style.STROKE
             strokeWidth = 3 * d
         }
-        private val knob = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(92, 200, 200) }
+        private val knob = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = skin.second }
 
         override fun onDraw(c: Canvas) {
             val w = width.toFloat()
@@ -51,11 +55,27 @@ class AreaView(
             c.drawRect(0f, box.top, box.left, box.bottom, dim)
             c.drawRect(box.right, box.top, w, box.bottom, dim)
             c.drawRoundRect(box, 6 * d, 6 * d, edge)
+            keepFromBackGesture()
             val r = 7 * d
             for (x in listOf(box.left, box.centerX(), box.right)) for (y in listOf(box.top, box.centerY(), box.bottom)) {
                 if (x == box.centerX() && y == box.centerY()) continue
                 c.drawCircle(x, y, r, knob)
             }
+        }
+
+        /**
+         * Dragging the left or right edge near the side of the screen started Android's
+         * back gesture, which closed the video. Those edges are kept from it.
+         */
+        private fun keepFromBackGesture() {
+            if (Build.VERSION.SDK_INT < 29) return
+            val g = (28 * d).toInt()
+            val t = (box.top - g).toInt()
+            val b = (box.bottom + g).toInt()
+            systemGestureExclusionRects = listOf(
+                Rect((box.left - g).toInt(), t, (box.left + g).toInt(), b),
+                Rect((box.right - g).toInt(), t, (box.right + g).toInt(), b),
+            )
         }
 
         // Which edges a press holds: 1 left, 2 top, 4 right, 8 bottom; 16 = the whole box.
@@ -116,14 +136,15 @@ class AreaView(
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding((12 * d).toInt(), (10 * d).toInt(), (12 * d).toInt(), (10 * d).toInt())
             background = GradientDrawable().apply {
-                setColor(Color.argb(230, 28, 22, 56))
+                setColor(Color.argb(235, Color.red(skin.surface), Color.green(skin.surface), Color.blue(skin.surface)))
+                setStroke((1 * d).toInt(), skin.line)
                 cornerRadius = 16 * d
             }
         }
         bar.addView(TextView(ctx).apply {
             text = hint
             textSize = 14f
-            setTextColor(Color.WHITE)
+            setTextColor(skin.txt)
             gravity = Gravity.CENTER
         })
         val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, (8 * d).toInt(), 0, 0) }
@@ -131,9 +152,9 @@ class AreaView(
             text = label
             textSize = 14f
             isAllCaps = false
-            setTextColor(if (primary) Color.rgb(18, 14, 38) else Color.WHITE)
+            setTextColor(if (primary) skin.bg else skin.txt)
             background = GradientDrawable().apply {
-                setColor(if (primary) Color.rgb(92, 200, 200) else Color.rgb(44, 36, 84))
+                setColor(if (primary) skin.second else skin.line)
                 cornerRadius = 22 * d
             }
             minHeight = (44 * d).toInt()
@@ -147,8 +168,22 @@ class AreaView(
         row.addView(btn(cancel, false) { onCancel() }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, (44 * d).toInt()))
         bar.addView(row)
         addView(bar, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
-            topMargin = (24 * d).toInt()
+            topMargin = maxOf((24 * d).toInt(), top)
         })
+        isFocusableInTouchMode = true
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        requestFocus()
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_UP) onCancel()
+            return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {

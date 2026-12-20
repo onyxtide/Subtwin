@@ -212,3 +212,7 @@ ocr_area_hint|Per configurar l'àrea de lectura a mà: reprodueix un vídeo, toc
 skin_title|Aspecte d'aquestes pantalles
 skin_default|Per defecte
 about_credits2|Parts dels caràcters: Make Me a Hanzi (LGPL-3.0). Frases d'exemple: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll i les altres aplicacions es llegeixen des de la pantalla, que necessita Android 11 o posterior. YouTube funciona en aquest telèfon.
+note_secure|Aquesta aplicació bloqueja les captures de pantalla, de manera que Subtwin no pot llegir els seus subtítols aquí. YouTube subtítols encara funcionen.
+words_more|Mostra'n més (en queden %1$d)
+ocr_script_missing|El lector del telèfon només sap lletres llatines, xineses, japoneses, coreanes i devanagari, de manera que no pot llegir %1$s. Trieu el lector AI a dalt.

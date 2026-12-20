@@ -218,4 +218,8 @@
     <string name="skin_title">Aspectul acestor ecrane</string>
     <string name="skin_default">Implicit</string>
     <string name="about_credits2">Părțile caracterelor: Make Me a Hanzi (LGPL-3.0). Propoziții exemplu: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll și celelalte aplicații sunt citite de pe ecran, care necesită Android 11 sau mai nou. YouTube funcționează pe acest telefon.</string>
+    <string name="note_secure">Această aplicație blochează capturile de ecran, așa că Subtwin nu poate citi subtitrările aici. YouTube subtitrări încă funcționează.</string>
+    <string name="words_more">Afișați mai multe (%1$d rămase)</string>
+    <string name="ocr_script_missing">Cititorul telefonului știe doar litere latină, chineză, japoneză, coreeană și devanagari, așa că nu poate citi %1$s. Alegeți cititorul AI de mai sus.</string>
 </resources>
