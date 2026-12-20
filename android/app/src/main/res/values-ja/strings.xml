@@ -218,4 +218,8 @@
     <string name="skin_title">この画面の見た目</string>
     <string name="skin_default">標準</string>
     <string name="about_credits2">漢字の部品：Make Me a Hanzi（LGPL-3.0）。例文：Tatoeba（CC BY 2.0 FR）。</string>
+    <string name="note_old_android">Netflix、Crunchyroll などのアプリは画面から読み取るため、Android 11 以降が必要です。この端末でも YouTube は使えます。</string>
+    <string name="note_secure">このアプリはスクリーンショットを禁止しているため、Subtwin はここで字幕を読めません。YouTube の字幕は引き続き使えます。</string>
+    <string name="words_more">さらに表示（残り %1$d）</string>
+    <string name="ocr_script_missing">端末の文字認識はラテン文字・中国語・日本語・韓国語・デーヴァナーガリーにしか対応していないため、%1$s を読めません。上で AI リーダーを選んでください。</string>
 </resources>

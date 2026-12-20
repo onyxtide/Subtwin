@@ -218,4 +218,8 @@
     <string name="skin_title">Näiden näkymien ulkoasu</string>
     <string name="skin_default">Oletus</string>
     <string name="about_credits2">Merkkien osat: Make Me a Hanzi (LGPL-3.0). Esimerkkilauseet: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll ja muut sovellukset luetaan näytöltä, joka vaatii Android 11:n tai uudemman. YouTube toimii tässä puhelimessa.</string>
+    <string name="note_secure">Tämä sovellus estää kuvakaappaukset, joten Subtwin ei voi lukea sen tekstityksiä täällä. YouTube captions still work.</string>
+    <string name="words_more">Näytä lisää (%1$d jäljellä)</string>
+    <string name="ocr_script_missing">Puhelimen lukija osaa vain latinaa, kiinaa, japania, koreaa ja devanagari kirjaimia, joten se ei voi lukea %1$s. Valitse ylhäältä AI-lukija.</string>
 </resources>

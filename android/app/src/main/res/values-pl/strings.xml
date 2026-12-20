@@ -218,4 +218,8 @@
     <string name="skin_title">Wygląd tych ekranów</string>
     <string name="skin_default">Domyślny</string>
     <string name="about_credits2">Części znaków: Make Me a Hanzi (LGPL-3.0). Przykładowe zdania: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll i pozostałe aplikacje odczytywane są z ekranu, który wymaga Androida 11 lub nowszego. YouTube działa na tym telefonie.</string>
+    <string name="note_secure">Ta aplikacja blokuje zrzuty ekranu, więc Subtwin nie może tutaj odczytać napisów. Napisy YouTube nadal działają.</string>
+    <string name="words_more">Pokaż więcej (pozostało: %1$d)</string>
+    <string name="ocr_script_missing">Czytnik telefonu zna tylko litery łacińskie, chińskie, japońskie, koreańskie i dewanagari, więc nie może odczytać %1$s. Wybierz czytnik AI powyżej.</string>
 </resources>

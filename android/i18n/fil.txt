@@ -212,3 +212,7 @@ ocr_area_hint|Para itakda ang read area sa pamamagitan ng kamay: mag-play ng vid
 skin_title|Itsura ng mga screen na ito
 skin_default|Default
 about_credits2|Mga bahagi ng karakter: Make Me a Hanzi (LGPL-3.0). Mga halimbawang pangungusap: Tatoeba (CC BY 2.0 FR).
+note_old_android|Binabasa ang Netflix, Crunchyroll at ang iba pang mga app mula sa screen, na nangangailangan ng Android 11 o mas bago. Gumagana ang YouTube sa teleponong ito.
+note_secure|Hinaharangan ng app na ito ang mga screenshot, kaya hindi mabasa ni Subtwin ang mga subtitle nito dito. Gumagana pa rin ang YouTube mga caption.
+words_more|Magpakita pa (%1$d ang natitira)
+ocr_script_missing|Latin, Chinese, Japanese, Korean at Devanagari letter lang ang alam ng reader ng telepono, kaya hindi nito mabasa ang %1$s. Piliin ang AI reader sa itaas.

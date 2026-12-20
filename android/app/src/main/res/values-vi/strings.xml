@@ -218,4 +218,8 @@
     <string name="skin_title">Giao diện của các màn hình này</string>
     <string name="skin_default">Mặc định</string>
     <string name="about_credits2">Bộ phận của chữ: Make Me a Hanzi (LGPL-3.0). Câu ví dụ: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll và các ứng dụng khác được đọc từ màn hình, cần có Android 11 trở lên. YouTube hoạt động trên điện thoại này.</string>
+    <string name="note_secure">Ứng dụng này chặn ảnh chụp màn hình nên Subtwin không thể đọc phụ đề tại đây. Phụ đề YouTube vẫn hoạt động.</string>
+    <string name="words_more">Hiển thị thêm (còn %1$d)</string>
+    <string name="ocr_script_missing">Đầu đọc của điện thoại chỉ biết chữ Latinh, tiếng Trung, tiếng Nhật, tiếng Hàn và chữ Devanagari nên không đọc được %1$s. Chọn trình đọc AI ở trên.</string>
 </resources>

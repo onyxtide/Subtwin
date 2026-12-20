@@ -218,4 +218,8 @@
     <string name="skin_title">这些页面的外观</string>
     <string name="skin_default">默认</string>
     <string name="about_credits2">汉字部件：Make Me a Hanzi（LGPL-3.0）。例句：Tatoeba（CC BY 2.0 FR）。</string>
+    <string name="note_old_android">Netflix、Crunchyroll 等其他应用要从屏幕读取字幕，这需要 Android 11 或更高版本。这部手机上 YouTube 可以使用。</string>
+    <string name="note_secure">此应用禁止截屏，所以 Subtwin 无法在这里读取它的字幕。YouTube 字幕仍可正常使用。</string>
+    <string name="words_more">显示更多（还剩 %1$d 个）</string>
+    <string name="ocr_script_missing">手机自带的识别只认拉丁、中文、日文、韩文和天城文字母，所以读不了%1$s。请在上方选择 AI 识别。</string>
 </resources>

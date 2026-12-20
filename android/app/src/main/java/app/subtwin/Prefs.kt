@@ -180,43 +180,51 @@ class Prefs(ctx: Context) {
         if (sync != null) {
             sync.optJSONArray("langPairs")?.let { a ->
                 val l = (0 until a.length()).mapNotNull { i ->
-                    a.optJSONObject(i)?.let { Pair(it.optString("learn"), it.optString("native")) }
+                    a.optJSONObject(i)?.let { Pair(it.str("learn"), it.str("native")) }
                 }.filter { it.learn.isNotBlank() && it.mine.isNotBlank() && it.learn != it.mine }
                 if (l.isNotEmpty()) {
                     pairs = l
-                    val cur = Pair(sync.optString("learnLang"), sync.optString("targetLang"))
+                    val cur = Pair(sync.str("learnLang"), sync.str("targetLang"))
                     activePair = l.indexOf(cur).coerceAtLeast(0)
                 }
             }
+            // No saved pairs (an older extension, or an empty list): its one pair.
+            val one = Pair(sync.str("learnLang"), sync.str("targetLang"))
+            if (one.learn.isNotBlank() && one.mine.isNotBlank() && one.learn != one.mine && one !in pairs) {
+                if ((sync.optJSONArray("langPairs")?.length() ?: 0) == 0) {
+                    pairs = listOf(one) + pairs
+                    activePair = 0
+                }
+            }
             if (sync.has("pairAuto")) pairAuto = sync.optBoolean("pairAuto")
-            sync.optString("toneColors").takeIf { it in listOf("off", "pinyin", "both") }?.let { toneColors = it }
+            sync.str("toneColors").takeIf { it in listOf("off", "pinyin", "both") }?.let { toneColors = it }
             if (sync.has("blurNative")) blurNative = sync.optBoolean("blurNative")
-            when (sync.optString("pinyinMode")) {
+            when (sync.str("pinyinMode")) {
                 "off" -> showReading = false
                 "unknown" -> { showReading = true; readingUnknownOnly = true }
                 "all" -> { showReading = true; readingUnknownOnly = false }
             }
-            when (sync.optString("thirdLine")) {
+            when (sync.str("thirdLine")) {
                 "native" -> thirdNative = true
                 "original" -> thirdNative = false
             }
             if (sync.has("ttsEnabled")) ttsOn = sync.optBoolean("ttsEnabled")
-            when (sync.optString("ttsRead")) {
+            when (sync.str("ttsRead")) {
                 "native" -> ttsRead = "mine"
                 "learn" -> ttsRead = "learn"
             }
             if (sync.has("cardPause")) cardPause = sync.optBoolean("cardPause")
             if (sync.has("shadowPause")) shadowPause = sync.optBoolean("shadowPause")
             if (sync.has("wordAi")) wordAi = sync.optBoolean("wordAi")
-            sync.optString("uiSkin").takeIf { id -> Skins.ALL.any { it.id == id } }?.let { uiSkin = it }
+            sync.str("uiSkin").takeIf { id -> Skins.ALL.any { it.id == id } }?.let { uiSkin = it }
         }
         if (phone != null) {
             val e = p.edit()
             for (k in PHONE_ONLY_BOOL) if (phone.has(k)) e.putBoolean(k, phone.optBoolean(k))
             for (k in PHONE_ONLY_INT) if (phone.has(k)) e.putInt(k, phone.optInt(k))
-            for (k in PHONE_ONLY_STR) if (phone.has(k)) e.putString(k, phone.optString(k))
+            for (k in PHONE_ONLY_STR) if (phone.has(k)) e.putString(k, phone.str(k))
             if (phone.has("fixedSpeed")) e.putFloat("fixedSpeed", phone.optDouble("fixedSpeed").toFloat())
-            phone.optJSONArray("appOff")?.let { a -> e.putStringSet("appOff", (0 until a.length()).map { a.optString(it) }.toSet()) }
+            phone.optJSONArray("appOff")?.let { a -> e.putStringSet("appOff", (0 until a.length()).map { a.str(it) }.toSet()) }
             e.apply()
         }
     }

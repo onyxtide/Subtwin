@@ -218,4 +218,8 @@
     <string name="skin_title">এই স্ক্রিনগুলোর চেহারা</string>
     <string name="skin_default">ডিফল্ট</string>
     <string name="about_credits2">অক্ষরের অংশ: Make Me a Hanzi (LGPL-3.0). উদাহরণ বাক্য: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll এবং অন্যান্য অ্যাপ্লিকেশানগুলি স্ক্রীন থেকে পড়া হয়, যার জন্য Android 11 বা তার নতুন সংস্করণ প্রয়োজন৷ YouTube এই ফোনে কাজ করে।</string>
+    <string name="note_secure">এই অ্যাপটি স্ক্রিনশট ব্লক করে, তাই Subtwin এখানে এর সাবটাইটেল পড়তে পারে না। YouTube ক্যাপশন এখনও কাজ করে৷</string>
+    <string name="words_more">আরও দেখান (%1$d বাকি)</string>
+    <string name="ocr_script_missing">ফোনের পাঠক শুধুমাত্র ল্যাটিন, চীনা, জাপানি, কোরিয়ান এবং দেবনাগরী অক্ষর জানে, তাই এটি %1$s পড়তে পারে না৷ উপরে AI রিডার বাছুন।</string>
 </resources>

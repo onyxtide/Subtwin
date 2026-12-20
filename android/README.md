@@ -24,7 +24,12 @@ dropped. The panel, the word card and the status bar (clock, battery) are blacke
 out of the screenshot before OCR, so they are never read, and only lines near the
 middle that look like words count (no age rating, no clock). While Netflix or
 Crunchyroll show their player controls or menus, OCR waits and the line on screen
-stays. A line that differs from the last one by an OCR slip (one character, or
+stays. Only the subtitle area is copied out of the screenshot (on the GPU, since
+0.9.1), lines are put in reading order, the thin strip reads the whole area again
+every eighth frame (so a two-line subtitle after a one-line one is read whole), and
+a fuller read of a line that was fading in replaces the half-formed first one. An
+app that blocks screenshots gets one notice and is asked again only every 30
+seconds. A line that differs from the last one by an OCR slip (one character, or
 满/滿) is not translated again, and a translation that is no longer needed is
 cancelled the moment the next subtitle arrives. The panel cannot sit on the subtitles
 (OCR could not see them under it): dropped there, it slides just above them.
@@ -114,7 +119,9 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
 - Reading from the picture (Start tab): the built-in reader (offline, free) or
   your own AI model, which reads any script (Greek, Cyrillic, Arabic, Thai...)
   and is asked only when the bright text in the subtitle strip changes, at most
-  every 1.5 seconds. The built-in reader's letters can be set by hand. The read
+  every 1.5 seconds. Bright scenes (sky, snow) are not taken for text, and the
+  picture sent is at most 1024 pixels wide. When the built-in reader cannot read
+  the language you learn, the settings say so. The built-in reader's letters can be set by hand. The read
   area can be set by hand for each app (play a video, Lines, Read area): drag the
   box onto the subtitles and its edges to fit; Automatic goes back.
 - Translation: free Google by default. When Google answers "too many requests",
