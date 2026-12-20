@@ -1313,7 +1313,7 @@
     "message": "L’adresse contient une clé. Retirez-la de l’adresse et collez-la dans le champ de clé API: l’adresse est synchronisée avec votre compte de navigateur, le champ de clé ne l’est pas."
   },
   "backendStatusNoTrack": {
-    "message": "Aucune piste de sous-titres n’a été trouvée pour cette vidéo, il n’y a donc rien à afficher.",
+    "message": "Aucun sous-titre trouvé pour cette vidéo. Activez-les dans le lecteur (bouton des sous-titres ou CC) ou chargez votre propre fichier de sous-titres.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Par exemple, seulement des sous-titres anglais pendant que vous apprenez le chinois : le chinois en haut et votre langue en bas. Chaque ligne est alors traduite deux fois, le coût (avec un modèle d'IA payant) et le délai peuvent donc augmenter. Désactivé : la langue des sous-titres reste en bas."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Traduire dans ma langue quand les sous-titres ne sont dans aucune de mes langues"
+  },
+  "menuThirdLine": {
+    "message": "Traduire dans ma langue ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Aucun sous-titre ne s'affiche. Subtwin utilise les sous-titres de la vidéo : activez-les dans le lecteur $SITE$ (bouton des sous-titres ou CC). Si la vidéo n'en a pas, chargez votre propre fichier de sous-titres.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Le service vocal des Sous-titres parlés ne fonctionne pas pour l'instant, c'est donc la voix du navigateur qui lit. Vérifiez-le dans les Paramètres."
+  },
+  "ttsStatusFallback": {
+    "message": "Votre service vocal ne fonctionne pas, c'est la voix du navigateur qui lit."
   }
 }

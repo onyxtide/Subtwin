@@ -1313,7 +1313,7 @@
     "message": "Die Adresse enthält einen Schlüssel. Nimm ihn aus der Adresse und füge ihn ins API-Schlüssel-Feld ein: die Adresse wird mit deinem Browserkonto synchronisiert, das Schlüsselfeld nicht."
   },
   "backendStatusNoTrack": {
-    "message": "Für dieses Video wurde keine Untertitelspur gefunden, daher gibt es nichts anzuzeigen.",
+    "message": "Für dieses Video wurden keine Untertitel gefunden. Schalte sie im Player ein (Untertitel- oder CC-Taste) oder lade deine eigene Untertiteldatei.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Zum Beispiel nur englische Untertitel, während du Chinesisch lernst: oben Chinesisch und unten deine Sprache. Jede Zeile wird dann zweimal übersetzt, daher können Kosten (mit einem kostenpflichtigen KI-Modell) und Verzögerung steigen. Aus: unten bleibt die Sprache der Untertitel selbst."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "In meine Sprache übersetzen, wenn die Untertitel in keiner meiner Sprachen sind"
+  },
+  "menuThirdLine": {
+    "message": "In meine Sprache übersetzen ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Es werden keine Untertitel angezeigt. Subtwin arbeitet mit den Untertiteln des Videos: Schalte sie im $SITE$-Player ein (Untertitel- oder CC-Taste). Hat das Video keine, lade deine eigene Untertiteldatei.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Der Sprachdienst für Gesprochene Untertitel funktioniert gerade nicht, deshalb liest die eigene Stimme des Browsers. Prüfe ihn in den Einstellungen."
+  },
+  "ttsStatusFallback": {
+    "message": "Dein Sprachdienst funktioniert nicht, deshalb liest die Stimme des Browsers."
   }
 }

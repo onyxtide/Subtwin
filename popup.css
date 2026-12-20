@@ -560,6 +560,7 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
   display: flex; align-items: center; gap: 8px;
   font-size: 14px; color: var(--txt); cursor: pointer;
 }
+.chk[hidden] { display: none; }
 /* Drawn, not native: an unchecked native box is a white stamp on the dark
    card even with accent-color (same trap the options page hit). */
 .chk input {

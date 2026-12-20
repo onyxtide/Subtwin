@@ -119,7 +119,7 @@
     "message": "Ennek a videónak a felirata már a fordítás nyelvén van: nincs mit fordítani."
   },
   "backendStatusNoTrack": {
-    "message": "Ehhez a videóhoz nem található feliratsáv, így nincs mit megjeleníteni.",
+    "message": "Ehhez a videóhoz nem található felirat. Kapcsold be a lejátszóban (felirat vagy CC gomb), vagy tölts be saját feliratfájlt.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Például csak angol felirat, miközben kínait tanulsz: fent kínai, lent a saját nyelved. Ilyenkor minden sort kétszer fordít, így a költség (fizetős MI-modellnél) és a késés nőhet. Kikapcsolva: lent a felirat saját nyelve marad."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Fordítás a nyelvemre, ha a felirat egyik nyelvemen sem érhető el"
+  },
+  "menuThirdLine": {
+    "message": "Fordítás a nyelvemre ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Nem látszik felirat. A Subtwin a videó saját feliratával dolgozik: kapcsold be a $SITE$ lejátszóban (felirat vagy CC gomb). Ha a videónak nincs felirata, tölts be saját feliratfájlt.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "A Felolvasott feliratok hangszolgáltatása most nem működik, ezért a böngésző saját hangja olvas helyette. Nézd meg a Beállításokban."
+  },
+  "ttsStatusFallback": {
+    "message": "A hangszolgáltatásod nem működik, ezért a böngésző hangja olvas."
   }
 }

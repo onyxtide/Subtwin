@@ -119,7 +119,7 @@
     "message": "This video's subtitles are already in your translation language: nothing to translate."
   },
   "backendStatusNoTrack": {
-    "message": "No caption track was found for this video, so there is nothing to show.",
+    "message": "No subtitles were found for this video. Turn them on in the player (the subtitles or CC button), or load your own subtitle file.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1534,21 +1534,9 @@
     "message": "Source: no subtitles found",
     "description": "Player menu header."
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language",
-    "description": "Options: what the second line shows when the subtitles are in neither the learning language nor the user's own."
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)",
-    "description": "Options choice."
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles",
-    "description": "Options choice."
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English.",
-    "description": "Options hint under the setting."
+    "message": "For example only English subtitles while you learn Chinese: Chinese on top and your language below. Each line is then translated twice, so cost (with a paid AI model) and delay may rise. Off: the subtitles' own language stays below.",
+    "description": "Options hint under that switch."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -2079,5 +2067,35 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Translate into my language when the subtitles are in neither of my languages",
+    "description": "Switch (Options, popup): when the subtitles are in neither the learning language nor the user's own, translate the lower line into the user's own language too."
+  },
+  "menuThirdLine": {
+    "message": "Translate into my language ($LANG$)",
+    "description": "Player menu checkbox, shown only when the subtitles are in neither of the user's languages. $LANG$ = the user's own language.",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "No subtitles are showing. Subtwin works from the video's own subtitles: turn them on in the $SITE$ player (the subtitles or CC button). If this video has none, load your own subtitle file.",
+    "description": "Player notice when no subtitles came and none show on screen. $SITE$ = YouTube/Netflix/Prime Video...",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "The voice service for Spoken Captions is not working right now, so the browser's own voice is reading instead. Check it in Settings.",
+    "description": "Player notice: the chosen Spoken Captions voice service failed, the browser's voice reads instead (this video only)."
+  },
+  "ttsStatusFallback": {
+    "message": "Your voice service is not working, so the browser's voice is reading.",
+    "description": "Popup status line while the browser's voice stands in for a failed voice service."
   }
 }

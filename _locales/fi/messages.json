@@ -1313,7 +1313,7 @@
     "message": "Osoitteessa on avain. Poista se osoitteesta ja liitä se API-avainkenttään: osoite synkronoidaan selaintiliisi, avainkenttää ei."
   },
   "backendStatusNoTrack": {
-    "message": "Tälle videolle ei löytynyt tekstitysraitaa, joten näytettävää ei ole.",
+    "message": "Tälle videolle ei löytynyt tekstityksiä. Laita ne päälle soittimessa (tekstitys- tai CC-painike) tai lataa oma tekstitystiedosto.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Esimerkiksi vain englanninkieliset tekstitykset, kun opiskelet kiinaa: kiina ylhäällä ja oma kielesi alhaalla. Jokainen rivi käännetään silloin kahdesti, joten hinta (maksullisella tekoälymallilla) ja viive voivat kasvaa. Pois: alle jää tekstityksen oma kieli."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Käännä omalle kielelleni, kun tekstitykset eivät ole millään kielistäni"
+  },
+  "menuThirdLine": {
+    "message": "Käännä omalle kielelleni ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Tekstityksiä ei näy. Subtwin käyttää videon omia tekstityksiä: laita ne päälle $SITE$-soittimessa (tekstitys- tai CC-painike). Jos videossa ei ole niitä, lataa oma tekstitystiedosto.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Puhuttujen tekstitysten äänipalvelu ei toimi juuri nyt, joten selaimen oma ääni lukee sen sijaan. Tarkista se asetuksista."
+  },
+  "ttsStatusFallback": {
+    "message": "Äänipalvelusi ei toimi, joten selaimen ääni lukee."
   }
 }

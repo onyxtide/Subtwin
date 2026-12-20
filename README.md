@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.2. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.3. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
 ## 🆕 New in 1.8
 
@@ -24,6 +24,13 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 | 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
 
 When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+**New and fixed in 1.8.3**
+
+- **Your language even when the subtitles are in neither of yours.** With only English subtitles while you learn Chinese, Subtwin shows Chinese on top and your own language below, each translated from the English. It is now one switch in the popup and in Settings (*Translate into my language when the subtitles are in neither of my languages*), and a checkbox in the player menu that appears only on such a video. Each line is then translated twice, so a paid AI model costs more and the lower line can lag; switch it off to keep the subtitles' own language below.
+- **Word cards stay on screen.** A long word card no longer runs off the top of the window when the page is scrolled or the line sits low. It opens above the word when it fits there, below when it fits there, and otherwise on the roomier side, cut to fit and scrollable inside.
+- **"Turn the subtitles on" said out loud.** Subtwin works from the video's own subtitles. When none come and none show on screen for a while of playing (subtitles off in the player, or a video without any), a notice says so, names the site's player and offers to load your own subtitle file, instead of an empty overlay that looks like a translation fault.
+- **Spoken Captions never fall silent.** When your chosen voice service fails (no key, a refused key, no audio, no network), the browser's own voice reads instead for the rest of that video, a notice says so with a link to Settings, and the popup shows it. Your choice in Settings stays as it is: the service is tried again on the next video or as soon as you change its key or voice.
 
 **Fixed in 1.8.2**
 

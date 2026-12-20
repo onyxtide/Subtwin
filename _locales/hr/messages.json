@@ -119,7 +119,7 @@
     "message": "Titlovi ovog videa već su na jeziku prijevoda: nema što prevoditi."
   },
   "backendStatusNoTrack": {
-    "message": "Za ovaj video nije pronađena traka titlova, pa nema što prikazati.",
+    "message": "Za ovaj video nisu pronađeni titlovi. Uključi ih u playeru (gumb za titlove ili CC) ili učitaj vlastitu datoteku s titlovima.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Na primjer samo engleski titlovi dok učiš kineski: kineski gore i tvoj jezik dolje. Svaki se redak tada prevodi dvaput, pa cijena (s plaćenim AI modelom) i kašnjenje mogu porasti. Isključeno: dolje ostaje jezik samih titlova."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Prevodi na moj jezik kad titlovi nisu ni na jednom od mojih jezika"
+  },
+  "menuThirdLine": {
+    "message": "Prevodi na moj jezik ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Ne prikazuju se titlovi. Subtwin radi s titlovima samog videa: uključi ih u $SITE$ playeru (gumb za titlove ili CC). Ako video nema titlove, učitaj vlastitu datoteku s titlovima.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Glasovna usluga za Izgovorene titlove trenutačno ne radi, pa čita vlastiti glas preglednika. Provjeri je u Postavkama."
+  },
+  "ttsStatusFallback": {
+    "message": "Tvoja glasovna usluga ne radi, pa čita glas preglednika."
   }
 }

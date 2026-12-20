@@ -119,7 +119,7 @@
     "message": "De ondertitels van deze video staan al in je vertaaltaal: niets te vertalen."
   },
   "backendStatusNoTrack": {
-    "message": "Er is geen caption-spoor voor deze video gevonden, dus er is niets te tonen.",
+    "message": "Er zijn geen ondertitels gevonden voor deze video. Zet ze aan in de speler (knop voor ondertitels of CC) of laad je eigen ondertitelbestand.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Bijvoorbeeld alleen Engelse ondertitels terwijl je Chinees leert: Chinees bovenaan en jouw taal eronder. Elke regel wordt dan twee keer vertaald, dus de kosten (met een betaald AI-model) en de vertraging kunnen stijgen. Uit: onderaan blijft de taal van de ondertitels zelf staan."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Vertalen naar mijn taal als de ondertitels in geen van mijn talen zijn"
+  },
+  "menuThirdLine": {
+    "message": "Vertalen naar mijn taal ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Er worden geen ondertitels getoond. Subtwin werkt met de eigen ondertitels van de video: zet ze aan in de $SITE$-speler (knop voor ondertitels of CC). Heeft de video er geen, laad dan je eigen ondertitelbestand.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "De spraakdienst voor Gesproken ondertiteling werkt nu niet, dus leest de eigen stem van de browser. Controleer hem in Instellingen."
+  },
+  "ttsStatusFallback": {
+    "message": "Je spraakdienst werkt niet, dus leest de stem van de browser."
   }
 }

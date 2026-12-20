@@ -1313,7 +1313,7 @@
     "message": "Aadressis on võti. Eemalda see aadressist ja kleebi API võtme väljale: aadress sünkroonitakse sinu brauserikontoga, võtmeväli mitte."
   },
   "backendStatusNoTrack": {
-    "message": "Selle video jaoks ei leitud subtiitrirada, seega pole midagi näidata.",
+    "message": "Sellele videole ei leitud subtiitreid. Lülita need pleieris sisse (subtiitrite või CC nupp) või laadi oma subtiitrifail.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Näiteks ainult ingliskeelsed subtiitrid, kui õpid hiina keelt: üleval hiina keel ja all sinu keel. Iga rida tõlgitakse siis kaks korda, seega võivad hind (tasulise tehisintellekti mudeliga) ja viivitus kasvada. Väljas: all jääb subtiitrite enda keel."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Tõlgi minu keelde, kui subtiitrid pole üheski minu keeles"
+  },
+  "menuThirdLine": {
+    "message": "Tõlgi minu keelde ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Subtiitreid ei kuvata. Subtwin töötab video enda subtiitritega: lülita need $SITE$ pleieris sisse (subtiitrite või CC nupp). Kui videol neid pole, laadi oma subtiitrifail.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Kõneldud subtiitrite häleteenus ei tööta praegu, seega loeb brauseri enda hääl. Kontrolli seda seadetes."
+  },
+  "ttsStatusFallback": {
+    "message": "Sinu häleteenus ei tööta, seega loeb brauseri hääl."
   }
 }

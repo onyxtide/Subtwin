@@ -119,7 +119,7 @@
     "message": "এই ভিডিওর সাবটাইটেল ইতিমধ্যে তোমার অনুবাদের ভাষায়: অনুবাদ করার কিছু নেই।"
   },
   "backendStatusNoTrack": {
-    "message": "এই ভিডিওর কোনো ক্যাপশন ট্র্যাক পাওয়া যায়নি, তাই দেখানোর কিছু নেই।",
+    "message": "এই ভিডিওর কোনো সাবটাইটেল পাওয়া যায়নি। প্লেয়ারে সেগুলো চালু করো (সাবটাইটেল বা CC বোতাম), অথবা নিজের সাবটাইটেল ফাইল লোড করো।",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "যেমন চীনা শেখার সময় শুধু ইংরেজি সাবটাইটেল: উপরে চীনা, নিচে তোমার ভাষা। তখন প্রতিটি লাইন দুবার অনুবাদ হয়, তাই খরচ (পেইড AI মডেলে) ও দেরি বাড়তে পারে। বন্ধ থাকলে: নিচে সাবটাইটেলের নিজের ভাষাই থাকে।"
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "সাবটাইটেল আমার কোনো ভাষাতেই না থাকলে আমার ভাষায় অনুবাদ করো"
+  },
+  "menuThirdLine": {
+    "message": "আমার ভাষায় অনুবাদ করো ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "কোনো সাবটাইটেল দেখা যাচ্ছে না। Subtwin ভিডিওর নিজের সাবটাইটেল থেকে কাজ করে: $SITE$ প্লেয়ারে সেগুলো চালু করো (সাবটাইটেল বা CC বোতাম)। ভিডিওতে না থাকলে নিজের সাবটাইটেল ফাইল লোড করো।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "কথ্য ক্যাপশনের ভয়েস পরিষেবা এখন কাজ করছে না, তাই ব্রাউজারের নিজের ভয়েস পড়ছে। সেটিংসে এটি দেখে নাও।"
+  },
+  "ttsStatusFallback": {
+    "message": "তোমার ভয়েস পরিষেবা কাজ করছে না, তাই ব্রাউজারের ভয়েস পড়ছে।"
   }
 }
