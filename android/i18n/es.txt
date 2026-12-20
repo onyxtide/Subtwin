@@ -125,3 +125,62 @@ third_check|Traducir a mi idioma (%1$s)
 note_no_subs|No se encontraron subtítulos. Activa los subtítulos en la app de vídeo (por ejemplo, Audio y subtítulos en Netflix): Subtwin los lee de la pantalla y no puede añadirlos.
 note_no_subs_yt|No se encontraron subtítulos. Toca CC en el reproductor de YouTube para activarlos: Subtwin los lee de la pantalla y no puede añadirlos.
 voice_fallback|%1$s no respondió (%2$s). Por ahora lee la voz de tu teléfono, y Subtwin vuelve a probar %1$s en un minuto.
+tab_about|Acerca de
+sw_card_pause|Pausar el vídeo mientras hay una ficha de palabra abierta
+sw_shadow_pause|Pausar tras cada línea (para repetirla)
+pause_hint|Ambos usan reproducir y pausar de la app de vídeo, como los botones de los auriculares. Pulsa reproducir en la app de vídeo para seguir.
+apps_title|Apps
+apps_hint|Desactiva Subtwin en una app y déjalo activo en las demás.
+style_title|Estilo de línea
+style_default|Predeterminado
+style_cinema|Cine
+style_contrast|Alto contraste
+style_warm|Cálido
+style_custom|Personalizado
+col_white|Blanco
+col_gold|Dorado
+col_pale_yellow|Amarillo pálido
+col_yellow|Amarillo
+col_amber|Ámbar
+col_teal|Turquesa
+col_green|Verde
+col_coral|Coral
+col_lilac|Lila
+col_cream|Crema
+style_learn_colour|Color de la línea del idioma que aprendo
+style_mine_colour|Color de la línea de mi idioma
+sw_outline|Contorno oscuro alrededor de las letras
+sw_mine_top|Mi idioma encima de la línea que aprendo
+font_label|Fuente
+font_default|Predeterminada del teléfono
+font_sans|Sans serif
+font_condensed|Estrecha
+font_serif|Serif
+font_mono|Monoespaciada
+font_casual|Informal
+font_cursive|Manuscrita
+copy_hint|Mantén pulsado el panel para copiar las dos líneas.
+copied|Copiado
+about_privacy|Subtwin no tiene servidor propio y no cuenta nada. El texto de los subtítulos solo va a los servicios de traducción y voz que eliges, y tus claves se quedan en este teléfono.
+about_site|Sitio web
+about_privacy_link|Política de privacidad
+about_extension|Extensión de Chrome
+about_source|Código fuente
+about_feedback_title|Comentarios
+about_feedback|¿Has encontrado un error o tienes una idea? Escríbenos, llega directamente al desarrollador.
+about_feedback_btn|Enviar comentarios
+support_title|Apoya Subtwin
+support_body|Subtwin es gratis y seguirá siéndolo. Si te ayuda a aprender, una pequeña propina lo mantiene vivo.
+about_credits_title|Créditos
+about_credits|Diccionario chino: CC-CEDICT (CC BY-SA 4.0). Niveles HSK: Complete HSK Vocabulary. Reconocimiento de texto y traductor sin conexión: Google ML Kit, en el teléfono.
+word_add_title|Añadir una palabra
+word_add_hint|Palabra en %1$s
+word_add_btn|Añadir
+words_removed|%1$d palabras eliminadas
+undo|Deshacer
+words_select|Seleccionar
+words_select_done|Listo
+words_select_all|Seleccionar todo
+words_clear|Vaciar esta lista
+words_clear_q|¿Eliminar las %1$d palabras de esta lista?
+backup_settings_hint|La copia también guarda tus ajustes (nunca tus claves), y Restaurar los recupera.

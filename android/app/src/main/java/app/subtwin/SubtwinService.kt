@@ -18,6 +18,7 @@ import android.os.SystemClock
 import android.util.TypedValue
 import android.view.Display
 import android.view.Gravity
+import android.media.AudioManager
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -387,6 +388,11 @@ class SubtwinService : AccessibilityService() {
             return null
         }
         val (pkg, root) = found
+        // Turned off for this app in Settings: as if no video app were in front.
+        if (pkg in prefs.appOff) {
+            setForeground(null)
+            return null
+        }
         setForeground(pkg)
         val texts = HashSet<String>()
         val labels = ArrayList<Rect>()
@@ -762,6 +768,7 @@ class SubtwinService : AccessibilityService() {
             if (!fromOcr || empties >= 2) {
                 if (current.isNotEmpty()) {
                     current = ""
+                    shadowStop()
                     generation++
                     speaker.stop()
                     if (prefs.diag && fg != null) showDiagOnly() else hideOverlay()
@@ -776,6 +783,7 @@ class SubtwinService : AccessibilityService() {
             overlay?.note = ""
         }
         if (similar(t, current)) return
+        if (current.isNotEmpty()) shadowStop()
         current = t
         // A new caption hides the translation again, even when its text was revealed before.
         revealed = null
@@ -783,6 +791,35 @@ class SubtwinService : AccessibilityService() {
         val gen = ++generation
         val pair = prefs.pair
         work.execute { process(t, pair, gen) }
+    }
+
+    // ------------------------------------------------------------------ pausing the video
+
+    private val audioMgr by lazy { getSystemService(AudioManager::class.java) }
+
+    /** Play / pause the video app through a media key, as headphones do. */
+    private fun mediaKey(code: Int) {
+        try {
+            val now = SystemClock.uptimeMillis()
+            audioMgr.dispatchMediaKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, code, 0))
+            audioMgr.dispatchMediaKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, code, 0))
+        } catch (e: Exception) {
+            dlog("media key failed: ${e.message}")
+        }
+    }
+
+    /** The card paused the video, so closing it plays again (never a video paused by hand). */
+    private var cardPaused = false
+
+    /**
+     * Shadowing: a line just ended (it went away, or the next one replaced it), so the
+     * video pauses to let you repeat it. Play in the video app goes on to the next.
+     */
+    private fun shadowStop() {
+        if (!prefs.shadowPause || fg == null || ownWindowOpen()) return
+        if (!audioMgr.isMusicActive) return
+        // Spoken Captions still reading the line: let it finish first.
+        main.postDelayed({ if (fg != null) mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE) }, if (prefs.ttsOn) 900L else 150L)
     }
 
     /**
@@ -1035,6 +1072,17 @@ class SubtwinService : AccessibilityService() {
         o.invalidate()
     }
 
+    /** Long press on the panel: both lines to the clipboard. */
+    private fun copyLine() {
+        val r = lastLine ?: return
+        val text = listOf(r.learn, r.mine).filter { it.isNotBlank() && it != "\u2026" }.distinct().joinToString("\n")
+        if (text.isEmpty()) return
+        val cm = getSystemService(android.content.ClipboardManager::class.java)
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("Subtwin", text))
+        // Android 13+ shows its own "copied" notice; older phones get ours.
+        if (Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(this, getString(R.string.copied), android.widget.Toast.LENGTH_SHORT).show()
+    }
+
     private fun pairLabel(): String {
         val p = prefs.pair
         return "${p.learn.substringBefore('-').uppercase()} > ${p.mine.substringBefore('-').uppercase()}"
@@ -1098,6 +1146,7 @@ class SubtwinService : AccessibilityService() {
         o.linesLabel = getString(R.string.chip_lines)
         o.onLinesTap = { openHistory() }
         o.onReveal = { revealed = lastLine }
+        o.onLongPress = { copyLine() }
         o.onThirdTap = {
             prefs.thirdNative = !prefs.thirdNative
             o.thirdOn = prefs.thirdNative
@@ -1229,6 +1278,10 @@ class SubtwinService : AccessibilityService() {
     private fun removeCard() {
         card?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         card = null
+        if (cardPaused) {
+            cardPaused = false
+            mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY)
+        }
         cardGen++
     }
 
@@ -1239,6 +1292,11 @@ class SubtwinService : AccessibilityService() {
         val src = from ?: lastLine
         val lang = src?.learnLang ?: pair.learn
         val word = token.text.trim()
+        // Asked before the word is spoken: our own voice must not count as the video playing.
+        if (prefs.cardPause && !cardPaused && audioMgr.isMusicActive) {
+            cardPaused = true
+            mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE)
+        }
         if (prefs.tapSpeak) speaker.speak(word, lang, 0.9f)
         var translation = ""
         var reading = token.reading ?: ""

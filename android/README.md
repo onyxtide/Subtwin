@@ -64,6 +64,12 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
 - No subtitle for 15 seconds while a video plays: the panel says to turn
   subtitles on in the video app (CC in YouTube), since Subtwin reads them from
   the screen and cannot add them.
+- Line style (Start tab): presets (Default, Cinema, High contrast, Warm), a
+  colour for each line, a dark outline, your language above or below, and the
+  font. Long press the panel to copy both lines.
+- Pause the video while a word card is open, or after each line for
+  shadowing (both through the video app's own play and pause, like headphone
+  buttons). Subtwin can be turned off for single apps.
 - Lines chip: the last 40 lines, so a word that went by too fast can still be
   tapped. Active recall (optional): your language stays hidden as a "tap to
   show" pill until you tap it.
@@ -75,7 +81,10 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   shows every script) or a deck for Anki. Each saved word keeps the sentence it
   came from and its translation. Back up and Restore use the same file as the
   extension's Settings > About, so the word lists move between Chrome and the
-  phone; restoring only adds words.
+  phone; restoring only adds words. The backup also carries the settings (the
+  ones the extension shares under its own names, the phone's own apart; never
+  keys). Add a word by hand, or select several to mark or remove; Clear this
+  list has a 5 second Undo.
 - Spoken Captions: reads each line aloud, following the video speed (or a fixed
   speed), and turns the video down while it speaks (Android audio ducking, can
   be switched off). Voices: the phone's own (free), OpenAI-compatible server,
@@ -96,6 +105,9 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   OpenAI GPT-5 and GPT-6 are asked for no reasoning (GPT-OSS for low), and a
   field a server refuses is dropped and remembered for that model, as in the
   extension.
+
+- About tab: website, privacy policy, Chrome extension, source, feedback by
+  email, and the PayPal and Ko-fi support links.
 
 ## Modules
 

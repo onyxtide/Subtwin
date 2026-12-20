@@ -37,6 +37,11 @@ object Providers {
         Tr("google", "Google Translate (free, no key)", "google", Tier.FREE, "https://translate.googleapis.com", "", needsKey = false),
         Tr("device", "Phone translator (free, offline)", "device", Tier.FREE, "", "", needsKey = false),
         Tr("custom", "Custom (OpenAI-compatible) / Local AI", "llm", Tier.FREE, "", "", needsKey = false, editableBase = true),
+        // Local AI on a computer in the same Wi-Fi: "localhost" is the phone itself, so
+        // the address needs the computer's own (for example http://192.168.1.10:11434/v1),
+        // and Ollama must listen on the network (OLLAMA_HOST=0.0.0.0).
+        Tr("ollama", "Ollama (local AI)", "llm", Tier.FREE, "http://192.168.1.10:11434/v1", "", needsKey = false, editableBase = true),
+        Tr("lmstudio", "LM Studio (local AI)", "llm", Tier.FREE, "http://192.168.1.10:1234/v1", "", needsKey = false, editableBase = true),
         Tr(
             "gemini", "Google Gemini", "llm", Tier.GLOBAL,
             "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-flash-lite-latest",

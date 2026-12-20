@@ -125,3 +125,62 @@ third_check|翻译成我的语言（%1$s）
 note_no_subs|没有找到字幕。请在视频 App 里打开字幕（例如 Netflix 的「音频和字幕」）：Subtwin 从屏幕上读取字幕，无法自己添加。
 note_no_subs_yt|没有找到字幕。请点 YouTube 播放器里的 CC 打开字幕：Subtwin 从屏幕上读取字幕，无法自己添加。
 voice_fallback|%1$s 没有响应（%2$s）。暂时用手机自带的语音朗读，Subtwin 一分钟后再试 %1$s。
+tab_about|关于
+sw_card_pause|打开词卡时暂停视频
+sw_shadow_pause|每句之后暂停（方便跟读）
+pause_hint|两者都用视频 App 的播放和暂停，就像耳机按键。要继续，在视频 App 里点播放。
+apps_title|App
+apps_hint|可以只在某个 App 里关闭 Subtwin。
+style_title|字幕样式
+style_default|默认
+style_cinema|影院
+style_contrast|高对比
+style_warm|暖色
+style_custom|自定义
+col_white|白色
+col_gold|金色
+col_pale_yellow|浅黄
+col_yellow|黄色
+col_amber|琥珀色
+col_teal|青色
+col_green|绿色
+col_coral|珊瑚色
+col_lilac|淡紫
+col_cream|米色
+style_learn_colour|学习语言那一行的颜色
+style_mine_colour|我的语言那一行的颜色
+sw_outline|文字加深色描边
+sw_mine_top|我的语言放在学习行上方
+font_label|字体
+font_default|手机默认
+font_sans|无衬线
+font_condensed|窄体
+font_serif|衬线
+font_mono|等宽
+font_casual|休闲
+font_cursive|手写
+copy_hint|长按字幕面板可复制两行。
+copied|已复制
+about_privacy|Subtwin 没有自己的服务器，也不做任何统计。字幕文本只发往你选的翻译和语音服务，Key 只保存在这台手机上。
+about_site|官网
+about_privacy_link|隐私政策
+about_extension|Chrome 扩展
+about_source|源代码
+about_feedback_title|反馈
+about_feedback|发现问题或有好点子？写信给我们，直接到开发者手里。
+about_feedback_btn|发送反馈
+support_title|支持 Subtwin
+support_body|Subtwin 免费，而且一直免费。如果它帮到了你，一点小费能让它走得更远。
+about_credits_title|致谢
+about_credits|中文词典：CC-CEDICT（CC BY-SA 4.0）。HSK 等级：Complete HSK Vocabulary。文字识别和离线翻译：Google ML Kit，在手机上运行。
+word_add_title|添加单词
+word_add_hint|单词（%1$s）
+word_add_btn|添加
+words_removed|已删除 %1$d 个词
+undo|撤销
+words_select|选择
+words_select_done|完成
+words_select_all|全选
+words_clear|清空这个列表
+words_clear_q|删除这个列表里的全部 %1$d 个词？
+backup_settings_hint|备份也包含你的设置（不含 Key），恢复时会一并还原。

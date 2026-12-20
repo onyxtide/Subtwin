@@ -125,3 +125,62 @@ third_check|Benim dilime çevir (%1$s)
 note_no_subs|Altyazı bulunamadı. Video uygulamasında altyazıları aç (örneğin Netflix'te Ses ve Altyazılar): Subtwin onları ekrandan okur, kendisi ekleyemez.
 note_no_subs_yt|Altyazı bulunamadı. Açmak için YouTube oynatıcısında CC'ye dokun: Subtwin onları ekrandan okur, kendisi ekleyemez.
 voice_fallback|%1$s yanıt vermedi (%2$s). Şimdilik telefonunun sesi okuyor; Subtwin bir dakika sonra %1$s'i yeniden dener.
+tab_about|Hakkında
+sw_card_pause|Bir kelime kartı açıkken videoyu duraklat
+sw_shadow_pause|Her satırdan sonra duraklat (tekrar etmek için)
+pause_hint|İkisi de video uygulamasının oynat ve duraklat düğmesini kullanır, kulaklık tuşları gibi. Devam etmek için video uygulamasında oynata bas.
+apps_title|Uygulamalar
+apps_hint|Subtwin'i bir uygulama için kapat, diğerlerinde açık kalsın.
+style_title|Satır stili
+style_default|Varsayılan
+style_cinema|Sinema
+style_contrast|Yüksek kontrast
+style_warm|Sıcak
+style_custom|Özel
+col_white|Beyaz
+col_gold|Altın
+col_pale_yellow|Açık sarı
+col_yellow|Sarı
+col_amber|Kehribar
+col_teal|Turkuaz
+col_green|Yeşil
+col_coral|Mercan
+col_lilac|Leylak
+col_cream|Krem
+style_learn_colour|Öğrendiğim dilin satır rengi
+style_mine_colour|Benim dilimin satır rengi
+sw_outline|Harflerin çevresinde koyu kontur
+sw_mine_top|Benim dilim öğrenme satırının üstünde
+font_label|Yazı tipi
+font_default|Telefonun varsayılanı
+font_sans|Sans serif
+font_condensed|Dar
+font_serif|Serif
+font_mono|Eş aralıklı
+font_casual|Gündelik
+font_cursive|El yazısı
+copy_hint|İki satırı kopyalamak için panele uzun bas.
+copied|Kopyalandı
+about_privacy|Subtwin'in kendi sunucusu yok ve hiçbir şey saymaz. Altyazı metni yalnızca seçtiğin çeviri ve ses hizmetlerine gider, anahtarların bu telefonda kalır.
+about_site|Web sitesi
+about_privacy_link|Gizlilik politikası
+about_extension|Chrome uzantısı
+about_source|Kaynak kodu
+about_feedback_title|Geri bildirim
+about_feedback|Hata mı buldun, fikrin mi var? Bize yaz, doğrudan geliştiriciye ulaşır.
+about_feedback_btn|Geri bildirim gönder
+support_title|Subtwin'i destekle
+support_body|Subtwin ücretsiz ve ücretsiz kalacak. Öğrenmene yardım ediyorsa küçük bir bahşiş onu yaşatır.
+about_credits_title|Teşekkürler
+about_credits|Çince sözlük: CC-CEDICT (CC BY-SA 4.0). HSK seviyeleri: Complete HSK Vocabulary. Metin tanıma ve çevrimdışı çevirmen: Google ML Kit, telefonda.
+word_add_title|Kelime ekle
+word_add_hint|Kelime (%1$s)
+word_add_btn|Ekle
+words_removed|%1$d kelime kaldırıldı
+undo|Geri al
+words_select|Seç
+words_select_done|Bitti
+words_select_all|Tümünü seç
+words_clear|Bu listeyi temizle
+words_clear_q|Bu listedeki %1$d kelimenin tümü kaldırılsın mı?
+backup_settings_hint|Yedek ayarlarını da tutar (anahtarlarını asla), Geri yükle onları geri koyar.

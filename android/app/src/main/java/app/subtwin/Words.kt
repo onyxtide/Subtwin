@@ -93,6 +93,27 @@ object Words {
         persist()
     }
 
+    /** Several at once (Select in the Words tab, or Clear this list). */
+    @Synchronized
+    fun removeAll(words: Collection<Word>) {
+        list?.removeAll(words.toSet())
+        persist()
+    }
+
+    /** Undo of a removal: the same entries back, as they were. */
+    @Synchronized
+    fun putBack(words: Collection<Word>) {
+        val l = list ?: return
+        for (w in words) if (find(w.word, w.lang) == null) l.add(w)
+        persist()
+    }
+
+    @Synchronized
+    fun setKnown(words: Collection<Word>, known: Boolean) {
+        for (w in words) w.known = known
+        persist()
+    }
+
     /** Snapshot now, write in the background: temp file, then rename (no half-written list). */
     private fun persist() {
         val a = JSONArray()
@@ -130,11 +151,11 @@ object Words {
 
     /**
      * A Subtwin backup: {app, v, made, version, sync, local: {knownWords, knownInfo,
-     * studyInfo}}. The extension restores it (sync stays empty: the phone's settings
-     * and keys are not the extension's), and so does this app.
+     * studyInfo}, android}. The extension restores it (sync holds the settings both share,
+     * android the phone's own; keys are never in it), and so does this app.
      */
     @Synchronized
-    fun backupJson(version: String, mineLang: String): String {
+    fun backupJson(version: String, mineLang: String, sync: JSONObject = JSONObject(), phone: JSONObject? = null): String {
         val known = JSONArray()
         val info = JSONObject()
         val study = JSONObject()
@@ -163,7 +184,10 @@ object Words {
         val made = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.ROOT)
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date())
         return JSONObject().put("app", "subtwin").put("v", 1).put("made", made).put("version", "android-$version")
-            .put("sync", JSONObject())
+            // Settings the extension shares, under its names, so a restore there sets them
+            // too; the phone's own settings ride in "android", which the extension skips.
+            .put("sync", sync)
+            .apply { if (phone != null) put("android", phone) }
             .put(
                 "local", JSONObject().put("knownWords", known).put("knownInfo", info).put("studyInfo", study)
                     .put("androidWords", all)
