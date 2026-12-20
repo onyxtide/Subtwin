@@ -37,7 +37,14 @@ object Net {
     val current = ThreadLocal<Call?>()
 
     /** A short, readable message: never a web page dumped into the subtitle panel. */
+    private val NOT_CHAT = Regex("not a chat model|not supported in the v1/chat/completions|chat/completions.*not supported|only supported in v1/responses|does not support chat", RegexOption.IGNORE_CASE)
+
     fun describe(code: Int, body: String): String {
+        // A speech, transcription or completions-only model picked from the list answers
+        // with a sentence about endpoints: it is the model that does not fit, not the key.
+        if ((code == 400 || code == 404) && NOT_CHAT.containsMatchIn(body)) {
+            return "HTTP $code: this model is not a chat model. Pick a chat (text) model in Settings."
+        }
         val why = when (code) {
             400 -> "bad request"
             401, 403 -> "key refused"
@@ -324,20 +331,35 @@ class Translator(private val prefs: Prefs) {
         }.filter { it.isNotBlank() }.distinct().sorted()
     }
 
-    private fun llmCall(p: Providers.Tr, system: String, user: String, maxTokens: Int = 400): String {
-        val b = base(p)
-        require(b.isNotBlank()) { "Set the server address for ${p.name} in Settings" }
-        val model = prefs.model(p.id).ifBlank { p.defaultModel }
-        require(model.isNotBlank()) { "Pick a model for ${p.name} in Settings (Load models)" }
-        if (isAnthropic(p)) return noDash(stripThinking(anthropicCall(p, b, model, system, user)).trim().trim('"'))
-        val body = JSONObject().put("model", model)
-        // OpenAI's reasoning models (any route: OpenAI, OpenRouter, custom) take only
-        // the default temperature and the newer token field.
-        if (Regex("^(gpt-5|gpt-6|o[1-9])").containsMatchIn(model.substringAfterLast('/'))) {
-            body.put("max_completion_tokens", maxTokens)
-        } else {
-            body.put("temperature", 0.2).put("max_tokens", maxTokens)
+    /** Request fields a server refused for one model: no temperature, or another effort ("" = none sent). */
+    private data class ParamFix(val noTemp: Boolean = false, val effort: String? = null)
+    private val paramFix = java.util.concurrent.ConcurrentHashMap<String, ParamFix>()
+
+    /**
+     * OpenAI's reasoning models think before every answer unless told not to: seconds
+     * per line, and the answer can run out of tokens while still thinking. GPT-5.1 and
+     * later (GPT-6 too) take "none", the first GPT-5 models "minimal". GPT-OSS (Groq
+     * and others) takes "low". Anything else gets no field; [fixFor] corrects a guess.
+     */
+    private fun defaultEffort(base: String, model: String): String {
+        val id = model.substringAfterLast('/')
+        if (base.contains("api.openai.com")) {
+            if (Regex("^gpt-(5\\.\\d|6)").containsMatchIn(id)) return "none"
+            if (Regex("^gpt-5(-|$)").containsMatchIn(id)) return "minimal"
+            return ""
         }
+        return if (model.contains("gpt-oss", ignoreCase = true)) "low" else ""
+    }
+
+    private fun chatBody(base: String, model: String, system: String, user: String, maxTokens: Int, fix: ParamFix, p: Providers.Tr): JSONObject {
+        val body = JSONObject().put("model", model)
+        val effort = fix.effort ?: defaultEffort(base, model)
+        if (effort.isNotEmpty()) body.put("reasoning_effort", effort)
+        // OpenAI's reasoning models (any route: OpenAI, OpenRouter, custom) take only
+        // the newer token field.
+        val reasoning = Regex("^(gpt-5|gpt-6|o[1-9])").containsMatchIn(model.substringAfterLast('/'))
+        body.put(if (reasoning) "max_completion_tokens" else "max_tokens", maxTokens)
+        if (!fix.noTemp && !(reasoning && effort != "none")) body.put("temperature", 0.2)
         body.put(
             "messages", JSONArray()
                 .put(JSONObject().put("role", "system").put("content", system))
@@ -345,7 +367,44 @@ class Translator(private val prefs: Prefs) {
         )
         // DashScope "flash" models think by default, which triples latency.
         if (p.id == "qwen") body.put("enable_thinking", false)
-        val res = Net.json("$b/chat/completions", body, headers(p))
+        return body
+    }
+
+    /** After a 400 that names a field we sent: the request to try instead, or null. */
+    private fun fixFor(detail: String, body: JSONObject, fix: ParamFix): ParamFix? {
+        if (Regex("temperature", RegexOption.IGNORE_CASE).containsMatchIn(detail) && body.has("temperature")) {
+            return fix.copy(noTemp = true)
+        }
+        if (Regex("reasoning[_ ]?effort", RegexOption.IGNORE_CASE).containsMatchIn(detail) && body.has("reasoning_effort")) {
+            return fix.copy(effort = if (body.optString("reasoning_effort") == "none") "minimal" else "")
+        }
+        return null
+    }
+
+    private fun llmCall(p: Providers.Tr, system: String, user: String, maxTokens: Int = 400): String {
+        val b = base(p)
+        require(b.isNotBlank()) { "Set the server address for ${p.name} in Settings" }
+        val model = prefs.model(p.id).ifBlank { p.defaultModel }
+        require(model.isNotBlank()) { "Pick a model for ${p.name} in Settings (Load models)" }
+        if (isAnthropic(p)) return noDash(stripThinking(anthropicCall(p, b, model, system, user)).trim().trim('"'))
+        val fixKey = "$b|$model"
+        // A server that refuses one field by name gets the same request again without
+        // it, and the answer is kept for this model: one extra round trip once, not one
+        // per line (as the extension's llmParamFix).
+        var res: JSONObject? = null
+        for (attempt in 0..2) {
+            val fix = paramFix[fixKey] ?: ParamFix()
+            val body = chatBody(b, model, system, user, maxTokens, fix, p)
+            try {
+                res = Net.json("$b/chat/completions", body, headers(p))
+                break
+            } catch (e: Net.HttpError) {
+                val next = if (e.code == 400 && attempt < 2) fixFor(e.body, body, fix) else null
+                if (next == null) throw e
+                paramFix[fixKey] = next
+            }
+        }
+        res!!
         val content = res.getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content")
         return noDash(stripThinking(content).trim().trim('"'))
     }

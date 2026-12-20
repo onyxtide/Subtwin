@@ -517,6 +517,8 @@ class MainActivity : Activity() {
         heading(getString(R.string.pairs_title))
         para(getString(R.string.pairs_hint))
         switch(getString(R.string.sw_pair_auto), prefs.pairAuto) { prefs.pairAuto = it }
+        switch(getString(R.string.sw_third), prefs.thirdNative) { prefs.thirdNative = it }
+        para(getString(R.string.third_hint), dim, 12f)
         val pairs = prefs.pairs
         pairs.forEachIndexed { i, p ->
             val row = LinearLayout(this).apply {
@@ -771,6 +773,8 @@ class MainActivity : Activity() {
             out.setTextColor(dim)
             out.text = "…"
             val sp = speaker()
+            // The test shows the voice's own error instead of standing in with the phone's.
+            sp.fallback = false
             sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
             io.execute {
                 // Say hello in the language you learn.

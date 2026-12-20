@@ -125,4 +125,10 @@
     <string name="prov_device">Traducteur du téléphone (gratuit, hors ligne)</string>
     <string name="prov_custom">Personnalisé (compatible OpenAI) / IA locale</string>
     <string name="tts_phone">Les voix de votre téléphone (gratuit)</string>
+    <string name="sw_third">Traduire dans ma langue quand les sous-titres ne sont dans aucune de mes langues</string>
+    <string name="third_hint">Par exemple, seulement des sous-titres en anglais pendant que vous apprenez le chinois : le chinois en haut et votre langue en bas. Chaque ligne est alors traduite deux fois, donc le coût (avec un modèle d\'IA payant) et le délai peuvent augmenter. Désactivé : la langue des sous-titres reste en bas. Le panneau affiche la même case dans ce cas.</string>
+    <string name="third_check">Traduire dans ma langue (%1$s)</string>
+    <string name="note_no_subs">Aucun sous-titre trouvé. Activez les sous-titres dans l\'appli vidéo (par exemple Audio et sous-titres sur Netflix) : Subtwin les lit à l\'écran et ne peut pas les ajouter.</string>
+    <string name="note_no_subs_yt">Aucun sous-titre trouvé. Touchez CC dans le lecteur YouTube pour les activer : Subtwin les lit à l\'écran et ne peut pas les ajouter.</string>
+    <string name="voice_fallback">%1$s n\'a pas répondu (%2$s). La voix de votre téléphone lit pour l\'instant, et Subtwin réessaie %1$s dans une minute.</string>
 </resources>

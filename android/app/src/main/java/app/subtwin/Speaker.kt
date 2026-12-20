@@ -37,6 +37,17 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         override fun removeEldestEntry(e: MutableMap.MutableEntry<String, ByteArray>?) = size > 40
     }
     var onError: ((String) -> Unit)? = null
+    /**
+     * When a cloud voice fails, the phone's own voice says the line instead, and keeps
+     * standing in for a while (1 min, doubling up to 10) before the cloud voice is
+     * tried again. The setting itself never changes. Off for the Test button in
+     * Settings, which must show the provider's real error.
+     */
+    var fallback: Boolean = true
+    @Volatile private var cloudRestUntil = 0L
+    @Volatile private var cloudRestMs = 60_000L
+    /** Said once per rest: "<provider> failed, the phone's voice stands in". */
+    var fallbackNote: String = "%1\$s did not answer (%2\$s). Your phone's voice reads for now; Subtwin tries %1\$s again in a minute."
 
     private val attrs = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -128,7 +139,9 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         halt()
         val gen = generation
         val rate = speed.coerceIn(0.5f, 2f)
-        val p = Providers.tts(providerId)
+        var p = Providers.tts(providerId)
+        // A cloud voice that failed a moment ago: the phone's voice until its rest is over.
+        if (p.kind != "phone" && fallback && System.currentTimeMillis() < cloudRestUntil) p = Providers.tts("phone")
         if (p.kind == "phone") {
             ensurePhone()
             val go = go@{
@@ -162,8 +175,20 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 play(bytes, rate, gen)
             } catch (e: Exception) {
                 dropFocusIfCurrent(gen)
-                if (gen == generation) onError?.invoke("${p.name}: ${e.message}")
+                if (gen != generation) return@execute
+                if (!fallback || Net.current.get()?.cancelled == true) {
+                    onError?.invoke("${p.name}: ${e.message}")
+                    return@execute
+                }
+                // Mario: a voice that does not work falls back to the phone's own voices.
+                cloudRestUntil = System.currentTimeMillis() + cloudRestMs
+                cloudRestMs = (cloudRestMs * 2).coerceAtMost(10 * 60_000L)
+                onError?.invoke(String.format(fallbackNote, p.name, (e.message ?: "error").take(80)))
+                speak(text, lang, speed, "phone")
+                return@execute
             }
+            // The cloud voice answered: next failure starts over at one minute.
+            cloudRestMs = 60_000L
         }
     }
 
