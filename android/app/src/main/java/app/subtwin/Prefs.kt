@@ -157,13 +157,13 @@ class Prefs(ctx: Context) {
         o.put("pinyinMode", if (!showReading) "off" else if (readingUnknownOnly) "unknown" else "all")
         o.put("thirdLine", if (thirdNative) "native" else "original")
         o.put("ttsEnabled", ttsOn).put("ttsRead", if (ttsRead == "mine") "native" else "learn")
-        o.put("cardPause", cardPause).put("shadowPause", shadowPause)
+        o.put("cardPause", cardPause).put("shadowPause", shadowPause).put("wordAi", wordAi)
         return o
     }
 
     private val PHONE_ONLY_BOOL = listOf("enabled", "showLearn", "showMine", "diag", "tapSpeak", "duck", "outline", "mineOnTop")
     private val PHONE_ONLY_INT = listOf("textSize", "panelWidth", "bgOpacity", "learnColor", "mineColor")
-    private val PHONE_ONLY_STR = listOf("trProvider", "aiProvider", "ttsProvider", "stylePreset", "font")
+    private val PHONE_ONLY_STR = listOf("trProvider", "aiProvider", "ttsProvider", "stylePreset", "font", "wordTts", "wordVoice", "ocrEngine", "ocrScript")
 
     /** Settings only the phone has: the backup's "android" part (the extension ignores it). */
     fun phoneSettings(): org.json.JSONObject {
@@ -207,6 +207,7 @@ class Prefs(ctx: Context) {
             }
             if (sync.has("cardPause")) cardPause = sync.optBoolean("cardPause")
             if (sync.has("shadowPause")) shadowPause = sync.optBoolean("shadowPause")
+            if (sync.has("wordAi")) wordAi = sync.optBoolean("wordAi")
         }
         if (phone != null) {
             val e = p.edit()
@@ -271,6 +272,30 @@ class Prefs(ctx: Context) {
     var duck: Boolean
         get() = p.getBoolean("duck", true)
         set(v) = p.edit().putBoolean("duck", v).apply()
+    /** Reading subtitles from the picture: "local" (ML Kit, offline) or "ai" (your AI model). */
+    var ocrEngine: String
+        get() = p.getString("ocrEngine", "local") ?: "local"
+        set(v) = p.edit().putString("ocrEngine", v).apply()
+    /** ML Kit model: "auto" (from the language you learn), "zh" (also Latin), "ja", "ko", "deva". */
+    var ocrScript: String
+        get() = p.getString("ocrScript", "auto") ?: "auto"
+        set(v) = p.edit().putString("ocrScript", v).apply()
+    /** A read area set by hand for one app and orientation: "l,t,r,b" as parts of the screen, "" = automatic. */
+    fun ocrArea(key: String): String = p.getString("ocrArea.$key", "") ?: ""
+    fun setOcrArea(key: String, v: String) = p.edit().putString("ocrArea.$key", v).apply()
+
+    /** The voice for single words (tapped words, the word list): "" = the Spoken Captions voice. */
+    var wordTts: String
+        get() = p.getString("wordTts", "") ?: ""
+        set(v) = p.edit().putString("wordTts", v).apply()
+    /** A voice name for words only ("" = the one set for that service). */
+    var wordVoice: String
+        get() = p.getString("wordVoice", "") ?: ""
+        set(v) = p.edit().putString("wordVoice", v).apply()
+    /** Word cards from your own AI model (the extension's wordAi): reading, meaning, example, roots. */
+    var wordAi: Boolean
+        get() = p.getBoolean("wordAi", false)
+        set(v) = p.edit().putBoolean("wordAi", v).apply()
     /** Say a word out loud when you tap it (the phone's answer to hovering). */
     var tapSpeak: Boolean
         get() = p.getBoolean("tapSpeak", true)

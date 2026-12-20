@@ -184,3 +184,28 @@ words_select_all|Tout sélectionner
 words_clear|Vider cette liste
 words_clear_q|Supprimer les %1$d mots de cette liste ?
 backup_settings_hint|La sauvegarde garde aussi vos réglages (jamais vos clés), et Restaurer les remet.
+card_meaning|sens
+card_sound|son
+card_example|Exemple : %1$s
+sw_word_ai|Utiliser mon modèle d'IA pour les fiches de mots
+word_ai_hint|Désactivé : des dictionnaires gratuits répondent. Activé : le modèle d'IA ci-dessus donne à chaque fiche la prononciation, les sens, une phrase d'exemple et l'origine du mot. Chaque nouveau mot coûte une petite requête.
+phrase_hint|Appuyez sur un mot et glissez sur le côté jusqu'au dernier mot d'une expression pour chercher l'expression entière.
+word_voice|Voix pour les mots
+word_voice_same|La même que les sous-titres parlés
+word_voice_field|Voix pour les mots (facultatif)
+word_voice_hint|Les mots touchés et la liste de mots utilisent cette voix. Laissez le champ vide pour utiliser la voix réglée pour ce service.
+area_btn|Zone de lecture
+area_hint|Glissez le cadre sur les sous-titres. Glissez ses bords pour l'ajuster.
+area_save|Enregistrer
+area_auto|Automatique
+area_cancel|Annuler
+ocr_title|Lire les sous-titres dans l'image
+ocr_local|Lecteur intégré (gratuit, hors ligne)
+ocr_ai|Mon modèle d'IA (il doit lire les images)
+ocr_ai_hint|Netflix, Crunchyroll et les autres applis (pas YouTube) sont lus dans l'image. Le lecteur IA lit aussi le grec, le cyrillique, l'arabe, le thaï et toute autre écriture, et n'interroge votre modèle que quand la ligne change. Chaque nouvelle ligne coûte une petite requête avec image.
+ocr_auto|Lettres : selon la langue apprise
+ocr_zh|Chinois et lettres latines
+ocr_ja|Japonais
+ocr_ko|Coréen
+ocr_deva|Hindi et autres devanagari
+ocr_area_hint|Pour régler la zone de lecture à la main : lancez une vidéo, touchez Lignes sur le panneau, puis Zone de lecture. Elle est gardée pour cette appli.

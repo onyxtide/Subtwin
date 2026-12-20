@@ -184,3 +184,28 @@ words_select_all|Seleziona tutto
 words_clear|Svuota questa lista
 words_clear_q|Rimuovere tutte le %1$d parole di questa lista?
 backup_settings_hint|Il backup conserva anche le impostazioni (mai le chiavi), e Ripristina le rimette.
+card_meaning|significato
+card_sound|suono
+card_example|Esempio: %1$s
+sw_word_ai|Usa il mio modello di IA per le schede parola
+word_ai_hint|Spento: rispondono dizionari gratuiti. Acceso: il modello di IA qui sopra dà a ogni scheda la pronuncia, i significati, una frase di esempio e l'origine della parola. Ogni parola nuova costa una piccola richiesta.
+phrase_hint|Premi una parola e scorri di lato fino all'ultima parola di una frase per cercare la frase intera.
+word_voice|Voce per le parole
+word_voice_same|La stessa dei sottotitoli parlati
+word_voice_field|Voce per le parole (facoltativa)
+word_voice_hint|Le parole toccate e l'elenco parole usano questa voce. Lascia vuoto il campo per usare la voce impostata per quel servizio.
+area_btn|Area di lettura
+area_hint|Trascina il riquadro sui sottotitoli. Trascina i bordi per adattarlo.
+area_save|Salva
+area_auto|Automatica
+area_cancel|Annulla
+ocr_title|Leggere i sottotitoli dall'immagine
+ocr_local|Lettore integrato (gratis, offline)
+ocr_ai|Il mio modello di IA (deve leggere immagini)
+ocr_ai_hint|Netflix, Crunchyroll e le altre app (non YouTube) vengono lette dall'immagine. Il lettore IA legge anche greco, cirillico, arabo, thai e ogni altra scrittura, e chiede al tuo modello solo quando la riga cambia. Ogni riga nuova costa una piccola richiesta con immagine.
+ocr_auto|Lettere: dalla lingua che studio
+ocr_zh|Cinese e lettere latine
+ocr_ja|Giapponese
+ocr_ko|Coreano
+ocr_deva|Hindi e altri devanagari
+ocr_area_hint|Per impostare l'area di lettura a mano: avvia un video, tocca Righe sul pannello, poi Area di lettura. Resta salvata per quell'app.

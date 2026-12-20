@@ -184,3 +184,28 @@ words_select_all|Alle auswählen
 words_clear|Diese Liste leeren
 words_clear_q|Alle %1$d Wörter dieser Liste entfernen?
 backup_settings_hint|Die Sicherung enthält auch deine Einstellungen (nie deine Schlüssel), und Wiederherstellen setzt sie zurück.
+card_meaning|Bedeutung
+card_sound|Laut
+card_example|Beispiel: %1$s
+sw_word_ai|Mein KI-Modell für Wortkarten nutzen
+word_ai_hint|Aus: kostenlose Wörterbücher antworten. An: das KI-Modell oben gibt jeder Wortkarte Aussprache, Bedeutungen, einen Beispielsatz und die Herkunft des Wortes. Jedes neue Wort kostet eine kleine Anfrage.
+phrase_hint|Drücke auf ein Wort und wische seitlich bis zum letzten Wort einer Wendung, um die ganze Wendung nachzuschlagen.
+word_voice|Stimme für Wörter
+word_voice_same|Wie die gesprochenen Untertitel
+word_voice_field|Stimme für Wörter (optional)
+word_voice_hint|Angetippte Wörter und die Wortliste nutzen diese Stimme. Lass das Feld leer, um die für diesen Dienst eingestellte Stimme zu nutzen.
+area_btn|Lesebereich
+area_hint|Zieh den Rahmen auf die Untertitel. Zieh an seinen Kanten, damit er passt.
+area_save|Speichern
+area_auto|Automatisch
+area_cancel|Abbrechen
+ocr_title|Untertitel aus dem Bild lesen
+ocr_local|Eingebauter Leser (kostenlos, offline)
+ocr_ai|Mein KI-Modell (es muss Bilder lesen)
+ocr_ai_hint|Netflix, Crunchyroll und die anderen Apps (nicht YouTube) werden aus dem Bild gelesen. Der KI-Leser liest auch Griechisch, Kyrillisch, Arabisch, Thai und jede andere Schrift und fragt dein Modell nur, wenn sich die Zeile ändert. Jede neue Zeile kostet eine kleine Anfrage mit Bild.
+ocr_auto|Schrift: nach der Lernsprache
+ocr_zh|Chinesisch und lateinische Schrift
+ocr_ja|Japanisch
+ocr_ko|Koreanisch
+ocr_deva|Hindi und andere Devanagari
+ocr_area_hint|Lesebereich von Hand setzen: Spiel ein Video ab, tippe im Panel auf Zeilen und dann auf Lesebereich. Er bleibt für diese App gespeichert.

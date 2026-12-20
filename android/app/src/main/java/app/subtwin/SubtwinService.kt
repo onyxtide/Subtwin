@@ -10,6 +10,10 @@ import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -62,6 +66,12 @@ import kotlin.math.abs
 class SubtwinService : AccessibilityService() {
 
     companion object {
+        private val JA_KANJI_END = Regex("[\\u3005\\u3400-\\u9fff\\uf900-\\ufaff]$")
+        private val JA_HIRA = Regex("[\\u3041-\\u309f]+")
+        private val JA_PARTICLE = setOf(
+            "は", "が", "を", "に", "で", "と", "も", "の", "へ", "や", "か", "ね", "よ", "な",
+            "から", "まで", "より", "だけ", "しか", "ほど", "など", "って", "でも", "には", "では", "とは", "です", "だ",
+        )
         const val YT = "com.google.android.youtube"
         const val NF = "com.netflix.mediaclient"
         const val CR = "com.crunchyroll.crunchyroid"
@@ -146,6 +156,7 @@ class SubtwinService : AccessibilityService() {
     /** Recent lines (newest first), for the Lines chip: a word that just went by can still be tapped. */
     private val history = ArrayDeque<Rendered>()
     private var historyView: View? = null
+    private var areaView: View? = null
     private var historyPkg: String? = null
     /** The line whose hidden translation you tapped open (active recall). */
     private var revealed: Rendered? = null
@@ -225,7 +236,7 @@ class SubtwinService : AccessibilityService() {
         speaker.fallbackNote = getString(R.string.voice_fallback)
         Words.init(this)
         work.execute { Hsk.init(this) }
-        work.execute { ZhDict.load(this) }
+        work.execute { ZhDict.load(this); ZhChars.load(this) }
         createOverlay()
         dlog("service on, Android ${Build.VERSION.SDK_INT}")
     }
@@ -235,6 +246,7 @@ class SubtwinService : AccessibilityService() {
         main.removeCallbacksAndMessages(null)
         removeCard()
         closeHistory()
+        closeArea()
         overlay?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         overlay = null
         if (::speaker.isInitialized) speaker.shutdown()
@@ -353,6 +365,7 @@ class SubtwinService : AccessibilityService() {
             hideOverlay()
             removeCard()
             closeHistory()
+            closeArea()
             if (::speaker.isInitialized) speaker.stop()
             return
         }
@@ -371,7 +384,7 @@ class SubtwinService : AccessibilityService() {
     }
 
     /** The word card or the recent-lines list is open: our window has focus, not the video app. */
-    private fun ownWindowOpen() = card != null || historyView != null
+    private fun ownWindowOpen() = card != null || historyView != null || areaView != null
 
     private fun checkForeground() {
         if (fg == null || ownWindowOpen()) return
@@ -486,7 +499,7 @@ class SubtwinService : AccessibilityService() {
 
     private fun recognizer(): TextRecognizer {
         val learn = prefs.pair.learn.substringBefore('-').lowercase()
-        val script = when (learn) {
+        val script = prefs.ocrScript.takeIf { it in listOf("zh", "ja", "ko", "deva") } ?: when (learn) {
             "ja" -> "ja"
             "ko" -> "ko"
             "hi", "mr", "ne", "sa" -> "deva"
@@ -516,6 +529,8 @@ class SubtwinService : AccessibilityService() {
     private fun ocrRegion(sc: Scan): Rect {
         val w = resources.displayMetrics.widthPixels
         val h = resources.displayMetrics.heightPixels
+        // A read area set by hand for this app wins.
+        areaOf(sc.pkg)?.let { return it }
         val r = if (sc.subRect != null) Rect(sc.subRect) else {
             val base = sc.playerRect ?: Rect(0, 0, w, h)
             val part = when (sc.pkg) {
@@ -528,6 +543,60 @@ class SubtwinService : AccessibilityService() {
         }
         if (!landscape && r.top < statusBar()) r.top = statusBar()
         return r
+    }
+
+    private fun areaKey(pkg: String) = pkg + if (landscape) "L" else "P"
+
+    /** The read area set by hand for [pkg] in this orientation, in screen pixels, or null. */
+    private fun areaOf(pkg: String): Rect? {
+        val v = prefs.ocrArea(areaKey(pkg)).split(',').mapNotNull { it.toFloatOrNull() }
+        if (v.size != 4) return null
+        val w = resources.displayMetrics.widthPixels
+        val h = resources.displayMetrics.heightPixels
+        val r = Rect((v[0] * w).toInt(), (v[1] * h).toInt(), (v[2] * w).toInt(), (v[3] * h).toInt())
+        return if (r.width() > dp(40) && r.height() > dp(16)) r else null
+    }
+
+    private fun closeArea() {
+        areaView?.let { try { wm.removeView(it) } catch (_: Exception) {} }
+        areaView = null
+    }
+
+    /** Read area by hand: a box to drag over the subtitles of the app in front. */
+    private fun openArea() {
+        val sc = scanNow() ?: return
+        if (sc.pkg == YT) return
+        closeHistory()
+        removeCard()
+        closeArea()
+        val pkg = sc.pkg
+        val key = areaKey(pkg)
+        val v = AreaView(
+            this, ocrRegion(sc), getString(R.string.area_hint), getString(R.string.area_save),
+            getString(R.string.area_auto), getString(R.string.area_cancel),
+            onDone = { r ->
+                if (r == null) prefs.setOcrArea(key, "") else {
+                    val w = resources.displayMetrics.widthPixels.toFloat()
+                    val h = resources.displayMetrics.heightPixels.toFloat()
+                    prefs.setOcrArea(key, listOf(r.left / w, r.top / h, r.right / w, r.bottom / h).joinToString(",") { "%.4f".format(Locale.ROOT, it) })
+                }
+                band = null
+                closeArea()
+            },
+            onCancel = { closeArea() },
+        )
+        val lp = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+            PixelFormat.TRANSLUCENT
+        )
+        try {
+            wm.addView(v, lp)
+            areaView = v
+        } catch (e: Exception) {
+            dlog("area failed: ${e.message}")
+        }
     }
 
     /** A thin strip around the last subtitle, while it keeps finding text. */
@@ -640,6 +709,10 @@ class SubtwinService : AccessibilityService() {
             val c = Bitmap.createBitmap(f, region.left, region.top, region.width(), region.height())
             crop = c
             val shotMs = SystemClock.uptimeMillis() - started
+            if (prefs.ocrEngine == "ai") {
+                aiOcr(c, started, shotMs)
+                return
+            }
             val res = Tasks.await(rec.process(InputImage.fromBitmap(c, 0)), 5, TimeUnit.SECONDS)
             val lines = mutableListOf<String>()
             val found = Rect()
@@ -688,6 +761,68 @@ class SubtwinService : AccessibilityService() {
             full?.recycle()
             ocrBusy = false
         }
+    }
+
+    // The AI reader asks the model only when the bright text in the strip changed,
+    // and at most once in 1.5 s: video moving behind a line costs nothing.
+    private var aiMask: BooleanArray? = null
+    private var aiText = ""
+    private var aiAt = 0L
+
+    private fun textMask(b: Bitmap): BooleanArray {
+        val mw = 192
+        val mh = 48
+        val s = Bitmap.createScaledBitmap(b, mw, mh, false)
+        val px = IntArray(mw * mh)
+        s.getPixels(px, 0, mw, 0, 0, mw, mh)
+        if (s !== b) s.recycle()
+        return BooleanArray(px.size) {
+            val c = px[it]
+            (Color.red(c) * 299 + Color.green(c) * 587 + Color.blue(c) * 114) / 1000 >= 205
+        }
+    }
+
+    /** Runs on [ocrExec]: the strip goes to the AI model when its text changed. */
+    private fun aiOcr(c: Bitmap, started: Long, shotMs: Long) {
+        val mask = textMask(c)
+        val n = mask.count { it }
+        val prev = aiMask
+        fun post(text: String, note: String) = main.post {
+            diagShot = "shot ok ${shotMs} ms"
+            diagOcr = note
+            onCaption(text, fromOcr = true)
+            updateDiag()
+        }
+        if (n < 12) {
+            // No bright text: no subtitle, and nothing to ask.
+            aiMask = mask
+            aiText = ""
+            post("", "AI reader: no text")
+            return
+        }
+        if (prev != null) {
+            var diff = 0
+            for (i in mask.indices) if (mask[i] != prev[i]) diff++
+            if (diff <= maxOf(n, prev.count { it }) / 4) {
+                post(aiText, "AI reader: same line")
+                return
+            }
+        }
+        val now = SystemClock.uptimeMillis()
+        if (now < aiAt) return
+        aiAt = now + 1500
+        val jpeg = java.io.ByteArrayOutputStream().also { c.compress(Bitmap.CompressFormat.JPEG, 80, it) }.toByteArray()
+        val lines = try {
+            translator.readImage(jpeg).filter { plausible(it) }
+        } catch (e: Exception) {
+            // A model that cannot see, or no key: wait before asking again.
+            aiAt = SystemClock.uptimeMillis() + 10_000
+            main.post { diagOcr = "AI reader: ${e.message}"; updateDiag() }
+            return
+        }
+        aiMask = mask
+        aiText = joinLines(lines)
+        post(aiText, "AI reader ${lines.size} line(s), ${SystemClock.uptimeMillis() - started} ms")
     }
 
     private fun isHan(c: Char) = Character.UnicodeScript.of(c.code) == Character.UnicodeScript.HAN
@@ -1003,14 +1138,36 @@ class SubtwinService : AccessibilityService() {
         // Offline reading over each word (Korean, kana, Cyrillic, Greek, Hindi...),
         // like pinyin; not for your own language, which you can read.
         val read = prefs.showReading && !Langs.same(lang, prefs.pair.mine)
+        val segs = mutableListOf<String>()
         var start = it.first()
         var end = it.next()
         while (end != BreakIterator.DONE) {
-            val w = text.substring(start, end)
-            val r = if (read && Translit.needsReading(w)) Translit.romanize(w, lang).ifBlank { null } else null
-            out.add(Token(w, r, null))
+            segs.add(text.substring(start, end))
             start = end
             end = it.next()
+        }
+        for (w in if (Langs.same(lang, "ja")) jaMerge(segs) else segs) {
+            val r = if (read && Translit.needsReading(w)) Translit.romanize(w, lang).ifBlank { null } else null
+            out.add(Token(w, r, null))
+        }
+        return out
+    }
+
+    /**
+     * Japanese, as the extension's jaMerge: the word breaker cuts a verb or adjective
+     * between its kanji and the kana after it (食|べ, 読|んで), and 食 alone reads
+     * "shoku". A word ending in a kanji takes the hiragana run after it, unless that
+     * run is a particle on its own (は, を, に...).
+     */
+    private fun jaMerge(segs: List<String>): List<String> {
+        val out = mutableListOf<String>()
+        for (seg in segs) {
+            val prev = out.lastOrNull()
+            if (prev != null && JA_KANJI_END.containsMatchIn(prev) && JA_HIRA.matches(seg) && seg !in JA_PARTICLE) {
+                out[out.size - 1] = prev + seg
+                continue
+            }
+            out.add(seg)
         }
         return out
     }
@@ -1285,6 +1442,61 @@ class SubtwinService : AccessibilityService() {
         cardGen++
     }
 
+    /**
+     * The characters of a Chinese word on its card, as in the extension: each one with
+     * its pinyin and meaning, then the parts it is built from. In a sound-meaning
+     * character the parts are marked as giving the meaning or the sound; otherwise the
+     * Make Me a Hanzi hint says how it came to be.
+     */
+    private fun addCharRows(box: LinearLayout, word: String, reading: String) {
+        val rows = try { ZhChars.rows(word, reading.trim().split(Regex("\\s+"))) } catch (_: Exception) { emptyList() }
+        if (rows.isEmpty()) return
+        val dim = Color.rgb(160, 154, 196)
+        for (r in rows) {
+            val head = SpannableStringBuilder()
+            head.append(r.c, StyleSpan(Typeface.BOLD), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            head.append(" ")
+            if (r.py.isNotBlank()) {
+                head.append(r.py, ForegroundColorSpan(Color.rgb(92, 200, 200)), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                head.append(" ")
+            }
+            head.append(r.def)
+            box.addView(TextView(this).apply {
+                text = head
+                textSize = 15f
+                setTextColor(Color.rgb(230, 228, 240))
+                setPadding(0, dp(6), 0, 0)
+            })
+            val info = r.info
+            val sound = info?.type == "pictophonetic"
+            if (r.parts.isNotEmpty()) {
+                val parts = r.parts.joinToString("  +  ") { p ->
+                    val role = when {
+                        sound && info?.semantic?.contains(p.c) == true -> " (" + getString(R.string.card_meaning) + ")"
+                        sound && info?.phonetic?.contains(p.c) == true ->
+                            " (" + getString(R.string.card_sound) + (if (p.py.isNotBlank()) " " + p.py else "") + ")"
+                        else -> ""
+                    }
+                    p.c + (if (p.def.isNotBlank()) " " + p.def else "") + role
+                }
+                box.addView(TextView(this).apply {
+                    text = parts
+                    textSize = 13f
+                    setTextColor(dim)
+                    setPadding(dp(14), 0, 0, 0)
+                })
+            }
+            val hint = info?.hint.orEmpty()
+            if (!sound && hint.isNotBlank()) box.addView(TextView(this).apply {
+                text = noDash(hint)
+                textSize = 13f
+                setTextColor(dim)
+                setTypeface(typeface, Typeface.ITALIC)
+                setPadding(dp(14), 0, 0, 0)
+            })
+        }
+    }
+
     private fun openCard(token: Token, line: String, from: Rendered? = null) {
         removeCard()
         val gen = cardGen
@@ -1297,7 +1509,7 @@ class SubtwinService : AccessibilityService() {
             cardPaused = true
             mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE)
         }
-        if (prefs.tapSpeak) speaker.speak(word, lang, 0.9f)
+        if (prefs.tapSpeak) speaker.speakWord(word, lang)
         var translation = ""
         var reading = token.reading ?: ""
         // The sentence goes into your word list with the word, so you keep its context.
@@ -1335,7 +1547,14 @@ class SubtwinService : AccessibilityService() {
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         box.addView(readV)
         if (!token.gloss.isNullOrBlank()) box.addView(glossV)
+        if (Langs.isZh(lang)) addCharRows(box, word, reading)
         box.addView(trV)
+        val sensesV = tv(13f, Color.rgb(190, 184, 220)).apply { visibility = View.GONE }
+        box.addView(sensesV)
+        val exV = tv(14f, Color.rgb(200, 198, 220)).apply { setTypeface(typeface, Typeface.ITALIC); visibility = View.GONE }
+        box.addView(exV)
+        val rootsV = tv(13f, Color.rgb(160, 154, 196)).apply { visibility = View.GONE }
+        box.addView(rootsV)
         box.addView(aiV)
 
         fun btn(label: String, action: (Button) -> Unit) = Button(this).apply {
@@ -1358,7 +1577,7 @@ class SubtwinService : AccessibilityService() {
 
         // Two rows so the buttons fit a narrow phone in any language.
         val row1 = row()
-        row1.addView(btn(getString(R.string.card_listen)) { speaker.speak(word, lang, 0.9f) }, lp)
+        row1.addView(btn(getString(R.string.card_listen)) { speaker.speakWord(word, lang) }, lp)
         lateinit var saveB: Button
         row1.addView(btn(knownLabel()) { b ->
             Words.save(word, lang, reading, translation, !Words.isKnown(word, lang), line, ctxTr)
@@ -1425,19 +1644,44 @@ class SubtwinService : AccessibilityService() {
         }
 
         // Fill in the translation (and romanization outside Chinese) in the background.
+        // With "Use my AI model for word cards" on, the model gives the reading, meaning,
+        // senses, example and roots; any failure falls back to the free sources.
         net.execute {
+            val ai = if (prefs.wordAi && translator.aiModel() != null) {
+                try { translator.wordInfo(word, lang, pair.mine) } catch (_: Exception) { null }
+            } else null
             var err = ""
-            val tr = try {
+            val tr = ai?.tr?.takeIf { it.isNotBlank() } ?: try {
                 translator.translate(word, pair.mine, lang)
             } catch (e: Exception) {
                 err = e.message ?: "translation failed"
                 ""
             }
             val rm = if (token.reading == null && hasNonLatinLetters(word) && !Langs.same(lang, pair.mine)) {
-                Translit.romanize(word, lang).ifBlank { translator.romanize(word, lang) }
+                ai?.roman?.takeIf { it.isNotBlank() }
+                    ?: Translit.romanize(word, lang).ifBlank { translator.romanize(word, lang) }
             } else ""
+            val ex = ai?.example?.takeIf { it.isNotBlank() }
+                ?: try { translator.example(word, lang, pair.mine) } catch (_: Exception) { "" }
             main.post {
                 if (gen != cardGen) return@post
+                if (ex.isNotBlank()) {
+                    exV.text = getString(R.string.card_example, ex)
+                    exV.visibility = View.VISIBLE
+                }
+                if (ai != null) {
+                    val senses = ai.senses.joinToString("\n") { (pos, terms) ->
+                        (if (pos.isNotBlank()) "$pos: " else "") + terms.joinToString(", ")
+                    }
+                    if (senses.isNotBlank()) {
+                        sensesV.text = senses
+                        sensesV.visibility = View.VISIBLE
+                    }
+                    if (ai.roots.isNotBlank()) {
+                        rootsV.text = ai.roots
+                        rootsV.visibility = View.VISIBLE
+                    }
+                }
                 if (tr.isNotBlank()) {
                     translation = tr
                     trV.text = tr
@@ -1487,6 +1731,18 @@ class SubtwinService : AccessibilityService() {
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        // Apps read from the picture: set the read area by hand from here.
+        if (fg != null && fg != YT) head.addView(Button(this).apply {
+            text = getString(R.string.area_btn)
+            isAllCaps = false
+            textSize = 14f
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply { setColor(Color.rgb(44, 36, 84)); cornerRadius = dp(22).toFloat() }
+            minHeight = dp(44)
+            minimumHeight = dp(44)
+            setPadding(dp(14), 0, dp(14), 0)
+            setOnClickListener { openArea() }
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
         head.addView(Button(this).apply {
             text = getString(R.string.card_close)
             isAllCaps = false
