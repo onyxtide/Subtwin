@@ -125,4 +125,9 @@
     <string name="prov_device">スマホの翻訳（無料、オフライン）</string>
     <string name="prov_custom">カスタム（OpenAI 互換）/ ローカル AI</string>
     <string name="tts_phone">スマホの音声（無料）</string>
+    <string name="sw_third">字幕が自分のどの言語でもないとき、自分の言語に翻訳する</string>
+    <string name="third_hint">たとえば中国語を学んでいて英語字幕しかないとき：上に中国語、下に自分の言語。各行を2回翻訳するので、費用（有料のAIモデルの場合）と遅れが増えることがあります。オフ：下には字幕の言語がそのまま残ります。このときパネルにも同じチェックボックスが出ます。</string>
+    <string name="third_check">自分の言語に翻訳（%1$s）</string>
+    <string name="note_no_subs">字幕が見つかりません。動画アプリで字幕をオンにしてください（例：Netflixの「音声と字幕」）。Subtwinは画面から字幕を読むので、字幕を追加することはできません。</string>
+    <string name="note_no_subs_yt">字幕が見つかりません。YouTubeのプレーヤーでCCをタップしてオンにしてください。Subtwinは画面から字幕を読むので、字幕を追加することはできません。</string>
 </resources>

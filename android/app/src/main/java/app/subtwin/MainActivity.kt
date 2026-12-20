@@ -517,6 +517,8 @@ class MainActivity : Activity() {
         heading(getString(R.string.pairs_title))
         para(getString(R.string.pairs_hint))
         switch(getString(R.string.sw_pair_auto), prefs.pairAuto) { prefs.pairAuto = it }
+        switch(getString(R.string.sw_third), prefs.thirdNative) { prefs.thirdNative = it }
+        para(getString(R.string.third_hint), dim, 12f)
         val pairs = prefs.pairs
         pairs.forEachIndexed { i, p ->
             val row = LinearLayout(this).apply {

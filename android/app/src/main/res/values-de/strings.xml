@@ -125,4 +125,9 @@
     <string name="prov_device">Übersetzer des Handys (kostenlos, offline)</string>
     <string name="prov_custom">Eigener Server (OpenAI-kompatibel) / Lokale KI</string>
     <string name="tts_phone">Die Stimmen deines Handys (kostenlos)</string>
+    <string name="sw_third">In meine Sprache übersetzen, wenn die Untertitel in keiner meiner Sprachen sind</string>
+    <string name="third_hint">Zum Beispiel nur englische Untertitel, während du Chinesisch lernst: Chinesisch oben und deine Sprache unten. Jede Zeile wird dann zweimal übersetzt, also können Kosten (mit einem bezahlten KI-Modell) und Verzögerung steigen. Aus: unten bleibt die Sprache der Untertitel. Das Panel zeigt dann dasselbe Kästchen.</string>
+    <string name="third_check">In meine Sprache übersetzen (%1$s)</string>
+    <string name="note_no_subs">Keine Untertitel gefunden. Schalte die Untertitel in der Video-App ein (zum Beispiel Audio und Untertitel bei Netflix): Subtwin liest sie vom Bildschirm und kann keine hinzufügen.</string>
+    <string name="note_no_subs_yt">Keine Untertitel gefunden. Tippe im YouTube-Player auf CC, um sie einzuschalten: Subtwin liest sie vom Bildschirm und kann keine hinzufügen.</string>
 </resources>

@@ -125,4 +125,9 @@
     <string name="prov_device">手机翻译（免费，离线）</string>
     <string name="prov_custom">自定义（兼容 OpenAI）/ 本地 AI</string>
     <string name="tts_phone">手机自带语音（免费）</string>
+    <string name="sw_third">字幕不是我的任何一种语言时，翻译成我的语言</string>
+    <string name="third_hint">例如你在学中文，但只有英文字幕：上面是中文，下面是你的语言。这时每行要翻译两次，所以费用（用付费 AI 模型时）和延迟可能增加。关闭：下面保留字幕原本的语言。出现这种情况时，字幕面板上也会显示同样的勾选框。</string>
+    <string name="third_check">翻译成我的语言（%1$s）</string>
+    <string name="note_no_subs">没有找到字幕。请在视频 App 里打开字幕（例如 Netflix 的「音频和字幕」）：Subtwin 从屏幕上读取字幕，无法自己添加。</string>
+    <string name="note_no_subs_yt">没有找到字幕。请点 YouTube 播放器里的 CC 打开字幕：Subtwin 从屏幕上读取字幕，无法自己添加。</string>
 </resources>
