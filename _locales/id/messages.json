@@ -74,7 +74,7 @@
     "message": "Bahasa terjemahan"
   },
   "backendLabel": {
-    "message": "Engine"
+    "message": "Mesin terjemahan"
   },
   "backendInfo": {
     "message": "Info engine"
@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Buka video YouTube dan dua baris akan muncul di sana. Jika kamu sudah berada di halaman video, muat ulang tab."
+    "message": "Buka video dan dua garis muncul di sana. Jika Anda sudah menggunakannya, muat ulang tabnya."
   },
   "secLayout": {
     "message": "Tata letak"
@@ -162,7 +162,7 @@
     "message": "coba"
   },
   "posTryNoVideo": {
-    "message": "Buka video YouTube dulu"
+    "message": "Buka videonya dulu"
   },
   "resetPos": {
     "message": "Reset posisi"
@@ -183,13 +183,13 @@
     "message": "Tampilkan baris ini"
   },
   "fontLabel": {
-    "message": "Font"
+    "message": "huruf"
   },
   "fontSystem": {
     "message": "Bawaan sistem"
   },
   "fontMono": {
-    "message": "Monospace"
+    "message": "Ruang tunggal"
   },
   "fontCjk": {
     "message": "Ramah CJK"
@@ -282,7 +282,7 @@
     "message": "Tidak ada subtitle yang bisa diunduh: putar beberapa detik supaya caption termuat, lalu coba lagi."
   },
   "exportNotYoutube": {
-    "message": "Buka halaman video YouTube untuk mengekspor."
+    "message": "Buka halaman video untuk diekspor."
   },
   "exportFailed": {
     "message": "Ekspor gagal: muat ulang halaman dan coba lagi."
@@ -543,7 +543,7 @@
     "message": "Buka video: itu saja"
   },
   "startS1Body": {
-    "message": "Video YouTube mana pun yang punya subtitle: dua baris itu muncul sendiri."
+    "message": "Video apa pun dengan subtitle di YouTube, Netflix, dan situs lain yang didukung: kedua baris tersebut muncul sendiri-sendiri."
   },
   "startS2Title": {
     "message": "Taruh di mana pun kamu mau"
@@ -585,7 +585,7 @@
     "message": "Mewarnai popup dan pengaturan ekstensi, serta menu dan kartu katanya di pemutar. Tampilan baris subtitel (font, warna, ukuran) diatur di kartu Gaya baris pada popup."
   },
   "skinDefault": {
-    "message": "Default"
+    "message": "Bawaan"
   },
   "skinNeon": {
     "message": "Terminal Neon"
@@ -710,7 +710,7 @@
     "message": "Batal"
   },
   "exportStop": {
-    "message": "Stop"
+    "message": "Berhenti"
   },
   "exportStopping": {
     "message": "Menghentikan…"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Layanan terjemahan membatasi tarif; Harap tunggu."
   },
   "optTtsBaseHint": {
     "message": "URL dasar atau endpoint lengkap, keduanya jalan, mis. http://localhost:8880/v1 atau http://localhost:8880/v1/audio/speech (server suara lokal seperti Kokoro atau openai-edge-tts). Kuncinya boleh kosong; http biasa hanya jalan untuk alamat loopback."
@@ -1358,7 +1358,7 @@
     "message": "Pelafalan di atas kata"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Arahkan sebuah kata dalam bahasa yang Anda pelajari untuk melihat pengucapan dan maknanya dalam bahasa Anda (pinyin untuk bahasa Mandarin, romaji untuk bahasa Jepang, huruf Latin untuk bahasa Arab, Ibrani, Rusia, Hindi, dan lainnya). Tekan Dikenal pada kartu itu ketika Anda mengetahui kata tersebut: bacaannya menghilang. Tekan lagi untuk membatalkan."
   },
   "hoverSpeakLabel": {
     "message": "Ucapkan kata saat kursor di atasnya"
@@ -1379,7 +1379,7 @@
     "message": "Pakai model AI saya untuk kartu kata dan pelafalan"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Mati: jawaban kamus gratis. Aktif: model obrolan yang Anda gunakan untuk menerjemahkan (Layanan terjemahan) memberikan bacaan, makna, dan contoh kalimat. Setiap kata baru membutuhkan sedikit permintaan."
   },
   "optNavWords": {
     "message": "Bank kata"
@@ -1415,28 +1415,28 @@
     "message": "Dikenal"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Kata-kata yang Anda kumpulkan saat menonton, dalam dua daftar, beserta bacaan dan artinya dalam bahasa Anda."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Tambahkan kata-kata, dipisahkan dengan spasi"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Kata-kata yang Anda tandai dengan Diketahui pada kartu kata. Bacaannya tidak lagi diperlihatkan kepada mereka."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Kata-kata yang Anda bintangi pada kartu kata di pemutar. Mereka digarisbawahi dalam subjudul sampai Anda menandainya sebagai diketahui."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Belum ada kata-kata yang diketahui. Arahkan kursor ke kata di subjudul dan tekan Diketahui, atau tambahkan beberapa di atas."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Belum ada yang perlu dipelajari. Arahkan kursor ke sebuah kata di subtitle dan tekan bintang di kartunya."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Hapus setiap kata dari Untuk belajar?"
   },
   "aboutPrivacyLink": {
     "message": "Kebijakan privasi"
@@ -1454,10 +1454,10 @@
     "message": "Pilih pasangan menurut bahasa video"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Simpan setiap bahasa yang Anda pelajari bersama dengan bahasa Anda sendiri, misalnya bahasa Arab dan Cina untuk penutur bahasa Rusia. Satu klik di popup atau menu pemutar akan mengalihkan keduanya. Jika kotak ini dicentang, video yang diucapkan dalam bahasa pembelajaran yang disimpan akan memilih pasangannya sendiri."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Pilih bahasa yang Anda pelajari di atas, lalu simpan pasangannya."
   },
   "pairSwitched": {
     "message": "Beralih ke $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Kata Melayang"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Apa yang terjadi jika Anda mengarahkan penunjuk pada sebuah kata di subjudul: bacaannya, kartunya, dan bunyinya."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Kartu kata dan bacaan"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Ucapkan kata itu dengan lantang"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Ucapkan setiap kata ketika saya mengarahkan kursor ke atasnya"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Matikan jika Anda hanya ingin membaca: kartu masih menunjukkan bacaan dan artinya."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Suara untuk kata-kata"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Sebuah suara hanya untuk kata-kata"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Penyedia"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Otomatis untuk bahasa tersebut"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Tambahkan kunci penyedia ini di halaman Teks Lisan terlebih dahulu. Sampai kemudian suara browser mengucapkan kata tersebut."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Dengarkan sepatah kata pun"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Suara itu tidak menjawab, jadi suara browser malah berbicara."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Tesaurus Kata mengucapkan kata-katanya dengan suara yang sama."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Gunakan suara ini untuk kata-kata yang melayang juga"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Akar"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Tunjukkan kartu kata"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Membangun kartu…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Belum ada kartu untuk kata ini."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Kartu bangunan: $N$ dari $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Menghapus dalam $N$ detik",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Membatalkan"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Hapus kata ini?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Hapus"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Simpan"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Hapus semua $LANG$ kata",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Hapus semua $N$ $LANG$ kata dari daftar ini?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Pilih"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Selesai"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Pilih semua"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Hapus yang dipilih ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Hapus $N$ kata?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Subtitel ini ada dalam bahasa $S$, bukan $L$ maupun $N$. Setiap baris diterjemahkan dua kali (ke dalam $L$ dan ke dalam $N$), sehingga model AI Anda menerima permintaan dua kali lipat dan baris di bawahnya mungkin tertinggal. Tip: pilih $L$ subtitle di pemutar jika ada.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Subtitel ini ada dalam bahasa $S$, bukan $L$ maupun $N$. Setiap baris diterjemahkan dua kali (ke dalam $L$ dan ke dalam $N$), sehingga baris terbawah mungkin sedikit tertinggal. Tip: pilih $L$ subtitle di pemutar jika ada.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Tampilkan $S$ sebagai gantinya (satu terjemahan)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Terjemahan datang dengan lambat: setiap baris diterjemahkan ke dalam dua bahasa. Mereka akan menyusul. Untuk mengurangi separuh penantian, tampilkan subtitle asli di baris bawah (Opsi, Bahasa terjemahan)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Terjemahan datang dengan lambat. Mereka akan menyusul. Jika hal ini terus terjadi, layanan terjemahan Anda mungkin sedang sibuk atau membatasi permintaan (Opsi, Layanan Terjemahan)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Asal"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Menghapus $N$ kata dalam $S$ detik",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Hanya kata-kata baru"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Setiap kata"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Bawaan"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Lupakan kata-kata yang dikenal"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ kata-kata yang dikenal",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Lupakan setiap kata yang ditandai sebagai diketahui?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Bahasa yang saya pelajari"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Bahasa yang Anda pelajari selalu merupakan salah satu dari dua baris. Subtitle sudah ada di dalamnya, sertakan bahasa Anda di bawahnya; subtitle lainnya akan diterjemahkan ke dalamnya. Di Netflix dan Crunchyroll, subtitle-nya diaktifkan secara otomatis ketika acara tersebut memilikinya. Tidak disetel: semuanya diterjemahkan ke dalam bahasa Anda."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Sama seperti audionya"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Kecepatan suara = kecepatan video, tepatnya"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Setiap suara (browser atau cloud, termasuk ElevenLabs) berbicara persis dengan kecepatan video, dari 0,25x hingga 4x, dengan nada yang sama. Antrean panjang akan memperlambat video sebentar, bukannya mempercepat suara. Mati: suara berbicara dengan kecepatan normal dan dipercepat agar sesuai dengan antrean panjang."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "saya sedang belajar"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Tidak disetel"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "bahasa saya"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Suara berbicara"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Bahasa yang saya pelajari"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "bahasa saya"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Seret untuk memperbesar atau memperkecil subtitle"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Tambahkan kata: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Cari"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Ekspor CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Ekspor untuk Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: File › Impor, pilih file .txt. Depan: kata. Belakang: pinyin dan artinya."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Hapus"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "pengklasifikasi angka"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "artinya"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "suara"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Memuat file subtitle (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Terjemahan sebelumnya (−0,5 dtk)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Subtitle nanti (+0,5 dtk)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Hapus file subtitle"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Tidak dapat membaca subtitle dari file ini."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Pilih file subtitle untuk video ini:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Versi ini tidak memiliki subtitle. Pilih trek audio atau subtitle lain, atau muat file Anda sendiri."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Sumber: tidak ada subtitle yang ditemukan"
   },
   "thirdLineHint": {
     "message": "Misalnya hanya subtitel bahasa Inggris saat kamu belajar bahasa Mandarin: Mandarin di atas dan bahasamu di bawah. Setiap baris lalu diterjemahkan dua kali, jadi biaya (dengan model AI berbayar) dan jeda bisa naik. Mati: bahasa subtitel itu sendiri tetap di bawah."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Sumber: $SITE$ subtitel ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Sumber: berkas $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Menampilkan: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

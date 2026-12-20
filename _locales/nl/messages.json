@@ -74,7 +74,7 @@
     "message": "Vertaaltaal"
   },
   "backendLabel": {
-    "message": "Engine"
+    "message": "Vertaalmachine"
   },
   "backendInfo": {
     "message": "Engine-info"
@@ -123,10 +123,10 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Open een YouTube-video en de twee regels verschijnen erop. Als je er al op een bent, vernieuw dan het tabblad."
+    "message": "Open een video en de twee lijnen verschijnen erop. Als u er al een heeft, laadt u het tabblad opnieuw."
   },
   "secLayout": {
-    "message": "Layout"
+    "message": "Indeling"
   },
   "secLineStyle": {
     "message": "Regelstijl"
@@ -162,7 +162,7 @@
     "message": "probeer"
   },
   "posTryNoVideo": {
-    "message": "Open eerst een YouTube-video"
+    "message": "Open eerst een video"
   },
   "resetPos": {
     "message": "Positie resetten"
@@ -189,7 +189,7 @@
     "message": "Systeemstandaard"
   },
   "fontMono": {
-    "message": "Monospace"
+    "message": "Monoruimte"
   },
   "fontCjk": {
     "message": "CJK-vriendelijk"
@@ -249,7 +249,7 @@
     "message": "Sleep om ondertitels te verplaatsen, dubbelklik om te resetten"
   },
   "secExport": {
-    "message": "Export"
+    "message": "Exporteren"
   },
   "exportContent": {
     "message": "Inhoud"
@@ -282,7 +282,7 @@
     "message": "Geen downloadbare ondertitels: speel een paar seconden zodat de captions laden, en probeer opnieuw."
   },
   "exportNotYoutube": {
-    "message": "Open een YouTube-videopagina om te exporteren."
+    "message": "Open een videopagina om te exporteren."
   },
   "exportFailed": {
     "message": "Export mislukt: vernieuw de pagina en probeer opnieuw."
@@ -316,7 +316,7 @@
     "message": "Aanbieder"
   },
   "byoSiteLabel": {
-    "message": "Site"
+    "message": "Locatie"
   },
   "byoSiteHint": {
     "message": "Kies de site waarop je je hebt ingeschreven: het zijn twee aparte platforms en een sleutel van de ene wordt door de andere niet geaccepteerd."
@@ -543,7 +543,7 @@
     "message": "Open een video: dat is het"
   },
   "startS1Body": {
-    "message": "Elke YouTube-video met ondertitels: de twee regels verschijnen vanzelf."
+    "message": "Elke video met ondertiteling op YouTube, Netflix en de andere ondersteunde sites: de twee regels verschijnen afzonderlijk."
   },
   "startS2Title": {
     "message": "Zet ze waar je wilt"
@@ -591,7 +591,7 @@
     "message": "Neon Terminal"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "Sintel"
   },
   "skinMocha": {
     "message": "Mokka"
@@ -639,7 +639,7 @@
     "message": "Wijzigingslog"
   },
   "aboutRoadmap": {
-    "message": "Roadmap"
+    "message": "Routekaart"
   },
   "optFeedbackLink": {
     "message": "Een probleem melden"
@@ -741,7 +741,7 @@
     "message": "Website"
   },
   "ftSiteLabel": {
-    "message": "Site"
+    "message": "Locatie"
   },
   "ftFeedbackLabel": {
     "message": "Feedback"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "De vertaaldienst is tariefbeperkend; Wacht alstublieft."
   },
   "optTtsBaseHint": {
     "message": "Een basis-URL of een volledig eindpunt, beide werken, bijv. http://localhost:8880/v1 of http://localhost:8880/v1/audio/speech (lokale spraakservers zoals Kokoro of openai-edge-tts). De sleutel mag leeg blijven; gewoon http werkt alleen voor loopback-adressen."
@@ -1358,7 +1358,7 @@
     "message": "Uitspraak boven woorden"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Beweeg de muis over een woord in de taal die u leert om de uitspraak en betekenis ervan in uw taal te zien (pinyin voor Chinees, romaji voor Japans, Latijnse letters voor Arabisch, Hebreeuws, Russisch, Hindi en de rest). Druk op Bekend op die kaart als je het woord kent: de lezing ervan verdwijnt. Druk er nogmaals op om het ongedaan te maken."
   },
   "hoverSpeakLabel": {
     "message": "Woord uitspreken bij aanwijzen"
@@ -1379,7 +1379,7 @@
     "message": "Mijn AI-model gebruiken voor woordkaarten en uitspraak"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Uit: een gratis woordenboekantwoorden. Aan: het chatmodel waarmee u vertaalt (Vertaaldienst) geeft de lezing, betekenis en een voorbeeldzin. Elk nieuw woord kost een klein verzoek."
   },
   "optNavWords": {
     "message": "Woordenschat"
@@ -1415,28 +1415,28 @@
     "message": "Bekend"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "De woorden die je verzamelt tijdens het kijken, in twee lijsten, met hun lezing en betekenis in jouw taal."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Voeg woorden toe, gescheiden door spaties"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Woorden die je hebt gemarkeerd met Bekend op de woordkaart. Hun lezing wordt niet langer over hen heen weergegeven."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Woorden die je met een ster hebt weergegeven op de woordkaart in de speler. Ze worden onderstreept in de ondertitels totdat u ze als bekend markeert."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Nog geen bekende woorden. Plaats de muisaanwijzer op een woord in de ondertitels en druk op Bekend, of voeg er hierboven een woord aan toe."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Er valt nog niets te studeren. Plaats de muisaanwijzer op een woord in de ondertitels en druk op de ster op de bijbehorende kaart."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Verwijder elk woord uit Studeren?"
   },
   "aboutPrivacyLink": {
     "message": "Privacybeleid"
@@ -1454,10 +1454,10 @@
     "message": "Paar kiezen op de taal van de video"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Bewaar elke taal die u leert samen met uw eigen taal, bijvoorbeeld Arabisch en Chinees voor iemand die Russisch spreekt. Met één klik in de pop-up of het spelermenu worden beide geschakeld. Als het vakje is aangevinkt, kiest een video die wordt gesproken in een opgeslagen leertaal zelf zijn paar."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Kies hierboven een taal die u aan het leren bent en sla het paar op."
   },
   "pairSwitched": {
     "message": "Overgeschakeld naar $PAIR$",
@@ -1469,49 +1469,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Woord zweeft"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Wat gebeurt er als je de aanwijzer op een woord in de ondertitels laat rusten: de lezing, de kaart en het geluid ervan."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Woordkaart en lezing"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Zeg het woord hardop"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Zeg elk woord als ik erover beweeg"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Schakel hem uit als je alleen wilt lezen: de kaart toont nog steeds de lezing en betekenis."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Stem voor woorden"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Een stem alleen voor woorden"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Aanbieder"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automatisch voor de taal"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Voeg eerst de sleutel van deze provider toe op de pagina Gesproken ondertiteling. Tot die tijd zegt de browserstem het woord."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Hoor een woord"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Die stem antwoordde niet, dus sprak de browserstem."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "De Woordthesaurus zegt zijn woorden met dezelfde stem."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Gebruik deze stem ook voor het zweven van woorden"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Wortels"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Laat de woordkaart zien"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "De kaart bouwen…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Nog geen kaart voor dit woord."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Gebouwkaarten: $N$ van $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Verwijderen over $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Ongedaan maken"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Dit woord verwijderen?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Verwijderen"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Houd"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Verwijder alle $LANG$ woorden",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Alle $N$ $LANG$ woorden uit deze lijst verwijderen?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Selecteer"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Klaar"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Selecteer alles"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Geselecteerde verwijderen ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "$N$ woorden verwijderen?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Deze ondertitels zijn in het $S$, noch in het $L$, noch in het $N$. Elke regel wordt twee keer vertaald (in $L$ en in $N$), dus uw AI-model krijgt tweemaal zoveel verzoeken en de onderste regel kan achterlopen. Tip: kies $L$ ondertitels in de speler, als die er zijn.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Deze ondertitels zijn in het $S$, noch in het $L$, noch in het $N$. Elke regel wordt twee keer vertaald (in $L$ en in $N$), dus de onderste regel kan wat vertraging oplopen. Tip: kies $L$ ondertitels in de speler, als die er zijn.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Toon in plaats daarvan $S$ (één vertaling)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "De vertalingen komen langzaam binnen: elke regel wordt in twee talen vertaald. Ze zullen de achterstand inhalen. Om het wachten te halveren, toont u de originele ondertitels op de onderste regel (Opties, Vertaaltalen)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Vertalingen komen langzaam binnen. Ze zullen de achterstand inhalen. Als dit blijft gebeuren, kan het zijn dat uw vertaaldienst bezet is of de aanvragen beperkt (Opties, Vertaaldienst)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Oorsprong"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "$N$ woorden verwijderen in $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,16 +1666,16 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Alleen nieuwe woorden"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Elk woord"
   },
   "pinyinModeOff": {
     "message": "Off"
   },
   "menuTranscript": {
-    "message": "Transcript"
+    "message": "Afschrift"
   },
   "txSearch": {
     "message": "Zoeken in het transcript"
@@ -1752,10 +1752,10 @@
     "message": "Standaard"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Vergeet bekende woorden"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ bekende woorden",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Elk woord vergeten dat als bekend is gemarkeerd?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Taal die ik leer"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "De taal die je leert is altijd een van de twee lijnen. Ondertitels die er al in zitten, krijgen jouw taal eronder; alle andere ondertitels krijgen er een vertaling in. Op Netflix en Crunchyroll worden de ondertitels automatisch ingeschakeld wanneer de show deze heeft. Niet ingesteld: alles wordt in uw taal vertaald."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Hetzelfde als het geluid"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Spraaksnelheid = videosnelheid, precies"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Elke stem (browser of cloud, inclusief ElevenLabs) spreekt precies met de snelheid van de video, van 0,25x tot 4x, met dezelfde toonhoogte. Een lange rij vertraagt ​​de video kort in plaats van de stem te versnellen. Uit: de stem spreekt op normale snelheid en versnelt om in lange rijen te passen."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "Ik ben aan het leren"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Niet ingesteld"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Mijn taal"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Stem spreekt"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "De taal die ik leer"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Mijn taal"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Sleep om de ondertitels groter of kleiner te maken"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Voeg woorden toe: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Zoeken"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSV exporteren"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Exporteren voor Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Bestand › Importeren, kies het .txt-bestand. Voorzijde: het woord. Achterkant: pinyin en betekenis."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Verwijderen"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "classificeerder"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "betekenis"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "geluid"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Ondertitelingsbestand laden (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Ondertiteling eerder (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Ondertiteling later (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Ondertitelbestand verwijderen"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Kon de ondertitels van dit bestand niet lezen."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Kies het ondertitelbestand voor deze video:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Deze versie heeft geen ondertitels. Kies een ander audio- of ondertitelspoor of laad uw eigen bestand."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Bron: geen ondertitels gevonden"
   },
   "thirdLineHint": {
     "message": "Bijvoorbeeld alleen Engelse ondertitels terwijl je Chinees leert: Chinees bovenaan en jouw taal eronder. Elke regel wordt dan twee keer vertaald, dus de kosten (met een betaald AI-model) en de vertraging kunnen stijgen. Uit: onderaan blijft de taal van de ondertitels zelf staan."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Bron: $SITE$ ondertitels ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Bron: bestand $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Weergegeven: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

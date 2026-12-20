@@ -137,7 +137,7 @@
     "message": "wypróbuj"
   },
   "posTryNoVideo": {
-    "message": "Najpierw otwórz film na YouTube"
+    "message": "Najpierw otwórz film"
   },
   "resetPos": {
     "message": "Resetuj pozycję"
@@ -257,7 +257,7 @@
     "message": "Brak napisów do pobrania: odtwórz kilka sekund, żeby się wczytały, i spróbuj ponownie."
   },
   "exportNotYoutube": {
-    "message": "Otwórz stronę filmu YouTube, aby wyeksportować."
+    "message": "Otwórz stronę wideo, którą chcesz wyeksportować."
   },
   "exportFailed": {
     "message": "Eksport nieudany: odśwież stronę i spróbuj ponownie."
@@ -306,7 +306,7 @@
     "message": "Adres endpointu"
   },
   "byoModelLabel": {
-    "message": "Model"
+    "message": "Modelka"
   },
   "byoModelRequired": {
     "message": "Wymagane: nazwa modelu"
@@ -507,7 +507,7 @@
     "message": "Otwórz film: tyle wystarczy"
   },
   "startS1Body": {
-    "message": "Dowolny film YouTube z napisami: obie linie pojawią się same."
+    "message": "Dowolny film z napisami w serwisie YouTube, Netflix i innych obsługiwanych witrynach: te dwie linie pojawiają się osobno."
   },
   "startS2Title": {
     "message": "Umieść je, gdzie chcesz"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Usługa tłumaczeniowa ma limit stawek; proszę czekać."
   },
   "optTtsBaseHint": {
     "message": "Zadziała zarówno bazowy URL, jak i pełny punkt końcowy, np. http://localhost:8880/v1 lub http://localhost:8880/v1/audio/speech (lokalne serwery mowy, jak Kokoro czy openai-edge-tts). Klucz może pozostać pusty; zwykłe http działa tylko dla adresów pętli zwrotnej."
@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Otwórz film na YouTube, a pojawią się na nim dwie linijki. Jeśli już na nim jesteś, odśwież kartę."
+    "message": "Otwórz film, a pojawią się na nim dwie linie. Jeśli już na nim jesteś, załaduj ponownie kartę."
   },
   "popupSummarize": {
     "message": "Podsumuj ten film",
@@ -1354,7 +1354,7 @@
     "message": "Wymowa nad słowami"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Najedź kursorem na słowo w języku, którego się uczysz, aby zobaczyć jego wymowę i znaczenie w swoim języku (pinyin w przypadku chińskiego, romaji w przypadku japońskiego, litery łacińskie w przypadku języka arabskiego, hebrajskiego, rosyjskiego, hindi i pozostałych). Naciśnij Znany na tej karcie, gdy znasz słowo: jego odczyt zniknie. Naciśnij go ponownie, aby cofnąć."
   },
   "hoverSpeakLabel": {
     "message": "Wymawiaj słowo po najechaniu"
@@ -1375,7 +1375,7 @@
     "message": "Używaj mojego modelu AI do kart słów i wymowy"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Wył.: darmowy słownik odpowiedzi. Włącz: model czatu, za pomocą którego tłumaczysz (usługa tłumaczeniowa), podaje treść, znaczenie i przykładowe zdanie. Każde nowe słowo kosztuje małą prośbę."
   },
   "optNavWords": {
     "message": "Słowniczek"
@@ -1411,28 +1411,28 @@
     "message": "Znane"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Słowa, które zbierasz podczas oglądania, w formie dwóch list, wraz z ich znaczeniem i znaczeniem w Twoim języku."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Dodaj słowa oddzielone spacjami"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Słowa, które zaznaczyłeś na karcie słownej Znane. Ich odczyt nie jest już nad nimi widoczny."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Słowa, które zaznaczyłeś gwiazdką na karcie słów w odtwarzaczu. Są one podkreślane w napisach, dopóki nie oznaczysz ich jako znane."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Nie są jeszcze znane żadne słowa. Najedź kursorem na słowo w napisach i naciśnij Znane lub dodaj coś powyżej."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Nie ma jeszcze nic do nauki. Najedź kursorem na słowo w napisach i naciśnij gwiazdkę na jego karcie."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Usunąć każde słowo z Aby się uczyć?"
   },
   "aboutPrivacyLink": {
     "message": "Polityka prywatności"
@@ -1450,10 +1450,10 @@
     "message": "Wybieraj parę według języka filmu"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Zapisz każdy język, którego się uczysz, razem ze swoim własnym, na przykład arabskim i chińskim dla osoby mówiącej po rosyjsku. Jedno kliknięcie w wyskakującym okienku lub menu odtwarzacza przełącza oba. Po zaznaczeniu tego pola film odtwarzany w zapisanym języku do nauki sam wybiera swoją parę."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Wybierz powyżej język, którego się uczysz, a następnie zapisz parę."
   },
   "pairSwitched": {
     "message": "Przełączono na $PAIR$",
@@ -1465,49 +1465,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Słowo unoszące się"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Co się stanie, gdy umieścisz wskaźnik na słowie w napisach: jego odczytanie, jego karta i jego dźwięk."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Karta słowna i czytanie"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Powiedz to słowo na głos"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Wypowiadaj każde słowo, gdy najadę na nie kursorem"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Wyłącz tę opcję, jeśli chcesz tylko czytać: karta nadal pokazuje odczyt i znaczenie."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Głos za słowa"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Głos tylko za słowa"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Dostawca"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automatyczny dla języka"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Najpierw dodaj klucz tego dostawcy na stronie Napisy mówione. Do tego czasu głos przeglądarki wypowiada słowo."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Usłysz słowo"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Ten głos nie odpowiedział, więc zamiast tego przemówił głos przeglądarki."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Słownik Tezaurus wypowiada swoje słowa tym samym głosem."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Użyj tego głosu również do przesuwania słów"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1519,19 +1519,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Korzenie"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Pokaż kartę ze słowami"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Tworzenie karty…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Nie ma jeszcze karty dla tego słowa."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Karty budynków: $N$ z $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Usuwanie za $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Cofnij"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Usunąć to słowo?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Usuń"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Zachowaj"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Usuń wszystkie słowa ($LANG$).",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Usunąć wszystkie $N$ $LANG$ słowa z tej listy?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Wybierz"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Gotowe"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Zaznacz wszystko"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Usuń wybrane ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Usunąć $N$ słów?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Te napisy są w języku $S$, a nie $L$ ani $N$. Każda linia jest tłumaczona dwukrotnie (na $L$ i na $N$), więc Twój model AI otrzymuje dwukrotnie więcej żądań, a dolna linia może być opóźniona. Wskazówka: wybierz w odtwarzaczu $L$ napisów, jeśli takie istnieją.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Te napisy są w języku $S$, a nie $L$ ani $N$. Każda linia jest tłumaczona dwukrotnie (na $L$ i na $N$), więc dolna linia może być nieco opóźniona. Wskazówka: wybierz w odtwarzaczu $L$ napisów, jeśli takie istnieją.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Zamiast tego pokaż $S$ (jedno tłumaczenie)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Tłumaczenia napływają powoli: każda linijka jest tłumaczona na dwa języki. Dogonią. Aby skrócić czas oczekiwania o połowę, pokaż oryginalne napisy w dolnej linii (Opcje, Języki tłumaczeń)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Tłumaczenia docierają powoli. Dogonią. Jeśli tak się stanie, Twoja usługa tłumaczeniowa może być zajęta lub ograniczać żądania (Opcje, Usługa tłumaczeniowa)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Pochodzenie"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Usuwanie $N$ słów w ciągu $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Tylko nowe słowa"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Każde słowo"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1748,10 +1748,10 @@
     "message": "Domyślny"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Zapomnij znane słowa"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ znane słowa",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Zapomnij o każdym słowie oznaczonym jako znane?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Język, którego się uczę"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Język, którego się uczysz, jest zawsze jedną z dwóch linii. Znajdujące się już w nim napisy chowają Twój język pod spodem; wszelkie inne napisy zostaną na nie przetłumaczone. W serwisach Netflix i Crunchyroll napisy włączają się automatycznie, jeśli w programie są dostępne. Nie ustawiono: wszystko jest tłumaczone na Twój język."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "To samo co dźwięk"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Szybkość głosu = dokładnie prędkość wideo"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Każdy głos (przeglądarka lub chmura, w tym ElevenLabs) mówi dokładnie z prędkością wideo, od 0,25x do 4x, z tą samą wysokością. Długa linia na krótko spowalnia wideo zamiast przyspieszać głos. Wyłączone: głos mówi z normalną szybkością i przyspiesza, aby dopasować się do długich linii."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "uczę się"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nie ustawiono"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Mój język"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Głos mówi"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Język, którego się uczę"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Mój język"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Przeciągnij, aby powiększyć lub zmniejszyć napisy"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Dodaj słowa: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Szukaj"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Eksportuj plik CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Eksport dla Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Plik › Importuj, wybierz plik .txt. Przód: słowo. Tył: pinyin i znaczenie."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Usuń"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "klasyfikator liczbowy"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "znaczenie"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "dźwięk"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Załaduj plik napisów (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Napisy wcześniej (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Napisy później (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Usuń plik napisów"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Nie można odczytać napisów z tego pliku."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Wybierz plik napisów dla tego filmu:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Ta wersja nie posiada napisów. Wybierz inną ścieżkę audio lub napisów albo załaduj własny plik."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Źródło: nie znaleziono napisów"
   },
   "thirdLineHint": {
     "message": "Na przykład tylko angielskie napisy, gdy uczysz się chińskiego: chiński na górze, a twój język na dole. Każda linijka jest wtedy tłumaczona dwa razy, więc koszt (przy płatnym modelu AI) i opóźnienie mogą wzrosnąć. Wyłączone: na dole zostaje język samych napisów."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Źródło: $SITE$ napisy ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Źródło: plik $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Wyświetlanie: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

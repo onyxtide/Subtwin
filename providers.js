@@ -718,7 +718,8 @@
     // just fetched and offered was replaced by the default without a word.
     // Still alphanumeric and still anchored to the -Neural suffix, so nothing
     // that could rewrite a request gets through.
-    if (p.kind === "azure-speech") return /^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]+Neural$/.test(voice);
+    // DragonHD voices carry a colon: en-US-Ava:DragonHDLatestNeural.
+    if (p.kind === "azure-speech") return /^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]+(?::[A-Za-z0-9]+)?Neural$/.test(voice);
     if (p.kind === "google-tts") {
       // The family segment is not enumerated. Google has shipped Journey, News,
       // Casual and Chirp-HD since this line was written, and a list of family
@@ -850,7 +851,8 @@
     const m = MAI_RE.exec(String(voice || ""));
     if (!m) return null;
     const tl = String(targetLang || "");
-    const loc = MAI_LOCALE[tl] || MAI_LOCALE[tl.split(/[-_]/)[0]] || "";
+    // zh, zh-Hans and nb-NO through the same key table every voice lookup uses.
+    const loc = MAI_LOCALE[tl] || MAI_LOCALE[ttsLangKey(tl)] || MAI_LOCALE[tl.split(/[-_]/)[0]] || "";
     return loc ? { name: loc + "-" + m[1] + ":" + m[2], locale: loc } : { name: "", locale: "" };
   }
 

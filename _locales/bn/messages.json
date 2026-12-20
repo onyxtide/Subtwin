@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "একটি YouTube ভিডিও খোলো এবং এর উপর দুটি লাইন দেখা যাবে। যদি তুমি আগে থেকেই একটিতে থাকো, তবে ট্যাবটি রিলোড করো।"
+    "message": "একটি ভিডিও খুলুন এবং এতে দুটি লাইন প্রদর্শিত হবে। আপনি যদি ইতিমধ্যে একটিতে থাকেন তবে ট্যাবটি পুনরায় লোড করুন৷"
   },
   "secLayout": {
     "message": "লেআউট"
@@ -162,7 +162,7 @@
     "message": "চেষ্টা করো"
   },
   "posTryNoVideo": {
-    "message": "আগে একটা YouTube ভিডিও খোলো"
+    "message": "প্রথমে একটি ভিডিও খুলুন"
   },
   "resetPos": {
     "message": "জায়গা পুনঃস্থাপন"
@@ -282,7 +282,7 @@
     "message": "ডাউনলোড করার সাবটাইটেল নেই: কয়েক সেকেন্ড চালাও যাতে ক্যাপশন লোড হয়, তারপর আবার চেষ্টা করো।"
   },
   "exportNotYoutube": {
-    "message": "রপ্তানি করতে একটা YouTube ভিডিও পেজ খোলো।"
+    "message": "রপ্তানি করতে একটি ভিডিও পৃষ্ঠা খুলুন।"
   },
   "exportFailed": {
     "message": "রপ্তানি হয়নি: পেজ রিফ্রেশ করে আবার চেষ্টা করো।"
@@ -543,7 +543,7 @@
     "message": "ভিডিও খোলো: এই যা"
   },
   "startS1Body": {
-    "message": "সাবটাইটেল আছে এমন যেকোনো YouTube ভিডিও: দুই লাইন নিজে থেকেই আসে।"
+    "message": "YouTube, Netflix এবং অন্যান্য সমর্থিত সাইটগুলিতে সাবটাইটেল সহ যেকোনো ভিডিও: দুটি লাইন তাদের নিজস্বভাবে প্রদর্শিত হয়।"
   },
   "startS2Title": {
     "message": "যেখানে খুশি সেখানে রাখো"
@@ -591,16 +591,16 @@
     "message": "Neon Terminal"
   },
   "skinEmber": {
-    "message": "Ember"
+    "message": "অঙ্গার"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "মোচা"
   },
   "skinInk": {
     "message": "Ink"
   },
   "skinDusk": {
-    "message": "Dusk"
+    "message": "সন্ধ্যা"
   },
   "cmdToggleSubs": {
     "message": "সাবটাইটেল চালু বা বন্ধ"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "অনুবাদ পরিষেবাটি হার-সীমাবদ্ধ; অপেক্ষা করুন"
   },
   "optTtsBaseHint": {
     "message": "বেস URL বা পুরো এন্ডপয়েন্ট দুটোই চলে, যেমন http://localhost:8880/v1 বা http://localhost:8880/v1/audio/speech (Kokoro বা openai-edge-tts-এর মতো লোকাল স্পিচ সার্ভার)। কী খালি রাখা যায়; সাধারণ http শুধু লুপব্যাক অ্যাড্রেসে চলে।"
@@ -1358,7 +1358,7 @@
     "message": "শব্দের উপরে উচ্চারণ"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "আপনি যে ভাষায় একটি শব্দ শিখছেন তার উচ্চারণ এবং অর্থ আপনার ভাষায় দেখতে (চীনা ভাষার জন্য পিনয়িন, জাপানিদের জন্য রোমাজি, আরবি, হিব্রু, রাশিয়ান, হিন্দি এবং বাকিদের জন্য ল্যাটিন অক্ষর) হোভার করুন। আপনি যখন শব্দটি জানেন তখন সেই কার্ডে পরিচিত টিপুন: এর পড়া অদৃশ্য হয়ে যায়। পূর্বাবস্থায় ফেরাতে আবার টিপুন।"
   },
   "hoverSpeakLabel": {
     "message": "হোভার করলে শব্দ বলুন"
@@ -1379,7 +1379,7 @@
     "message": "শব্দ কার্ড ও উচ্চারণে আমার AI মডেল ব্যবহার করুন"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "বন্ধ: একটি বিনামূল্যে অভিধান উত্তর. অন: আপনি যে চ্যাট মডেলের সাথে অনুবাদ করেন (অনুবাদ পরিষেবা) পাঠ, অর্থ এবং একটি উদাহরণ বাক্য দেয়। প্রতিটি নতুন শব্দ একটি ছোট অনুরোধ খরচ."
   },
   "optNavWords": {
     "message": "শব্দভান্ডার"
@@ -1415,28 +1415,28 @@
     "message": "জানা"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "দেখার সময় আপনি যে শব্দগুলি সংগ্রহ করেন, দুটি তালিকায়, আপনার ভাষায় তাদের পড়া এবং অর্থ সহ।"
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "স্পেস দিয়ে আলাদা করে শব্দ যোগ করুন"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "শব্দ কার্ডে আপনি পরিচিত দ্বারা চিহ্নিত শব্দগুলি৷ তাদের পড়া আর তাদের উপর দেখানো হয় না."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "প্লেয়ারের ওয়ার্ড কার্ডে আপনি যে শব্দগুলিকে তারকাচিহ্নিত করেছেন। যতক্ষণ না আপনি সেগুলিকে পরিচিত হিসাবে চিহ্নিত করেন ততক্ষণ সেগুলি সাবটাইটেলগুলিতে আন্ডারলাইন করা হয়৷"
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "এখনও কোন পরিচিত শব্দ. সাবটাইটেলে একটি শব্দ হোভার করুন এবং পরিচিত টিপুন, অথবা উপরে কিছু যোগ করুন।"
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "এখনো পড়াশুনা করার কিছু নেই। সাবটাইটেলে একটি শব্দ হোভার করুন এবং তার কার্ডে তারকা টিপুন।"
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "To study থেকে প্রতিটা শব্দ মুছে ফেলবেন?"
   },
   "aboutPrivacyLink": {
     "message": "গোপনীয়তা নীতি"
@@ -1454,10 +1454,10 @@
     "message": "ভিডিওর ভাষা দেখে জোড়া বাছুন"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "প্রতিটি ভাষা আপনার নিজের সাথে একসাথে সংরক্ষণ করুন, যেমন একজন রাশিয়ান স্পিকারের জন্য আরবি এবং চীনা। পপআপ বা প্লেয়ার মেনুতে একটি ক্লিক উভয়ই সুইচ করে। বাক্সে টিক দিয়ে, একটি সংরক্ষিত শেখার ভাষাতে কথ্য একটি ভিডিও নিজেই এর জুটি বেছে নেয়।"
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "আপনি উপরে শিখছেন এমন একটি ভাষা চয়ন করুন, তারপর জোড়া সংরক্ষণ করুন৷"
   },
   "pairSwitched": {
     "message": "$PAIR$-এ বদলানো হয়েছে",
@@ -1469,73 +1469,73 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "শব্দ হোভারিং"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "আপনি সাবটাইটেলগুলির একটি শব্দের উপর পয়েন্টারটিকে বিশ্রাম দিলে কী ঘটে: এটির পড়া, এটির কার্ড এবং এর শব্দ৷"
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "শব্দ কার্ড এবং পড়া"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "শব্দটি জোরে বলুন"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "প্রতিটি শব্দ বলুন যখন আমি এটির উপর ঘোরাঘুরি করি"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "আপনি শুধুমাত্র পড়তে চাইলে এটি বন্ধ করুন: কার্ডটি এখনও পড়া এবং অর্থ দেখায়।"
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "শব্দের জন্য ভয়েস"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "শুধু শব্দের জন্য একটি কণ্ঠস্বর"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "প্রদানকারী"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "ভাষার জন্য স্বয়ংক্রিয়"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "প্রথমে স্পোকেন ক্যাপশন পৃষ্ঠায় এই প্রদানকারীর কী যোগ করুন। ততক্ষণ পর্যন্ত ব্রাউজার ভয়েস শব্দটি বলে।"
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "একটা কথা শুনুন"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "সেই ভয়েস উত্তর দিল না, তাই ব্রাউজার ভয়েস পরিবর্তে কথা বলল।"
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "শব্দ Thesaurus এই একই ভয়েস সঙ্গে তার শব্দ বলে."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "শব্দ ঘোরাঘুরি জন্য এই ভয়েস ব্যবহার করুন"
   },
   "wcScript_h": {
-    "message": "hiragana"
+    "message": "হিরাগানা"
   },
   "wcScript_k": {
-    "message": "katakana"
+    "message": "কাতাকানা"
   },
   "wcScript_j": {
-    "message": "kanji"
+    "message": "কাঞ্জি"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "শিকড়"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "শব্দ কার্ড দেখান"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "কার্ড তৈরি করা হচ্ছে..."
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "এই শব্দের জন্য এখনো কোনো কার্ড নেই।"
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "বিল্ডিং কার্ড: $TOTAL$ এর মধ্যে $N$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "$N$ সেকেন্ডে সরানো হচ্ছে",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "পূর্বাবস্থায় ফেরান"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "এই শব্দটি সরান?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "সরান"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "রাখা"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "সমস্ত $LANG$টি শব্দ সরান৷",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "এই তালিকা থেকে সমস্ত $N$ $LANG$ শব্দ মুছে ফেলবেন?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "নির্বাচন করুন"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "সম্পন্ন"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "সব নির্বাচন করুন"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "নির্বাচিত ($N$) সরান",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "$N$টি শব্দ সরাবেন?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "এই সাবটাইটেলগুলি $S$-এ আছে, না $L$ না $N$৷ প্রতিটি লাইন দুবার ($L$ এবং $N$-এ) অনুবাদ করা হয়েছে, তাই আপনার AI মডেল দ্বিগুণ অনুরোধ পাবে এবং নীচের লাইনটি পিছিয়ে যেতে পারে। টিপ: প্লেয়ারে $L$টি সাবটাইটেল বাছাই করুন যদি কোনো থাকে।",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "এই সাবটাইটেলগুলি $S$-এ আছে, না $L$ না $N$৷ প্রতিটি লাইন দুইবার অনুবাদ করা হয়েছে ($L$ এবং $N$-এ), তাই নিচের লাইনটি একটু পিছিয়ে যেতে পারে। টিপ: প্লেয়ারে $L$টি সাবটাইটেল বাছাই করুন যদি কোনো থাকে।",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "পরিবর্তে $S$ দেখান (একটি অনুবাদ)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "অনুবাদগুলি ধীরে ধীরে আসছে: প্রতিটি লাইন দুটি ভাষায় অনুবাদ করা হচ্ছে। তারা ধরবে। অপেক্ষা অর্ধেক করতে, নীচের লাইনে আসল সাবটাইটেল দেখান (বিকল্প, অনুবাদ ভাষা)।"
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "অনুবাদগুলো ধীরে ধীরে আসছে। তারা ধরবে। যদি এটি ঘটতে থাকে, তাহলে আপনার অনুবাদ পরিষেবা ব্যস্ত হতে পারে বা অনুরোধ সীমিত করতে পারে (বিকল্প, অনুবাদ পরিষেবা)।"
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "উৎপত্তি"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "$S$ সেকেন্ডে $N$টি শব্দ সরানো হচ্ছে",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "শুধু নতুন শব্দ"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "প্রতিটি শব্দ"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "ডিফল্ট"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "পরিচিত শব্দ ভুলে যান"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$টি পরিচিত শব্দ",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "পরিচিত হিসাবে চিহ্নিত প্রতিটি শব্দ ভুলে যান?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "ভাষা আমি শিখছি"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "আপনি যে ভাষা শিখছেন তা সর্বদা দুটি লাইনের একটি। এটি ইতিমধ্যেই সাবটাইটেল আপনার ভাষা নীচে পেতে; অন্য কোন সাবটাইটেল এটিতে একটি অনুবাদ পান। Netflix এবং Crunchyroll-এ এর সাবটাইটেলগুলি শোতে থাকলে স্বয়ংক্রিয়ভাবে চালু হয়ে যায়। সেট করা নেই: সবকিছু আপনার ভাষায় অনুবাদ করা হয়েছে।"
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "অডিও হিসাবে একই"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "ভয়েস গতি = ভিডিও গতি, ঠিক"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "প্রতিটি ভয়েস (ব্রাউজার বা ক্লাউড, ইলেভেনল্যাব অন্তর্ভুক্ত) একই পিচ সহ 0.25x থেকে 4x পর্যন্ত ভিডিওর গতিতে কথা বলে। একটি দীর্ঘ লাইন ভয়েস বাড়ানোর পরিবর্তে ভিডিওটিকে সংক্ষিপ্তভাবে ধীর করে দেয়। বন্ধ: ভয়েস স্বাভাবিক গতিতে কথা বলে এবং লম্বা লাইনে ফিট করার জন্য গতি বাড়ায়।"
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "আমি শিখছি"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "সেট করা হয়নি"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "আমার ভাষা"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "কণ্ঠ কথা বলে"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "আমি যে ভাষা শিখছি"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "আমার ভাষা"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "সাবটাইটেল বড় বা ছোট করতে টেনে আনুন"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "শব্দ যোগ করুন: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "অনুসন্ধান করুন"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "CSV রপ্তানি করুন"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Anki জন্য রপ্তানি"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "আনকি: ফাইল › আমদানি করুন, .txt ফাইলটি বাছাই করুন। সামনে: শব্দ। পিছনে: পিনয়িন এবং অর্থ।"
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "সরান"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "সংখ্যা শ্রেণিবিন্যাসকারী"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "অর্থ"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "শব্দ"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "সাবটাইটেল ফাইল লোড করুন (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "আগের সাবটাইটেল (−0.5 সেকেন্ড)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "সাবটাইটেল পরে (+0.5 সেকেন্ড)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "সাবটাইটেল ফাইল সরান"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "এই ফাইল থেকে সাবটাইটেল পড়া যায়নি."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "এই ভিডিওর জন্য সাবটাইটেল ফাইল চয়ন করুন:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "এই সংস্করণে কোনো সাবটাইটেল নেই। অন্য অডিও বা সাবটাইটেল ট্র্যাক বাছুন, অথবা আপনার নিজের ফাইল লোড করুন।"
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "উত্স: কোন সাবটাইটেল পাওয়া যায়নি"
   },
   "thirdLineHint": {
     "message": "যেমন চীনা শেখার সময় শুধু ইংরেজি সাবটাইটেল: উপরে চীনা, নিচে তোমার ভাষা। তখন প্রতিটি লাইন দুবার অনুবাদ হয়, তাই খরচ (পেইড AI মডেলে) ও দেরি বাড়তে পারে। বন্ধ থাকলে: নিচে সাবটাইটেলের নিজের ভাষাই থাকে।"
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "উত্স: $SITE$ সাবটাইটেল ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "উত্স: ফাইল $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "দেখানো হচ্ছে: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

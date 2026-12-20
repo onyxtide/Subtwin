@@ -91,7 +91,7 @@
         let fg, edge;
         if (m === 2) { fg = lum <= 60; edge = lum >= 200 && mx - mn <= 60; }
         else if (m === 1) { fg = mx >= 150 && (mx - mn >= 70 || lum >= 170); edge = lum <= 70; }
-        else { fg = (lum >= 185 && mx - mn <= 70) || (r >= 190 && g >= 165 && b <= 140); edge = lum <= 85; }
+        else { fg = (lum >= 185 && mx - mn <= 70) || (r >= 190 && g >= 165 && b <= 140); edge = lum <= 110; }
         if (fg) bright[y * w + x] = 1;
         if (edge) row++;
         ii[(y + 1) * (w + 1) + x + 1] = ii[y * (w + 1) + x + 1] + row;
@@ -210,7 +210,8 @@
   // stand close, and keep the best chain (and a second line right above or
   // below it). Returns the box, a score, and a mask of just the chained
   // shapes (for the change fingerprint), or null.
-  function findText(mask, w, h, dbg) {
+  // minFrac: the smallest line as a part of the strip's height (0.12).
+  function findText(mask, w, h, dbg, minFrac) {
     const n = w * h;
     const label = new Int32Array(n);
     const stack = new Int32Array(n);
@@ -257,7 +258,9 @@
       const H = seed.ch, top = seed.y0, bot = seed.y1;
       const on = lim.filter((c) => {
         const ov = Math.min(bot, c.y1) - Math.max(top, c.y0) + 1;
-        return ov >= c.ch * 0.5 && c.ch <= H * 1.15 && c.ch >= H * 0.12;
+        // Or taller, covering the whole band: a capital (Θ, Π, I) at the
+        // start of a line seeded by its small letters.
+        return c.ch >= H * 0.12 && ((ov >= c.ch * 0.5 && c.ch <= H * 1.15) || (c.ch <= H * 1.8 && ov >= H * 0.8));
       }).sort((a, b) => a.x0 - b.x0);
       const k = on.indexOf(seed);
       let lo = k, hi = k, left = seed.x0, right = seed.x1;
@@ -269,6 +272,11 @@
       let tall = 0, ink = 0;
       const aspects = [];
       for (const c of members) { if (c.ch >= H * 0.55) tall++; ink += c.area; aspects.push(c.cw / c.ch); }
+      // The line's real top and bottom: the members', not the seed's. A seed
+      // that is a capital left every descender (g, p, y, ρ, μ) below the box,
+      // one that is a descender left the accents above it.
+      let mtop = top, mbot = bot;
+      for (const c of members) { if (c.y0 < mtop) mtop = c.y0; if (c.y1 > mbot) mbot = c.y1; }
       const width = right - left + 1;
       // How much of the band is letters: scenery chains are sparse.
       const fill = ink / (width * H);
@@ -278,18 +286,24 @@
       aspects.sort((a, b) => a - b);
       const bars = aspects[aspects.length >> 1] < 0.25 ? 0.3 : 1;
       const score = (width / H) * Math.min(1, fill / 0.18) * Math.min(1, tall / 2) * bars;
-      return { members, left, right, top, bot, H, score, tall };
+      return { members, left, right, top, bot, mtop, mbot, H, score, tall };
     }
     let best = null;
     // A subtitle line is at least about 3% of the picture's height, which
     // is an eighth of a strip a quarter of the picture high.
-    const seeds = lim.filter((c) => c.ch >= h * 0.12).sort((a, b) => b.ch - a.ch).slice(0, 80);
+    const seeds = lim.filter((c) => c.ch >= h * (minFrac || 0.12)).sort((a, b) => b.ch - a.ch).slice(0, 80);
+    // A line of one or two characters (好, 嗯, 何？) is too short to score as
+    // a line. Subtitles are centred, scenery is anywhere: a short chain in
+    // the middle of the strip counts at a lower score.
+    const centred = (c) => Math.abs((c.left + c.right) / 2 - w / 2) < w * 0.12;
+    const enough = (c) => c.score >= 1.2 || (centred(c) && c.score >= 0.45);
     for (const sd of seeds) {
       const c = chainFrom(sd);
-      if (c.tall < 1 || c.right - c.left + 1 < c.H * 1.2) continue;
+      if (c.tall < 1 || c.right - c.left + 1 < c.H * (centred(c) ? 0.7 : 1.2)) continue;
+      if (!enough(c)) continue;
       if (!best || c.score > best.score) best = c;
     }
-    if (!best || best.score < 1.2) return null;
+    if (!best) return null;
     // A second line right above or below, about as tall, overlapping in x.
     let lines = [best];
     for (const sd of seeds) {
@@ -307,7 +321,7 @@
     for (const ln of lines) {
       for (const c of ln.members) labs.add(c.lab);
       left = Math.min(left, ln.left); right = Math.max(right, ln.right);
-      top = Math.min(top, ln.top); bot = Math.max(bot, ln.bot);
+      top = Math.min(top, ln.mtop); bot = Math.max(bot, ln.mbot);
     }
     const lineH = Math.round(lines.reduce((m, l) => m + l.H, 0) / lines.length);
     // Small pieces inside the box (dots, short strokes the size filter left
@@ -321,7 +335,12 @@
       }
     }
     return { x: left, y: top, w: right - left + 1, h: bot - top + 1, lines: lines.length, lineH,
-      score: lines.reduce((m, l) => m + l.score, 0), keep };
+      // The tallest line from its highest accent to its lowest descender.
+      fullH: Math.max(...lines.map((l) => l.mbot - l.mtop + 1)),
+      score: lines.reduce((m, l) => m + l.score, 0), keep,
+      // Each line on its own: two lines can be two colours (Chinese in white
+      // over English in yellow), and each is cleaned with its own.
+      bands: lines.map((l) => ({ top: l.mtop, bot: l.mbot, left: l.left, right: l.right, H: l.H })) };
   }
 
   // A small fingerprint of the text pixels, to tell "same line still on
@@ -366,8 +385,20 @@
     }
     // A capital I alone is read as a bar: "Well, | don't".
     if (!CJK_TESS.test(lang || "")) s = s.replace(/(^|[\s"'(])\|(?=[\s'\u2019,.!?]|$)/gm, "$1I");
-    // Edge noise the outline turns into: bars, tildes, stray quotes.
-    s = s.split("\n").map((l) => l.replace(/^[\s|_~`'"\u2018\u2019\u201c\u201d^.,:;=\-\u3001\u3002\uff0c\uff1a\uff1b\u00bb\u00ab]+|[\s|_~`^=\-\u2018\u201c]+$/g, "").replace(/\s{2,}/g, " ")).filter(Boolean).join("\n");
+    // Edge noise the outline turns into: bars, tildes, stray quotes. Not an
+    // opening quote (“ « 「 ‘): that is speech starting, and without it the
+    // translation cannot tell the quoted words from the speaker's. A straight
+    // quote stays when it closes later on the line.
+    const LEAD = /^[\s|_~`^.,:;=\-\u2019\u201d\u3001\u3002\uff0c\uff1a\uff1b\u00bb]+/;
+    s = s.split("\n").map((l) => {
+      for (let k = 0; k < 4; k++) {
+        l = l.replace(LEAD, "");
+        const q = l.charAt(0);
+        if ((q === '"' || q === "'") && l.indexOf(q, 1) < 0) l = l.slice(1);
+        else break;
+      }
+      return l.replace(/[\s|_~`^=\-\u2018\u201c]+$/g, "").replace(/\s{2,}/g, " ");
+    }).filter(Boolean).join("\n");
     return s.trim();
   }
   // Is this a subtitle in the language being read, or noise? lines:
@@ -377,15 +408,22 @@
     for (const ln of lines || []) {
       const t = tidy(ln && ln.text, lang);
       if (!t) continue;
-      if (ln.conf != null && ln.conf < 55) continue;
+      if (ln.conf != null && ln.conf < 50) continue;
       const chars = t.replace(/\s+/g, "");
-      if (chars.length < 2) continue;
+      const cjkLang = CJK_TESS.test(lang || "");
+      const cjk = (chars.match(CJK_G) || []).length;
+      // One character is a line too (好, 嗯, 走), when it is a CJK one read
+      // with confidence. Anything shorter than two otherwise is noise.
+      if (chars.length < 2 && !(cjkLang && cjk === 1 && (ln.conf == null || ln.conf >= 70))) continue;
       const letters = (chars.match(/\p{L}/gu) || []).length;
-      if (letters / chars.length < 0.6) continue;           // mostly symbols: noise
-      if (CJK_TESS.test(lang || "")) {
-        const cjk = (chars.match(CJK_G) || []).length;
-        if (cjk / letters < 0.5) continue;                   // Latin junk from a CJK model
-      } else if (!/\p{L}{2,}/u.test(t)) continue;
+      const digits = (chars.match(/\p{N}/gu) || []).length;
+      // Numbers are words here: 1998, 30%, 9:30.
+      if ((letters + digits) / chars.length < 0.6) continue;   // mostly symbols: noise
+      if (cjkLang) {
+        // Latin junk from a CJK model has no CJK in it; a real line may mix
+        // (iPhone很好用, OK，走吧).
+        if (cjk < 1 || (cjk < 2 && cjk / Math.max(1, letters) < 0.5)) continue;
+      } else if (!/\p{L}{2,}|\p{N}{2,}/u.test(t)) continue;
       keep.push(t);
     }
     return keep.join("\n");
@@ -407,7 +445,7 @@
     let emptyLooks = 0;          // looks in a row with no text in the strip
     let changedSince = 0;        // when the strip first stopped matching the line read
     let mode = 0;                // which kind of lettering the last line was (textMask)
-    const prevMasks = [null, null, null];   // each kind's mask in the previous look
+    const prevMasks = [null, null, null, null];   // each kind's mask in the previous look (3: pooled)
     let blankedMidRead = false;  // the strip went blank while a read was out
     let lastBox = null;          // where the line on screen was read
     let lastConf = null;         // how sure the reader was of it
@@ -493,10 +531,12 @@
     // The colour of the letters: the median of each channel over the pixels
     // of the chained shapes. Subtitle lettering is one colour; the scenery
     // around it is many.
-    function inkColor(d, b) {
+    function inkColor(d, b, band) {
       const rs = [], gs = [], bs = [];
-      for (let y = b.y; y < b.y + b.h; y++) {
-        for (let x = b.x; x < b.x + b.w; x++) {
+      const ya = band ? band.top : b.y, yb = band ? band.bot + 1 : b.y + b.h;
+      const xa = band ? band.left : b.x, xb = band ? band.right + 1 : b.x + b.w;
+      for (let y = ya; y < yb; y++) {
+        for (let x = xa; x < xb; x++) {
           const i = y * d.w + x;
           if (!b.keep[i]) continue;
           rs.push(d.data[i * 4]); gs.push(d.data[i * 4 + 1]); bs.push(d.data[i * 4 + 2]);
@@ -508,24 +548,32 @@
     }
 
     // Shapes of the letters' colour that are no letters: a patch of the
-    // scene (a white roof under white text) taller or wider than a character,
-    // or reaching well above or below the line. Tesseract reads nothing at
-    // all from a line with one of those stuck to it; without it, it reads
-    // the rest. Specks of grain go too. In place, over the crop x0..x1, y0..y1 of a mask g.w wide.
-    function dropBlobs(m, gw, x0, y0, x1, y1, box) {
+    // scene (a white roof under white text) taller or much wider than a
+    // character, or reaching well above or below the line. Tesseract reads
+    // nothing at all from a line with one of those stuck to it; without it,
+    // it reads the rest. Also the scene showing through the holes of the
+    // letters (the sky inside 国 under an outlined white line): its own shape,
+    // fenced off by the outline, and never as pure in colour as the letters
+    // are. Specks of grain go too, but not accents, dots and dakuten, which
+    // sit just above or beside the letters. In place, over the crop x0..x1,
+    // y0..y1 of a mask g.w wide; dist holds each pixel's distance to its ink.
+    function dropBlobs(m, gw, x0, y0, x1, y1, box, dist) {
       const H = box.lineH, top = box.y - H * 0.5, bot = box.y + box.h + H * 0.5;
+      const ctop = box.y - H * 0.4, cbot = box.y + box.h + H * 0.35;
       const seen = new Uint8Array(m.length), stack = [];
-      const pix = [];
+      const comps = [];
       for (let y = y0; y < y1; y++) {
         for (let x = x0; x < x1; x++) {
           const i0 = y * gw + x;
           if (!m[i0] || seen[i0]) continue;
-          let ax = x, bx = x, ay = y, by = y;
-          pix.length = 0;
+          let ax = x, bx = x, ay = y, by = y, sum = 0, low = 255;
+          const pix = [];
           stack.push(i0); seen[i0] = 1;
           while (stack.length) {
             const i = stack.pop();
             pix.push(i);
+            sum += dist[i];
+            if (dist[i] < low) low = dist[i];
             const px = i % gw, py = (i - px) / gw;
             if (px < ax) ax = px; if (px > bx) bx = px;
             if (py < ay) ay = py; if (py > by) by = py;
@@ -541,10 +589,26 @@
             }
           }
           const hh = by - ay + 1, ww = bx - ax + 1;
-          // …and specks: the scene's grain in the same colour (a dot of a
-          // letter is bigger).
-          if (hh > H * 1.5 || ww > H * 3 || ay < top || by > bot || (hh < H * 0.12 && ww < H * 0.12)) for (const i of pix) m[i] = 0;
+          // Taller than the line itself: a line seeded by its small letters
+          // still has ξ, β and capitals reaching above and below them.
+          let drop = hh > Math.max(H * 1.5, (box.fullH || 0) * 1.15) || ww > H * 6 || ay < top || by > bot;
+          // A speck is grain unless it sits in the line's own band, next to it.
+          if (!drop && hh < H * 0.12 && ww < H * 0.12) drop = pix.length < 2 || ay < ctop || by > cbot;
+          comps.push({ pix, mean: sum / pix.length, low, drop });
         }
+      }
+      // How pure the letters are: the area-weighted median of the shapes'
+      // mean distance to the ink. Shapes well short of that are the scene.
+      const keepers = comps.filter((c) => !c.drop).sort((a, b) => a.mean - b.mean);
+      let total = 0;
+      for (const c of keepers) total += c.pix.length;
+      let acc = 0, ref = 0;
+      for (const c of keepers) { acc += c.pix.length; if (acc >= total / 2) { ref = c.mean; break; } }
+      // A thin stroke (I, the 忄 of 情, a full stop) is mostly its own soft
+      // edge, so its mean is high too; but its middle is the ink itself.
+      const limit = Math.max(16, ref * 2 + 8);
+      for (const c of comps) {
+        if (c.drop || (c.mean > limit && c.low > 12)) for (const i of c.pix) m[i] = 0;
       }
     }
 
@@ -575,37 +639,52 @@
         octx.putImageData(g.img, -x0, -y0, x0, y0, cw, ch);
       } else {
         const src = new ImageData(cw, ch);
-        const d = src.data, px = g.img.data, ink = box.color || [255, 255, 255], pv = g.prev;
-        // Pixels of the letters' own colour, inside the box: the shapes of
-        // the scene that came through the mask are other colours.
+        const d = src.data, px = g.img.data, pv = g.prev;
+        // Each line's own ink colour; between lines, the nearer one's.
+        const bands = box.bands && box.bands.length ? box.bands : [{ top: box.y, bot: box.y + box.h - 1, color: box.color }];
+        const inkAt = (y) => {
+          let best = bands[0], bd = Infinity;
+          for (const b of bands) {
+            const dd = y < b.top ? b.top - y : (y > b.bot ? y - b.bot : 0);
+            if (dd < bd) { bd = dd; best = b; }
+          }
+          return best.color || box.color || [255, 255, 255];
+        };
+        // Distance to the ink: the largest channel difference, so a sky that
+        // is light but blue is as far from white as its blue says.
         const m = new Uint8Array(g.w * g.h);
+        const dist = new Uint8Array(g.w * g.h);
         for (let y = y0; y < y1; y++) {
+          const ink = inkAt(y);
           for (let x = x0; x < x1; x++) {
-            const q = (y * g.w + x) * 4;
-            if (Math.abs(px[q] - ink[0]) > 60 || Math.abs(px[q + 1] - ink[1]) > 60 || Math.abs(px[q + 2] - ink[2]) > 60) continue;
+            const q = (y * g.w + x) * 4, i = y * g.w + x;
+            const dv = Math.max(Math.abs(px[q] - ink[0]), Math.abs(px[q + 1] - ink[1]), Math.abs(px[q + 2] - ink[2]));
+            dist[i] = Math.min(255, dv);
+            if (dv > 60) continue;
             // Grain of the same colour in a moving scene was elsewhere a
             // moment ago; the letters were right here.
             if (pv && (Math.abs(pv[q] - ink[0]) > 60 || Math.abs(pv[q + 1] - ink[1]) > 60 || Math.abs(pv[q + 2] - ink[2]) > 60)) continue;
-            m[y * g.w + x] = 1;
+            m[i] = 1;
           }
         }
-        dropBlobs(m, g.w, x0, y0, x1, y1, box);
+        dropBlobs(m, g.w, x0, y0, x1, y1, box, dist);
+        // Grey, not black and white: Tesseract's LSTM was trained on smooth
+        // lettering, and the anti-aliased rim of each stroke (the pixels
+        // between the letter and its outline) is what tells rn from m and
+        // keeps the holes of 謝 and 國 open. The old 3x3 grow closed them.
+        const RAMP_LO = 14, RAMP_HI = 120;
+        const shade = (dv) => dv <= RAMP_LO ? 0 : dv >= RAMP_HI ? 255 : Math.round((dv - RAMP_LO) * 255 / (RAMP_HI - RAMP_LO));
         for (let y = 0; y < ch; y++) {
           for (let x = 0; x < cw; x++) {
-            // The mask grown by one pixel: Tesseract reads thin strokes
-            // better a little bolder.
-            const gx = x + x0, gy = y + y0;
-            let on = 0;
-            for (let dy = -1; dy <= 1 && !on; dy++) {
-              const yy = gy + dy;
-              if (yy < 0 || yy >= g.h) continue;
-              for (let dx = -1; dx <= 1; dx++) {
-                const xx = gx + dx;
-                if (xx >= 0 && xx < g.w && m[yy * g.w + xx]) { on = 1; break; }
-              }
+            const gx = x + x0, gy = y + y0, i = gy * g.w + gx;
+            let v = 255;
+            if (m[i]) v = shade(dist[i]);
+            else if (dist[i] < RAMP_HI) {
+              // The rim: a pixel next to a letter pixel, shaded by how close
+              // to the ink it is.
+              if ((gx > x0 && m[i - 1]) || (gx < x1 - 1 && m[i + 1]) || (gy > y0 && m[i - g.w]) || (gy < y1 - 1 && m[i + g.w])) v = shade(dist[i]);
             }
             const p = (y * cw + x) * 4;
-            const v = on ? 0 : 255;
             d[p] = d[p + 1] = d[p + 2] = v; d[p + 3] = 255;
           }
         }
@@ -720,7 +799,7 @@
       // plays: the letters hold still between the two, the scene does not.
       g.prev = prevImg && !v.paused && Date.now() - prevImg.at < 400 && prevImg.w === g.w && prevImg.h === g.h ? prevImg.data : null;
       prevImg = { data: g.img.data, w: g.w, h: g.h, at: Date.now() };
-      const d = half(g);
+      let d = half(g);
       let found = null;
       for (let md = 0; md < MASK_MODES; md++) {
         const tm = textMask(d.data, d.w, d.h, md);
@@ -739,6 +818,27 @@
         const sc = bx ? bx.score * MODE_WEIGHT[md] * (md === mode ? 1.15 : 1) : 0;
         if (!found || sc > found.sc) found = { mask: tm.mask, count: tm.count, box: bx, md, sc };
       }
+      // Dark letters at half size may be small white ones in a black
+      // border: one pixel in four misses a white stroke 1 px wide, and the
+      // border alone reads as hollow dark letters. Looked for again at full
+      // size (kind 3). Only then: at full size every look would cost four.
+      let d3 = null;
+      if (d.f > 1 && found.box && found.md === 2) {
+        const full = { data: g.img.data, w: g.w, h: g.h, f: 1 };
+        const tm = textMask(full.data, full.w, full.h, 0);
+        const prev = prevMasks[3];
+        prevMasks[3] = tm.mask;
+        let m = tm.mask;
+        if (prev && prev.length === m.length && !v.paused) {
+          m = new Uint8Array(m.length);
+          for (let i = 0; i < m.length; i++) m[i] = tm.mask[i] & prev[i];
+        }
+        // Down to a smaller line than usual: this is small lettering, the
+        // border made it look taller as dark letters.
+        const bx = tm.count ? findText(m, full.w, full.h, null, 0.085) : null;
+        const sc = bx ? bx.score * MODE_WEIGHT[0] * (mode === 3 ? 1.15 : 1) : 0;
+        if (sc > found.sc) { found = { mask: tm.mask, count: tm.count, box: bx, md: 3, sc }; d3 = full; }
+      } else prevMasks[3] = null;
       const { count } = found;
       g.mode = found.md;
       if (opts.onLook) { try { opts.onLook({ md: found.md, sc: +found.sc.toFixed(2), box: found.box && { x: found.box.x, y: found.box.y, w: found.box.w, h: found.box.h, lines: found.box.lines } }); } catch (_e) { /* test hook */ } }
@@ -751,6 +851,7 @@
         else if (!blackSince) blackSince = Date.now();
         else if (Date.now() - blackSince > 8000) { state("black"); stop(); return; }
       }
+      if (d3) d = d3;
       const small = count ? found.box : null;
       if (small) mode = found.md;
       // The fingerprint of the line's own shapes, not of the strip: the
@@ -758,7 +859,8 @@
       const sig = small ? signature(small.keep, d.w, d.h) : null;
       const f = d.f;
       const box = small && { x: small.x * f, y: small.y * f, w: small.w * f, h: small.h * f,
-        lines: small.lines, lineH: small.lineH * f, color: inkColor(d, small) };
+        lines: small.lines, lineH: small.lineH * f, fullH: (small.fullH || small.lineH) * f, color: inkColor(d, small),
+        bands: (small.bands || []).map((b) => ({ top: b.top * f, bot: b.bot * f + f - 1, color: inkColor(d, small, b) })) };
       if (!box) {
         // The line went away: clear on the second empty look in a row. One
         // bright frame (a beach, a white wall behind the text) used to blank
@@ -787,6 +889,9 @@
       if ((stable || overdue) && !busy && Date.now() >= againAt) {
         changedSince = 0;
         read(g, box, sig).finally(() => schedule(60));
+        // Keep looking while the read is out: a line that leaves the picture
+        // meanwhile must not be painted when the reading comes back.
+        schedule(v.paused ? 400 : 150);
       } else schedule(v.paused ? 400 : 100);
     }
 

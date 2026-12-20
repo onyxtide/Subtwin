@@ -668,7 +668,7 @@ button.ytds-toggle:focus-visible {
   padding: 10px 12px 10px 16px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, .2);
-  background: rgba(14, 12, 30, .94);
+  background: color-mix(in srgb, var(--ytds-bg, #0e0c1e) 94%, transparent);
   color: #fff;
   font: 400 14px/1.4 system-ui, sans-serif;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
@@ -690,6 +690,7 @@ button.ytds-toggle:focus-visible {
 /* ---- read-area editor (subtitles in the picture) ---------------------------- */
 .ytds-ocr-area {
   position: absolute; inset: 0;
+  overflow: hidden;            /* the frame's page-dimming shadow stays on the player */
   z-index: 2147483002;
   background: rgba(8, 6, 20, .25);
   pointer-events: auto;
@@ -698,7 +699,7 @@ button.ytds-toggle:focus-visible {
   position: absolute;
   border: 2px dashed var(--ytds-accent, #f2766b);
   border-radius: 6px;
-  background: rgba(242, 118, 107, .08);
+  background: color-mix(in srgb, var(--ytds-accent, #f2766b) 8%, transparent);
   box-shadow: 0 0 0 9999px rgba(8, 6, 20, .35);
 }
 .ytds-ocr-edge { position: absolute; }
@@ -722,11 +723,12 @@ button.ytds-toggle:focus-visible {
   padding: 10px 12px 10px 16px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, .2);
-  background: rgba(14, 12, 30, .94);
+  background: color-mix(in srgb, var(--ytds-bg, #0e0c1e) 94%, transparent);
   color: #fff;
   font: 400 14px/1.4 system-ui, sans-serif;
 }
 .ytds-ocr-bar > span { flex: 1 1 260px; }
+.ytds-ocr-area.ytds-ocr-bar-low .ytds-ocr-bar { top: auto; bottom: 14px; }
 .ytds-ocr-reset {
   background: transparent; color: #fff;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);

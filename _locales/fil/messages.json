@@ -74,7 +74,7 @@
     "message": "Wika ng pagsasalin"
   },
   "backendLabel": {
-    "message": "Engine"
+    "message": "Engine ng pagsasalin"
   },
   "backendInfo": {
     "message": "Impormasyon ng engine"
@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Magbukas ng YouTube video at lalabas sa ibabaw ang dalawang linya. Kung nasa video ka na, i-reload ang tab."
+    "message": "Magbukas ng video at lalabas ang dalawang linya dito. Kung nasa isa ka na, i-reload ang tab."
   },
   "secLayout": {
     "message": "Pagkakaayos"
@@ -162,7 +162,7 @@
     "message": "subukan"
   },
   "posTryNoVideo": {
-    "message": "Magbukas muna ng YouTube video"
+    "message": "Magbukas muna ng video"
   },
   "resetPos": {
     "message": "I-reset ang posisyon"
@@ -204,7 +204,7 @@
     "message": "Background"
   },
   "colStroke": {
-    "message": "Outline"
+    "message": "Balangkas"
   },
   "colTextAria": {
     "message": "Kulay ng teksto"
@@ -282,7 +282,7 @@
     "message": "Walang ma-download na subtitle: i-play ng ilang segundo para mag-load ang mga caption, tapos subukan ulit."
   },
   "exportNotYoutube": {
-    "message": "Magbukas ng page ng YouTube video para mag-export."
+    "message": "Magbukas ng pahina ng video upang i-export."
   },
   "exportFailed": {
     "message": "Bigo ang export: i-refresh ang page at subukan ulit."
@@ -543,7 +543,7 @@
     "message": "Magbukas ng video: 'yon lang"
   },
   "startS1Body": {
-    "message": "Anumang YouTube video na may subtitle: lumilitaw mag-isa ang dalawang linya."
+    "message": "Anumang video na may mga subtitle sa YouTube, Netflix at sa iba pang mga sinusuportahang site: ang dalawang linya ay lumalabas nang kusa."
   },
   "startS2Title": {
     "message": "Ilagay kung saan mo gusto"
@@ -1146,7 +1146,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Ang serbisyo ng pagsasalin ay naglilimita sa rate; mangyaring maghintay."
   },
   "optTtsBaseHint": {
     "message": "Puwede ang base URL o buong endpoint, hal. http://localhost:8880/v1 o http://localhost:8880/v1/audio/speech (mga lokal na speech server tulad ng Kokoro o openai-edge-tts). Puwedeng walang laman ang key; plain http lang para sa loopback address."
@@ -1358,7 +1358,7 @@
     "message": "Bigkas sa ibabaw ng salita"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Mag-hover ng salita sa wikang natututuhan mong makita ang pagbigkas at kahulugan nito sa iyong wika (pinyin para sa Chinese, romaji para sa Japanese, Latin na mga titik para sa Arabic, Hebrew, Russian, Hindi at iba pa). Pindutin ang Known sa card na iyon kapag alam mo ang salita: nawawala ang pagbabasa nito. Pindutin itong muli upang i-undo."
   },
   "hoverSpeakLabel": {
     "message": "Bigkasin ang salita kapag itinapat ang mouse"
@@ -1379,7 +1379,7 @@
     "message": "Gamitin ang AI model ko sa word card at bigkas"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Naka-off: isang libreng diksyunaryo ang mga sagot. Naka-on: ang modelo ng chat na iyong isinasalin (Translation service) ay nagbibigay ng pagbabasa, kahulugan at isang halimbawang pangungusap. Ang bawat bagong salita ay nagkakahalaga ng isang maliit na kahilingan."
   },
   "optNavWords": {
     "message": "Talaan ng salita"
@@ -1415,28 +1415,28 @@
     "message": "Alam na"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Ang mga salitang kinokolekta mo habang nanonood, sa dalawang listahan, kasama ang kanilang pagbabasa at kahulugan sa iyong wika."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Magdagdag ng mga salita, na pinaghihiwalay ng mga puwang"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Mga salitang minarkahan mo ng Kilala sa word card. Ang kanilang pagbabasa ay hindi na ipinapakita sa ibabaw nila."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Mga salitang nilagyan mo ng star sa word card sa player. Sinalungguhitan ang mga ito sa mga subtitle hanggang sa markahan mo ang mga ito bilang kilala."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Wala pang alam na salita. Mag-hover ng salita sa mga subtitle at pindutin ang Kilalang, o magdagdag ng ilan sa itaas."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Wala pang pag-aaralan. Mag-hover ng salita sa mga subtitle at pindutin ang star sa card nito."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Alisin ang bawat salita mula sa To study?"
   },
   "aboutPrivacyLink": {
     "message": "Patakaran sa privacy"
@@ -1454,10 +1454,10 @@
     "message": "Piliin ang pares ayon sa wika ng video"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "I-save ang bawat wikang natutunan mo kasama ng sarili mong wika, halimbawa Arabic at Chinese para sa isang Russian speaker. Isang pag-click sa popup o ang player na menu ay lumipat pareho. Kapag namarkahan ang kahon, pinipili ng isang video na binibigkas sa isang naka-save na wika sa pag-aaral ang pares nito nang mag-isa."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Pumili ng wikang pinag-aaralan mo sa itaas, pagkatapos ay i-save ang pares."
   },
   "pairSwitched": {
     "message": "Lumipat sa $PAIR$",
@@ -1472,46 +1472,46 @@
     "message": "Word Hovering"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Ano ang mangyayari kapag inilagay mo ang pointer sa isang salita sa mga subtitle: ang pagbabasa nito, ang card nito at ang tunog nito."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Word card at pagbabasa"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Sabihin ang salita nang malakas"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Sabihin ang bawat salita kapag nag-hover ako dito"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "I-off ito kung gusto mo lang magbasa: ipinapakita pa rin ng card ang pagbabasa at kahulugan."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Boses para sa mga salita"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "Isang boses para lamang sa mga salita"
   },
   "hoverProvLabel": {
     "message": "Provider"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Awtomatiko para sa wika"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Idagdag muna ang susi ng provider na ito sa pahina ng Spoken Caption. Hanggang doon ay sinasabi ng boses ng browser ang salita."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Makarinig ng salita"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Hindi sumagot ang boses na iyon, kaya ang boses ng browser ang nagsalita."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Sinasabi ng Word Thesaurus ang mga salita nito sa parehong boses."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Gamitin din ang boses na ito para sa pag-hover ng salita"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1523,19 +1523,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Mga ugat"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Ipakita ang word card"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Pagbuo ng card…"
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Wala pang card para sa salitang ito."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Building card: $N$ ng $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1546,7 +1546,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Inaalis sa loob ng $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1554,19 +1554,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "I-undo"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Alisin ang salitang ito?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Alisin"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Panatilihin"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Alisin ang lahat ng $LANG$ salita",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1574,7 +1574,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Alisin ang lahat ng $N$ $LANG$ na salita mula sa listahang ito?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1585,16 +1585,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Pumili"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Tapos na"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Piliin lahat"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Alisin ang napili ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1602,7 +1602,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Alisin ang $N$ salita?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1610,7 +1610,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Ang mga subtitle na ito ay nasa $S$, ni $L$ o $N$. Ang bawat linya ay isinalin nang dalawang beses (sa $L$ at sa $N$), kaya ang iyong AI model ay nakakakuha ng dalawang beses sa mga kahilingan at ang mas mababang linya ay maaaring ma-lag. Tip: pumili ng $L$ subtitle sa player kung mayroon man.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1624,7 +1624,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Ang mga subtitle na ito ay nasa $S$, ni $L$ o $N$. Ang bawat linya ay isinalin nang dalawang beses (sa $L$ at sa $N$), kaya ang mas mababang linya ay maaaring ma-lag nang kaunti. Tip: pumili ng $L$ subtitle sa player kung mayroon man.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1638,7 +1638,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Ipakita sa halip ang $S$ (isang pagsasalin)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1646,16 +1646,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Mabagal na dumarating ang mga pagsasalin: ang bawat linya ay isinasalin sa dalawang wika. Hahabol sila. Upang hatiin sa kalahati ang paghihintay, ipakita ang orihinal na mga subtitle sa ibabang linya (Mga Opsyon, Mga wika sa pagsasalin)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Mabagal na dumarating ang mga pagsasalin. Hahabol sila. Kung ito ay patuloy na nangyayari, ang iyong serbisyo sa pagsasalin ay maaaring abala o nililimitahan ang mga kahilingan (Mga Opsyon, Serbisyo sa pagsasalin)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Pinagmulan"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Pag-alis ng $N$ salita sa $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1666,10 +1666,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Mga bagong salita lamang"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Bawat salita"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1752,10 +1752,10 @@
     "message": "Default"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Kalimutan ang mga kilalang salita"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ kilalang salita",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1763,103 +1763,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Kalimutan ang bawat salitang minarkahan bilang kilala?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Wikang pinag-aaralan ko"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Ang wikang iyong pinag-aaralan ay palaging isa sa dalawang linya. Ang mga subtitle na nasa loob nito ay nakukuha ang iyong wika sa ilalim; anumang iba pang mga subtitle ay makakakuha ng isang pagsasalin dito. Sa Netflix at Crunchyroll, awtomatikong naka-on ang mga subtitle nito kapag mayroon ang palabas. Hindi nakatakda: lahat ay isinalin sa iyong wika."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "Pareho sa audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Bilis ng boses = bilis ng video, eksakto"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Ang bawat boses (browser o cloud, kasama ang ElevenLabs) ay nagsasalita nang eksakto sa bilis ng video, mula 0.25x hanggang 4x, na may parehong pitch. Ang isang mahabang linya ay nagpapabagal sa video sa halip na pabilisin ang boses. Naka-off: nagsasalita ang boses sa normal na bilis at bumibilis upang magkasya ang mahabang linya."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "nag-aaral ako"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Hindi nakatakda"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "wika ko"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Nagsasalita ang boses"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Ang wikang aking pinag-aaralan"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "wika ko"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "I-drag upang gawing mas malaki o mas maliit ang mga subtitle"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Magdagdag ng mga salita: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Maghanap"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "I-export ang CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "I-export para sa Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: File › Import, piliin ang .txt file. Harap: ang salita. Likod: pinyin at kahulugan."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Alisin"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "numeral classifier"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "ibig sabihin"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "tunog"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "I-load ang subtitle na file (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Mga naunang subtitle (−0.5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Mga subtitle mamaya (+0.5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Alisin ang subtitle na file"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Hindi makabasa ng mga subtitle mula sa file na ito."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Piliin ang subtitle na file para sa video na ito:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Ang bersyon na ito ay walang mga subtitle. Pumili ng isa pang audio o subtitle na track, o i-load ang sarili mong file."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Pinagmulan: walang nakitang mga subtitle"
   },
   "thirdLineHint": {
     "message": "Halimbawa, Ingles lang ang subtitle habang nag-aaral ka ng Chinese: Chinese sa itaas at ang iyong wika sa ibaba. Dalawang beses isinasalin ang bawat linya, kaya maaaring tumaas ang gastos (sa bayad na AI model) at ang pagkaantala. Naka-off: ang sariling wika ng subtitle ang nananatili sa ibaba."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Pinagmulan: $SITE$ (na) subtitle ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1870,7 +1870,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Pinagmulan: file $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1878,7 +1878,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Ipinapakita ang: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"

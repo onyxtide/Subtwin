@@ -123,7 +123,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "打開一個 YouTube 影片，兩行字幕就會出現在上面。已經在影片頁上的話，重新整理這個分頁。"
+    "message": "打開一部影片，兩行字幕就會出現在上面。已經在影片頁上的話，重新整理這個分頁。"
   },
   "secLayout": {
     "message": "版面配置"
@@ -162,7 +162,7 @@
     "message": "試一下"
   },
   "posTryNoVideo": {
-    "message": "請先開啟 YouTube 影片頁"
+    "message": "請先開啟一部影片"
   },
   "resetPos": {
     "message": "重設位置"
@@ -282,7 +282,7 @@
     "message": "沒有可下載的字幕，先播放幾秒讓字幕載入，再試一次。"
   },
   "exportNotYoutube": {
-    "message": "請在 YouTube 影片頁面使用匯出。"
+    "message": "請在影片頁面使用匯出。"
   },
   "exportFailed": {
     "message": "匯出失敗，請重新整理頁面後再試。"
@@ -543,7 +543,7 @@
     "message": "打開影片就有了"
   },
   "startS1Body": {
-    "message": "任何一部有字幕的 YouTube 影片，雙語字幕自動出現。"
+    "message": "YouTube、Netflix 等支援網站上任何一部有字幕的影片，雙語字幕自動出現。"
   },
   "startS2Title": {
     "message": "想放哪裡就放哪裡"

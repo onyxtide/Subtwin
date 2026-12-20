@@ -208,7 +208,8 @@
     // The page's own address names the clip; a config for another one (a
     // related video preloading) is not this page's.
     const here = videoIdFromLocation();
-    setTracks(here && here === vid ? here : (here || vid), tracks);
+    if (here && vid && here !== vid) return;
+    setTracks(here || vid, tracks);
   }
   // An embed (player.vimeo.com) carries its config in the page itself.
   function vimeoInline() {
@@ -239,9 +240,24 @@
 
   // Ducking and speed sharing: sites/common/duck.js. The largest <video> is
   // the one being watched (Prime keeps a muted trailer behind the player).
+  // Disney+ keeps its <video> inside a custom element's open shadow root.
+  function allVideos() {
+    const out = Array.from(document.querySelectorAll("video"));
+    if (SITE !== "disney") return out;
+    const walk = (root, depth) => {
+      if (depth > 4) return;
+      for (const el of root.querySelectorAll("*")) {
+        if (!el.shadowRoot) continue;
+        out.push(...el.shadowRoot.querySelectorAll("video"));
+        walk(el.shadowRoot, depth + 1);
+      }
+    };
+    walk(document, 0);
+    return out;
+  }
   function mainVideo() {
     let best = null, area = 0;
-    for (const v of document.querySelectorAll("video")) {
+    for (const v of allVideos()) {
       const r = v.getBoundingClientRect();
       if (r.width * r.height > area) { best = v; area = r.width * r.height; }
     }

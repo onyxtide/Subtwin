@@ -19,7 +19,7 @@
   --screen-lo: #0b0818;        /* 屏幕的底 */
   --screen-hi: #2a2350;        /* 顶上那点光 */
   --accent-dim: rgba(242, 118, 107, 0.16);
-  --on-accent: #ffffff;         /* a thumb or mark drawn on top of --accent */
+  --on-accent: var(--bg);       /* a thumb or mark drawn on top of --accent: white there was 2.8:1 */
   --radius: 14px;
   font-size: 15px;
 }
@@ -671,7 +671,7 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .ficon[hidden] { display: none; }
 .ficon:hover { color: var(--txt); background: var(--surface-2); border-color: var(--line); }
 .ficon svg { width: 16px; height: 16px; display: block; }
-.ficon span { font-size: 12px; line-height: 1; white-space: nowrap; }
+.ficon span { font-size: 12px; line-height: 1.15; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
 /* Full-bleed like the two borders around it: the footer's own border-top sits
    outside its 15px padding, so this one cancels that padding to match. */
 .ft-sep { height: 1px; background: var(--line); margin: 4px -15px 6px; }

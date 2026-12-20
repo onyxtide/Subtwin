@@ -22,7 +22,7 @@
   --screen-lo: #0b0818;        /* 屏幕的底 */
   --screen-hi: #2a2350;        /* 顶上那点光 */
   --accent-dim: rgba(242, 118, 107, 0.16);
-  --on-accent: #ffffff;         /* a thumb or mark drawn on top of --accent */
+  --on-accent: var(--bg);       /* a thumb or mark drawn on top of --accent: white there was 2.8:1 */
   --radius: 14px;
   font-size: 15px;
   /* Native widgets (checkbox, select popup, scrollbar) render dark instead of

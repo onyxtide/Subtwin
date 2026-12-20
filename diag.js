@@ -72,6 +72,17 @@
       const m = /\/watch\/([A-Za-z0-9]+)/.exec(u.pathname);
       return m ? "crunchyroll watch " + m[1] : "crunchyroll (not a video page)";
     }
+    if (/(^|\.)bilibili\.com$/.test(host)) {
+      const m = /\/video\/(BV[0-9A-Za-z]{6,}|av\d+)/.exec(u.pathname);
+      return m ? "bilibili video " + m[1] : "bilibili (not a video page)";
+    }
+    if (/(^|\.)vimeo\.com$/.test(host)) {
+      const m = /\/(?:video\/)?(\d{5,})(?:\/|$)/.exec(u.pathname);
+      return m ? "vimeo video " + m[1] : "vimeo (not a video page)";
+    }
+    if (/(^|\.)primevideo\.com$|(^|\.)amazon\./.test(host)) return "prime video page";
+    if (/(^|\.)disneyplus\.com$/.test(host)) return "disney+ page";
+    if (!/(^|\.)youtube\.com$|^youtu\.be$/.test(host)) return "page on " + host;
     const shorts = /^\/shorts\/([A-Za-z0-9_-]{6,})/.exec(u.pathname);
     const id = shorts ? shorts[1] : u.searchParams.get("v");
     if (id) return "youtube " + (shorts ? "shorts " : "watch ") + id;

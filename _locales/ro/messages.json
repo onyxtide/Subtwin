@@ -137,7 +137,7 @@
     "message": "încearcă"
   },
   "posTryNoVideo": {
-    "message": "Deschide mai întâi un videoclip YouTube"
+    "message": "Deschideți mai întâi un videoclip"
   },
   "resetPos": {
     "message": "Resetează poziția"
@@ -257,7 +257,7 @@
     "message": "Nu există subtitrări de descărcat: redă câteva secunde ca să se încarce, apoi reîncearcă."
   },
   "exportNotYoutube": {
-    "message": "Deschide o pagină de videoclip YouTube pentru a exporta."
+    "message": "Deschide o pagină video pentru a exporta."
   },
   "exportFailed": {
     "message": "Exportul a eșuat: reîncarcă pagina și reîncearcă."
@@ -507,7 +507,7 @@
     "message": "Deschide un video: gata"
   },
   "startS1Body": {
-    "message": "Orice video YouTube cu subtitrări: cele două linii apar de la sine."
+    "message": "Orice videoclip cu subtitrare pe YouTube, Netflix și celelalte site-uri acceptate: cele două rânduri apar singure."
   },
   "startS2Title": {
     "message": "Pune-le unde vrei"
@@ -783,7 +783,7 @@
     "message": "Jăratic"
   },
   "skinMocha": {
-    "message": "Mocha"
+    "message": "Moca"
   },
   "skinInk": {
     "message": "Cerneală"
@@ -1112,7 +1112,7 @@
     }
   },
   "exportWaitingLive": {
-    "message": "The translation service is rate-limiting; please wait."
+    "message": "Serviciul de traducere este limitativ; va rugam asteptati."
   },
   "optTtsBaseHint": {
     "message": "Merge atât un URL de bază, cât și un endpoint complet, de ex. http://localhost:8880/v1 sau http://localhost:8880/v1/audio/speech (servere vocale locale precum Kokoro sau openai-edge-tts). Cheia poate rămâne goală; http simplu funcționează doar pentru adrese de loopback."
@@ -1317,7 +1317,7 @@
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
-    "message": "Deschide un videoclip YouTube și cele două rânduri vor apărea pe el. Dacă ești deja pe unul, reîncarcă fila."
+    "message": "Deschideți un videoclip și pe el apar cele două linii. Dacă sunteți deja pe unul, reîncărcați fila."
   },
   "popupSummarize": {
     "message": "Rezumă acest videoclip",
@@ -1354,7 +1354,7 @@
     "message": "Pronunția deasupra cuvintelor"
   },
   "pinyinKnownHint": {
-    "message": "Hover a word in the language you are learning to see its pronunciation and meaning in your language (pinyin for Chinese, romaji for Japanese, Latin letters for Arabic, Hebrew, Russian, Hindi and the rest). Press Known on that card when you know the word: its reading disappears. Press it again to undo."
+    "message": "Plasați un cuvânt în limba pe care o învățați pentru a-i vedea pronunția și semnificația în limba dvs. (pinyin pentru chineză, romaji pentru japoneză, litere latine pentru arabă, ebraică, rusă, hindi și restul). Apăsați pe Cunoscut pe cardul respectiv când cunoașteți cuvântul: citirea acestuia dispare. Apăsați din nou pentru a anula."
   },
   "hoverSpeakLabel": {
     "message": "Rostește cuvântul la trecerea mouse-ului"
@@ -1375,7 +1375,7 @@
     "message": "Folosește modelul meu AI pentru fișele de cuvinte și pronunție"
   },
   "wordAiHint": {
-    "message": "Off: a free dictionary answers. On: the chat model you translate with (Translation service) gives the reading, meaning and an example sentence. Each new word costs a small request."
+    "message": "Off: un dicționar gratuit răspunde. Activat: modelul de chat cu care traduceți (serviciu de traducere) oferă citirea, sensul și un exemplu de propoziție. Fiecare cuvânt nou costă o mică cerere."
   },
   "optNavWords": {
     "message": "Vocabular"
@@ -1411,28 +1411,28 @@
     "message": "Cunoscut"
   },
   "wtIntro": {
-    "message": "The words you collect while watching, in two lists, with their reading and meaning in your language."
+    "message": "Cuvintele pe care le adunați în timp ce vizionați, în două liste, cu citirea și sensul lor în limba dvs."
   },
   "wtAddPh": {
-    "message": "Add words, separated by spaces"
+    "message": "Adăugați cuvinte, separate prin spații"
   },
   "wtAnkiHint": {
     "message": "Anki: File, Import, pick the .txt file. Front: the word. Back: its reading and meaning."
   },
   "wtKnownHint": {
-    "message": "Words you marked with Known on the word card. Their reading is no longer shown over them."
+    "message": "Cuvintele pe care le-ați marcat cu Known pe cardul cu cuvinte. Citirea lor nu se mai arată peste ele."
   },
   "wtStudyHint": {
-    "message": "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known."
+    "message": "Cuvintele pe care le-ați marcat cu stea pe cardul de cuvinte din player. Sunt subliniate în subtitrări până când le marchezi ca cunoscute."
   },
   "wtEmptyKnown": {
-    "message": "No known words yet. Hover a word in the subtitles and press Known, or add some above."
+    "message": "Nu se cunosc încă cuvinte. Treceți cu mouse-ul pe un cuvânt în subtitrări și apăsați pe Cunoscut sau adăugați câteva mai sus."
   },
   "wtEmptyStudy": {
-    "message": "Nothing to study yet. Hover a word in the subtitles and press the star on its card."
+    "message": "Nimic de studiat încă. Plasați un cuvânt în subtitrări și apăsați steaua de pe cardul său."
   },
   "wtClearStudyConfirm": {
-    "message": "Remove every word from To study?"
+    "message": "Eliminați fiecare cuvânt din A studia?"
   },
   "aboutPrivacyLink": {
     "message": "Politica de confidențialitate"
@@ -1450,10 +1450,10 @@
     "message": "Alege perechea după limba videoclipului"
   },
   "pairsHint": {
-    "message": "Save each language you learn together with your own, for example Arabic and Chinese for a Russian speaker. One click in the popup or the player menu switches both. With the box ticked, a video spoken in a saved learning language picks its pair by itself."
+    "message": "Salvați fiecare limbă pe care o învățați împreună cu propria dvs., de exemplu arabă și chineză pentru un vorbitor de rusă. Un clic în fereastra pop-up sau meniul playerului le comută pe ambele. Cu caseta bifată, un videoclip rostit într-o limbă de învățare salvată își alege singur perechea."
   },
   "pairsEmpty": {
-    "message": "Choose a language you are learning above, then save the pair."
+    "message": "Alegeți o limbă pe care o învățați mai sus, apoi salvați perechea."
   },
   "pairSwitched": {
     "message": "Comutat la $PAIR$",
@@ -1465,49 +1465,49 @@
     }
   },
   "optNavHover": {
-    "message": "Word Hovering"
+    "message": "Cuvântul plutind"
   },
   "hoverIntro": {
-    "message": "What happens when you rest the pointer on a word in the subtitles: its reading, its card and its sound."
+    "message": "Ce se întâmplă când așezi indicatorul pe un cuvânt din subtitrări: citirea acestuia, cardul și sunetul său."
   },
   "hoverSecCard": {
-    "message": "Word card and reading"
+    "message": "Cartelă de cuvinte și citire"
   },
   "hoverSecSpeak": {
-    "message": "Say the word aloud"
+    "message": "Spune cuvântul cu voce tare"
   },
   "hoverSpeakOnLabel": {
-    "message": "Say each word when I hover over it"
+    "message": "Spune fiecare cuvânt când trec cu mouse-ul peste el"
   },
   "hoverSpeakOnHint": {
-    "message": "Turn it off if you only want to read: the card still shows the reading and meaning."
+    "message": "Opriți-l dacă doriți doar să citiți: cardul arată în continuare citirea și semnificația."
   },
   "hoverVoiceLabel": {
-    "message": "Voice for words"
+    "message": "Voce pentru cuvinte"
   },
   "hoverSpeakOwn": {
-    "message": "A voice just for words"
+    "message": "O voce doar pentru cuvinte"
   },
   "hoverProvLabel": {
-    "message": "Provider"
+    "message": "Furnizor"
   },
   "hoverVoiceAuto": {
-    "message": "Automatic for the language"
+    "message": "Automat pentru limbă"
   },
   "hoverNeedKey": {
-    "message": "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word."
+    "message": "Adăugați mai întâi cheia acestui furnizor pe pagina Subtitrări vorbite. Până atunci, vocea browserului spune cuvântul."
   },
   "hoverTry": {
-    "message": "Hear a word"
+    "message": "Auzi un cuvânt"
   },
   "hoverTryFail": {
-    "message": "That voice did not answer, so the browser voice spoke instead."
+    "message": "Acea voce nu a răspuns, așa că vocea browserului a vorbit în schimb."
   },
   "hoverThesaurusHint": {
-    "message": "The Word Thesaurus says its words with this same voice."
+    "message": "Tezaurul de cuvinte își spune cuvintele cu aceeași voce."
   },
   "ttsForWordsLabel": {
-    "message": "Use this voice for word hovering too"
+    "message": "Folosește această voce și pentru trecerea cuvantului"
   },
   "wcScript_h": {
     "message": "hiragana"
@@ -1519,19 +1519,19 @@
     "message": "kanji"
   },
   "wcRoots": {
-    "message": "Roots"
+    "message": "Rădăcini"
   },
   "wcOpen": {
-    "message": "Show the word card"
+    "message": "Arată cardul cu cuvinte"
   },
   "wcLoading": {
-    "message": "Building the card…"
+    "message": "Construirea cardului..."
   },
   "wcNone": {
-    "message": "No card for this word yet."
+    "message": "Nicio carte pentru acest cuvânt încă."
   },
   "wcBuilding": {
-    "message": "Building cards: $N$ of $TOTAL$",
+    "message": "Cărți de construcție: $N$ din $TOTAL$",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1542,7 +1542,7 @@
     }
   },
   "wtRemovedIn": {
-    "message": "Removing in $N$ s",
+    "message": "Se elimină în $N$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1550,19 +1550,19 @@
     }
   },
   "wtUndo": {
-    "message": "Undo"
+    "message": "Anulați"
   },
   "wtSure": {
-    "message": "Remove this word?"
+    "message": "Eliminați acest cuvânt?"
   },
   "wtYes": {
-    "message": "Remove"
+    "message": "Eliminați"
   },
   "wtNo": {
-    "message": "Keep"
+    "message": "Păstrează"
   },
   "wtClearLang": {
-    "message": "Remove all $LANG$ words",
+    "message": "Eliminați toate cele $LANG$ cuvinte",
     "placeholders": {
       "lang": {
         "content": "$1"
@@ -1570,7 +1570,7 @@
     }
   },
   "wtClearLangConfirm": {
-    "message": "Remove all $N$ $LANG$ words from this list?",
+    "message": "Eliminați toate cele $N$ $LANG$ cuvinte din această listă?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1581,16 +1581,16 @@
     }
   },
   "wtSelect": {
-    "message": "Select"
+    "message": "Selectați"
   },
   "wtSelectDone": {
-    "message": "Done"
+    "message": "Gata"
   },
   "wtSelAll": {
-    "message": "Select all"
+    "message": "Selectați toate"
   },
   "wtDelSel": {
-    "message": "Remove selected ($N$)",
+    "message": "Eliminați selecția ($N$)",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1598,7 +1598,7 @@
     }
   },
   "wtDelSelConfirm": {
-    "message": "Remove $N$ words?",
+    "message": "Eliminați $N$ cuvinte?",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1606,7 +1606,7 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Aceste subtitrări sunt în $S$, nici în $L$, nici în $N$. Fiecare linie este tradusă de două ori (în $L$ și în $N$), astfel încât modelul dvs. AI primește de două ori mai mult decât solicitările, iar linia inferioară poate întârzia. Sfat: alegeți $L$ subtitrări în player dacă există.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1620,7 +1620,7 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "Aceste subtitrări sunt în $S$, nici în $L$, nici în $N$. Fiecare linie este tradusă de două ori (în $L$ și în $N$), astfel încât linia inferioară poate întârzia puțin. Sfat: alegeți $L$ subtitrări în player dacă există.",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1634,7 +1634,7 @@
     }
   },
   "thirdLangKeepOriginal": {
-    "message": "Show $S$ instead (one translation)",
+    "message": "Afișați în schimb $S$ (o traducere)",
     "placeholders": {
       "s": {
         "content": "$1"
@@ -1642,16 +1642,16 @@
     }
   },
   "slowNoticeThird": {
-    "message": "Translations are arriving slowly: each line is being translated into two languages. They will catch up. To halve the wait, show the original subtitles on the lower line (Options, Translation languages)."
+    "message": "Traducerile sosesc încet: fiecare rând este tradus în două limbi. Vor ajunge din urmă. Pentru a înjumătăți așteptarea, afișați subtitrările originale pe linia de jos (Opțiuni, Limbi de traducere)."
   },
   "slowNotice": {
-    "message": "Translations are arriving slowly. They will catch up. If this keeps happening, your translation service may be busy or limiting requests (Options, Translation service)."
+    "message": "Traducerile vin încet. Vor ajunge din urmă. Dacă acest lucru se întâmplă în continuare, serviciul dvs. de traducere poate fi ocupat sau poate limita cererile (Opțiuni, serviciu de traducere)."
   },
   "wcOrigin": {
-    "message": "Origin"
+    "message": "Originea"
   },
   "wtRemovingN": {
-    "message": "Removing $N$ words in $S$ s",
+    "message": "Se elimină $N$ cuvinte în $S$ s",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1662,10 +1662,10 @@
     }
   },
   "pinyinModeUnknown": {
-    "message": "Only new words"
+    "message": "Doar cuvinte noi"
   },
   "pinyinModeAll": {
-    "message": "Every word"
+    "message": "Fiecare cuvânt"
   },
   "pinyinModeOff": {
     "message": "Off"
@@ -1736,7 +1736,7 @@
     "message": "Stiluri rapide"
   },
   "presetCinema": {
-    "message": "Cinema"
+    "message": "Cinematograf"
   },
   "presetContrast": {
     "message": "Contrast ridicat"
@@ -1748,10 +1748,10 @@
     "message": "Implicit"
   },
   "pinyinKnownClear": {
-    "message": "Forget known words"
+    "message": "Uită cuvintele cunoscute"
   },
   "pinyinKnownCount": {
-    "message": "$N$ known words",
+    "message": "$N$ cuvinte cunoscute",
     "placeholders": {
       "n": {
         "content": "$1"
@@ -1759,103 +1759,103 @@
     }
   },
   "pinyinKnownClearConfirm": {
-    "message": "Forget every word marked as known?"
+    "message": "Ați uitat fiecare cuvânt marcat ca cunoscut?"
   },
   "learnLangLabel": {
-    "message": "Language I'm learning"
+    "message": "Limba pe care o învăț"
   },
   "learnLangHint": {
-    "message": "The language you're learning is always one of the two lines. Subtitles already in it get your language underneath; any other subtitles get a translation into it. On Netflix and Crunchyroll its subtitles are switched on automatically when the show has them. Not set: everything is translated into your language."
+    "message": "Limba pe care o înveți este întotdeauna una dintre cele două linii. Subtitrările care sunt deja introduse în ele vă includ limba dedesubt; orice alte subtitrări primesc o traducere în el. Pe Netflix și Crunchyroll, subtitrările sale sunt activate automat când emisiunea le are. Nu este setat: totul este tradus în limba dvs."
   },
   "learnLangAudio": {
-    "message": "Same as the audio"
+    "message": "La fel ca și audio"
   },
   "ttsFollowSpeedLabel": {
-    "message": "Voice speed = video speed, exactly"
+    "message": "Viteza vocii = viteza video, exact"
   },
   "ttsFollowSpeedHint": {
-    "message": "Every voice (browser or cloud, ElevenLabs included) speaks at exactly the video's speed, from 0.25x to 4x, with the same pitch. A long line slows the video briefly instead of speeding the voice up. Off: the voice speaks at normal speed and speeds up to fit long lines."
+    "message": "Fiecare voce (browser sau cloud, inclusiv ElevenLabs) vorbește exact la viteza videoclipului, de la 0,25x la 4x, cu aceeași înălțime. O linie lungă încetinește pentru scurt timp videoclipul în loc să accelereze vocea. Oprit: vocea vorbește cu viteză normală și accelerează pentru a se potrivi liniilor lungi."
   },
   "learnLangShort": {
-    "message": "I'm learning"
+    "message": "eu invat"
   },
   "learnLangNone": {
-    "message": "Not set"
+    "message": "Nu setat"
   },
   "nativeLangLabel": {
-    "message": "My language"
+    "message": "Limba mea"
   },
   "ttsReadLabel": {
-    "message": "Voice speaks"
+    "message": "Vocea vorbește"
   },
   "ttsReadLearn": {
-    "message": "The language I'm learning"
+    "message": "Limba pe care o învăț"
   },
   "ttsReadNative": {
-    "message": "My language"
+    "message": "Limba mea"
   },
   "resizeTitle": {
-    "message": "Drag to make the subtitles bigger or smaller"
+    "message": "Trageți pentru a mări sau mai mici subtitrările"
   },
   "knownAddPh": {
-    "message": "Add words: 你好 谢谢"
+    "message": "Adăugați cuvinte: 你好 谢谢"
   },
   "knownAddBtn": {
     "message": "Add"
   },
   "knownFilterPh": {
-    "message": "Search"
+    "message": "Caută"
   },
   "knownExportCsv": {
-    "message": "Export CSV"
+    "message": "Exportați CSV"
   },
   "knownExportAnki": {
-    "message": "Export for Anki"
+    "message": "Export pentru Anki"
   },
   "knownAnkiHint": {
-    "message": "Anki: File › Import, pick the .txt file. Front: the word. Back: pinyin and meaning."
+    "message": "Anki: Fișier › Import, alegeți fișierul .txt. Față: cuvântul. Spate: pinyin și sens."
   },
   "knownDelete": {
-    "message": "Remove"
+    "message": "Eliminați"
   },
   "wordCardMW": {
-    "message": "measure word"
+    "message": "clasificator numeric"
   },
   "wordCardMeaning": {
-    "message": "meaning"
+    "message": "sensul"
   },
   "wordCardSound": {
-    "message": "sound"
+    "message": "sunet"
   },
   "menuSubFile": {
-    "message": "Load subtitle file (SRT/VTT)"
+    "message": "Încărcați fișierul de subtitrare (SRT/VTT)"
   },
   "menuSubEarlier": {
-    "message": "Subtitles earlier (−0.5 s)"
+    "message": "Subtitrări mai devreme (−0,5 s)"
   },
   "menuSubLater": {
-    "message": "Subtitles later (+0.5 s)"
+    "message": "Subtitrări mai târziu (+0,5 s)"
   },
   "menuSubRemove": {
-    "message": "Remove subtitle file"
+    "message": "Eliminați fișierul de subtitrare"
   },
   "subFileFailed": {
-    "message": "Could not read subtitles from this file."
+    "message": "Nu s-au putut citi subtitrările din acest fișier."
   },
   "subFilePromptText": {
-    "message": "Choose the subtitle file for this video:"
+    "message": "Alegeți fișierul de subtitrare pentru acest videoclip:"
   },
   "noSubsNotice": {
-    "message": "This version has no subtitles. Pick another audio or subtitle track, or load your own file."
+    "message": "Această versiune nu are subtitrări. Alegeți o altă piesă audio sau subtitrare sau încărcați propriul fișier."
   },
   "menuSrcNone": {
-    "message": "Source: no subtitles found"
+    "message": "Sursa: nu au fost gasite subtitrari"
   },
   "thirdLineHint": {
     "message": "De exemplu, doar subtitrări în engleză în timp ce înveți chineză: chineză sus și limba ta jos. Fiecare rând este atunci tradus de două ori, deci costul (cu un model AI plătit) și întârzierea pot crește. Dezactivat: jos rămâne limba subtitrărilor."
   },
   "menuSrcPlatform": {
-    "message": "Source: $SITE$ subtitles ($LANG$)",
+    "message": "Sursa: $SITE$ subtitrări ($LANG$)",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     }
   },
   "menuSrcFile": {
-    "message": "Source: file $NAME$",
+    "message": "Sursă: fișier $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1874,7 +1874,7 @@
     }
   },
   "menuSrcLines": {
-    "message": "Showing: $LANGS$",
+    "message": "Se afișează: $LANGS$",
     "placeholders": {
       "langs": {
         "content": "$1"
