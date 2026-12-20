@@ -1313,7 +1313,7 @@
     "message": "Adresa obsahuje klíč. Odstraňte ho z adresy a vložte do pole API klíče: adresa se synchronizuje s vaším účtem prohlížeče, pole klíče nikoli."
   },
   "backendStatusNoTrack": {
-    "message": "U tohoto videa se nenašla žádná titulková stopa, takže není co zobrazit.",
+    "message": "Pro toto video nebyly nalezeny žádné titulky. Zapněte je v přehrávači (tlačítko titulků nebo CC), nebo načtěte vlastní soubor s titulky.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Například jen anglické titulky, když se učíte čínsky: nahoře čínština a dole váš jazyk. Každý řádek se pak překládá dvakrát, takže cena (s placeným AI modelem) i zpoždění mohou vzrůst. Vypnuto: dole zůstane jazyk samotných titulků."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Překládat do mého jazyka, když titulky nejsou v žádném z mých jazyků"
+  },
+  "menuThirdLine": {
+    "message": "Překládat do mého jazyka ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Nezobrazují se žádné titulky. Subtwin pracuje s vlastními titulky videa: zapněte je v přehrávači $SITE$ (tlačítko titulků nebo CC). Pokud video žádné nemá, načtěte vlastní soubor s titulky.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Hlasová služba pro Mluvené titulky teď nefunguje, takže čte vlastní hlas prohlížeče. Zkontrolujte ji v Nastavení."
+  },
+  "ttsStatusFallback": {
+    "message": "Vaše hlasová služba nefunguje, takže čte hlas prohlížeče."
   }
 }

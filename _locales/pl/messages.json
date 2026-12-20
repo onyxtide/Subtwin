@@ -1313,7 +1313,7 @@
     "message": "Adres zawiera klucz. Usuń go z adresu i wklej w pole klucza API: adres jest synchronizowany z kontem przeglądarki, pole klucza nie."
   },
   "backendStatusNoTrack": {
-    "message": "Nie znaleziono ścieżki napisów dla tego filmu, więc nie ma nic do wyświetlenia.",
+    "message": "Nie znaleziono napisów dla tego filmu. Włącz je w odtwarzaczu (przycisk napisów lub CC) albo wczytaj własny plik z napisami.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Na przykład tylko angielskie napisy, gdy uczysz się chińskiego: chiński na górze, a twój język na dole. Każda linijka jest wtedy tłumaczona dwa razy, więc koszt (przy płatnym modelu AI) i opóźnienie mogą wzrosnąć. Wyłączone: na dole zostaje język samych napisów."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Tłumacz na mój język, gdy napisy nie są w żadnym z moich języków"
+  },
+  "menuThirdLine": {
+    "message": "Tłumacz na mój język ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Nie widać żadnych napisów. Subtwin korzysta z napisów samego filmu: włącz je w odtwarzaczu $SITE$ (przycisk napisów lub CC). Jeśli film ich nie ma, wczytaj własny plik z napisami.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Usługa głosowa Mówionych napisów nie działa w tej chwili, więc czyta własny głos przeglądarki. Sprawdź ją w Ustawieniach."
+  },
+  "ttsStatusFallback": {
+    "message": "Twoja usługa głosowa nie działa, więc czyta głos przeglądarki."
   }
 }

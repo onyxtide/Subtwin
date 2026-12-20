@@ -119,7 +119,7 @@
     "message": "Den här videons undertexter är redan på ditt översättningsspråk: inget att översätta."
   },
   "backendStatusNoTrack": {
-    "message": "Inget undertextspår hittades för den här videon, så det finns inget att visa.",
+    "message": "Inga undertexter hittades för den här videon. Slå på dem i spelaren (knappen för undertexter eller CC) eller läs in din egen undertextfil.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Till exempel bara engelska undertexter medan du lär dig kinesiska: kinesiska överst och ditt språk under. Varje rad översätts då två gånger, så kostnaden (med en betald AI-modell) och fördröjningen kan öka. Av: undertexternas eget språk står kvar under."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Översätt till mitt språk när undertexterna inte är på något av mina språk"
+  },
+  "menuThirdLine": {
+    "message": "Översätt till mitt språk ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Inga undertexter visas. Subtwin använder videons egna undertexter: slå på dem i $SITE$-spelaren (knappen för undertexter eller CC). Om videon saknar undertexter, läs in din egen undertextfil.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Rösttjänsten för Upplästa undertexter fungerar inte just nu, så webbläsarens egen röst läser i stället. Kontrollera den i Inställningar."
+  },
+  "ttsStatusFallback": {
+    "message": "Din rösttjänst fungerar inte, så webbläsarens röst läser."
   }
 }

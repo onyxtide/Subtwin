@@ -119,7 +119,7 @@
     "message": "Subtitle video ini sudah dalam bahasa terjemahanmu: tidak ada yang perlu diterjemahkan."
   },
   "backendStatusNoTrack": {
-    "message": "Tidak ada trek caption untuk video ini, jadi tidak ada yang ditampilkan.",
+    "message": "Tidak ditemukan subtitel untuk video ini. Nyalakan di pemutar (tombol subtitel atau CC), atau muat file subtitel milikmu sendiri.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Misalnya hanya subtitel bahasa Inggris saat kamu belajar bahasa Mandarin: Mandarin di atas dan bahasamu di bawah. Setiap baris lalu diterjemahkan dua kali, jadi biaya (dengan model AI berbayar) dan jeda bisa naik. Mati: bahasa subtitel itu sendiri tetap di bawah."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Terjemahkan ke bahasaku jika subtitel tidak dalam salah satu bahasaku"
+  },
+  "menuThirdLine": {
+    "message": "Terjemahkan ke bahasaku ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Tidak ada subtitel yang tampil. Subtwin bekerja dari subtitel video itu sendiri: nyalakan di pemutar $SITE$ (tombol subtitel atau CC). Jika video tidak punya, muat file subtitel milikmu sendiri.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Layanan suara untuk Takarir lisan sedang tidak berfungsi, jadi suara bawaan browser yang membaca. Periksa di Setelan."
+  },
+  "ttsStatusFallback": {
+    "message": "Layanan suaramu tidak berfungsi, jadi suara browser yang membaca."
   }
 }

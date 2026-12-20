@@ -119,7 +119,7 @@
     "message": "या व्हिडिओचे सबटायटल आधीच तुझ्या भाषांतर भाषेत आहेत: भाषांतर करायला काही नाही."
   },
   "backendStatusNoTrack": {
-    "message": "या व्हिडिओसाठी मथळ्यांचा ट्रॅक सापडला नाही, म्हणून दाखवायला काही नाही.",
+    "message": "या व्हिडिओसाठी सबटायटल सापडले नाहीत. प्लेअरमध्ये ते चालू करा (सबटायटल किंवा CC बटण), किंवा तुमची स्वतःची सबटायटल फाइल लोड करा.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "उदाहरणार्थ चिनी शिकताना फक्त इंग्रजी सबटायटल: वर चिनी आणि खाली तुमची भाषा. तेव्हा प्रत्येक ओळीचे दोनदा भाषांतर होते, त्यामुळे खर्च (सशुल्क AI मॉडेलसह) आणि विलंब वाढू शकतो. बंद: खाली सबटायटलची स्वतःची भाषा राहते."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "सबटायटल माझ्या कोणत्याही भाषेत नसतील तेव्हा माझ्या भाषेत भाषांतर करा"
+  },
+  "menuThirdLine": {
+    "message": "माझ्या भाषेत भाषांतर करा ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "कोणतेही सबटायटल दिसत नाहीत. Subtwin व्हिडिओच्या स्वतःच्या सबटायटलवर काम करते: $SITE$ प्लेअरमध्ये ते चालू करा (सबटायटल किंवा CC बटण). व्हिडिओमध्ये ते नसल्यास, तुमची स्वतःची सबटायटल फाइल लोड करा.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "बोलले जाणारे कॅप्शनची व्हॉइस सेवा सध्या काम करत नाही, म्हणून ब्राउझरचा स्वतःचा आवाज वाचत आहे. सेटिंग्जमध्ये ती तपासा."
+  },
+  "ttsStatusFallback": {
+    "message": "तुमची व्हॉइस सेवा काम करत नाही, म्हणून ब्राउझरचा आवाज वाचत आहे."
   }
 }

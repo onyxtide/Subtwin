@@ -1434,7 +1434,7 @@
     "message": "La dirección incluye una clave. Sácala de la dirección y pégala en el campo de clave API: la dirección se sincroniza con tu cuenta del navegador, el campo de la clave no."
   },
   "backendStatusNoTrack": {
-    "message": "No se ha encontrado ninguna pista de subtítulos para este vídeo, así que no hay nada que mostrar.",
+    "message": "No se encontraron subtítulos para este vídeo. Actívalos en el reproductor (botón de subtítulos o CC) o carga tu propio archivo de subtítulos.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1530,20 +1530,8 @@
     "message": "Fuente: no se encontraron subtítulos",
     "description": "Player menu header."
   },
-  "thirdLineLabel": {
-    "message": "Subtítulos en otro idioma",
-    "description": "Options: what the second line shows when the subtitles are in neither the learning language nor the user's own."
-  },
-  "thirdLineNative": {
-    "message": "Mostrar mi idioma (traducido)",
-    "description": "Options choice."
-  },
-  "thirdLineOriginal": {
-    "message": "Mostrar los subtítulos originales",
-    "description": "Options choice."
-  },
   "thirdLineHint": {
-    "message": "Por ejemplo, solo subtítulos en inglés mientras aprendes chino: chino arriba y, debajo, tu idioma (una segunda traducción) o el inglés.",
+    "message": "Por ejemplo, solo subtítulos en inglés mientras aprendes chino: chino arriba y tu idioma abajo. Cada línea se traduce entonces dos veces, así que el coste (con un modelo de IA de pago) y el retraso pueden aumentar. Desactivado: abajo queda el idioma de los propios subtítulos.",
     "description": "Options hint under the setting."
   },
   "menuSrcPlatform": {
@@ -2000,5 +1988,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Traducir a mi idioma cuando los subtítulos no están en ninguno de mis idiomas"
+  },
+  "menuThirdLine": {
+    "message": "Traducir a mi idioma ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "No se muestran subtítulos. Subtwin trabaja con los subtítulos del propio vídeo: actívalos en el reproductor de $SITE$ (botón de subtítulos o CC). Si el vídeo no tiene, carga tu propio archivo de subtítulos.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "El servicio de voz de Subtítulos hablados no funciona ahora mismo, así que lee la voz del propio navegador. Revísalo en Ajustes."
+  },
+  "ttsStatusFallback": {
+    "message": "Tu servicio de voz no funciona, así que lee la voz del navegador."
   }
 }

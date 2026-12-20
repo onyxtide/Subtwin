@@ -1313,7 +1313,7 @@
     "message": "Địa chỉ chứa khóa. Hãy lấy khóa ra khỏi địa chỉ rồi dán vào trường khóa API: địa chỉ được đồng bộ với tài khoản trình duyệt của bạn, trường khóa thì không."
   },
   "backendStatusNoTrack": {
-    "message": "Không tìm thấy bản phụ đề cho video này nên không có gì để hiển thị.",
+    "message": "Không tìm thấy phụ đề cho video này. Hãy bật phụ đề trong trình phát (nút phụ đề hoặc CC) hoặc tải tệp phụ đề của riêng bạn.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Ví dụ chỉ có phụ đề tiếng Anh trong khi bạn học tiếng Trung: tiếng Trung ở trên và ngôn ngữ của bạn ở dưới. Khi đó mỗi dòng được dịch hai lần, nên chi phí (với mô hình AI trả phí) và độ trễ có thể tăng. Tắt: bên dưới giữ nguyên ngôn ngữ của phụ đề."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Dịch sang ngôn ngữ của tôi khi phụ đề không thuộc ngôn ngữ nào của tôi"
+  },
+  "menuThirdLine": {
+    "message": "Dịch sang ngôn ngữ của tôi ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Không có phụ đề nào hiển thị. Subtwin hoạt động dựa trên phụ đề của chính video: hãy bật phụ đề trong trình phát $SITE$ (nút phụ đề hoặc CC). Nếu video không có, hãy tải tệp phụ đề của riêng bạn.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Dịch vụ giọng nói cho Phụ đề giọng nói hiện không hoạt động, nên giọng của chính trình duyệt đang đọc. Hãy kiểm tra trong Cài đặt."
+  },
+  "ttsStatusFallback": {
+    "message": "Dịch vụ giọng nói của bạn không hoạt động, nên giọng của trình duyệt đang đọc."
   }
 }

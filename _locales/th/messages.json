@@ -1313,7 +1313,7 @@
     "message": "ที่อยู่มีคีย์ปนอยู่ ให้นำออกจากที่อยู่แล้ววางในช่องคีย์ API: ที่อยู่จะซิงค์กับบัญชีเบราว์เซอร์ของคุณ แต่ช่องคีย์จะไม่ซิงค์"
   },
   "backendStatusNoTrack": {
-    "message": "ไม่พบแทร็กคำบรรยายสำหรับวิดีโอนี้ จึงไม่มีอะไรให้แสดง",
+    "message": "ไม่พบคำบรรยายสำหรับวิดีโอนี้ เปิดคำบรรยายในเพลเยอร์ (ปุ่มคำบรรยายหรือ CC) หรือโหลดไฟล์คำบรรยายของคุณเอง",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "เช่น มีแต่คำบรรยายภาษาอังกฤษขณะที่คุณเรียนภาษาจีน: ภาษาจีนอยู่ด้านบนและภาษาของคุณอยู่ด้านล่าง แต่ละบรรทัดจะถูกแปลสองครั้ง ค่าใช้จ่าย (เมื่อใช้โมเดล AI แบบเสียเงิน) และความล่าช้าจึงอาจเพิ่มขึ้น ปิด: ด้านล่างจะเป็นภาษาของคำบรรยายเอง"
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "แปลเป็นภาษาของฉันเมื่อคำบรรยายไม่ได้เป็นภาษาใดของฉันเลย"
+  },
+  "menuThirdLine": {
+    "message": "แปลเป็นภาษาของฉัน ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "ไม่มีคำบรรยายแสดงอยู่ Subtwin ทำงานจากคำบรรยายของวิดีโอเอง: เปิดคำบรรยายในเพลเยอร์ของ $SITE$ (ปุ่มคำบรรยายหรือ CC) หากวิดีโอไม่มีคำบรรยาย ให้โหลดไฟล์คำบรรยายของคุณเอง",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "บริการเสียงของคำบรรยายแบบพูดใช้งานไม่ได้ในตอนนี้ จึงใช้เสียงของเบราว์เซอร์อ่านแทน ตรวจสอบได้ในตั้งค่า"
+  },
+  "ttsStatusFallback": {
+    "message": "บริการเสียงของคุณใช้งานไม่ได้ จึงใช้เสียงของเบราว์เซอร์อ่าน"
   }
 }

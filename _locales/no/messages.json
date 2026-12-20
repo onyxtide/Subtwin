@@ -119,7 +119,7 @@
     "message": "Undertekstene i denne videoen er allerede på oversettelsesspråket ditt: ingenting å oversette."
   },
   "backendStatusNoTrack": {
-    "message": "Fant ingen undertekstspor for denne videoen, så det er ingenting å vise.",
+    "message": "Fant ingen undertekster for denne videoen. Slå dem på i spilleren (knappen for undertekster eller CC), eller last inn din egen undertekstfil.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "For eksempel bare engelske undertekster mens du lærer kinesisk: kinesisk øverst og ditt språk nederst. Hver linje oversettes da to ganger, så kostnaden (med en betalt KI-modell) og forsinkelsen kan øke. Av: undertekstenes eget språk blir stående nederst."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Oversett til mitt språk når undertekstene ikke er på noen av språkene mine"
+  },
+  "menuThirdLine": {
+    "message": "Oversett til mitt språk ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Ingen undertekster vises. Subtwin bruker videoens egne undertekster: slå dem på i $SITE$-spilleren (knappen for undertekster eller CC). Hvis videoen ikke har noen, last inn din egen undertekstfil.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Taletjenesten for Talte undertekster virker ikke akkurat nå, så nettleserens egen stemme leser i stedet. Sjekk den i Innstillinger."
+  },
+  "ttsStatusFallback": {
+    "message": "Taletjenesten din virker ikke, så nettleserens stemme leser."
   }
 }

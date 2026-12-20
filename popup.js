@@ -383,6 +383,10 @@ function paintLearn() {
   if (pm) pm.value = ["unknown", "all", "off"].includes(state.pinyinMode) ? state.pinyinMode : "unknown";
   const pmRow = $("pinyinModeRow");
   if (pmRow) pmRow.hidden = !state.learnLang;
+  const tl3 = $("thirdLine");
+  if (tl3) tl3.checked = state.thirdLine !== "original";
+  const tl3Row = $("thirdLineRow");
+  if (tl3Row) tl3Row.hidden = !state.learnLang;
   paintPairs();
 }
 
@@ -841,6 +845,18 @@ async function refreshTtsStatus() {
     const door = t("ttsOpenSettings", "朗读设置");
     el.textContent = (r.tts.spoken ? byoErrText(r.tts.err) + " · " + counts
       : byoErrText(r.tts.err)) + (door ? " · " + door : "");
+    ttsStatusA11y(el);
+    el.hidden = false;
+    return;
+  }
+  // The voice service failed on this video and the browser's own voice is
+  // reading in its place: say so, or the reader hears a different voice and
+  // a card claiming theirs.
+  if (r.tts.fallback && ttsCardSpeaks) {
+    el.classList.add("err");
+    const door = t("ttsOpenSettings", "朗读设置");
+    el.textContent = t("ttsStatusFallback", "Your voice service is not working, so the browser's voice is reading.") +
+      " · " + counts + (door ? " · " + door : "");
     ttsStatusA11y(el);
     el.hidden = false;
     return;
@@ -2614,6 +2630,7 @@ function wire() {
   $("blurNative").addEventListener("change", (e) => setKey("blurNative", e.target.checked));
   $("shadowPause").addEventListener("change", (e) => setKey("shadowPause", e.target.checked));
   $("studyKeys").addEventListener("change", (e) => setKey("studyKeys", e.target.checked));
+  $("thirdLine").addEventListener("change", (e) => setKey("thirdLine", e.target.checked ? "native" : "original"));
   $("targetLang").addEventListener("change", (e) => {
     if (e.target.value === MANAGE) {
       e.target.value = state.targetLang;   // put it back before leaving

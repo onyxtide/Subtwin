@@ -119,7 +119,7 @@
     "message": "Els subtítols d'aquest vídeo ja són en la teva llengua de traducció: no hi ha res a traduir."
   },
   "backendStatusNoTrack": {
-    "message": "No s'ha trobat cap pista de subtítols per a aquest vídeo, així que no hi ha res a mostrar.",
+    "message": "No s'han trobat subtítols per a aquest vídeo. Activa'ls al reproductor (botó de subtítols o CC) o carrega el teu propi fitxer de subtítols.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Per exemple, només subtítols en anglès mentre aprens xinès: xinès a dalt i la teva llengua a baix. Llavors cada línia es tradueix dues vegades, així que el cost (amb un model d'IA de pagament) i el retard poden augmentar. Desactivat: a baix queda la llengua dels subtítols."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Tradueix a la meva llengua quan els subtítols no són en cap de les meves llengües"
+  },
+  "menuThirdLine": {
+    "message": "Tradueix a la meva llengua ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "No es mostren subtítols. Subtwin treballa amb els subtítols del mateix vídeo: activa'ls al reproductor de $SITE$ (botó de subtítols o CC). Si el vídeo no en té, carrega el teu propi fitxer de subtítols.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "El servei de veu dels Subtítols parlats no funciona ara mateix, així que llegeix la veu del navegador. Revisa'l a Configuració."
+  },
+  "ttsStatusFallback": {
+    "message": "El teu servei de veu no funciona, així que llegeix la veu del navegador."
   }
 }
