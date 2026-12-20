@@ -119,7 +119,7 @@
     "message": "Sari kata video ni dah dalam bahasa terjemahan kamu: tak ada apa nak diterjemah."
   },
   "backendStatusNoTrack": {
-    "message": "Tiada trek kapsyen dijumpai untuk video ni, jadi tiada apa nak ditunjukkan.",
+    "message": "Tiada sari kata ditemui untuk video ini. Hidupkannya dalam pemain (butang sari kata atau CC), atau muatkan fail sari kata anda sendiri.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Contohnya hanya sari kata Inggeris semasa anda belajar bahasa Cina: bahasa Cina di atas dan bahasa anda di bawah. Setiap baris kemudian diterjemah dua kali, jadi kos (dengan model AI berbayar) dan kelewatan mungkin meningkat. Mati: bahasa asal sari kata kekal di bawah."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Terjemah ke bahasa saya apabila sari kata tiada dalam mana-mana bahasa saya"
+  },
+  "menuThirdLine": {
+    "message": "Terjemah ke bahasa saya ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Tiada sari kata dipaparkan. Subtwin berfungsi daripada sari kata video itu sendiri: hidupkannya dalam pemain $SITE$ (butang sari kata atau CC). Jika video tiada sari kata, muatkan fail sari kata anda sendiri.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Perkhidmatan suara untuk Sari kata lisan tidak berfungsi sekarang, jadi suara pelayar sendiri yang membaca. Semak di Tetapan."
+  },
+  "ttsStatusFallback": {
+    "message": "Perkhidmatan suara anda tidak berfungsi, jadi suara pelayar yang membaca."
   }
 }

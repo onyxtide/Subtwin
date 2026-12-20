@@ -1313,7 +1313,7 @@
     "message": "アドレスにキーが含まれています。アドレスから外して API キー欄に貼り付けてください。アドレスはブラウザアカウントに同期されますが、キー欄は同期されません。"
   },
   "backendStatusNoTrack": {
-    "message": "この動画のキャプショントラックが見つからないため、表示するものがありません。",
+    "message": "この動画の字幕が見つかりませんでした。プレーヤーで字幕をオンにするか（字幕ボタンまたは CC）、自分の字幕ファイルを読み込んでください。",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "たとえば中国語を学んでいて英語字幕しかない場合：上に中国語、下にあなたの言語。各行を2回翻訳するため、費用（有料のAIモデルの場合）と遅延が増えることがあります。オフ：下には字幕そのものの言語が表示されます。"
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "字幕が自分のどの言語でもないときは自分の言語に翻訳する"
+  },
+  "menuThirdLine": {
+    "message": "自分の言語に翻訳（$LANG$）",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "字幕が表示されていません。Subtwin は動画自体の字幕を使います。$SITE$ のプレーヤーで字幕をオンにしてください（字幕ボタンまたは CC）。動画に字幕がない場合は、自分の字幕ファイルを読み込んでください。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "音声字幕の音声サービスが今は動作していないため、ブラウザー自身の音声で読み上げています。設定で確認してください。"
+  },
+  "ttsStatusFallback": {
+    "message": "音声サービスが動作していないため、ブラウザーの音声で読み上げています。"
   }
 }

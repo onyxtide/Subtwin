@@ -119,7 +119,7 @@
     "message": "Titulky tohto videa už sú v jazyku prekladu: nie je čo prekladať."
   },
   "backendStatusNoTrack": {
-    "message": "Pre toto video sa nenašla stopa titulkov, takže nie je čo ukázať.",
+    "message": "Pre toto video sa nenašli žiadne titulky. Zapnite ich v prehrávači (tlačidlo titulkov alebo CC) alebo načítajte vlastný súbor s titulkami.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Napríklad len anglické titulky, keď sa učíte po čínsky: hore čínština a dole váš jazyk. Každý riadok sa potom prekladá dvakrát, takže cena (s plateným AI modelom) aj oneskorenie môžu stúpnuť. Vypnuté: dole zostane jazyk samotných titulkov."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Prekladať do môjho jazyka, keď titulky nie sú v žiadnom z mojich jazykov"
+  },
+  "menuThirdLine": {
+    "message": "Prekladať do môjho jazyka ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Nezobrazujú sa žiadne titulky. Subtwin pracuje s vlastnými titulkami videa: zapnite ich v prehrávači $SITE$ (tlačidlo titulkov alebo CC). Ak video žiadne nemá, načítajte vlastný súbor s titulkami.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Hlasová služba pre Hovorené titulky teraz nefunguje, takže číta vlastný hlas prehliadača. Skontrolujte ju v Nastaveniach."
+  },
+  "ttsStatusFallback": {
+    "message": "Vaša hlasová služba nefunguje, takže číta hlas prehliadača."
   }
 }

@@ -436,6 +436,8 @@
   let ocr = null;               // the running reader, made on first use
   let domCaptionAt = 0;         // last time the site's own layer had text
   let ocrOfferTimer = 0;
+  let subsNeededTimer = 0;      // "turn the subtitles on" notice, see armSubsNeeded
+  const subsNeededSaid = new Set();
   const ocrOffered = new Set(); // videos the reader was already offered it on
   let ocrAreaEl = null;         // the read-area editor, while open
 
@@ -623,6 +625,13 @@
       const v = changes.uiLocale.newValue;
       if (v && v !== "auto") loadUiTable(); else uiTable = null;
     }
+    // A key typed or fixed on the settings page: give the voice service
+    // another chance instead of staying on the browser's voice.
+    if (area === "local" && changes.ttsKeys && ttsLocalFallback) {
+      ttsLocalFallback = false;
+      ttsAheadOff = false;
+      ttsFailRun = 0;
+    }
     if (area !== "sync") return;
     let needRecue = false;
     const wasOn = !!settings.enabled;
@@ -697,6 +706,7 @@
         langMoved || ("ttsEnabled" in changes && settings.ttsEnabled)) {
       ttsErr = "";
       ttsFailRun = 0;
+      if (ttsLocalFallback) { ttsLocalFallback = false; ttsAheadOff = false; }  // the new voice gets its chance
     }
     // A different voice has a different start-up cost; the measured average
     // belongs to the voice it was measured on.
@@ -1653,7 +1663,12 @@
   const nativeWaiting = new Map();        // "lang|text" -> [callbacks]
   let origWant = "";                      // source text the original line stands for
   function thirdLangMode() {
-    if (!settings.learnLang || settings.thirdLine === "original") return false;
+    return settings.thirdLine !== "original" && thirdLangCase();
+  }
+  // The situation itself, whatever the switch says: the player menu offers
+  // its checkbox only then, since anywhere else it would do nothing.
+  function thirdLangCase() {
+    if (!settings.learnLang) return false;
     if (cueSameLang || !learnIsTrans()) return false;
     const tl = trackLang();
     if (!tl || sameLangCode(tl, settings.targetLang)) return false;
@@ -2164,19 +2179,43 @@
     if (!wordCardEl || !overlay || !w.isConnected) return;
     const wr = w.getBoundingClientRect(), or = overlay.getBoundingClientRect();
     const player = getPlayer();
-    const pr = player ? player.getBoundingClientRect() : { top: 0, left: 0, right: innerWidth, bottom: innerHeight };
-    wordCardEl.style.top = "auto";
-    wordCardEl.style.bottom = Math.round(or.bottom - wr.top + 10) + "px";
-    let cr = wordCardEl.getBoundingClientRect();
-    // No room above the word (a line near the top of the picture): below it.
-    if (cr.top < pr.top + 4 && pr.bottom - wr.bottom > wr.top - pr.top) {
-      wordCardEl.style.bottom = "auto";
-      wordCardEl.style.top = Math.round(wr.bottom - or.top + 10) + "px";
+    const pr = player ? player.getBoundingClientRect() : null;
+    // The room the card may use: the player, cut to the part of it that is in
+    // the window. A page scrolled down leaves the top of the player above the
+    // window, and a card placed there could not be read or scrolled to.
+    const de = document.documentElement;
+    const vw = (de && de.clientWidth) || innerWidth, vh = (de && de.clientHeight) || innerHeight;
+    const M = 6, GAP = 10;
+    const boxT = Math.max(pr ? pr.top : 0, 0) + M;
+    const boxB = Math.min(pr ? pr.bottom : vh, vh) - M;
+    const boxL = Math.max(pr ? pr.left : 0, 0) + M;
+    const boxR = Math.min(pr ? pr.right : vw, vw) - M;
+    const above = wr.top - GAP - boxT;
+    const below = boxB - (wr.bottom + GAP);
+    // Its own height first (the stylesheet's cap still applies), then the
+    // side: above the word when it fits there, else below when it fits there,
+    // else the roomier side with the card cut to that room, scrolling inside.
+    wordCardEl.style.maxHeight = "";
+    const h = wordCardEl.offsetHeight;
+    const down = h <= above ? false : h <= below ? true : below > above;
+    const room = Math.floor(Math.max(down ? below : above, 0));
+    if (h > room) {
+      const cs = getComputedStyle(wordCardEl);
+      const edge = cs.boxSizing === "border-box" ? 0 : (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) +
+        (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      wordCardEl.style.maxHeight = Math.max(room - edge, 60) + "px";
     }
-    // Centred on the word, but kept inside the player sideways.
+    if (down) {
+      wordCardEl.style.bottom = "auto";
+      wordCardEl.style.top = Math.round(wr.bottom - or.top + GAP) + "px";
+    } else {
+      wordCardEl.style.top = "auto";
+      wordCardEl.style.bottom = Math.round(or.bottom - wr.top + GAP) + "px";
+    }
+    // Centred on the word, but kept inside that same room sideways.
     const half = wordCardEl.offsetWidth / 2;
     let cx = wr.left + wr.width / 2;
-    cx = Math.min(Math.max(cx, pr.left + half + 6), pr.right - half - 6);
+    cx = boxR - boxL < half * 2 ? (boxL + boxR) / 2 : Math.min(Math.max(cx, boxL + half), boxR - half);
     wordCardEl.style.left = Math.round(cx - or.left) + "px";
   }
   // Words of any other learning language: reading, meaning in my language and
@@ -3108,6 +3147,13 @@
         return on ? (hoverSpeakLast || settings.hoverSpeakMode || "browser") : "off";
       } },
     { key: "shadowPause", label: () => ct("menuShadow", "Pause after each line") },
+    // Subtitles in neither of the reader's languages (only English, learning
+    // Chinese, reading Greek): the lower line in the reader's own language,
+    // translated too, or the subtitle text as it is. Only shown then.
+    { key: "thirdLine", icon: "pair", label: () => tsub("menuThirdLine", [langName(settings.targetLang)], "Translate into my language ($1$)"),
+      show: () => thirdLangCase(),
+      get: () => settings.thirdLine !== "original",
+      set: (on) => (on ? "native" : "original") },
     // Per site: the stored value is the whole map, this row flips its entry.
     { key: "ocrSites", label: () => ct("menuOcr", "Read subtitles in the picture"),
       show: () => ocrSiteOk(),
@@ -3265,6 +3311,7 @@
           const val = row.set(!menuRowOn(row));
           settings[row.key] = val;
           paintMenuRows();
+          if (row.key === "thirdLine") paintSourceInfo();
           extCall(() => chrome.storage.sync.set({ [row.key]: val }));
           return;
         }
@@ -3991,6 +4038,29 @@
   // admitting it.
   let ttsFailRun = 0;
   const TTS_FAIL_RUN_LOUD = 1;
+  // The chosen voice service keeps failing (no key, a refused key, no audio,
+  // the network): the browser's own voice reads instead, so Spoken Captions
+  // does not fall silent. For this video only, and until the voice settings
+  // change; the reader's choice in Settings is left as it is.
+  let ttsLocalFallback = false;
+  const TTS_FALLBACK_AFTER = 2;           // failures in a row before it steps in
+  // Called right after a voice service's failure was counted (the keyless
+  // browser voice never answers with one: the worker hands it back as "say
+  // this yourself"). True when it has just switched to the browser voice; the
+  // caller then reads its own line with it.
+  function ttsMaybeFallback(code) {
+    if (ttsLocalFallback || !window.speechSynthesis) return false;
+    const sure = code === "noKey" || code === "noProvider" || code === "badBaseUrl";
+    if (!sure && ttsFailRun < TTS_FALLBACK_AFTER) return false;
+    ttsLocalFallback = true;
+    ttsAheadOff = true;
+    ttsAheadClear();
+    showNotice(ct("ttsFallbackNotice",
+      "Your Spoken Captions voice is not working right now, so the browser's own voice is reading instead. Check the voice service in Settings."),
+    { label: ct("openOptions", "Settings"),
+      run: () => extCall(() => chrome.runtime.sendMessage({ type: "openOptions" })) }, 15000);
+    return true;
+  }
   // This line's fit (the absolute video rate at which it would just fit), kept
   // only while it is on air so a live duck-depth change can carry it along.
   let ttsFit;
@@ -4301,7 +4371,7 @@
     ttsFit = undefined;             // it described the line that just stopped
     ttsAsked = 0;                   // …and so did the rate it asked for
     ttsAheadClear();
-    ttsAheadOff = false;             // the provider may be a different one now
+    ttsAheadOff = ttsLocalFallback;  // the provider may be a different one now
     ttsSpokenText = "";
     ttsTickVid = -1;                 // a fresh start is not a jump
     ttsCruiseTight = 0; ttsCruiseLoose = 0; ttsCruising = false;
@@ -4981,7 +5051,7 @@
       // window it is no longer inside.
       if (!ttsWithinAhead(k, idx)) ttsAheadAsking.delete(k);
     }
-    if (ttsAheadOff) return;
+    if (ttsAheadOff || ttsLocalFallback) return;
     // What the window is already holding or waiting for. A sentence group gives
     // every one of its cues the same translation, so without this the six slots
     // fill with copies of one sentence and the entry evicted for being furthest
@@ -5216,6 +5286,7 @@
       // wrong now", and a first-wins reason outlives the fault it named.
       ttsErr = "noAudio";
       ttsFailRun++;
+      ttsMaybeFallback(ttsErr);       // from the next line on
     };
     audio.addEventListener("error", onDead, { once: true });
     // A line fetched ahead had its Audio built cues ago, in ttsDecode. If those
@@ -5614,6 +5685,11 @@
       ttsSkipCharged = 0;
     }
     const myEpoch = ttsEpoch;
+    if (ttsLocalFallback) {
+      if (pre) { try { URL.revokeObjectURL(pre.url); } catch (_e) { /* ignore */ } }
+      ttsSpeakLocal(text, ttsLang(), "", myEpoch, idx);
+      return;
+    }
     if (pre) {
       ttsPlay(idx, cue, pre.audio, pre.url, myEpoch, enteredAtMs);
       ttsFillAhead(idx);
@@ -5689,6 +5765,10 @@
             why: (resp && resp.code) || "failed" });
           ttsErr = (resp && resp.code) || "failed";
           ttsFailRun++;
+          if (ttsMaybeFallback(ttsErr) && ttsClaimStillCurrent(idx)) {
+            ttsSpeakLocal(text, ttsLang(), "", myEpoch, idx);
+            return;
+          }
         }
         fillNow();
         return;
@@ -5709,6 +5789,10 @@
         ttsErr = "noAudio";
         ttsFailRun++;
         ttsDuck(false);
+        if (ttsMaybeFallback(ttsErr) && ttsClaimStillCurrent(idx)) {
+          ttsSpeakLocal(text, ttsLang(), "", myEpoch, idx);
+          return;
+        }
       }
       fillNow();
     }));
@@ -6494,7 +6578,7 @@
     ocrOfferTimer = setTimeout(function check() {
       if (!pollTimer || vid !== currentVideoId || ocrOnHere() || ocrOffered.has(vid) || !settings.enabled) return;
       const v = getVideo();
-      if (!v || v.paused || Date.now() - domCaptionAt < 8000) { ocrOfferTimer = setTimeout(check, 3000); return; }
+      if (!v || v.paused || Date.now() - domCaptionAt < 8000 || noticeEl) { ocrOfferTimer = setTimeout(check, 3000); return; }
       ocrOffered.add(vid);
       showNotice(ct("ocrOffer", "No subtitle track. If the subtitles are in the picture, Subtwin can read them."), {
         label: ct("ocrOfferBtn", "Read them from the picture"),
@@ -6506,6 +6590,26 @@
           extCall(() => chrome.storage.sync.set({ ocrSites: map }));
         }
       }, 25000);
+    }, 6000);
+  }
+
+  // Subtwin works from the site's own subtitles. No track came, and the
+  // player has shown no subtitle text for a while of playing: most often the
+  // subtitles are simply off in the player (Prime Video and Disney+ give us
+  // nothing until they are on), or the video has none. Said once per video,
+  // so the reader does not blame the translation service for an empty line.
+  function armSubsNeeded() {
+    clearTimeout(subsNeededTimer);
+    const vid = currentVideoId;
+    subsNeededTimer = setTimeout(function check() {
+      if (!pollTimer || vid !== currentVideoId || subsNeededSaid.has(vid) || !settings.enabled) return;
+      if (fileActive() || ocrOnHere() || noSubsSeen || (cueList && cueList.length)) return;
+      const v = getVideo();
+      if (!v || v.paused || Date.now() - domCaptionAt < 10000) { subsNeededTimer = setTimeout(check, 3000); return; }
+      subsNeededSaid.add(vid);
+      showNotice(tsub("subsNeededNotice", [SITE_NAMES[SITE.id] || SITE.id],
+        "No subtitles are showing. Subtwin works from the video's own subtitles: turn them on in the $1$ player (the subtitles or CC button). If this video has none, load your own subtitle file."),
+      true, 20000);
     }, 6000);
   }
 
@@ -6690,6 +6794,7 @@
     fallbackEveryMs = FALLBACK_FAST_MS;
     pollTimer = setInterval(fallbackTick, fallbackEveryMs);
     ocrSync();
+    armSubsNeeded();
     armOcrOffer();
   }
 
@@ -6697,6 +6802,7 @@
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     ocrSync();
     clearTimeout(ocrOfferTimer);
+    clearTimeout(subsNeededTimer);
     fallbackEmptyRun = 0;
     fallbackEveryMs = FALLBACK_FAST_MS;
     if (debounceTimer) { clearTimeout(debounceTimer); debounceTimer = null; }
@@ -6844,6 +6950,8 @@
           // in a row is the provider having stopped working mid-video, and
           // staying quiet about that reads as "no error, so no problem".
           err: (!ttsSpoken || ttsFailRun >= TTS_FAIL_RUN_LOUD) ? ttsErr : "",
+          // The browser's voice is standing in for a voice service that failed.
+          fallback: ttsLocalFallback,
           // The takeover trace (see ttsTraceAdd): which line was cut, by how
           // much, and what the sizing believed at the time. Cue indexes and
           // numbers only: reading a cut-tails report off a live video.
@@ -7611,6 +7719,7 @@
     ttsSkipWhy = Object.create(null);   // the reasons belonged to that video
     ttsErr = "";                // and so does the reason they stayed silent
     ttsFailRun = 0;
+    if (ttsLocalFallback) { ttsLocalFallback = false; ttsAheadOff = false; }  // tried again on a new video
     // These two belong to the video as much as the counts above do, and were
     // the only ones left running for the life of the tab. The popup's prompt
     // divides over by spoken and calls the answer "this video at this speed":

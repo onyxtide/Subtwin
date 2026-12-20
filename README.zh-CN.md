@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.2 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.8.3 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
 
 ## 🆕 1.8 版新功能
 
@@ -22,6 +22,13 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 - 💬 **先询问，不打扰**：视频没有字幕轨时，Subtwin 会先问一次要不要识别画面。识别画面默认只在哔哩哔哩开启；YouTube、Vimeo 或 Crunchyroll 可以在设置的「画面中的字幕」中开启。
 
 更新时，Chrome 会请求读取这四个新网站的权限。Netflix、Prime Video 和 Disney+ 的画面受保护，Subtwin 不会在这些网站识别画面。
+
+**1.8.3 版新功能与修复**
+
+- **字幕不是你的任何一种语言时，也能看到你的语言**：比如学中文时只有英文字幕，Subtwin 上面显示中文，下面显示你的语言，两行都由英文翻译而来。现在它是弹出窗口和设置里的一个开关（「字幕不是我的任何一种语言时，翻译成我的语言」），播放器菜单里也有一个勾选项，只在这种视频上出现。此时每行要翻译两次，付费 AI 模型的费用会增加，下面一行也可能稍慢；关掉它，下面就保留字幕本身的语言。
+- **生词卡不再跑出屏幕**：页面滚动过或字幕位置偏下时，长的生词卡不会再超出窗口顶部。放得下时显示在词的上方，否则放在下方；两边都放不下时，放在空间更大的一边，按空间裁剪，卡片内部可以滚动。
+- **提醒你打开字幕**：Subtwin 使用视频本身的字幕。播放一段时间后仍然没有字幕、屏幕上也没有字幕时（播放器里关着字幕，或者视频本来就没有），会出现提示，说明要在哪个网站的播放器里打开字幕，并可以加载你自己的字幕文件，不会再让空白的字幕看起来像是翻译出了问题。
+- **语音字幕不会突然没声音**：你选的语音服务出错时（没有 Key、Key 被拒、没有音频、网络不通），这个视频剩下的部分改用浏览器自带的声音朗读，并有提示和设置入口，弹出窗口里也会显示。设置里的选择保持不变：下一个视频，或你修改 Key 或声音后，会重新尝试该服务。
 
 **1.8.2 版修复**
 

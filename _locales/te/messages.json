@@ -119,7 +119,7 @@
     "message": "ఈ వీడియో ఉపశీర్షికలు ఇప్పటికే నీ అనువాద భాషలో ఉన్నాయి: అనువదించేది ఏమీ లేదు."
   },
   "backendStatusNoTrack": {
-    "message": "ఈ వీడియోకు క్యాప్షన్ ట్రాక్ దొరకలేదు, కాబట్టి చూపించేది ఏమీ లేదు.",
+    "message": "ఈ వీడియోకు ఉపశీర్షికలు కనుగొనబడలేదు. ప్లేయర్‌లో వాటిని ఆన్ చేయండి (ఉపశీర్షికలు లేదా CC బటన్), లేదా మీ స్వంత ఉపశీర్షిక ఫైల్‌ను లోడ్ చేయండి.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "ఉదాహరణకు చైనీస్ నేర్చుకుంటున్నప్పుడు ఇంగ్లీష్ ఉపశీర్షికలు మాత్రమే ఉంటే: పైన చైనీస్, కింద మీ భాష. అప్పుడు ప్రతి లైన్ రెండుసార్లు అనువదించబడుతుంది, కాబట్టి ఖర్చు (చెల్లింపు AI మోడల్‌తో) మరియు ఆలస్యం పెరగవచ్చు. ఆఫ్: కింద ఉపశీర్షికల స్వంత భాషే ఉంటుంది."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "ఉపశీర్షికలు నా భాషల్లో దేనిలోనూ లేనప్పుడు నా భాషలోకి అనువదించు"
+  },
+  "menuThirdLine": {
+    "message": "నా భాషలోకి అనువదించు ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "ఉపశీర్షికలు ఏవీ కనిపించడం లేదు. Subtwin వీడియో స్వంత ఉపశీర్షికలతో పని చేస్తుంది: $SITE$ ప్లేయర్‌లో వాటిని ఆన్ చేయండి (ఉపశీర్షికలు లేదా CC బటన్). వీడియోలో అవి లేకపోతే, మీ స్వంత ఉపశీర్షిక ఫైల్‌ను లోడ్ చేయండి.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "మాట్లాడే ఉపశీర్షికల వాయిస్ సేవ ఇప్పుడు పని చేయడం లేదు, అందుకే బ్రౌజర్ స్వంత వాయిస్ చదువుతోంది. అమరికలలో దాన్ని తనిఖీ చేయండి."
+  },
+  "ttsStatusFallback": {
+    "message": "మీ వాయిస్ సేవ పని చేయడం లేదు, అందుకే బ్రౌజర్ వాయిస్ చదువుతోంది."
   }
 }
