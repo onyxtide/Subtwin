@@ -26,7 +26,10 @@
         workerBlobURL: false,
       });
       // One block of text, one or two lines: how subtitles are laid out.
-      await w.setParameters({ tessedit_pageseg_mode: "6", preserve_interword_spaces: "1" });
+      // The pictures carry no resolution: without one Tesseract guesses (and
+      // logs "Invalid resolution 0 dpi"). 300 is what its models expect.
+      await w.setParameters({ tessedit_pageseg_mode: "6", preserve_interword_spaces: "1",
+        user_defined_dpi: "300" });
       psmOf.set(lang, "6");
       return w;
     })();

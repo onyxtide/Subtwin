@@ -48,7 +48,7 @@ const workers = {};
 async function workerFor(lang) {
   if (!workers[lang]) workers[lang] = (async () => {
     const w = await Tesseract.createWorker(lang, 1, { workerPath: '/repo/vendor/tesseract/worker.min.js', corePath: '/repo/vendor/tesseract/tesseract-core-simd-lstm.wasm.js', workerBlobURL: false });
-    await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+    await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1', user_defined_dpi: '300' });
     w.__psm = '6';
     return w;
   })();
