@@ -119,7 +119,7 @@
     "message": "Manukuu ya video hii tayari yako katika lugha yako ya tafsiri: hakuna cha kutafsiri."
   },
   "backendStatusNoTrack": {
-    "message": "Hakuna mkondo wa manukuu uliopatikana kwa video hii, kwa hiyo hakuna cha kuonyesha.",
+    "message": "Hakuna manukuu yaliyopatikana kwa video hii. Yawashe katika kicheza (kitufe cha manukuu au CC), au pakia faili yako mwenyewe ya manukuu.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Kwa mfano manukuu ya Kiingereza tu wakati unajifunza Kichina: Kichina juu na lugha yako chini. Kila mstari hutafsiriwa mara mbili, kwa hivyo gharama (kwa modeli ya AI ya kulipia) na ucheleweshaji vinaweza kuongezeka. Imezimwa: lugha ya manukuu yenyewe inabaki chini."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Tafsiri kwa lugha yangu wakati manukuu hayako katika lugha yoyote kati ya zangu"
+  },
+  "menuThirdLine": {
+    "message": "Tafsiri kwa lugha yangu ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Hakuna manukuu yanayoonekana. Subtwin hufanya kazi kwa manukuu ya video yenyewe: yawashe katika kicheza cha $SITE$ (kitufe cha manukuu au CC). Ikiwa video haina manukuu, pakia faili yako mwenyewe ya manukuu.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Huduma ya sauti ya Manukuu ya kusemwa haifanyi kazi sasa, kwa hivyo sauti ya kivinjari yenyewe inasoma. Iangalie katika Mipangilio."
+  },
+  "ttsStatusFallback": {
+    "message": "Huduma yako ya sauti haifanyi kazi, kwa hivyo sauti ya kivinjari inasoma."
   }
 }

@@ -119,7 +119,7 @@
     "message": "இந்த வீடியோவின் வசனங்கள் ஏற்கெனவே உன் மொழிபெயர்ப்பு மொழியில்: மொழிபெயர்க்க ஒன்றுமில்லை."
   },
   "backendStatusNoTrack": {
-    "message": "இந்த வீடியோவுக்கு கேப்ஷன் தடம் கிடைக்கவில்லை, அதனால் காட்ட ஒன்றுமில்லை.",
+    "message": "இந்த வீடியோவுக்கு வசனங்கள் எதுவும் கிடைக்கவில்லை. பிளேயரில் அவற்றை இயக்கவும் (வசனம் அல்லது CC பொத்தான்), அல்லது உங்கள் சொந்த வசனக் கோப்பை ஏற்றவும்.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "உதாரணமாக சீனம் கற்கும்போது ஆங்கில வசனங்கள் மட்டும்: மேலே சீனம், கீழே உங்கள் மொழி. அப்போது ஒவ்வொரு வரியும் இருமுறை மொழிபெயர்க்கப்படும், எனவே செலவும் (கட்டண AI மாதிரியுடன்) தாமதமும் அதிகரிக்கலாம். அணைத்தால்: கீழே வசனங்களின் சொந்த மொழியே இருக்கும்."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "வசனங்கள் என் எந்த மொழியிலும் இல்லாதபோது என் மொழிக்கு மொழிபெயர்"
+  },
+  "menuThirdLine": {
+    "message": "என் மொழிக்கு மொழிபெயர் ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "வசனங்கள் எதுவும் காட்டப்படவில்லை. Subtwin வீடியோவின் சொந்த வசனங்களைக் கொண்டு வேலை செய்கிறது: $SITE$ பிளேயரில் அவற்றை இயக்கவும் (வசனம் அல்லது CC பொத்தான்). வீடியோவில் வசனங்கள் இல்லையெனில், உங்கள் சொந்த வசனக் கோப்பை ஏற்றவும்.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "பேசும் வசனங்களுக்கான குரல் சேவை இப்போது வேலை செய்யவில்லை, எனவே உலாவியின் சொந்தக் குரல் படிக்கிறது. அமைப்புகளில் சரிபார்க்கவும்."
+  },
+  "ttsStatusFallback": {
+    "message": "உங்கள் குரல் சேவை வேலை செய்யவில்லை, எனவே உலாவியின் குரல் படிக்கிறது."
   }
 }

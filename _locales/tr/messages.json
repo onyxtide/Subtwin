@@ -1313,7 +1313,7 @@
     "message": "Adresin içinde bir anahtar var. Anahtarı adresten çıkarıp API anahtarı alanına yapıştırın: adres tarayıcı hesabınıza senkronize edilir, anahtar alanı edilmez."
   },
   "backendStatusNoTrack": {
-    "message": "Bu video için altyazı izi bulunamadı, gösterilecek bir şey yok.",
+    "message": "Bu video için altyazı bulunamadı. Altyazıları oynatıcıda aç (altyazı veya CC düğmesi) ya da kendi altyazı dosyanı yükle.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Örneğin Çince öğrenirken yalnızca İngilizce altyazı varsa: üstte Çince, altta senin dilin. Bu durumda her satır iki kez çevrilir, bu yüzden maliyet (ücretli bir yapay zekâ modeliyle) ve gecikme artabilir. Kapalı: altta altyazının kendi dili kalır."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Altyazılar dillerimin hiçbirinde değilse dilime çevir"
+  },
+  "menuThirdLine": {
+    "message": "Dilime çevir ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Hiç altyazı görünmüyor. Subtwin videonun kendi altyazılarıyla çalışır: bunları $SITE$ oynatıcısında aç (altyazı veya CC düğmesi). Videoda altyazı yoksa kendi altyazı dosyanı yükle.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Sesli altyazı ses hizmeti şu anda çalışmıyor, bu yüzden tarayıcının kendi sesi okuyor. Ayarlar'dan kontrol et."
+  },
+  "ttsStatusFallback": {
+    "message": "Ses hizmetin çalışmıyor, bu yüzden tarayıcının sesi okuyor."
   }
 }

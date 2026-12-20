@@ -119,7 +119,7 @@
     "message": "Podnapisi tega videa so že v jeziku prevoda: ni kaj prevajati."
   },
   "backendStatusNoTrack": {
-    "message": "Za ta video ni steze s podnapisi, zato ni kaj pokazati.",
+    "message": "Za ta video ni bilo najdenih podnapisov. Vklopi jih v predvajalniku (gumb za podnapise ali CC) ali naloži svojo datoteko s podnapisi.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Na primer samo angleški podnapisi, medtem ko se učiš kitajščino: zgoraj kitajščina in spodaj tvoj jezik. Vsaka vrstica se takrat prevede dvakrat, zato se lahko stroški (s plačljivim modelom UI) in zamik povečajo. Izklopljeno: spodaj ostane jezik samih podnapisov."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Prevajaj v moj jezik, ko podnapisi niso v nobenem od mojih jezikov"
+  },
+  "menuThirdLine": {
+    "message": "Prevajaj v moj jezik ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Podnapisi se ne prikazujejo. Subtwin dela s podnapisi samega videa: vklopi jih v predvajalniku $SITE$ (gumb za podnapise ali CC). Če jih video nima, naloži svojo datoteko s podnapisi.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Glasovna storitev za Govorjene podnapise trenutno ne deluje, zato bere brskalnikov lastni glas. Preveri jo v Nastavitvah."
+  },
+  "ttsStatusFallback": {
+    "message": "Tvoja glasovna storitev ne deluje, zato bere glas brskalnika."
   }
 }

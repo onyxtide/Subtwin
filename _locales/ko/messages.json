@@ -1313,7 +1313,7 @@
     "message": "주소에 키가 들어 있습니다. 주소에서 키를 빼고 API 키 필드에 붙여넣으세요. 주소는 브라우저 계정과 동기화되지만 키 필드는 동기화되지 않습니다."
   },
   "backendStatusNoTrack": {
-    "message": "이 영상에 캡션 트랙이 없어 표시할 내용이 없습니다.",
+    "message": "이 동영상의 자막을 찾지 못했습니다. 플레이어에서 자막을 켜거나(자막 또는 CC 버튼) 직접 자막 파일을 불러오세요.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "예를 들어 중국어를 배우는데 영어 자막만 있을 때: 위에는 중국어, 아래에는 내 언어. 이때 각 줄이 두 번 번역되므로 비용(유료 AI 모델 사용 시)과 지연이 늘 수 있습니다. 끔: 아래에는 자막 원래 언어가 그대로 표시됩니다."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "자막이 내 언어 중 어느 것도 아닐 때 내 언어로 번역"
+  },
+  "menuThirdLine": {
+    "message": "내 언어로 번역 ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "표시되는 자막이 없습니다. Subtwin은 동영상 자체의 자막으로 작동합니다. $SITE$ 플레이어에서 자막을 켜 주세요(자막 또는 CC 버튼). 동영상에 자막이 없다면 직접 자막 파일을 불러오세요.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "음성 자막의 음성 서비스가 지금 작동하지 않아 브라우저 자체 음성으로 읽고 있습니다. 설정에서 확인하세요."
+  },
+  "ttsStatusFallback": {
+    "message": "음성 서비스가 작동하지 않아 브라우저 음성으로 읽고 있습니다."
   }
 }

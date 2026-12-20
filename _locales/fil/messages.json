@@ -119,7 +119,7 @@
     "message": "Naka-subtitle na ang video na 'to sa wika ng pagsasalin mo: walang isasalin."
   },
   "backendStatusNoTrack": {
-    "message": "Walang nakitang caption track sa video na 'to, kaya walang ipapakita.",
+    "message": "Walang nakitang subtitle para sa video na ito. I-on ang mga ito sa player (button ng subtitle o CC), o mag-load ng sarili mong subtitle file.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Halimbawa, Ingles lang ang subtitle habang nag-aaral ka ng Chinese: Chinese sa itaas at ang iyong wika sa ibaba. Dalawang beses isinasalin ang bawat linya, kaya maaaring tumaas ang gastos (sa bayad na AI model) at ang pagkaantala. Naka-off: ang sariling wika ng subtitle ang nananatili sa ibaba."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Isalin sa aking wika kapag ang subtitle ay wala sa alinman sa aking mga wika"
+  },
+  "menuThirdLine": {
+    "message": "Isalin sa aking wika ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Walang ipinapakitang subtitle. Gumagana ang Subtwin mula sa sariling subtitle ng video: i-on ang mga ito sa player ng $SITE$ (button ng subtitle o CC). Kung wala ang video, mag-load ng sarili mong subtitle file.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Hindi gumagana ngayon ang voice service ng Binibigkas na caption, kaya ang sariling boses ng browser ang nagbabasa. Tingnan ito sa Mga setting."
+  },
+  "ttsStatusFallback": {
+    "message": "Hindi gumagana ang iyong voice service, kaya ang boses ng browser ang nagbabasa."
   }
 }

@@ -119,7 +119,7 @@
     "message": "本视频字幕已是译文语言，无需翻译。"
   },
   "backendStatusNoTrack": {
-    "message": "这个视频没有找到字幕轨，所以什么都显示不了。",
+    "message": "没有找到这个视频的字幕。请在播放器中打开字幕（字幕或 CC 按钮），或加载你自己的字幕文件。",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1525,20 +1525,8 @@
     "message": "来源：没有找到字幕",
     "description": "Player menu header."
   },
-  "thirdLineLabel": {
-    "message": "其他语言的字幕",
-    "description": "Options: what the second line shows when the subtitles are in neither the learning language nor the user's own."
-  },
-  "thirdLineNative": {
-    "message": "显示我的语言（翻译）",
-    "description": "Options choice."
-  },
-  "thirdLineOriginal": {
-    "message": "显示原字幕",
-    "description": "Options choice."
-  },
   "thirdLineHint": {
-    "message": "例如学中文时只有英文字幕：上面显示中文，下面显示你的语言（第二次翻译）或英文。",
+    "message": "例如学中文时只有英文字幕：上面是中文，下面是你的语言。此时每行要翻译两次，所以费用（使用付费 AI 模型时）和延迟可能增加。关闭时：下面保留字幕本身的语言。",
     "description": "Options hint under the setting."
   },
   "menuSrcPlatform": {
@@ -1995,5 +1983,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "字幕不是我的任何一种语言时，翻译成我的语言"
+  },
+  "menuThirdLine": {
+    "message": "翻译成我的语言（$LANG$）",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "没有显示任何字幕。Subtwin 使用视频自带的字幕：请在 $SITE$ 播放器中打开字幕（字幕或 CC 按钮）。如果视频没有字幕，请加载你自己的字幕文件。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "语音字幕的语音服务现在无法使用，所以改由浏览器自带的声音朗读。请在设置中检查。"
+  },
+  "ttsStatusFallback": {
+    "message": "你的语音服务无法使用，所以由浏览器的声音朗读。"
   }
 }

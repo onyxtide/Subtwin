@@ -119,7 +119,7 @@
     "message": "Субтитрите на това видео вече са на езика за превод: няма какво да се превежда."
   },
   "backendStatusNoTrack": {
-    "message": "Няма писта със субтитри за това видео, така че няма какво да се покаже.",
+    "message": "Не са намерени субтитри за това видео. Включи ги в плейъра (бутона за субтитри или CC) или зареди свой файл със субтитри.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1855,17 +1855,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Например само английски субтитри, докато учиш китайски: китайски отгоре и твоят език отдолу. Тогава всеки ред се превежда два пъти, така че цената (с платен AI модел) и забавянето може да се увеличат. Изключено: отдолу остава езикът на самите субтитри."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1986,5 +1977,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Превеждай на моя език, когато субтитрите не са на нито един от моите езици"
+  },
+  "menuThirdLine": {
+    "message": "Превеждай на моя език ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Не се показват субтитри. Subtwin работи със собствените субтитри на видеото: включи ги в плейъра на $SITE$ (бутона за субтитри или CC). Ако видеото няма такива, зареди свой файл със субтитри.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Гласовата услуга за Говорими субтитри не работи в момента, затова чете собственият глас на браузъра. Провери я в Настройки."
+  },
+  "ttsStatusFallback": {
+    "message": "Гласовата ти услуга не работи, затова чете гласът на браузъра."
   }
 }

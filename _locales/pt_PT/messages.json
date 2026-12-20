@@ -1313,7 +1313,7 @@
     "message": "O endereço contém uma chave. Retire-a do endereço e cole-a no campo da chave API: o endereço é sincronizado com a sua conta do navegador, o campo da chave não."
   },
   "backendStatusNoTrack": {
-    "message": "Não foi encontrada nenhuma faixa de legendas neste vídeo, por isso não há nada para mostrar.",
+    "message": "Não foram encontradas legendas para este vídeo. Ative-as no leitor (botão de legendas ou CC) ou carregue o seu próprio ficheiro de legendas.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Por exemplo, só legendas em inglês enquanto aprende chinês: chinês em cima e a sua língua em baixo. Cada linha é então traduzida duas vezes, por isso o custo (com um modelo de IA pago) e o atraso podem aumentar. Desligado: em baixo fica a língua das próprias legendas."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Traduzir para a minha língua quando as legendas não estão em nenhuma das minhas línguas"
+  },
+  "menuThirdLine": {
+    "message": "Traduzir para a minha língua ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Não são mostradas legendas. O Subtwin trabalha com as legendas do próprio vídeo: ative-as no leitor do $SITE$ (botão de legendas ou CC). Se o vídeo não tiver, carregue o seu próprio ficheiro de legendas.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "O serviço de voz das Legendas faladas não está a funcionar agora, por isso é a própria voz do navegador que lê. Verifique-o nas Definições."
+  },
+  "ttsStatusFallback": {
+    "message": "O seu serviço de voz não está a funcionar, por isso lê a voz do navegador."
   }
 }

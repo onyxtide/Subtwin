@@ -2607,8 +2607,8 @@ function initReadaloud() {
   }
   const tl3 = $("thirdLine");
   if (tl3) {
-    chrome.storage.sync.get({ thirdLine: "native" }, (got) => { tl3.value = (got && got.thirdLine) === "original" ? "original" : "native"; });
-    tl3.addEventListener("change", () => { chrome.storage.sync.set({ thirdLine: tl3.value }); });
+    chrome.storage.sync.get({ thirdLine: "native" }, (got) => { tl3.checked = (got && got.thirdLine) !== "original"; });
+    tl3.addEventListener("change", () => { chrome.storage.sync.set({ thirdLine: tl3.checked ? "native" : "original" }); });
   }
   initHover();
   const wai = $("wordAi");

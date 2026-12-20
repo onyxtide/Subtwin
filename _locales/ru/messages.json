@@ -1313,7 +1313,7 @@
     "message": "В адресе есть ключ. Уберите его из адреса и вставьте в поле ключа API (адрес синхронизируется с аккаунтом браузера, поле ключа) нет."
   },
   "backendStatusNoTrack": {
-    "message": "Для этого видео не найдена дорожка субтитров: показывать нечего.",
+    "message": "Для этого видео субтитры не найдены. Включите их в плеере (кнопка субтитров или CC) или загрузите свой файл субтитров.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "Например, только английские субтитры, пока вы учите китайский: китайский сверху, ваш язык снизу. Тогда каждая строка переводится дважды, поэтому стоимость (с платной моделью ИИ) и задержка могут вырасти. Выключено: снизу остаётся язык самих субтитров."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Переводить на мой язык, если субтитры ни на одном из моих языков"
+  },
+  "menuThirdLine": {
+    "message": "Переводить на мой язык ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Субтитры не отображаются. Subtwin работает с собственными субтитрами видео: включите их в плеере $SITE$ (кнопка субтитров или CC). Если у видео их нет, загрузите свой файл субтитров.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Голосовой сервис для озвученных субтитров сейчас не работает, поэтому читает собственный голос браузера. Проверьте его в настройках."
+  },
+  "ttsStatusFallback": {
+    "message": "Ваш голосовой сервис не работает, поэтому читает голос браузера."
   }
 }

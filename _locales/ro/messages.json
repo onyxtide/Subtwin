@@ -1313,7 +1313,7 @@
     "message": "Adresa conține o cheie. Scoate-o din adresă și lipește-o în câmpul cheii API: adresa se sincronizează cu contul tău de browser, câmpul cheii nu."
   },
   "backendStatusNoTrack": {
-    "message": "Nu s-a găsit nicio pistă de subtitrare pentru acest videoclip, deci nu este nimic de afișat.",
+    "message": "Nu s-au găsit subtitrări pentru acest videoclip. Activează-le în player (butonul de subtitrări sau CC) sau încarcă propriul fișier de subtitrări.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1851,17 +1851,8 @@
   "menuSrcNone": {
     "message": "Source: no subtitles found"
   },
-  "thirdLineLabel": {
-    "message": "Subtitles in another language"
-  },
-  "thirdLineNative": {
-    "message": "Show my language (translated)"
-  },
-  "thirdLineOriginal": {
-    "message": "Show the original subtitles"
-  },
   "thirdLineHint": {
-    "message": "For example, only English subtitles while you learn Chinese: Chinese on top, and below either your own language (a second translation) or the English."
+    "message": "De exemplu, doar subtitrări în engleză în timp ce înveți chineză: chineză sus și limba ta jos. Fiecare rând este atunci tradus de două ori, deci costul (cu un model AI plătit) și întârzierea pot crește. Dezactivat: jos rămâne limba subtitrărilor."
   },
   "menuSrcPlatform": {
     "message": "Source: $SITE$ subtitles ($LANG$)",
@@ -1982,5 +1973,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Tradu în limba mea când subtitrările nu sunt în niciuna dintre limbile mele"
+  },
+  "menuThirdLine": {
+    "message": "Tradu în limba mea ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Nu se afișează subtitrări. Subtwin lucrează cu subtitrările videoclipului: activează-le în playerul $SITE$ (butonul de subtitrări sau CC). Dacă videoclipul nu are, încarcă propriul fișier de subtitrări.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Serviciul de voce pentru Subtitrări vorbite nu funcționează acum, așa că citește vocea browserului. Verifică-l în Setări."
+  },
+  "ttsStatusFallback": {
+    "message": "Serviciul tău de voce nu funcționează, așa că citește vocea browserului."
   }
 }

@@ -119,7 +119,7 @@
     "message": "Οι υπότιτλοι αυτού του βίντεο είναι ήδη στη γλώσσα μετάφρασής σου: δεν υπάρχει τίποτα να μεταφραστεί."
   },
   "backendStatusNoTrack": {
-    "message": "Δεν βρέθηκαν υπότιτλοι γι’ αυτό το βίντεο, οπότε δεν υπάρχει τίποτα να εμφανιστεί.",
+    "message": "Δεν βρέθηκαν υπότιτλοι για αυτό το βίντεο. Ενεργοποίησέ τους στο πρόγραμμα αναπαραγωγής (κουμπί υποτίτλων ή CC) ή φόρτωσε δικό σου αρχείο υποτίτλων.",
     "description": "Popup: the engine status line when the page reported that the video has no caption track at all (the commonest support question)."
   },
   "backendStatusNoVideo": {
@@ -1534,20 +1534,8 @@
     "message": "Πηγή: δεν βρέθηκαν υπότιτλοι",
     "description": "Player menu header."
   },
-  "thirdLineLabel": {
-    "message": "Υπότιτλοι σε άλλη γλώσσα",
-    "description": "Options: what the second line shows when the subtitles are in neither the learning language nor the user's own."
-  },
-  "thirdLineNative": {
-    "message": "Δείξε τη γλώσσα μου (μετάφραση)",
-    "description": "Options choice."
-  },
-  "thirdLineOriginal": {
-    "message": "Δείξε τους αρχικούς υπότιτλους",
-    "description": "Options choice."
-  },
   "thirdLineHint": {
-    "message": "Π.χ. μόνο αγγλικοί υπότιτλοι ενώ μαθαίνεις κινέζικα: κινέζικα πάνω, και από κάτω είτε η γλώσσα σου (δεύτερη μετάφραση) είτε τα αγγλικά.",
+    "message": "Για παράδειγμα μόνο αγγλικοί υπότιτλοι ενώ μαθαίνεις κινεζικά: κινεζικά πάνω και η γλώσσα σου κάτω. Κάθε γραμμή μεταφράζεται τότε δύο φορές, οπότε το κόστος (με πληρωμένο μοντέλο AI) και η καθυστέρηση μπορεί να αυξηθούν. Απενεργοποιημένο: κάτω μένει η γλώσσα των ίδιων των υποτίτλων.",
     "description": "Options hint under the setting."
   },
   "menuSrcPlatform": {
@@ -2004,5 +1992,30 @@
         "example": "YouTube"
       }
     }
+  },
+  "thirdLineSwitch": {
+    "message": "Μετάφραση στη γλώσσα μου όταν οι υπότιτλοι δεν είναι σε καμία από τις γλώσσες μου"
+  },
+  "menuThirdLine": {
+    "message": "Μετάφραση στη γλώσσα μου ($LANG$)",
+    "placeholders": {
+      "lang": {
+        "content": "$1"
+      }
+    }
+  },
+  "subsNeededNotice": {
+    "message": "Δεν εμφανίζονται υπότιτλοι. Το Subtwin δουλεύει με τους υπότιτλους του ίδιου του βίντεο: ενεργοποίησέ τους στο πρόγραμμα αναπαραγωγής του $SITE$ (κουμπί υποτίτλων ή CC). Αν το βίντεο δεν έχει, φόρτωσε δικό σου αρχείο υποτίτλων.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsFallbackNotice": {
+    "message": "Η υπηρεσία φωνής για τους Εκφωνούμενους υπότιτλους δεν λειτουργεί αυτή τη στιγμή, οπότε διαβάζει η φωνή του ίδιου του browser. Έλεγξέ την στις Ρυθμίσεις."
+  },
+  "ttsStatusFallback": {
+    "message": "Η υπηρεσία φωνής σου δεν λειτουργεί, οπότε διαβάζει η φωνή του browser."
   }
 }
