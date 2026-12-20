@@ -56,6 +56,16 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     var onVoiceTap: (() -> Unit)? = null
     var onLinesTap: (() -> Unit)? = null
     var onReveal: (() -> Unit)? = null
+    /** Long press anywhere on the panel: copy the line. */
+    var onLongPress: (() -> Unit)? = null
+    private var longPressed = false
+    private val longPress = Runnable {
+        if (!dragging && !pinched) {
+            longPressed = true
+            performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+            onLongPress?.invoke()
+        }
+    }
     var windowY: () -> Int = { 0 }
     var onDragTo: ((Int) -> Unit)? = null
     var onDragEnd: (() -> Unit)? = null
@@ -123,6 +133,25 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private val pad get() = 10 * d
     private val chipH get() = 30 * d
     private var usedW = 0f
+    private var mineTopY = 0f
+    private var readingTopY = 0f
+    private var noteTopY = 0f
+    private val outlineP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        color = Color.BLACK
+    }
+
+    /** Text with the Line style's dark outline under it when that is on. */
+    private fun txt(c: Canvas, s: String, x: Float, y: Float, p: TextPaint) {
+        if (prefs.outline) {
+            outlineP.textSize = p.textSize
+            outlineP.typeface = p.typeface
+            outlineP.strokeWidth = maxOf(2 * d, p.textSize * 0.14f)
+            c.drawText(s, x, y, outlineP)
+        }
+        c.drawText(s, x, y, p)
+    }
     private var readH = 0f
 
     private fun h(p: Paint) = p.fontMetrics.let { it.descent - it.ascent }
@@ -130,6 +159,11 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
 
     private fun sizes() {
         val s = sp(if (pinchSize > 0f) pinchSize else prefs.textSize.toFloat())
+        learnP.color = prefs.learnColor
+        mineP.color = prefs.mineColor
+        val fam = prefs.font.ifEmpty { null }
+        learnP.typeface = Typeface.create(fam, Typeface.BOLD)
+        mineP.typeface = Typeface.create(fam, Typeface.NORMAL)
         learnP.textSize = s
         // Half the character size, as in the extension: a wider reading pushed the
         // characters of a Chinese line far apart.
@@ -170,6 +204,17 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         boxes.clear()
         val inner = maxW - 2 * pad
         var y = pad + chipH + 6 * d
+        mineLines = if (mineText.isNotBlank()) wrap(mineText, mineP, inner) else emptyList()
+        // Your language above the learning line (Line style), or below it.
+        fun placeMine() {
+            mineTopY = y
+            y += if (mineHidden && mineLines.isNotEmpty()) h(pillTextP) + 12 * d else mineLines.size * h(mineP)
+            mineRect.set(pad, mineTopY, pad + inner, y)
+        }
+        if (prefs.mineOnTop) {
+            placeMine()
+            if (mineLines.isNotEmpty()) y += 4 * d
+        }
         val anyReading = learnTokens.any { it.reading != null && showReadingFor(it) }
         readH = if (anyReading) h(readP) else 0f
         val lineH = readH + h(learnP)
@@ -205,12 +250,12 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         }
         if (any) y += lineH
         readingLines = if (lineReading.isNotBlank()) wrap(lineReading, readP, inner) else emptyList()
+        readingTopY = y
         y += readingLines.size * h(readP)
-        mineLines = if (mineText.isNotBlank()) wrap(mineText, mineP, inner) else emptyList()
-        if (mineLines.isNotEmpty()) y += 4 * d
-        val mineTop = y
-        y += if (mineHidden && mineLines.isNotEmpty()) h(pillTextP) + 12 * d else mineLines.size * h(mineP)
-        mineRect.set(pad, mineTop, pad + inner, y)
+        if (!prefs.mineOnTop) {
+            if (mineLines.isNotEmpty()) y += 4 * d
+            placeMine()
+        }
         if (thirdLabel.isNotBlank()) {
             // A full-height row, so the box is easy to hit with a thumb.
             thirdRect.set(pad, y, pad + minOf(inner, thirdW()), y + thirdRowH)
@@ -219,6 +264,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             thirdRect.setEmpty()
         }
         noteLines = if (note.isNotBlank()) wrap(note, noteP, inner) else emptyList()
+        noteTopY = y
         y += noteLines.size * h(noteP)
         diagLines = if (diag.isNotBlank()) wrap(diag, diagP, inner) else emptyList()
         y += diagLines.size * h(diagP)
@@ -285,6 +331,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         chipP.color = if (voiceOn) Color.rgb(18, 14, 38) else Color.rgb(170, 164, 200)
         c.drawText(voiceLabel, voiceChip.left + 12 * d, voiceChip.centerY() + textOff, chipP)
 
+        if (phrasing && phraseFrom >= 0 && phraseTo >= 0) {
+            val a = minOf(phraseFrom, phraseTo)
+            val z = maxOf(phraseFrom, phraseTo)
+            for (b in boxes) {
+                val i = learnTokens.indexOfFirst { it === b.token }
+                if (i in a..z) c.drawRoundRect(b.rect, 6 * d, 6 * d, phraseP)
+            }
+        }
         for (b in boxes) {
             val tw = learnP.measureText(b.token.text)
             val tx = b.rect.centerX() - tw / 2
@@ -298,14 +352,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                     val n = Character.charCount(b.token.text.codePointAt(k))
                     val ch = b.token.text.substring(k, k + n)
                     learnP.color = toneColor[toneOf(sy) - 1]
-                    c.drawText(ch, x, ty, learnP)
+                    txt(c, ch, x, ty, learnP)
                     x += learnP.measureText(ch)
                     k += n
                     if (i == syl.size - 1) break
                 }
-                learnP.color = Color.WHITE
+                learnP.color = prefs.learnColor
             } else {
-                c.drawText(b.token.text, tx, ty, learnP)
+                txt(c, b.token.text, tx, ty, learnP)
             }
             if (isStudy(b.token)) {
                 val uy = ty + learnP.fontMetrics.descent * 0.6f
@@ -322,33 +376,32 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                     for ((i, part) in parts.withIndex()) {
                         if (part.isNotEmpty()) {
                             readP.color = toneColor[toneOf(part) - 1]
-                            c.drawText(part, x, ry, readP)
+                            txt(c, part, x, ry, readP)
                             x += readP.measureText(part)
                         }
                         if (i < parts.size - 1) x += readP.measureText(" ")
                     }
                     readP.color = teal
                 } else {
-                    c.drawText(b.token.reading!!, rx, ry, readP)
+                    txt(c, b.token.reading!!, rx, ry, readP)
                 }
             }
         }
-        var y = boxes.maxOfOrNull { it.rect.bottom } ?: (pad + chipH + 6 * d)
+        var y = readingTopY
         for (l in readingLines) {
-            c.drawText(l, pad, y + base(readP), readP)
+            txt(c, l, pad, y + base(readP), readP)
             y += h(readP)
         }
-        if (mineLines.isNotEmpty()) y += 4 * d
+        y = mineTopY
         if (mineHidden && mineLines.isNotEmpty()) {
             // Active recall: a pill instead of the translation, until tapped.
             val pw = pillTextP.measureText(tapToShowLabel) + 28 * d
             val ph = h(pillTextP) + 10 * d
             c.drawRoundRect(pad, y + d, pad + pw, y + d + ph, ph / 2, ph / 2, pillP)
             c.drawText(tapToShowLabel, pad + 14 * d, y + d + 5 * d + base(pillTextP), pillTextP)
-            y += h(pillTextP) + 12 * d
         } else {
             for (l in mineLines) {
-                c.drawText(l, pad, y + base(mineP), mineP)
+                txt(c, l, pad, y + base(mineP), mineP)
                 y += h(mineP)
             }
         }
@@ -372,8 +425,8 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             val tx = box.right + 8 * d
             val label = android.text.TextUtils.ellipsize(thirdLabel, thirdP, thirdRect.right - tx, android.text.TextUtils.TruncateAt.END).toString()
             c.drawText(label, tx, thirdRect.centerY() + base(thirdP) - h(thirdP) / 2, thirdP)
-            y = thirdRect.bottom
         }
+        y = noteTopY
         for (l in noteLines) {
             c.drawText(l, pad, y + base(noteP), noteP)
             y += h(noteP)
@@ -390,6 +443,31 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private var downY = 0f
     private var startWinY = 0
     private var dragging = false
+    // Phrase lookup: press a word and slide sideways to the last word of the phrase.
+    private var phraseFrom = -1
+    private var phraseTo = -1
+    private var phrasing = false
+    private val phraseP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(90, 92, 200, 200) }
+    private fun tokenIndexAt(x: Float, y: Float): Int {
+        val b = boxes.firstOrNull { it.rect.contains(x, y) && it.token.isWord }
+            // Between two words or past the end of a row: the nearest word on that row.
+            ?: boxes.filter { it.token.isWord && y >= it.rect.top && y <= it.rect.bottom }
+                .minByOrNull { minOf(abs(it.rect.left - x), abs(it.rect.right - x)) }
+            ?: return -1
+        return learnTokens.indexOfFirst { it === b.token }
+    }
+    private fun phraseToken(): Token? {
+        if (phraseFrom < 0 || phraseTo < 0) return null
+        val a = minOf(phraseFrom, phraseTo)
+        val z = maxOf(phraseFrom, phraseTo)
+        val part = learnTokens.subList(a, z + 1)
+        val text = part.joinToString("") { it.text }.trim()
+        if (text.isEmpty()) return null
+        if (a == z) return part[0]
+        val words = part.filter { it.isWord }
+        val reading = if (words.all { !it.reading.isNullOrBlank() }) words.joinToString(" ") { it.reading!! } else null
+        return Token(text, reading, null)
+    }
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop
 
     private fun hit(r: RectF, x: Float, y: Float): Boolean {
@@ -434,6 +512,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         scaler.onTouchEvent(e)
         if (e.actionMasked == MotionEvent.ACTION_DOWN) pinched = false
         if (pinched || scaler.isInProgress) {
+            removeCallbacks(longPress)
             // A pinch is never a tap or a drag, also for the finger that lifts last.
             if (e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL) pinched = false
             return true
@@ -445,13 +524,48 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                 downY = e.y
                 startWinY = windowY()
                 dragging = false
+                longPressed = false
+                phrasing = false
+                phraseFrom = if (boxes.any { it.rect.contains(e.x, e.y) && it.token.isWord }) tokenIndexAt(e.x, e.y) else -1
+                phraseTo = phraseFrom
+                postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
-                if (!dragging && abs(e.rawY - downRawY) > slop) dragging = true
+                // A sideways slide that starts on a word marks a phrase; it never moves the panel.
+                if (!dragging && !phrasing && !longPressed && phraseFrom >= 0 &&
+                    abs(e.x - downX) > slop && abs(e.x - downX) >= abs(e.y - downY)
+                ) {
+                    phrasing = true
+                    removeCallbacks(longPress)
+                }
+                if (phrasing) {
+                    val i = tokenIndexAt(e.x, e.y)
+                    if (i >= 0 && i != phraseTo) {
+                        phraseTo = i
+                        invalidate()
+                    }
+                    return true
+                }
+                if (!dragging && abs(e.rawY - downRawY) > slop) {
+                    dragging = true
+                    removeCallbacks(longPress)
+                }
                 // Moves by the finger's travel from where the panel was: no jump by the status bar.
                 if (dragging) onDragTo?.invoke(startWinY + (e.rawY - downRawY).toInt())
             }
             MotionEvent.ACTION_UP -> {
+                removeCallbacks(longPress)
+                if (phrasing) {
+                    phrasing = false
+                    phraseToken()?.let { onWordTap?.invoke(it, learnTokens.joinToString("") { t -> t.text }) }
+                    invalidate()
+                    return true
+                }
+                if (longPressed) {
+                    longPressed = false
+                    dragging = false
+                    return true
+                }
                 if (dragging) {
                     onDragEnd?.invoke()
                 } else {
@@ -474,6 +588,11 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                 dragging = false
             }
             MotionEvent.ACTION_CANCEL -> {
+                removeCallbacks(longPress)
+                if (phrasing) {
+                    phrasing = false
+                    invalidate()
+                }
                 if (dragging) onDragEnd?.invoke()
                 dragging = false
             }

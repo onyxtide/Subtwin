@@ -1,0 +1,214 @@
+service_desc|Näitab topeltsubtiitreid YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili kohta. See loeb ekraanil olevaid subtiitreid ainult nendes rakendustes. Sisestatud teksti ei loeta kunagi ja tekstituvastuse ekraanipildid ei lahku kunagi teie telefonist.
+tab_start|Alusta
+tab_langs|Keeled
+tab_translate|Tõlge
+tab_voice|Suulised subtiitrid
+tab_words|Sõnad
+status_on|Subtwin töötab
+status_off|Subtwin on välja lülitatud. Lülitage see juurdepääsetavuse seadetes sisse.
+open_accessibility|Juurdepääsetavuse seaded
+open_app_info|Rakenduse teave
+restricted_hint|Kas lüliti on halliks? Avage rakenduse teave, puudutage kolme punktiga menüüd, seejärel valikut „Luba piiratud seaded” ja proovige uuesti.
+how_to|Avage YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo või bilibili ja esitage midagi subtiitritega. Subtwin näitab teie õpitavat keelt pinyini abil ja teie emakeelt video kohal. Puudutage selle kaardi sõna, lohistage paneeli selle liigutamiseks, pigistage seda suuremaks või väiksemaks muutmiseks, puudutage paaride vahetamiseks keelekiipi.
+sw_enabled|Subtwin sees
+sw_learn|Näidake õppekeele rida
+sw_mine|Näita minu keelt
+sw_reading|Kuva pinyin / hääldus
+sw_reading_unknown|Ainult ülalpool sõnu ma veel ei tea
+text_size|Teksti suurus
+pairs_title|Teie keelepaarid
+pairs_hint|Kas õpite rohkem kui ühte keelt? Lisage igaühe jaoks paar. Nende vaatamise ajal vahetamiseks puudutage subtiitrite paneelil olevat kiipi.
+pair_learn|ma õpin
+pair_mine|Minu keel
+pair_add|Lisa paar
+pair_use|Kasuta
+pair_active|Kasutuses
+remove|Eemalda
+tr_provider|Tõlgi read rakendusega
+ai_provider|AI sõnakaartide jaoks ja "Küsi AI-d"
+ai_same|Sama mis rea tõlkija
+group_free|Tasuta
+group_global|Globaalne
+group_china|Hiina turg
+api_key|API võti
+model|Mudel
+voice|Hääl
+server|Serveri aadress (OpenAI-ga ühilduv, nt http://192.168.1.10:11434/v1)
+get_key|Hangi võti
+test|Test
+keys_note|Võtmed jäävad sellesse telefoni ja saadetakse ainult teie valitud teenusepakkujale.
+default_value|Vaikimisi: %1$s
+sw_tts|Suulised subtiitrid sisse lülitatud
+tts_provider|Hääl
+tts_read|Lugege ette
+tts_read_learn|Õppimis-keele liin
+tts_read_mine|Minu keeleliin
+sw_tap_speak|Öelge mõni sõna, kui ma seda puudutan
+speed|Hääle kiirus
+speed_follow|Jälgi videot
+load_voices|Laadige mu hääled
+words_empty|Pole veel sõnu. Puudutage sõna subtiitris ja seejärel valikut Salvesta või Tuntud.
+words_export|Ekspordi CSV
+known_badge|teada
+card_listen|Kuulake
+card_known|Tuntud
+card_known_yes|Tuntud ✓
+card_save|Salvesta
+card_saved|Salvestatud ✓
+card_ask_ai|Küsige AI-st
+card_thinking|Mõeldes…
+version_label|versioon %1$s
+words_exported|Fail salvestatud.
+words_export_failed|Faili ei saanud salvestada.
+no_app|Ükski rakendus selles telefonis ei saa seda avada.
+old_android|Selles telefonis töötab Android 10 või vanem: Netflix ja Crunchyroll vajavad Android 11, YouTube töötab.
+diag_title|Diagnostika
+sw_diag|Kuva paneelil olekurida
+diag_hint|Hall joon näitab, mida Subtwin näeb: rakendus, kas see pleieri leidis, ekraanipilt ja tekstituvastus. Saatke see (või ekraanipilt), kui midagi ei tööta.
+share_diag|Jagage diagnostikat
+diag_empty|Midagi pole veel salvestatud. Esmalt esitage subtiitritega video.
+pair_same|Valige kaks erinevat keelt.
+pair_exists|See paar on teil juba olemas.
+site_pick|Millise platvormi võti on pärit?
+server_optional|Serveri aadress (vaikimisi jätke tühjaks)
+optional|(valikuline)
+load_models|Mudelite laadimine
+no_models|Pakkuja ei loetlenud ühtegi mudelit.
+tap_model|Puudutage mudelit selle kasutamiseks.
+google_note|Tasuta, võtit pole. Kui Google ütleb "liiga palju taotlusi" (see piirab hõivatud võrke), võtab telefonitõlk mõneks ajaks üle.
+device_note|Tasuta ja võrguühenduseta, hind pole kunagi piiratud. Iga keel laaditakse alla üks kord (umbes 30 MB). Kvaliteet on alla Google ja AI mudelid.
+ai_needs_llm|Küsi, AI vajab AI mudelit: valige üks siit.
+speed_note|Jälgige videot, kus kuvatakse kasutaja Netflix kiirusnuppu ja kasutaja YouTube kiirusmenüüd, kui see on avatud.
+words_all|Kõik
+words_study|Et õppida
+words_known|Tuntud
+words_search|Otsi
+words_count|%1$d sõna
+words_remove_q|Kas eemaldada sõnadest "%1$s"?
+cancel|Tühista
+chip_voice_on|Hääl sisse
+chip_voice_off|Hääl väljas
+card_close|Sule
+note_phone_fallback|Google on hõivatud, telefonitõlk seisab.
+bg_opacity|Paneeli taust
+reset_position|Lähtestage paneeli asend
+reset_position_done|Paneel läheb tagasi vaikekohta.
+sw_duck|Langetage video, kui hääl räägib
+duck_hint|Android lülitab video iga kõnerea ajal vaiksemaks ja pärast seda uuesti üles. Kui mõni rakendus peatab, lülitage see välja.
+azure_region|Piirkond (näiteks lääne-euroopa) või täismajutaja
+tap_voice|Puudutage häält selle valimiseks ja seejärel Testi selle kuulamiseks.
+tap_to_show|Puudutage tõlke kuvamiseks
+chip_lines|Jooned
+lines_title|Viimased read
+lines_empty|Ühtegi rida veel pole. Need kuvatakse siin video esitamise ajal.
+backup_save|Varunda sõnu
+backup_load|Taasta
+backup_hint|Varundusfail on sama, mis laiendil Chrome (Seaded > Teave), seega liiguvad sõnad mõlemas suunas. Taastamine lisab sõnu ja ei eemalda kunagi ühtegi.
+backup_bad|See fail ei ole teenuse Subtwin varukoopia.
+backup_done|Taastatud. Lisatud on %1$d uut sõna.
+words_anki|Ekspordi Anki jaoks
+sw_recall|Peida mu keel, kuni ma seda puudutan (aktiivne tagasikutsumine)
+tone_colors|Hiina tooni värvid
+tone_off|Väljas
+tone_pinyin|Pinyin
+tone_both|Pinyin ja tegelased
+sw_pair_auto|Valige paar video keele järgi
+panel_width|Paneeli laius
+note_kept_off|Teisaldatud subtiitrite kohale, nii et Subtwin saab neid endiselt lugeda.
+prov_google|Google Tõlgi (tasuta, ilma võtmeta)
+prov_device|Telefoni tõlkija (tasuta, võrguühenduseta)
+prov_custom|Kohandatud (OpenAI-ga ühilduv) / kohalik AI
+tts_phone|Teie telefoni hääled (tasuta)
+sw_third|Tõlgi minu keelde, kui subtiitrid pole kummaski minu keeles
+third_hint|Näiteks hiina keele õppimise ajal ainult ingliskeelsed subtiitrid: hiina peal ja teie keel allpool. Seejärel tõlgitakse iga rida kaks korda, nii et kulu (tasulise AI mudeli korral) ja viivitus võivad suureneda. Väljas: subtiitrite keel jääb allapoole. Kui see juhtub, kuvatakse paneelil sama kast.
+third_check|Tõlgi minu keelde (%1$s)
+note_no_subs|Subtiitreid ei leitud. Lülitage videorakenduses subtiitrid sisse (nt heli ja subtiitrid rakenduses Netflix): Subtwin loeb neid ekraanilt ega saa neid lisada.
+note_no_subs_yt|Subtiitreid ei leitud. Nende sisselülitamiseks puudutage kasutaja YouTube pleieris valikut CC: Subtwin loeb neid ekraanilt ega saa neid lisada.
+voice_fallback|%1$s ei vastanud (%2$s). Teie telefoni enda hääl loeb praegu ja Subtwin proovib minuti pärast uuesti %1$s.
+tab_about|Umbes
+sw_card_pause|Peatage video, kui sõnakaart on avatud
+sw_shadow_pause|Paus pärast iga rida (selle kordamiseks)
+pause_hint|Mõlemad kasutavad videorakenduse esitust ja pausi, nagu kõrvaklappide nuppe. Jätkamiseks vajutage videorakenduses Esita.
+apps_title|Rakendused
+apps_hint|Lülitage Subtwin ühe rakenduse jaoks välja ja hoidke see teiste jaoks sisse lülitatud.
+style_title|Joone stiil
+style_default|Vaikimisi
+style_cinema|Kino
+style_contrast|Kõrge kontrastsus
+style_warm|Soe
+style_custom|Kohandatud
+col_white|Valge
+col_gold|Kuldne
+col_pale_yellow|Kahvatukollane
+col_yellow|Kollane
+col_amber|Merevaik
+col_teal|Sinine
+col_green|Roheline
+col_coral|Korallid
+col_lilac|Lilla
+col_cream|Kreem
+style_learn_colour|Õppekeele joone värv
+style_mine_colour|Minu keelejoone värv
+sw_outline|Tume piirjoon tähtede ümber
+sw_mine_top|Minu keel õppejoone kohal
+font_label|Font
+font_default|Telefoni vaikeseade
+font_sans|Sans serif
+font_condensed|Kondenseeritud
+font_serif|Serif
+font_mono|Monoruum
+font_casual|Juhuslik
+font_cursive|Käekiri
+copy_hint|Mõlema rea kopeerimiseks vajutage paneeli pikalt.
+copied|Kopeeritud
+about_privacy|Subtwin-l pole oma serverit ja see ei loe midagi. Subtiitrite tekst läheb ainult teie valitud tõlke- ja kõneteenustele ning teie võtmed jäävad sellesse telefoni.
+about_site|Veebisait
+about_privacy_link|Privaatsuspoliitika
+about_extension|Chrome laiendus
+about_source|Lähtekood
+about_feedback_title|Tagasiside
+about_feedback|Kas leidsite vea või teil on idee? Kirjutage meile, see läheb otse arendajale.
+about_feedback_btn|Saatke tagasisidet
+support_title|Tugi Subtwin
+support_body|Subtwin on tasuta ja jääb tasuta. Kui see aitab teil õppida, hoiab väike näpunäide seda edasi.
+about_credits_title|Krediidid
+about_credits|Hiina sõnastik: CC-CEDICT (CC BY-SA 4.0). HSK taset: täielik HSK sõnavara. Tekstituvastus ja võrguühenduseta tõlkija: Google ML Kit, telefonis.
+word_add_title|Lisage sõna
+word_add_hint|Sõna keeles %1$s
+word_add_btn|Lisa
+words_removed|%1$d sõna on eemaldatud
+undo|Võta tagasi
+words_select|Valige
+words_select_done|Valmis
+words_select_all|Valige kõik
+words_clear|Tühjendage see loend
+words_clear_q|Kas eemaldada sellest loendist kõik %1$d sõna?
+backup_settings_hint|Varukoopia säilitab ka teie seaded (mitte kunagi teie võtmed) ja taastamine paneb need tagasi.
+card_meaning|tähenduses
+card_sound|heli
+card_example|Näide: %1$s
+sw_word_ai|Kasutage sõnakaartide jaoks minu tehisintellekti mudelit
+word_ai_hint|Väljas: tasuta sõnaraamatud vastavad. Sees: ülaltoodud tehisintellekti mudel annab igale sõnakaardile selle lugemise, tähendused, näitelause ja selle, kust sõna pärineb. Iga uus sõna maksab väikese taotluse.
+phrase_hint|Terve fraasi otsimiseks vajutage sõna ja libistage külgsuunas fraasi viimase sõnani.
+word_voice|Hääl sõnade jaoks
+word_voice_same|Sama, mis suulised subtiitrid
+word_voice_field|Hääl sõnade jaoks (valikuline)
+word_voice_hint|Puudutatud sõnad ja sõnade loend kasutavad seda häält. Selle teenuse häälekomplekti kasutamiseks jätke hääleväli tühjaks.
+area_btn|Lugemisala
+area_hint|Lohistage kast subtiitrite peale. Lohistage selle servi, et see sobiks.
+area_save|Salvesta
+area_auto|Automaatne
+area_cancel|Tühista
+ocr_title|Subtiitrite lugemine pildilt
+ocr_local|Sisseehitatud lugeja (tasuta, võrguühenduseta)
+ocr_ai|Minu AI mudel (see peab lugema pilte)
+ocr_ai_hint|Netflix, Crunchyroll ja teised rakendused (mitte YouTube) loetakse pildilt. AI-lugeja loeb ka kreeka, kirillitsat, araabia, tai ja kõiki teisi kirju ning küsib teie mudelit ainult siis, kui rida muutub. Iga uus rida maksab väikese taotluse koos pildiga.
+ocr_auto|Tähed: keelest, mida ma õpin
+ocr_zh|Hiina ja ladina tähed
+ocr_ja|Jaapani
+ocr_ko|korea keel
+ocr_deva|hindi ja teised devanagarid
+ocr_area_hint|Lugemisala käsitsi määramiseks: esitage videot, puudutage paneelil Jooned ja seejärel Lugemisala. Seda hoitakse selle rakenduse jaoks alles.
+skin_title|Nende ekraanide välimus
+skin_default|Vaikimisi
+about_credits2|Märkide osad: Make Me a Hanzi (LGPL-3.0). Näitelaused: Tatoeba (CC BY 2.0 FR).

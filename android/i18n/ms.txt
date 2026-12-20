@@ -1,0 +1,214 @@
+service_desc|Menunjukkan dwi sari kata melebihi YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili. Ia membaca sari kata pada skrin dalam apl ini sahaja. Teks yang anda taip tidak pernah dibaca dan tangkapan skrin untuk pengecaman teks tidak pernah meninggalkan telefon anda.
+tab_start|Mulakan
+tab_langs|Bahasa
+tab_translate|Terjemahan
+tab_voice|Kapsyen Dituturkan
+tab_words|perkataan
+status_on|Subtwin sedang berjalan
+status_off|Subtwin dimatikan. Hidupkannya dalam tetapan Kebolehaksesan.
+open_accessibility|Tetapan kebolehaksesan
+open_app_info|Maklumat apl
+restricted_hint|Tukar dikelabukan? Buka Maklumat apl, ketik menu tiga titik, kemudian "Benarkan tetapan terhad", dan cuba lagi.
+how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan mainkan sesuatu dengan sari kata. Subtwin menunjukkan bahasa pembelajaran anda dengan pinyin dan bahasa anda sendiri melalui video. Ketik perkataan untuk kadnya, seret panel untuk mengalihkannya, cubit untuk menjadikannya lebih besar atau lebih kecil, ketik cip bahasa untuk menukar pasangan.
+sw_enabled|Subtwin hidup
+sw_learn|Tunjukkan baris pembelajaran-bahasa
+sw_mine|Tunjukkan bahasa saya
+sw_reading|Tunjukkan pinyin / sebutan
+sw_reading_unknown|Hanya perkataan di atas saya tidak tahu lagi
+text_size|Saiz teks
+pairs_title|Pasangan bahasa anda
+pairs_hint|Belajar lebih daripada satu bahasa? Tambah sepasang untuk setiap satu. Ketik cip pada panel sari kata untuk bertukar antara mereka semasa anda menonton.
+pair_learn|saya sedang belajar
+pair_mine|bahasa saya
+pair_add|Tambah pasangan
+pair_use|guna
+pair_active|Sedang digunakan
+remove|Alih keluar
+tr_provider|Terjemah baris dengan
+ai_provider|AI untuk kad perkataan dan "Tanya AI"
+ai_same|Sama seperti penterjemah baris
+group_free|Percuma
+group_global|Global
+group_china|pasaran China
+api_key|kunci API
+model|Model
+voice|Suara
+server|Alamat pelayan (OpenAI-serasi, cth. http://192.168.1.10:11434/v1)
+get_key|Dapatkan kunci
+test|Ujian
+keys_note|Kunci kekal pada telefon ini dan dihantar hanya kepada pembekal yang anda pilih.
+default_value|Lalai: %1$s
+sw_tts|Kapsyen Pertuturan dihidupkan
+tts_provider|Suara daripada
+tts_read|Bacalah
+tts_read_learn|Garis pembelajaran-bahasa
+tts_read_mine|Garis bahasa saya
+sw_tap_speak|Sebut satu perkataan apabila saya mengetiknya
+speed|Kelajuan suara
+speed_follow|Ikuti video
+load_voices|Muatkan suara saya
+words_empty|Tiada kata lagi. Ketik perkataan dalam sari kata, kemudian Simpan atau Diketahui.
+words_export|Eksport CSV
+known_badge|diketahui
+card_listen|Dengar
+card_known|Diketahui
+card_known_yes|Diketahui ✓
+card_save|Jimat
+card_saved|Disimpan ✓
+card_ask_ai|Tanya AI
+card_thinking|Berfikir…
+version_label|versi %1$s
+words_exported|Fail disimpan.
+words_export_failed|Tidak dapat menyimpan fail.
+no_app|Tiada apl pada telefon ini boleh membukanya.
+old_android|Telefon ini menjalankan Android 10 atau lebih lama: Netflix dan Crunchyroll memerlukan Android 11, YouTube berfungsi.
+diag_title|Diagnostik
+sw_diag|Tunjukkan baris status pada panel
+diag_hint|Garis kelabu menyatakan perkara yang Subtwin lihat: apl, sama ada ia menemui pemain, tangkapan skrin dan pengecaman teks. Hantarnya (atau tangkapan skrin) jika sesuatu tidak berfungsi.
+share_diag|Kongsi diagnostik
+diag_empty|Tiada apa-apa yang direkodkan lagi. Mainkan video dengan sari kata dahulu.
+pair_same|Pilih dua bahasa yang berbeza.
+pair_exists|Anda sudah mempunyai pasangan ini.
+site_pick|Dari platform manakah kunci anda?
+server_optional|Alamat pelayan (biarkan kosong untuk lalai)
+optional|(pilihan)
+load_models|Muatkan model
+no_models|Pembekal tidak menyenaraikan model.
+tap_model|Ketik model untuk menggunakannya.
+google_note|Percuma, tiada kunci. Jika Google menyatakan "terlalu banyak permintaan" (ia mengehadkan rangkaian yang sibuk), penterjemah telefon mengambil alih untuk seketika.
+device_note|Percuma dan luar talian, jangan sekali-kali menilai terhad. Setiap bahasa dimuat turun sekali (kira-kira 30 MB). Kualiti di bawah Google dan model AI.
+ai_needs_llm|Tanya AI memerlukan model AI: pilih satu di sini.
+speed_note|Ikuti video membaca butang kelajuan Netflix dan menu kelajuan YouTube semasa ia dibuka.
+words_all|Semua
+words_study|Untuk belajar
+words_known|Diketahui
+words_search|Cari
+words_count|%1$d perkataan
+words_remove_q|Alih keluar "%1$s" daripada perkataan anda?
+cancel|Batal
+chip_voice_on|Suara dihidupkan
+chip_voice_off|Suara dimatikan
+card_close|tutup
+note_phone_fallback|Google sibuk, penterjemah telefon sedang berdiri.
+bg_opacity|Latar belakang panel
+reset_position|Tetapkan semula kedudukan panel
+reset_position_done|Panel kembali ke tempat lalainya.
+sw_duck|Turunkan video semasa suara bercakap
+duck_hint|Android mengecilkan video semasa setiap baris dituturkan dan membuat sandaran selepasnya. Sebaliknya, jika apl dijeda, matikan ini.
+azure_region|Wilayah (contohnya westeurope) atau hos penuh
+tap_voice|Ketik suara untuk memilihnya, kemudian Uji untuk mendengarnya.
+tap_to_show|Ketik untuk menunjukkan terjemahan
+chip_lines|Garisan
+lines_title|Baris terkini
+lines_empty|Tiada baris lagi. Mereka muncul di sini semasa video dimainkan.
+backup_save|Sandarkan perkataan
+backup_load|Pulihkan
+backup_hint|Fail sandaran adalah sama dengan sambungan Chrome (Tetapan > Perihal), jadi perkataan bergerak kedua-dua arah. Pulihkan menambah perkataan dan tidak pernah mengalih keluar apa-apa.
+backup_bad|Fail ini bukan sandaran Subtwin.
+backup_done|Dipulihkan. %1$d perkataan baharu ditambah.
+words_anki|Eksport untuk Anki
+sw_recall|Sembunyikan bahasa saya sehingga saya mengetiknya (panggil kembali aktif)
+tone_colors|Warna ton Cina
+tone_off|Mati
+tone_pinyin|Pinyin
+tone_both|Pinyin dan watak
+sw_pair_auto|Pilih pasangan mengikut bahasa video
+panel_width|Lebar panel
+note_kept_off|Dialihkan ke atas sari kata, jadi Subtwin masih boleh membacanya.
+prov_google|Google Terjemah (percuma, tiada kunci)
+prov_device|Penterjemah telefon (percuma, luar talian)
+prov_custom|Tersuai (OpenAI-serasi) / AI Setempat
+tts_phone|Suara telefon anda sendiri (percuma)
+sw_third|Terjemah ke dalam bahasa saya apabila sari kata bukan dalam bahasa saya
+third_hint|Contohnya hanya sari kata Inggeris semasa anda belajar bahasa Cina: Bahasa Cina di atas dan bahasa anda di bawah. Setiap baris kemudian diterjemahkan dua kali, jadi kos (dengan model AI berbayar) dan kelewatan mungkin meningkat. Mati: bahasa sari kata sendiri kekal di bawah. Panel menunjukkan kotak yang sama apabila ini berlaku.
+third_check|Terjemah ke dalam bahasa saya (%1$s)
+note_no_subs|Tiada sari kata ditemui. Hidupkan sari kata dalam apl video (contohnya Audio & Sari kata dalam Netflix): Subtwin membacanya dari skrin dan tidak boleh menambahkannya.
+note_no_subs_yt|Tiada kapsyen ditemui. Ketik CC dalam pemain YouTube untuk menghidupkannya: Subtwin membacanya dari skrin dan tidak boleh menambahkannya.
+voice_fallback|%1$s tidak menjawab (%2$s). Suara telefon anda sendiri dibaca buat masa ini dan Subtwin mencuba %1$s sekali lagi dalam satu minit.
+tab_about|Tentang
+sw_card_pause|Jeda video semasa kad perkataan dibuka
+sw_shadow_pause|Jeda selepas setiap baris (untuk mengulanginya)
+pause_hint|Kedua-duanya menggunakan mainan dan jeda apl video, seperti butang fon kepala. Tekan main dalam apl video untuk meneruskan.
+apps_title|Apl
+apps_hint|Matikan Subtwin untuk satu apl dan kekalkannya untuk yang lain.
+style_title|Gaya garisan
+style_default|Lalai
+style_cinema|Pawagam
+style_contrast|Kontras tinggi
+style_warm|hangat
+style_custom|Adat
+col_white|putih
+col_gold|emas
+col_pale_yellow|Kuning pucat
+col_yellow|kuning
+col_amber|Amber
+col_teal|Teal
+col_green|hijau
+col_coral|karang
+col_lilac|Lilac
+col_cream|krim
+style_learn_colour|Warna garis pembelajaran-bahasa
+style_mine_colour|Warna garis bahasa saya
+sw_outline|Garis gelap di sekeliling huruf
+sw_mine_top|Bahasa saya di atas garis pembelajaran
+font_label|fon
+font_default|Telefon lalai
+font_sans|Sans serif
+font_condensed|pekat
+font_serif|Serif
+font_mono|Monospace
+font_casual|Santai
+font_cursive|Tulisan tangan
+copy_hint|Tekan lama panel untuk menyalin kedua-dua baris.
+copied|disalin
+about_privacy|Subtwin tidak mempunyai pelayan sendiri dan tidak mengira apa-apa. Teks sari kata pergi hanya kepada perkhidmatan terjemahan dan suara yang anda pilih, dan kunci anda kekal pada telefon ini.
+about_site|laman web
+about_privacy_link|Dasar privasi
+about_extension|Chrome sambungan
+about_source|Kod sumber
+about_feedback_title|Maklum balas
+about_feedback|Menemui pepijat atau mempunyai idea? Tulis kepada kami, ia terus kepada pemaju.
+about_feedback_btn|Hantar maklum balas
+support_title|Sokong Subtwin
+support_body|Subtwin adalah percuma dan kekal percuma. Jika ia membantu anda belajar, petua kecil akan meneruskannya.
+about_credits_title|Kredit
+about_credits|Kamus Cina: CC-CEDICT (CC BY-SA 4.0). HSK peringkat: Lengkapkan HSK Perbendaharaan Kata. Pengecaman teks dan penterjemah luar talian: Google ML Kit, pada telefon.
+word_add_title|Tambah satu perkataan
+word_add_hint|Perkataan dalam %1$s
+word_add_btn|Tambah
+words_removed|%1$d perkataan dialih keluar
+undo|Buat asal
+words_select|Pilih
+words_select_done|Selesai
+words_select_all|Pilih semua
+words_clear|Kosongkan senarai ini
+words_clear_q|Alih keluar semua %1$d perkataan dalam senarai ini?
+backup_settings_hint|Sandaran juga menyimpan tetapan anda (bukan kunci anda), dan Pulihkan meletakkannya kembali.
+card_meaning|maksudnya
+card_sound|bunyi
+card_example|Contoh: %1$s
+sw_word_ai|Gunakan model AI saya untuk kad perkataan
+word_ai_hint|Mati: jawapan kamus percuma. Hidup: model AI di atas memberikan setiap kad perkataan bacaannya, makna, contoh ayat dan dari mana perkataan itu berasal. Setiap perkataan baharu memerlukan sedikit permintaan.
+phrase_hint|Tekan satu perkataan dan luncurkan ke sisi ke perkataan terakhir frasa untuk mencari keseluruhan frasa.
+word_voice|Suara untuk kata-kata
+word_voice_same|Sama seperti Kapsyen Ucapan
+word_voice_field|Suara untuk perkataan (pilihan)
+word_voice_hint|Perkataan yang diketik dan senarai perkataan menggunakan suara ini. Biarkan medan suara kosong untuk menggunakan set suara untuk perkhidmatan itu.
+area_btn|Kawasan baca
+area_hint|Seret kotak ke sari kata. Seret tepinya untuk menjadikannya muat.
+area_save|Jimat
+area_auto|Automatik
+area_cancel|Batal
+ocr_title|Membaca sari kata daripada gambar
+ocr_local|Pembaca terbina dalam (percuma, luar talian)
+ocr_ai|Model AI saya (ia mesti membaca imej)
+ocr_ai_hint|Netflix, Crunchyroll dan apl lain (bukan YouTube) dibaca daripada gambar. Pembaca AI juga membaca bahasa Yunani, Cyrillic, Arab, Thai dan setiap skrip lain dan bertanya model anda hanya apabila baris berubah. Setiap baris baharu dikenakan kos permintaan kecil dengan imej.
+ocr_auto|Surat: dari bahasa yang saya pelajari
+ocr_zh|huruf Cina dan Latin
+ocr_ja|Jepun
+ocr_ko|Korea
+ocr_deva|Hindi dan Devanagari yang lain
+ocr_area_hint|Untuk menetapkan kawasan baca dengan tangan: mainkan video, ketik Garisan pada panel, kemudian Kawasan Baca. Ia disimpan untuk aplikasi itu.
+skin_title|Rupa skrin ini
+skin_default|Lalai
+about_credits2|Bahagian aksara: Make Me a Hanzi (LGPL-3.0). Contoh ayat: Tatoeba (CC BY 2.0 FR).

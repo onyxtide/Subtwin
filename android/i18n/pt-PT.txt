@@ -1,0 +1,214 @@
+service_desc|Mostra legendas duplas em YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili. Lê a legenda no ecrã apenas dentro desses aplicativos. O texto que escreve nunca é lido e as capturas de ecrã para reconhecimento de texto nunca saem do seu telefone.
+tab_start|Começar
+tab_langs|Idiomas
+tab_translate|Tradução
+tab_voice|Legendas faladas
+tab_words|Palavras
+status_on|Subtwin está em execução
+status_off|Subtwin está desativado. Ative-o nas definições de acessibilidade.
+open_accessibility|Configurações de acessibilidade
+open_app_info|Informações do aplicativo
+restricted_hint|Interruptor esmaecido? Abra as informações da aplicação, toque no menu de três pontos, depois em "Permitir definições restritas" e tente novamente.
+how_to|Abra YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili e reproduza algo com as legendas ativadas. Subtwin mostra a sua língua de aprendizagem com o pinyin e a sua própria língua no vídeo. Toque numa palavra para o cartão, arraste o painel para o mover, aperte-o para o tornar maior ou mais pequeno, toque no chip de idioma para trocar os pares.
+sw_enabled|Subtwin ativado
+sw_learn|Mostrar a linha da língua de aprendizagem
+sw_mine|Mostrar o meu idioma
+sw_reading|Mostrar pinyin/pronúncia
+sw_reading_unknown|Apenas palavras acima que ainda não conheço
+text_size|Tamanho do texto
+pairs_title|Os seus pares de idiomas
+pairs_hint|Aprender mais de um idioma? Adicione um par para cada um. Toque no ícone no painel de legendas para alternar entre eles enquanto assiste.
+pair_learn|estou aprendendo
+pair_mine|A minha língua
+pair_add|Adicionar par
+pair_use|Usar
+pair_active|Em uso
+remove|Remover
+tr_provider|Traduzir linhas com
+ai_provider|IA para cartões de palavras e "Ask AI"
+ai_same|Igual ao tradutor de linha
+group_free|Grátis
+group_global|Globais
+group_china|Mercado chinês
+api_key|Chave API
+model|Modelo
+voice|Voz
+server|Endereço do servidor (compatível com OpenAI, por exemplo, http://192.168.1.10:11434/v1)
+get_key|Obtenha uma chave
+test|Teste
+keys_note|As chaves permanecem neste telefone e são enviadas apenas para o fornecedor que escolher.
+default_value|Padrão: %1$s
+sw_tts|Legendas faladas ativadas
+tts_provider|Voz de
+tts_read|Leia
+tts_read_learn|A linha de aprendizagem de línguas
+tts_read_mine|A minha linha de idioma
+sw_tap_speak|Diga uma palavra quando eu tocar
+speed|Velocidade de voz
+speed_follow|Acompanhe o vídeo
+load_voices|Carregar as minhas vozes
+words_empty|Ainda não há palavras. Toque numa palavra numa legenda e depois em Guardar ou Conhecido.
+words_export|Exportar CSV
+known_badge|conhecido
+card_listen|Ouça
+card_known|Conhecido
+card_known_yes|Conhecido ✓
+card_save|Salvar
+card_saved|Salvo ✓
+card_ask_ai|Pergunte à IA
+card_thinking|Pensando…
+version_label|versão %1$s
+words_exported|Ficheiro salvo.
+words_export_failed|Não foi possível guardar o ficheiro.
+no_app|Nenhuma aplicação neste telefone pode abrir isto.
+old_android|Este telefone executa o Android 10 ou anterior: Netflix e Crunchyroll precisam do Android 11, YouTube funciona.
+diag_title|Diagnóstico
+sw_diag|Mostrar uma linha de estado no painel
+diag_hint|A linha cinzenta indica o que Subtwin vê: a aplicação, se encontrou o leitor, a captura de ecrã e o reconhecimento de texto. Envie (ou uma captura de ecrã) se algo não funcionar.
+share_diag|Partilhar diagnósticos
+diag_empty|Nada registado ainda. Reproduza primeiro um vídeo com legendas.
+pair_same|Escolha dois idiomas diferentes.
+pair_exists|Já tem esse par.
+site_pick|De que plataforma é a sua chave?
+server_optional|Endereço do servidor (deixar em branco por defeito)
+optional|(opcional)
+load_models|Carregar modelos
+no_models|O fornecedor não listou nenhum modelo.
+tap_model|Toque num modelo para usá-lo.
+google_note|Gratuito, sem chave. Se Google disser "demasiados pedidos" (isto limita as redes ocupadas), o tradutor do telefone assume o controlo durante algum tempo.
+device_note|Gratuito e offline, nunca com taxa limitada. Cada idioma é descarregado uma vez (cerca de 30 MB). A qualidade está abaixo de Google e modelos de IA.
+ai_needs_llm|Ask AI precisa de um modelo de IA: escolha um aqui.
+speed_note|Acompanhe as leituras do vídeo no botão de velocidade de Netflix e no menu de velocidade de YouTube enquanto este estiver aberto.
+words_all|Todos
+words_study|Para estudar
+words_known|Conhecido
+words_search|Pesquisar
+words_count|%1$d palavras
+words_remove_q|Remover "%1$s" das suas palavras?
+cancel|Cancelar
+chip_voice_on|Voz ativada
+chip_voice_off|Voz desligada
+card_close|Fechar
+note_phone_fallback|Google está ocupado, o tradutor do telefone está à espera.
+bg_opacity|Fundo do painel
+reset_position|Repor posição do painel
+reset_position_done|O painel volta ao seu local padrão.
+sw_duck|Baixe o vídeo enquanto a voz fala
+duck_hint|O Android diminui o vídeo durante cada linha falada e faz backup depois da mesma. Se, em vez disso, uma aplicação for colocada em pausa, desligue-a.
+azure_region|Região (por exemplo, Europa Ocidental) ou anfitrião completo
+tap_voice|Toque numa voz para a selecionar e depois em Testar para a ouvir.
+tap_to_show|Toque para mostrar a tradução
+chip_lines|Linhas
+lines_title|Linhas recentes
+lines_empty|Ainda não há filas. Aparecem aqui enquanto o vídeo é reproduzido.
+backup_save|Faça cópias de segurança de palavras
+backup_load|Restaurar
+backup_hint|O ficheiro de cópia de segurança é igual ao da extensão Chrome (Definições > Acerca de), pelo que as palavras se movem nos dois sentidos. Restaurar acrescenta palavras e nunca remove nenhuma.
+backup_bad|Este ficheiro não é um backup Subtwin.
+backup_done|Restaurado. %1$d novas palavras adicionadas.
+words_anki|Exportar para Anki
+sw_recall|Ocultar o meu idioma até tocar nele (recuperação ativa)
+tone_colors|Cores de tons chineses
+tone_off|Desligado
+tone_pinyin|pinyin
+tone_both|Pinyin e personagens
+sw_pair_auto|Escolha o par pelo idioma do vídeo
+panel_width|Largura do painel
+note_kept_off|Movido acima das legendas para que Subtwin ainda as possa ler.
+prov_google|Google Traduzir (gratuito, sem chave)
+prov_device|Tradutor de telefone (gratuito, offline)
+prov_custom|IA personalizada (compatível com OpenAI)/local
+tts_phone|As próprias vozes do seu telefone (gratuito)
+sw_third|Traduzir para o meu idioma quando as legendas não estão em nenhum dos meus idiomas
+third_hint|Por exemplo, apenas legendas em inglês enquanto aprende chinês: chinês na parte superior e o seu idioma abaixo. Cada linha é então traduzida duas vezes, pelo que o custo (com um modelo de IA pago) e o atraso podem aumentar. Desligado: o idioma das legendas fica por baixo. O painel mostra a mesma caixa quando isso acontece.
+third_check|Traduzir para o meu idioma (%1$s)
+note_no_subs|Nenhuma legenda encontrada. Ativar legendas na aplicação de vídeo (por exemplo, Áudio e legendas em Netflix): Subtwin lê-as no ecrã e não as pode adicionar.
+note_no_subs_yt|Nenhuma legenda encontrada. Toque em CC no leitor de YouTube para os ativar: Subtwin lê-os no ecrã e não pode adicioná-los.
+voice_fallback|%1$s não respondeu (%2$s). A voz do seu telefone lê por enquanto e Subtwin tenta %1$s novamente num minuto.
+tab_about|Sobre
+sw_card_pause|Pausar o vídeo enquanto um cartão de palavras estiver aberto
+sw_shadow_pause|Faça uma pausa após cada linha (para a repetir)
+pause_hint|Ambos utilizam a reprodução e a pausa da aplicação de vídeo, como os botões dos auscultadores. Prima play na aplicação de vídeo para continuar.
+apps_title|Aplicativos
+apps_hint|Desative o Subtwin para uma aplicação e mantenha-o ativado para as outras.
+style_title|Estilo de linha
+style_default|Padrão
+style_cinema|Cinema
+style_contrast|Alto contraste
+style_warm|Quente
+style_custom|Personalizado
+col_white|Branco
+col_gold|Ouro
+col_pale_yellow|Amarelo pálido
+col_yellow|Amarelo
+col_amber|Âmbar
+col_teal|Azul-petróleo
+col_green|Verde
+col_coral|Coral
+col_lilac|Lilás
+col_cream|Creme
+style_learn_colour|Cor da linha da língua de aprendizagem
+style_mine_colour|Cor da linha do meu idioma
+sw_outline|Contorno escuro em redor das letras
+sw_mine_top|A minha língua acima da linha de aprendizagem
+font_label|Fonte
+font_default|Padrão do telefone
+font_sans|Sem serifa
+font_condensed|Condensado
+font_serif|Serif
+font_mono|Monoespaçado
+font_casual|Casual
+font_cursive|Caligrafia
+copy_hint|Prima longamente o painel para copiar ambas as linhas.
+copied|Copiado
+about_privacy|Subtwin não tem servidor próprio e não conta nada. O texto da legenda vai apenas para os serviços de tradução e voz que escolher, e as suas teclas permanecem neste telefone.
+about_site|Site
+about_privacy_link|Política de privacidade
+about_extension|Chrome extensão
+about_source|Código fonte
+about_feedback_title|Comentários
+about_feedback|Encontrou um bug ou tem uma ideia? Escreva-nos, vai direto para o desenvolvedor.
+about_feedback_btn|Enviar comentários
+support_title|Suporte Subtwin
+support_body|Subtwin é gratuito e continua a ser gratuito. Se o ajuda a aprender, uma pequena dica mantém-no a funcionar.
+about_credits_title|Créditos
+about_credits|Dicionário chinês: CC-CEDICT (CC BY-SA 4.0). HSK níveis: Complete HSK Vocabulário. Reconhecimento de texto e tradutor offline: Google ML Kit, no telefone.
+word_add_title|Adicione uma palavra
+word_add_hint|Palavra em %1$s
+word_add_btn|Adicionar
+words_removed|%1$d palavras removidas
+undo|Desfazer
+words_select|Selecione
+words_select_done|Concluído
+words_select_all|Selecionar tudo
+words_clear|Limpar esta lista
+words_clear_q|Remover todas as %1$d palavras desta lista?
+backup_settings_hint|O backup também mantém as suas definições (nunca as suas chaves) e Restaurar coloca-as de volta.
+card_meaning|significado
+card_sound|som
+card_example|Exemplo: %1$s
+sw_word_ai|Use o meu modelo de IA para cartões de palavras
+word_ai_hint|Desligado: resposta de dicionários gratuitos. Ativado: o modelo de IA acima fornece a cada cartão de palavras a sua leitura, significados, uma frase de exemplo e de onde vem a palavra. Cada nova palavra custa um pequeno pedido.
+phrase_hint|Prima uma palavra e deslize lateralmente até à última palavra de uma frase para procurar a frase inteira.
+word_voice|Voz por palavras
+word_voice_same|O mesmo que legendas faladas
+word_voice_field|Voz para palavras (opcional)
+word_voice_hint|As palavras tocadas e a lista de palavras utilizam esta voz. Deixe o campo de voz vazio para utilizar a voz definida para esse serviço.
+area_btn|Área de leitura
+area_hint|Arraste a caixa para as legendas. Arraste as suas bordas para as ajustar.
+area_save|Salvar
+area_auto|Automático
+area_cancel|Cancelar
+ocr_title|Leitura de legendas da imagem
+ocr_local|Leitor integrado (gratuito, offline)
+ocr_ai|O meu modelo de IA (deve ler imagens)
+ocr_ai_hint|Netflix, Crunchyroll e as outras aplicações (não YouTube) são lidas na imagem. O leitor de IA também lê grego, cirílico, árabe, tailandês e todas as outras escritas, e pergunta ao seu modelo apenas quando é que a linha muda. Cada nova linha custa um pequeno pedido com imagem.
+ocr_auto|Letras: da língua que aprendo
+ocr_zh|Letras chinesas e latinas
+ocr_ja|Japonês
+ocr_ko|Coreano
+ocr_deva|Hindi e outros Devanagari
+ocr_area_hint|Para definir a área de leitura manualmente: reproduza um vídeo, toque em Linhas no painel e, em seguida, em Área de leitura. É mantido para esse aplicativo.
+skin_title|Aspeto destes ecrãs
+skin_default|Predefinido
+about_credits2|Partes dos caracteres: Make Me a Hanzi (LGPL-3.0). Frases de exemplo: Tatoeba (CC BY 2.0 FR).

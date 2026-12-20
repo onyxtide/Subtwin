@@ -37,6 +37,11 @@ object Providers {
         Tr("google", "Google Translate (free, no key)", "google", Tier.FREE, "https://translate.googleapis.com", "", needsKey = false),
         Tr("device", "Phone translator (free, offline)", "device", Tier.FREE, "", "", needsKey = false),
         Tr("custom", "Custom (OpenAI-compatible) / Local AI", "llm", Tier.FREE, "", "", needsKey = false, editableBase = true),
+        // Local AI on a computer in the same Wi-Fi: "localhost" is the phone itself, so
+        // the address needs the computer's own (for example http://192.168.1.10:11434/v1),
+        // and Ollama must listen on the network (OLLAMA_HOST=0.0.0.0).
+        Tr("ollama", "Ollama (local AI)", "llm", Tier.FREE, "http://192.168.1.10:11434/v1", "", needsKey = false, editableBase = true),
+        Tr("lmstudio", "LM Studio (local AI)", "llm", Tier.FREE, "http://192.168.1.10:1234/v1", "", needsKey = false, editableBase = true),
         Tr(
             "gemini", "Google Gemini", "llm", Tier.GLOBAL,
             "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-flash-lite-latest",
@@ -179,6 +184,28 @@ object Providers {
             "elevenlabs", "ElevenLabs", "elevenlabs", Tier.GLOBAL,
             "https://api.elevenlabs.io", "eleven_multilingual_v2", "", keyUrl = "https://elevenlabs.io/app/settings/api-keys",
             models = listOf("eleven_multilingual_v2", "eleven_turbo_v2_5", "eleven_flash_v2_5", "eleven_v3"),
+        ),
+        Tts(
+            "speechify", "Speechify", "speechify", Tier.GLOBAL,
+            "https://api.speechify.ai", "simba-3.5", "geffen_32", keyUrl = "https://platform.speechify.ai/api-keys",
+            voices = listOf("geffen_32", "george", "henry", "carly", "sabrina"),
+            models = listOf("simba-3.5", "simba-3.2", "simba-3.0"),
+        ),
+        Tts(
+            "fish-audio", "Fish Audio", "fish-audio", Tier.GLOBAL,
+            "https://api.fish.audio", "s3-pro", "9a9cf47702da476aa4629e2506d4a857", keyUrl = "https://fish.audio/app/api-keys/",
+            voices = listOf("9a9cf47702da476aa4629e2506d4a857", "ca3007f96ae7499ab87d27ea3599956a"),
+            models = listOf("s3-pro", "s2.1-pro", "s2-pro", "s1"),
+        ),
+        Tts(
+            "soniox", "Soniox", "soniox", Tier.GLOBAL,
+            "https://tts-rt.soniox.com", "tts-rt-v2", "Maya", keyUrl = "https://console.soniox.com",
+            voices = listOf(
+                "Maya", "Daniel", "Noah", "Nina", "Emma", "Jack", "Adrian", "Claire", "Grace", "Owen", "Mina", "Kenji",
+                "Rafael", "Mateo", "Lucia", "Sofia", "Oliver", "Arthur", "Isla", "Victoria", "Cooper", "Mason", "Ruby",
+                "Elise", "Arjun", "Rohan", "Priya", "Meera",
+            ),
+            models = listOf("tts-rt-v2"),
         ),
         Tts(
             "qwen-tts", "Alibaba Qwen-TTS", "qwen-tts", Tier.CHINA,

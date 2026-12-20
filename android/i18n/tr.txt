@@ -125,3 +125,90 @@ third_check|Benim dilime çevir (%1$s)
 note_no_subs|Altyazı bulunamadı. Video uygulamasında altyazıları aç (örneğin Netflix'te Ses ve Altyazılar): Subtwin onları ekrandan okur, kendisi ekleyemez.
 note_no_subs_yt|Altyazı bulunamadı. Açmak için YouTube oynatıcısında CC'ye dokun: Subtwin onları ekrandan okur, kendisi ekleyemez.
 voice_fallback|%1$s yanıt vermedi (%2$s). Şimdilik telefonunun sesi okuyor; Subtwin bir dakika sonra %1$s'i yeniden dener.
+tab_about|Hakkında
+sw_card_pause|Bir kelime kartı açıkken videoyu duraklat
+sw_shadow_pause|Her satırdan sonra duraklat (tekrar etmek için)
+pause_hint|İkisi de video uygulamasının oynat ve duraklat düğmesini kullanır, kulaklık tuşları gibi. Devam etmek için video uygulamasında oynata bas.
+apps_title|Uygulamalar
+apps_hint|Subtwin'i bir uygulama için kapat, diğerlerinde açık kalsın.
+style_title|Satır stili
+style_default|Varsayılan
+style_cinema|Sinema
+style_contrast|Yüksek kontrast
+style_warm|Sıcak
+style_custom|Özel
+col_white|Beyaz
+col_gold|Altın
+col_pale_yellow|Açık sarı
+col_yellow|Sarı
+col_amber|Kehribar
+col_teal|Turkuaz
+col_green|Yeşil
+col_coral|Mercan
+col_lilac|Leylak
+col_cream|Krem
+style_learn_colour|Öğrendiğim dilin satır rengi
+style_mine_colour|Benim dilimin satır rengi
+sw_outline|Harflerin çevresinde koyu kontur
+sw_mine_top|Benim dilim öğrenme satırının üstünde
+font_label|Yazı tipi
+font_default|Telefonun varsayılanı
+font_sans|Sans serif
+font_condensed|Dar
+font_serif|Serif
+font_mono|Eş aralıklı
+font_casual|Gündelik
+font_cursive|El yazısı
+copy_hint|İki satırı kopyalamak için panele uzun bas.
+copied|Kopyalandı
+about_privacy|Subtwin'in kendi sunucusu yok ve hiçbir şey saymaz. Altyazı metni yalnızca seçtiğin çeviri ve ses hizmetlerine gider, anahtarların bu telefonda kalır.
+about_site|Web sitesi
+about_privacy_link|Gizlilik politikası
+about_extension|Chrome uzantısı
+about_source|Kaynak kodu
+about_feedback_title|Geri bildirim
+about_feedback|Hata mı buldun, fikrin mi var? Bize yaz, doğrudan geliştiriciye ulaşır.
+about_feedback_btn|Geri bildirim gönder
+support_title|Subtwin'i destekle
+support_body|Subtwin ücretsiz ve ücretsiz kalacak. Öğrenmene yardım ediyorsa küçük bir bahşiş onu yaşatır.
+about_credits_title|Teşekkürler
+about_credits|Çince sözlük: CC-CEDICT (CC BY-SA 4.0). HSK seviyeleri: Complete HSK Vocabulary. Metin tanıma ve çevrimdışı çevirmen: Google ML Kit, telefonda.
+word_add_title|Kelime ekle
+word_add_hint|Kelime (%1$s)
+word_add_btn|Ekle
+words_removed|%1$d kelime kaldırıldı
+undo|Geri al
+words_select|Seç
+words_select_done|Bitti
+words_select_all|Tümünü seç
+words_clear|Bu listeyi temizle
+words_clear_q|Bu listedeki %1$d kelimenin tümü kaldırılsın mı?
+backup_settings_hint|Yedek ayarlarını da tutar (anahtarlarını asla), Geri yükle onları geri koyar.
+card_meaning|anlam
+card_sound|ses
+card_example|Örnek: %1$s
+sw_word_ai|Kelime kartları için kendi yapay zekâ modelimi kullan
+word_ai_hint|Kapalı: ücretsiz sözlükler cevap verir. Açık: yukarıdaki yapay zekâ modeli her kelime kartına okunuşu, anlamları, bir örnek cümleyi ve kelimenin kökenini verir. Her yeni kelime küçük bir istek tutar.
+phrase_hint|Bir kelimeye bas ve bir ifadenin son kelimesine kadar yana kaydırarak ifadenin tamamına bak.
+word_voice|Kelimeler için ses
+word_voice_same|Sesli altyazıyla aynı
+word_voice_field|Kelimeler için ses (isteğe bağlı)
+word_voice_hint|Dokunduğun kelimeler ve kelime listesi bu sesi kullanır. O hizmette ayarlı sesi kullanmak için ses alanını boş bırak.
+area_btn|Okuma alanı
+area_hint|Kutuyu altyazıların üstüne sürükle. Kenarlarını sürükleyerek boyutunu ayarla.
+area_save|Kaydet
+area_auto|Otomatik
+area_cancel|İptal
+ocr_title|Altyazıları görüntüden okuma
+ocr_local|Yerleşik okuyucu (ücretsiz, çevrimdışı)
+ocr_ai|Kendi yapay zekâ modelim (görüntü okuyabilmeli)
+ocr_ai_hint|Netflix, Crunchyroll ve diğer uygulamalar (YouTube hariç) görüntüden okunur. Yapay zekâ okuyucu Yunan, Kiril, Arap, Tay ve diğer tüm yazıları da okur ve modeline yalnızca satır değişince sorar. Her yeni satır görüntülü küçük bir istek tutar.
+ocr_auto|Harfler: öğrendiğim dile göre
+ocr_zh|Çince ve Latin harfleri
+ocr_ja|Japonca
+ocr_ko|Korece
+ocr_deva|Hintçe ve diğer Devanagari
+ocr_area_hint|Okuma alanını elle ayarlamak için: bir video oynat, paneldeki Satırlar'a, ardından Okuma alanı'na dokun. O uygulama için saklanır.
+skin_title|Bu ekranların görünümü
+skin_default|Varsayılan
+about_credits2|Karakter parçaları: Make Me a Hanzi (LGPL-3.0). Örnek cümleler: Tatoeba (CC BY 2.0 FR).

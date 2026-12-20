@@ -1,0 +1,214 @@
+service_desc|Mostra subtítols dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Només llegeix el subtítol a la pantalla dins d'aquestes aplicacions. El text que escriviu no es llegeix mai i les captures de pantalla per al reconeixement de text mai surten del telèfon.
+tab_start|Comença
+tab_langs|Idiomes
+tab_translate|Traducció
+tab_voice|Subtítols parlats
+tab_words|Paraules
+status_on|Subtwin s'està executant
+status_off|Subtwin està apagat. Activeu-lo a la configuració d'accessibilitat.
+open_accessibility|Configuració d'accessibilitat
+open_app_info|Informació de l'aplicació
+restricted_hint|Canvi en gris? Obriu la informació de l'aplicació, toqueu el menú de tres punts, després "Permet la configuració restringida" i torneu-ho a provar.
+how_to|Obriu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili i reproduïu alguna cosa amb subtítols activats. Subtwin mostra el vostre idioma d'aprenentatge amb pinyin i el vostre propi idioma al vídeo. Toqueu una paraula per a la seva targeta, arrossegueu el tauler per moure-la, pessigueu-la per fer-la més gran o més petita, toqueu el xip d'idioma per canviar de parelles.
+sw_enabled|Subtwin activat
+sw_learn|Mostra la línia d'aprenentatge-idioma
+sw_mine|Mostra el meu idioma
+sw_reading|Mostra pinyin / pronunciació
+sw_reading_unknown|Només per sobre de paraules que encara no conec
+text_size|Mida del text
+pairs_title|Les vostres parelles lingüístiques
+pairs_hint|Aprèn més d'un idioma? Afegiu un parell per a cadascun. Toqueu el xip del tauler de subtítols per canviar entre ells mentre mireu.
+pair_learn|Estic aprenent
+pair_mine|La meva llengua
+pair_add|Afegeix parell
+pair_use|Ús
+pair_active|En ús
+remove|Eliminar
+tr_provider|Tradueix línies amb
+ai_provider|IA per a targetes de paraula i "Pregunta a la IA"
+ai_same|Igual que el traductor de línia
+group_free|Gratuït
+group_global|Global
+group_china|mercat de la Xina
+api_key|Clau de l'API
+model|Model
+voice|veu
+server|Adreça del servidor (compatible amb OpenAI, p. ex., http://192.168.1.10:11434/v1)
+get_key|Aconsegueix una clau
+test|Prova
+keys_note|Les claus es mantenen en aquest telèfon i només s'envien al proveïdor que trieu.
+default_value|Per defecte: %1$s
+sw_tts|Subtítols parlats activats
+tts_provider|Veu de
+tts_read|Llegir
+tts_read_learn|La línia aprenentatge-llenguatge
+tts_read_mine|La meva línia lingüística
+sw_tap_speak|Digues una paraula quan la toc
+speed|Velocitat de la veu
+speed_follow|Segueix el vídeo
+load_voices|Carrega les meves veus
+words_empty|Encara no hi ha paraules. Toqueu una paraula en un subtítol i, a continuació, Desa o Coneguda.
+words_export|Exporta CSV
+known_badge|conegut
+card_listen|Escolta
+card_known|Conegut
+card_known_yes|Conegut ✓
+card_save|Desa
+card_saved|Desat ✓
+card_ask_ai|Pregunta a AI
+card_thinking|Pensant…
+version_label|versió %1$s
+words_exported|Fitxer desat.
+words_export_failed|No s'ha pogut desar el fitxer.
+no_app|Cap aplicació d'aquest telèfon pot obrir-lo.
+old_android|Aquest telèfon funciona amb Android 10 o anterior: Netflix i Crunchyroll necessiten Android 11, YouTube funciona.
+diag_title|Diagnòstics
+sw_diag|Mostra una línia d'estat al tauler
+diag_hint|La línia grisa indica el que veu Subtwin: l'aplicació, si ha trobat el reproductor, la captura de pantalla i el reconeixement de text. Envieu-lo (o una captura de pantalla) si alguna cosa no funciona.
+share_diag|Comparteix diagnòstics
+diag_empty|Encara no s'ha gravat res. Reprodueix primer un vídeo amb subtítols.
+pair_same|Trieu dos idiomes diferents.
+pair_exists|Ja tens aquesta parella.
+site_pick|De quina plataforma és la teva clau?
+server_optional|Adreça del servidor (deixeu buit per a la predeterminada)
+optional|(opcional)
+load_models|Carregar models
+no_models|El proveïdor no ha enumerat cap model.
+tap_model|Toqueu un model per utilitzar-lo.
+google_note|Gratuït, sense clau. Si Google diu "massa sol·licituds" (limita les xarxes ocupades), el traductor del telèfon se'n farà càrrec durant un temps.
+device_note|Gratuït i fora de línia, mai tarifa limitada. Cada idioma es baixa una vegada (uns 30 MB). La qualitat és inferior a Google i els models d'IA.
+ai_needs_llm|Pregunteu a AI necessita un model d'IA: trieu-ne un aquí.
+speed_note|Seguiu el vídeo que llegeix el botó de velocitat de Netflix i el menú de velocitat de YouTube mentre està obert.
+words_all|Tots
+words_study|Per estudiar
+words_known|Conegut
+words_search|Cerca
+words_count|%1$d paraules
+words_remove_q|Vols suprimir "%1$s" de les teves paraules?
+cancel|Cancel·la
+chip_voice_on|Veu activada
+chip_voice_off|Veu apagada
+card_close|Tancar
+note_phone_fallback|Google està ocupat, el traductor del telèfon està parat.
+bg_opacity|Fons del panell
+reset_position|Restableix la posició del panell
+reset_position_done|El tauler torna al seu lloc predeterminat.
+sw_duck|Baixa el vídeo mentre la veu parla
+duck_hint|Android redueix el vídeo durant cada línia parlada i fa una còpia de seguretat després. Si una aplicació es posa en pausa, desactiva aquesta opció.
+azure_region|Regió (per exemple, europa occidental) o amfitrió complet
+tap_voice|Toqueu una veu per triar-la i, a continuació, Prova per escoltar-la.
+tap_to_show|Toqueu per mostrar la traducció
+chip_lines|Línies
+lines_title|Línies recents
+lines_empty|Encara no hi ha cap línia. Apareixen aquí mentre es reprodueix el vídeo.
+backup_save|Còpia de seguretat de les paraules
+backup_load|Restaurar
+backup_hint|El fitxer de còpia de seguretat és el mateix que l'extensió Chrome (Configuració > Quant a), de manera que les paraules es mouen en ambdós sentits. Restaurar afegeix paraules i mai n'elimina cap.
+backup_bad|Aquest fitxer no és una còpia de seguretat de Subtwin.
+backup_done|Restaurat. S'han afegit %1$d paraules noves.
+words_anki|Exporta per a Anki
+sw_recall|Amaga el meu idioma fins que el toc (record actiu)
+tone_colors|Colors de to xinès
+tone_off|Apagat
+tone_pinyin|Pinyin
+tone_both|Pinyin i personatges
+sw_pair_auto|Trieu la parella segons l'idioma del vídeo
+panel_width|Amplada del panell
+note_kept_off|S'ha mogut per sobre dels subtítols, de manera que Subtwin encara els pot llegir.
+prov_google|Google Tradueix (gratuït, sense clau)
+prov_device|Traductor de telèfon (gratuït, fora de línia)
+prov_custom|Personalitzat (compatible amb OpenAI)/IA local
+tts_phone|Les veus del teu telèfon (gratis)
+sw_third|Tradueix al meu idioma quan els subtítols no estiguin en cap dels meus idiomes
+third_hint|Per exemple, només subtítols en anglès mentre apreneu xinès: xinès a la part superior i el vostre idioma a sota. A continuació, cada línia es tradueix dues vegades, de manera que el cost (amb un model d'IA de pagament) i el retard poden augmentar. Desactivat: l'idioma dels subtítols es manté a continuació. El tauler mostra el mateix quadre quan això succeeix.
+third_check|Tradueix al meu idioma (%1$s)
+note_no_subs|No s'han trobat subtítols. Activa els subtítols a l'aplicació de vídeo (per exemple, Àudio i subtítols a Netflix): Subtwin els llegeix des de la pantalla i no els pot afegir.
+note_no_subs_yt|No s'han trobat subtítols. Toqueu CC al reproductor de YouTube per activar-los: Subtwin els llegeix des de la pantalla i no els pot afegir.
+voice_fallback|%1$s no ha respost (%2$s). De moment, la veu del teu telèfon es llegeix i Subtwin torna a provar %1$s d'aquí a un minut.
+tab_about|Sobre
+sw_card_pause|Posa el vídeo en pausa mentre hi ha una targeta de Word oberta
+sw_shadow_pause|Pausa després de cada línia (per repetir-la)
+pause_hint|Tots dos utilitzen la reproducció i la pausa de l'aplicació de vídeo, com els botons dels auriculars. Premeu Reproduir a l'aplicació de vídeo per continuar.
+apps_title|Aplicacions
+apps_hint|Desactiveu Subtwin per a una aplicació i manteniu-lo activat per a les altres.
+style_title|Estil de línia
+style_default|Per defecte
+style_cinema|Cinema
+style_contrast|Alt contrast
+style_warm|càlid
+style_custom|Personalitzat
+col_white|Blanc
+col_gold|Or
+col_pale_yellow|Groc pàl·lid
+col_yellow|Groc
+col_amber|Ambre
+col_teal|Teal
+col_green|Verd
+col_coral|Corall
+col_lilac|Lila
+col_cream|Crema
+style_learn_colour|Color de línia d'aprenentatge de la llengua
+style_mine_colour|Color de línia del meu idioma
+sw_outline|Contorn fosc al voltant de les lletres
+sw_mine_top|La meva llengua per sobre de la línia d'aprenentatge
+font_label|Font
+font_default|Telèfon predeterminat
+font_sans|Sense serif
+font_condensed|Condensat
+font_serif|Serif
+font_mono|Monoespai
+font_casual|Casual
+font_cursive|Escriptura a mà
+copy_hint|Premeu llargament el tauler per copiar les dues línies.
+copied|Copiat
+about_privacy|Subtwin no té cap servidor propi i no compta res. El text dels subtítols només s'aplica als serveis de traducció i veu que trieu, i les vostres claus es mantenen en aquest telèfon.
+about_site|Lloc web
+about_privacy_link|Política de privadesa
+about_extension|extensió Chrome
+about_source|Codi font
+about_feedback_title|Feedback
+about_feedback|Heu trobat un error o teniu una idea? Escriu-nos, va directament al desenvolupador.
+about_feedback_btn|Envieu comentaris
+support_title|Suport Subtwin
+support_body|Subtwin és gratuït i es manté gratuït. Si t'ajuda a aprendre, un petit consell el manté.
+about_credits_title|Crèdits
+about_credits|Diccionari xinès: CC-CEDICT (CC BY-SA 4.0). HSK nivells: completa el vocabulari HSK. Reconeixement de text i traductor fora de línia: Google ML Kit, al telèfon.
+word_add_title|Afegeix una paraula
+word_add_hint|Paraula a %1$s
+word_add_btn|Afegeix
+words_removed|S'han eliminat %1$d paraules
+undo|Desfer
+words_select|Seleccioneu
+words_select_done|Fet
+words_select_all|Seleccioneu-ho tot
+words_clear|Esborra aquesta llista
+words_clear_q|Vols suprimir les %1$d paraules d'aquesta llista?
+backup_settings_hint|La còpia de seguretat també conserva la vostra configuració (mai les vostres claus) i Restaurar les torna.
+card_meaning|significat
+card_sound|so
+card_example|Exemple: %1$s
+sw_word_ai|Utilitzeu el meu model d'IA per a targetes de paraules
+word_ai_hint|Off: resposta lliure de diccionaris. Activat: el model d'IA anterior dóna a cada targeta de paraula la seva lectura, els seus significats, una frase d'exemple i d'on prové la paraula. Cada paraula nova costa una petita petició.
+phrase_hint|Premeu una paraula i feu lliscar cap a l'última paraula d'una frase per buscar-la sencera.
+word_voice|Veu per paraules
+word_voice_same|Igual que els subtítols parlats
+word_voice_field|Veu per a paraules (opcional)
+word_voice_hint|Les paraules tocades i la llista de paraules utilitzen aquesta veu. Deixeu el camp de veu buit per utilitzar el conjunt de veu per a aquest servei.
+area_btn|Zona de lectura
+area_hint|Arrossegueu el quadre als subtítols. Arrossegueu-ne les vores perquè encaixi.
+area_save|Desa
+area_auto|Automàtic
+area_cancel|Cancel·la
+ocr_title|Lectura de subtítols de la imatge
+ocr_local|Lector integrat (gratuït, fora de línia)
+ocr_ai|El meu model d'IA (ha de llegir imatges)
+ocr_ai_hint|Netflix, Crunchyroll i les altres aplicacions (no YouTube) es llegeixen a la imatge. El lector d'IA també llegeix grec, ciríl·lic, àrab, tailandès i qualsevol altra escriptura, i només pregunta el vostre model quan canvia la línia. Cada línia nova costa una petita sol·licitud amb una imatge.
+ocr_auto|Lletres: de la llengua que aprenc
+ocr_zh|Lletres xineses i llatines
+ocr_ja|japonès
+ocr_ko|coreà
+ocr_deva|Hindi i altres devanagari
+ocr_area_hint|Per configurar l'àrea de lectura a mà: reprodueix un vídeo, toca Línies al tauler i, a continuació, Àrea de lectura. Es conserva per a aquesta aplicació.
+skin_title|Aspecte d'aquestes pantalles
+skin_default|Per defecte
+about_credits2|Parts dels caràcters: Make Me a Hanzi (LGPL-3.0). Frases d'exemple: Tatoeba (CC BY 2.0 FR).
