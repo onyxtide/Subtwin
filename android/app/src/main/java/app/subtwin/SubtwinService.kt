@@ -156,6 +156,7 @@ class SubtwinService : AccessibilityService() {
     private data class Rendered(
         val source: String, val learn: String, val mine: String, val learnLang: String,
         val third: String = "", val mineLang: String = "",
+        val at: Long = SystemClock.uptimeMillis(),
     )
 
     /** Recent lines (newest first), for the Lines chip: a word that just went by can still be tapped. */
@@ -1090,7 +1091,8 @@ class SubtwinService : AccessibilityService() {
                 dlog("line, fuller: ${t.take(80)}")
                 val g = ++generation
                 val pr = prefs.pair
-                work.execute { process(t, pr, g) }
+                val hist = history.toList()
+                work.execute { process(t, pr, g, hist) }
             }
             return
         }
@@ -1103,7 +1105,8 @@ class SubtwinService : AccessibilityService() {
         dlog("line: ${t.take(80)}")
         val gen = ++generation
         val pair = prefs.pair
-        work.execute { process(t, pair, gen) }
+        val hist = history.toList()
+        work.execute { process(t, pair, gen, hist) }
     }
 
     // ------------------------------------------------------------------ pausing the video
@@ -1175,7 +1178,16 @@ class SubtwinService : AccessibilityService() {
         return id
     }
 
-    private fun process(src: String, pairIn: Prefs.Pair, gen: Int) {
+    private fun process(src0: String, pairIn: Prefs.Pair, gen: Int, hist: List<Rendered> = emptyList()) {
+        // YouTube's automatic captions write a thinking sound as "mm", which every
+        // translator reads as millimetres (毫米). Written "hmm" it is a hesitation.
+        val src = if (fg == YT) Translator.cleanAsr(src0) else src0
+        if (fg == YT && Translator.isFiller(src)) {
+            // Only a hesitation: nothing to translate or to read aloud.
+            val r = Rendered(src, src, "\u2026", pairIn.learn)
+            main.post { if (gen == generation && fg != null) { lastLine = r; render(r) } }
+            return
+        }
         val lang = detect(src)
         if (gen != generation) return
         val pair = autoPair(lang) ?: pairIn
@@ -1196,7 +1208,7 @@ class SubtwinService : AccessibilityService() {
             calls.add(call)
             return net.submit<String> {
                 Net.current.set(call)
-                try { translator.translate(src, to, from) } finally { Net.current.remove() }
+                try { translator.translate(src, to, from, ctx = contextFor(hist, to)) } finally { Net.current.remove() }
             }
         }
         // Waits in short steps, so a newer subtitle releases this thread (and closes
@@ -1272,6 +1284,29 @@ class SubtwinService : AccessibilityService() {
                 speaker.speak(say, sayLang, currentSpeed())
             }
         }
+    }
+
+    /**
+     * The lines just before this one with the translation each got into [to], for the
+     * own-key engines (the extension's rolling context). Only lines translated into that
+     * same language (after a switch of pair the old ones would mislead), and none from
+     * before a pause of 20 s or more (a new scene, another video).
+     */
+    private fun contextFor(hist: List<Rendered>, to: String): List<Ctx> {
+        val out = ArrayList<Ctx>()
+        var after = SystemClock.uptimeMillis()
+        for (r in hist) { // newest first
+            if (after - r.at > 20_000L || out.size >= 3) break
+            after = r.at
+            val t = when {
+                Langs.same(to, r.mineLang.ifEmpty { "" }) && r.mine.isNotBlank() && r.mine != "\u2026" -> r.mine
+                Langs.same(to, r.learnLang) && r.learn.isNotBlank() -> r.learn
+                else -> null
+            } ?: continue
+            if (t == r.source) continue // the line was in that language already: nothing learned
+            out.add(Ctx(r.source, t))
+        }
+        return out.reversed()
     }
 
     /**
