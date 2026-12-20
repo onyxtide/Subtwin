@@ -42,6 +42,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     var linesLabel: String = "Lines"
     /** One grey status line when diagnostics are on in Settings. */
     var diag: String = ""
+    /**
+     * Subtitles in neither of your languages: a box "Translate into <your language>"
+     * under the lines ("" = no box). Ticked, your line is a second translation;
+     * unticked, the subtitle text itself.
+     */
+    var thirdLabel: String = ""
+    var thirdOn: Boolean = true
+    var onThirdTap: (() -> Unit)? = null
 
     var onWordTap: ((Token, String) -> Unit)? = null
     var onPairTap: (() -> Unit)? = null
@@ -76,6 +84,11 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private val pillP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 44, 36, 84) }
     private val pillTextP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(255, 209, 102) }
     private val mineRect = RectF()
+    private val thirdRect = RectF()
+    private val thirdP = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(190, 184, 220) }
+    private val boxP = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val tickP = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+    private val boxFillP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = teal }
 
     // Tone colours, as the extension's .ytds-t1 to .ytds-t5.
     private val toneColor = intArrayOf(
@@ -128,7 +141,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         studyP.strokeWidth = 2 * d
         studyP.pathEffect = android.graphics.DashPathEffect(floatArrayOf(1f, 4 * d), 0f)
         diagP.textSize = sp(11f)
+        thirdP.textSize = sp(12f)
+        boxP.strokeWidth = 1.5f * d
+        tickP.strokeWidth = 2f * d
     }
+
+    private val thirdBox get() = 16 * d
+    private val thirdRowH get() = 30 * d
+    private fun thirdW() = if (thirdLabel.isBlank()) 0f else thirdBox + 8 * d + thirdP.measureText(thirdLabel)
 
     private val voiceLabel get() = if (voiceOn) voiceOnLabel else voiceOffLabel
     private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + chipP.measureText(linesLabel) + 3 * 24 * d + 16 * d
@@ -191,6 +211,13 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         val mineTop = y
         y += if (mineHidden && mineLines.isNotEmpty()) h(pillTextP) + 12 * d else mineLines.size * h(mineP)
         mineRect.set(pad, mineTop, pad + inner, y)
+        if (thirdLabel.isNotBlank()) {
+            // A full-height row, so the box is easy to hit with a thumb.
+            thirdRect.set(pad, y, pad + minOf(inner, thirdW()), y + thirdRowH)
+            y += thirdRowH
+        } else {
+            thirdRect.setEmpty()
+        }
         noteLines = if (note.isNotBlank()) wrap(note, noteP, inner) else emptyList()
         y += noteLines.size * h(noteP)
         diagLines = if (diag.isNotBlank()) wrap(diag, diagP, inner) else emptyList()
@@ -220,7 +247,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         layout(maxW)
         val wantW = maxOf(
             maxOf(usedW, if (mineHidden) pillTextP.measureText(tapToShowLabel) + 28 * d else mineP.measureText(mineText), readP.measureText(lineReading)),
-            maxOf(noteP.measureText(note), diagP.measureText(diag), chipsW()),
+            maxOf(noteP.measureText(note), diagP.measureText(diag), chipsW(), thirdW()),
             140 * d,
         ) + 2 * pad + 2 * d
         val w = minOf(maxW, wantW)
@@ -236,7 +263,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         bg.alpha = op * 255 / 100
         if (bg.alpha > 0) c.drawRoundRect(panel, 14 * d, 14 * d, bg)
         val shadow = if (op < 60) 3 * d else 0f
-        for (p in arrayOf(learnP, readP, mineP, noteP, diagP)) {
+        for (p in arrayOf(learnP, readP, mineP, noteP, diagP, thirdP)) {
             if (shadow > 0f) p.setShadowLayer(shadow, 0f, d, Color.BLACK) else p.clearShadowLayer()
         }
         // chips, top right; voice ON is filled teal, OFF is dark
@@ -325,6 +352,28 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                 y += h(mineP)
             }
         }
+        if (!thirdRect.isEmpty) {
+            val bx = thirdRect.left
+            val by = thirdRect.centerY() - thirdBox / 2
+            val box = RectF(bx, by, bx + thirdBox, by + thirdBox)
+            if (thirdOn) {
+                c.drawRoundRect(box, 3 * d, 3 * d, boxFillP)
+                tickP.color = Color.rgb(18, 14, 38)
+                val path = android.graphics.Path().apply {
+                    moveTo(box.left + thirdBox * 0.22f, box.top + thirdBox * 0.52f)
+                    lineTo(box.left + thirdBox * 0.42f, box.top + thirdBox * 0.72f)
+                    lineTo(box.left + thirdBox * 0.78f, box.top + thirdBox * 0.30f)
+                }
+                c.drawPath(path, tickP)
+            } else {
+                boxP.color = Color.rgb(170, 164, 200)
+                c.drawRoundRect(box, 3 * d, 3 * d, boxP)
+            }
+            val tx = box.right + 8 * d
+            val label = android.text.TextUtils.ellipsize(thirdLabel, thirdP, thirdRect.right - tx, android.text.TextUtils.TruncateAt.END).toString()
+            c.drawText(label, tx, thirdRect.centerY() + base(thirdP) - h(thirdP) / 2, thirdP)
+            y = thirdRect.bottom
+        }
         for (l in noteLines) {
             c.drawText(l, pad, y + base(noteP), noteP)
             y += h(noteP)
@@ -410,6 +459,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                         hit(pairChip, downX, downY) -> onPairTap?.invoke()
                         hit(voiceChip, downX, downY) -> onVoiceTap?.invoke()
                         hit(linesChip, downX, downY) -> onLinesTap?.invoke()
+                        !thirdRect.isEmpty && thirdRect.contains(downX, downY) -> onThirdTap?.invoke()
                         mineHidden && mineLines.isNotEmpty() && mineRect.contains(downX, downY) -> {
                             mineHidden = false
                             onReveal?.invoke()

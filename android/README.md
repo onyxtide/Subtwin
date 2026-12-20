@@ -56,6 +56,14 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
 - Language pairs, e.g. Chinese > Greek and Spanish > Greek. A fresh install starts
   with pairs into the phone's language. Tap the pair chip on the panel to switch,
   or let the subtitles pick the pair whose learning language they are in.
+- Subtitles in neither of your languages (only English while you learn
+  Chinese): your line is a second translation of them, or, with the switch in
+  Languages or the box on the panel off, the subtitle text itself (one
+  translation instead of two, cheaper and faster with a paid AI model). The box
+  shows on the panel only when this happens.
+- No subtitle for 15 seconds while a video plays: the panel says to turn
+  subtitles on in the video app (CC in YouTube), since Subtwin reads them from
+  the screen and cannot add them.
 - Lines chip: the last 40 lines, so a word that went by too fast can still be
   tapped. Active recall (optional): your language stays hidden as a "tap to
   show" pill until you tap it.
@@ -72,7 +80,9 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   speed), and turns the video down while it speaks (Android audio ducking, can
   be switched off). Voices: the phone's own (free), OpenAI-compatible server,
   Gemini TTS, OpenAI TTS, Google Cloud TTS (Chirp 3 HD), Azure Speech,
-  ElevenLabs, Alibaba Qwen-TTS, with a tappable list of suggested voices.
+  ElevenLabs, Alibaba Qwen-TTS, with a tappable list of suggested voices. When a
+  cloud voice fails, the phone's own voice reads instead and the cloud voice is
+  tried again after a minute (longer if it keeps failing); the setting stays.
 - The app speaks English, Greek, Spanish, French, German, Italian, Portuguese,
   Russian, Turkish, Japanese, Korean and Simplified Chinese. Strings other than
   English and Greek are built from `i18n/<lang>.txt` by `i18n/gen.py`.
@@ -83,6 +93,9 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   Doubao, SiliconFlow, or any OpenAI-compatible server (local AI), with Load
   models and a China / Global switch where a provider has both. A separate AI
   model can be picked for word cards. Keys stay in the app's private storage.
+  OpenAI GPT-5 and GPT-6 are asked for no reasoning (GPT-OSS for low), and a
+  field a server refuses is dropped and remembered for that model, as in the
+  extension.
 
 ## Modules
 

@@ -54,7 +54,10 @@ object Providers {
         ),
         Tr(
             "groq", "Groq", "llm", Tier.GLOBAL,
-            "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", keyUrl = "https://console.groq.com/keys"
+            // Llama on Groq is enterprise-only since 2026-08 (extension 1.8.2): GPT-OSS,
+            // asked for reasoning_effort "low" so the answer is not spent on thinking.
+            "https://api.groq.com/openai/v1", "openai/gpt-oss-20b",
+            listOf("openai/gpt-oss-20b", "openai/gpt-oss-120b"), "https://console.groq.com/keys"
         ),
         Tr(
             "mistral", "Mistral AI", "llm", Tier.GLOBAL,

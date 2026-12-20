@@ -137,4 +137,10 @@
     <string name="prov_device">Phone translator (free, offline)</string>
     <string name="prov_custom">Custom (OpenAI-compatible) / Local AI</string>
     <string name="tts_phone">Your phone\'s own voices (free)</string>
+    <string name="sw_third">Translate into my language when the subtitles are in neither of my languages</string>
+    <string name="third_hint">For example only English subtitles while you learn Chinese: Chinese on top and your language below. Each line is then translated twice, so cost (with a paid AI model) and delay may rise. Off: the subtitles\' own language stays below. The panel shows the same box when this happens.</string>
+    <string name="third_check">Translate into my language (%1$s)</string>
+    <string name="note_no_subs">No subtitles found. Turn subtitles on in the video app (for example Audio &amp; Subtitles in Netflix): Subtwin reads them from the screen and cannot add them.</string>
+    <string name="note_no_subs_yt">No captions found. Tap CC in YouTube\'s player to turn them on: Subtwin reads them from the screen and cannot add them.</string>
+    <string name="voice_fallback">%1$s did not answer (%2$s). Your phone\'s own voice reads for now, and Subtwin tries %1$s again in a minute.</string>
 </resources>

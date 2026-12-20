@@ -86,6 +86,8 @@ class SubtwinService : AccessibilityService() {
             "playerTopBarTitleTestTag", "durationTextButtonTestTag",
         )
         private val CR_CONTROLS = setOf("playback_button", "seek_bar", "video_controls_container")
+        /** How long a playing video may go without a subtitle before the "turn subtitles on" hint. */
+        private const val NO_SUBS_MS = 15_000L
         private val PLAYER_IDS = setOf(
             "playerTappableContainerTestTag", "exo_subtitles", "subtitles_renderer", "exo_content_frame",
             "playback_button", "seek_bar", "video_controls_container",
@@ -117,6 +119,11 @@ class SubtwinService : AccessibilityService() {
     @Volatile private var fg: String? = null
     private val lastClass = HashMap<String, String>()
     private val playerSeenAt = HashMap<String, Long>()
+    // "No subtitles found" hint: since when the player has been in front with no subtitle,
+    // the last subtitle read, and whether the hint is on the panel now.
+    private var playerSince = 0L
+    private var lastCaptionAt = 0L
+    private var noSubsShown = false
     private val videoSpeed = HashMap<String, Float>()
 
     // current subtitle
@@ -125,7 +132,15 @@ class SubtwinService : AccessibilityService() {
     @Volatile private var generation = 0
     private var lastLine: Rendered? = null
 
-    private data class Rendered(val source: String, val learn: String, val mine: String, val learnLang: String)
+    /**
+     * One subtitle as shown. [third] is the subtitle's language when it is neither of
+     * the pair's (only English while you learn Chinese), else "". [mineLang] is the
+     * language of the lower line: your own, or the subtitle's when it is kept as it is.
+     */
+    private data class Rendered(
+        val source: String, val learn: String, val mine: String, val learnLang: String,
+        val third: String = "", val mineLang: String = "",
+    )
 
     /** Recent lines (newest first), for the Lines chip: a word that just went by can still be tapped. */
     private val history = ArrayDeque<Rendered>()
@@ -181,6 +196,8 @@ class SubtwinService : AccessibilityService() {
         override fun run() {
             if (fg == null) return
             checkForeground()
+            // YouTube sends no events while a video without captions just plays.
+            if (fg == YT && prefs.enabled) checkNoSubs(landscape)
             if (fg != null) main.postDelayed(this, if (lostAt != 0L) 500L else 1500L)
         }
     }
@@ -204,6 +221,7 @@ class SubtwinService : AccessibilityService() {
         translator = Translator(prefs)
         speaker = Speaker(this, prefs)
         speaker.onError = { msg -> main.post { showNote(msg) } }
+        speaker.fallbackNote = getString(R.string.voice_fallback)
         Words.init(this)
         work.execute { Hsk.init(this) }
         work.execute { ZhDict.load(this) }
@@ -325,6 +343,11 @@ class SubtwinService : AccessibilityService() {
         }
         dlog("app ${short(was)} -> ${short(pkg)}")
         lostAt = 0L
+        playerSince = 0L
+        if (noSubsShown) {
+            noSubsShown = false
+            overlay?.note = ""
+        }
         if (pkg == null) {
             hideOverlay()
             removeCard()
@@ -426,6 +449,9 @@ class SubtwinService : AccessibilityService() {
         if (!::prefs.isInitialized) return
         val sc = scanNow() ?: return
         if (sc.pkg == YT) {
+            // Fullscreen (sideways) is the one sure sign of a playing video in YouTube:
+            // the feed and the mini player stay upright, and need no hint.
+            checkNoSubs(landscape)
             // YouTube rolls captions word by word: wait until the line settles.
             val sorted = sc.ytLines.sortedWith(compareBy({ it.first.top }, { it.first.left })).map { it.second }
             val caption = joinLines(sorted)
@@ -524,6 +550,7 @@ class SubtwinService : AccessibilityService() {
         diagApp = short(sc.pkg)
         diagPlayer = if (inPlayer) "player yes" + (if (sc.controls) ", controls shown" else "") else "player not found"
         if (!inPlayer) {
+            checkNoSubs(false)
             updateDiag()
             return
         }
@@ -533,6 +560,7 @@ class SubtwinService : AccessibilityService() {
             updateDiag()
             return
         }
+        checkNoSubs(true)
         val full = ocrRegion(sc)
         val key = sc.pkg + if (landscape) "L" else "P"
         val thin = narrowed(full, key)
@@ -742,6 +770,11 @@ class SubtwinService : AccessibilityService() {
             return
         }
         empties = 0
+        lastCaptionAt = SystemClock.uptimeMillis()
+        if (noSubsShown) {
+            noSubsShown = false
+            overlay?.note = ""
+        }
         if (similar(t, current)) return
         current = t
         // A new caption hides the translation again, even when its text was revealed before.
@@ -750,6 +783,25 @@ class SubtwinService : AccessibilityService() {
         val gen = ++generation
         val pair = prefs.pair
         work.execute { process(t, pair, gen) }
+    }
+
+    /**
+     * A video plays but no subtitle has come for a while: most often subtitles are off
+     * in the video app (CC in YouTube, Audio & Subtitles in Netflix). Say so on the
+     * panel, or it looks as if the translation were broken. Gone with the first subtitle.
+     */
+    private fun checkNoSubs(inPlayer: Boolean) {
+        if (!inPlayer) {
+            playerSince = 0L
+            return
+        }
+        val now = SystemClock.uptimeMillis()
+        if (playerSince == 0L) playerSince = now
+        if (noSubsShown || ownWindowOpen()) return
+        if (now - maxOf(playerSince, lastCaptionAt) < NO_SUBS_MS) return
+        noSubsShown = true
+        dlog("no subtitles for ${NO_SUBS_MS / 1000} s: hint shown")
+        showNote(getString(if (fg == YT) R.string.note_no_subs_yt else R.string.note_no_subs))
     }
 
     /** Language of a line: kana means Japanese, hangul Korean, Han alone Chinese, else ML Kit. */
@@ -781,7 +833,12 @@ class SubtwinService : AccessibilityService() {
         // The learning line is still needed for the voice when it reads that line but the panel hides it.
         val speakLearn = prefs.ttsOn && prefs.ttsRead == "learn"
         val needLearn = (prefs.showLearn || speakLearn) && !Langs.same(lang, pair.learn)
-        val needMine = prefs.showMine && !Langs.same(lang, pair.mine)
+        // Subtitles in a third language: your line is a second translation of them,
+        // or (box off on the panel or in Settings) the subtitle text itself.
+        val third = if (from != null && !Langs.same(lang, pair.learn) && !Langs.same(lang, pair.mine) &&
+            !Langs.same(pair.learn, pair.mine)) lang else ""
+        val keepOriginal = third.isNotEmpty() && !prefs.thirdNative
+        val needMine = prefs.showMine && !Langs.same(lang, pair.mine) && !keepOriginal
         var note = ""
         val calls = ArrayList<Net.Call>()
         fun start(to: String): Future<String> {
@@ -839,6 +896,7 @@ class SubtwinService : AccessibilityService() {
         val mine = when {
             !prefs.showMine -> ""
             Langs.same(lang, pair.mine) -> src
+            keepOriginal -> src
             else -> mineTr
         }
         var learnLang = pair.learn
@@ -848,7 +906,7 @@ class SubtwinService : AccessibilityService() {
             learnLang = from ?: pair.learn
         }
         if (Translator.lastFallback && note.isEmpty()) note = getString(R.string.note_phone_fallback)
-        val r = Rendered(src, learn, mine, learnLang)
+        val r = Rendered(src, learn, mine, learnLang, third, if (keepOriginal) lang else pair.mine)
         main.post {
             if (gen != generation || fg == null) return@post
             lastLine = r
@@ -858,7 +916,7 @@ class SubtwinService : AccessibilityService() {
             }
             render(r, note)
             if (prefs.ttsOn) {
-                val (say, sayLang) = if (prefs.ttsRead == "mine" && r.mine.isNotBlank()) r.mine to pair.mine else r.learn to r.learnLang
+                val (say, sayLang) = if (prefs.ttsRead == "mine" && r.mine.isNotBlank()) r.mine to r.mineLang.ifEmpty { pair.mine } else r.learn to r.learnLang
                 speaker.speak(say, sayLang, currentSpeed())
             }
         }
@@ -937,6 +995,9 @@ class SubtwinService : AccessibilityService() {
         o.showReadingFor = { t -> prefs.showReading && (!prefs.readingUnknownOnly || !Words.isKnown(t.text, learnLang)) }
         o.lineReading = ""
         o.mineText = if (r.mine == r.learn) "" else r.mine
+        // The panel's own box for third-language subtitles: only shown when it applies.
+        o.thirdLabel = if (r.third.isNotEmpty() && prefs.showMine) getString(R.string.third_check, Langs.get(prefs.pair.mine)?.native ?: prefs.pair.mine) else ""
+        o.thirdOn = prefs.thirdNative
         o.note = note
         o.pairLabel = pairLabel()
         o.voiceOn = prefs.ttsOn
@@ -1016,6 +1077,7 @@ class SubtwinService : AccessibilityService() {
         o.learnTokens = emptyList()
         o.lineReading = ""
         o.mineText = ""
+        o.thirdLabel = ""
         o.pairLabel = pairLabel()
         o.voiceOn = prefs.ttsOn
         o.diag = if (prefs.diag) diagText() else ""
@@ -1036,6 +1098,12 @@ class SubtwinService : AccessibilityService() {
         o.linesLabel = getString(R.string.chip_lines)
         o.onLinesTap = { openHistory() }
         o.onReveal = { revealed = lastLine }
+        o.onThirdTap = {
+            prefs.thirdNative = !prefs.thirdNative
+            o.thirdOn = prefs.thirdNative
+            o.invalidate()
+            refresh()
+        }
         o.visibility = View.GONE
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -1146,6 +1214,18 @@ class SubtwinService : AccessibilityService() {
 
     // ------------------------------------------------------------------ word card
 
+    /**
+     * A scroll box never taller than most of the screen: a long word card (an AI
+     * answer, a long gloss) scrolls inside the window instead of running off the top
+     * and bottom of the screen where it cannot be reached.
+     */
+    private fun cappedScroll(): ScrollView = object : ScrollView(this) {
+        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+            val maxH = ((resources.displayMetrics.heightPixels - statusBar()) * 0.86f).toInt()
+            super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST))
+        }
+    }
+
     private fun removeCard() {
         card?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         card = null
@@ -1251,7 +1331,7 @@ class SubtwinService : AccessibilityService() {
         box.addView(row1)
         box.addView(row2)
 
-        val scroll = ScrollView(this).apply {
+        val scroll = cappedScroll().apply {
             addView(box)
             isFocusableInTouchMode = true
         }
@@ -1400,7 +1480,7 @@ class SubtwinService : AccessibilityService() {
                 setPadding(0, dp(2), 0, dp(6))
             })
         }
-        val scroll = ScrollView(this).apply {
+        val scroll = cappedScroll().apply {
             addView(box)
             isFocusableInTouchMode = true
         }

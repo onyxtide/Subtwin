@@ -119,3 +119,9 @@ prov_google|Google Übersetzer (kostenlos, ohne Schlüssel)
 prov_device|Übersetzer des Handys (kostenlos, offline)
 prov_custom|Eigener Server (OpenAI-kompatibel) / Lokale KI
 tts_phone|Die Stimmen deines Handys (kostenlos)
+sw_third|In meine Sprache übersetzen, wenn die Untertitel in keiner meiner Sprachen sind
+third_hint|Zum Beispiel nur englische Untertitel, während du Chinesisch lernst: Chinesisch oben und deine Sprache unten. Jede Zeile wird dann zweimal übersetzt, also können Kosten (mit einem bezahlten KI-Modell) und Verzögerung steigen. Aus: unten bleibt die Sprache der Untertitel. Das Panel zeigt dann dasselbe Kästchen.
+third_check|In meine Sprache übersetzen (%1$s)
+note_no_subs|Keine Untertitel gefunden. Schalte die Untertitel in der Video-App ein (zum Beispiel Audio und Untertitel bei Netflix): Subtwin liest sie vom Bildschirm und kann keine hinzufügen.
+note_no_subs_yt|Keine Untertitel gefunden. Tippe im YouTube-Player auf CC, um sie einzuschalten: Subtwin liest sie vom Bildschirm und kann keine hinzufügen.
+voice_fallback|%1$s hat nicht geantwortet (%2$s). Vorerst liest die Stimme deines Handys, und Subtwin versucht %1$s in einer Minute erneut.

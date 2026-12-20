@@ -88,6 +88,15 @@ class Prefs(ctx: Context) {
     var blurNative: Boolean
         get() = p.getBoolean("blurNative", false)
         set(v) = p.edit().putBoolean("blurNative", v).apply()
+    /**
+     * Subtitles in neither of your languages (only English while you learn Chinese):
+     * true = your-language line translated from them (two translations per line),
+     * false = the subtitle text itself under the learning line. The extension's
+     * thirdLine "native" / "original"; on by default there too.
+     */
+    var thirdNative: Boolean
+        get() = p.getBoolean("thirdNative", true)
+        set(v) = p.edit().putBoolean("thirdNative", v).apply()
     /** Switch to the saved pair whose learning language the subtitles are in. */
     var pairAuto: Boolean
         get() = p.getBoolean("pairAuto", true)
