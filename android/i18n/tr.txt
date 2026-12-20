@@ -124,3 +124,4 @@ third_hint|Örneğin Çince öğrenirken yalnızca İngilizce altyazı varsa: ü
 third_check|Benim dilime çevir (%1$s)
 note_no_subs|Altyazı bulunamadı. Video uygulamasında altyazıları aç (örneğin Netflix'te Ses ve Altyazılar): Subtwin onları ekrandan okur, kendisi ekleyemez.
 note_no_subs_yt|Altyazı bulunamadı. Açmak için YouTube oynatıcısında CC'ye dokun: Subtwin onları ekrandan okur, kendisi ekleyemez.
+voice_fallback|%1$s yanıt vermedi (%2$s). Şimdilik telefonunun sesi okuyor; Subtwin bir dakika sonra %1$s'i yeniden dener.

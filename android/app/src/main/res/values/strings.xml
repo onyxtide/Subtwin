@@ -142,4 +142,5 @@
     <string name="third_check">Translate into my language (%1$s)</string>
     <string name="note_no_subs">No subtitles found. Turn subtitles on in the video app (for example Audio &amp; Subtitles in Netflix): Subtwin reads them from the screen and cannot add them.</string>
     <string name="note_no_subs_yt">No captions found. Tap CC in YouTube\'s player to turn them on: Subtwin reads them from the screen and cannot add them.</string>
+    <string name="voice_fallback">%1$s did not answer (%2$s). Your phone\'s own voice reads for now, and Subtwin tries %1$s again in a minute.</string>
 </resources>

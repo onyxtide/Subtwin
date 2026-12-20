@@ -130,4 +130,5 @@
     <string name="third_check">Traduci nella mia lingua (%1$s)</string>
     <string name="note_no_subs">Nessun sottotitolo trovato. Attiva i sottotitoli nell\'app video (per esempio Audio e sottotitoli su Netflix): Subtwin li legge dallo schermo e non può aggiungerli.</string>
     <string name="note_no_subs_yt">Nessun sottotitolo trovato. Tocca CC nel player di YouTube per attivarli: Subtwin li legge dallo schermo e non può aggiungerli.</string>
+    <string name="voice_fallback">%1$s non ha risposto (%2$s). Per ora legge la voce del telefono, e Subtwin riprova %1$s tra un minuto.</string>
 </resources>

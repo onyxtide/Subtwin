@@ -80,7 +80,9 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   speed), and turns the video down while it speaks (Android audio ducking, can
   be switched off). Voices: the phone's own (free), OpenAI-compatible server,
   Gemini TTS, OpenAI TTS, Google Cloud TTS (Chirp 3 HD), Azure Speech,
-  ElevenLabs, Alibaba Qwen-TTS, with a tappable list of suggested voices.
+  ElevenLabs, Alibaba Qwen-TTS, with a tappable list of suggested voices. When a
+  cloud voice fails, the phone's own voice reads instead and the cloud voice is
+  tried again after a minute (longer if it keeps failing); the setting stays.
 - The app speaks English, Greek, Spanish, French, German, Italian, Portuguese,
   Russian, Turkish, Japanese, Korean and Simplified Chinese. Strings other than
   English and Greek are built from `i18n/<lang>.txt` by `i18n/gen.py`.

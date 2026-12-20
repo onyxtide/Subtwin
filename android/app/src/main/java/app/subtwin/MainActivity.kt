@@ -773,6 +773,8 @@ class MainActivity : Activity() {
             out.setTextColor(dim)
             out.text = "…"
             val sp = speaker()
+            // The test shows the voice's own error instead of standing in with the phone's.
+            sp.fallback = false
             sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
             io.execute {
                 // Say hello in the language you learn.

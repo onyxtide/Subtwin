@@ -124,3 +124,4 @@ third_hint|Par exemple, seulement des sous-titres en anglais pendant que vous ap
 third_check|Traduire dans ma langue (%1$s)
 note_no_subs|Aucun sous-titre trouvé. Activez les sous-titres dans l'appli vidéo (par exemple Audio et sous-titres sur Netflix) : Subtwin les lit à l'écran et ne peut pas les ajouter.
 note_no_subs_yt|Aucun sous-titre trouvé. Touchez CC dans le lecteur YouTube pour les activer : Subtwin les lit à l'écran et ne peut pas les ajouter.
+voice_fallback|%1$s n'a pas répondu (%2$s). La voix de votre téléphone lit pour l'instant, et Subtwin réessaie %1$s dans une minute.
