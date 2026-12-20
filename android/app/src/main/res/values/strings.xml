@@ -227,4 +227,7 @@
     <string name="ocr_ko">Korean</string>
     <string name="ocr_deva">Hindi and other Devanagari</string>
     <string name="ocr_area_hint">To set the read area by hand: play a video, tap Lines on the panel, then Read area. It is kept for that app.</string>
+    <string name="skin_title">Look of these screens</string>
+    <string name="skin_default">Default</string>
+    <string name="about_credits2">Character parts: Make Me a Hanzi (LGPL-3.0). Example sentences: Tatoeba (CC BY 2.0 FR).</string>
 </resources>

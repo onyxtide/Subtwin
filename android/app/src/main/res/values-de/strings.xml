@@ -215,4 +215,7 @@
     <string name="ocr_ko">Koreanisch</string>
     <string name="ocr_deva">Hindi und andere Devanagari</string>
     <string name="ocr_area_hint">Lesebereich von Hand setzen: Spiel ein Video ab, tippe im Panel auf Zeilen und dann auf Lesebereich. Er bleibt für diese App gespeichert.</string>
+    <string name="skin_title">Aussehen dieser Seiten</string>
+    <string name="skin_default">Standard</string>
+    <string name="about_credits2">Bestandteile der Schriftzeichen: Make Me a Hanzi (LGPL-3.0). Beispielsätze: Tatoeba (CC BY 2.0 FR).</string>
 </resources>

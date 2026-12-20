@@ -209,3 +209,6 @@ ocr_ja|Japonés
 ocr_ko|Coreano
 ocr_deva|Hindi y otras devanagari
 ocr_area_hint|Para fijar la zona de lectura a mano: reproduce un vídeo, toca Líneas en el panel y luego Zona de lectura. Se guarda para esa app.
+skin_title|Aspecto de estas pantallas
+skin_default|Predeterminado
+about_credits2|Partes de los caracteres: Make Me a Hanzi (LGPL-3.0). Frases de ejemplo: Tatoeba (CC BY 2.0 FR).

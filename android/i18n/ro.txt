@@ -1,0 +1,214 @@
+service_desc|Afișează subtitrări duble peste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili. Citește subtitrarea pe ecran numai în interiorul acestor aplicații. Textul pe care îl tastați nu este citit niciodată, iar capturile de ecran pentru recunoașterea textului nu părăsesc telefonul dvs.
+tab_start|Începeți
+tab_langs|Limbi
+tab_translate|Traducere
+tab_voice|Subtitrări rostite
+tab_words|Cuvinte
+status_on|Subtwin rulează
+status_off|Subtwin este dezactivat. Activați-l în Setările de accesibilitate.
+open_accessibility|Setări de accesibilitate
+open_app_info|Informații despre aplicație
+restricted_hint|Comutatorul este dezactivat? Deschideți informații despre aplicație, atingeți meniul cu trei puncte, apoi „Permiteți setări restricționate” și încercați din nou.
+how_to|Deschideți YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo sau bilibili și redați ceva cu subtitrări activate. Subtwin arată limba dvs. de învățat cu pinyin și propria dvs. limbă peste videoclip. Atingeți un cuvânt pentru cardul său, trageți panoul pentru a-l muta, prindeți-l pentru a-l mări sau mai mic, atingeți cipul de limbă pentru a schimba perechile.
+sw_enabled|Subtwin activat
+sw_learn|Afișați linia de învățare a limbii
+sw_mine|Arată limba mea
+sw_reading|Afișați pinyin / pronunție
+sw_reading_unknown|Doar mai sus de cuvinte pe care nu le cunosc încă
+text_size|Dimensiunea textului
+pairs_title|Perechile tale de limbi
+pairs_hint|Învățați mai mult de o limbă? Adăugați o pereche pentru fiecare. Atingeți cipul de pe panoul de subtitrare pentru a comuta între ele în timp ce vizionați.
+pair_learn|eu invat
+pair_mine|Limba mea
+pair_add|Adăugați pereche
+pair_use|Utilizați
+pair_active|În uz
+remove|Eliminați
+tr_provider|Traduceți rândurile cu
+ai_provider|AI pentru carduri cu cuvinte și „Ask AI”
+ai_same|La fel ca și traducătorul de linii
+group_free|Gratuit
+group_global|Global
+group_china|piata din China
+api_key|cheie API
+model|Model
+voice|Vocea
+server|Adresa serverului (compatibilă cu OpenAI, de exemplu http://192.168.1.10:11434/v1)
+get_key|Ia o cheie
+test|Testează
+keys_note|Cheile rămân pe acest telefon și sunt trimise numai furnizorului ales de dvs.
+default_value|Implicit: %1$s
+sw_tts|Subtitrări vorbite activate
+tts_provider|Vocea de la
+tts_read|Citiți
+tts_read_learn|Linia de învățare a limbii
+tts_read_mine|Linia mea de limbă
+sw_tap_speak|Spune un cuvânt când îl ating
+speed|Viteza vocii
+speed_follow|Urmărește videoclipul
+load_voices|Încarcă-mi vocile
+words_empty|Încă nu există cuvinte. Atingeți un cuvânt dintr-un subtitrare, apoi Salvați sau Cunoscut.
+words_export|Exportați CSV
+known_badge|cunoscut
+card_listen|Ascultă
+card_known|Cunoscut
+card_known_yes|Cunoscut ✓
+card_save|Salvați
+card_saved|Salvat ✓
+card_ask_ai|Întrebați AI
+card_thinking|Gândind…
+version_label|versiunea %1$s
+words_exported|Fișier salvat.
+words_export_failed|Nu s-a putut salva fișierul.
+no_app|Nicio aplicație de pe acest telefon nu poate deschide asta.
+old_android|Acest telefon rulează Android 10 sau o versiune mai veche: Netflix și Crunchyroll au nevoie de Android 11, YouTube funcționează.
+diag_title|Diagnosticare
+sw_diag|Afișați o linie de stare pe panou
+diag_hint|Linia gri spune ceea ce vede Subtwin: aplicația, dacă a găsit playerul, captura de ecran și recunoașterea textului. Trimiteți-l (sau o captură de ecran) dacă ceva nu funcționează.
+share_diag|Partajați diagnostice
+diag_empty|Nimic încă înregistrat. Redați mai întâi un videoclip cu subtitrări.
+pair_same|Alegeți două limbi diferite.
+pair_exists|Ai deja această pereche.
+site_pick|De pe ce platformă este cheia ta?
+server_optional|Adresa serverului (lasați necompletat pentru valoarea implicită)
+optional|(optional)
+load_models|Încărcați modelele
+no_models|Furnizorul nu a enumerat modele.
+tap_model|Atingeți un model pentru a-l folosi.
+google_note|Gratuit, fără cheie. Dacă Google spune „prea multe solicitări” (limitează rețelele ocupate), traducătorul de telefon preia controlul pentru un timp.
+device_note|Gratuit și offline, nu este niciodată limitat. Fiecare limbă se descarcă o dată (aproximativ 30 MB). Calitatea este sub Google și modelele AI.
+ai_needs_llm|Întrebați AI are nevoie de un model AI: alegeți unul aici.
+speed_note|Urmăriți videoclipul în timp ce este deschis butonul de viteză al lui Netflix și meniul de viteză al lui YouTube.
+words_all|Toate
+words_study|A studia
+words_known|Cunoscut
+words_search|Caută
+words_count|%1$d cuvinte
+words_remove_q|Eliminați „%1$s” din cuvintele dvs.?
+cancel|Anulează
+chip_voice_on|Vocea activată
+chip_voice_off|Voce off
+card_close|Închide
+note_phone_fallback|Google este ocupat, traducătorul telefonului este în picioare.
+bg_opacity|Fundalul panoului
+reset_position|Resetați poziția panoului
+reset_position_done|Panoul revine la locul său implicit.
+sw_duck|Coborâți videoclipul în timp ce vocea vorbește
+duck_hint|Android reduce videoclipul în timpul fiecărei linii rostite și face backup după acesta. Dacă o aplicație se întrerupe, dezactivați această opțiune.
+azure_region|Regiune (de exemplu Europa de Vest) sau gazdă completă
+tap_voice|Atingeți o voce pentru a o alege, apoi Testați pentru a o auzi.
+tap_to_show|Atingeți pentru a afișa traducerea
+chip_lines|Linii
+lines_title|Rânduri recente
+lines_empty|Încă nu există linii. Ele apar aici pe măsură ce se redă videoclipul.
+backup_save|Faceți backup cuvintelor
+backup_load|Restaurați
+backup_hint|Fișierul de rezervă este același cu extensia Chrome (Setări > Despre), așa că cuvintele se deplasează în ambele sensuri. Restaurare adaugă cuvinte și nu elimină niciodată niciunul.
+backup_bad|Acest fișier nu este o copie de rezervă Subtwin.
+backup_done|Restaurat. S-au adăugat %1$d cuvinte noi.
+words_anki|Export pentru Anki
+sw_recall|Ascunde limba mea până când o ating (rechemare activă)
+tone_colors|Culori de ton chinezesc
+tone_off|Off
+tone_pinyin|Pinyin
+tone_both|Pinyin și personaje
+sw_pair_auto|Alegeți perechea după limba videoclipului
+panel_width|Lățimea panoului
+note_kept_off|S-a mutat deasupra subtitrarilor, astfel încât Subtwin să le poată citi în continuare.
+prov_google|Google Traduceți (gratuit, fără cheie)
+prov_device|Traducător de telefon (gratuit, offline)
+prov_custom|Personalizat (compatibil cu OpenAI) / AI local
+tts_phone|Vocile proprii ale telefonului dvs. (gratuit)
+sw_third|Traduceți în limba mea când subtitrările nu sunt în nici una dintre limbile mele
+third_hint|De exemplu, numai subtitrări în engleză în timp ce înveți chineză: chineză în partea de sus și limba ta mai jos. Fiecare linie este apoi tradusă de două ori, astfel încât costul (cu un model AI plătit) și întârzierea pot crește. Dezactivat: limba proprie a subtitrarilor rămâne mai jos. Panoul arată aceeași casetă atunci când se întâmplă acest lucru.
+third_check|Traduceți în limba mea (%1$s)
+note_no_subs|Nu s-au găsit subtitrări. Activați subtitrările în aplicația video (de exemplu Audio și subtitrări în Netflix): Subtwin le citește de pe ecran și nu le poate adăuga.
+note_no_subs_yt|Nu s-au găsit subtitrări. Atinge CC în playerul lui YouTube pentru a le activa: Subtwin le citește de pe ecran și nu le poate adăuga.
+voice_fallback|%1$s nu a răspuns (%2$s). Vocea proprie a telefonului dvs. citește pentru moment și Subtwin încearcă din nou %1$s într-un minut.
+tab_about|Despre
+sw_card_pause|Întrerupeți videoclipul în timp ce este deschis un card de cuvinte
+sw_shadow_pause|Pauză după fiecare rând (pentru a o repeta)
+pause_hint|Ambele folosesc redarea și pauză ale aplicației video, precum butoanele căștilor. Apăsați pe redare în aplicația video pentru a continua.
+apps_title|Aplicații
+apps_hint|Dezactivați Subtwin pentru o aplicație și păstrați-l activat pentru celelalte.
+style_title|Stilul de linie
+style_default|Implicit
+style_cinema|Cinematograf
+style_contrast|Contrast ridicat
+style_warm|Cald
+style_custom|Personalizat
+col_white|alb
+col_gold|Aur
+col_pale_yellow|Galben pal
+col_yellow|Galben
+col_amber|chihlimbar
+col_teal|Teal
+col_green|verde
+col_coral|Coral
+col_lilac|Liliac
+col_cream|Cremă
+style_learn_colour|Culoarea liniei de învățare a limbii
+style_mine_colour|Culoarea liniei mele de limbaj
+sw_outline|Contur întunecat în jurul literelor
+sw_mine_top|Limba mea deasupra liniei de învățare
+font_label|Font
+font_default|Telefon implicit
+font_sans|Sans serif
+font_condensed|Condensat
+font_serif|Serif
+font_mono|Monospațiu
+font_casual|Casual
+font_cursive|Scrisul de mână
+copy_hint|Apăsați lung panoul pentru a copia ambele linii.
+copied|Copiat
+about_privacy|Subtwin nu are un server propriu și nu contează nimic. Textul de subtitrare se îndreaptă numai către serviciile de traducere și voce pe care le alegeți, iar cheile rămân pe acest telefon.
+about_site|Site-ul web
+about_privacy_link|Politica de confidențialitate
+about_extension|extensia Chrome
+about_source|Cod sursă
+about_feedback_title|Feedback
+about_feedback|Ați găsit o eroare sau aveți o idee? Scrieți-ne, merge direct la dezvoltator.
+about_feedback_btn|Trimite feedback
+support_title|Asistență Subtwin
+support_body|Subtwin este gratuit și rămâne gratuit. Dacă te ajută să înveți, un mic pont îl menține.
+about_credits_title|Credite
+about_credits|Dicţionar chineză: CC-CEDICT (CC BY-SA 4.0). HSK niveluri: completați vocabularul HSK. Recunoașterea textului și traducătorul offline: Google ML Kit, pe telefon.
+word_add_title|Adaugă un cuvânt
+word_add_hint|Cuvânt în %1$s
+word_add_btn|Adăugați
+words_removed|%1$d cuvinte eliminate
+undo|Anulați
+words_select|Selectați
+words_select_done|Gata
+words_select_all|Selectați toate
+words_clear|Șterge această listă
+words_clear_q|Eliminați toate cele %1$d cuvinte din această listă?
+backup_settings_hint|De asemenea, backup-ul vă păstrează setările (niciodată cheile), iar Restaurare le pune înapoi.
+card_meaning|sensul
+card_sound|sunet
+card_example|Exemplu: %1$s
+sw_word_ai|Folosește modelul meu AI pentru carduri cu cuvinte
+word_ai_hint|Off: răspunsul dicționarelor gratuite. Activat: modelul AI de mai sus oferă fiecărui cuvânt card citirea, semnificațiile, un exemplu de propoziție și de unde provine cuvântul. Fiecare cuvânt nou costă o mică cerere.
+phrase_hint|Apăsați un cuvânt și glisați lateral până la ultimul cuvânt al unei fraze pentru a căuta întreaga frază.
+word_voice|Voce pentru cuvinte
+word_voice_same|La fel ca subtitrările vorbite
+word_voice_field|Voce pentru cuvinte (opțional)
+word_voice_hint|Cuvintele atinse și lista de cuvinte folosesc această voce. Lăsați câmpul de voce gol pentru a utiliza setul de voce pentru serviciul respectiv.
+area_btn|Zona de citire
+area_hint|Trageți caseta pe subtitrări. Trageți-i marginile pentru a se potrivi.
+area_save|Salvați
+area_auto|automată
+area_cancel|Anulează
+ocr_title|Citirea subtitrarilor din imagine
+ocr_local|Cititor încorporat (gratuit, offline)
+ocr_ai|Modelul meu AI (trebuie să citească imaginile)
+ocr_ai_hint|Netflix, Crunchyroll și celelalte aplicații (nu YouTube) sunt citite din imagine. Cititorul AI citește, de asemenea, greacă, chirilică, arabă, thailandeză și orice altă scriere și vă întreabă modelul numai atunci când linia se schimbă. Fiecare linie nouă costă o mică cerere cu o imagine.
+ocr_auto|Litere: din limba pe care o învăț
+ocr_zh|Litere chinezești și latine
+ocr_ja|japoneză
+ocr_ko|coreeană
+ocr_deva|Hindi și alți devanagari
+ocr_area_hint|Pentru a seta zona de citire manual: redați un videoclip, atingeți Linii de pe panou, apoi Zona de citire. Este păstrat pentru acea aplicație.
+skin_title|Aspectul acestor ecrane
+skin_default|Implicit
+about_credits2|Părțile caracterelor: Make Me a Hanzi (LGPL-3.0). Propoziții exemplu: Tatoeba (CC BY 2.0 FR).

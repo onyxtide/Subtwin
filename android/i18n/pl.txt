@@ -1,0 +1,214 @@
+service_desc|Pokazuje podwójne napisy nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Odczytuje napisy na ekranie tylko w tych aplikacjach. Wpisywany tekst nigdy nie jest czytany, a zrzuty ekranu służące do rozpoznawania tekstu nigdy nie opuszczają Twojego telefonu.
+tab_start|Zacznij
+tab_langs|Języki
+tab_translate|Tłumaczenie
+tab_voice|Napisy mówione
+tab_words|Słowa
+status_on|Subtwin jest uruchomiony
+status_off|Subtwin jest wyłączone. Włącz tę opcję w ustawieniach dostępności.
+open_accessibility|Ustawienia dostępności
+open_app_info|Informacje o aplikacji
+restricted_hint|Przełącznik jest wyszarzony? Otwórz Informacje o aplikacji, dotknij menu z trzema kropkami, a następnie „Zezwalaj na ograniczone ustawienia” i spróbuj ponownie.
+how_to|Otwórz YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo lub bilibili i odtwórz coś z włączonymi napisami. Subtwin pokazuje na filmie Twój język, którego się uczysz, za pomocą pinyin i Twojego własnego języka. Kliknij słowo odpowiadające karcie, przeciągnij panel, aby je przesunąć, zsuń je, aby je powiększyć lub zmniejszy, dotknij elementu językowego, aby zamienić pary.
+sw_enabled|Subtwin włączone
+sw_learn|Pokaż linię nauki języka
+sw_mine|Pokaż mój język
+sw_reading|Pokaż pinyin / wymowę
+sw_reading_unknown|Tylko powyższych słów jeszcze nie znam
+text_size|Rozmiar tekstu
+pairs_title|Twoje pary językowe
+pairs_hint|Nauka więcej niż jednego języka? Do każdego dodaj parę. Stuknij znacznik na panelu napisów, aby przełączać się między nimi podczas oglądania.
+pair_learn|uczę się
+pair_mine|Mój język
+pair_add|Dodaj parę
+pair_use|Użyj
+pair_active|W użyciu
+remove|Usuń
+tr_provider|Przetłumacz linie za pomocą
+ai_provider|AI dla kart słownych i „Zapytaj AI”
+ai_same|Taki sam jak tłumacz liniowy
+group_free|Bezpłatny
+group_global|Globalny
+group_china|Rynek chiński
+api_key|Klucz API
+model|Modelka
+voice|Głos
+server|Adres serwera (kompatybilny z OpenAI, np. http://192.168.1.10:11434/v1)
+get_key|Zdobądź klucz
+test|Testuj
+keys_note|Klucze pozostają na tym telefonie i są wysyłane tylko do wybranego przez Ciebie operatora.
+default_value|Domyślnie: %1$s
+sw_tts|Włączono napisy mówione
+tts_provider|Głos z
+tts_read|Przeczytaj
+tts_read_learn|Linia do nauki języków
+tts_read_mine|Moja linia językowa
+sw_tap_speak|Powiedz słowo, gdy je stuknę
+speed|Szybkość głosu
+speed_follow|Postępuj zgodnie z filmem
+load_voices|Załaduj moje głosy
+words_empty|Brak jeszcze słów. Stuknij słowo w napisach, a następnie Zapisz lub Znane.
+words_export|Eksportuj plik CSV
+known_badge|znany
+card_listen|Słuchaj
+card_known|Znany
+card_known_yes|Znany ✓
+card_save|Zapisz
+card_saved|Zapisano ✓
+card_ask_ai|Zapytaj AI
+card_thinking|Myślenie…
+version_label|wersja %1$s
+words_exported|Plik został zapisany.
+words_export_failed|Nie można zapisać pliku.
+no_app|Żadna aplikacja na tym telefonie nie może tego otworzyć.
+old_android|Ten telefon ma system Android 10 lub starszy: Netflix i Crunchyroll potrzebują Androida 11, YouTube działa.
+diag_title|Diagnostyka
+sw_diag|Pokaż linię stanu na panelu
+diag_hint|Szara linia mówi, co widzi Subtwin: aplikacja, czy znalazła odtwarzacz, zrzut ekranu i rozpoznanie tekstu. Wyślij go (lub zrzut ekranu), jeśli coś nie działa.
+share_diag|Udostępnij diagnostykę
+diag_empty|Jeszcze nic nie zostało nagrane. Najpierw odtwórz film z napisami.
+pair_same|Wybierz dwa różne języki.
+pair_exists|Masz już tę parę.
+site_pick|Z jakiej platformy pochodzi Twój klucz?
+server_optional|Adres serwera (pozostaw puste jako domyślny)
+optional|(opcjonalnie)
+load_models|Załaduj modele
+no_models|Dostawca nie podał żadnych modeli.
+tap_model|Kliknij model, aby go użyć.
+google_note|Za darmo, bez klucza. Jeśli Google powie „zbyt wiele żądań” (ogranicza to zajęte sieci), tłumacz telefoniczny przejmuje na chwilę kontrolę.
+device_note|Bezpłatne i offline, nigdy nie ograniczone stawką. Każdy język jest pobierany raz (około 30 MB). Jakość jest poniżej modeli Google i AI.
+ai_needs_llm|Zapytaj, czy sztuczna inteligencja potrzebuje modelu sztucznej inteligencji: wybierz jeden tutaj.
+speed_note|Zobacz film przedstawiający przycisk szybkości urządzenia Netflix i menu szybkości urządzenia YouTube, gdy jest ono otwarte.
+words_all|Wszystko
+words_study|Aby się uczyć
+words_known|Znany
+words_search|Szukaj
+words_count|%1$d słów
+words_remove_q|Usunąć „%1$s” ze swoich słów?
+cancel|Anuluj
+chip_voice_on|Włącz głos
+chip_voice_off|Wyłącz głos
+card_close|Zamknij
+note_phone_fallback|Google jest zajęty, stoi tłumacz telefoniczny.
+bg_opacity|Tło panelu
+reset_position|Zresetuj położenie panelu
+reset_position_done|Panel wraca do swojego domyślnego miejsca.
+sw_duck|Obniż wideo, gdy głos mówi
+duck_hint|Android wyłącza wideo po każdej wypowiedzianej linijce i przywraca ją po niej. Jeśli zamiast tego aplikacja się wstrzymuje, wyłącz tę opcję.
+azure_region|Region (na przykład Europa Zachodnia) lub pełny gospodarz
+tap_voice|Stuknij głos, aby go wybrać, a następnie Przetestuj, aby go usłyszeć.
+tap_to_show|Kliknij, aby wyświetlić tłumaczenie
+chip_lines|Linie
+lines_title|Najnowsze linie
+lines_empty|Jeszcze nie ma linii. Pojawiają się tutaj podczas odtwarzania wideo.
+backup_save|Powtórz słowa
+backup_load|Przywróć
+backup_hint|Plik kopii zapasowej jest taki sam jak plik rozszerzenia Chrome (Ustawienia > Informacje), więc słowa przenoszą się w obie strony. Przywróć dodaje słowa i nigdy żadnych nie usuwa.
+backup_bad|Ten plik nie jest kopią zapasową Subtwin.
+backup_done|Przywrócony. Dodano %1$d nowych słów.
+words_anki|Eksportuj dla Anki
+sw_recall|Ukryj mój język, dopóki go nie dotknę (aktywne przywołanie)
+tone_colors|Kolory w chińskiej tonacji
+tone_off|Wyłączone
+tone_pinyin|Pinyin
+tone_both|Pinyin i postacie
+sw_pair_auto|Wybierz parę według języka filmu
+panel_width|Szerokość panelu
+note_kept_off|Przeniesiono nad napisy, więc Subtwin nadal może je przeczytać.
+prov_google|Google Tłumaczenie (bezpłatne, bez klucza)
+prov_device|Tłumacz telefoniczny (bezpłatny, offline)
+prov_custom|Niestandardowe (kompatybilne z OpenAI) / Lokalna sztuczna inteligencja
+tts_phone|Własne głosy Twojego telefonu (bezpłatne)
+sw_third|Przetłumacz na mój język, jeśli napisy nie są w żadnym z moich języków
+third_hint|Na przykład tylko angielskie napisy podczas nauki chińskiego: chiński na górze i Twój język poniżej. Każda linia jest następnie tłumaczona dwukrotnie, więc koszt (w przypadku płatnego modelu AI) i opóźnienie mogą wzrosnąć. Wyłączone: język napisów pozostaje poniżej. Gdy tak się stanie, na panelu pojawi się to samo pole.
+third_check|Przetłumacz na mój język (%1$s)
+note_no_subs|Nie znaleziono napisów. Włącz napisy w aplikacji wideo (na przykład Dźwięk i napisy w Netflix): Subtwin odczytuje je z ekranu i nie może ich dodać.
+note_no_subs_yt|Nie znaleziono napisów. Kliknij CC w odtwarzaczu YouTube, aby je włączyć: Subtwin odczytuje je z ekranu i nie może ich dodać.
+voice_fallback|%1$s nie odpowiedział (%2$s). Na razie Twój telefon odczytuje głos, a za minutę Subtwin próbuje %1$s ponownie.
+tab_about|O
+sw_card_pause|Wstrzymaj wideo, gdy karta słowna jest otwarta
+sw_shadow_pause|Zatrzymaj się po każdym wierszu (aby go powtórzyć)
+pause_hint|Obydwa korzystają z funkcji odtwarzania i wstrzymywania aplikacji wideo, podobnie jak przyciski słuchawek. Aby kontynuować, naciśnij przycisk odtwarzania w aplikacji wideo.
+apps_title|Aplikacje
+apps_hint|Wyłącz opcję Subtwin dla jednej aplikacji i pozostaw ją włączoną dla pozostałych.
+style_title|Styl linii
+style_default|Domyślne
+style_cinema|Kino
+style_contrast|Wysoki kontrast
+style_warm|Ciepły
+style_custom|Niestandardowe
+col_white|Biały
+col_gold|Złoto
+col_pale_yellow|Bladożółty
+col_yellow|Żółty
+col_amber|Bursztyn
+col_teal|Turkusowy
+col_green|Zielony
+col_coral|Koral
+col_lilac|Liliowy
+col_cream|Krem
+style_learn_colour|Kolor linii do nauki języka
+style_mine_colour|Kolor linii mojego języka
+sw_outline|Ciemny kontur wokół liter
+sw_mine_top|Mój język powyżej linii uczenia się
+font_label|Czcionka
+font_default|Domyślny telefon
+font_sans|Bezszeryfowy
+font_condensed|Skondensowane
+font_serif|Szeryf
+font_mono|Monoprzestrzeń
+font_casual|Swobodny
+font_cursive|Pismo ręczne
+copy_hint|Naciśnij i przytrzymaj panel, aby skopiować obie linie.
+copied|Skopiowano
+about_privacy|Subtwin nie ma własnego serwera i nic się nie liczy. Tekst napisów trafia tylko do wybranych przez Ciebie usług tłumaczeniowych i głosowych, a Twoje klucze pozostają w tym telefonie.
+about_site|Strona internetowa
+about_privacy_link|Polityka prywatności
+about_extension|Rozszerzenie Chrome
+about_source|Kod źródłowy
+about_feedback_title|Informacje zwrotne
+about_feedback|Znalazłeś błąd lub masz pomysł? Napisz do nas, trafia prosto do dewelopera.
+about_feedback_btn|Wyślij opinię
+support_title|Wsparcie Subtwin
+support_body|Subtwin jest bezpłatny i pozostanie bezpłatny. Jeśli pomoże Ci to w nauce, mała wskazówka podtrzyma ją.
+about_credits_title|Kredyty
+about_credits|Słownik chiński: CC-CEDICT (CC BY-SA 4.0). Poziomy HSK: Ukończ HSK słownictwo. Rozpoznawanie tekstu i tłumacz offline: Google ML Kit, na telefonie.
+word_add_title|Dodaj słowo
+word_add_hint|Słowo w %1$s
+word_add_btn|Dodaj
+words_removed|Usunięto %1$d słów
+undo|Cofnij
+words_select|Wybierz
+words_select_done|Gotowe
+words_select_all|Zaznacz wszystko
+words_clear|Wyczyść tę listę
+words_clear_q|Usunąć wszystkie słowa (%1$d) z tej listy?
+backup_settings_hint|Kopia zapasowa zachowuje również ustawienia (nigdy klucze), a funkcja Przywracanie przywraca je.
+card_meaning|znaczenie
+card_sound|dźwięk
+card_example|Przykład: %1$s
+sw_word_ai|Użyj mojego modelu AI do kart słownych
+word_ai_hint|Wyłączone: darmowe słowniki odpowiadają. Włączone: powyższy model AI podaje każdej karcie słów odczytanie, znaczenie, przykładowe zdanie i pochodzenie słowa. Każde nowe słowo kosztuje małą prośbę.
+phrase_hint|Naciśnij słowo i przesuń w bok do ostatniego słowa frazy, aby sprawdzić całe zdanie.
+word_voice|Głos za słowa
+word_voice_same|Takie same jak napisy mówione
+word_voice_field|Głos za słowa (opcjonalnie)
+word_voice_hint|Wystukane słowa i lista słów korzystają z tego głosu. Aby móc używać głosu ustawionego dla tej usługi, pozostaw pole głosowe puste.
+area_btn|Przeczytaj obszar
+area_hint|Przeciągnij pole na napisy. Przeciągnij jego krawędzie, aby dopasować.
+area_save|Zapisz
+area_auto|Automatyczny
+area_cancel|Anuluj
+ocr_title|Czytanie napisów z obrazka
+ocr_local|Wbudowany czytnik (bezpłatny, offline)
+ocr_ai|Mój model AI (musi czytać obrazy)
+ocr_ai_hint|Z obrazka odczytane są aplikacje Netflix, Crunchyroll i inne aplikacje (nie YouTube). Czytnik AI czyta także alfabet grecki, cyrylicę, arabski, tajski i każdy inny i pyta o model tylko wtedy, gdy zmienia się linia. Każda nowa linia kosztuje niewielką prośbę z obrazem.
+ocr_auto|Litery: z języka, którego się uczę
+ocr_zh|Litery chińskie i łacińskie
+ocr_ja|Japoński
+ocr_ko|koreański
+ocr_deva|Hindi i inne dewanagari
+ocr_area_hint|Aby ręcznie ustawić obszar czytania: odtwórz wideo, dotknij Linie na panelu, a następnie Obszar czytania. Jest przechowywany dla tej aplikacji.
+skin_title|Wygląd tych ekranów
+skin_default|Domyślny
+about_credits2|Części znaków: Make Me a Hanzi (LGPL-3.0). Przykładowe zdania: Tatoeba (CC BY 2.0 FR).

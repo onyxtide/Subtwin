@@ -209,3 +209,6 @@ ocr_ja|일본어
 ocr_ko|한국어
 ocr_deva|힌디어 등 데바나가리
 ocr_area_hint|읽을 영역을 직접 정하려면: 동영상을 재생하고 패널에서 줄 기록을 누른 다음 읽을 영역을 누르세요. 그 앱에 저장됩니다.
+skin_title|이 화면의 모양
+skin_default|기본
+about_credits2|한자 구성 요소: Make Me a Hanzi (LGPL-3.0). 예문: Tatoeba (CC BY 2.0 FR).

@@ -224,4 +224,7 @@
     <string name="ocr_ko">Κορεατικά</string>
     <string name="ocr_deva">Χίντι και άλλα Ντεβαναγκάρι</string>
     <string name="ocr_area_hint">Για να ορίσεις με το χέρι την περιοχή ανάγνωσης: βάλε ένα βίντεο, πάτα Γραμμές στο πάνελ και μετά Περιοχή ανάγνωσης. Κρατιέται για εκείνη την εφαρμογή.</string>
+    <string name="skin_title">Εμφάνιση αυτών των οθονών</string>
+    <string name="skin_default">Προεπιλογή</string>
+    <string name="about_credits2">Μέρη χαρακτήρων: Make Me a Hanzi (LGPL-3.0). Παραδείγματα προτάσεων: Tatoeba (CC BY 2.0 FR).</string>
 </resources>

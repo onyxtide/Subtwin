@@ -1,0 +1,214 @@
+service_desc|Hiển thị phụ đề kép trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili. Nó chỉ đọc phụ đề trên màn hình bên trong các ứng dụng này. Văn bản bạn nhập sẽ không bao giờ được đọc và ảnh chụp màn hình để nhận dạng văn bản sẽ không bao giờ rời khỏi điện thoại của bạn.
+tab_start|Bắt đầu
+tab_langs|Ngôn ngữ
+tab_translate|Dịch thuật
+tab_voice|Chú thích bằng giọng nói
+tab_words|từ
+status_on|Subtwin đang chạy
+status_off|Subtwin đang tắt. Bật nó trong cài đặt Trợ năng.
+open_accessibility|Cài đặt trợ năng
+open_app_info|Thông tin ứng dụng
+restricted_hint|Chuyển sang màu xám? Mở Thông tin ứng dụng, nhấn vào menu ba chấm, sau đó nhấn vào "Cho phép cài đặt bị hạn chế" và thử lại.
+how_to|Mở YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo hoặc bilibili và phát nội dung nào đó có phụ đề. Subtwin hiển thị ngôn ngữ đang học của bạn bằng bính âm và ngôn ngữ của riêng bạn qua video. Nhấn vào một từ cho thẻ của nó, kéo bảng để di chuyển, chụm để phóng to hoặc thu nhỏ, nhấn vào chip ngôn ngữ để chuyển đổi cặp.
+sw_enabled|Subtwin bật
+sw_learn|Hiển thị dòng học ngôn ngữ
+sw_mine|Hiển thị ngôn ngữ của tôi
+sw_reading|Hiển thị bính âm / phát âm
+sw_reading_unknown|Chỉ có những từ trên tôi chưa biết
+text_size|Kích thước văn bản
+pairs_title|Cặp ngôn ngữ của bạn
+pairs_hint|Học nhiều hơn một ngôn ngữ? Thêm một cặp cho mỗi. Chạm vào con chip trên bảng phụ đề để chuyển đổi giữa chúng trong khi bạn xem.
+pair_learn|tôi đang học
+pair_mine|Ngôn ngữ của tôi
+pair_add|Thêm cặp
+pair_use|sử dụng
+pair_active|Đang sử dụng
+remove|Xóa
+tr_provider|Dịch dòng với
+ai_provider|AI cho thẻ từ và "Hỏi AI"
+ai_same|Tương tự như trình dịch dòng
+group_free|miễn phí
+group_global|Toàn cầu
+group_china|thị trường Trung Quốc
+api_key|Khóa API
+model|người mẫu
+voice|Giọng nói
+server|Địa chỉ máy chủ (OpenAI-tương thích, ví dụ: http://192.168.1.10:11434/v1)
+get_key|Nhận chìa khóa
+test|kiểm tra
+keys_note|Chìa khóa vẫn còn trên điện thoại này và chỉ được gửi đến nhà cung cấp mà bạn chọn.
+default_value|Mặc định: %1$s
+sw_tts|Đã bật chú thích
+tts_provider|Giọng nói từ
+tts_read|Đọc to
+tts_read_learn|Dòng học ngôn ngữ
+tts_read_mine|Dòng ngôn ngữ của tôi
+sw_tap_speak|Nói một từ khi tôi chạm vào nó
+speed|Tốc độ giọng nói
+speed_follow|Theo dõi video
+load_voices|Tải giọng nói của tôi
+words_empty|Chưa có lời nào. Nhấn vào một từ trong phụ đề, sau đó nhấn vào Lưu hoặc Đã biết.
+words_export|Xuất CSV
+known_badge|được biết đến
+card_listen|Nghe
+card_known|Đã biết
+card_known_yes|Đã biết ✓
+card_save|Lưu
+card_saved|Đã lưu ✓
+card_ask_ai|Hỏi AI
+card_thinking|Đang suy nghĩ…
+version_label|phiên bản %1$s
+words_exported|Đã lưu tệp.
+words_export_failed|Không thể lưu tập tin.
+no_app|Không có ứng dụng nào trên điện thoại này có thể mở được.
+old_android|Điện thoại này chạy Android 10 trở lên: Netflix và Crunchyroll cần Android 11, YouTube hoạt động.
+diag_title|Chẩn đoán
+sw_diag|Hiển thị dòng trạng thái trên bảng điều khiển
+diag_hint|Đường màu xám cho biết những gì Subtwin nhìn thấy: ứng dụng, ứng dụng có tìm thấy trình phát hay không, ảnh chụp màn hình và nhận dạng văn bản. Gửi nó (hoặc ảnh chụp màn hình) nếu có gì đó không hoạt động.
+share_diag|Chia sẻ chẩn đoán
+diag_empty|Chưa có gì được ghi lại. Phát video có phụ đề trước.
+pair_same|Chọn hai ngôn ngữ khác nhau.
+pair_exists|Bạn đã có cặp này rồi.
+site_pick|Chìa khóa của bạn đến từ nền tảng nào?
+server_optional|Địa chỉ máy chủ (để trống theo mặc định)
+optional|(tùy chọn)
+load_models|Tải mô hình
+no_models|Nhà cung cấp không liệt kê mô hình nào.
+tap_model|Nhấn vào một mô hình để sử dụng nó.
+google_note|Miễn phí, không có chìa khóa. Nếu Google thông báo "quá nhiều yêu cầu" (điều này hạn chế mạng bận), trình dịch điện thoại sẽ tiếp quản trong một thời gian.
+device_note|Miễn phí và ngoại tuyến, không bao giờ bị giới hạn tỷ lệ. Mỗi ngôn ngữ tải xuống một lần (khoảng 30 MB). Chất lượng dưới mức Google và mô hình AI.
+ai_needs_llm|Hỏi AI cần một mô hình AI: chọn một mô hình ở đây.
+speed_note|Theo dõi video đọc nút tốc độ của Netflix và menu tốc độ của YouTube khi nút này mở.
+words_all|Tất cả
+words_study|để học
+words_known|Đã biết
+words_search|Tìm kiếm
+words_count|%1$d từ
+words_remove_q|Xóa "%1$s" khỏi từ của bạn?
+cancel|Hủy bỏ
+chip_voice_on|Bật giọng nói
+chip_voice_off|Tắt giọng nói
+card_close|Đóng
+note_phone_fallback|Google đang bận, người phiên dịch điện thoại đang trực.
+bg_opacity|Nền bảng điều khiển
+reset_position|Đặt lại vị trí bảng điều khiển
+reset_position_done|Bảng điều khiển quay trở lại vị trí mặc định của nó.
+sw_duck|Hạ thấp video khi giọng nói vang lên
+duck_hint|Android tắt video trong mỗi dòng nói và sao lưu sau đó. Thay vào đó, nếu một ứng dụng tạm dừng, hãy tắt tính năng này.
+azure_region|Vùng (ví dụ Westeurope) hoặc máy chủ đầy đủ
+tap_voice|Nhấn vào một giọng nói để chọn giọng nói đó, sau đó Kiểm tra để nghe giọng nói đó.
+tap_to_show|Nhấn để hiển thị bản dịch
+chip_lines|dòng
+lines_title|Dòng gần đây
+lines_empty|Chưa có dòng nào. Chúng xuất hiện ở đây khi video phát.
+backup_save|Sao lưu từ
+backup_load|Khôi phục
+backup_hint|Tệp sao lưu giống với tệp mở rộng của Chrome (Cài đặt > Giới thiệu), vì vậy các từ di chuyển theo cả hai cách. Khôi phục thêm từ và không bao giờ xóa bất kỳ từ nào.
+backup_bad|Tệp này không phải là bản sao lưu Subtwin.
+backup_done|Đã khôi phục. %1$d từ mới được thêm vào.
+words_anki|Xuất cho Anki
+sw_recall|Ẩn ngôn ngữ của tôi cho đến khi tôi chạm vào nó (thu hồi chủ động)
+tone_colors|Tông màu Trung Quốc
+tone_off|Tắt
+tone_pinyin|bính âm
+tone_both|Bính âm và ký tự
+sw_pair_auto|Chọn cặp theo ngôn ngữ của video
+panel_width|Chiều rộng bảng điều khiển
+note_kept_off|Đã di chuyển lên trên phụ đề để Subtwin vẫn có thể đọc được.
+prov_google|Google Dịch (miễn phí, không cần chìa khóa)
+prov_device|Trình dịch điện thoại (miễn phí, ngoại tuyến)
+prov_custom|Tùy chỉnh (OpenAI tương thích) / AI cục bộ
+tts_phone|Giọng nói của chính điện thoại của bạn (miễn phí)
+sw_third|Dịch sang ngôn ngữ của tôi khi phụ đề không bằng ngôn ngữ của tôi
+third_hint|Ví dụ chỉ có phụ đề tiếng Anh khi bạn học tiếng Trung: tiếng Trung ở trên và ngôn ngữ của bạn ở dưới. Sau đó, mỗi dòng sẽ được dịch hai lần, do đó chi phí (với mô hình AI trả phí) và độ trễ có thể tăng lên. Tắt: ngôn ngữ riêng của phụ đề vẫn ở bên dưới. Bảng điều khiển hiển thị hộp tương tự khi điều này xảy ra.
+third_check|Dịch sang ngôn ngữ của tôi (%1$s)
+note_no_subs|Không tìm thấy phụ đề. Bật phụ đề trong ứng dụng video (ví dụ: Âm thanh & Phụ đề trong Netflix): Subtwin đọc chúng từ màn hình và không thể thêm chúng.
+note_no_subs_yt|Không tìm thấy chú thích. Nhấn CC trong trình phát của YouTube để bật chúng: Subtwin đọc chúng từ màn hình và không thể thêm chúng.
+voice_fallback|%1$s không trả lời (%2$s). Giọng nói của chính điện thoại của bạn hiện đang đọc và Subtwin sẽ thử lại %1$s sau một phút.
+tab_about|Giới thiệu
+sw_card_pause|Tạm dừng video khi thẻ từ đang mở
+sw_shadow_pause|Tạm dừng sau mỗi dòng (để lặp lại)
+pause_hint|Cả hai đều sử dụng tính năng phát và tạm dừng của ứng dụng video, giống như nút tai nghe. Nhấn play trong ứng dụng video để tiếp tục.
+apps_title|Ứng dụng
+apps_hint|Tắt Subtwin cho một ứng dụng và bật cho các ứng dụng khác.
+style_title|Kiểu đường
+style_default|Mặc định
+style_cinema|Rạp chiếu phim
+style_contrast|Độ tương phản cao
+style_warm|Ấm áp
+style_custom|tùy chỉnh
+col_white|trắng
+col_gold|Vàng
+col_pale_yellow|Màu vàng nhạt
+col_yellow|màu vàng
+col_amber|Hổ phách
+col_teal|màu xanh mòng két
+col_green|màu xanh lá cây
+col_coral|San hô
+col_lilac|tử đinh hương
+col_cream|kem
+style_learn_colour|Màu dòng ngôn ngữ học tập
+style_mine_colour|Màu dòng ngôn ngữ của tôi
+sw_outline|Đường viền đậm xung quanh các chữ cái
+sw_mine_top|Ngôn ngữ của tôi ở trên mức học tập
+font_label|Phông chữ
+font_default|Điện thoại mặc định
+font_sans|Sans serif
+font_condensed|ngưng tụ
+font_serif|Serif
+font_mono|Không gian đơn
+font_casual|Bình thường
+font_cursive|Chữ viết tay
+copy_hint|Nhấn và giữ bảng điều khiển để sao chép cả hai dòng.
+copied|Đã sao chép
+about_privacy|Subtwin không có máy chủ riêng và không có giá trị gì. Văn bản phụ đề chỉ được chuyển đến các dịch vụ dịch thuật và thoại mà bạn chọn và chìa khóa của bạn vẫn ở trên điện thoại này.
+about_site|Trang web
+about_privacy_link|Chính sách bảo mật
+about_extension|tiện ích mở rộng Chrome
+about_source|Mã nguồn
+about_feedback_title|Phản hồi
+about_feedback|Tìm thấy một lỗi hoặc có một ý tưởng? Viết thư cho chúng tôi, nó sẽ được chuyển thẳng đến nhà phát triển.
+about_feedback_btn|Gửi phản hồi
+support_title|Hỗ trợ Subtwin
+support_body|Subtwin miễn phí và luôn miễn phí. Nếu nó giúp bạn học hỏi thì một mẹo nhỏ sẽ giúp bạn tiếp tục học.
+about_credits_title|Tín dụng
+about_credits|Từ điển tiếng Trung: CC-CEDICT (CC BY-SA 4.0). HSK cấp độ: Hoàn thành HSK Từ vựng. Nhận dạng văn bản và trình dịch ngoại tuyến: Google ML Kit, trên điện thoại.
+word_add_title|Thêm một từ
+word_add_hint|Từ trong %1$s
+word_add_btn|Thêm
+words_removed|Đã xóa %1$d từ
+undo|Hoàn tác
+words_select|chọn
+words_select_done|Xong
+words_select_all|Chọn tất cả
+words_clear|Xóa danh sách này
+words_clear_q|Xóa tất cả %1$d từ trong danh sách này?
+backup_settings_hint|Bản sao lưu cũng giữ các cài đặt của bạn (không bao giờ là khóa của bạn) và Khôi phục sẽ đặt chúng trở lại.
+card_meaning|ý nghĩa
+card_sound|âm thanh
+card_example|Ví dụ: %1$s
+sw_word_ai|Sử dụng mô hình AI của tôi cho thẻ từ
+word_ai_hint|Tắt: trả lời từ điển miễn phí. Bật: mô hình AI ở trên cung cấp cho mỗi thẻ từ cách đọc, nghĩa, câu ví dụ và nguồn gốc của từ đó. Mỗi từ mới tốn một yêu cầu nhỏ.
+phrase_hint|Nhấn một từ và trượt sang ngang đến từ cuối cùng của cụm từ để tra cứu toàn bộ cụm từ.
+word_voice|Giọng nói thay lời nói
+word_voice_same|Tương tự như chú thích bằng giọng nói
+word_voice_field|Giọng nói cho các từ (tùy chọn)
+word_voice_hint|Các từ được gõ và danh sách từ sử dụng giọng nói này. Để trống trường giọng nói để sử dụng bộ giọng nói cho dịch vụ đó.
+area_btn|Khu vực đọc
+area_hint|Kéo hộp vào phụ đề. Kéo các cạnh của nó để làm cho nó phù hợp.
+area_save|Lưu
+area_auto|tự động
+area_cancel|Hủy bỏ
+ocr_title|Đọc phụ đề từ hình ảnh
+ocr_local|Trình đọc tích hợp (miễn phí, ngoại tuyến)
+ocr_ai|Mô hình AI của tôi (phải đọc hình ảnh)
+ocr_ai_hint|Netflix, Crunchyroll và các ứng dụng khác (không phải YouTube) được đọc từ hình ảnh. Trình đọc AI cũng đọc tiếng Hy Lạp, Cyrillic, tiếng Ả Rập, tiếng Thái và mọi tập lệnh khác và chỉ hỏi mô hình của bạn khi dòng thay đổi. Mỗi dòng mới tốn một yêu cầu nhỏ kèm theo một hình ảnh.
+ocr_auto|Những lá thư: từ ngôn ngữ tôi học
+ocr_zh|Chữ cái tiếng Trung và tiếng Latin
+ocr_ja|tiếng Nhật
+ocr_ko|Tiếng Hàn
+ocr_deva|Tiếng Hindi và Devanagari khác
+ocr_area_hint|Để đặt vùng đọc bằng tay: phát video, chạm vào Dòng trên bảng, sau đó chạm vào Vùng đọc. Nó được giữ cho ứng dụng đó.
+skin_title|Giao diện của các màn hình này
+skin_default|Mặc định
+about_credits2|Bộ phận của chữ: Make Me a Hanzi (LGPL-3.0). Câu ví dụ: Tatoeba (CC BY 2.0 FR).

@@ -215,4 +215,7 @@
     <string name="ocr_ko">Korece</string>
     <string name="ocr_deva">Hintçe ve diğer Devanagari</string>
     <string name="ocr_area_hint">Okuma alanını elle ayarlamak için: bir video oynat, paneldeki Satırlar\'a, ardından Okuma alanı\'na dokun. O uygulama için saklanır.</string>
+    <string name="skin_title">Bu ekranların görünümü</string>
+    <string name="skin_default">Varsayılan</string>
+    <string name="about_credits2">Karakter parçaları: Make Me a Hanzi (LGPL-3.0). Örnek cümleler: Tatoeba (CC BY 2.0 FR).</string>
 </resources>

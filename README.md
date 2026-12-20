@@ -165,7 +165,10 @@ on-device OCR) and shows dual
 subtitles with pinyin and offline readings, word cards, recent lines and Spoken
 Captions over the video. Like the extension, it can translate subtitles that are
 in neither of your languages into yours, and tells you when a video shows no
-subtitles. Its word lists back up to the same file as the
+subtitles. Since 0.9.0 it has most of the extension's features too: character
+parts and example sentences on word cards, AI word cards, phrase lookup, the
+extra voices, an AI reader and a hand-set read area for OCR, the six skins and
+the extension's 44 interface languages. Its word lists back up to the same file as the
 extension, so words move between Chrome and the phone. It is in testing; see
 [android/README.md](android/README.md).
 

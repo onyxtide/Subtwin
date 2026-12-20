@@ -209,3 +209,6 @@ ocr_ja|日本語
 ocr_ko|韓国語
 ocr_deva|ヒンディー語などのデーヴァナーガリー
 ocr_area_hint|読み取り範囲を手で決めるには：動画を再生し、パネルの「履歴」をタップして「読み取り範囲」を選びます。そのアプリ用に保存されます。
+skin_title|この画面の見た目
+skin_default|標準
+about_credits2|漢字の部品：Make Me a Hanzi（LGPL-3.0）。例文：Tatoeba（CC BY 2.0 FR）。

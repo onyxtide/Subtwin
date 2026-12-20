@@ -209,3 +209,6 @@ ocr_ja|Japanisch
 ocr_ko|Koreanisch
 ocr_deva|Hindi und andere Devanagari
 ocr_area_hint|Lesebereich von Hand setzen: Spiel ein Video ab, tippe im Panel auf Zeilen und dann auf Lesebereich. Er bleibt für diese App gespeichert.
+skin_title|Aussehen dieser Seiten
+skin_default|Standard
+about_credits2|Bestandteile der Schriftzeichen: Make Me a Hanzi (LGPL-3.0). Beispielsätze: Tatoeba (CC BY 2.0 FR).

@@ -209,3 +209,6 @@ ocr_ja|Japonca
 ocr_ko|Korece
 ocr_deva|Hintçe ve diğer Devanagari
 ocr_area_hint|Okuma alanını elle ayarlamak için: bir video oynat, paneldeki Satırlar'a, ardından Okuma alanı'na dokun. O uygulama için saklanır.
+skin_title|Bu ekranların görünümü
+skin_default|Varsayılan
+about_credits2|Karakter parçaları: Make Me a Hanzi (LGPL-3.0). Örnek cümleler: Tatoeba (CC BY 2.0 FR).

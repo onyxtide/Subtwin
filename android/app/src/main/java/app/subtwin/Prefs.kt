@@ -157,7 +157,7 @@ class Prefs(ctx: Context) {
         o.put("pinyinMode", if (!showReading) "off" else if (readingUnknownOnly) "unknown" else "all")
         o.put("thirdLine", if (thirdNative) "native" else "original")
         o.put("ttsEnabled", ttsOn).put("ttsRead", if (ttsRead == "mine") "native" else "learn")
-        o.put("cardPause", cardPause).put("shadowPause", shadowPause).put("wordAi", wordAi)
+        o.put("cardPause", cardPause).put("shadowPause", shadowPause).put("wordAi", wordAi).put("uiSkin", uiSkin)
         return o
     }
 
@@ -208,6 +208,7 @@ class Prefs(ctx: Context) {
             if (sync.has("cardPause")) cardPause = sync.optBoolean("cardPause")
             if (sync.has("shadowPause")) shadowPause = sync.optBoolean("shadowPause")
             if (sync.has("wordAi")) wordAi = sync.optBoolean("wordAi")
+            sync.optString("uiSkin").takeIf { id -> Skins.ALL.any { it.id == id } }?.let { uiSkin = it }
         }
         if (phone != null) {
             val e = p.edit()
@@ -272,6 +273,10 @@ class Prefs(ctx: Context) {
     var duck: Boolean
         get() = p.getBoolean("duck", true)
         set(v) = p.edit().putBoolean("duck", v).apply()
+    /** Skin of the app's own screens (the extension's uiSkin). */
+    var uiSkin: String
+        get() = p.getString("uiSkin", "default") ?: "default"
+        set(v) = p.edit().putString("uiSkin", v).apply()
     /** Reading subtitles from the picture: "local" (ML Kit, offline) or "ai" (your AI model). */
     var ocrEngine: String
         get() = p.getString("ocrEngine", "local") ?: "local"
