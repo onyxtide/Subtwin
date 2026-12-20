@@ -4696,6 +4696,14 @@
   function asrFiller(text) {
     return cueTrackKind === "asr" && FILLER_RE.test(String(text || "").trim());
   }
+  // Every cue of the span is a hesitation: there is no sentence to show.
+  function fillerSpan(span) {
+    for (let k = span.startIdx; k <= span.endIdx; k++) {
+      const c = cueList && cueList[k];
+      if (c && c.text && !asrFiller(c.text)) return false;
+    }
+    return true;
+  }
   function joinGap(a, b) {
     const x = a.slice(-1), y = b.charAt(0);
     if (!x || !y || /\s/.test(x) || /\s/.test(y)) return "";
@@ -6093,9 +6101,12 @@
     // "millimetre" or a translator's guess.
     // (YouTube's translation only: smart sentences translate "hmm" in its
     // sentence, and a span shows its whole sentence.)
-    if (cueAligned != null && asrFiller(origText) && !displaySpanAt(idx)) {
-      setTranslation("…", origText);
-      return;
+    // A span made of nothing but hesitations (an "mm." with a pause on each
+    // side gets a span of its own) counts as one too: its span text is empty,
+    // and falling through painted YouTube's "毫米。" after all.
+    if (cueAligned != null && asrFiller(origText)) {
+      const fs = displaySpanAt(idx);
+      if (!fs || fillerSpan(fs)) { setTranslation("…", origText); return; }
     }
 
     // (1) aligned tlang translation: paired by event order in inject.js and
@@ -6699,18 +6710,21 @@
   // Scrape and picture modes have no track to look back in: the lines they
   // translated are the context, kept for the video they came from.
   const fbHistory = [];
-  function fbContext(text) {
+  function fbContext(text, tl) {
     if (settings.engine !== "byo") return undefined;
     const vid = currentVideoId || location.href;
-    const out = fbHistory.filter((h) => h.vid === vid && h.s !== text && Date.now() - h.at < 60000)
+    // Same video AND same target language: after a language switch the old
+    // lines' translations are in the wrong language for the prompt.
+    const out = fbHistory.filter((h) => h.vid === vid && h.tl === tl && h.s !== text &&
+                                        Date.now() - h.at < 60000)
       .slice(-CTX_LINES).map((h) => ({ s: h.s, t: h.t }));
     return out.length ? out : undefined;
   }
-  function fbRemember(s, t) {
+  function fbRemember(s, t, tl) {
     const vid = currentVideoId || location.href;
     const last = fbHistory[fbHistory.length - 1];
-    if (last && last.vid === vid && last.s === s) { last.t = t; last.at = Date.now(); return; }
-    fbHistory.push({ vid, s, t, at: Date.now() });
+    if (last && last.vid === vid && last.tl === tl && last.s === s) { last.t = t; last.at = Date.now(); return; }
+    fbHistory.push({ vid, tl, s, t, at: Date.now() });
     if (fbHistory.length > CTX_LINES) fbHistory.shift();
   }
   function scheduleTranslate(text, delay, targetLang) {
@@ -6719,14 +6733,15 @@
       if (text !== lastSource) return;        // caption already moved on
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
+      const tl = targetLang || transLang();
       extCall(() => chrome.runtime.sendMessage(
-        { type: "translate", text, targetLang: targetLang || transLang(), context: fbContext(text) },
+        { type: "translate", text, targetLang: tl, context: fbContext(text, tl) },
         (resp) => {
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
           if (text !== lastSource) return;
           if (resp && resp.ok && resp.translated) {
-            fbRemember(text, resp.translated);
+            fbRemember(text, resp.translated, tl);
             // scrape mode never knows the track language, so the identical-
             // output dedupe is the only same-language guard on this path
             setTranslation(dedupeTrans(resp.translated, text), text);

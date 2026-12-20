@@ -622,8 +622,13 @@
       // below still finds its strokes. Not every time: over a busy picture
       // the extra width brings in more scenery than it rescues letters.
       const padX = forAi || !widen ? pad : Math.round(Math.max(8, box.lineH * 1.2));
-      const x0 = Math.max(0, box.x - padX), y0 = Math.max(0, box.y - pad);
-      const x1 = Math.min(g.w, box.x + box.w + padX), y1 = Math.min(g.h, box.y + box.h + pad);
+      // An AI model gets the whole read strip, not the line we found in it:
+      // it tells text from scenery by itself, and a first or last letter that
+      // the line finder left out (one shape with the scenery) is then still
+      // in the picture it reads.
+      const x0 = forAi ? 0 : Math.max(0, box.x - padX), y0 = forAi ? 0 : Math.max(0, box.y - pad);
+      const x1 = forAi ? g.w : Math.min(g.w, box.x + box.w + padX);
+      const y1 = forAi ? g.h : Math.min(g.h, box.y + box.h + pad);
       const cw = x1 - x0, ch = y1 - y0;
       // Tesseract reads best at a line height of about 30 to 45 px. Wider
       // than 2000 px only costs time: a long line keeps its height up to
