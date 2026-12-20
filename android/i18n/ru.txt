@@ -125,3 +125,62 @@ third_check|Переводить на мой язык (%1$s)
 note_no_subs|Субтитры не найдены. Включите субтитры в видеоприложении (например, «Аудио и субтитры» в Netflix): Subtwin читает их с экрана и не может их добавить.
 note_no_subs_yt|Субтитры не найдены. Нажмите CC в плеере YouTube, чтобы включить их: Subtwin читает их с экрана и не может их добавить.
 voice_fallback|%1$s не ответил (%2$s). Пока читает голос телефона, а Subtwin снова попробует %1$s через минуту.
+tab_about|О приложении
+sw_card_pause|Ставить видео на паузу, пока открыта карточка слова
+sw_shadow_pause|Пауза после каждой строки (чтобы повторить)
+pause_hint|Оба используют воспроизведение и паузу видеоприложения, как кнопки наушников. Нажмите воспроизведение в видеоприложении, чтобы продолжить.
+apps_title|Приложения
+apps_hint|Выключите Subtwin для одного приложения и оставьте для остальных.
+style_title|Стиль строк
+style_default|По умолчанию
+style_cinema|Кино
+style_contrast|Высокий контраст
+style_warm|Тёплый
+style_custom|Свой
+col_white|Белый
+col_gold|Золотой
+col_pale_yellow|Бледно-жёлтый
+col_yellow|Жёлтый
+col_amber|Янтарный
+col_teal|Бирюзовый
+col_green|Зелёный
+col_coral|Коралловый
+col_lilac|Сиреневый
+col_cream|Кремовый
+style_learn_colour|Цвет строки изучаемого языка
+style_mine_colour|Цвет строки моего языка
+sw_outline|Тёмный контур вокруг букв
+sw_mine_top|Мой язык над изучаемой строкой
+font_label|Шрифт
+font_default|Как в телефоне
+font_sans|Без засечек
+font_condensed|Узкий
+font_serif|С засечками
+font_mono|Моноширинный
+font_casual|Непринуждённый
+font_cursive|Рукописный
+copy_hint|Долгое нажатие на панель копирует обе строки.
+copied|Скопировано
+about_privacy|У Subtwin нет своего сервера, и он ничего не считает. Текст субтитров уходит только в выбранные вами службы перевода и озвучки, а ключи остаются на этом телефоне.
+about_site|Сайт
+about_privacy_link|Политика конфиденциальности
+about_extension|Расширение Chrome
+about_source|Исходный код
+about_feedback_title|Отзыв
+about_feedback|Нашли ошибку или есть идея? Напишите нам, письмо придёт прямо разработчику.
+about_feedback_btn|Отправить отзыв
+support_title|Поддержать Subtwin
+support_body|Subtwin бесплатен и останется бесплатным. Если он помогает вам учиться, небольшой донат поддержит его.
+about_credits_title|Благодарности
+about_credits|Китайский словарь: CC-CEDICT (CC BY-SA 4.0). Уровни HSK: Complete HSK Vocabulary. Распознавание текста и офлайн-переводчик: Google ML Kit, на телефоне.
+word_add_title|Добавить слово
+word_add_hint|Слово (%1$s)
+word_add_btn|Добавить
+words_removed|Удалено слов: %1$d
+undo|Отменить
+words_select|Выбрать
+words_select_done|Готово
+words_select_all|Выбрать все
+words_clear|Очистить список
+words_clear_q|Удалить все слова этого списка (%1$d)?
+backup_settings_hint|В резервной копии есть и настройки (но не ключи), а Восстановить возвращает их.

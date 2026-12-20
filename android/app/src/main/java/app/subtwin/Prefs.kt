@@ -97,6 +97,128 @@ class Prefs(ctx: Context) {
     var thirdNative: Boolean
         get() = p.getBoolean("thirdNative", true)
         set(v) = p.edit().putBoolean("thirdNative", v).apply()
+    /** Video apps Subtwin stays out of (package names): the extension's per-site switch. */
+    var appOff: Set<String>
+        get() = p.getStringSet("appOff", emptySet())?.toSet() ?: emptySet()
+        set(v) = p.edit().putStringSet("appOff", v).apply()
+    /** Pause the video while a word card is open, play again when it closes. */
+    var cardPause: Boolean
+        get() = p.getBoolean("cardPause", false)
+        set(v) = p.edit().putBoolean("cardPause", v).apply()
+    /** Pause the video after each line, to repeat it (shadowing). */
+    var shadowPause: Boolean
+        get() = p.getBoolean("shadowPause", false)
+        set(v) = p.edit().putBoolean("shadowPause", v).apply()
+
+    // ---- line style (the extension's popup Line style) ----
+    /** "default", "cinema", "contrast", "warm" or "custom" once a colour is picked by hand. */
+    var stylePreset: String
+        get() = p.getString("stylePreset", "default") ?: "default"
+        set(v) = p.edit().putString("stylePreset", v).apply()
+    var learnColor: Int
+        get() = p.getInt("learnColor", 0xFFFFFFFF.toInt())
+        set(v) = p.edit().putInt("learnColor", v).apply()
+    var mineColor: Int
+        get() = p.getInt("mineColor", 0xFFFFD166.toInt())
+        set(v) = p.edit().putInt("mineColor", v).apply()
+    /** A dark outline around the letters, readable without a background. */
+    var outline: Boolean
+        get() = p.getBoolean("outline", false)
+        set(v) = p.edit().putBoolean("outline", v).apply()
+    /** Your language above the learning line instead of below it. */
+    var mineOnTop: Boolean
+        get() = p.getBoolean("mineOnTop", false)
+        set(v) = p.edit().putBoolean("mineOnTop", v).apply()
+    /** Font family for the subtitle lines: "" = the phone's default. */
+    var font: String
+        get() = p.getString("font", "") ?: ""
+        set(v) = p.edit().putString("font", v).apply()
+
+    fun applyPreset(id: String) {
+        val (learn, mine, op, line) = when (id) {
+            "cinema" -> listOf(0xFFFFFFFF.toInt(), 0xFFFFE98A.toInt(), 0, 1)
+            "contrast" -> listOf(0xFFFFFFFF.toInt(), 0xFFFFFF00.toInt(), 100, 0)
+            "warm" -> listOf(0xFFF3ECE4.toInt(), 0xFFFFC857.toInt(), 72, 0)
+            else -> listOf(0xFFFFFFFF.toInt(), 0xFFFFD166.toInt(), 85, 0)
+        }
+        p.edit().putString("stylePreset", id).putInt("learnColor", learn).putInt("mineColor", mine)
+            .putInt("bgOpacity", op).putBoolean("outline", line == 1).apply()
+    }
+
+    // ---- backup: settings travel with the words (never keys) ----
+
+    /** Settings the extension also has, under its own names: they go in the backup's "sync". */
+    fun extensionSettings(): org.json.JSONObject {
+        val o = org.json.JSONObject()
+        val arr = org.json.JSONArray()
+        pairs.forEach { arr.put(org.json.JSONObject().put("learn", it.learn).put("native", it.mine)) }
+        o.put("langPairs", arr).put("learnLang", pair.learn).put("targetLang", pair.mine)
+        o.put("pairAuto", pairAuto).put("toneColors", toneColors).put("blurNative", blurNative)
+        o.put("pinyinMode", if (!showReading) "off" else if (readingUnknownOnly) "unknown" else "all")
+        o.put("thirdLine", if (thirdNative) "native" else "original")
+        o.put("ttsEnabled", ttsOn).put("ttsRead", if (ttsRead == "mine") "native" else "learn")
+        o.put("cardPause", cardPause).put("shadowPause", shadowPause)
+        return o
+    }
+
+    private val PHONE_ONLY_BOOL = listOf("enabled", "showLearn", "showMine", "diag", "tapSpeak", "duck", "outline", "mineOnTop")
+    private val PHONE_ONLY_INT = listOf("textSize", "panelWidth", "bgOpacity", "learnColor", "mineColor")
+    private val PHONE_ONLY_STR = listOf("trProvider", "aiProvider", "ttsProvider", "stylePreset", "font")
+
+    /** Settings only the phone has: the backup's "android" part (the extension ignores it). */
+    fun phoneSettings(): org.json.JSONObject {
+        val o = org.json.JSONObject()
+        for (k in PHONE_ONLY_BOOL) if (p.contains(k)) o.put(k, p.getBoolean(k, false))
+        for (k in PHONE_ONLY_INT) if (p.contains(k)) o.put(k, p.getInt(k, 0))
+        for (k in PHONE_ONLY_STR) if (p.contains(k)) o.put(k, p.getString(k, ""))
+        o.put("fixedSpeed", fixedSpeed.toDouble()).put("appOff", org.json.JSONArray(appOff.toList()))
+        return o
+    }
+
+    /** Restores settings from a backup (the phone's or the extension's). Keys are never in it. */
+    fun restoreSettings(sync: org.json.JSONObject?, phone: org.json.JSONObject?) {
+        if (sync != null) {
+            sync.optJSONArray("langPairs")?.let { a ->
+                val l = (0 until a.length()).mapNotNull { i ->
+                    a.optJSONObject(i)?.let { Pair(it.optString("learn"), it.optString("native")) }
+                }.filter { it.learn.isNotBlank() && it.mine.isNotBlank() && it.learn != it.mine }
+                if (l.isNotEmpty()) {
+                    pairs = l
+                    val cur = Pair(sync.optString("learnLang"), sync.optString("targetLang"))
+                    activePair = l.indexOf(cur).coerceAtLeast(0)
+                }
+            }
+            if (sync.has("pairAuto")) pairAuto = sync.optBoolean("pairAuto")
+            sync.optString("toneColors").takeIf { it in listOf("off", "pinyin", "both") }?.let { toneColors = it }
+            if (sync.has("blurNative")) blurNative = sync.optBoolean("blurNative")
+            when (sync.optString("pinyinMode")) {
+                "off" -> showReading = false
+                "unknown" -> { showReading = true; readingUnknownOnly = true }
+                "all" -> { showReading = true; readingUnknownOnly = false }
+            }
+            when (sync.optString("thirdLine")) {
+                "native" -> thirdNative = true
+                "original" -> thirdNative = false
+            }
+            if (sync.has("ttsEnabled")) ttsOn = sync.optBoolean("ttsEnabled")
+            when (sync.optString("ttsRead")) {
+                "native" -> ttsRead = "mine"
+                "learn" -> ttsRead = "learn"
+            }
+            if (sync.has("cardPause")) cardPause = sync.optBoolean("cardPause")
+            if (sync.has("shadowPause")) shadowPause = sync.optBoolean("shadowPause")
+        }
+        if (phone != null) {
+            val e = p.edit()
+            for (k in PHONE_ONLY_BOOL) if (phone.has(k)) e.putBoolean(k, phone.optBoolean(k))
+            for (k in PHONE_ONLY_INT) if (phone.has(k)) e.putInt(k, phone.optInt(k))
+            for (k in PHONE_ONLY_STR) if (phone.has(k)) e.putString(k, phone.optString(k))
+            if (phone.has("fixedSpeed")) e.putFloat("fixedSpeed", phone.optDouble("fixedSpeed").toFloat())
+            phone.optJSONArray("appOff")?.let { a -> e.putStringSet("appOff", (0 until a.length()).map { a.optString(it) }.toSet()) }
+            e.apply()
+        }
+    }
+
     /** Switch to the saved pair whose learning language the subtitles are in. */
     var pairAuto: Boolean
         get() = p.getBoolean("pairAuto", true)
