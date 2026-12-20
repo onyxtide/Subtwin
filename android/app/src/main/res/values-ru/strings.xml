@@ -130,4 +130,5 @@
     <string name="third_check">Переводить на мой язык (%1$s)</string>
     <string name="note_no_subs">Субтитры не найдены. Включите субтитры в видеоприложении (например, «Аудио и субтитры» в Netflix): Subtwin читает их с экрана и не может их добавить.</string>
     <string name="note_no_subs_yt">Субтитры не найдены. Нажмите CC в плеере YouTube, чтобы включить их: Subtwin читает их с экрана и не может их добавить.</string>
+    <string name="voice_fallback">%1$s не ответил (%2$s). Пока читает голос телефона, а Subtwin снова попробует %1$s через минуту.</string>
 </resources>

@@ -130,4 +130,5 @@
     <string name="third_check">自分の言語に翻訳（%1$s）</string>
     <string name="note_no_subs">字幕が見つかりません。動画アプリで字幕をオンにしてください（例：Netflixの「音声と字幕」）。Subtwinは画面から字幕を読むので、字幕を追加することはできません。</string>
     <string name="note_no_subs_yt">字幕が見つかりません。YouTubeのプレーヤーでCCをタップしてオンにしてください。Subtwinは画面から字幕を読むので、字幕を追加することはできません。</string>
+    <string name="voice_fallback">%1$s が応答しませんでした（%2$s）。しばらくはスマホの音声で読み上げ、1分後にもう一度 %1$s を試します。</string>
 </resources>

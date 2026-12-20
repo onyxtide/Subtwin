@@ -221,6 +221,7 @@ class SubtwinService : AccessibilityService() {
         translator = Translator(prefs)
         speaker = Speaker(this, prefs)
         speaker.onError = { msg -> main.post { showNote(msg) } }
+        speaker.fallbackNote = getString(R.string.voice_fallback)
         Words.init(this)
         work.execute { Hsk.init(this) }
         work.execute { ZhDict.load(this) }

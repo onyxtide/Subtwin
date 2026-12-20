@@ -130,4 +130,5 @@
     <string name="third_check">Benim dilime çevir (%1$s)</string>
     <string name="note_no_subs">Altyazı bulunamadı. Video uygulamasında altyazıları aç (örneğin Netflix\'te Ses ve Altyazılar): Subtwin onları ekrandan okur, kendisi ekleyemez.</string>
     <string name="note_no_subs_yt">Altyazı bulunamadı. Açmak için YouTube oynatıcısında CC\'ye dokun: Subtwin onları ekrandan okur, kendisi ekleyemez.</string>
+    <string name="voice_fallback">%1$s yanıt vermedi (%2$s). Şimdilik telefonunun sesi okuyor; Subtwin bir dakika sonra %1$s\'i yeniden dener.</string>
 </resources>
