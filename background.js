@@ -3740,7 +3740,7 @@ async function deeplTargets(t) {
 //             patch bump: just a "NEW" badge on the icon (popup clears it).
 // Dev reloads report previousVersion === current version and stay silent.
 // Subtwin's own site: a feature update opens its "What's new" page
-// (updated.html, English or Chinese). Trailing slash: the page name is
+// (/updated, English or Chinese). Trailing slash: the page name is
 // appended to it.
 const SITE_URL = "https://subtwin.stream/";
 
@@ -3864,7 +3864,7 @@ chrome.runtime.onInstalled.addListener((details) => {
         const lang = loc ? (loc.toLowerCase().indexOf("zh") === 0 ? "zh" : "en") : uiLang();
         try {
           chrome.tabs.create({
-            url: SITE_URL + "updated.html?ver=" + cur + "&lang=" + lang + "&src=ext"
+            url: SITE_URL + "updated?ver=" + cur + "&lang=" + lang + "&src=ext"
           });
           return;
         } catch (_e) { /* fall through to the badge */ }
