@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.4. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.5. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
 ## 🆕 New in 1.8
 
@@ -24,6 +24,10 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 | 💬 **An offer, not a surprise** | When a video has no subtitle track, Subtwin asks once whether to read the picture. Picture reading is on by default only for bilibili; turn it on for YouTube, Vimeo or Crunchyroll in Settings, *Subtitles in the picture*. |
 
 When you update, Chrome asks for permission to read the four new sites. Netflix, Prime Video and Disney+ protect their picture, so it is never read there.
+
+**New in 1.8.5**
+
+- **Your AI model follows the conversation.** With your own AI model or DeepL, each line is now translated together with the two or three sentences before it and the translation they got. So "you", "she", "he" and polite or familiar address stay the same from line to line, and a name keeps the spelling it was given. This works while you watch, when Subtwin reads the picture, for your own language in third-language mode, and in the SRT download (each part starts with the end of the one before). After 20 seconds of silence the context starts fresh. Each request gets a few lines longer, so it costs slightly more with a paid model.
 
 **Fixed in 1.8.4**
 
