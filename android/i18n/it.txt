@@ -209,3 +209,6 @@ ocr_ja|Giapponese
 ocr_ko|Coreano
 ocr_deva|Hindi e altri devanagari
 ocr_area_hint|Per impostare l'area di lettura a mano: avvia un video, tocca Righe sul pannello, poi Area di lettura. Resta salvata per quell'app.
+skin_title|Aspetto di queste schermate
+skin_default|Predefinito
+about_credits2|Componenti dei caratteri: Make Me a Hanzi (LGPL-3.0). Frasi di esempio: Tatoeba (CC BY 2.0 FR).

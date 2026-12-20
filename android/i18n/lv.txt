@@ -1,0 +1,214 @@
+service_desc|Rāda dubultos subtitrus šādās valodās: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili. Tas nolasa subtitrus ekrānā tikai šajās lietotnēs. Jūsu rakstītais teksts nekad netiek lasīts, un teksta atpazīšanas ekrānuzņēmumi nekad netiek atstāti jūsu tālrunī.
+tab_start|Sākt
+tab_langs|Valodas
+tab_translate|Tulkošana
+tab_voice|Izrunātie paraksti
+tab_words|Vārdi
+status_on|Subtwin darbojas
+status_off|Subtwin ir izslēgts. Ieslēdziet to pieejamības iestatījumos.
+open_accessibility|Pieejamības iestatījumi
+open_app_info|Lietotnes informācija
+restricted_hint|Vai slēdzis ir pelēks? Atveriet lietotnes informāciju, pieskarieties trīs punktu izvēlnei, pēc tam “Atļaut ierobežotos iestatījumus” un mēģiniet vēlreiz.
+how_to|Atveriet YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vai bilibili un atskaņojiet kaut ko ar ieslēgtiem subtitriem. Subtwin parāda jūsu valodu, ko mācāties ar piņjinu, un jūsu valodu virs videoklipa. Pieskarieties vārdam tās kartītei, velciet paneli, lai to pārvietotu, saspiediet to, lai to palielinātu vai samazinātu, pieskarieties valodas mikroshēmai, lai pārslēgtu pārus.
+sw_enabled|Subtwin ieslēgts
+sw_learn|Parādiet mācību valodas līniju
+sw_mine|Parādiet manu valodu
+sw_reading|Rādīt pinjiņ / izrunu
+sw_reading_unknown|Tikai virs vārdiem es vēl nezinu
+text_size|Teksta lielums
+pairs_title|Jūsu valodu pāri
+pairs_hint|Vai mācāties vairāk nekā vienu valodu? Pievienojiet katram pāri. Pieskarieties mikroshēmai subtitru panelī, lai skatīšanās laikā pārslēgtos starp tiem.
+pair_learn|es mācos
+pair_mine|Mana valoda
+pair_add|Pievienot pāri
+pair_use|Izmantot
+pair_active|Lietošanā
+remove|Noņemt
+tr_provider|Tulkot līnijas ar
+ai_provider|AI vārdu kartēm un “Ask AI”
+ai_same|Tas pats, kas līniju tulkotājs
+group_free|Bezmaksas
+group_global|Globāli
+group_china|Ķīnas tirgus
+api_key|API atslēga
+model|Modelis
+voice|Balss
+server|Servera adrese (saderīga ar OpenAI, piemēram, http://192.168.1.10:11434/v1)
+get_key|Paņemiet atslēgu
+test|Pārbaude
+keys_note|Atslēgas paliek šajā tālrunī un tiek nosūtītas tikai jūsu izvēlētajam pakalpojumu sniedzējam.
+default_value|Noklusējums: %1$s
+sw_tts|Izrunātie paraksti ieslēgti
+tts_provider|Balss no
+tts_read|Izlasi
+tts_read_learn|Valodas apguves līnija
+tts_read_mine|Mana valodas līnija
+sw_tap_speak|Pasaki kādu vārdu, kad es tam pieskaros
+speed|Balss ātrums
+speed_follow|Sekojiet video
+load_voices|Ielādējiet manas balsis
+words_empty|Vēl nav vārdu. Pieskarieties vārdam apakšvirsrakstā un pēc tam Saglabāt vai Zināms.
+words_export|Eksportēt CSV
+known_badge|zināms
+card_listen|Klausies
+card_known|Zināms
+card_known_yes|Zināms ✓
+card_save|Saglabāt
+card_saved|Saglabāts ✓
+card_ask_ai|Jautājiet AI
+card_thinking|Domājot…
+version_label|versija %1$s
+words_exported|Fails saglabāts.
+words_export_failed|Nevarēja saglabāt failu.
+no_app|Neviena šī tālruņa lietotne nevar to atvērt.
+old_android|Šajā tālrunī darbojas operētājsistēma Android 10 vai vecāka versija: Netflix un Crunchyroll ir nepieciešama operētājsistēma Android 11, YouTube darbojas.
+diag_title|Diagnostika
+sw_diag|Rādīt statusa rindiņu panelī
+diag_hint|Pelēkā līnija norāda, ko redz Subtwin: lietotne, vai tā atrada atskaņotāju, ekrānuzņēmums un teksta atpazīšana. Nosūtiet to (vai ekrānuzņēmumu), ja kaut kas nedarbojas.
+share_diag|Kopīgojiet diagnostiku
+diag_empty|Vēl nekas nav ierakstīts. Vispirms atskaņojiet videoklipu ar subtitriem.
+pair_same|Izvēlieties divas dažādas valodas.
+pair_exists|Jums jau ir šis pāris.
+site_pick|No kuras platformas ir jūsu atslēga?
+server_optional|Servera adrese (noklusējuma vietā atstājiet tukšu)
+optional|(pēc izvēles)
+load_models|Ielādēt modeļus
+no_models|Pakalpojumu sniedzējs nenorādīja modeļus.
+tap_model|Pieskarieties modelim, lai to izmantotu.
+google_note|Bezmaksas, bez atslēgas. Ja Google saka "pārāk daudz pieprasījumu" (tas ierobežo aizņemtus tīklus), tālruņa tulkotājs kādu laiku pārņem darbu.
+device_note|Bezmaksas un bezsaistē, nekad nav ierobežots. Katra valoda tiek lejupielādēta vienu reizi (apmēram 30 MB). Kvalitāte ir zemāka par Google un AI modeļiem.
+ai_needs_llm|Pajautājiet, vai AI ir nepieciešams AI modelis: izvēlieties vienu šeit.
+speed_note|Sekojot videoklipam, tiek rādīta lietotāja Netflix ātruma poga un lietotāja YouTube ātruma izvēlne, kamēr tā ir atvērta.
+words_all|Visi
+words_study|Lai studētu
+words_known|Zināms
+words_search|Meklēt
+words_count|%1$d vārdi
+words_remove_q|Vai noņemt "%1$s" no vārdiem?
+cancel|Atcelt
+chip_voice_on|Balss ieslēgta
+chip_voice_off|Balss izslēgta
+card_close|Aizvērt
+note_phone_fallback|Google ir aizņemts, telefona tulks stāv.
+bg_opacity|Paneļa fons
+reset_position|Atiestatīt paneļa pozīciju
+reset_position_done|Panelis atgriežas noklusējuma vietā.
+sw_duck|Nolaidiet video, kamēr balss runā
+duck_hint|Android katras izrunātās rindas laikā pagriež video leju un dublē pēc tās. Ja lietotnes darbība tiek apturēta, izslēdziet to.
+azure_region|Reģions (piemēram, Rietumeiropa) vai pilna uzņēmēja
+tap_voice|Pieskarieties balsij, lai to izvēlētos, un pēc tam Testēt, lai to dzirdētu.
+tap_to_show|Pieskarieties, lai parādītu tulkojumu
+chip_lines|Līnijas
+lines_title|Pēdējās rindas
+lines_empty|Vēl nav rindu. Tie parādās šeit, kad tiek atskaņots videoklips.
+backup_save|Dublējiet vārdus
+backup_load|Atjaunot
+backup_hint|Dublējuma fails ir tāds pats kā paplašinājuma Chrome fails (Iestatījumi > Par), tāpēc vārdi tiek pārvietoti abos virzienos. Atjaunot pievieno vārdus un nekad tos nenoņem.
+backup_bad|Šis fails nav Subtwin dublējums.
+backup_done|Atjaunots. Pievienoti %1$d jauni vārdi.
+words_anki|Eksportēt Anki
+sw_recall|Slēpt manu valodu, līdz es tai pieskaros (aktīva atsaukšana)
+tone_colors|Ķīniešu toņu krāsas
+tone_off|Izslēgts
+tone_pinyin|Pinyin
+tone_both|Pinyin un rakstzīmes
+sw_pair_auto|Izvēlieties pāri pēc videoklipa valodas
+panel_width|Paneļa platums
+note_kept_off|Pārvietots virs subtitriem, tāpēc Subtwin joprojām var tos lasīt.
+prov_google|Google Tulkot (bezmaksas, bez atslēgas)
+prov_device|Tālruņa tulks (bezmaksas, bezsaistē)
+prov_custom|Pielāgots (ar OpenAI saderīgs)/vietējais AI
+tts_phone|Jūsu tālruņa balsis (bezmaksas)
+sw_third|Tulkot manā valodā, ja subtitri nav nevienā no manām valodām
+third_hint|Piemēram, tikai angļu subtitri, kamēr jūs mācāties ķīniešu valodu: ķīniešu valoda augšpusē un jūsu valoda zemāk. Pēc tam katra rindiņa tiek tulkota divreiz, tāpēc izmaksas (ar maksas AI modeli) un kavēšanās var palielināties. Izslēgts: subtitru valoda paliek zemāk. Kad tas notiek, panelī tiek rādīts tas pats lodziņš.
+third_check|Tulkot manā valodā (%1$s)
+note_no_subs|Subtitri nav atrasti. Ieslēdziet subtitrus video lietotnē (piemēram, audio un subtitrus lietotnē Netflix): Subtwin nolasa tos no ekrāna un nevar pievienot.
+note_no_subs_yt|Nav atrasts neviens paraksts. Pieskarieties CC lietotāja YouTube atskaņotājā, lai tos ieslēgtu: Subtwin nolasa tos no ekrāna un nevar pievienot.
+voice_fallback|%1$s neatbildēja (%2$s). Jūsu tālruņa balss pagaidām skan, un Subtwin pēc minūtes mēģina vēlreiz %1$s.
+tab_about|Par
+sw_card_pause|Apturiet video, kamēr ir atvērta vārda kartīte
+sw_shadow_pause|Pauze pēc katras rindas (lai to atkārtotu)
+pause_hint|Abi izmanto video lietotnes atskaņošanu un pauzi, piemēram, austiņu pogas. Lai turpinātu, video lietotnē nospiediet atskaņošanu.
+apps_title|Lietotnes
+apps_hint|Izslēdziet Subtwin vienai lietotnei un atstājiet to ieslēgtu pārējām.
+style_title|Līnijas stils
+style_default|Noklusējums
+style_cinema|Kino
+style_contrast|Augsts kontrasts
+style_warm|Silts
+style_custom|Pielāgots
+col_white|Balts
+col_gold|Zelts
+col_pale_yellow|Bāli dzeltens
+col_yellow|Dzeltens
+col_amber|Dzintars
+col_teal|Teal
+col_green|Zaļš
+col_coral|Koraļļi
+col_lilac|Ceriņi
+col_cream|Krēms
+style_learn_colour|Mācību valodas līnijas krāsa
+style_mine_colour|Mana valodas līnijas krāsa
+sw_outline|Ap burtiem tumša kontūra
+sw_mine_top|Mana valoda virs mācību līnijas
+font_label|Fonts
+font_default|Tālruņa noklusējuma
+font_sans|Bez serifa
+font_condensed|Kondensēts
+font_serif|Serifs
+font_mono|Monotelpa
+font_casual|Ikdienas
+font_cursive|Rokraksts
+copy_hint|Turiet nospiestu paneli, lai kopētu abas rindiņas.
+copied|Kopēts
+about_privacy|Vietnei Subtwin nav sava servera, un tas nekas netiek skaitīts. Subtitru teksts tiek izmantots tikai jūsu izvēlētajiem tulkošanas un balss pakalpojumiem, un jūsu atslēgas paliek šajā tālrunī.
+about_site|Tīmekļa vietne
+about_privacy_link|Privātuma politika
+about_extension|Chrome paplašinājums
+about_source|Avota kods
+about_feedback_title|Atsauksmes
+about_feedback|Atradāt kļūdu vai jums ir ideja? Rakstiet mums, tas nonāk tieši izstrādātājam.
+about_feedback_btn|Sūtiet atsauksmes
+support_title|Atbalsts Subtwin
+support_body|Subtwin ir bezmaksas un paliek bez maksas. Ja tas palīdz mācīties, neliels padoms to turpina.
+about_credits_title|Kredīti
+about_credits|Ķīniešu vārdnīca: CC-CEDICT (CC BY-SA 4.0). HSK līmeņi: pilnīgs HSK vārdu krājums. Teksta atpazīšana un bezsaistes tulkotājs: Google ML Kit, tālrunī.
+word_add_title|Pievienojiet vārdu
+word_add_hint|Vārds šādā valodā: %1$s
+word_add_btn|Pievienot
+words_removed|Noņemti %1$d vārdi
+undo|Atsaukt
+words_select|Izvēlieties
+words_select_done|Gatavs
+words_select_all|Atlasiet visu
+words_clear|Notīrīt šo sarakstu
+words_clear_q|Vai noņemt visus %1$d vārdus šajā sarakstā?
+backup_settings_hint|Dublējumkopijā tiek saglabāti arī jūsu iestatījumi (nekad nav jūsu atslēgas), un Restore tos ievieto atpakaļ.
+card_meaning|nozīmē
+card_sound|skaņu
+card_example|Piemērs: %1$s
+sw_word_ai|Izmantojiet manu AI modeli vārdu kartēm
+word_ai_hint|Izslēgts: atbild bezmaksas vārdnīcas. Ieslēgts: iepriekš minētais mākslīgā intelekta modelis katrai vārdu kartītei norāda tās lasījumu, nozīmi, teikuma piemēru un vārda izcelsmi. Katrs jauns vārds maksā nelielu pieprasījumu.
+phrase_hint|Nospiediet vārdu un velciet uz sāniem līdz frāzes pēdējam vārdam, lai meklētu visu frāzi.
+word_voice|Balss vārdiem
+word_voice_same|Tas pats, kas izrunātie paraksti
+word_voice_field|Balss vārdiem (pēc izvēles)
+word_voice_hint|Pieskarušies vārdi un vārdu saraksts izmanto šo balsi. Atstājiet balss lauku tukšu, lai izmantotu šim pakalpojumam paredzēto balss komplektu.
+area_btn|Lasīšanas zona
+area_hint|Velciet lodziņu uz subtitriem. Velciet tā malas, lai tas būtu piemērots.
+area_save|Saglabāt
+area_auto|Automātiski
+area_cancel|Atcelt
+ocr_title|Subtitru lasīšana no attēla
+ocr_local|Iebūvēts lasītājs (bezmaksas, bezsaistē)
+ocr_ai|Mans AI modelis (tam ir jālasa attēli)
+ocr_ai_hint|Netflix, Crunchyroll un citas lietotnes (nevis YouTube) tiek nolasītas no attēla. AI lasītājs lasa arī grieķu, kirilicas, arābu, taju un jebkuru citu rakstību un jautā modelim tikai tad, kad mainās rinda. Katra jauna rinda maksā nelielu pieprasījumu ar attēlu.
+ocr_auto|Burti: no valodas, kuru mācos
+ocr_zh|Ķīniešu un latīņu burti
+ocr_ja|japāņi
+ocr_ko|korejiešu
+ocr_deva|hindi un citi devanagari
+ocr_area_hint|Lai iestatītu lasīšanas apgabalu ar roku: atskaņojiet videoklipu, panelī pieskarieties Lines un pēc tam Lasīšanas apgabals. Tas tiek saglabāts šai lietotnei.
+skin_title|Šo ekrānu izskats
+skin_default|Noklusējums
+about_credits2|Rakstzīmju daļas: Make Me a Hanzi (LGPL-3.0). Teikumu piemēri: Tatoeba (CC BY 2.0 FR).

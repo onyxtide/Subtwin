@@ -45,14 +45,16 @@ class MainActivity : Activity() {
     private lateinit var tabs: LinearLayout
     private lateinit var scroller: ScrollView
     private var tab = 0
-    private val bg = Color.rgb(18, 14, 38)
-    private val card = Color.rgb(28, 22, 56)
-    private val ink = Color.rgb(236, 233, 248)
-    private val dim = Color.rgb(160, 152, 196)
-    private val coral = Color.rgb(242, 118, 107)
-    private val teal = Color.rgb(92, 200, 200)
+    // The skin's colours (Settings > About > Look), read once per screen build.
+    private var skin = Skins.ALL[0]
+    private val bg get() = skin.bg
+    private val card get() = skin.surface
+    private val ink get() = skin.txt
+    private val dim get() = skin.muted
+    private val coral get() = skin.accent
+    private val teal get() = skin.second
     private val gold = Color.rgb(255, 209, 102)
-    private val line = Color.rgb(48, 40, 90)
+    private val line get() = skin.line
     private val io = Executors.newSingleThreadExecutor()
     private var testSpeaker: Speaker? = null
     private val wordsListener: () -> Unit = { runOnUiThread { if (tab == 4) show(4, keepScroll = true) } }
@@ -76,6 +78,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
+        skin = Skins.get(prefs.uiSkin)
         Words.init(this)
         tab = savedInstanceState?.getInt("tab") ?: 0
         @Suppress("DEPRECATION")
@@ -335,8 +338,8 @@ class MainActivity : Activity() {
         // Explicit colours: on Samsung One UI the device theme drew a switch that is ON
         // almost black, invisible on this dark background, while OFF looked lit.
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-        thumbTintList = ColorStateList(states, intArrayOf(coral, Color.rgb(184, 178, 212)))
-        trackTintList = ColorStateList(states, intArrayOf(Color.argb(136, 242, 118, 107), Color.rgb(64, 56, 108)))
+        thumbTintList = ColorStateList(states, intArrayOf(coral, skin.muted))
+        trackTintList = ColorStateList(states, intArrayOf(Color.argb(136, Color.red(coral), Color.green(coral), Color.blue(coral)), skin.lineHi))
         setOnCheckedChangeListener { _, b -> onChange(b); SubtwinService.instance?.refresh() }
     })
 
@@ -344,7 +347,7 @@ class MainActivity : Activity() {
     private fun styled(sb: SeekBar): SeekBar = sb.apply {
         progressTintList = ColorStateList.valueOf(teal)
         thumbTintList = ColorStateList.valueOf(coral)
-        progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(64, 56, 108))
+        progressBackgroundTintList = ColorStateList.valueOf(skin.lineHi)
     }
 
     /** A provider's name in the app's language, for the ones whose name is a description. */
@@ -368,7 +371,7 @@ class MainActivity : Activity() {
         val e = EditText(this).apply {
             setText(value)
             this.hint = hint
-            setHintTextColor(Color.rgb(100, 94, 140))
+            setHintTextColor(skin.muted2)
             setTextColor(ink)
             textSize = 15f
             isSingleLine = true
@@ -591,6 +594,14 @@ class MainActivity : Activity() {
     private fun aboutTab() {
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (_: Exception) { "" }
         para(getString(R.string.version_label, version), ink, 16f)
+        heading(getString(R.string.skin_title))
+        spinner(Skins.ALL.map { it.name.ifBlank { getString(R.string.skin_default) } }, Skins.ALL.indexOf(skin).coerceAtLeast(0)) {
+            val id = Skins.ALL[it].id
+            if (id != prefs.uiSkin) {
+                prefs.uiSkin = id
+                recreate()
+            }
+        }
         para(getString(R.string.about_privacy))
         link(getString(R.string.about_site), "https://subtwin.stream")
         link(getString(R.string.about_privacy_link), "https://subtwin.stream/privacy")
@@ -610,6 +621,7 @@ class MainActivity : Activity() {
         link("Ko-fi", "https://ko-fi.com/mariokade")
         heading(getString(R.string.about_credits_title))
         para(getString(R.string.about_credits), dim, 12f)
+        para(getString(R.string.about_credits2), dim, 12f)
     }
 
     private fun langsTab() {

@@ -215,4 +215,7 @@
     <string name="ocr_ko">韩文</string>
     <string name="ocr_deva">印地语等天城文</string>
     <string name="ocr_area_hint">手动设置识别区域：播放视频，点面板上的“记录”，再点“识别区域”。会为该应用保存。</string>
+    <string name="skin_title">这些页面的外观</string>
+    <string name="skin_default">默认</string>
+    <string name="about_credits2">汉字部件：Make Me a Hanzi（LGPL-3.0）。例句：Tatoeba（CC BY 2.0 FR）。</string>
 </resources>

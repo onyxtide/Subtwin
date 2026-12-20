@@ -215,4 +215,7 @@
     <string name="ocr_ko">Корейский</string>
     <string name="ocr_deva">Хинди и другие деванагари</string>
     <string name="ocr_area_hint">Чтобы задать область чтения вручную: включите видео, нажмите Строки на панели, затем Область чтения. Она сохраняется для этого приложения.</string>
+    <string name="skin_title">Оформление этих экранов</string>
+    <string name="skin_default">По умолчанию</string>
+    <string name="about_credits2">Части иероглифов: Make Me a Hanzi (LGPL-3.0). Примеры предложений: Tatoeba (CC BY 2.0 FR).</string>
 </resources>

@@ -1,0 +1,214 @@
+service_desc|Menampilkan subtitel ganda pada YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili. Bunyinya subtitle di layar di dalam aplikasi ini saja. Teks yang Anda ketik tidak pernah terbaca, dan tangkapan layar untuk pengenalan teks tidak pernah keluar dari ponsel Anda.
+tab_start|Mulai
+tab_langs|Bahasa
+tab_translate|Terjemahan
+tab_voice|Keterangan Lisan
+tab_words|Kata-kata
+status_on|Subtwin sedang berjalan
+status_off|Subtwin tidak aktif. Aktifkan di pengaturan Aksesibilitas.
+open_accessibility|Pengaturan aksesibilitas
+open_app_info|Informasi aplikasi
+restricted_hint|Tombolnya berwarna abu-abu? Buka Info aplikasi, ketuk menu tiga titik, lalu "Izinkan pengaturan terbatas", dan coba lagi.
+how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.
+sw_enabled|Subtwin aktif
+sw_learn|Tunjukkan garis pembelajaran bahasa
+sw_mine|Tunjukkan bahasa saya
+sw_reading|Tampilkan pinyin / pengucapan
+sw_reading_unknown|Hanya kata-kata di atas yang saya belum tahu
+text_size|Ukuran teks
+pairs_title|Pasangan bahasa Anda
+pairs_hint|Belajar lebih dari satu bahasa? Tambahkan sepasang untuk masing-masing. Ketuk chip pada panel subtitle untuk beralih di antara keduanya saat Anda menonton.
+pair_learn|saya sedang belajar
+pair_mine|bahasa saya
+pair_add|Tambahkan pasangan
+pair_use|Gunakan
+pair_active|Sedang digunakan
+remove|Hapus
+tr_provider|Terjemahkan baris dengan
+ai_provider|AI untuk kartu kata dan "Tanya AI"
+ai_same|Sama seperti penerjemah baris
+group_free|Gratis
+group_global|Global
+group_china|pasar Cina
+api_key|Kunci API
+model|Model
+voice|Suara
+server|Alamat server (kompatibel dengan OpenAI, misalnya http://192.168.1.10:11434/v1)
+get_key|Dapatkan kuncinya
+test|Tes
+keys_note|Kunci tetap ada di ponsel ini dan hanya dikirim ke penyedia yang Anda pilih.
+default_value|Bawaan: %1$s
+sw_tts|Teks Lisan aktif
+tts_provider|Suara dari
+tts_read|Bacalah
+tts_read_learn|Garis pembelajaran bahasa
+tts_read_mine|Garis bahasa saya
+sw_tap_speak|Ucapkan satu kata saat saya mengetuknya
+speed|Kecepatan suara
+speed_follow|Ikuti videonya
+load_voices|Muat suaraku
+words_empty|Belum ada kata-kata. Ketuk kata dalam subtitle, lalu Simpan atau Diketahui.
+words_export|Ekspor CSV
+known_badge|diketahui
+card_listen|Dengar
+card_known|Diketahui
+card_known_yes|Diketahui ✓
+card_save|Simpan
+card_saved|Disimpan ✓
+card_ask_ai|Tanya AI
+card_thinking|Berpikir…
+version_label|versi %1$s
+words_exported|Berkas disimpan.
+words_export_failed|Tidak dapat menyimpan file.
+no_app|Tidak ada aplikasi di ponsel ini yang dapat membukanya.
+old_android|Ponsel ini menjalankan Android 10 atau lebih lama: Netflix dan Crunchyroll memerlukan Android 11, YouTube berfungsi.
+diag_title|Diagnostik
+sw_diag|Tampilkan baris status di panel
+diag_hint|Garis abu-abu menunjukkan apa yang dilihat Subtwin: aplikasi, apakah pemutar ditemukan, tangkapan layar, dan pengenalan teks. Kirimkan (atau tangkapan layar) jika ada yang tidak berfungsi.
+share_diag|Bagikan diagnostik
+diag_empty|Belum ada yang tercatat. Putar video dengan subtitle terlebih dahulu.
+pair_same|Pilih dua bahasa yang berbeda.
+pair_exists|Anda sudah memiliki pasangan ini.
+site_pick|Dari platform mana kunci Anda berasal?
+server_optional|Alamat server (biarkan kosong untuk default)
+optional|(opsional)
+load_models|Memuat model
+no_models|Penyedia tidak mencantumkan model.
+tap_model|Ketuk model untuk menggunakannya.
+google_note|Gratis, tanpa kunci. Jika Google mengatakan "terlalu banyak permintaan" (ini membatasi jaringan sibuk), penerjemah telepon akan mengambil alih untuk sementara waktu.
+device_note|Gratis dan offline, tarif tidak pernah dibatasi. Setiap bahasa diunduh satu kali (sekitar 30 MB). Kualitas di bawah Google dan model AI.
+ai_needs_llm|Tanyakan AI membutuhkan model AI: pilih satu di sini.
+speed_note|Ikuti video yang membaca tombol kecepatan Netflix dan menu kecepatan YouTube saat terbuka.
+words_all|Semua
+words_study|Untuk belajar
+words_known|Diketahui
+words_search|Cari
+words_count|%1$d kata
+words_remove_q|Hapus "%1$s" dari kata-kata Anda?
+cancel|Batalkan
+chip_voice_on|Suara aktif
+chip_voice_off|Suara mati
+card_close|Tutup
+note_phone_fallback|Google sedang sibuk, penerjemah telepon berdiri di depan.
+bg_opacity|Latar belakang panel
+reset_position|Atur ulang posisi panel
+reset_position_done|Panel kembali ke tempat defaultnya.
+sw_duck|Turunkan video saat suara berbicara
+duck_hint|Android mengecilkan video pada setiap kalimat yang diucapkan dan mencadangkannya setelahnya. Jika ada aplikasi yang menjeda, nonaktifkan ini.
+azure_region|Wilayah (misalnya Eropa Barat) atau tuan rumah penuh
+tap_voice|Ketuk suara untuk memilihnya, lalu Uji untuk mendengarnya.
+tap_to_show|Ketuk untuk menampilkan terjemahannya
+chip_lines|Garis
+lines_title|Baris terbaru
+lines_empty|Belum ada garis. Mereka muncul di sini saat video diputar.
+backup_save|Cadangkan kata-kata
+backup_load|Pulihkan
+backup_hint|File cadangannya sama dengan ekstensi Chrome (Pengaturan > Tentang), jadi kata-katanya berpindah ke dua arah. Pulihkan menambahkan kata-kata dan tidak pernah menghapus satu pun.
+backup_bad|File ini bukan cadangan Subtwin.
+backup_done|Pulih. %1$d kata baru ditambahkan.
+words_anki|Ekspor untuk Anki
+sw_recall|Sembunyikan bahasa saya sampai saya mengetuknya (penarikan kembali aktif)
+tone_colors|Warna nada Cina
+tone_off|Mati
+tone_pinyin|Pinyin
+tone_both|Pinyin dan karakter
+sw_pair_auto|Pilih pasangan berdasarkan bahasa video
+panel_width|Lebar panel
+note_kept_off|Dipindahkan ke atas subtitle, jadi Subtwin masih bisa membacanya.
+prov_google|Google Terjemahan (gratis, tanpa kunci)
+prov_device|Penerjemah telepon (gratis, offline)
+prov_custom|Khusus (kompatibel dengan OpenAI) / AI Lokal
+tts_phone|Suara ponsel Anda sendiri (gratis)
+sw_third|Terjemahkan ke dalam bahasa saya jika subtitle tidak ada dalam bahasa saya
+third_hint|Misalnya hanya teks bahasa Inggris saat Anda belajar bahasa Mandarin: Bahasa Mandarin di atas dan bahasa Anda di bawah. Setiap baris kemudian diterjemahkan dua kali, sehingga biaya (dengan model AI berbayar) dan penundaan mungkin meningkat. Mati: bahasa subtitle tetap di bawah. Panel menampilkan kotak yang sama ketika hal ini terjadi.
+third_check|Terjemahkan ke dalam bahasa saya (%1$s)
+note_no_subs|Tidak ada subtitle yang ditemukan. Mengaktifkan subtitel di aplikasi video (misalnya Audio & Subtitel di Netflix): Subtwin membacanya dari layar dan tidak dapat menambahkannya.
+note_no_subs_yt|Tidak ada keterangan yang ditemukan. Ketuk CC di pemutar YouTube untuk menyalakannya: Subtwin membacanya dari layar dan tidak dapat menambahkannya.
+voice_fallback|%1$s tidak menjawab (%2$s). Saat ini, suara ponsel Anda berbunyi, dan Subtwin mencoba %1$s lagi dalam satu menit.
+tab_about|Tentang
+sw_card_pause|Jeda video saat kartu kata terbuka
+sw_shadow_pause|Jeda setelah setiap baris (untuk mengulanginya)
+pause_hint|Keduanya menggunakan fitur putar dan jeda pada aplikasi video, seperti tombol headphone. Tekan putar di aplikasi video untuk melanjutkan.
+apps_title|Aplikasi
+apps_hint|Nonaktifkan Subtwin untuk satu aplikasi dan tetap aktifkan untuk aplikasi lainnya.
+style_title|Gaya garis
+style_default|Bawaan
+style_cinema|Bioskop
+style_contrast|Kontras tinggi
+style_warm|Hangat
+style_custom|Adat
+col_white|Putih
+col_gold|Emas
+col_pale_yellow|Kuning pucat
+col_yellow|Kuning
+col_amber|kuning
+col_teal|teal
+col_green|Hijau
+col_coral|Karang
+col_lilac|ungu
+col_cream|krim
+style_learn_colour|Warna garis bahasa pembelajaran
+style_mine_colour|Warna garis bahasa saya
+sw_outline|Garis gelap di sekitar huruf
+sw_mine_top|Bahasa saya di atas garis pembelajaran
+font_label|huruf
+font_default|Standar telepon
+font_sans|Sans serif
+font_condensed|kental
+font_serif|Serif
+font_mono|Ruang tunggal
+font_casual|Santai
+font_cursive|Tulisan tangan
+copy_hint|Tekan lama panel untuk menyalin kedua baris.
+copied|Disalin
+about_privacy|Subtwin tidak memiliki server sendiri dan tidak menghitung apa pun. Teks subtitle hanya berlaku untuk layanan terjemahan dan suara yang Anda pilih, dan kunci Anda tetap ada di ponsel ini.
+about_site|Situs web
+about_privacy_link|Kebijakan privasi
+about_extension|Chrome ekstensi
+about_source|Kode sumber
+about_feedback_title|Umpan balik
+about_feedback|Menemukan bug atau punya ide? Tulis kepada kami, langsung ke pengembang.
+about_feedback_btn|Kirim masukan
+support_title|Dukungan Subtwin
+support_body|Subtwin gratis dan tetap gratis. Jika itu membantu Anda belajar, tip kecil akan membuat Anda terus belajar.
+about_credits_title|Kredit
+about_credits|Kamus bahasa Mandarin: CC-CEDICT (CC BY-SA 4.0). HSK level: Lengkapi HSK Kosakata. Pengenalan teks dan penerjemah offline: Google ML Kit, di telepon.
+word_add_title|Tambahkan sebuah kata
+word_add_hint|Kata dalam %1$s
+word_add_btn|Tambahkan
+words_removed|%1$d kata dihapus
+undo|Membatalkan
+words_select|Pilih
+words_select_done|Selesai
+words_select_all|Pilih semua
+words_clear|Hapus daftar ini
+words_clear_q|Hapus semua %1$d kata dalam daftar ini?
+backup_settings_hint|Cadangan juga menyimpan pengaturan Anda (bukan kunci Anda), dan Pemulihan mengembalikannya.
+card_meaning|artinya
+card_sound|suara
+card_example|Contoh: %1$s
+sw_word_ai|Gunakan model AI saya untuk kartu kata
+word_ai_hint|Mati: jawaban kamus gratis. Aktif: model AI di atas memberikan bacaan, makna, contoh kalimat, dan asal kata pada setiap kartu kata. Setiap kata baru membutuhkan sedikit permintaan.
+phrase_hint|Tekan sebuah kata dan geser ke samping ke kata terakhir dari sebuah frase untuk mencari keseluruhan frase.
+word_voice|Suara untuk kata-kata
+word_voice_same|Sama seperti Teks Lisan
+word_voice_field|Suara untuk kata-kata (opsional)
+word_voice_hint|Kata-kata yang disadap dan daftar kata menggunakan suara ini. Biarkan kolom suara kosong untuk menggunakan kumpulan suara untuk layanan tersebut.
+area_btn|Baca daerah
+area_hint|Seret kotak ke subtitle. Tarik ujung-ujungnya agar pas.
+area_save|Simpan
+area_auto|Otomatis
+area_cancel|Batalkan
+ocr_title|Membaca subtitle dari gambar
+ocr_local|Pembaca bawaan (gratis, offline)
+ocr_ai|Model AI saya (harus membaca gambar)
+ocr_ai_hint|Netflix, Crunchyroll dan aplikasi lainnya (bukan YouTube) dibaca dari gambar. Pembaca AI juga membaca skrip Yunani, Sirilik, Arab, Thailand, dan skrip lainnya, dan menanyakan model Anda hanya ketika barisnya berubah. Setiap baris baru memerlukan permintaan kecil dengan gambar.
+ocr_auto|Surat: dari bahasa yang saya pelajari
+ocr_zh|Huruf Cina dan Latin
+ocr_ja|Jepang
+ocr_ko|Korea
+ocr_deva|Hindi dan Dewanagari lainnya
+ocr_area_hint|Untuk mengatur area baca secara manual: putar video, ketuk Garis pada panel, lalu Area baca. Itu disimpan untuk aplikasi itu.
+skin_title|Tampilan layar ini
+skin_default|Bawaan
+about_credits2|Bagian karakter: Make Me a Hanzi (LGPL-3.0). Contoh kalimat: Tatoeba (CC BY 2.0 FR).

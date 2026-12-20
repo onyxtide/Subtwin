@@ -1,0 +1,214 @@
+service_desc|Kettős feliratokat jelenít meg: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo és bilibili. Csak ezeken az alkalmazásokon belül olvassa be a képernyőn megjelenő feliratot. A beírt szöveget soha nem olvassa el a rendszer, és a szövegfelismerő képernyőképek soha nem hagyják el a telefont.
+tab_start|Indítsa el
+tab_langs|Nyelvek
+tab_translate|Fordítás
+tab_voice|Hangos feliratok
+tab_words|Szavak
+status_on|Subtwin fut
+status_off|Subtwin ki van kapcsolva. Kapcsolja be a Kisegítő lehetőségek beállításaiban.
+open_accessibility|Kisegítő lehetőségek beállításai
+open_app_info|Alkalmazásinformációk
+restricted_hint|Kiszürkült a kapcsoló? Nyissa meg az Alkalmazásinformációkat, koppintson a hárompontos menüre, majd a „Korlátozott beállítások engedélyezése” elemre, és próbálja újra.
+how_to|Nyissa meg a következőt: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vagy bilibili, és játsszon le valamit felirattal. A Subtwin megmutatja a pinyinnel tanult nyelvet és a saját nyelvedet a videón. Koppintson egy szóra a kártyájához, húzza a panelt a mozgatásához, csípje össze a nagyításhoz vagy kicsinyítéshez, koppintson a nyelvi chipre a párok váltásához.
+sw_enabled|Subtwin bekapcsolva
+sw_learn|Mutasd meg a tanulási nyelv sort
+sw_mine|Mutasd a nyelvemet
+sw_reading|Mutasd a pinjin / kiejtést
+sw_reading_unknown|Csak a fenti szavakat még nem tudom
+text_size|Szöveg mérete
+pairs_title|A nyelvpárok
+pairs_hint|Egynél több nyelvet tanulsz? Adjon hozzá egy párat mindegyikhez. Koppintson a feliratpanelen lévő chipre, hogy nézés közben váltson közöttük.
+pair_learn|tanulok
+pair_mine|Az én nyelvem
+pair_add|Pár hozzáadása
+pair_use|Használja
+pair_active|Használatban
+remove|Távolítsa el
+tr_provider|Fordítsa le a sorokat ezzel
+ai_provider|AI a szókártyákhoz és az „Ask AI”
+ai_same|Ugyanaz, mint a sorfordító
+group_free|Ingyenes
+group_global|Globális
+group_china|Kínai piac
+api_key|API kulcs
+model|Modell
+voice|Hang
+server|Szerver címe (OpenAI-kompatibilis, pl. http://192.168.1.10:11434/v1)
+get_key|Vegyen kulcsot
+test|Teszt
+keys_note|A kulcsok ezen a telefonon maradnak, és csak az Ön által választott szolgáltatóhoz küldjük el.
+default_value|Alapértelmezett: %1$s
+sw_tts|Hangos feliratok bekapcsolva
+tts_provider|Hang tőle
+tts_read|Olvasd fel
+tts_read_learn|A tanulás-nyelv vonal
+tts_read_mine|Nyelvvonalam
+sw_tap_speak|Mondjon egy szót, amikor megérintem
+speed|Hang sebessége
+speed_follow|Kövesse a videót
+load_voices|Töltsd fel a hangomat
+words_empty|Még nincsenek szavak. Koppintson egy szóra a feliratban, majd a Mentés vagy az Ismert lehetőségre.
+words_export|CSV exportálása
+known_badge|ismert
+card_listen|Figyelj
+card_known|Ismert
+card_known_yes|Ismert ✓
+card_save|Mentés
+card_saved|Mentve ✓
+card_ask_ai|Kérdezd meg az AI-t
+card_thinking|Gondolkodni…
+version_label|verzió: %1$s
+words_exported|A fájl mentve.
+words_export_failed|Nem sikerült menteni a fájlt.
+no_app|Ezen a telefonon egyetlen alkalmazás sem tudja megnyitni.
+old_android|Ezen a telefonon Android 10 vagy régebbi rendszer fut: Netflix és Crunchyroll Android 11-et igényel, a YouTube működik.
+diag_title|Diagnosztika
+sw_diag|Állapotsor megjelenítése a panelen
+diag_hint|A szürke vonal azt mutatja, amit Subtwin lát: az alkalmazást, hogy megtalálta-e a lejátszót, a képernyőképet és a szövegfelismerést. Küldje el (vagy egy képernyőképet), ha valami nem működik.
+share_diag|Diagnosztika megosztása
+diag_empty|Még nincs rögzítve semmi. Először játsszon le egy videót felirattal.
+pair_same|Válasszon két különböző nyelvet.
+pair_exists|Már megvan ez a pár.
+site_pick|Melyik platformról van a kulcsod?
+server_optional|Szerver címe (alapértelmezés esetén hagyja üresen)
+optional|(nem kötelező)
+load_models|Modellek betöltése
+no_models|A szolgáltató nem sorolt ​​fel modelleket.
+tap_model|Koppintson egy modellre a használatához.
+google_note|Ingyenes, kulcs nélkül. Ha a Google azt mondja, hogy "túl sok kérés" (ez korlátozza a forgalmas hálózatokat), a telefon fordítója átveszi egy ideig.
+device_note|Ingyenes és offline, soha nem korlátozott az arány. Minden nyelv egyszer tölthető le (kb. 30 MB). A minőség alacsonyabb, mint a Google és az AI modellek.
+ai_needs_llm|Kérdezze meg, hogy a mesterséges intelligencia modellre van szüksége: válasszon egyet itt.
+speed_note|Kövesse a videót: Netflix sebességgombja és YouTube sebességmenüje nyitva van.
+words_all|Mind
+words_study|Tanulni
+words_known|Ismert
+words_search|Keresés
+words_count|%1$d szó
+words_remove_q|Eltávolítja a „%1$s” kifejezést a szavai közül?
+cancel|Mégse
+chip_voice_on|Hang bekapcsolva
+chip_voice_off|Hang kikapcsolva
+card_close|Bezárás
+note_phone_fallback|Google elfoglalt, a telefon fordítója áll.
+bg_opacity|Panel háttér
+reset_position|A panel helyzetének visszaállítása
+reset_position_done|A panel visszaáll az alapértelmezett helyére.
+sw_duck|Engedje le a videót, miközben a hang beszél
+duck_hint|Az Android minden beszédsor alatt lehalkítja a videót, és utána visszaállítja. Ha helyette egy alkalmazás szünetel, kapcsolja ki.
+azure_region|Régió (például westeurope) vagy teljes fogadó
+tap_voice|Koppintson egy hangra a kiválasztásához, majd a Teszt meghallgatásához.
+tap_to_show|Koppintson a fordítás megjelenítéséhez
+chip_lines|Vonalak
+lines_title|Legutóbbi sorok
+lines_empty|Még nincsenek sorok. Itt jelennek meg a videó lejátszása közben.
+backup_save|Tartsa vissza a szavakat
+backup_load|Visszaállítás
+backup_hint|A biztonsági másolat fájl megegyezik a Chrome bővítményével (Beállítások > Névjegy), így a szavak mindkét irányba mozognak. A visszaállítás szavakat ad hozzá, és soha nem távolít el.
+backup_bad|Ez a fájl nem a(z) Subtwin biztonsági másolata.
+backup_done|Helyreállítva. %1$d új szó hozzáadva.
+words_anki|Exportálás ehhez: Anki
+sw_recall|Nyelvem elrejtése, amíg meg nem érintem (aktív visszahívás)
+tone_colors|Kínai tónusú színek
+tone_off|Ki
+tone_pinyin|Pinyin
+tone_both|Pinyin és karakterek
+sw_pair_auto|Válassza ki a párt a videó nyelve alapján
+panel_width|Panel szélessége
+note_kept_off|A feliratok fölé került, így Subtwin továbbra is elolvashatja őket.
+prov_google|Google Fordítás (ingyenes, kulcs nélkül)
+prov_device|Telefonos fordító (ingyenes, offline)
+prov_custom|Egyéni (OpenAI-kompatibilis) / Helyi AI
+tts_phone|A telefon saját hangja (ingyenes)
+sw_third|Fordítsa le az én nyelvemre, ha a feliratok egyik nyelvemen sem szerepelnek
+third_hint|Például csak angol feliratok, amíg kínaiul tanulsz: felül a kínai, alatta pedig az Ön nyelve. Ezután minden sort kétszer fordít le, így a költségek (fizetett mesterséges intelligencia modell esetén) és a késedelem növekedhet. Ki: a feliratok saját nyelve lent marad. A panel ugyanezt a mezőt mutatja, amikor ez megtörténik.
+third_check|Fordítás az én nyelvemre (%1$s)
+note_no_subs|Nem található felirat. Feliratok bekapcsolása a videóalkalmazásban (például hang és felirat a(z) Netflix alkalmazásban): Subtwin beolvassa őket a képernyőről, és nem tudja hozzáadni őket.
+note_no_subs_yt|Nem található felirat. Érintse meg a CC elemet YouTube lejátszójában a bekapcsoláshoz: Subtwin beolvassa őket a képernyőről, és nem tudja hozzáadni őket.
+voice_fallback|%1$s nem válaszolt (%2$s). Telefonjának saját hangja egyelőre olvas, és Subtwin egy perc múlva újra megpróbálja a következőt: %1$s.
+tab_about|Körülbelül
+sw_card_pause|A videó szüneteltetése, amíg egy szókártya nyitva van
+sw_shadow_pause|Szünet minden sor után (az ismétléshez)
+pause_hint|Mindkettő a videoalkalmazás lejátszását és szüneteltetését használja, például a fejhallgató gombjait. A folytatáshoz nyomja meg a lejátszást a videóalkalmazásban.
+apps_title|Alkalmazások elemre
+apps_hint|Kapcsolja ki a(z) Subtwin funkciót az egyik alkalmazásnál, és tartsa bekapcsolva a többinél.
+style_title|Vonalstílus
+style_default|Alapértelmezett
+style_cinema|Mozi
+style_contrast|Magas kontraszt
+style_warm|Meleg
+style_custom|Egyedi
+col_white|Fehér
+col_gold|Arany
+col_pale_yellow|Halványsárga
+col_yellow|Sárga
+col_amber|Amber
+col_teal|Kékeszöld
+col_green|zöld
+col_coral|Korall
+col_lilac|Lila
+col_cream|Krém
+style_learn_colour|Tanulási nyelv vonalszíne
+style_mine_colour|Nyelvvonalam színe
+sw_outline|Sötét körvonal a betűk körül
+sw_mine_top|A nyelvem a tanulási vonal felett
+font_label|Font
+font_default|Telefon alapértelmezett
+font_sans|Sans serif
+font_condensed|Sűrítve
+font_serif|Serif
+font_mono|Monospace
+font_casual|Alkalmi
+font_cursive|Kézírás
+copy_hint|Mindkét sor másolásához nyomja meg hosszan a panelt.
+copied|Másolva
+about_privacy|A(z) Subtwin nem rendelkezik saját szerverrel, és nem számít semmit. A feliratszöveg csak az Ön által kiválasztott fordítási és hangszolgáltatásokhoz szól, a kulcsok pedig ezen a telefonon maradnak.
+about_site|Weboldal
+about_privacy_link|Adatvédelmi szabályzat
+about_extension|Chrome bővítmény
+about_source|Forráskód
+about_feedback_title|Visszajelzés
+about_feedback|Hibát talált, vagy van ötlete? Írjon nekünk, egyenesen a fejlesztőhöz kerül.
+about_feedback_btn|Visszajelzés küldése
+support_title|Támogatás: Subtwin
+support_body|A(z) Subtwin ingyenes és továbbra is ingyenes. Ha ez segít a tanulásban, egy kis tipp megőrzi.
+about_credits_title|Kredit
+about_credits|Kínai szótár: CC-CEDICT (CC BY-SA 4.0). HSK szint: Teljes HSK szókincs. Szövegfelismerés és offline fordító: Google ML Kit, a telefonon.
+word_add_title|Adjon hozzá egy szót
+word_add_hint|Szó itt: %1$s
+word_add_btn|Hozzáadás
+words_removed|%1$d szó eltávolítva
+undo|Visszavonás
+words_select|Válassza ki
+words_select_done|Kész
+words_select_all|Válassza ki az összeset
+words_clear|Törölje ezt a listát
+words_clear_q|Eltávolítja mind a(z) %1$d szót a listából?
+backup_settings_hint|A biztonsági mentés a beállításokat is megőrzi (soha a kulcsait), a Visszaállítás pedig visszahelyezi azokat.
+card_meaning|jelentése
+card_sound|hangot
+card_example|Példa: %1$s
+sw_word_ai|Használja a mesterséges intelligencia modellemet a szókártyákhoz
+word_ai_hint|Ki: ingyenes szótárak válaszolnak. Be: a fenti AI-modell minden szókártyához megadja az olvasatát, a jelentését, egy példamondatot és azt, hogy a szó honnan származik. Minden új szó egy kis kérésbe kerül.
+phrase_hint|Nyomjon meg egy szót, és csúsztassa oldalra a kifejezés utolsó szavához a teljes kifejezés kikereséséhez.
+word_voice|Hang a szavakért
+word_voice_same|Ugyanaz, mint a hangos feliratok
+word_voice_field|Hang a szavakért (nem kötelező)
+word_voice_hint|A koppintott szavak és a szólista ezt a hangot használja. Hagyja üresen a hang mezőt az adott szolgáltatáshoz tartozó hangkészlet használatához.
+area_btn|Olvasási terület
+area_hint|Húzza a dobozt a feliratokra. Húzza el a széleit, hogy illeszkedjen.
+area_save|Mentés
+area_auto|Automatikus
+area_cancel|Mégse
+ocr_title|Felirat olvasása a képről
+ocr_local|Beépített olvasó (ingyenes, offline)
+ocr_ai|AI modellem (képeket kell olvasnia)
+ocr_ai_hint|A(z) Netflix, Crunchyroll és a többi alkalmazás (nem a(z) YouTube) olvasható a képről. Az AI olvasó görög, cirill, arab, thai és minden más írást is olvas, és csak akkor kérdez rá a modellre, ha a sor megváltozik. Minden új sor egy kis kérésbe kerül egy képpel.
+ocr_auto|Betűk: abból a nyelvből, amit tanulok
+ocr_zh|Kínai és latin betűk
+ocr_ja|japán
+ocr_ko|koreai
+ocr_deva|hindi és más dévanagari
+ocr_area_hint|Az olvasási terület kézzel történő beállítása: játsszon le egy videót, érintse meg a panelen a Vonalak, majd az Olvasási terület elemet. Ez az alkalmazás számára van megtartva.
+skin_title|A képernyők kinézete
+skin_default|Alapértelmezett
+about_credits2|Írásjegyek részei: Make Me a Hanzi (LGPL-3.0). Példamondatok: Tatoeba (CC BY 2.0 FR).

@@ -1,0 +1,214 @@
+service_desc|Rodo dvigubus subtitrus YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ir bilibili. Jis skaito subtitrus ekrane tik šiose programose. Įvedamas tekstas niekada neskaitomas, o teksto atpažinimo ekrano kopijos niekada nepalieka jūsų telefono.
+tab_start|Pradėti
+tab_langs|Kalbos
+tab_translate|Vertimas
+tab_voice|Ištarti antraštės
+tab_words|Žodžiai
+status_on|Subtwin veikia
+status_off|Subtwin išjungtas. Įjunkite jį pritaikymo neįgaliesiems nustatymuose.
+open_accessibility|Pritaikymo neįgaliesiems nustatymai
+open_app_info|Programos informacija
+restricted_hint|Perjungimas pilkas? Atidarykite programos informaciją, bakstelėkite trijų taškų meniu, tada „Leisti ribotus nustatymus“ ir bandykite dar kartą.
+how_to|Atidarykite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo arba bilibili ir paleiskite ką nors su subtitrais. Subtwin vaizdo įraše rodo jūsų mokymosi kalbą naudojant pinyin ir jūsų kalbą. Palieskite kortelės žodį, vilkite skydelį, kad jį perkeltumėte, suimkite, kad padidintumėte ar sumažintumėte, palieskite kalbos lustą, kad pakeistumėte poras.
+sw_enabled|Subtwin įjungta
+sw_learn|Parodykite mokymosi kalbos eilutę
+sw_mine|Parodyk mano kalbą
+sw_reading|Rodyti pinyin / tarimą
+sw_reading_unknown|Tik aukščiau žodžių aš dar nežinau
+text_size|Teksto dydis
+pairs_title|Jūsų kalbų poros
+pairs_hint|Moki daugiau nei vieną kalbą? Kiekvienam pridėkite porą. Bakstelėkite lustą subtitrų skydelyje, kad perjungtumėte juos žiūrėdami.
+pair_learn|aš mokausi
+pair_mine|Mano kalba
+pair_add|Pridėti porą
+pair_use|Naudokite
+pair_active|Naudojamas
+remove|Pašalinti
+tr_provider|Išverskite eilutes su
+ai_provider|AI žodžių kortelėms ir „Klauskite AI“
+ai_same|Tas pats kaip eilučių vertėjas
+group_free|Nemokama
+group_global|Pasaulinis
+group_china|Kinijos rinka
+api_key|API raktas
+model|Modelis
+voice|Balsas
+server|Serverio adresas (suderinamas su OpenAI, pvz., http://192.168.1.10:11434/v1)
+get_key|Gaukite raktą
+test|Testas
+keys_note|Raktai lieka šiame telefone ir siunčiami tik jūsų pasirinktam paslaugų teikėjui.
+default_value|Numatytasis: %1$s
+sw_tts|Įjungti sakytiniai antraštės
+tts_provider|Balsas iš
+tts_read|Perskaitykite
+tts_read_learn|Mokymosi kalbos linija
+tts_read_mine|Mano kalbos linija
+sw_tap_speak|Patarkite žodį, kai jį paliečiu
+speed|Balso greitis
+speed_follow|Sekite vaizdo įrašą
+load_voices|Įkelk mano balsus
+words_empty|Dar nėra žodžių. Bakstelėkite žodį subtitre, tada Išsaugoti arba Žinoma.
+words_export|Eksportuoti CSV
+known_badge|žinomas
+card_listen|Klausyk
+card_known|Žinomas
+card_known_yes|Žinomas ✓
+card_save|Išsaugoti
+card_saved|Išsaugota ✓
+card_ask_ai|Paklauskite AI
+card_thinking|Galvoju…
+version_label|versija %1$s
+words_exported|Failas išsaugotas.
+words_export_failed|Nepavyko išsaugoti failo.
+no_app|Jokia šio telefono programa negali to atidaryti.
+old_android|Šiame telefone veikia 10 ar senesnės versijos „Android“: Netflix ir Crunchyroll reikia „Android 11“, YouTube veikia.
+diag_title|Diagnostika
+sw_diag|Rodyti būsenos eilutę skydelyje
+diag_hint|Pilka linija nurodo, ką mato Subtwin: programa, ar ji rado grotuvą, ekrano kopiją ir teksto atpažinimą. Nusiųskite jį (arba ekrano kopiją), jei kažkas neveikia.
+share_diag|Bendrinkite diagnostiką
+diag_empty|Dar nieko neįrašyta. Pirmiausia paleiskite vaizdo įrašą su subtitrais.
+pair_same|Pasirinkite dvi skirtingas kalbas.
+pair_exists|Jūs jau turite šią porą.
+site_pick|Iš kokios platformos yra jūsų raktas?
+server_optional|Serverio adresas (numatytiesiems palikite tuščią)
+optional|(neprivaloma)
+load_models|Apkrovos modeliai
+no_models|Teikėjas nenurodė modelių.
+tap_model|Bakstelėkite modelį, kad jį naudotumėte.
+google_note|Laisvas, be rakto. Jei Google sako „per daug užklausų“ (tai riboja užimtus tinklus), telefoninis vertėjas kurį laiką perima viršų.
+device_note|Nemokamas ir neprisijungęs, niekada neribojamas. Kiekviena kalba atsisiunčiama vieną kartą (apie 30 MB). Kokybė žemesnė nei Google ir AI modeliai.
+ai_needs_llm|Paklauskite AI, reikia AI modelio: pasirinkite vieną čia.
+speed_note|Stebėkite vaizdo įrašą, kuriame rodomas Netflix greičio mygtukas ir YouTube greičio meniu, kai jis atidarytas.
+words_all|Visi
+words_study|Studijuoti
+words_known|Žinomas
+words_search|Ieškoti
+words_count|%1$d žodžiai
+words_remove_q|Pašalinti „%1$s“ iš žodžių?
+cancel|Atšaukti
+chip_voice_on|Balsas įjungtas
+chip_voice_off|Balsas išjungtas
+card_close|Uždaryti
+note_phone_fallback|Google užsiėmęs, telefoninis vertėjas stovi.
+bg_opacity|Skydelio fonas
+reset_position|Iš naujo nustatykite skydelio padėtį
+reset_position_done|Skydelis grįžta į numatytąją vietą.
+sw_duck|Nuleiskite vaizdo įrašą, kol kalba balsas
+duck_hint|„Android“ sumažina vaizdo įrašą kiekvienos sakytinės eilutės metu ir vėl sukuria po jos. Jei programa pristabdoma, išjunkite tai.
+azure_region|Regionas (pavyzdžiui, Vakarų Europa) arba pilnas šeimininkas
+tap_voice|Palieskite balsą, kad jį pasirinktumėte, tada Išbandyti, kad išgirstumėte.
+tap_to_show|Palieskite, kad būtų rodomas vertimas
+chip_lines|Linijos
+lines_title|Naujausios eilutės
+lines_empty|Dar nėra eilučių. Jie rodomi čia paleidžiant vaizdo įrašą.
+backup_save|Pakartokite žodžius
+backup_load|Atkurti
+backup_hint|Atsarginės kopijos failas yra toks pat kaip Chrome plėtinio (Nustatymai > Apie), todėl žodžiai juda abiem kryptimis. Atkūrimas prideda žodžių ir niekada nepašalina.
+backup_bad|Šis failas nėra Subtwin atsarginė kopija.
+backup_done|Atkurta. Pridėta naujų žodžių: %1$d.
+words_anki|Eksportuoti į Anki
+sw_recall|Slėpti mano kalbą, kol ją paliesiu (aktyvus prisiminimas)
+tone_colors|Kinijos tonų spalvos
+tone_off|Išjungta
+tone_pinyin|Pinyin
+tone_both|Pinyin ir personažai
+sw_pair_auto|Pasirinkite porą pagal vaizdo įrašo kalbą
+panel_width|Skydelio plotis
+note_kept_off|Perkelta virš subtitrų, todėl Subtwin vis tiek gali juos skaityti.
+prov_google|Google Versti (nemokamai, be rakto)
+prov_device|Telefono vertėjas (nemokamas, neprisijungęs)
+prov_custom|Pasirinktinis (suderinamas su OpenAI) / vietinis AI
+tts_phone|Jūsų telefono balsai (nemokami)
+sw_third|Išversti į mano kalbą, kai subtitrai nėra nė viena iš mano kalbų
+third_hint|Pavyzdžiui, tik anglų kalbos subtitrai, kol mokotės kinų: kinų kalba viršuje ir jūsų kalba žemiau. Tada kiekviena eilutė išverčiama du kartus, todėl kaina (su mokamu AI modeliu) ir delsimas gali padidėti. Išjungta: subtitrų kalba lieka žemiau. Kai tai atsitiks, skydelyje rodomas tas pats langelis.
+third_check|Išversti į mano kalbą (%1$s)
+note_no_subs|Subtitrų nerasta. Įjunkite subtitrus vaizdo įrašų programoje (pvz., garsas ir subtitrai Netflix): Subtwin nuskaito juos iš ekrano ir negali jų pridėti.
+note_no_subs_yt|Antraštės nerasta. Palieskite CC YouTube grotuve, kad juos įjungtumėte: Subtwin nuskaito juos iš ekrano ir negali jų pridėti.
+voice_fallback|%1$s neatsakė (%2$s). Kol kas skaitomas jūsų telefono balsas, o Subtwin po minutės vėl bando %1$s.
+tab_about|Apie
+sw_card_pause|Pristabdykite vaizdo įrašą, kol atidaryta žodžio kortelė
+sw_shadow_pause|Pauzė po kiekvienos eilutės (norėdami ją pakartoti)
+pause_hint|Abi naudoja vaizdo įrašų programos paleidimą ir pristabdymą, pavyzdžiui, ausinių mygtukus. Norėdami tęsti, vaizdo įrašų programoje paspauskite paleisti.
+apps_title|Programėlės
+apps_hint|Išjunkite Subtwin vienoje programoje ir palikite ją įjungtą kitoms.
+style_title|Linijinis stilius
+style_default|Numatytoji
+style_cinema|Kinas
+style_contrast|Didelis kontrastas
+style_warm|Šiltas
+style_custom|Pasirinktinis
+col_white|Baltas
+col_gold|Auksas
+col_pale_yellow|Šviesiai geltona
+col_yellow|Geltona
+col_amber|Gintaras
+col_teal|žalsvai mėlyna
+col_green|Žalia
+col_coral|Koralas
+col_lilac|Alyva
+col_cream|Kremas
+style_learn_colour|Mokymosi kalbos linijos spalva
+style_mine_colour|Mano kalbos linijos spalva
+sw_outline|Tamsūs kontūrai aplink raides
+sw_mine_top|Mano kalba virš mokymosi linijos
+font_label|Šriftas
+font_default|Telefonas pagal nutylėjimą
+font_sans|Sans serif
+font_condensed|Sutirštintas
+font_serif|Serifas
+font_mono|Monospace
+font_casual|Atsitiktinis
+font_cursive|Rašysena
+copy_hint|Norėdami nukopijuoti abi eilutes, ilgai paspauskite skydelį.
+copied|Nukopijuota
+about_privacy|Subtwin neturi savo serverio ir nieko neskaičiuoja. Subtitrų tekstas siunčiamas tik jūsų pasirinktoms vertimo ir balso paslaugoms, o raktai lieka šiame telefone.
+about_site|Svetainė
+about_privacy_link|Privatumo politika
+about_extension|Chrome plėtinys
+about_source|Šaltinio kodas
+about_feedback_title|Atsiliepimai
+about_feedback|Radote klaidą ar turite idėją? Rašykite mums, tai ateis tiesiai kūrėjui.
+about_feedback_btn|Siųsti atsiliepimą
+support_title|Palaikymas Subtwin
+support_body|Subtwin yra nemokama ir lieka nemokama. Jei tai padeda mokytis, nedidelis patarimas padės tai tęsti.
+about_credits_title|Kreditai
+about_credits|Kinų kalbos žodynas: CC-CEDICT (CC BY-SA 4.0). HSK lygiai: visas HSK žodynas. Teksto atpažinimas ir vertėjas neprisijungus: Google ML Kit, telefone.
+word_add_title|Pridėkite žodį
+word_add_hint|Žodis %1$s
+word_add_btn|Pridėti
+words_removed|Pašalinti %1$d žodžiai
+undo|Anuliuoti
+words_select|Pasirinkite
+words_select_done|Atlikta
+words_select_all|Pasirinkite viską
+words_clear|Išvalykite šį sąrašą
+words_clear_q|Pašalinti visus %1$d žodžius iš šio sąrašo?
+backup_settings_hint|Atsarginė kopija taip pat išsaugo jūsų nustatymus (niekada jūsų raktų), o Atkūrimas juos grąžina.
+card_meaning|prasmė
+card_sound|garsas
+card_example|Pavyzdys: %1$s
+sw_word_ai|Naudokite mano AI modelį žodžių kortelėms
+word_ai_hint|Išjungta: atsako nemokami žodynai. Įjungta: aukščiau pateiktas AI modelis kiekvienai žodžių kortelei pateikia savo skaitymą, reikšmes, sakinio pavyzdį ir žodžio kilmę. Kiekvienas naujas žodis kainuoja nedidelį prašymą.
+phrase_hint|Paspauskite žodį ir slyskite į šoną iki paskutinio frazės žodžio, kad surastumėte visą frazę.
+word_voice|Balsas žodžiams
+word_voice_same|Tas pats kaip sakytiniai antraštės
+word_voice_field|Balsas žodžiams (neprivaloma)
+word_voice_hint|Palietę žodžiai ir žodžių sąrašas naudoja šį balsą. Palikite balso lauką tuščią, kad galėtumėte naudoti tos paslaugos balso rinkinį.
+area_btn|Skaitymo sritis
+area_hint|Vilkite laukelį ant subtitrų. Vilkite jo kraštus, kad jis tilptų.
+area_save|Išsaugoti
+area_auto|Automatinis
+area_cancel|Atšaukti
+ocr_title|Subtitrų skaitymas iš nuotraukos
+ocr_local|Integruotas skaitytuvas (nemokamas, neprisijungęs)
+ocr_ai|Mano AI modelis (jis turi skaityti vaizdus)
+ocr_ai_hint|Netflix, Crunchyroll ir kitos programos (ne YouTube) nuskaitomos iš paveikslėlio. Dirbtinio intelekto skaitytuvas taip pat skaito graikų, kirilicos, arabų, tajų ir visus kitus raštus ir klausia jūsų modelio tik tada, kai pasikeičia eilutė. Kiekviena nauja eilutė kainuoja nedidelę užklausą su vaizdu.
+ocr_auto|Laiškai: iš kalbos, kurią mokausi
+ocr_zh|Kinų ir lotynų raidės
+ocr_ja|japonų
+ocr_ko|korėjiečių
+ocr_deva|hindi ir kiti devanagariai
+ocr_area_hint|Norėdami ranka nustatyti skaitymo sritį: paleiskite vaizdo įrašą, skydelyje palieskite Linijos, tada skaitymo sritis. Jis saugomas tai programai.
+skin_title|Šių ekranų išvaizda
+skin_default|Numatytoji
+about_credits2|Rašmenų dalys: Make Me a Hanzi (LGPL-3.0). Sakinių pavyzdžiai: Tatoeba (CC BY 2.0 FR).

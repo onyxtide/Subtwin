@@ -209,3 +209,6 @@ ocr_ja|Japonês
 ocr_ko|Coreano
 ocr_deva|Hindi e outros devanágari
 ocr_area_hint|Para definir a área de leitura à mão: reproduza um vídeo, toque em Linhas no painel e depois em Área de leitura. Ela fica salva para esse app.
+skin_title|Aparência destas telas
+skin_default|Padrão
+about_credits2|Partes dos caracteres: Make Me a Hanzi (LGPL-3.0). Frases de exemplo: Tatoeba (CC BY 2.0 FR).

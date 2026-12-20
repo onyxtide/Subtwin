@@ -1,0 +1,214 @@
+service_desc|Prikazuje dvostruke titlove preko YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Čita titlove na ekranu samo unutar ovih aplikacija. Tekst koji upisujete nikada se ne čita, a snimke zaslona za prepoznavanje teksta nikada ne napuštaju vaš telefon.
+tab_start|Start
+tab_langs|jezici
+tab_translate|Prijevod
+tab_voice|Govorni titlovi
+tab_words|riječi
+status_on|Subtwin je pokrenut
+status_off|Subtwin je isključen. Uključite ga u postavkama pristupačnosti.
+open_accessibility|Postavke pristupačnosti
+open_app_info|Informacije o aplikaciji
+restricted_hint|Prekidač zasivljen? Otvorite Informacije o aplikaciji, dodirnite izbornik s tri točke, zatim "Dopusti ograničene postavke" i pokušajte ponovno.
+how_to|Otvorite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ili bilibili i pustite nešto s uključenim titlovima. Subtwin prikazuje jezik koji učite s pinyinom i svoj jezik preko videozapisa. Dodirnite riječ za njegovu karticu, povucite ploču da je pomaknete, stisnite je da je povećate ili smanjite, dodirnite jezični čip da biste promijenili parove.
+sw_enabled|Subtwin uključeno
+sw_learn|Pokažite liniju za učenje jezika
+sw_mine|Pokaži moj jezik
+sw_reading|Prikaži pinyin / izgovor
+sw_reading_unknown|Samo gornje riječi još ne znam
+text_size|Veličina teksta
+pairs_title|Vaši jezični parovi
+pairs_hint|Učite više od jednog jezika? Dodajte par za svaku. Dodirnite čip na ploči titlova za prebacivanje između njih dok gledate.
+pair_learn|učim
+pair_mine|Moj jezik
+pair_add|Dodaj par
+pair_use|Koristite
+pair_active|U upotrebi
+remove|Ukloniti
+tr_provider|Prevedite retke pomoću
+ai_provider|AI za kartice s riječima i "Pitaj AI"
+ai_same|Isto kao prevoditelj linije
+group_free|besplatno
+group_global|Globalno
+group_china|kinesko tržište
+api_key|API ključ
+model|Model
+voice|Glas
+server|Adresa poslužitelja (OpenAI-kompatibilna, npr. http://192.168.1.10:11434/v1)
+get_key|Uzmi ključ
+test|test
+keys_note|Ključevi ostaju na ovom telefonu i šalju se samo pružatelju kojeg odaberete.
+default_value|Zadano: %1$s
+sw_tts|Govorni titlovi uključeni
+tts_provider|Glas iz
+tts_read|Pročitajte
+tts_read_learn|Linija za učenje jezika
+tts_read_mine|Moja jezična linija
+sw_tap_speak|Reci riječ kad je dodirnem
+speed|Brzina glasa
+speed_follow|Pratite video
+load_voices|Učitaj moje glasove
+words_empty|Još nema riječi. Dodirnite riječ u podnaslovu, zatim Spremi ili Poznato.
+words_export|Izvezi CSV
+known_badge|poznato
+card_listen|slušaj
+card_known|poznato
+card_known_yes|Poznato ✓
+card_save|spremiti
+card_saved|Spremljeno ✓
+card_ask_ai|Pitajte AI
+card_thinking|razmišljanje...
+version_label|verzija %1$s
+words_exported|Datoteka spremljena.
+words_export_failed|Nije moguće spremiti datoteku.
+no_app|Nijedna aplikacija na ovom telefonu to ne može otvoriti.
+old_android|Ovaj telefon pokreće Android 10 ili stariji: Netflix i Crunchyroll trebaju Android 11, YouTube radi.
+diag_title|Dijagnostika
+sw_diag|Prikaži statusnu liniju na ploči
+diag_hint|Siva linija govori što Subtwin vidi: aplikaciju, je li pronašla player, snimku zaslona i prepoznavanje teksta. Pošaljite (ili snimku zaslona) ako nešto ne radi.
+share_diag|Podijelite dijagnostiku
+diag_empty|Još ništa nije snimljeno. Najprije pustite video s titlovima.
+pair_same|Odaberite dva različita jezika.
+pair_exists|Već imate ovaj par.
+site_pick|S koje je platforme vaš ključ?
+server_optional|Adresa poslužitelja (ostavite prazno za zadanu)
+optional|(neobavezno)
+load_models|Učitaj modele
+no_models|Dobavljač nije naveo nijedan model.
+tap_model|Dodirnite model da biste ga upotrijebili.
+google_note|Besplatno, bez ključa. Ako Google kaže "previše zahtjeva" (ograničava zauzete mreže), telefonski prevoditelj preuzima neko vrijeme.
+device_note|Besplatno i izvanmrežno, nikad ograničena stopa. Svaki jezik preuzima se jednom (oko 30 MB). Kvaliteta je ispod Google i AI modela.
+ai_needs_llm|Ask AI treba AI model: odaberite jedan ovdje.
+speed_note|Pratite videozapis koji čita gumb za brzinu Netflix i izbornik brzine za YouTube dok je otvoren.
+words_all|sve
+words_study|Učiti
+words_known|poznato
+words_search|Traži
+words_count|%1$d riječi
+words_remove_q|Ukloniti "%1$s" iz svojih riječi?
+cancel|Odustani
+chip_voice_on|Glas uključen
+chip_voice_off|Isključen glas
+card_close|Zatvori
+note_phone_fallback|Google je zauzet, telefonski prevoditelj čeka.
+bg_opacity|Pozadina ploče
+reset_position|Ponovno postavite položaj ploče
+reset_position_done|Ploča se vraća na svoje zadano mjesto.
+sw_duck|Spustite video dok glas govori
+duck_hint|Android smanjuje video tijekom svake izgovorene linije i vraća ga nakon nje. Ako se aplikacija umjesto toga pauzira, isključite ovo.
+azure_region|Regija (na primjer zapadna Europa) ili puni domaćin
+tap_voice|Dodirnite glas da biste ga odabrali, zatim Testirajte da biste ga čuli.
+tap_to_show|Dodirnite za prikaz prijevoda
+chip_lines|Linije
+lines_title|Nedavni redovi
+lines_empty|Još nema redaka. Pojavljuju se ovdje tijekom reprodukcije videozapisa.
+backup_save|Sigurnosne kopije riječi
+backup_load|Vratiti
+backup_hint|Datoteka sigurnosne kopije ista je kao ekstenzija Chrome (Postavke > O), tako da se riječi pomiču u oba smjera. Vraćanje dodaje riječi i nikad ih ne uklanja.
+backup_bad|Ova datoteka nije sigurnosna kopija za Subtwin.
+backup_done|Obnovljena. %1$d novih riječi dodano.
+words_anki|Izvoz za Anki
+sw_recall|Sakrij moj jezik dok ga ne dodirnem (aktivno ponovno pozivanje)
+tone_colors|Kineske tonske boje
+tone_off|Isključeno
+tone_pinyin|Pinyin
+tone_both|Pinyin i znakovi
+sw_pair_auto|Odaberite par prema jeziku videozapisa
+panel_width|Širina panela
+note_kept_off|Premješteno iznad titlova, tako da ih Subtwin i dalje može čitati.
+prov_google|Google Prijevod (besplatno, bez ključa)
+prov_device|Telefonski prevoditelj (besplatno, izvan mreže)
+prov_custom|Prilagođeno (kompatibilno s OpenAI) / lokalni AI
+tts_phone|Vlastiti glasovi vašeg telefona (besplatno)
+sw_third|Prevedi na moj jezik ako titlovi nisu ni na jednom od mojih jezika
+third_hint|Na primjer, samo engleski titlovi dok učite kineski: kineski na vrhu, a vaš jezik ispod. Svaki se redak tada prevodi dvaput, tako da cijena (s plaćenim AI modelom) i kašnjenje mogu porasti. Isključeno: vlastiti jezik titlova ostaje ispod. Ploča prikazuje isti okvir kada se to dogodi.
+third_check|Prevedi na moj jezik (%1$s)
+note_no_subs|Nisu pronađeni titlovi. Uključite titlove u aplikaciji za videozapise (na primjer Audio i titlovi u Netflix): Subtwin ih čita sa zaslona i ne može ih dodati.
+note_no_subs_yt|Nisu pronađeni opisi. Dodirnite CC u playeru korisnika YouTube da ih uključite: Subtwin ih čita sa zaslona i ne može ih dodati.
+voice_fallback|%1$s nije odgovorio (%2$s). Glas vašeg telefona za sada čita, a Subtwin pokušava %1$s ponovno za minutu.
+tab_about|O
+sw_card_pause|Pauzirajte videozapis dok je otvorena kartica s riječima
+sw_shadow_pause|Pauza nakon svakog retka (za ponavljanje)
+pause_hint|Oba koriste reprodukciju i pauzu videoaplikacije, poput tipki na slušalicama. Pritisnite play u video aplikaciji za nastavak.
+apps_title|aplikacije
+apps_hint|Isključite Subtwin za jednu aplikaciju i ostavite ga uključenim za ostale.
+style_title|Stil linije
+style_default|Zadano
+style_cinema|kino
+style_contrast|Visoki kontrast
+style_warm|Topla
+style_custom|Custom
+col_white|Bijela
+col_gold|zlato
+col_pale_yellow|Blijedožuta
+col_yellow|Žuto
+col_amber|Jantar
+col_teal|Teal
+col_green|zelena
+col_coral|Koralj
+col_lilac|Jorgovan
+col_cream|vrhnje
+style_learn_colour|Boja linije jezika za učenje
+style_mine_colour|Boja moje jezične linije
+sw_outline|Tamni obris oko slova
+sw_mine_top|Moj jezik iznad linije učenja
+font_label|Font
+font_default|Zadani telefon
+font_sans|Sans serif
+font_condensed|Zgusnuto
+font_serif|Serif
+font_mono|Monospace
+font_casual|Ležerno
+font_cursive|Rukopis
+copy_hint|Dugo pritisnite ploču za kopiranje oba retka.
+copied|Kopirano
+about_privacy|Subtwin nema vlastiti poslužitelj i ništa se ne računa. Tekst podnaslova ide samo na prijevodne i glasovne usluge koje odaberete, a vaši ključevi ostaju na ovom telefonu.
+about_site|web stranica
+about_privacy_link|Politika privatnosti
+about_extension|Chrome proširenje
+about_source|Izvorni kod
+about_feedback_title|Povratne informacije
+about_feedback|Pronašli ste grešku ili imate ideju? Pišite nam, ide ravno razvojnom programeru.
+about_feedback_btn|Pošaljite povratne informacije
+support_title|Podrška Subtwin
+support_body|Subtwin je besplatan i ostaje besplatan. Ako vam pomaže u učenju, mali savjet će nastaviti.
+about_credits_title|Zasluge
+about_credits|Kineski rječnik: CC-CEDICT (CC BY-SA 4.0). HSK razine: Kompletan HSK vokabular. Prepoznavanje teksta i izvanmrežni prevoditelj: Google ML Kit, na telefonu.
+word_add_title|Dodajte riječ
+word_add_hint|Riječ na %1$s
+word_add_btn|Dodaj
+words_removed|Broj uklonjenih riječi: %1$d
+undo|Poništi
+words_select|Odaberite
+words_select_done|Gotovo
+words_select_all|Odaberite sve
+words_clear|Obriši ovaj popis
+words_clear_q|Ukloniti svih %1$d riječi na ovom popisu?
+backup_settings_hint|Sigurnosna kopija također čuva vaše postavke (nikada vaše ključeve), a Restore ih vraća.
+card_meaning|značenje
+card_sound|zvuk
+card_example|Primjer: %1$s
+sw_word_ai|Koristite moj AI model za kartice s riječima
+word_ai_hint|Isključeno: odgovor besplatnih rječnika. Uključeno: gornji model umjetne inteligencije svakoj kartici riječi daje njezino čitanje, značenja, primjer rečenice i odakle riječ dolazi. Svaka nova riječ košta mali zahtjev.
+phrase_hint|Pritisnite riječ i kliznite bočno do zadnje riječi fraze da biste potražili cijelu frazu.
+word_voice|Glas za riječi
+word_voice_same|Isto kao Govorni titlovi
+word_voice_field|Glas za riječi (neobavezno)
+word_voice_hint|Dodirnute riječi i popis riječi koriste ovaj glas. Ostavite glasovno polje prazno za korištenje glasovnog skupa za tu uslugu.
+area_btn|Očitajte područje
+area_hint|Povucite okvir na titlove. Povucite njegove rubove kako bi pristajao.
+area_save|spremiti
+area_auto|Automatski
+area_cancel|Odustani
+ocr_title|Čitanje titlova sa slike
+ocr_local|Ugrađeni čitač (besplatan, izvan mreže)
+ocr_ai|Moj AI model (mora čitati slike)
+ocr_ai_hint|Netflix, Crunchyroll i druge aplikacije (ne YouTube) čitaju se sa slike. AI čitač također čita grčko, ćirilično, arapsko, tajlandsko i svako drugo pismo, a vaš model pita samo kada se red promijeni. Svaki novi red košta mali zahtjev sa slikom.
+ocr_auto|Slova: iz jezika koji učim
+ocr_zh|kineska i latinična slova
+ocr_ja|japanski
+ocr_ko|korejski
+ocr_deva|hindski i drugi devanagari
+ocr_area_hint|Za ručno postavljanje područja za čitanje: reproducirajte video, dodirnite Linije na ploči, zatim područje za čitanje. Čuva se za tu aplikaciju.
+skin_title|Izgled ovih zaslona
+skin_default|Zadano
+about_credits2|Dijelovi znakova: Make Me a Hanzi (LGPL-3.0). Primjeri rečenica: Tatoeba (CC BY 2.0 FR).

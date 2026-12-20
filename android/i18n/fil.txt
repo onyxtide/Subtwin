@@ -1,0 +1,214 @@
+service_desc|Nagpapakita ng dalawahang subtitle sa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili. Binabasa nito ang subtitle sa screen sa loob ng mga app na ito lamang. Ang text na iyong tina-type ay hindi kailanman nababasa, at ang mga screenshot para sa pagkilala ng teksto ay hindi kailanman umaalis sa iyong telepono.
+tab_start|Magsimula
+tab_langs|Mga wika
+tab_translate|Pagsasalin
+tab_voice|Mga Binibigkas na Caption
+tab_words|Mga salita
+status_on|Ang Subtwin ay tumatakbo
+status_off|Naka-off ang Subtwin. I-on ito sa mga setting ng Accessibility.
+open_accessibility|Mga setting ng accessibility
+open_app_info|Impormasyon ng app
+restricted_hint|Naka-grey out? Buksan ang Impormasyon ng App, i-tap ang tatlong tuldok na menu, pagkatapos ay "Pahintulutan ang mga pinaghihigpitang setting," at subukang muli.
+how_to|Buksan ang YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili at maglaro ng isang bagay na may mga subtitle. Ipinapakita ng Subtwin ang iyong pag-aaral ng wika gamit ang pinyin at sarili mong wika sa video. I-tap ang isang salita para sa card nito, i-drag ang panel para ilipat ito, kurutin ito para palakihin o maliit ito, i-tap ang language chip para lumipat ng pares.
+sw_enabled|Subtwin sa
+sw_learn|Ipakita ang linya ng pag-aaral ng wika
+sw_mine|Ipakita ang aking wika
+sw_reading|Ipakita ang pinyin / pagbigkas
+sw_reading_unknown|Sa itaas lang ng mga salita ang hindi ko pa alam
+text_size|Laki ng text
+pairs_title|Ang iyong mga pares ng wika
+pairs_hint|Pag-aaral ng higit sa isang wika? Magdagdag ng isang pares para sa bawat isa. I-tap ang chip sa subtitle panel para magpalipat-lipat sa mga ito habang nanonood ka.
+pair_learn|nag-aaral ako
+pair_mine|wika ko
+pair_add|Magdagdag ng pares
+pair_use|Gamitin
+pair_active|Ginagamit
+remove|Alisin
+tr_provider|Magsalin ng mga linya gamit ang
+ai_provider|AI para sa mga word card at "Magtanong sa AI"
+ai_same|Kapareho ng tagasalin ng linya
+group_free|Libre
+group_global|Global
+group_china|merkado ng China
+api_key|API key
+model|Modelo
+voice|Boses
+server|Address ng server (OpenAI-compatible, hal. http://192.168.1.10:11434/v1)
+get_key|Kumuha ng susi
+test|Pagsubok
+keys_note|Mananatili ang mga susi sa teleponong ito at ipapadala lamang sa provider na pipiliin mo.
+default_value|Default: %1$s
+sw_tts|Naka-on ang Spoken Caption
+tts_provider|Boses mula sa
+tts_read|Basahin mo
+tts_read_learn|Ang linya ng pag-aaral ng wika
+tts_read_mine|Ang linya ng wika ko
+sw_tap_speak|Magsabi ng isang salita kapag tinapik ko ito
+speed|Bilis ng boses
+speed_follow|Sundan ang video
+load_voices|I-load ang aking mga boses
+words_empty|Wala pang salita. I-tap ang isang salita sa isang subtitle, pagkatapos ay I-save o Kilala.
+words_export|I-export ang CSV
+known_badge|kilala
+card_listen|Makinig
+card_known|Kilala
+card_known_yes|Kilala ✓
+card_save|I-save
+card_saved|Nai-save ✓
+card_ask_ai|Itanong mo kay AI
+card_thinking|Iniisip…
+version_label|bersyon %1$s
+words_exported|Na-save ang file.
+words_export_failed|Hindi ma-save ang file.
+no_app|Walang app sa teleponong ito ang makakapagbukas niyan.
+old_android|Ang teleponong ito ay nagpapatakbo ng Android 10 o mas matanda: Netflix at Crunchyroll ay nangangailangan ng Android 11, YouTube gumagana.
+diag_title|Mga diagnostic
+sw_diag|Magpakita ng linya ng katayuan sa panel
+diag_hint|Ang gray na linya ay nagsasabi kung ano ang nakikita ni Subtwin: ang app, nahanap man nito ang player, ang screenshot at ang text recognition. Ipadala ito (o isang screenshot) kung may hindi gumana.
+share_diag|Ibahagi ang mga diagnostic
+diag_empty|Wala pang naitatala. Mag-play muna ng video na may mga subtitle.
+pair_same|Pumili ng dalawang magkaibang wika.
+pair_exists|Mayroon ka na nitong pares.
+site_pick|Aling platform ang iyong susi?
+server_optional|Address ng server (iwang walang laman para sa default)
+optional|(opsyonal)
+load_models|Mag-load ng mga modelo
+no_models|Walang nakalistang modelo ang provider.
+tap_model|Mag-tap ng modelo para magamit ito.
+google_note|Libre, walang susi. Kung sinabi ni Google na "masyadong maraming kahilingan" (nililimitahan nito ang mga abalang network), ang tagasalin ng telepono ang papalit nang ilang sandali.
+device_note|Libre at offline, hindi kailanman limitado ang rate. Ang bawat wika ay nagda-download nang isang beses (mga 30 MB). Ang kalidad ay mas mababa sa Google at mga modelo ng AI.
+ai_needs_llm|Tanungin ang AI na nangangailangan ng modelo ng AI: pumili ng isa dito.
+speed_note|Sundin ang video na basahin ang speed button ni Netflix at ang speed menu ni YouTube habang ito ay bukas.
+words_all|Lahat
+words_study|Upang mag-aral
+words_known|Kilala
+words_search|Maghanap
+words_count|%1$d salita
+words_remove_q|Alisin ang "%1$s" sa iyong mga salita?
+cancel|Kanselahin
+chip_voice_on|Naka-on ang boses
+chip_voice_off|Naka-off ang boses
+card_close|Isara
+note_phone_fallback|Si Google ay abala, nakatayo ang tagasalin ng telepono.
+bg_opacity|Background ng panel
+reset_position|I-reset ang posisyon ng panel
+reset_position_done|Bumalik ang panel sa default na lugar nito.
+sw_duck|Ibaba ang video habang nagsasalita ang boses
+duck_hint|Ibinababa ng Android ang video sa bawat pasalitang linya at ibina-back up pagkatapos nito. Kung mag-pause na lang ang isang app, i-off ito.
+azure_region|Rehiyon (halimbawa westeurope) o buong host
+tap_voice|Mag-tap ng boses para piliin ito, pagkatapos ay Subukan upang marinig ito.
+tap_to_show|I-tap para ipakita ang pagsasalin
+chip_lines|Mga linya
+lines_title|Mga kamakailang linya
+lines_empty|Wala pang linya. Lumilitaw ang mga ito dito habang nagpe-play ang video.
+backup_save|I-back up ang mga salita
+backup_load|Ibalik
+backup_hint|Ang backup na file ay kapareho ng extension ng Chrome (Mga Setting > Tungkol), kaya ang mga salita ay gumagalaw sa magkabilang direksyon. Ang Restore ay nagdaragdag ng mga salita at hindi kailanman nag-aalis ng anuman.
+backup_bad|Ang file na ito ay hindi isang Subtwin backup.
+backup_done|Ibinalik. %1$d bagong salita ang idinagdag.
+words_anki|I-export para sa Anki
+sw_recall|Itago ang aking wika hanggang sa i-tap ko ito (active recall)
+tone_colors|Mga kulay ng tono ng Tsino
+tone_off|Naka-off
+tone_pinyin|Pinyin
+tone_both|Pinyin at mga character
+sw_pair_auto|Piliin ang pares ayon sa wika ng video
+panel_width|Lapad ng panel
+note_kept_off|Inilipat sa itaas ng mga subtitle, upang mabasa pa rin ni Subtwin ang mga ito.
+prov_google|Google Isalin (libre, walang susi)
+prov_device|Tagasalin ng telepono (libre, offline)
+prov_custom|Custom (OpenAI-compatible) / Lokal na AI
+tts_phone|Mga sariling boses ng iyong telepono (libre)
+sw_third|Isalin sa aking wika kapag ang mga subtitle ay wala sa aking mga wika
+third_hint|Halimbawa mga English subtitle lang habang nag-aaral ka ng Chinese: Chinese sa itaas at ang iyong wika sa ibaba. Ang bawat linya ay isasalin nang dalawang beses, kaya maaaring tumaas ang gastos (na may bayad na modelo ng AI) at pagkaantala. Naka-off: nananatili sa ibaba ang sariling wika ng mga subtitle. Ipinapakita ng panel ang parehong kahon kapag nangyari ito.
+third_check|Isalin sa aking wika (%1$s)
+note_no_subs|Walang nakitang mga subtitle. I-on ang mga subtitle sa video app (halimbawa Audio at Mga Subtitle sa Netflix): Binabasa ng Subtwin ang mga ito mula sa screen at hindi maidagdag ang mga ito.
+note_no_subs_yt|Walang nakitang mga caption. I-tap ang CC sa player ni YouTube upang i-on ang mga ito: Subtwin basahin ang mga ito mula sa screen at hindi maidagdag ang mga ito.
+voice_fallback|Hindi sumagot si %1$s (%2$s). Ang sariling boses ng iyong telepono ay nagbabasa sa ngayon, at sinubukan ni Subtwin ang %1$s muli sa isang minuto.
+tab_about|Tungkol sa
+sw_card_pause|I-pause ang video habang nakabukas ang isang word card
+sw_shadow_pause|I-pause pagkatapos ng bawat linya (upang ulitin ito)
+pause_hint|Parehong ginagamit ang pag-play at pag-pause ng video app, tulad ng mga headphone button. Pindutin ang play sa video app para magpatuloy.
+apps_title|Mga app
+apps_hint|I-off ang Subtwin para sa isang app at panatilihin itong naka-on para sa iba.
+style_title|Estilo ng linya
+style_default|Default
+style_cinema|Sinehan
+style_contrast|Mataas na contrast
+style_warm|Mainit
+style_custom|Custom
+col_white|Puti
+col_gold|ginto
+col_pale_yellow|Maputlang dilaw
+col_yellow|Dilaw
+col_amber|Amber
+col_teal|Teal
+col_green|Berde
+col_coral|Coral
+col_lilac|Lilac
+col_cream|Cream
+style_learn_colour|Kulay ng linya ng pag-aaral-wika
+style_mine_colour|Kulay ng linya ng wika ko
+sw_outline|Madilim na balangkas sa paligid ng mga titik
+sw_mine_top|Ang aking wika sa itaas ng linya ng pag-aaral
+font_label|Font
+font_default|Default ng telepono
+font_sans|Sans serif
+font_condensed|Naka-condensed
+font_serif|Serif
+font_mono|Monospace
+font_casual|Kaswal
+font_cursive|Sulat-kamay
+copy_hint|Pindutin nang matagal ang panel upang kopyahin ang parehong linya.
+copied|Kinopya
+about_privacy|Ang Subtwin ay walang sariling server at walang binibilang. Ang teksto ng subtitle ay napupunta lamang sa mga serbisyo ng pagsasalin at boses na pipiliin mo, at mananatili ang iyong mga susi sa teleponong ito.
+about_site|Website
+about_privacy_link|Patakaran sa privacy
+about_extension|Chrome extension
+about_source|Source code
+about_feedback_title|Feedback
+about_feedback|Nakahanap ng bug o may ideya? Sumulat sa amin, dumiretso ito sa developer.
+about_feedback_btn|Magpadala ng feedback
+support_title|Suportahan ang Subtwin
+support_body|Ang Subtwin ay libre at nananatiling libre. Kung makakatulong ito sa iyong matuto, ang isang maliit na tip ay nagpapanatili nito.
+about_credits_title|Mga kredito
+about_credits|Chinese na diksyunaryo: CC-CEDICT (CC BY-SA 4.0). HSK na antas: Kumpletuhin ang HSK Bokabularyo. Pagkilala sa teksto at ang offline na tagasalin: Google ML Kit, sa telepono.
+word_add_title|Magdagdag ng salita
+word_add_hint|Salita sa %1$s
+word_add_btn|Idagdag
+words_removed|%1$d (na) salita ang inalis
+undo|I-undo
+words_select|Pumili
+words_select_done|Tapos na
+words_select_all|Piliin lahat
+words_clear|I-clear ang listahang ito
+words_clear_q|Alisin ang lahat ng %1$d salita sa listahang ito?
+backup_settings_hint|Pinapanatili din ng backup ang iyong mga setting (hindi kailanman ang iyong mga susi), at ibinabalik ng Restore ang mga ito.
+card_meaning|ibig sabihin
+card_sound|tunog
+card_example|Halimbawa: %1$s
+sw_word_ai|Gamitin ang aking AI model para sa mga word card
+word_ai_hint|Naka-off: sagot ng mga libreng diksyunaryo. Naka-on: binibigyan ng modelo ng AI sa itaas ang bawat word card ng pagbasa nito, mga kahulugan, isang halimbawang pangungusap at kung saan nanggaling ang salita. Ang bawat bagong salita ay nagkakahalaga ng isang maliit na kahilingan.
+phrase_hint|Pindutin ang isang salita at i-slide patagilid sa huling salita ng isang parirala upang hanapin ang buong parirala.
+word_voice|Boses para sa mga salita
+word_voice_same|Pareho sa Spoken Caption
+word_voice_field|Boses para sa mga salita (opsyonal)
+word_voice_hint|Ang mga na-tap na salita at ang listahan ng salita ay gumagamit ng boses na ito. Iwanang walang laman ang voice field para gamitin ang voice set para sa serbisyong iyon.
+area_btn|Basahin ang lugar
+area_hint|I-drag ang kahon sa mga subtitle. I-drag ang mga gilid nito para magkasya.
+area_save|I-save
+area_auto|Awtomatiko
+area_cancel|Kanselahin
+ocr_title|Pagbabasa ng mga subtitle mula sa larawan
+ocr_local|Built-in na reader (libre, offline)
+ocr_ai|Ang aking modelo ng AI (dapat itong magbasa ng mga larawan)
+ocr_ai_hint|Binabasa ang Netflix, Crunchyroll at ang iba pang mga app (hindi YouTube) mula sa larawan. Ang AI reader ay nagbabasa rin ng Greek, Cyrillic, Arabic, Thai at lahat ng iba pang script, at nagtatanong lang sa iyong modelo kapag nagbago ang linya. Ang bawat bagong linya ay nagkakahalaga ng isang maliit na kahilingan na may isang imahe.
+ocr_auto|Mga liham: mula sa wikang natutunan ko
+ocr_zh|Mga letrang Tsino at Latin
+ocr_ja|Hapon
+ocr_ko|Koreano
+ocr_deva|Hindi at iba pang Devanagari
+ocr_area_hint|Para itakda ang read area sa pamamagitan ng kamay: mag-play ng video, i-tap ang Lines sa panel, pagkatapos ay Read area. Ito ay itinatago para sa app na iyon.
+skin_title|Itsura ng mga screen na ito
+skin_default|Default
+about_credits2|Mga bahagi ng karakter: Make Me a Hanzi (LGPL-3.0). Mga halimbawang pangungusap: Tatoeba (CC BY 2.0 FR).

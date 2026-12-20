@@ -215,4 +215,7 @@
     <string name="ocr_ko">Coreano</string>
     <string name="ocr_deva">Hindi e altri devanagari</string>
     <string name="ocr_area_hint">Per impostare l\'area di lettura a mano: avvia un video, tocca Righe sul pannello, poi Area di lettura. Resta salvata per quell\'app.</string>
+    <string name="skin_title">Aspetto di queste schermate</string>
+    <string name="skin_default">Predefinito</string>
+    <string name="about_credits2">Componenti dei caratteri: Make Me a Hanzi (LGPL-3.0). Frasi di esempio: Tatoeba (CC BY 2.0 FR).</string>
 </resources>

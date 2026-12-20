@@ -75,7 +75,17 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   show" pill until you tap it.
 - Tap a word: word card with pinyin, HSK 3.0 level, dictionary gloss
   (CC-CEDICT), translation, Listen, Known, Save and Ask AI. Saved words still to
-  study get a dotted gold underline wherever they come back.
+  study get a dotted gold underline wherever they come back. Chinese words also
+  show each character with its pinyin and meaning, and the parts it is built
+  from (which part gives the meaning and which the sound, or how it came to be;
+  Make Me a Hanzi data in `assets/zh_chars.tsv`, built by
+  `tools/build-zhchars.py`). An example sentence comes from Tatoeba. With "Use
+  my AI model for word cards" on (Translation tab), your AI model gives the
+  reading, meanings, an example and where the word comes from instead, and the
+  free sources stand in when it fails.
+- Phrase lookup: press a word and slide sideways to the last word of a phrase;
+  the card is for the whole phrase. Japanese verbs and adjectives stay one word
+  with their kana ending (食べ, 読んで), as in the extension.
 - Known words hide their pinyin (optional). Words tab: filter (Known, To study),
   search, listen, and CSV export to a file you pick (UTF-8 with BOM, so Excel
   shows every script) or a deck for Anki. Each saved word keeps the sentence it
@@ -89,12 +99,24 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   speed), and turns the video down while it speaks (Android audio ducking, can
   be switched off). Voices: the phone's own (free), OpenAI-compatible server,
   Gemini TTS, OpenAI TTS, Google Cloud TTS (Chirp 3 HD), Azure Speech,
-  ElevenLabs, Alibaba Qwen-TTS, with a tappable list of suggested voices. When a
+  ElevenLabs, Speechify, Fish Audio, Soniox, Alibaba Qwen-TTS, with a tappable
+  list of suggested voices. Words (tapped words, the word list) can have a voice
+  of their own. When a
   cloud voice fails, the phone's own voice reads instead and the cloud voice is
   tried again after a minute (longer if it keeps failing); the setting stays.
-- The app speaks English, Greek, Spanish, French, German, Italian, Portuguese,
-  Russian, Turkish, Japanese, Korean and Simplified Chinese. Strings other than
+- The app speaks the extension's 44 languages. English and Greek are written by
+  hand; Spanish, French, German, Italian, Portuguese, Russian, Turkish, Japanese,
+  Korean and Simplified Chinese were written for the app; the other 32 (0.9.0)
+  are a first pass by machine translation, to be improved. Strings other than
   English and Greek are built from `i18n/<lang>.txt` by `i18n/gen.py`.
+- Skins: the extension's six (Default, Neon Terminal, Ember, Mocha, Ink, Dusk)
+  for the app's own screens (About tab). The choice travels in the backup.
+- Reading from the picture (Start tab): the built-in reader (offline, free) or
+  your own AI model, which reads any script (Greek, Cyrillic, Arabic, Thai...)
+  and is asked only when the bright text in the subtitle strip changes, at most
+  every 1.5 seconds. The built-in reader's letters can be set by hand. The read
+  area can be set by hand for each app (play a video, Lines, Read area): drag the
+  box onto the subtitles and its edges to fit; Automatic goes back.
 - Translation: free Google by default. When Google answers "too many requests",
   the phone's offline translator (ML Kit) stands in; its languages download once
   on Wi-Fi. It can also be picked as the main translator. Or your own key for Gemini, Claude,
