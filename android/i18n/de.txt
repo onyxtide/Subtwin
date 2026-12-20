@@ -125,3 +125,90 @@ third_check|In meine Sprache übersetzen (%1$s)
 note_no_subs|Keine Untertitel gefunden. Schalte die Untertitel in der Video-App ein (zum Beispiel Audio und Untertitel bei Netflix): Subtwin liest sie vom Bildschirm und kann keine hinzufügen.
 note_no_subs_yt|Keine Untertitel gefunden. Tippe im YouTube-Player auf CC, um sie einzuschalten: Subtwin liest sie vom Bildschirm und kann keine hinzufügen.
 voice_fallback|%1$s hat nicht geantwortet (%2$s). Vorerst liest die Stimme deines Handys, und Subtwin versucht %1$s in einer Minute erneut.
+tab_about|Info
+sw_card_pause|Video pausieren, solange eine Wortkarte offen ist
+sw_shadow_pause|Nach jeder Zeile pausieren (zum Nachsprechen)
+pause_hint|Beides nutzt Wiedergabe und Pause der Video-App, wie die Tasten eines Kopfhörers. Drücke in der Video-App auf Wiedergabe, um weiterzumachen.
+apps_title|Apps
+apps_hint|Schalte Subtwin für eine App aus und lass es für die anderen an.
+style_title|Zeilenstil
+style_default|Standard
+style_cinema|Kino
+style_contrast|Hoher Kontrast
+style_warm|Warm
+style_custom|Eigener
+col_white|Weiß
+col_gold|Gold
+col_pale_yellow|Blassgelb
+col_yellow|Gelb
+col_amber|Bernstein
+col_teal|Türkis
+col_green|Grün
+col_coral|Koralle
+col_lilac|Flieder
+col_cream|Creme
+style_learn_colour|Farbe der Lernsprachen-Zeile
+style_mine_colour|Farbe der Zeile in meiner Sprache
+sw_outline|Dunkle Kontur um die Buchstaben
+sw_mine_top|Meine Sprache über der Lernzeile
+font_label|Schrift
+font_default|Standard des Handys
+font_sans|Serifenlos
+font_condensed|Schmal
+font_serif|Serifen
+font_mono|Festbreite
+font_casual|Locker
+font_cursive|Handschrift
+copy_hint|Halte das Panel lange gedrückt, um beide Zeilen zu kopieren.
+copied|Kopiert
+about_privacy|Subtwin hat keinen eigenen Server und zählt nichts. Untertiteltext geht nur an die Übersetzungs- und Sprachdienste, die du wählst, und deine Schlüssel bleiben auf diesem Handy.
+about_site|Website
+about_privacy_link|Datenschutz
+about_extension|Chrome-Erweiterung
+about_source|Quellcode
+about_feedback_title|Feedback
+about_feedback|Fehler gefunden oder eine Idee? Schreib uns, es geht direkt an den Entwickler.
+about_feedback_btn|Feedback senden
+support_title|Subtwin unterstützen
+support_body|Subtwin ist kostenlos und bleibt es. Wenn es dir beim Lernen hilft, hält ein kleines Trinkgeld es am Laufen.
+about_credits_title|Danksagung
+about_credits|Chinesisches Wörterbuch: CC-CEDICT (CC BY-SA 4.0). HSK-Stufen: Complete HSK Vocabulary. Texterkennung und Offline-Übersetzer: Google ML Kit, auf dem Handy.
+word_add_title|Wort hinzufügen
+word_add_hint|Wort auf %1$s
+word_add_btn|Hinzufügen
+words_removed|%1$d Wörter entfernt
+undo|Rückgängig
+words_select|Auswählen
+words_select_done|Fertig
+words_select_all|Alle auswählen
+words_clear|Diese Liste leeren
+words_clear_q|Alle %1$d Wörter dieser Liste entfernen?
+backup_settings_hint|Die Sicherung enthält auch deine Einstellungen (nie deine Schlüssel), und Wiederherstellen setzt sie zurück.
+card_meaning|Bedeutung
+card_sound|Laut
+card_example|Beispiel: %1$s
+sw_word_ai|Mein KI-Modell für Wortkarten nutzen
+word_ai_hint|Aus: kostenlose Wörterbücher antworten. An: das KI-Modell oben gibt jeder Wortkarte Aussprache, Bedeutungen, einen Beispielsatz und die Herkunft des Wortes. Jedes neue Wort kostet eine kleine Anfrage.
+phrase_hint|Drücke auf ein Wort und wische seitlich bis zum letzten Wort einer Wendung, um die ganze Wendung nachzuschlagen.
+word_voice|Stimme für Wörter
+word_voice_same|Wie die gesprochenen Untertitel
+word_voice_field|Stimme für Wörter (optional)
+word_voice_hint|Angetippte Wörter und die Wortliste nutzen diese Stimme. Lass das Feld leer, um die für diesen Dienst eingestellte Stimme zu nutzen.
+area_btn|Lesebereich
+area_hint|Zieh den Rahmen auf die Untertitel. Zieh an seinen Kanten, damit er passt.
+area_save|Speichern
+area_auto|Automatisch
+area_cancel|Abbrechen
+ocr_title|Untertitel aus dem Bild lesen
+ocr_local|Eingebauter Leser (kostenlos, offline)
+ocr_ai|Mein KI-Modell (es muss Bilder lesen)
+ocr_ai_hint|Netflix, Crunchyroll und die anderen Apps (nicht YouTube) werden aus dem Bild gelesen. Der KI-Leser liest auch Griechisch, Kyrillisch, Arabisch, Thai und jede andere Schrift und fragt dein Modell nur, wenn sich die Zeile ändert. Jede neue Zeile kostet eine kleine Anfrage mit Bild.
+ocr_auto|Schrift: nach der Lernsprache
+ocr_zh|Chinesisch und lateinische Schrift
+ocr_ja|Japanisch
+ocr_ko|Koreanisch
+ocr_deva|Hindi und andere Devanagari
+ocr_area_hint|Lesebereich von Hand setzen: Spiel ein Video ab, tippe im Panel auf Zeilen und dann auf Lesebereich. Er bleibt für diese App gespeichert.
+skin_title|Aussehen dieser Seiten
+skin_default|Standard
+about_credits2|Bestandteile der Schriftzeichen: Make Me a Hanzi (LGPL-3.0). Beispielsätze: Tatoeba (CC BY 2.0 FR).

@@ -1,0 +1,214 @@
+service_desc|Inaonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili. Inasoma manukuu kwenye skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe, na picha za skrini za utambuzi wa maandishi haziondoki kwenye simu yako.
+tab_start|Anza
+tab_langs|Lugha
+tab_translate|Tafsiri
+tab_voice|Manukuu Yanayotamkwa
+tab_words|Maneno
+status_on|Subtwin inaendeshwa
+status_off|Subtwin imezimwa. Iwashe katika mipangilio ya Ufikivu.
+open_accessibility|Mipangilio ya ufikivu
+open_app_info|Maelezo ya programu
+restricted_hint|Je, ungependa kubadili rangi ya kijivu? Fungua maelezo ya Programu, gusa menyu ya vitone tatu, kisha "Ruhusu mipangilio iliyowekewa vikwazo", na ujaribu tena.
+how_to|Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.
+sw_enabled|Subtwin imewashwa
+sw_learn|Onyesha mstari wa kujifunza-lugha
+sw_mine|Onyesha lugha yangu
+sw_reading|Onyesha pinyin / matamshi
+sw_reading_unknown|Maneno ya juu tu bado sijui
+text_size|Ukubwa wa maandishi
+pairs_title|Jozi za lugha zako
+pairs_hint|Je, unajifunza lugha zaidi ya moja? Ongeza jozi kwa kila mmoja. Gusa chipu kwenye paneli ya manukuu ili kubadilisha kati yao unapotazama.
+pair_learn|Ninajifunza
+pair_mine|Lugha yangu
+pair_add|Ongeza jozi
+pair_use|Tumia
+pair_active|Inatumika
+remove|Ondoa
+tr_provider|Tafsiri mistari na
+ai_provider|AI kwa kadi za maneno na "Uliza AI"
+ai_same|Sawa na mtafsiri wa mstari
+group_free|Bure
+group_global|Ulimwenguni
+group_china|Soko la China
+api_key|Kitufe cha API
+model|Mfano
+voice|Sauti
+server|Anwani ya seva (OpenAI-patanifu, k.m. http://192.168.1.10:11434/v1)
+get_key|Pata ufunguo
+test|Mtihani
+keys_note|Vifunguo hukaa kwenye simu hii na hutumwa kwa mtoa huduma unayemchagua pekee.
+default_value|Chaguomsingi: %1$s
+sw_tts|Manukuu Yanayozungumzwa yamewashwa
+tts_provider|Sauti kutoka
+tts_read|Soma
+tts_read_learn|Mstari wa kujifunza-lugha
+tts_read_mine|Mstari wa lugha yangu
+sw_tap_speak|Sema neno ninapoigonga
+speed|Kasi ya sauti
+speed_follow|Fuata video
+load_voices|Pakia sauti zangu
+words_empty|Hakuna maneno bado. Gusa neno katika manukuu, kisha Hifadhi au Ujulikane.
+words_export|Hamisha CSV
+known_badge|inayojulikana
+card_listen|Sikiliza
+card_known|Inajulikana
+card_known_yes|Inajulikana ✓
+card_save|Hifadhi
+card_saved|Imehifadhiwa ✓
+card_ask_ai|Uliza AI
+card_thinking|Kufikiri...
+version_label|toleo %1$s
+words_exported|Faili imehifadhiwa.
+words_export_failed|Haikuweza kuhifadhi faili.
+no_app|Hakuna programu kwenye simu hii inayoweza kufungua hiyo.
+old_android|Simu hii inatumia Android 10 au zaidi: Netflix na Crunchyroll inahitaji Android 11, YouTube inafanya kazi.
+diag_title|Uchunguzi
+sw_diag|Onyesha mstari wa hali kwenye paneli
+diag_hint|Mstari wa kijivu unasema kile Subtwin huona: programu, iwe imepata kichezaji, picha ya skrini na utambuzi wa maandishi. Itume (au picha ya skrini) ikiwa kitu haifanyi kazi.
+share_diag|Shiriki uchunguzi
+diag_empty|Bado hakuna kilichorekodiwa. Cheza video iliyo na manukuu kwanza.
+pair_same|Chagua lugha mbili tofauti.
+pair_exists|Tayari unayo jozi hii.
+site_pick|Ufunguo wako unatokana na jukwaa lipi?
+server_optional|Anwani ya seva (acha tupu kwa chaguo-msingi)
+optional|(si lazima)
+load_models|Pakia mifano
+no_models|Mtoa huduma hakuorodhesha mifano yoyote.
+tap_model|Gusa muundo ili uutumie.
+google_note|Bure, hakuna ufunguo. Ikiwa Google inasema "maombi mengi" (inapunguza mitandao yenye shughuli nyingi), kitafsiri simu huchukua muda.
+device_note|Bila malipo na nje ya mtandao, kamwe usiweke kiwango kikomo. Kila lugha hupakuliwa mara moja (takriban MB 30). Ubora uko chini ya Google na miundo ya AI.
+ai_needs_llm|Uliza AI inahitaji modeli ya AI: chagua moja hapa.
+speed_note|Fuata video inasoma kitufe cha kasi cha Netflix na menyu ya kasi ya YouTube wakati imefunguliwa.
+words_all|Wote
+words_study|Kusoma
+words_known|Inajulikana
+words_search|Tafuta
+words_count|%1$d maneno
+words_remove_q|Ungependa kuondoa "%1$s" kutoka kwa maneno yako?
+cancel|Ghairi
+chip_voice_on|Sauti imewashwa
+chip_voice_off|Sauti imezimwa
+card_close|Funga
+note_phone_fallback|Google ana shughuli nyingi, mtafsiri wa simu amesimama.
+bg_opacity|Mandharinyuma ya paneli
+reset_position|Weka upya nafasi ya kidirisha
+reset_position_done|Paneli hurudi mahali pake chaguomsingi.
+sw_duck|Punguza video wakati sauti inazungumza
+duck_hint|Android hukata video wakati wa kila mstari unaozungumzwa na kuhifadhi nakala baada yake. Ikiwa programu itasitisha badala yake, zima hii.
+azure_region|Mkoa (kwa mfano Westeurope) au mwenyeji kamili
+tap_voice|Gusa sauti ili uichukue, kisha Ijaribu ili kuisikia.
+tap_to_show|Gusa ili kuonyesha tafsiri
+chip_lines|Mistari
+lines_title|Mistari ya hivi karibuni
+lines_empty|Hakuna mistari bado. Zinaonekana hapa video inapocheza.
+backup_save|Hifadhi maneno
+backup_load|Rejesha
+backup_hint|Faili ya chelezo ni sawa na ya Chrome kiendelezi (Mipangilio > Kuhusu), kwa hivyo maneno husogea pande zote mbili. Rejesha huongeza maneno na kamwe hauondoi yoyote.
+backup_bad|Faili hii si hifadhi ya Subtwin.
+backup_done|Imerejeshwa. %1$d maneno mapya yameongezwa.
+words_anki|Hamisha kwa Anki
+sw_recall|Ficha lugha yangu hadi niiguse (kumbuka kikamilifu)
+tone_colors|Rangi za sauti za Kichina
+tone_off|Imezimwa
+tone_pinyin|Pinyin
+tone_both|Pinyin na wahusika
+sw_pair_auto|Chagua jozi kulingana na lugha ya video
+panel_width|Upana wa paneli
+note_kept_off|Imesogezwa juu ya manukuu, ili Subtwin bado aweze kuyasoma.
+prov_google|Google Tafsiri (bila malipo, hakuna ufunguo)
+prov_device|Kitafsiri cha simu (bila malipo, nje ya mtandao)
+prov_custom|Maalum (OpenAI-inayotangamana) / AI ya Ndani
+tts_phone|Sauti za simu yako mwenyewe (bila malipo)
+sw_third|Tafsiri katika lugha yangu wakati manukuu hayapo katika mojawapo ya lugha zangu
+third_hint|Kwa mfano manukuu ya Kiingereza pekee huku unajifunza Kichina: Kichina juu na lugha yako hapa chini. Kisha kila mstari hutafsiriwa mara mbili, hivyo gharama (na mfano wa kulipwa wa AI) na kuchelewa kunaweza kuongezeka. Imezimwa: lugha ya manukuu yenyewe inasalia hapa chini. Paneli inaonyesha kisanduku sawa wakati hii inafanyika.
+third_check|Tafsiri kwa lugha yangu (%1$s)
+note_no_subs|Hakuna manukuu yaliyopatikana. Washa manukuu katika programu ya video (kwa mfano Sauti na Manukuu katika Netflix): Subtwin huyasoma kutoka kwenye skrini na hawezi kuyaongeza.
+note_no_subs_yt|Hakuna manukuu yaliyopatikana. Gusa CC katika kichezaji cha YouTube ili kukiwasha: Subtwin anazisoma kutoka kwenye skrini na hawezi kuziongeza.
+voice_fallback|%1$s hakujibu (%2$s). Sauti ya simu yako yenyewe inasomeka kwa sasa, na Subtwin inajaribu %1$s tena baada ya dakika moja.
+tab_about|Kuhusu
+sw_card_pause|Sitisha video wakati kadi ya neno imefunguliwa
+sw_shadow_pause|Sitisha baada ya kila mstari (kuirudia)
+pause_hint|Zote mbili hutumia uchezaji na kusitisha programu ya video, kama vile vitufe vya vipokea sauti vinavyobanwa kichwani. Bonyeza cheza katika programu ya video ili kuendelea.
+apps_title|Programu
+apps_hint|Zima Subtwin kwa programu moja na uiwashe kwa zingine.
+style_title|Mtindo wa mstari
+style_default|Chaguomsingi
+style_cinema|Sinema
+style_contrast|Tofauti ya juu
+style_warm|Joto
+style_custom|Desturi
+col_white|Nyeupe
+col_gold|Dhahabu
+col_pale_yellow|Rangi ya manjano
+col_yellow|Njano
+col_amber|Amber
+col_teal|Teal
+col_green|Kijani
+col_coral|Matumbawe
+col_lilac|Lilaki
+col_cream|Cream
+style_learn_colour|Rangi ya mstari wa lugha ya kujifunza
+style_mine_colour|Rangi ya mstari wa lugha yangu
+sw_outline|Muhtasari wa giza kuzunguka herufi
+sw_mine_top|Lugha yangu juu ya mstari wa kujifunza
+font_label|Fonti
+font_default|Simu chaguo-msingi
+font_sans|Sans serif
+font_condensed|Imefupishwa
+font_serif|Serif
+font_mono|Nafasi moja
+font_casual|Kawaida
+font_cursive|Kuandika kwa mkono
+copy_hint|Bonyeza kidirisha kwa muda mrefu ili kunakili mistari yote miwili.
+copied|Imenakiliwa
+about_privacy|Subtwin haina seva yake mwenyewe na haihesabu chochote. Maandishi ya manukuu huenda tu kwa tafsiri na huduma za sauti unazochagua, na funguo zako hukaa kwenye simu hii.
+about_site|Tovuti
+about_privacy_link|Sera ya faragha
+about_extension|Chrome kiendelezi
+about_source|Msimbo wa chanzo
+about_feedback_title|Maoni
+about_feedback|Je, umepata mdudu au una wazo? Tuandikie, huenda moja kwa moja kwa msanidi programu.
+about_feedback_btn|Tuma maoni
+support_title|Usaidizi Subtwin
+support_body|Subtwin ni bure na hukaa bila malipo. Ikikusaidia kujifunza, kidokezo kidogo huifanya iendelee.
+about_credits_title|Mikopo
+about_credits|Kamusi ya Kichina: CC-CEDICT (CC BY-SA 4.0). HSK viwango: Kamilisha HSK Msamiati. Utambuzi wa maandishi na mtafsiri wa nje ya mtandao: Google ML Kit, kwenye simu.
+word_add_title|Ongeza neno
+word_add_hint|Neno katika %1$s
+word_add_btn|Ongeza
+words_removed|Maneno %1$d yameondolewa
+undo|Tendua
+words_select|Chagua
+words_select_done|Imekamilika
+words_select_all|Chagua zote
+words_clear|Futa orodha hii
+words_clear_q|Ungependa kuondoa maneno %1$d yote katika orodha hii?
+backup_settings_hint|Hifadhi rudufu pia huweka mipangilio yako (kamwe funguo zako), na Rejesha huziweka tena.
+card_meaning|maana
+card_sound|sauti
+card_example|Mfano: %1$s
+sw_word_ai|Tumia kielelezo changu cha AI kwa kadi za maneno
+word_ai_hint|Imezimwa: jibu la bure la kamusi. Washa: kielelezo cha AI hapo juu kinaipa kila kadi ya neno usomaji wake, maana, sentensi ya mfano na mahali neno hilo linatoka. Kila neno jipya linagharimu ombi dogo.
+phrase_hint|Bonyeza neno na telezesha kando hadi neno la mwisho la kishazi ili kuangalia kishazi kizima.
+word_voice|Sauti kwa maneno
+word_voice_same|Sawa na Manukuu Yanayotamkwa
+word_voice_field|Sauti kwa maneno (si lazima)
+word_voice_hint|Maneno yaliyogongwa na orodha ya maneno hutumia sauti hii. Acha sehemu ya sauti ikiwa tupu ili kutumia seti ya sauti kwa huduma hiyo.
+area_btn|Eneo la kusoma
+area_hint|Buruta kisanduku kwenye manukuu. Buruta kingo zake ili kuifanya iwe sawa.
+area_save|Hifadhi
+area_auto|Otomatiki
+area_cancel|Ghairi
+ocr_title|Kusoma manukuu kutoka kwenye picha
+ocr_local|Kisomaji kilichojumuishwa (bila malipo, nje ya mtandao)
+ocr_ai|Mfano wangu wa AI (lazima isome picha)
+ocr_ai_hint|Netflix, Crunchyroll na programu zingine (sio YouTube) zinasomwa kutoka kwenye picha. Msomaji wa AI pia husoma Kigiriki, Kisiriliki, Kiarabu, Kithai na kila hati nyingine, na huuliza kielelezo chako tu mstari unapobadilika. Kila laini mpya inagharimu ombi dogo na picha.
+ocr_auto|Barua: kutoka kwa lugha ninayojifunza
+ocr_zh|Barua za Kichina na Kilatini
+ocr_ja|Kijapani
+ocr_ko|Kikorea
+ocr_deva|Kihindi na Devanagari nyingine
+ocr_area_hint|Kuweka eneo la kusoma kwa mkono: cheza video, gusa Mistari kwenye paneli, kisha eneo la Soma. Inahifadhiwa kwa programu hiyo.
+skin_title|Mwonekano wa skrini hizi
+skin_default|Chaguomsingi
+about_credits2|Sehemu za herufi: Make Me a Hanzi (LGPL-3.0). Sentensi za mfano: Tatoeba (CC BY 2.0 FR).

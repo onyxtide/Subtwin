@@ -1,0 +1,214 @@
+service_desc|Zobrazuje duální titulky přes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo a bilibili. Přečte titulky na obrazovce pouze v těchto aplikacích. Text, který napíšete, se nikdy nepřečte a snímky obrazovky pro rozpoznání textu nikdy neopustí váš telefon.
+tab_start|Začněte
+tab_langs|Jazyky
+tab_translate|Překlad
+tab_voice|Mluvené titulky
+tab_words|Slova
+status_on|Subtwin běží
+status_off|Subtwin je vypnutý. Zapněte jej v nastavení usnadnění.
+open_accessibility|Nastavení usnadnění
+open_app_info|Informace o aplikaci
+restricted_hint|Přepínač je šedý? Otevřete Informace o aplikaci, klepněte na nabídku se třemi tečkami, poté na „Povolit omezená nastavení“ a zkuste to znovu.
+how_to|Otevřete YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo nebo bilibili a přehrajte něco se zapnutými titulky. Subtwin přes video zobrazuje váš jazyk, ve kterém se učíte, pomocí pchin-jinu a vašeho vlastního jazyka. Klepněte na slovo pro jeho kartu, přetáhněte panel, chcete-li jej přesunout, sevřením jej zvětšíte nebo zmenšete, klepnutím na jazykový čip přepnete páry.
+sw_enabled|Subtwin zapnuto
+sw_learn|Ukažte řádek výukového jazyka
+sw_mine|Ukaž můj jazyk
+sw_reading|Zobrazit pchin-jin / výslovnost
+sw_reading_unknown|Pouze výše uvedená slova ještě neznám
+text_size|Velikost textu
+pairs_title|Vaše jazykové páry
+pairs_hint|Učíte se více než jeden jazyk? Ke každému přidejte pár. Klepnutím na čip na panelu titulků mezi nimi můžete během sledování přepínat.
+pair_learn|učím se
+pair_mine|Můj jazyk
+pair_add|Přidat pár
+pair_use|Použijte
+pair_active|Používá se
+remove|Odebrat
+tr_provider|Přeložte řádky pomocí
+ai_provider|Umělá inteligence pro karty se slovy a „Ask AI“
+ai_same|Stejné jako řádkový překladač
+group_free|Zdarma
+group_global|Globální
+group_china|čínský trh
+api_key|API klíč
+model|Model
+voice|Hlas
+server|Adresa serveru (OpenAI-kompatibilní, např. http://192.168.1.10:11434/v1)
+get_key|Získejte klíč
+test|Test
+keys_note|Klíče zůstávají v tomto telefonu a jsou odesílány pouze poskytovateli, kterého si vyberete.
+default_value|Výchozí: %1$s
+sw_tts|Mluvené titulky zapnuty
+tts_provider|Hlas od
+tts_read|Přečtěte si
+tts_read_learn|Linka učení se jazykům
+tts_read_mine|Moje jazyková linie
+sw_tap_speak|Řekněte slovo, když na něj klepnu
+speed|Rychlost hlasu
+speed_follow|Sledujte video
+load_voices|Nabij moje hlasy
+words_empty|Zatím žádná slova. Klepněte na slovo v titulku a poté na Uložit nebo Známé.
+words_export|Export CSV
+known_badge|známý
+card_listen|Poslouchejte
+card_known|Známý
+card_known_yes|Známé ✓
+card_save|Uložit
+card_saved|Uloženo ✓
+card_ask_ai|Zeptejte se AI
+card_thinking|Přemýšlím…
+version_label|verze %1$s
+words_exported|Soubor uložen.
+words_export_failed|Soubor nelze uložit.
+no_app|Žádná aplikace v tomto telefonu to nemůže otevřít.
+old_android|Tento telefon používá Android 10 nebo starší: Netflix a Crunchyroll potřebují Android 11, YouTube funguje.
+diag_title|Diagnostika
+sw_diag|Zobrazit stavový řádek na panelu
+diag_hint|Šedá čára říká, co Subtwin vidí: aplikaci, zda nalezla přehrávač, snímek obrazovky a rozpoznání textu. Pokud něco nefunguje, pošlete jej (nebo snímek obrazovky).
+share_diag|Sdílejte diagnostiku
+diag_empty|Zatím nic nenahráno. Nejprve přehrajte video s titulky.
+pair_same|Vyberte dva různé jazyky.
+pair_exists|Tento pár již máte.
+site_pick|Z jaké platformy je váš klíč?
+server_optional|Adresa serveru (pro výchozí ponechte prázdné)
+optional|(volitelné)
+load_models|Načíst modely
+no_models|Poskytovatel neuvedl žádné modely.
+tap_model|Klepnutím na model jej použijete.
+google_note|Zdarma, bez klíče. Pokud Google říká „příliš mnoho požadavků“ (omezuje to vytížené sítě), překladač na chvíli převezme kontrolu.
+device_note|Zdarma a offline, nikdy neomezená sazba. Každý jazyk se stáhne jednou (asi 30 MB). Kvalita je nižší než Google a modely AI.
+ai_needs_llm|Zeptejte se AI potřebuje model AI: vyberte si jeden zde.
+speed_note|Sledujte, jak video přečte tlačítko rychlosti Netflix a nabídku rychlosti YouTube, když je otevřené.
+words_all|všechny
+words_study|Studovat
+words_known|Známý
+words_search|Hledat
+words_count|%1$d slov
+words_remove_q|Odebrat „%1$s“ ze svých slov?
+cancel|Zrušit
+chip_voice_on|Hlas zapnutý
+chip_voice_off|Hlas vypnutý
+card_close|Zavřít
+note_phone_fallback|Google je zaneprázdněn, překladatel telefonu stojí.
+bg_opacity|Pozadí panelu
+reset_position|Resetujte polohu panelu
+reset_position_done|Panel se vrátí na své výchozí místo.
+sw_duck|Snižte video, zatímco hlas mluví
+duck_hint|Android při každém mluveném řádku video ztlumí a po něm zazálohuje. Pokud se aplikace místo toho pozastaví, vypněte to.
+azure_region|Region (například západní Evropa) nebo úplný hostitel
+tap_voice|Klepnutím vyberte hlas a poté jej uslyšíte klepnutím na tlačítko Test.
+tap_to_show|Klepnutím zobrazíte překlad
+chip_lines|Čáry
+lines_title|Nedávné řádky
+lines_empty|Zatím žádné linky. Zobrazují se zde při přehrávání videa.
+backup_save|Zálohujte slova
+backup_load|Obnovit
+backup_hint|Záložní soubor je stejný jako přípona Chrome (Nastavení > O aplikaci), takže slova se pohybují oběma směry. Obnovit přidá slova a nikdy žádné neodstraní.
+backup_bad|Tento soubor není záloha Subtwin.
+backup_done|Obnoveno. Přidáno %1$d nových slov.
+words_anki|Exportovat pro Anki
+sw_recall|Skrýt můj jazyk, dokud na něj neklepnu (aktivní vyvolání)
+tone_colors|Barvy čínských tónů
+tone_off|Vypnuto
+tone_pinyin|Pchin-jin
+tone_both|Pinyin a postavy
+sw_pair_auto|Vyberte pár podle jazyka videa
+panel_width|Šířka panelu
+note_kept_off|Přesunuto nad titulky, takže Subtwin je může stále číst.
+prov_google|Google Přeložit (zdarma, bez klíče)
+prov_device|Telefonní překladač (zdarma, offline)
+prov_custom|Vlastní (kompatibilní s OpenAI) / místní umělá inteligence
+tts_phone|Vlastní hlasy vašeho telefonu (zdarma)
+sw_third|Přeložit do mého jazyka, když titulky nejsou v žádném z mých jazyků
+third_hint|Například pouze anglické titulky, když se učíte čínsky: čínština nahoře a váš jazyk níže. Každý řádek je poté přeložen dvakrát, takže náklady (s placeným modelem umělé inteligence) a zpoždění se mohou zvýšit. Vypnuto: Vlastní jazyk titulků zůstane níže. Když k tomu dojde, na panelu se zobrazí stejné pole.
+third_check|Přeložit do mého jazyka (%1$s)
+note_no_subs|Nebyly nalezeny žádné titulky. Zapnout titulky v aplikaci pro video (například Zvuk a titulky v Netflix): Subtwin je čte z obrazovky a nemůže je přidat.
+note_no_subs_yt|Nebyly nalezeny žádné titulky. Klepnutím na CC v přehrávači uživatele YouTube je zapnete: Subtwin je přečte z obrazovky a nemůže je přidat.
+voice_fallback|%1$s neodpověděl (%2$s). Hlas vašeho telefonu zatím čte a Subtwin se za minutu pokusí znovu %1$s.
+tab_about|O
+sw_card_pause|Pozastavte video, když je otevřená karta se slovem
+sw_shadow_pause|Pauza po každém řádku (pro opakování)
+pause_hint|Oba používají přehrávání a pozastavení video aplikace, jako tlačítka sluchátek. Pokračujte stisknutím tlačítka Přehrát v aplikaci pro video.
+apps_title|Aplikace
+apps_hint|Vypněte Subtwin pro jednu aplikaci a ponechte ji zapnutou pro ostatní.
+style_title|Styl čáry
+style_default|Výchozí
+style_cinema|Kino
+style_contrast|Vysoký kontrast
+style_warm|Teplý
+style_custom|Vlastní
+col_white|Bílá
+col_gold|Zlato
+col_pale_yellow|Bledě žlutá
+col_yellow|Žlutá
+col_amber|Amber
+col_teal|Teal
+col_green|Zelená
+col_coral|Coral
+col_lilac|Lilac
+col_cream|Krém
+style_learn_colour|Barva čáry výukového jazyka
+style_mine_colour|Barva čáry mého jazyka
+sw_outline|Tmavý obrys kolem písmen
+sw_mine_top|Můj jazyk je nad hranicí učení
+font_label|Písmo
+font_default|Výchozí nastavení telefonu
+font_sans|Bezpatkové
+font_condensed|Zhuštěný
+font_serif|Serif
+font_mono|Jednoprostorový
+font_casual|Neformální
+font_cursive|Rukopis
+copy_hint|Dlouhým stisknutím panelu zkopírujete oba řádky.
+copied|Zkopírováno
+about_privacy|Subtwin nemá žádný vlastní server a nic nepočítá. Text titulků jde pouze do vámi vybraných překladatelských a hlasových služeb a vaše klíče zůstanou v tomto telefonu.
+about_site|webové stránky
+about_privacy_link|Zásady ochrany osobních údajů
+about_extension|Chrome rozšíření
+about_source|Zdrojový kód
+about_feedback_title|Zpětná vazba
+about_feedback|Našli jste chybu nebo máte nápad? Napište nám, jde to přímo vývojáři.
+about_feedback_btn|Odeslat zpětnou vazbu
+support_title|Podpora Subtwin
+support_body|Subtwin je zdarma a zůstane zdarma. Pokud vám to pomůže učit se, malý tip to udrží v chodu.
+about_credits_title|Kredity
+about_credits|Čínský slovník: CC-CEDICT (CC BY-SA 4.0). Úrovně HSK: Dokončete slovní zásobu HSK. Rozpoznávání textu a offline překladač: Google ML Kit, v telefonu.
+word_add_title|Přidejte slovo
+word_add_hint|Slovo v jazyce %1$s
+word_add_btn|Přidat
+words_removed|Odebráno %1$d slov
+undo|Vrátit zpět
+words_select|Vyberte
+words_select_done|Hotovo
+words_select_all|Vyberte vše
+words_clear|Vymazat tento seznam
+words_clear_q|Odebrat všech %1$d slov z tohoto seznamu?
+backup_settings_hint|Záloha také uchová vaše nastavení (nikdy klíče) a funkce Obnovení je vrátí zpět.
+card_meaning|význam
+card_sound|zvuk
+card_example|Příklad: %1$s
+sw_word_ai|Použijte můj model AI pro karty se slovy
+word_ai_hint|Vypnuto: odpověď bezplatných slovníků. Zapnuto: výše uvedený model umělé inteligence dává každé kartě se slovy její výklad, významy, příklad věty a odkud slovo pochází. Každé nové slovo stojí malý požadavek.
+phrase_hint|Stisknutím slova a posunutím do strany k poslednímu slovu fráze vyhledáte celou frázi.
+word_voice|Hlas pro slova
+word_voice_same|Stejné jako Mluvené titulky
+word_voice_field|Hlas pro slova (volitelné)
+word_voice_hint|Vyklepaná slova a seznam slov používají tento hlas. Chcete-li použít hlasovou sadu pro danou službu, ponechte pole hlasu prázdné.
+area_btn|Oblast čtení
+area_hint|Přetáhněte rámeček na titulky. Přetáhněte jeho okraje, aby se vešel.
+area_save|Uložit
+area_auto|Automaticky
+area_cancel|Zrušit
+ocr_title|Čtení titulků z obrázku
+ocr_local|Vestavěná čtečka (zdarma, offline)
+ocr_ai|Můj model AI (musí číst obrázky)
+ocr_ai_hint|Aplikace Netflix, Crunchyroll a další aplikace (nikoli YouTube) se čtou z obrázku. Čtečka AI také čte řečtinu, azbuku, arabštinu, thajštinu a všechna ostatní písma a zeptá se vašeho modelu pouze tehdy, když se změní čára. Každý nový řádek stojí malý požadavek s obrázkem.
+ocr_auto|Písmena: z jazyka, který se učím
+ocr_zh|Čínská a latinská písmena
+ocr_ja|Japonci
+ocr_ko|korejský
+ocr_deva|Hindština a další dévanágarí
+ocr_area_hint|Chcete-li nastavit oblast čtení ručně: přehrajte video, klepněte na čáry na panelu a potom na oblast čtení. Uchovává se pro danou aplikaci.
+skin_title|Vzhled těchto obrazovek
+skin_default|Výchozí
+about_credits2|Části znaků: Make Me a Hanzi (LGPL-3.0). Ukázkové věty: Tatoeba (CC BY 2.0 FR).

@@ -1,0 +1,214 @@
+service_desc|Viser doble undertekster over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili. Den leser kun underteksten på skjermen i disse appene. Tekst du skriver blir aldri lest, og skjermbilder for tekstgjenkjenning forlater aldri telefonen.
+tab_start|Start
+tab_langs|Språk
+tab_translate|Oversettelse
+tab_voice|Taletekster
+tab_words|Ord
+status_on|Subtwin kjører
+status_off|Subtwin er av. Slå den på i tilgjengelighetsinnstillingene.
+open_accessibility|Tilgjengelighetsinnstillinger
+open_app_info|App info
+restricted_hint|Bryter grått? Åpne appinformasjon, trykk på menyen med tre prikker, deretter "Tillat begrensede innstillinger", og prøv igjen.
+how_to|Åpne YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili og spill av noe med undertekster på. Subtwin viser læringsspråket ditt med pinyin og ditt eget språk over videoen. Trykk på et ord for kortet, dra panelet for å flytte det, klyp det for å gjøre det større eller mindre, trykk på språkbrikken for å bytte par.
+sw_enabled|Subtwin på
+sw_learn|Vis læringsspråklinjen
+sw_mine|Vis språket mitt
+sw_reading|Vis pinyin / uttale
+sw_reading_unknown|Bare over ordene vet jeg ikke ennå
+text_size|Tekststørrelse
+pairs_title|Språkparene dine
+pairs_hint|Lære mer enn ett språk? Legg til et par for hver. Trykk på brikken på undertekstpanelet for å bytte mellom dem mens du ser på.
+pair_learn|Jeg lærer
+pair_mine|Mitt språk
+pair_add|Legg til par
+pair_use|Bruk
+pair_active|I bruk
+remove|Fjern
+tr_provider|Oversett linjer med
+ai_provider|AI for ordkort og "Spør AI"
+ai_same|Samme som linjeoversetteren
+group_free|Gratis
+group_global|Globalt
+group_china|Kina markedet
+api_key|API-nøkkel
+model|Modell
+voice|Stemme
+server|Serveradresse (OpenAI-kompatibel, f.eks. http://192.168.1.10:11434/v1)
+get_key|Få en nøkkel
+test|Test
+keys_note|Nøklene forblir på denne telefonen og sendes kun til leverandøren du velger.
+default_value|Standard: %1$s
+sw_tts|Taletekster på
+tts_provider|Stemme fra
+tts_read|Les opp
+tts_read_learn|Læringsspråklinjen
+tts_read_mine|Min språklinje
+sw_tap_speak|Si et ord når jeg trykker på det
+speed|Stemmehastighet
+speed_follow|Følg videoen
+load_voices|Last inn stemmene mine
+words_empty|Ingen ord ennå. Trykk på et ord i en undertekst, og trykk deretter på Lagre eller Kjent.
+words_export|Eksporter CSV
+known_badge|kjent
+card_listen|Hør
+card_known|Kjent
+card_known_yes|Kjent ✓
+card_save|Lagre
+card_saved|Lagret ✓
+card_ask_ai|Spør AI
+card_thinking|Tenker...
+version_label|versjon %1$s
+words_exported|Filen er lagret.
+words_export_failed|Kunne ikke lagre filen.
+no_app|Ingen app på denne telefonen kan åpne det.
+old_android|Denne telefonen kjører Android 10 eller eldre: Netflix og Crunchyroll trenger Android 11, YouTube fungerer.
+diag_title|Diagnostikk
+sw_diag|Vis en statuslinje på panelet
+diag_hint|Den grå linjen sier hva Subtwin ser: appen, om den fant spilleren, skjermbildet og tekstgjenkjenningen. Send den (eller et skjermbilde) hvis noe ikke fungerer.
+share_diag|Del diagnostikk
+diag_empty|Ingenting er registrert ennå. Spill av en video med undertekster først.
+pair_same|Velg to forskjellige språk.
+pair_exists|Du har allerede dette paret.
+site_pick|Hvilken plattform er nøkkelen din fra?
+server_optional|Serveradresse (la stå tomt som standard)
+optional|(valgfritt)
+load_models|Last inn modeller
+no_models|Leverandøren listet ingen modeller.
+tap_model|Trykk på en modell for å bruke den.
+google_note|Gratis, ingen nøkkel. Hvis Google sier "for mange forespørsler" (det begrenser travle nettverk), tar telefonoversetteren over en stund.
+device_note|Gratis og offline, aldri ranger begrenset. Hvert språk lastes ned én gang (ca. 30 MB). Kvaliteten er under Google og AI-modeller.
+ai_needs_llm|Ask AI trenger en AI-modell: velg en her.
+speed_note|Følg videoen leser hastighetsknappen til Netflix ​​og hastighetsmenyen til YouTube mens den er åpen.
+words_all|Alle
+words_study|Å studere
+words_known|Kjent
+words_search|Søk
+words_count|%1$d ord
+words_remove_q|Vil du fjerne «%1$s» fra ordene dine?
+cancel|Avbryt
+chip_voice_on|Stemmen på
+chip_voice_off|Stemmen av
+card_close|Lukk
+note_phone_fallback|Google er opptatt, telefonoversetteren stiller opp.
+bg_opacity|Panelbakgrunn
+reset_position|Tilbakestill panelposisjon
+reset_position_done|Panelet går tilbake til standardplassen.
+sw_duck|Senk videoen mens stemmen snakker
+duck_hint|Android skrur videoen ned under hver talelinje og sikkerhetskopierer etter den. Hvis en app stopper på pause i stedet, slår du denne av.
+azure_region|Region (for eksempel vesteuropa) eller full vert
+tap_voice|Trykk på en stemme for å velge den, og deretter Test for å høre den.
+tap_to_show|Trykk for å vise oversettelsen
+chip_lines|Linjer
+lines_title|Nylige linjer
+lines_empty|Ingen linjer ennå. De vises her mens videoen spilles av.
+backup_save|Sikkerhetskopier ord
+backup_load|Gjenopprett
+backup_hint|Sikkerhetskopieringsfilen er den samme som utvidelsen Chrome (Innstillinger > Om), så ord flyttes begge veier. Restore legger til ord og fjerner aldri noen.
+backup_bad|Denne filen er ikke en Subtwin sikkerhetskopi.
+backup_done|Gjenopprettet. %1$d nye ord lagt til.
+words_anki|Eksporter for Anki
+sw_recall|Skjul språket mitt til jeg trykker på det (aktiv tilbakekalling)
+tone_colors|Kinesiske tonefarger
+tone_off|Av
+tone_pinyin|Pinyin
+tone_both|Pinyin og karakterer
+sw_pair_auto|Velg paret etter videoens språk
+panel_width|Panelbredde
+note_kept_off|Flyttet over undertekstene, slik at Subtwin fortsatt kan lese dem.
+prov_google|Google Oversett (gratis, uten nøkkel)
+prov_device|Telefonoversetter (gratis, offline)
+prov_custom|Egendefinert (OpenAI-kompatibel) / lokal AI
+tts_phone|Telefonens egne stemmer (gratis)
+sw_third|Oversett til mitt språk når undertekstene er på ingen av språkene mine
+third_hint|For eksempel bare engelske undertekster mens du lærer kinesisk: kinesisk på toppen og språket ditt under. Hver linje blir deretter oversatt to ganger, så kostnadene (med en betalt AI-modell) og forsinkelsen kan øke. Av: undertekstenes eget språk forblir under. Panelet viser den samme boksen når dette skjer.
+third_check|Oversett til mitt språk (%1$s)
+note_no_subs|Fant ingen undertekster. Slå på undertekster i videoappen (for eksempel lyd og undertekster i Netflix): Subtwin leser dem fra skjermen og kan ikke legge dem til.
+note_no_subs_yt|Fant ingen bildetekster. Trykk på CC i YouTubes spiller for å slå dem på: Subtwin leser dem fra skjermen og kan ikke legge dem til.
+voice_fallback|%1$s svarte ikke (%2$s). Telefonens egen stemme leser inntil videre, og Subtwin prøver %1$s igjen om et minutt.
+tab_about|Om
+sw_card_pause|Sett videoen på pause mens et ordkort er åpent
+sw_shadow_pause|Pause etter hver linje (for å gjenta den)
+pause_hint|Begge bruker videoappens avspilling og pause, som hodetelefonknapper. Trykk på spill av i videoappen for å gå videre.
+apps_title|Apper
+apps_hint|Slå av Subtwin for én app og behold den på for de andre.
+style_title|Linjestil
+style_default|Standard
+style_cinema|Kino
+style_contrast|Høy kontrast
+style_warm|Varm
+style_custom|Egendefinert
+col_white|Hvit
+col_gold|Gull
+col_pale_yellow|Blek gul
+col_yellow|Gul
+col_amber|Amber
+col_teal|Blågrønn
+col_green|Grønn
+col_coral|Koraller
+col_lilac|Syrin
+col_cream|Krem
+style_learn_colour|Linjefarge for læringsspråk
+style_mine_colour|Min språklinjefarge
+sw_outline|Mørk kontur rundt bokstavene
+sw_mine_top|Språket mitt over læringslinjen
+font_label|Font
+font_default|Telefon standard
+font_sans|Sans serif
+font_condensed|Kondensert
+font_serif|Serif
+font_mono|Monospace
+font_casual|Uformelt
+font_cursive|Håndskrift
+copy_hint|Trykk lenge på panelet for å kopiere begge linjene.
+copied|Kopiert
+about_privacy|Subtwin har ingen egen server og teller ingenting. Underteksttekst går kun til oversettelses- og taletjenestene du velger, og nøklene dine forblir på denne telefonen.
+about_site|Nettsted
+about_privacy_link|Personvernerklæring
+about_extension|Chrome utvidelse
+about_source|Kildekode
+about_feedback_title|Tilbakemelding
+about_feedback|Har du funnet en feil eller har du en idé? Skriv til oss, det går rett til utvikleren.
+about_feedback_btn|Send tilbakemelding
+support_title|Støtte Subtwin
+support_body|Subtwin er gratis og forblir gratis. Hvis det hjelper deg å lære, holder et lite tips det gående.
+about_credits_title|Studiepoeng
+about_credits|Kinesisk ordbok: CC-CEDICT (CC BY-SA 4.0). HSK nivåer: Fullfør HSK ordforråd. Tekstgjenkjenning og offline-oversetteren: Google ML Kit, på telefonen.
+word_add_title|Legg til et ord
+word_add_hint|Word i %1$s
+word_add_btn|Legg til
+words_removed|%1$d ord fjernet
+undo|Angre
+words_select|Velg
+words_select_done|Ferdig
+words_select_all|Velg alle
+words_clear|Fjern denne listen
+words_clear_q|Vil du fjerne alle %1$d ordene i denne listen?
+backup_settings_hint|Sikkerhetskopien beholder også innstillingene dine (aldri nøklene dine), og Restore setter dem tilbake.
+card_meaning|mening
+card_sound|lyd
+card_example|Eksempel: %1$s
+sw_word_ai|Bruk AI-modellen min for ordkort
+word_ai_hint|Av: gratis ordbøker svar. På: AI-modellen ovenfor gir hvert ordkort sin lesning, betydninger, en eksempelsetning og hvor ordet kommer fra. Hvert nytt ord koster en liten forespørsel.
+phrase_hint|Trykk på et ord og skyv sidelengs til det siste ordet i en setning for å slå opp hele setningen.
+word_voice|Stemme for ord
+word_voice_same|Samme som taletekster
+word_voice_field|Stemme for ord (valgfritt)
+word_voice_hint|Tapte ord og ordlisten bruker denne stemmen. La stemmefeltet stå tomt for å bruke stemmesettet for den tjenesten.
+area_btn|Les område
+area_hint|Dra boksen til undertekstene. Dra kantene for å få den til å passe.
+area_save|Lagre
+area_auto|Automatisk
+area_cancel|Avbryt
+ocr_title|Leser undertekster fra bildet
+ocr_local|Innebygd leser (gratis, offline)
+ocr_ai|Min AI-modell (den må lese bilder)
+ocr_ai_hint|Netflix, Crunchyroll og de andre appene (ikke YouTube) leses fra bildet. AI-leseren leser også gresk, kyrillisk, arabisk, thai og alle andre manus, og spør modellen din bare når linjen endres. Hver ny linje koster en liten forespørsel med et bilde.
+ocr_auto|Bokstaver: fra språket jeg lærer
+ocr_zh|Kinesiske og latinske bokstaver
+ocr_ja|japansk
+ocr_ko|koreansk
+ocr_deva|Hindi og andre devanagari
+ocr_area_hint|For å stille inn leseområdet for hånd: spill av en video, trykk på Linjer på panelet og deretter på Leseområdet. Den beholdes for den appen.
+skin_title|Utseende på disse skjermene
+skin_default|Standard
+about_credits2|Tegnenes deler: Make Me a Hanzi (LGPL-3.0). Eksempelsetninger: Tatoeba (CC BY 2.0 FR).

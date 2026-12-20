@@ -1,0 +1,214 @@
+service_desc|Toont dubbele ondertiteling over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili. Het leest alleen de ondertiteling op het scherm in deze apps. Tekst die u typt, wordt nooit gelezen en schermafbeeldingen voor tekstherkenning verlaten uw telefoon nooit.
+tab_start|Begin
+tab_langs|Talen
+tab_translate|Vertaling
+tab_voice|Gesproken ondertiteling
+tab_words|Woorden
+status_on|Subtwin is actief
+status_off|Subtwin staat uit. Schakel dit in via Toegankelijkheidsinstellingen.
+open_accessibility|Toegankelijkheidsinstellingen
+open_app_info|App-info
+restricted_hint|Schakelaar grijs weergegeven? Open App-info, tik op het menu met drie stippen en vervolgens op 'Beperkte instellingen toestaan' en probeer het opnieuw.
+how_to|Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo of bilibili en speel iets af met ondertiteling. Subtwin laat in de video zien hoe je taal leert met pinyin en je eigen taal. Tik op een woord voor de bijbehorende kaart, sleep het paneel om het te verplaatsen, knijp erin om het groter of kleiner te maken, tik op de taalchip om van paar te wisselen.
+sw_enabled|Subtwin ingeschakeld
+sw_learn|Laat de leertaallijn zien
+sw_mine|Toon mijn taal
+sw_reading|Toon pinyin / uitspraak
+sw_reading_unknown|Alleen bovenstaande woorden weet ik nog niet
+text_size|Tekstgrootte
+pairs_title|Uw taalparen
+pairs_hint|Meer dan één taal leren? Voeg voor elk een paar toe. Tik op de chip op het ondertitelpaneel om tussen de ondertitels te schakelen terwijl je kijkt.
+pair_learn|Ik ben aan het leren
+pair_mine|Mijn taal
+pair_add|Paar toevoegen
+pair_use|Gebruik
+pair_active|In gebruik
+remove|Verwijderen
+tr_provider|Vertaal regels met
+ai_provider|AI voor woordkaarten en "Ask AI"
+ai_same|Hetzelfde als de lijnvertaler
+group_free|Gratis
+group_global|Globaal
+group_china|Chinese markt
+api_key|API-sleutel
+model|Model
+voice|Stem
+server|Serveradres (OpenAI-compatibel, bijvoorbeeld http://192.168.1.10:11434/v1)
+get_key|Haal een sleutel
+test|Testen
+keys_note|Sleutels blijven op deze telefoon staan en worden alleen naar de door jou gekozen provider verzonden.
+default_value|Standaard: %1$s
+sw_tts|Gesproken ondertiteling aan
+tts_provider|Stem van
+tts_read|Lees uit
+tts_read_learn|De leertaallijn
+tts_read_mine|Mijn taallijn
+sw_tap_speak|Zeg een woord als ik erop tik
+speed|Stemsnelheid
+speed_follow|Volg de video
+load_voices|Laad mijn stemmen
+words_empty|Nog geen woorden. Tik op een woord in een ondertitel en vervolgens op Opslaan of Bekend.
+words_export|CSV exporteren
+known_badge|bekend
+card_listen|Luister
+card_known|Bekend
+card_known_yes|Bekend ✓
+card_save|Opslaan
+card_saved|Opgeslagen ✓
+card_ask_ai|Vraag het AI
+card_thinking|Denken…
+version_label|versie %1$s
+words_exported|Bestand opgeslagen.
+words_export_failed|Kan het bestand niet opslaan.
+no_app|Geen enkele app op deze telefoon kan dat openen.
+old_android|Deze telefoon gebruikt Android 10 of ouder: Netflix en Crunchyroll hebben Android 11 nodig, YouTube werkt.
+diag_title|Diagnostiek
+sw_diag|Toon een statusregel op het paneel
+diag_hint|De grijze lijn geeft aan wat Subtwin ziet: de app, of deze de speler heeft gevonden, de schermafbeelding en de tekstherkenning. Stuur het (of een screenshot) mee als iets niet werkt.
+share_diag|Diagnostiek delen
+diag_empty|Nog niets opgenomen. Speel eerst een video met ondertiteling af.
+pair_same|Kies twee verschillende talen.
+pair_exists|Je hebt dit paar al.
+site_pick|Van welk platform is uw sleutel afkomstig?
+server_optional|Serveradres (laat standaard leeg)
+optional|(optioneel)
+load_models|Modellen laden
+no_models|De aanbieder vermeldde geen modellen.
+tap_model|Tik op een model om het te gebruiken.
+google_note|Gratis, geen sleutel. Als Google 'te veel verzoeken' zegt (het beperkt drukke netwerken), neemt de telefoonvertaler het een tijdje over.
+device_note|Gratis en offline, nooit een tariefbeperking. Elke taal wordt één keer gedownload (ongeveer 30 MB). Kwaliteit is lager dan Google en AI-modellen.
+ai_needs_llm|Vraag of AI een AI-model nodig heeft: kies er hier één.
+speed_note|Volg de video en lees de snelheidsknop van Netflix en het snelheidsmenu van YouTube terwijl dit geopend is.
+words_all|Allemaal
+words_study|Om te studeren
+words_known|Bekend
+words_search|Zoeken
+words_count|%1$d woorden
+words_remove_q|'%1$s' uit je woorden verwijderen?
+cancel|Annuleer
+chip_voice_on|Stem aan
+chip_voice_off|Stem uit
+card_close|Sluiten
+note_phone_fallback|Google is bezet, de telefoonvertaler is aanwezig.
+bg_opacity|Paneelachtergrond
+reset_position|Paneelpositie opnieuw instellen
+reset_position_done|Het paneel keert terug naar de standaardpositie.
+sw_duck|Verlaag de video terwijl de stem spreekt
+duck_hint|Android zet de video zachter tijdens elke gesproken lijn en schakelt daarna weer terug. Als een app in plaats daarvan pauzeert, schakelt u dit uit.
+azure_region|Regio (bijvoorbeeld West-Europa) of volledige host
+tap_voice|Tik op een stem om deze te kiezen en vervolgens op Test om deze te horen.
+tap_to_show|Tik om de vertaling weer te geven
+chip_lines|Lijnen
+lines_title|Recente lijnen
+lines_empty|Nog geen lijnen. Ze verschijnen hier terwijl de video wordt afgespeeld.
+backup_save|Maak een back-up van woorden
+backup_load|Herstellen
+backup_hint|Het back-upbestand is hetzelfde als dat van de extensie Chrome (Instellingen > Info), dus woorden bewegen beide kanten op. Herstellen voegt woorden toe en verwijdert nooit woorden.
+backup_bad|Dit bestand is geen back-up van Subtwin.
+backup_done|Hersteld. %1$d nieuwe woorden toegevoegd.
+words_anki|Exporteren voor Anki
+sw_recall|Mijn taal verbergen totdat ik erop tik (actieve herinnering)
+tone_colors|Chinese toonkleuren
+tone_off|Uit
+tone_pinyin|Pinyin
+tone_both|Pinyin en karakters
+sw_pair_auto|Kies het paar op basis van de taal van de video
+panel_width|Paneelbreedte
+note_kept_off|Verplaatst boven de ondertitels, zodat Subtwin ze nog steeds kan lezen.
+prov_google|Google Vertalen (gratis, geen sleutel)
+prov_device|Telefonische vertaler (gratis, offline)
+prov_custom|Aangepast (OpenAI-compatibel)/lokale AI
+tts_phone|De eigen stemmen van je telefoon (gratis)
+sw_third|Vertaal naar mijn taal als de ondertitels in geen van mijn talen zijn
+third_hint|Bijvoorbeeld alleen Engelse ondertiteling terwijl je Chinees leert: Chinees bovenaan en jouw taal hieronder. Elke regel wordt vervolgens twee keer vertaald, waardoor de kosten (met een betaald AI-model) en vertraging kunnen oplopen. Uit: de eigen taal van de ondertitels blijft hieronder. Wanneer dit gebeurt, wordt op het paneel hetzelfde vakje weergegeven.
+third_check|Vertalen in mijn taal (%1$s)
+note_no_subs|Geen ondertitels gevonden. Schakel ondertitels in de video-app in (bijvoorbeeld Audio en ondertitels in Netflix): Subtwin leest ze voor van het scherm en kan ze niet toevoegen.
+note_no_subs_yt|Geen bijschriften gevonden. Tik op CC in de speler van YouTube om ze in te schakelen: Subtwin leest ze van het scherm en kan ze niet toevoegen.
+voice_fallback|%1$s heeft niet geantwoord (%2$s). De stem van je telefoon leest voorlopig voor en Subtwin probeert %1$s over een minuut opnieuw.
+tab_about|Over
+sw_card_pause|Pauzeer de video terwijl een woordkaart geopend is
+sw_shadow_pause|Pauzeer na elke regel (om deze te herhalen)
+pause_hint|Beiden gebruiken de afspeel- en pauzefunctie van de video-app, zoals hoofdtelefoonknoppen. Druk op play in de video-app om verder te gaan.
+apps_title|Apps
+apps_hint|Schakel Subtwin uit voor één app en laat deze ingeschakeld voor de andere.
+style_title|Lijnstijl
+style_default|Standaard
+style_cinema|Bioscoop
+style_contrast|Hoog contrast
+style_warm|Warm
+style_custom|Aangepast
+col_white|Wit
+col_gold|Goud
+col_pale_yellow|Lichtgeel
+col_yellow|Geel
+col_amber|Amber
+col_teal|Wintertaling
+col_green|Groen
+col_coral|Koraal
+col_lilac|Lila
+col_cream|Crème
+style_learn_colour|Lijnkleur voor het leren van taal
+style_mine_colour|Mijn taallijnkleur
+sw_outline|Donkere omtrek rond de letters
+sw_mine_top|Mijn taal boven de leerlijn
+font_label|Lettertype
+font_default|Standaard telefoon
+font_sans|Schreefloos
+font_condensed|Gecondenseerd
+font_serif|Serif
+font_mono|Monoruimte
+font_casual|Casual
+font_cursive|Handschrift
+copy_hint|Druk lang op het paneel om beide regels te kopiëren.
+copied|Gekopieerd
+about_privacy|Subtwin heeft geen eigen server en telt niets. Ondertitelingstekst gaat alleen naar de vertaal- en spraakservices die je kiest, en je sleutels blijven op deze telefoon.
+about_site|Website
+about_privacy_link|Privacybeleid
+about_extension|Chrome extensie
+about_source|Broncode
+about_feedback_title|Feedback
+about_feedback|Bug gevonden of een idee? Schrijf ons, het gaat rechtstreeks naar de ontwikkelaar.
+about_feedback_btn|Stuur feedback
+support_title|Ondersteuning Subtwin
+support_body|Subtwin is gratis en blijft gratis. Als het je helpt om te leren, houdt een kleine tip het gaande.
+about_credits_title|Kredieten
+about_credits|Chinees woordenboek: CC-CEDICT (CC BY-SA 4.0). HSK niveaus: voltooi de woordenschat van HSK. Tekstherkenning en de offline vertaler: Google ML Kit, aan de telefoon.
+word_add_title|Voeg een woord toe
+word_add_hint|Woord in %1$s
+word_add_btn|Toevoegen
+words_removed|%1$d woorden verwijderd
+undo|Ongedaan maken
+words_select|Selecteer
+words_select_done|Klaar
+words_select_all|Selecteer alles
+words_clear|Wis deze lijst
+words_clear_q|Alle %1$d woorden in deze lijst verwijderen?
+backup_settings_hint|De back-up bewaart ook uw instellingen (nooit uw sleutels), en Herstellen zet ze terug.
+card_meaning|betekenis
+card_sound|geluid
+card_example|Voorbeeld: %1$s
+sw_word_ai|Gebruik mijn AI-model voor woordkaarten
+word_ai_hint|Uit: gratis woordenboeken beantwoorden. Aan: het AI-model hierboven geeft elke woordkaart de lezing, de betekenis, een voorbeeldzin en waar het woord vandaan komt. Elk nieuw woord kost een klein verzoek.
+phrase_hint|Druk op een woord en schuif zijwaarts naar het laatste woord van een zin om de hele zin op te zoeken.
+word_voice|Stem voor woorden
+word_voice_same|Hetzelfde als gesproken ondertiteling
+word_voice_field|Stem voor woorden (optioneel)
+word_voice_hint|Getikte woorden en de woordenlijst gebruiken deze stem. Laat het stemveld leeg om de stemset voor die dienst te gebruiken.
+area_btn|Lees gebied
+area_hint|Sleep het vak naar de ondertitels. Versleep de randen om het passend te maken.
+area_save|Opslaan
+area_auto|Automatisch
+area_cancel|Annuleer
+ocr_title|Ondertitels van de afbeelding lezen
+ocr_local|Ingebouwde lezer (gratis, offline)
+ocr_ai|Mijn AI-model (het moet afbeeldingen lezen)
+ocr_ai_hint|Netflix, Crunchyroll en de andere apps (niet YouTube) worden uit de afbeelding gelezen. De AI-lezer leest ook Grieks, Cyrillisch, Arabisch, Thais en elk ander schrift, en vraagt ​​uw model alleen als de regel verandert. Elke nieuwe regel kost een klein verzoek met een afbeelding.
+ocr_auto|Brieven: van de taal die ik leer
+ocr_zh|Chinese en Latijnse letters
+ocr_ja|Japans
+ocr_ko|Koreaans
+ocr_deva|Hindi en andere Devanagari
+ocr_area_hint|Het leesgebied handmatig instellen: speel een video af, tik op Lijnen op het paneel en vervolgens op Leesgebied. Het wordt bewaard voor die app.
+skin_title|Uiterlijk van deze schermen
+skin_default|Standaard
+about_credits2|Onderdelen van karakters: Make Me a Hanzi (LGPL-3.0). Voorbeeldzinnen: Tatoeba (CC BY 2.0 FR).

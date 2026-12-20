@@ -8,7 +8,14 @@ keys = [k for k, attrs in re.findall(r'<string name="([^"]+)"([^>]*)>', en) if '
 COPY = {"pair_row", "percent_value", "text_size_value", "test_result"}
 enval = dict(re.findall(r'<string name="([^"]+)"[^>]*>(.*?)</string>', en, re.S))
 DIRS = {"es": "values-es", "fr": "values-fr", "de": "values-de", "it": "values-it", "pt": "values-pt", "ru": "values-ru",
-        "ja": "values-ja", "ko": "values-ko", "zh-CN": "values-zh-rCN", "tr": "values-tr"}
+        "ja": "values-ja", "ko": "values-ko", "zh-CN": "values-zh-rCN", "tr": "values-tr",
+        # The extension's other languages (0.9.0). A first pass by machine translation, to be improved.
+        "bg": "values-bg", "bn": "values-bn", "ca": "values-ca", "cs": "values-cs", "da": "values-da", "et": "values-et",
+        "fi": "values-fi", "fil": "values-tl", "hi": "values-hi", "hr": "values-hr", "hu": "values-hu", "id": "values-in",
+        "lt": "values-lt", "lv": "values-lv", "mr": "values-mr", "ms": "values-ms", "nl": "values-nl", "no": "values-nb",
+        "pl": "values-pl", "pt-PT": "values-pt-rPT", "ro": "values-ro", "sk": "values-sk", "sl": "values-sl",
+        "sr": "values-sr", "sv": "values-sv", "sw": "values-sw", "ta": "values-ta", "te": "values-te", "th": "values-th",
+        "uk": "values-uk", "vi": "values-vi", "zh-TW": "values-zh-rTW"}
 def esc(v):
     return v.replace("&", "&amp;").replace("<", "&lt;").replace("'", "\\'").replace('"', '\\"')
 ok = True
