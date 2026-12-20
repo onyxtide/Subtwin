@@ -31,6 +31,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     private var phone: TextToSpeech? = null
     @Volatile private var phoneReady = false
     private var player: MediaPlayer? = null
+    private var playerFile: File? = null
     @Volatile private var generation = 0
     private val warnedLangs = HashSet<String>()
     private val audioCache = object : LinkedHashMap<String, ByteArray>(32, 0.75f, true) {
@@ -48,6 +49,11 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     @Volatile private var cloudRestMs = 60_000L
     /** Said once per rest: "<provider> failed, the phone's voice stands in". */
     var fallbackNote: String = "%1\$s did not answer (%2\$s). Your phone's voice reads for now; Subtwin tries %1\$s again in a minute."
+
+    init {
+        // Clips left behind by an earlier run (the app was stopped mid-line).
+        worker.execute { ctx.cacheDir.listFiles { f -> f.name.startsWith("say-") }?.forEach { it.delete() } }
+    }
 
     private val attrs = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -97,6 +103,11 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         }
     }
 
+    /** Our own voice is speaking now (so the "music active" Android reports may be us). */
+    val speaking: Boolean
+        get() = synchronized(lock) { player?.let { runCatching { it.isPlaying }.getOrDefault(false) } ?: false } ||
+            (phone?.isSpeaking == true)
+
     /** Stops speaking and gives the sound back to the video. */
     fun stop() {
         halt()
@@ -116,6 +127,9 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 it.release()
             }
             player = null
+            // A clip stopped early never reaches its completion listener: delete its file here.
+            playerFile?.delete()
+            playerFile = null
         }
     }
 
@@ -224,7 +238,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             }
             "gemini-tts" -> geminiTts(base, key, model, voice, text)
             "google-tts" -> googleTts(base, key, voice, text, lang)
-            "azure-speech" -> azureTts(prefs.baseUrl(p.id), key, voice, text)
+            "azure-speech" -> azureTts(prefs.baseUrl(p.id), key, voice, text, lang)
             "qwen-tts" -> qwenTts(base, key, model, voice, text, lang)
             "speechify" -> {
                 // Answers JSON with base64 audio_data. One voice speaks every language,
@@ -235,7 +249,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                     "$base/v1/audio/speech", "POST",
                     mapOf("Authorization" to "Bearer $key", "Content-Type" to "application/json"), body.toString().toByteArray(), 20000
                 ), Charsets.UTF_8))
-                val b64 = res.optString("audio_data")
+                val b64 = res.str("audio_data")
                 if (b64.isBlank()) throw IllegalStateException("no audio")
                 Base64.decode(b64, Base64.DEFAULT)
             }
@@ -290,8 +304,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             if (found != null || depth > 8) return
             when (o) {
                 is JSONObject -> {
-                    val data = o.optString("data")
-                    val mime = o.optString("mimeType").ifBlank { o.optString("mime_type") }
+                    val data = o.str("data")
+                    val mime = o.str("mimeType").ifBlank { o.str("mime_type") }
                     if (data.length > 100 && (mime.startsWith("audio") || mime.isEmpty())) {
                         found = data to mime
                         return
@@ -359,7 +373,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         val carried = Regex("^([a-z]{2,3}-[A-Z]{2})-").find(voice)?.groupValues?.get(1)
         val name = when {
             carried == locale -> voice
-            carried != null -> "$locale-Chirp3-HD-Kore"
+            // A full name made for another language: the same voice family in this one.
+            carried != null -> "$locale-Chirp3-HD-${voice.substringAfterLast('-').ifBlank { "Kore" }}"
             else -> "$locale-Chirp3-HD-${voice.ifBlank { "Kore" }}"
         }
         val body = JSONObject()
@@ -378,13 +393,17 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     }
 
     // ---- Azure Speech ----
-    private fun azureTts(regionOrHost: String, key: String, voice: String, text: String): ByteArray {
+    private fun azureTts(regionOrHost: String, key: String, voice: String, text: String, lang: String = ""): ByteArray {
         val r = regionOrHost.trim().removePrefix("https://").removePrefix("http://").substringBefore('/')
         require(r.isNotBlank()) { "type your Azure region (for example westeurope) in Settings" }
         val host = if (r.contains('.')) r else "$r.tts.speech.microsoft.com"
         fun esc(x: String) = x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&apos;").replace("\"", "&quot;")
         // xml:lang names the document; Multilingual voices follow the language of the text.
-        val ssml = "<speak version='1.0' xml:lang='en-US'><voice name='${esc(voice.ifBlank { "en-US-AvaMultilingualNeural" })}'>${esc(text)}</voice></speak>"
+        // A multilingual voice reads in the language of <lang>, so it is the line's.
+        val v = voice.ifBlank { "en-US-AvaMultilingualNeural" }
+        val tag = speechifyLang(lang) ?: Regex("^([a-z]{2,3}-[A-Z]{2})-").find(v)?.groupValues?.get(1) ?: "en-US"
+        val inner = if (v.contains("Multilingual") && lang.isNotBlank()) "<lang xml:lang='${esc(tag)}'>${esc(text)}</lang>" else esc(text)
+        val ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${esc(tag)}'><voice name='${esc(v)}'>$inner</voice></speak>"
         return Net.request(
             "https://$host/cognitiveservices/v1", "POST",
             mapOf(
@@ -420,9 +439,9 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             )
         )
         val audio = res.optJSONObject("output")?.optJSONObject("audio")
-        audio?.optString("data")?.takeIf { it.isNotBlank() }?.let { return wavFromPcm(Base64.decode(it, Base64.DEFAULT), 24000) }
-        val url = audio?.optString("url").orEmpty()
-        if (url.isBlank()) throw IllegalStateException(res.optString("message").ifBlank { "Qwen-TTS returned no audio" })
+        audio?.str("data")?.takeIf { it.isNotBlank() }?.let { return wavFromPcm(Base64.decode(it, Base64.DEFAULT), 24000) }
+        val url = audio?.str("url").orEmpty()
+        if (url.isBlank()) throw IllegalStateException(res.str("message").ifBlank { "Qwen-TTS returned no audio" })
         return Net.request(url, timeoutMs = 20000)
     }
 
@@ -439,7 +458,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     fun elevenVoices(key: String): List<kotlin.Pair<String, String>> {
         val res = JSONObject(String(Net.request("https://api.elevenlabs.io/v1/voices", headers = mapOf("xi-api-key" to key)), Charsets.UTF_8))
         val a = res.getJSONArray("voices")
-        return (0 until a.length()).map { a.getJSONObject(it).let { o -> o.getString("voice_id") to o.optString("name") } }
+        return (0 until a.length()).map { a.getJSONObject(it).let { o -> o.getString("voice_id") to o.str("name") } }
     }
 
     /** MP3 or WAV through MediaPlayer, at [rate]. Each clip gets its own file. */
@@ -452,14 +471,18 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             mp.setAudioAttributes(attrs)
             mp.setDataSource(f.absolutePath)
             mp.prepare()
-            mp.playbackParams = PlaybackParams().setSpeed(rate)
         } catch (e: Exception) {
             mp.release()
             f.delete()
             throw e
         }
         val done = { m: MediaPlayer ->
-            synchronized(lock) { if (player == m) player = null }
+            synchronized(lock) {
+                if (player == m) {
+                    player = null
+                    playerFile = null
+                }
+            }
             m.release()
             f.delete()
             dropFocusIfCurrent(gen)
@@ -473,8 +496,12 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 return
             }
             player = mp
+            playerFile = f
             takeFocus()
-            mp.start()
+            // Setting a speed on a prepared player starts it, so only now, after the
+            // generation check and with focus taken.
+            if (rate != 1f) runCatching { mp.playbackParams = PlaybackParams().setSpeed(rate) }
+            if (!mp.isPlaying) mp.start()
         }
     }
 }

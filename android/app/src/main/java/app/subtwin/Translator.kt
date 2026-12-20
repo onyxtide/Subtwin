@@ -55,7 +55,7 @@ object Net {
         }
         val detail = try {
             val o = JSONObject(body)
-            (o.optJSONObject("error")?.optString("message") ?: o.optString("message")).orEmpty()
+            (o.optJSONObject("error")?.str("message") ?: o.str("message")).orEmpty()
         } catch (_: Exception) {
             ""
         }
@@ -114,6 +114,14 @@ object Net {
         return u.trimEnd('/')
     }
 }
+
+/**
+ * A string field, "" when missing or JSON null. org.json's optString gives the four
+ * letters "null" for a null value: a model answering "content": null showed "null"
+ * as a subtitle, and a backup with "py": null saved "null" as a reading.
+ */
+fun JSONObject.str(k: String): String = if (isNull(k)) "" else optString(k, "")
+fun JSONArray.str(i: Int): String = if (isNull(i)) "" else optString(i, "")
 
 /** Removes em dashes (and spaced en dashes) from model output, as the extension does. */
 private val EM_DASH = 0x2014.toChar()
@@ -209,8 +217,12 @@ class Translator(private val prefs: Prefs) {
         // Shared by every Translator: Google limits the phone, not the object.
         @Volatile private var restUntil = 0L
         @Volatile private var restMs = 30_000L
-        /** Set when the last line was translated by the phone because Google was busy. */
-        @Volatile var lastFallback = false
+        /**
+         * Lines ("to|text") the phone translated because Google was busy. Per line, not
+         * one flag: the two translations of a line run at the same time.
+         */
+        private val fellBackSet = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+        fun fellBack(text: String, to: String) = fellBackSet.contains("$to|$text")
     }
 
     private fun googleResting() = System.currentTimeMillis() < restUntil
@@ -223,7 +235,8 @@ class Translator(private val prefs: Prefs) {
     /** Translates [text] (in [from] when known) into [to]. Throws on network or key errors. */
     fun translate(text: String, to: String, from: String? = null, providerId: String = prefs.trProvider): String {
         val p = Providers.tr(providerId)
-        val k = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|$to|$text"
+        // The source language is part of the key: 手紙 is a letter in Japanese, toilet paper in Chinese.
+        val k = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|${from.orEmpty()}|$to|$text"
         cached(k)?.let { return it }
         val out = when (p.kind) {
             "llm" -> llmTranslate(p, text, to)
@@ -236,7 +249,8 @@ class Translator(private val prefs: Prefs) {
     }
 
     private fun googleOrPhone(text: String, to: String, from: String?): String {
-        lastFallback = false
+        fellBackSet.remove("$to|$text")
+        if (fellBackSet.size > 200) fellBackSet.clear()
         if (!googleResting()) {
             try {
                 val r = google(text, to, from ?: "auto").first
@@ -249,7 +263,7 @@ class Translator(private val prefs: Prefs) {
         }
         if (OnDevice.supports(from, to)) {
             if (OnDevice.ready(from, to)) {
-                lastFallback = true
+                fellBackSet.add("$to|$text")
                 return OnDevice.translate(text, from!!, to)
             }
             // Its languages are not on the phone yet: fetch them on Wi-Fi, never on mobile data unasked.
@@ -285,7 +299,7 @@ class Translator(private val prefs: Prefs) {
             var bestScore = Int.MAX_VALUE
             for (i in 0 until data.length()) {
                 val o = data.optJSONObject(i) ?: continue
-                val text = o.optString("text")
+                val text = o.str("text")
                 if (text.isEmpty() || text.length > 80 || !text.lowercase().contains(low)) continue
                 val tr = o.optJSONArray("translations") ?: continue
                 var mineTr: String? = null
@@ -294,8 +308,8 @@ class Translator(private val prefs: Prefs) {
                     for (t in 0 until a.length()) {
                         val x = a.opt(t)
                         if (x is JSONArray) scan(x) else if (x is JSONObject) {
-                            if (x.optString("lang") == to && mineTr == null) mineTr = x.optString("text")
-                            if (x.optString("lang") == "eng" && engTr == null) engTr = x.optString("text")
+                            if (x.str("lang") == to && mineTr == null) mineTr = x.str("text")
+                            if (x.str("lang") == "eng" && engTr == null) engTr = x.str("text")
                         }
                     }
                 }
@@ -339,8 +353,8 @@ class Translator(private val prefs: Prefs) {
         val roman = StringBuilder()
         for (i in 0 until segs.length()) {
             val s = segs.optJSONArray(i) ?: continue
-            if (!s.isNull(0)) sb.append(s.optString(0))
-            else if (s.length() > 3 && !s.isNull(3)) roman.append(s.optString(3))
+            if (!s.isNull(0)) sb.append(s.str(0))
+            else if (s.length() > 3 && !s.isNull(3)) roman.append(s.str(3))
         }
         return sb.toString().trim() to roman.toString().trim()
     }
@@ -393,10 +407,16 @@ class Translator(private val prefs: Prefs) {
         val res = JSONObject(String(Net.request("$b$path", headers = headers(p)), Charsets.UTF_8))
         val a = res.optJSONArray("data") ?: res.optJSONArray("models") ?: JSONArray()
         return (0 until a.length()).mapNotNull { i ->
-            a.optJSONObject(i)?.let { o -> o.optString("id").ifBlank { o.optString("name").removePrefix("models/") } }
-                ?: a.optString(i)
-        }.filter { it.isNotBlank() }.distinct().sorted()
+            a.optJSONObject(i)?.let { o -> o.str("id").ifBlank { o.str("name").removePrefix("models/") } }
+                ?: a.str(i)
+        }.filter { it.isNotBlank() && !NOT_CHAT_MODEL.containsMatchIn(it) }.distinct().sorted()
     }
+
+    /** Models that cannot chat (speech, images, embeddings, moderation): left out of the picker. */
+    private val NOT_CHAT_MODEL = Regex(
+        "(whisper|tts|dall-e|embedding|embed-|moderation|transcribe|realtime|gpt-image|imagen|veo|-audio|rerank|text-search|davinci-00|babbage)",
+        RegexOption.IGNORE_CASE,
+    )
 
     /** Request fields a server refused for one model: no temperature, or another effort ("" = none sent). */
     private data class ParamFix(val noTemp: Boolean = false, val effort: String? = null)
@@ -413,6 +433,8 @@ class Translator(private val prefs: Prefs) {
         if (base.contains("api.openai.com")) {
             if (Regex("^gpt-(5\\.\\d|6)").containsMatchIn(id)) return "none"
             if (Regex("^gpt-5(-|$)").containsMatchIn(id)) return "minimal"
+            // o1 / o3 / o4-mini think by default and can spend the whole token budget on it.
+            if (Regex("^o[1-9]").containsMatchIn(id)) return "low"
             return ""
         }
         return if (model.contains("gpt-oss", ignoreCase = true)) "low" else ""
@@ -448,7 +470,7 @@ class Translator(private val prefs: Prefs) {
             return fix.copy(noTemp = true)
         }
         if (Regex("reasoning[_ ]?effort", RegexOption.IGNORE_CASE).containsMatchIn(detail) && body.has("reasoning_effort")) {
-            return fix.copy(effort = if (body.optString("reasoning_effort") == "none") "minimal" else "")
+            return fix.copy(effort = if (body.str("reasoning_effort") == "none") "minimal" else "")
         }
         return null
     }
@@ -482,7 +504,7 @@ class Translator(private val prefs: Prefs) {
             }
         }
         res!!
-        val content = res.getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content")
+        val content = res.getJSONArray("choices").getJSONObject(0).getJSONObject("message").str("content")
         return noDash(stripThinking(content).trim())
     }
 
@@ -508,12 +530,12 @@ class Translator(private val prefs: Prefs) {
             !old.containsMatchIn(model) -> body.put("output_config", JSONObject().put("effort", "low"))
         }
         val res = Net.json("$b/messages", body, headers(p))
-        if (res.optString("stop_reason") == "refusal") throw IllegalStateException("${p.name} declined this line")
+        if (res.str("stop_reason") == "refusal") throw IllegalStateException("${p.name} declined this line")
         val blocks = res.optJSONArray("content") ?: JSONArray()
         return buildString {
             for (i in 0 until blocks.length()) {
                 val o = blocks.optJSONObject(i) ?: continue
-                if (o.optString("type") == "text") append(o.optString("text"))
+                if (o.str("type") == "text") append(o.str("text"))
             }
         }
     }
@@ -537,7 +559,7 @@ class Translator(private val prefs: Prefs) {
             mapOf("Authorization" to "DeepL-Auth-Key $key", "Content-Type" to "application/x-www-form-urlencoded"),
             form.toByteArray(),
         )
-        return JSONObject(String(res, Charsets.UTF_8)).getJSONArray("translations").getJSONObject(0).optString("text")
+        return JSONObject(String(res, Charsets.UTF_8)).getJSONArray("translations").getJSONObject(0).str("text")
     }
 
     /**
@@ -574,7 +596,7 @@ class Translator(private val prefs: Prefs) {
     /** Reading, meaning, senses, example and roots of [word] from the AI model, or null. */
     fun wordInfo(word: String, sl: String, tl: String): WordInfo? {
         val p = aiModel() ?: return null
-        val k = "$sl|$tl|$word"
+        val k = "${p.id}|${prefs.model(p.id)}|$sl|$tl|$word"
         synchronized(wordInfoCache) { wordInfoCache[k] }?.let { return it }
         val from = Langs.en(sl)
         val to = Langs.en(tl)

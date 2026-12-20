@@ -12,8 +12,8 @@ android {
         // Runs on 8.0+; reading Netflix and Crunchyroll needs Android 11+ (screenshot API).
         minSdk = 26
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.9.0"
+        versionCode = 13
+        versionName = "0.9.1"
         // Phones in use are 64-bit ARM; keeps the bundled OCR model small.
         ndk { abiFilters += listOf("arm64-v8a") }
         // The UI languages (the extension's 44); drop the other locales libraries bring.

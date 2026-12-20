@@ -212,3 +212,7 @@ ocr_area_hint|Untuk menetapkan kawasan baca dengan tangan: mainkan video, ketik 
 skin_title|Rupa skrin ini
 skin_default|Lalai
 about_credits2|Bahagian aksara: Make Me a Hanzi (LGPL-3.0). Contoh ayat: Tatoeba (CC BY 2.0 FR).
+note_old_android|Netflix, Crunchyroll dan apl lain dibaca dari skrin, yang memerlukan Android 11 atau lebih baharu. YouTube berfungsi pada telefon ini.
+note_secure|Apl ini menyekat tangkapan skrin, jadi Subtwin tidak boleh membaca sari kata di sini. YouTube kapsyen masih berfungsi.
+words_more|Tunjukkan lagi (tinggal %1$d)
+ocr_script_missing|Pembaca telefon hanya mengetahui huruf Latin, Cina, Jepun, Korea dan Devanagari, jadi ia tidak boleh membaca %1$s. Pilih pembaca AI di atas.

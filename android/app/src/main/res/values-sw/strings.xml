@@ -218,4 +218,8 @@
     <string name="skin_title">Mwonekano wa skrini hizi</string>
     <string name="skin_default">Chaguomsingi</string>
     <string name="about_credits2">Sehemu za herufi: Make Me a Hanzi (LGPL-3.0). Sentensi za mfano: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll na programu zingine husomwa kutoka kwenye skrini, ambayo inahitaji Android 11 au toleo jipya zaidi. YouTube inafanya kazi kwenye simu hii.</string>
+    <string name="note_secure">Programu hii huzuia picha za skrini, kwa hivyo Subtwin haiwezi kusoma manukuu yake hapa. YouTube manukuu bado yanafanya kazi.</string>
+    <string name="words_more">Onyesha zaidi (zimebaki %1$d)</string>
+    <string name="ocr_script_missing">Msomaji wa simu anajua herufi za Kilatini, Kichina, Kijapani, Kikorea na Devanagari pekee, kwa hivyo haiwezi kusoma %1$s. Chagua msomaji wa AI hapo juu.</string>
 </resources>

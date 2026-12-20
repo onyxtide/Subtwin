@@ -218,4 +218,8 @@
     <string name="skin_title">Tampilan layar ini</string>
     <string name="skin_default">Bawaan</string>
     <string name="about_credits2">Bagian karakter: Make Me a Hanzi (LGPL-3.0). Contoh kalimat: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Netflix, Crunchyroll dan aplikasi lainnya dibaca dari layar, yang memerlukan Android 11 atau lebih baru. YouTube berfungsi di ponsel ini.</string>
+    <string name="note_secure">Aplikasi ini memblokir tangkapan layar, jadi Subtwin tidak dapat membaca subjudulnya di sini. YouTube teks masih berfungsi.</string>
+    <string name="words_more">Tampilkan lagi (%1$d tersisa)</string>
+    <string name="ocr_script_missing">Pembaca ponsel hanya mengetahui huruf Latin, China, Jepang, Korea, dan Dewanagari, sehingga tidak dapat membaca %1$s. Pilih pembaca AI di atas.</string>
 </resources>

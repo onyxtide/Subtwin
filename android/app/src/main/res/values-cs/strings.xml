@@ -218,4 +218,8 @@
     <string name="skin_title">Vzhled těchto obrazovek</string>
     <string name="skin_default">Výchozí</string>
     <string name="about_credits2">Části znaků: Make Me a Hanzi (LGPL-3.0). Ukázkové věty: Tatoeba (CC BY 2.0 FR).</string>
+    <string name="note_old_android">Aplikace Netflix, Crunchyroll a další se čtou z obrazovky, která vyžaduje Android 11 nebo novější. YouTube funguje na tomto telefonu.</string>
+    <string name="note_secure">Tato aplikace blokuje snímky obrazovky, takže Subtwin zde nemůže číst své titulky. YouTube titulků stále funguje.</string>
+    <string name="words_more">Zobrazit více (zbývá: %1$d)</string>
+    <string name="ocr_script_missing">Čtečka telefonu zná pouze písmena latinky, čínštiny, japonštiny, korejštiny a dévanágarí, takže neumí číst %1$s. Výše si vyberte čtečku AI.</string>
 </resources>
