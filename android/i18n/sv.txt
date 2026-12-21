@@ -11,7 +11,7 @@ open_app_info|App info
 restricted_hint|Bytaren är grå? Öppna appinformation, tryck på menyn med tre punkter och sedan på "Tillåt begränsade inställningar" och försök igen.
 how_to|Öppna YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili och spela upp något med undertexter på. Subtwin visar ditt lärande språk med pinyin och ditt eget språk över videon. Tryck på ett ord för dess kort, dra panelen för att flytta det, nyp det för att göra det större eller mindre, tryck på språkchippet för att byta par.
 sw_enabled|Subtwin på
-sw_learn|Visa språkinlärningslinjen
+sw_learn|Visa raden på språket jag lär mig
 sw_mine|Visa mitt språk
 sw_reading|Visa pinyin / uttal
 sw_reading_unknown|Bara ovanstående ord vet jag inte ännu
@@ -80,7 +80,7 @@ device_note|Gratis och offline, aldrig prisbegränsat. Varje språk laddas ned e
 ai_needs_llm|Ask AI behöver en AI-modell: välj en här.
 speed_note|Följ videon läser Netflixs hastighetsknapp och YouTubes hastighetsmeny medan den är öppen.
 words_all|Alla
-words_study|Att studera
+words_study|Att lära
 words_known|Känd
 words_search|Sök
 words_count|%1$d ord
@@ -98,7 +98,7 @@ duck_hint|Android stänger av videon under varje uppläst rad och backar upp eft
 azure_region|Region (till exempel västeuropa) eller fullvärd
 tap_voice|Tryck på en röst för att välja den och sedan Testa för att höra den.
 tap_to_show|Tryck för att visa översättningen
-chip_lines|Linjer
+chip_lines|Rader
 lines_title|Senaste raderna
 lines_empty|Inga rader än. De visas här när videon spelas upp.
 backup_save|Säkerhetskopiera ord
@@ -131,7 +131,7 @@ sw_shadow_pause|Pausa efter varje rad (för att upprepa den)
 pause_hint|Båda använder videoappens uppspelning och paus, som hörlursknappar. Tryck på spela upp i videoappen för att fortsätta.
 apps_title|Appar
 apps_hint|Stäng av Subtwin för en app och behåll den på för de andra.
-style_title|Linjestil
+style_title|Radernas stil
 style_default|Standard
 style_cinema|Bio
 style_contrast|Hög kontrast
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll och de andra apparna läses från skärmen
 note_secure|Den här appen blockerar skärmdumpar, så Subtwin kan inte läsa dess undertexter här. YouTube bildtexter fungerar fortfarande.
 words_more|Visa mer (%1$d kvar)
 ocr_script_missing|Telefonens läsare kan bara latinska, kinesiska, japanska, koreanska och devanagari bokstäver, så den kan inte läsa %1$s. Välj AI-läsaren ovan.
+no_phone_voice|Den här telefonen har ingen röst för %1$s. Du kan lägga till en i telefonens inställningar för text till tal.
+voice_not_started|Telefonens röst startade inte. Försök igen.
+engine_fallback|%1$s svarade inte (%2$s). En annan översättare hoppar in så länge.
+hold_title|Behåll en rad när dess undertext är slut
+hold_next|Till nästa rad
+sw_chips_auto|Dölj panelens knappar tills jag trycker på den
+panel_settings|Inställningar
+panel_off|Stäng av
+panel_off_done|Subtwin är pausat. Slå på det igen i appen.
+tile_add|Lägg till knappen i snabbinställningarna
+sec_show|Vad panelen visar
+sec_place|Storlek och plats
+sw_stand_in|Låt Google hoppa in om min översättare inte svarar
+stand_in_hint|Av: bara telefonens offlineöversättare hoppar in. På: Google får också raden, gratis och utan nyckel.
+word_reading|Uttal
+phone_voice_settings|Telefonens röstinställningar
+ocr_ai_no_model|Den här läsaren behöver en AI-modell. Välj en på fliken Översättning.
+status_paused|Subtwin är pausat

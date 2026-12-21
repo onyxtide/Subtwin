@@ -11,7 +11,7 @@ open_app_info|Rakenduse teave
 restricted_hint|Kas lüliti on halliks? Avage rakenduse teave, puudutage kolme punktiga menüüd, seejärel valikut „Luba piiratud seaded” ja proovige uuesti.
 how_to|Avage YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo või bilibili ja esitage midagi subtiitritega. Subtwin näitab teie õpitavat keelt pinyini abil ja teie emakeelt video kohal. Puudutage selle kaardi sõna, lohistage paneeli selle liigutamiseks, pigistage seda suuremaks või väiksemaks muutmiseks, puudutage paaride vahetamiseks keelekiipi.
 sw_enabled|Subtwin sees
-sw_learn|Näidake õppekeele rida
+sw_learn|Näita rida keeles, mida õpin
 sw_mine|Näita minu keelt
 sw_reading|Kuva pinyin / hääldus
 sw_reading_unknown|Ainult ülalpool sõnu ma veel ei tea
@@ -80,7 +80,7 @@ device_note|Tasuta ja võrguühenduseta, hind pole kunagi piiratud. Iga keel laa
 ai_needs_llm|Küsi, AI vajab AI mudelit: valige üks siit.
 speed_note|Jälgige videot, kus kuvatakse kasutaja Netflix kiirusnuppu ja kasutaja YouTube kiirusmenüüd, kui see on avatud.
 words_all|Kõik
-words_study|Et õppida
+words_study|Õppimiseks
 words_known|Tuntud
 words_search|Otsi
 words_count|%1$d sõna
@@ -98,7 +98,7 @@ duck_hint|Android lülitab video iga kõnerea ajal vaiksemaks ja pärast seda uu
 azure_region|Piirkond (näiteks lääne-euroopa) või täismajutaja
 tap_voice|Puudutage häält selle valimiseks ja seejärel Testi selle kuulamiseks.
 tap_to_show|Puudutage tõlke kuvamiseks
-chip_lines|Jooned
+chip_lines|Read
 lines_title|Viimased read
 lines_empty|Ühtegi rida veel pole. Need kuvatakse siin video esitamise ajal.
 backup_save|Varunda sõnu
@@ -131,7 +131,7 @@ sw_shadow_pause|Paus pärast iga rida (selle kordamiseks)
 pause_hint|Mõlemad kasutavad videorakenduse esitust ja pausi, nagu kõrvaklappide nuppe. Jätkamiseks vajutage videorakenduses Esita.
 apps_title|Rakendused
 apps_hint|Lülitage Subtwin ühe rakenduse jaoks välja ja hoidke see teiste jaoks sisse lülitatud.
-style_title|Joone stiil
+style_title|Ridade stiil
 style_default|Vaikimisi
 style_cinema|Kino
 style_contrast|Kõrge kontrastsus
@@ -216,3 +216,21 @@ note_old_android|Rakendusi Netflix, Crunchyroll ja teisi rakendusi loetakse ekra
 note_secure|See rakendus blokeerib ekraanipildid, nii et Subtwin ei saa siin oma subtiitreid lugeda. YouTube subtiitrid töötavad endiselt.
 words_more|Kuva rohkem (%1$d jäänud)
 ocr_script_missing|Telefoni lugeja teab ainult ladina, hiina, jaapani, korea ja devanagari tähti, seega ei saa see lugeda %1$s. Valige ülaltoodud AI-lugeja.
+no_phone_voice|Sellel telefonil pole keele %1$s jaoks häält. Saad selle lisada telefoni kõnesünteesi seadetes.
+voice_not_started|Telefoni hääl ei käivitunud. Proovi uuesti.
+engine_fallback|%1$s ei vastanud (%2$s). Praegu asendab teda teine tõlkija.
+hold_title|Hoia rida alles pärast subtiitri lõppu
+hold_next|Järgmise reani
+sw_chips_auto|Peida paneeli nupud, kuni seda puudutan
+panel_settings|Seaded
+panel_off|Lülita välja
+panel_off_done|Subtwin on peatatud. Lülita see rakenduses uuesti sisse.
+tile_add|Lisa nupp kiirseadetesse
+sec_show|Mida paneel näitab
+sec_place|Suurus ja asukoht
+sw_stand_in|Kasuta Google'it, kui minu tõlkija ei vasta
+stand_in_hint|Väljas: aitab ainult telefoni võrguühenduseta tõlkija. Sees: rea saab ka Google, tasuta ja ilma võtmeta.
+word_reading|Hääldus
+phone_voice_settings|Telefoni hääle seaded
+ocr_ai_no_model|See lugeja vajab tehisintellekti mudelit. Vali see tõlke vahekaardil.
+status_paused|Subtwin on peatatud

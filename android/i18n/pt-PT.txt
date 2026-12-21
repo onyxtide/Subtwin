@@ -11,7 +11,7 @@ open_app_info|Informações do aplicativo
 restricted_hint|Interruptor esmaecido? Abra as informações da aplicação, toque no menu de três pontos, depois em "Permitir definições restritas" e tente novamente.
 how_to|Abra YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili e reproduza algo com as legendas ativadas. Subtwin mostra a sua língua de aprendizagem com o pinyin e a sua própria língua no vídeo. Toque numa palavra para o cartão, arraste o painel para o mover, aperte-o para o tornar maior ou mais pequeno, toque no chip de idioma para trocar os pares.
 sw_enabled|Subtwin ativado
-sw_learn|Mostrar a linha da língua de aprendizagem
+sw_learn|Mostrar a linha da língua que aprendo
 sw_mine|Mostrar o meu idioma
 sw_reading|Mostrar pinyin/pronúncia
 sw_reading_unknown|Apenas palavras acima que ainda não conheço
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll e as outras aplicações são lidas no ecr
 note_secure|Esta aplicação bloqueia capturas de ecrã, pelo que Subtwin não pode ler as legendas aqui. YouTube legendas ainda funcionam.
 words_more|Mostrar mais (faltam %1$d)
 ocr_script_missing|O leitor do telefone apenas conhece letras latinas, chinesas, japonesas, coreanas e Devanágari, pelo que não consegue ler %1$s. Escolha o leitor de IA acima.
+no_phone_voice|Este telemóvel não tem voz para %1$s. Pode adicionar uma nas definições de texto para voz do telemóvel.
+voice_not_started|A voz do telemóvel não arrancou. Tente de novo.
+engine_fallback|%1$s não respondeu (%2$s). Por agora, outro tradutor substitui-o.
+hold_title|Manter a linha depois de a legenda terminar
+hold_next|Até à linha seguinte
+sw_chips_auto|Ocultar os botões do painel até eu lhe tocar
+panel_settings|Definições
+panel_off|Desativar
+panel_off_done|O Subtwin está em pausa. Volte a ativá-lo na app.
+tile_add|Adicionar o botão às definições rápidas
+sec_show|O que o painel mostra
+sec_place|Tamanho e posição
+sw_stand_in|Usar o Google se o meu tradutor falhar
+stand_in_hint|Desativado: só o tradutor offline do telemóvel ajuda. Ativado: o Google também recebe a linha, grátis e sem chave.
+word_reading|Pronúncia
+phone_voice_settings|Definições de voz do telemóvel
+ocr_ai_no_model|Este leitor precisa de um modelo de IA. Escolha um no separador Tradução.
+status_paused|O Subtwin está em pausa

@@ -13,7 +13,7 @@
     <string name="restricted_hint">Interruptor esmaecido? Abra as informações da aplicação, toque no menu de três pontos, depois em \"Permitir definições restritas\" e tente novamente.</string>
     <string name="how_to">Abra YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili e reproduza algo com as legendas ativadas. Subtwin mostra a sua língua de aprendizagem com o pinyin e a sua própria língua no vídeo. Toque numa palavra para o cartão, arraste o painel para o mover, aperte-o para o tornar maior ou mais pequeno, toque no chip de idioma para trocar os pares.</string>
     <string name="sw_enabled">Subtwin ativado</string>
-    <string name="sw_learn">Mostrar a linha da língua de aprendizagem</string>
+    <string name="sw_learn">Mostrar a linha da língua que aprendo</string>
     <string name="sw_mine">Mostrar o meu idioma</string>
     <string name="sw_reading">Mostrar pinyin/pronúncia</string>
     <string name="sw_reading_unknown">Apenas palavras acima que ainda não conheço</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Esta aplicação bloqueia capturas de ecrã, pelo que Subtwin não pode ler as legendas aqui. YouTube legendas ainda funcionam.</string>
     <string name="words_more">Mostrar mais (faltam %1$d)</string>
     <string name="ocr_script_missing">O leitor do telefone apenas conhece letras latinas, chinesas, japonesas, coreanas e Devanágari, pelo que não consegue ler %1$s. Escolha o leitor de IA acima.</string>
+    <string name="no_phone_voice">Este telemóvel não tem voz para %1$s. Pode adicionar uma nas definições de texto para voz do telemóvel.</string>
+    <string name="voice_not_started">A voz do telemóvel não arrancou. Tente de novo.</string>
+    <string name="engine_fallback">%1$s não respondeu (%2$s). Por agora, outro tradutor substitui-o.</string>
+    <string name="hold_title">Manter a linha depois de a legenda terminar</string>
+    <string name="hold_next">Até à linha seguinte</string>
+    <string name="sw_chips_auto">Ocultar os botões do painel até eu lhe tocar</string>
+    <string name="panel_settings">Definições</string>
+    <string name="panel_off">Desativar</string>
+    <string name="panel_off_done">O Subtwin está em pausa. Volte a ativá-lo na app.</string>
+    <string name="tile_add">Adicionar o botão às definições rápidas</string>
+    <string name="sec_show">O que o painel mostra</string>
+    <string name="sec_place">Tamanho e posição</string>
+    <string name="sw_stand_in">Usar o Google se o meu tradutor falhar</string>
+    <string name="stand_in_hint">Desativado: só o tradutor offline do telemóvel ajuda. Ativado: o Google também recebe a linha, grátis e sem chave.</string>
+    <string name="word_reading">Pronúncia</string>
+    <string name="phone_voice_settings">Definições de voz do telemóvel</string>
+    <string name="ocr_ai_no_model">Este leitor precisa de um modelo de IA. Escolha um no separador Tradução.</string>
+    <string name="status_paused">O Subtwin está em pausa</string>
 </resources>

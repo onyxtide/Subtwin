@@ -54,7 +54,7 @@ object Words {
         list = l
     }
 
-    private fun base(lang: String) = lang.substringBefore('-').lowercase()
+    private fun base(lang: String) = Langs.base(lang)
 
     @Synchronized
     fun all(): List<Word> = list.orEmpty().sortedByDescending { it.time }
@@ -90,6 +90,15 @@ object Words {
     @Synchronized
     fun remove(word: Word) {
         list?.remove(word)
+        persist()
+    }
+
+    /** Reading and meaning corrected by hand in the Words tab. */
+    @Synchronized
+    fun edit(w: Word, reading: String, translation: String, known: Boolean) {
+        w.reading = reading.trim()
+        w.translation = translation.trim()
+        w.known = known
         persist()
     }
 

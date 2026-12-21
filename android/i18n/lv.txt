@@ -11,7 +11,7 @@ open_app_info|Lietotnes informācija
 restricted_hint|Vai slēdzis ir pelēks? Atveriet lietotnes informāciju, pieskarieties trīs punktu izvēlnei, pēc tam “Atļaut ierobežotos iestatījumus” un mēģiniet vēlreiz.
 how_to|Atveriet YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vai bilibili un atskaņojiet kaut ko ar ieslēgtiem subtitriem. Subtwin parāda jūsu valodu, ko mācāties ar piņjinu, un jūsu valodu virs videoklipa. Pieskarieties vārdam tās kartītei, velciet paneli, lai to pārvietotu, saspiediet to, lai to palielinātu vai samazinātu, pieskarieties valodas mikroshēmai, lai pārslēgtu pārus.
 sw_enabled|Subtwin ieslēgts
-sw_learn|Parādiet mācību valodas līniju
+sw_learn|Rādīt rindu valodā, kuru mācos
 sw_mine|Parādiet manu valodu
 sw_reading|Rādīt pinjiņ / izrunu
 sw_reading_unknown|Tikai virs vārdiem es vēl nezinu
@@ -80,7 +80,7 @@ device_note|Bezmaksas un bezsaistē, nekad nav ierobežots. Katra valoda tiek le
 ai_needs_llm|Pajautājiet, vai AI ir nepieciešams AI modelis: izvēlieties vienu šeit.
 speed_note|Sekojot videoklipam, tiek rādīta lietotāja Netflix ātruma poga un lietotāja YouTube ātruma izvēlne, kamēr tā ir atvērta.
 words_all|Visi
-words_study|Lai studētu
+words_study|Jāmācās
 words_known|Zināms
 words_search|Meklēt
 words_count|%1$d vārdi
@@ -98,9 +98,9 @@ duck_hint|Android katras izrunātās rindas laikā pagriež video leju un dublē
 azure_region|Reģions (piemēram, Rietumeiropa) vai pilna uzņēmēja
 tap_voice|Pieskarieties balsij, lai to izvēlētos, un pēc tam Testēt, lai to dzirdētu.
 tap_to_show|Pieskarieties, lai parādītu tulkojumu
-chip_lines|Līnijas
+chip_lines|Rindas
 lines_title|Pēdējās rindas
-lines_empty|Vēl nav rindu. Tie parādās šeit, kad tiek atskaņots videoklips.
+lines_empty|Vēl nav rindu. Tās parādās šeit, kad tiek atskaņots video.
 backup_save|Dublējiet vārdus
 backup_load|Atjaunot
 backup_hint|Dublējuma fails ir tāds pats kā paplašinājuma Chrome fails (Iestatījumi > Par), tāpēc vārdi tiek pārvietoti abos virzienos. Atjaunot pievieno vārdus un nekad tos nenoņem.
@@ -131,7 +131,7 @@ sw_shadow_pause|Pauze pēc katras rindas (lai to atkārtotu)
 pause_hint|Abi izmanto video lietotnes atskaņošanu un pauzi, piemēram, austiņu pogas. Lai turpinātu, video lietotnē nospiediet atskaņošanu.
 apps_title|Lietotnes
 apps_hint|Izslēdziet Subtwin vienai lietotnei un atstājiet to ieslēgtu pārējām.
-style_title|Līnijas stils
+style_title|Rindu stils
 style_default|Noklusējums
 style_cinema|Kino
 style_contrast|Augsts kontrasts
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll un citas lietotnes tiek nolasītas no ekr�
 note_secure|Šī lietotne bloķē ekrānuzņēmumus, tāpēc Subtwin nevar šeit lasīt tās subtitrus. YouTube titri joprojām darbojas.
 words_more|Rādīt vairāk (palikuši %1$d)
 ocr_script_missing|Tālruņa lasītājs zina tikai latīņu, ķīniešu, japāņu, korejiešu un devanagaru burtus, tāpēc tas nevar lasīt %1$s. Izvēlieties iepriekš minēto AI lasītāju.
+no_phone_voice|Šajā tālrunī nav balss valodai %1$s. To var pievienot tālruņa teksta pārvēršanas runā iestatījumos.
+voice_not_started|Tālruņa balss nesāka darboties. Mēģiniet vēlreiz.
+engine_fallback|%1$s neatbildēja (%2$s). Pagaidām to aizstāj cits tulkotājs.
+hold_title|Paturēt rindu pēc subtitra beigām
+hold_next|Līdz nākamajai rindai
+sw_chips_auto|Paslēpt paneļa pogas, līdz tam pieskaros
+panel_settings|Iestatījumi
+panel_off|Izslēgt
+panel_off_done|Subtwin ir apturēts. Ieslēdziet to atkal lietotnē.
+tile_add|Pievienot pogu ātrajiem iestatījumiem
+sec_show|Ko rāda panelis
+sec_place|Izmērs un vieta
+sw_stand_in|Izmantot Google, ja mans tulkotājs neatbild
+stand_in_hint|Izslēgts: palīdz tikai tālruņa bezsaistes tulkotājs. Ieslēgts: rindu saņem arī Google, bez maksas un bez atslēgas.
+word_reading|Izruna
+phone_voice_settings|Tālruņa balss iestatījumi
+ocr_ai_no_model|Šim lasītājam vajag MI modeli. Izvēlieties to tulkošanas cilnē.
+status_paused|Subtwin ir apturēts

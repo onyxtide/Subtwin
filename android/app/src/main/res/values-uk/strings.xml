@@ -13,7 +13,7 @@
     <string name="restricted_hint">Перемикач неактивний? Відкрийте «Інформацію про програму», торкніться меню з трьома крапками, а потім «Дозволити обмежені налаштування» та повторіть спробу.</string>
     <string name="how_to">Відкрийте YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo або bilibili та відтворіть щось із субтитрами. Subtwin показує мову, яку ви вивчаєте за допомогою піньїнь, і вашу рідну мову на відео. Торкніться слова для картки, перетягніть панель, щоб перемістити її, зведіть її, щоб збільшити або зменшити, торкніться мовної фішки, щоб змінити пари.</string>
     <string name="sw_enabled">Subtwin увімкнено</string>
-    <string name="sw_learn">Покажіть лінію вивчення мови</string>
+    <string name="sw_learn">Показувати рядок мовою, яку я вивчаю</string>
     <string name="sw_mine">Покажи мою мову</string>
     <string name="sw_reading">Показати піньїнь / вимову</string>
     <string name="sw_reading_unknown">Тільки вище слів я ще не знаю</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Ask AI потребує моделі AI: виберіть її тут.</string>
     <string name="speed_note">Стежте за тим, як відео читає кнопку швидкості Netflix і меню швидкості YouTube, коли воно відкрито.</string>
     <string name="words_all">все</string>
-    <string name="words_study">Вивчати</string>
+    <string name="words_study">Вивчити</string>
     <string name="words_known">Відомий</string>
     <string name="words_search">Пошук</string>
     <string name="words_count">%1$d слів</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Регіон (наприклад, західна Європа) або повний хост</string>
     <string name="tap_voice">Торкніться голосу, щоб вибрати його, а потім перевірте, щоб почути його.</string>
     <string name="tap_to_show">Натисніть, щоб показати переклад</string>
-    <string name="chip_lines">Лінії</string>
+    <string name="chip_lines">Рядки</string>
     <string name="lines_title">Останні рядки</string>
-    <string name="lines_empty">Ще немає рядків. Вони з’являються тут під час відтворення відео.</string>
+    <string name="lines_empty">Ще немає рядків. Вони з\'являються тут під час відтворення відео.</string>
     <string name="backup_save">Резервні слова</string>
     <string name="backup_load">Відновити</string>
     <string name="backup_hint">Файл резервної копії такий самий, як і розширення Chrome (Налаштування > Про), тому слова переміщуються в обох напрямках. Відновлення додає слова та ніколи не видаляє жодного.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Обидва використовують відтворення та паузу відеопрограми, як кнопки навушників. Щоб продовжити, натисніть кнопку відтворення у програмі для відео.</string>
     <string name="apps_title">програми</string>
     <string name="apps_hint">Вимкніть Subtwin для однієї програми й увімкніть для інших.</string>
-    <string name="style_title">Стиль лінії</string>
+    <string name="style_title">Стиль рядків</string>
     <string name="style_default">За замовчуванням</string>
     <string name="style_cinema">Кіно</string>
     <string name="style_contrast">Високий контраст</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Ця програма блокує знімки екрана, тому Subtwin не може прочитати її субтитри тут. YouTube субтитри все ще працюють.</string>
     <string name="words_more">Показати більше (залишилося %1$d)</string>
     <string name="ocr_script_missing">Зчитувач телефону знає лише латинські, китайські, японські, корейські літери та літери деванагарі, тому він не може прочитати %1$s. Виберіть зчитувач AI вище.</string>
+    <string name="no_phone_voice">На цьому телефоні немає голосу для мови: %1$s. Його можна додати в налаштуваннях синтезу мовлення.</string>
+    <string name="voice_not_started">Голос телефона не запустився. Спробуйте ще раз.</string>
+    <string name="engine_fallback">%1$s не відповідає (%2$s). Поки що його замінює інший перекладач.</string>
+    <string name="hold_title">Залишати рядок після кінця субтитру</string>
+    <string name="hold_next">До наступного рядка</string>
+    <string name="sw_chips_auto">Ховати кнопки панелі, доки я її не торкнуся</string>
+    <string name="panel_settings">Налаштування</string>
+    <string name="panel_off">Вимкнути</string>
+    <string name="panel_off_done">Subtwin на паузі. Увімкніть його знову в застосунку.</string>
+    <string name="tile_add">Додати кнопку до швидких налаштувань</string>
+    <string name="sec_show">Що показує панель</string>
+    <string name="sec_place">Розмір і місце</string>
+    <string name="sw_stand_in">Підключати Google, якщо мій перекладач не відповідає</string>
+    <string name="stand_in_hint">Вимкнено: допомагає лише офлайн-перекладач телефона. Увімкнено: рядок отримує і Google, безкоштовно й без ключа.</string>
+    <string name="word_reading">Вимова</string>
+    <string name="phone_voice_settings">Налаштування голосу телефона</string>
+    <string name="ocr_ai_no_model">Для цього способу читання потрібна модель ШІ. Виберіть її на вкладці перекладу.</string>
+    <string name="status_paused">Subtwin на паузі</string>
 </resources>

@@ -222,4 +222,22 @@
     <string name="note_secure">Diese App blockiert Bildschirmfotos, deshalb kann Subtwin ihre Untertitel hier nicht lesen. Die Untertitel von YouTube funktionieren weiterhin.</string>
     <string name="words_more">Mehr anzeigen (noch %1$d)</string>
     <string name="ocr_script_missing">Die Texterkennung des Telefons kennt nur lateinische, chinesische, japanische, koreanische und Devanagari-Schrift und kann daher %1$s nicht lesen. Wähle oben den KI-Leser.</string>
+    <string name="no_phone_voice">Dieses Telefon hat keine Stimme für %1$s. Du kannst eine in den Sprachausgabe-Einstellungen des Telefons hinzufügen.</string>
+    <string name="voice_not_started">Die Stimme des Telefons ist nicht gestartet. Bitte versuche es noch einmal.</string>
+    <string name="engine_fallback">%1$s hat nicht geantwortet (%2$s). Vorerst springt ein anderer Übersetzer ein.</string>
+    <string name="hold_title">Eine Zeile nach dem Ende ihres Untertitels stehen lassen</string>
+    <string name="hold_next">Bis zur nächsten Zeile</string>
+    <string name="sw_chips_auto">Knöpfe des Felds ausblenden, bis ich darauf tippe</string>
+    <string name="panel_settings">Einstellungen</string>
+    <string name="panel_off">Ausschalten</string>
+    <string name="panel_off_done">Subtwin ist pausiert. Schalte es in der App wieder ein.</string>
+    <string name="tile_add">Knopf zu den Schnelleinstellungen hinzufügen</string>
+    <string name="sec_show">Was das Feld zeigt</string>
+    <string name="sec_place">Größe und Position</string>
+    <string name="sw_stand_in">Google einspringen lassen, wenn mein Übersetzer ausfällt</string>
+    <string name="stand_in_hint">Aus: Nur der Offline-Übersetzer des Telefons springt ein. An: Auch Google bekommt die Zeile, kostenlos und ohne Schlüssel.</string>
+    <string name="word_reading">Aussprache</string>
+    <string name="phone_voice_settings">Stimmen des Telefons einstellen</string>
+    <string name="ocr_ai_no_model">Dieser Leser braucht ein KI-Modell. Wähle eines im Reiter Übersetzung.</string>
+    <string name="status_paused">Subtwin ist pausiert</string>
 </resources>

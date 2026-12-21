@@ -13,7 +13,7 @@
     <string name="restricted_hint">開關變灰了？開啟應用程式訊息，點擊三點選單，然後點擊“允許受限設定”，然後重試。</string>
     <string name="how_to">開啟 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或 bilibili 並播放有字幕的內容。 Subtwin 透過影片顯示您學習的語言（附拼音）和您自己的語言。點擊卡片上的單詞，拖曳面板來移動它，捏住它以使其變大或變小，點擊語言晶片來切換配對。</string>
     <string name="sw_enabled">Subtwin開啟</string>
-    <string name="sw_learn">顯示學習語言線</string>
+    <string name="sw_learn">顯示我學習語言的那一行</string>
     <string name="sw_mine">顯示我的語言</string>
     <string name="sw_reading">顯示拼音/發音</string>
     <string name="sw_reading_unknown">只有上面幾個字我還不認識</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Ask AI 需要一個 AI 模型：在此處選擇一個。</string>
     <string name="speed_note">依照影片讀取 Netflix 的速度按鈕和 YouTube 開啟時的速度選單。</string>
     <string name="words_all">全部</string>
-    <string name="words_study">學習</string>
+    <string name="words_study">待學習</string>
     <string name="words_known">已知</string>
     <string name="words_search">搜尋</string>
     <string name="words_count">%1$d 個字</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">區域（例如西歐）或完整主機</string>
     <string name="tap_voice">點擊一個聲音來選擇它，然後測試以聽到它。</string>
     <string name="tap_to_show">點擊即可顯示翻譯</string>
-    <string name="chip_lines">線路</string>
-    <string name="lines_title">最近線路</string>
-    <string name="lines_empty">還沒有線路。當影片播放時，它們會出現在此處。</string>
+    <string name="chip_lines">記錄</string>
+    <string name="lines_title">最近的字幕行</string>
+    <string name="lines_empty">還沒有字幕行。影片播放時會出現在這裡。</string>
     <string name="backup_save">備份單字</string>
     <string name="backup_load">恢復</string>
     <string name="backup_hint">備份檔案與 Chrome 擴充功能的檔案相同（設定 > 關於），因此單字可以雙向移動。恢復會新增文字，但不會刪除任何文字。</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">兩者都使用視訊應用程式的播放和暫停，就像耳機按鈕一樣。按視訊應用程式中的“播放”繼續。</string>
     <string name="apps_title">應用程式</string>
     <string name="apps_hint">為一個應用程式關閉 Subtwin，並為其他應用程式保持開啟。</string>
-    <string name="style_title">線條樣式</string>
+    <string name="style_title">字幕樣式</string>
     <string name="style_default">預設</string>
     <string name="style_cinema">電影院</string>
     <string name="style_contrast">高對比度</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">此應用程式會阻止螢幕截圖，因此 Subtwin 無法在此處讀取其字幕。 YouTube 字幕仍然有效。</string>
     <string name="words_more">顯示更多（剩下 %1$d 個）</string>
     <string name="ocr_script_missing">手機內建的辨識只認得拉丁、中文、日文、韓文和天城文字母，所以讀不了%1$s。請在上方選擇 AI 辨識。</string>
+    <string name="no_phone_voice">這支手機沒有%1$s的語音。你可以在手機的文字轉語音設定中新增。</string>
+    <string name="voice_not_started">手機語音無法啟動，請再試一次。</string>
+    <string name="engine_fallback">%1$s 沒有回應（%2$s），暫時由其他翻譯代替。</string>
+    <string name="hold_title">字幕消失後保留該行</string>
+    <string name="hold_next">直到下一行</string>
+    <string name="sw_chips_auto">點按面板前隱藏按鈕</string>
+    <string name="panel_settings">設定</string>
+    <string name="panel_off">關閉</string>
+    <string name="panel_off_done">Subtwin 已暫停。可在應用程式中重新開啟。</string>
+    <string name="tile_add">新增快速設定按鈕</string>
+    <string name="sec_show">面板顯示的內容</string>
+    <string name="sec_place">大小和位置</string>
+    <string name="sw_stand_in">我的翻譯失敗時由 Google 代替</string>
+    <string name="stand_in_hint">關閉：只由手機的離線翻譯代替。開啟：該行也會傳送給 Google，免費且不需金鑰。</string>
+    <string name="word_reading">發音</string>
+    <string name="phone_voice_settings">手機語音設定</string>
+    <string name="ocr_ai_no_model">此辨識方式需要 AI 模型，請在「翻譯」分頁中選擇。</string>
+    <string name="status_paused">Subtwin 已暫停</string>
 </resources>

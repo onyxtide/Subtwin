@@ -42,7 +42,8 @@ never read.
 
 A grey status line on the panel (Settings > Start > Diagnostics, off by default
 since 0.6.1) says what Subtwin sees: the app, whether it found the player,
-the screenshot and the OCR result. Share diagnostics sends the recent log.
+the screenshot and the OCR result. Share diagnostics sends the recent log and,
+when the app crashed, where. Nothing is sent by itself.
 
 ## What it does
 
@@ -68,7 +69,13 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   shows on the panel only when this happens.
 - No subtitle for 15 seconds while a video plays: the panel says to turn
   subtitles on in the video app (CC in YouTube), since Subtwin reads them from
-  the screen and cannot add them.
+  the screen and cannot add them. Not while the video is paused, and only after
+  two and a half quiet minutes once subtitles have been read.
+- A line stays 2 seconds after its subtitle ends (off, 5 seconds or until the
+  next line, Start tab), so a short one can still be read. The voice finishes
+  the line it is reading.
+- Short lines ("Vale, vamos") are taken for the language the video's other lines
+  are in, since two words are too little to tell a language by.
 - Line style (Start tab): presets (Default, Cinema, High contrast, Warm), a
   colour for each line, a dark outline, your language above or below, and the
   font. Long press the panel to copy both lines.
@@ -76,7 +83,10 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   shadowing (both through the video app's own play and pause, like headphone
   buttons). Subtwin can be turned off for single apps.
 - Lines chip: the last 40 lines, so a word that went by too fast can still be
-  tapped. Active recall (optional): your language stays hidden as a "tap to
+  tapped, with a play button for each line. Settings and Turn off are in the same
+  window, and Android's quick settings can have a Subtwin button (Start tab,
+  Android 13+; on older phones through the quick settings editor). The three chips
+  can be hidden until the panel is tapped. Active recall (optional): your language stays hidden as a "tap to
   show" pill until you tap it.
 - Tap a word: word card with pinyin, HSK 3.0 level, dictionary gloss
   (CC-CEDICT), translation, Listen, Known, Save and Ask AI. Saved words still to
@@ -94,7 +104,8 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
 - Known words hide their pinyin (optional). Words tab: filter (Known, To study),
   search, listen, and CSV export to a file you pick (UTF-8 with BOM, so Excel
   shows every script) or a deck for Anki. Each saved word keeps the sentence it
-  came from and its translation. Back up and Restore use the same file as the
+  came from and its translation. Tap a word to correct its reading or meaning.
+  Back up and Restore use the same file as the
   extension's Settings > About, so the word lists move between Chrome and the
   phone; restoring only adds words. The backup also carries the settings (the
   ones the extension shares under its own names, the phone's own apart; never
@@ -103,7 +114,7 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
 - Spoken Captions: reads each line aloud, following the video speed (or a fixed
   speed), and turns the video down while it speaks (Android audio ducking, can
   be switched off). Voices: the phone's own (free), OpenAI-compatible server,
-  Gemini TTS, OpenAI TTS, Google Cloud TTS (Chirp 3 HD), Azure Speech,
+  Gemini TTS, OpenAI TTS, Google Cloud TTS (Chirp 3 HD), Azure Speech, Grok Voice,
   ElevenLabs, Speechify, Fish Audio, Soniox, Alibaba Qwen-TTS, with a tappable
   list of suggested voices. Words (tapped words, the word list) can have a voice
   of their own. When a
@@ -126,7 +137,9 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   box onto the subtitles and its edges to fit; Automatic goes back.
 - Translation: free Google by default. When Google answers "too many requests",
   the phone's offline translator (ML Kit) stands in; its languages download once
-  on Wi-Fi. It can also be picked as the main translator. Or your own key for Gemini, Claude,
+  on Wi-Fi. It can also be picked as the main translator, and it steps in when your
+  own engine or the network fails; Google does too only if you allow it
+  (Translation tab), and never for a model on your own computer. Or your own key for Gemini, Claude,
   OpenAI, Groq, Mistral, DeepL, OpenRouter, Grok, Qwen, DeepSeek, GLM, Kimi,
   Doubao, SiliconFlow, or any OpenAI-compatible server (local AI), with Load
   models and a China / Global switch where a provider has both. A separate AI
@@ -143,6 +156,8 @@ the screenshot and the OCR result. Share diagnostics sends the recent log.
   not translated. Plain `http://` addresses work only for a server on the
   phone or the home network; anything else needs `https://`.
 
+- Start tab: a status card, then sections that open and close. Line style and Size
+  and place show a preview of the panel, drawn by the panel's own code.
 - About tab: website, privacy policy, Chrome extension, source, feedback by
   email, and the PayPal and Ko-fi support links.
 
@@ -166,7 +181,8 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 ```
 
 The APK is `app/build/outputs/apk/release/app-release.apk`, signed with the
-debug key (sideload only). Only arm64 phones are built for, to keep it small.
+debug key (sideload only). Only arm64 phones are built for, to keep it small. For
+an emulator on a PC add `-PtestAbi=x86_64`.
 
 ## Install
 

@@ -13,7 +13,7 @@
     <string name="restricted_hint">Kiszürkült a kapcsoló? Nyissa meg az Alkalmazásinformációkat, koppintson a hárompontos menüre, majd a „Korlátozott beállítások engedélyezése” elemre, és próbálja újra.</string>
     <string name="how_to">Nyissa meg a következőt: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vagy bilibili, és játsszon le valamit felirattal. A Subtwin megmutatja a pinyinnel tanult nyelvet és a saját nyelvedet a videón. Koppintson egy szóra a kártyájához, húzza a panelt a mozgatásához, csípje össze a nagyításhoz vagy kicsinyítéshez, koppintson a nyelvi chipre a párok váltásához.</string>
     <string name="sw_enabled">Subtwin bekapcsolva</string>
-    <string name="sw_learn">Mutasd meg a tanulási nyelv sort</string>
+    <string name="sw_learn">A tanult nyelv sorának mutatása</string>
     <string name="sw_mine">Mutasd a nyelvemet</string>
     <string name="sw_reading">Mutasd a pinjin / kiejtést</string>
     <string name="sw_reading_unknown">Csak a fenti szavakat még nem tudom</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Kérdezze meg, hogy a mesterséges intelligencia modellre van szüksége: válasszon egyet itt.</string>
     <string name="speed_note">Kövesse a videót: Netflix sebességgombja és YouTube sebességmenüje nyitva van.</string>
     <string name="words_all">Mind</string>
-    <string name="words_study">Tanulni</string>
+    <string name="words_study">Tanulandó</string>
     <string name="words_known">Ismert</string>
     <string name="words_search">Keresés</string>
     <string name="words_count">%1$d szó</string>
@@ -104,7 +104,7 @@
     <string name="azure_region">Régió (például westeurope) vagy teljes fogadó</string>
     <string name="tap_voice">Koppintson egy hangra a kiválasztásához, majd a Teszt meghallgatásához.</string>
     <string name="tap_to_show">Koppintson a fordítás megjelenítéséhez</string>
-    <string name="chip_lines">Vonalak</string>
+    <string name="chip_lines">Sorok</string>
     <string name="lines_title">Legutóbbi sorok</string>
     <string name="lines_empty">Még nincsenek sorok. Itt jelennek meg a videó lejátszása közben.</string>
     <string name="backup_save">Tartsa vissza a szavakat</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Mindkettő a videoalkalmazás lejátszását és szüneteltetését használja, például a fejhallgató gombjait. A folytatáshoz nyomja meg a lejátszást a videóalkalmazásban.</string>
     <string name="apps_title">Alkalmazások elemre</string>
     <string name="apps_hint">Kapcsolja ki a(z) Subtwin funkciót az egyik alkalmazásnál, és tartsa bekapcsolva a többinél.</string>
-    <string name="style_title">Vonalstílus</string>
+    <string name="style_title">Sorok stílusa</string>
     <string name="style_default">Alapértelmezett</string>
     <string name="style_cinema">Mozi</string>
     <string name="style_contrast">Magas kontraszt</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Ez az alkalmazás blokkolja a képernyőképeket, így Subtwin nem tudja itt elolvasni a feliratait. A(z) YouTube felirat továbbra is működik.</string>
     <string name="words_more">Továbbiak megjelenítése (%1$d maradt)</string>
     <string name="ocr_script_missing">A telefon olvasója csak latin, kínai, japán, koreai és dévanagari betűket ismer, így nem tudja olvasni a %1$s nyelvet. Válassza ki a fenti AI-olvasót.</string>
+    <string name="no_phone_voice">Ezen a telefonon nincs hang ehhez: %1$s. A telefon szövegfelolvasó beállításaiban adhatsz hozzá.</string>
+    <string name="voice_not_started">A telefon hangja nem indult el. Próbáld újra.</string>
+    <string name="engine_fallback">%1$s nem válaszolt (%2$s). Egyelőre egy másik fordító helyettesíti.</string>
+    <string name="hold_title">Sor megtartása a felirat vége után</string>
+    <string name="hold_next">A következő sorig</string>
+    <string name="sw_chips_auto">A panel gombjainak elrejtése, amíg rá nem koppintok</string>
+    <string name="panel_settings">Beállítások</string>
+    <string name="panel_off">Kikapcsolás</string>
+    <string name="panel_off_done">A Subtwin szünetel. Az alkalmazásban kapcsolhatod be újra.</string>
+    <string name="tile_add">Gomb hozzáadása a gyorsbeállításokhoz</string>
+    <string name="sec_show">Mit mutasson a panel</string>
+    <string name="sec_place">Méret és hely</string>
+    <string name="sw_stand_in">A Google ugorjon be, ha a fordítóm nem válaszol</string>
+    <string name="stand_in_hint">Ki: csak a telefon offline fordítója ugrik be. Be: a sort a Google is megkapja, ingyen és kulcs nélkül.</string>
+    <string name="word_reading">Kiejtés</string>
+    <string name="phone_voice_settings">A telefon hangbeállításai</string>
+    <string name="ocr_ai_no_model">Ehhez az olvasóhoz MI-modell kell. Válassz egyet a Fordítás lapon.</string>
+    <string name="status_paused">A Subtwin szünetel</string>
 </resources>

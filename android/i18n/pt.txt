@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll e os outros apps são lidos da tela, o que
 note_secure|Este app bloqueia capturas de tela, então o Subtwin não consegue ler as legendas dele aqui. As legendas do YouTube continuam funcionando.
 words_more|Mostrar mais (faltam %1$d)
 ocr_script_missing|O leitor do celular só conhece letras latinas, chinesas, japonesas, coreanas e devanágari, então não consegue ler %1$s. Escolha o leitor com IA acima.
+no_phone_voice|Este telefone não tem voz para %1$s. Você pode adicionar uma nas configurações de texto para fala do telefone.
+voice_not_started|A voz do telefone não iniciou. Tente de novo.
+engine_fallback|%1$s não respondeu (%2$s). Outro tradutor assume por enquanto.
+hold_title|Manter a linha depois que a legenda termina
+hold_next|Até a próxima linha
+sw_chips_auto|Ocultar os botões do painel até eu tocar nele
+panel_settings|Configurações
+panel_off|Desativar
+panel_off_done|O Subtwin está em pausa. Ative de novo no app.
+tile_add|Adicionar o botão às configurações rápidas
+sec_show|O que o painel mostra
+sec_place|Tamanho e posição
+sw_stand_in|Usar o Google se meu tradutor falhar
+stand_in_hint|Desativado: só o tradutor offline do telefone assume. Ativado: o Google também recebe a linha, grátis e sem chave.
+word_reading|Pronúncia
+phone_voice_settings|Configurações de voz do telefone
+ocr_ai_no_model|Este leitor precisa de um modelo de IA. Escolha um na aba Tradução.
+status_paused|O Subtwin está em pausa

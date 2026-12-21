@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll und die anderen Apps werden vom Bildschirm
 note_secure|Diese App blockiert Bildschirmfotos, deshalb kann Subtwin ihre Untertitel hier nicht lesen. Die Untertitel von YouTube funktionieren weiterhin.
 words_more|Mehr anzeigen (noch %1$d)
 ocr_script_missing|Die Texterkennung des Telefons kennt nur lateinische, chinesische, japanische, koreanische und Devanagari-Schrift und kann daher %1$s nicht lesen. Wähle oben den KI-Leser.
+no_phone_voice|Dieses Telefon hat keine Stimme für %1$s. Du kannst eine in den Sprachausgabe-Einstellungen des Telefons hinzufügen.
+voice_not_started|Die Stimme des Telefons ist nicht gestartet. Bitte versuche es noch einmal.
+engine_fallback|%1$s hat nicht geantwortet (%2$s). Vorerst springt ein anderer Übersetzer ein.
+hold_title|Eine Zeile nach dem Ende ihres Untertitels stehen lassen
+hold_next|Bis zur nächsten Zeile
+sw_chips_auto|Knöpfe des Felds ausblenden, bis ich darauf tippe
+panel_settings|Einstellungen
+panel_off|Ausschalten
+panel_off_done|Subtwin ist pausiert. Schalte es in der App wieder ein.
+tile_add|Knopf zu den Schnelleinstellungen hinzufügen
+sec_show|Was das Feld zeigt
+sec_place|Größe und Position
+sw_stand_in|Google einspringen lassen, wenn mein Übersetzer ausfällt
+stand_in_hint|Aus: Nur der Offline-Übersetzer des Telefons springt ein. An: Auch Google bekommt die Zeile, kostenlos und ohne Schlüssel.
+word_reading|Aussprache
+phone_voice_settings|Stimmen des Telefons einstellen
+ocr_ai_no_model|Dieser Leser braucht ein KI-Modell. Wähle eines im Reiter Übersetzung.
+status_paused|Subtwin ist pausiert

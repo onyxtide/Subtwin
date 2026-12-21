@@ -25,7 +25,27 @@ import kotlin.math.max
  * pinch it to make it bigger or smaller.
  */
 @SuppressLint("ViewConstructor")
-class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
+class OverlayView(ctx: Context, private val prefs: Prefs, private val preview: Boolean = false) : View(ctx) {
+
+    /** A finger is on the panel: it must not be moved from under it. */
+    var touching = false
+        private set
+    // Settings > Buttons after a tap: they show until this time.
+    private var chipsUntil = 0L
+    private val hideChips = Runnable {
+        requestLayout()
+        invalidate()
+    }
+    private fun chipsShown() = !prefs.chipsAuto || (learnTokens.isEmpty() && mineText.isBlank()) ||
+        android.os.SystemClock.uptimeMillis() < chipsUntil
+
+    private fun revealChips() {
+        chipsUntil = android.os.SystemClock.uptimeMillis() + 5000
+        removeCallbacks(hideChips)
+        postDelayed(hideChips, 5050)
+        requestLayout()
+        invalidate()
+    }
 
     var learnTokens: List<Token> = emptyList()
         set(v) {
@@ -200,22 +220,28 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     private fun chipsW() = chipP.measureText(pairLabel) + chipP.measureText(voiceLabel) + chipP.measureText(linesLabel) + 3 * 24 * d + 20 * d
 
     /** Arabic, Hebrew, Persian, Urdu...: words run right to left. */
-    private fun rtl(): Boolean {
-        for (t in learnTokens) for (c in t.text) {
+    private fun rtl(): Boolean = learnTokens.firstNotNullOfOrNull { rtlOf(it.text) } ?: false
+
+    /** Right to left? By the first letter that has a direction, null when none has. */
+    private fun rtlOf(s: String): Boolean? {
+        for (c in s) {
             when (Character.getDirectionality(c)) {
                 Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return true
                 Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
             }
         }
-        return false
+        return null
     }
+
+    private var chips = true
 
     /** Lays everything out for [maxW] and returns the needed height. */
     private fun layout(maxW: Float): Float {
         sizes()
         boxes.clear()
         val inner = maxW - 2 * pad
-        var y = pad + chipH + 6 * d
+        chips = chipsShown()
+        var y = if (chips) pad + chipH + 6 * d else pad * 0.8f
         mineLines = if (mineText.isNotBlank()) wrap(mineText, mineP, inner) else emptyList()
         // Your language above the learning line (Line style), or below it.
         fun placeMine() {
@@ -283,7 +309,9 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         return y + pad
     }
 
-    private fun wrap(s: String, p: TextPaint, w: Float): List<String> {
+    private fun wrap(s: String, p: TextPaint, w: Float): List<String> = s.lines().flatMap { wrapOne(it, p, w) }
+
+    private fun wrapOne(s: String, p: TextPaint, w: Float): List<String> {
         val out = mutableListOf<String>()
         var rest = s
         while (rest.isNotEmpty()) {
@@ -300,16 +328,19 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val maxW = resources.displayMetrics.widthPixels * (if (pinchSize > 0f) pinchWidth else prefs.panelWidth.toFloat()) / 100f
+        // The preview in Settings has less room than the screen.
+        val room = MeasureSpec.getSize(widthMeasureSpec).takeIf { preview && MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED }
+            ?: resources.displayMetrics.widthPixels
+        val maxW = room * (if (pinchSize > 0f) pinchWidth else prefs.panelWidth.toFloat()) / 100f
         // Shrink to the content when the line is short, but never narrower than the chips.
         layout(maxW)
         val wantW = maxOf(
             maxOf(usedW, if (mineHidden) pillTextP.measureText(tapToShowLabel) + 28 * d else mineP.measureText(mineText), readP.measureText(lineReading)),
-            maxOf(noteP.measureText(note), diagP.measureText(diag), chipsW(), thirdW()),
+            maxOf(noteP.measureText(note), diagP.measureText(diag), if (chips) chipsW() else 0f, thirdW()),
             140 * d,
         ) + 2 * pad + 2 * d
         // Never narrower than the three chips (a narrow panel pushed "Lines" off its left edge).
-        val w = maxOf(minOf(maxW, wantW), minOf(chipsW() + 2 * pad, resources.displayMetrics.widthPixels.toFloat()))
+        val w = maxOf(minOf(maxW, wantW), if (chips) minOf(chipsW() + 2 * pad, room.toFloat()) else 0f)
         val hh = layout(w)
         setMeasuredDimension(w.toInt(), hh.toInt())
     }
@@ -318,25 +349,15 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         super.onLayout(changed, left, top, right, bottom)
         // A sideways slide over the words marks a phrase; near the screen's side Android
         // took it as the back gesture and closed the video. The words are kept from it.
-        if (Build.VERSION.SDK_INT >= 29) {
+        if (Build.VERSION.SDK_INT >= 29 && !preview) {
             val u = RectF()
             for (b in boxes) if (b.token.isWord) u.union(b.rect)
             systemGestureExclusionRects = if (u.isEmpty) emptyList() else listOf(Rect(u.left.toInt(), u.top.toInt(), u.right.toInt(), u.bottom.toInt()))
         }
     }
 
-    override fun onDraw(c: Canvas) {
-        val w = width.toFloat()
-        panel.set(0f, 0f, w, height.toFloat())
-        // Background opacity from Settings; below 60% the text gets a shadow so it stays readable.
-        val op = prefs.bgOpacity.coerceIn(0, 100)
-        bg.alpha = op * 255 / 100
-        if (bg.alpha > 0) c.drawRoundRect(panel, 14 * d, 14 * d, bg)
-        val shadow = if (op < 60) 3 * d else 0f
-        for (p in arrayOf(learnP, readP, mineP, noteP, diagP, thirdP)) {
-            if (shadow > 0f) p.setShadowLayer(shadow, 0f, d, Color.BLACK) else p.clearShadowLayer()
-        }
-        // chips, top right; voice ON is filled teal, OFF is dark
+    /** The three chips, top right; voice ON is filled teal, OFF is dark. */
+    private fun drawChips(c: Canvas, w: Float) {
         val top = pad * 0.6f
         val vw = chipP.measureText(voiceLabel) + 24 * d
         voiceChip.set(w - pad - vw, top, w - pad, top + chipH)
@@ -354,7 +375,25 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         c.drawRoundRect(voiceChip, chipH / 2, chipH / 2, if (voiceOn) chipOn else chipOff)
         chipP.color = if (voiceOn) Color.rgb(18, 14, 38) else Color.rgb(170, 164, 200)
         c.drawText(voiceLabel, voiceChip.left + 12 * d, voiceChip.centerY() + textOff, chipP)
+    }
 
+    override fun onDraw(c: Canvas) {
+        val w = width.toFloat()
+        panel.set(0f, 0f, w, height.toFloat())
+        // Background opacity from Settings; below 60% the text gets a shadow so it stays readable.
+        val op = prefs.bgOpacity.coerceIn(0, 100)
+        bg.alpha = op * 255 / 100
+        if (bg.alpha > 0) c.drawRoundRect(panel, 14 * d, 14 * d, bg)
+        val shadow = if (op < 60) 3 * d else 0f
+        for (p in arrayOf(learnP, readP, mineP, noteP, diagP, thirdP)) {
+            if (shadow > 0f) p.setShadowLayer(shadow, 0f, d, Color.BLACK) else p.clearShadowLayer()
+        }
+        if (chips) drawChips(c, w)
+
+        // The word under the finger, so a tap is seen to land.
+        downToken?.takeIf { touching && !phrasing && !dragging }?.let { t ->
+            boxes.firstOrNull { it.token === t }?.let { c.drawRoundRect(it.rect, 6 * d, 6 * d, phraseP) }
+        }
         if (phrasing && phraseFrom >= 0 && phraseTo >= 0) {
             val a = minOf(phraseFrom, phraseTo)
             val z = maxOf(phraseFrom, phraseTo)
@@ -417,6 +456,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             y += h(readP)
         }
         y = mineTopY
+        val mineRtl = rtlOf(mineText) == true
         if (mineHidden && mineLines.isNotEmpty()) {
             // Active recall: a pill instead of the translation, until tapped.
             val pw = pillTextP.measureText(tapToShowLabel) + 28 * d
@@ -425,7 +465,7 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
             c.drawText(tapToShowLabel, pad + 14 * d, y + d + 5 * d + base(pillTextP), pillTextP)
         } else {
             for (l in mineLines) {
-                txt(c, l, pad, y + base(mineP), mineP)
+                txt(c, l, if (mineRtl) w - pad - mineP.measureText(l) else pad, y + base(mineP), mineP)
                 y += h(mineP)
             }
         }
@@ -493,6 +533,10 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
         val reading = if (words.all { !it.reading.isNullOrBlank() }) words.joinToString(" ") { it.reading!! } else null
         return Token(text, reading, null)
     }
+    // The word a finger went down on, with its line. A subtitle can change between touch
+    // and release, and the word then under the finger is not the one that was tapped.
+    private var downToken: Token? = null
+    private var downLine = ""
     private val slop = ViewConfiguration.get(ctx).scaledTouchSlop
 
     private fun hit(r: RectF, x: Float, y: Float): Boolean {
@@ -536,6 +580,14 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
+        if (preview) return false
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> touching = true
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                touching = false
+                invalidate()
+            }
+        }
         scaler.onTouchEvent(e)
         if (e.actionMasked == MotionEvent.ACTION_DOWN) pinched = false
         if (pinched || scaler.isInProgress) {
@@ -555,6 +607,9 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                 phrasing = false
                 phraseFrom = if (boxes.any { it.rect.contains(e.x, e.y) && it.token.isWord }) tokenIndexAt(e.x, e.y) else -1
                 phraseTo = phraseFrom
+                downToken = boxes.firstOrNull { it.rect.contains(e.x, e.y) && it.token.isWord }?.token
+                downLine = learnTokens.joinToString("") { it.text }
+                invalidate()
                 postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
@@ -597,9 +652,9 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                     onDragEnd?.invoke()
                 } else {
                     when {
-                        hit(pairChip, downX, downY) -> onPairTap?.invoke()
-                        hit(voiceChip, downX, downY) -> onVoiceTap?.invoke()
-                        hit(linesChip, downX, downY) -> onLinesTap?.invoke()
+                        chips && hit(pairChip, downX, downY) -> onPairTap?.invoke()
+                        chips && hit(voiceChip, downX, downY) -> onVoiceTap?.invoke()
+                        chips && hit(linesChip, downX, downY) -> onLinesTap?.invoke()
                         !thirdRect.isEmpty && thirdRect.contains(downX, downY) -> onThirdTap?.invoke()
                         mineHidden && mineLines.isNotEmpty() && mineRect.contains(downX, downY) -> {
                             mineHidden = false
@@ -607,9 +662,8 @@ class OverlayView(ctx: Context, private val prefs: Prefs) : View(ctx) {
                             requestLayout()
                             invalidate()
                         }
-                        else -> boxes.firstOrNull { it.rect.contains(downX, downY) && it.token.isWord }?.let { b ->
-                            onWordTap?.invoke(b.token, learnTokens.joinToString("") { it.text })
-                        }
+                        downToken != null -> onWordTap?.invoke(downToken!!, downLine)
+                        prefs.chipsAuto -> revealChips()
                     }
                 }
                 dragging = false

@@ -13,7 +13,7 @@
     <string name="restricted_hint">Canvi en gris? Obriu la informació de l\'aplicació, toqueu el menú de tres punts, després \"Permet la configuració restringida\" i torneu-ho a provar.</string>
     <string name="how_to">Obriu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili i reproduïu alguna cosa amb subtítols activats. Subtwin mostra el vostre idioma d\'aprenentatge amb pinyin i el vostre propi idioma al vídeo. Toqueu una paraula per a la seva targeta, arrossegueu el tauler per moure-la, pessigueu-la per fer-la més gran o més petita, toqueu el xip d\'idioma per canviar de parelles.</string>
     <string name="sw_enabled">Subtwin activat</string>
-    <string name="sw_learn">Mostra la línia d\'aprenentatge-idioma</string>
+    <string name="sw_learn">Mostra la línia de l\'idioma que aprenc</string>
     <string name="sw_mine">Mostra el meu idioma</string>
     <string name="sw_reading">Mostra pinyin / pronunciació</string>
     <string name="sw_reading_unknown">Només per sobre de paraules que encara no conec</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Aquesta aplicació bloqueja les captures de pantalla, de manera que Subtwin no pot llegir els seus subtítols aquí. YouTube subtítols encara funcionen.</string>
     <string name="words_more">Mostra\'n més (en queden %1$d)</string>
     <string name="ocr_script_missing">El lector del telèfon només sap lletres llatines, xineses, japoneses, coreanes i devanagari, de manera que no pot llegir %1$s. Trieu el lector AI a dalt.</string>
+    <string name="no_phone_voice">Aquest telèfon no té veu per a %1$s. Pots afegir-ne una a la configuració de text a veu del telèfon.</string>
+    <string name="voice_not_started">La veu del telèfon no s\'ha iniciat. Torna-ho a provar.</string>
+    <string name="engine_fallback">%1$s no ha respost (%2$s). De moment el substitueix un altre traductor.</string>
+    <string name="hold_title">Mantenir la línia quan acaba el subtítol</string>
+    <string name="hold_next">Fins a la línia següent</string>
+    <string name="sw_chips_auto">Amaga els botons del panell fins que el toqui</string>
+    <string name="panel_settings">Configuració</string>
+    <string name="panel_off">Desactiva</string>
+    <string name="panel_off_done">Subtwin està en pausa. Torna\'l a activar a l\'aplicació.</string>
+    <string name="tile_add">Afegeix el botó a la configuració ràpida</string>
+    <string name="sec_show">Què mostra el panell</string>
+    <string name="sec_place">Mida i posició</string>
+    <string name="sw_stand_in">Fes servir Google si el meu traductor falla</string>
+    <string name="stand_in_hint">Desactivat: només hi ajuda el traductor sense connexió del telèfon. Activat: Google també rep la línia, gratis i sense clau.</string>
+    <string name="word_reading">Pronúncia</string>
+    <string name="phone_voice_settings">Configuració de veu del telèfon</string>
+    <string name="ocr_ai_no_model">Aquest lector necessita un model d\'IA. Tria\'n un a la pestanya Traducció.</string>
+    <string name="status_paused">Subtwin està en pausa</string>
 </resources>

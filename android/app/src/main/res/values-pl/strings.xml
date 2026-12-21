@@ -13,7 +13,7 @@
     <string name="restricted_hint">Przełącznik jest wyszarzony? Otwórz Informacje o aplikacji, dotknij menu z trzema kropkami, a następnie „Zezwalaj na ograniczone ustawienia” i spróbuj ponownie.</string>
     <string name="how_to">Otwórz YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo lub bilibili i odtwórz coś z włączonymi napisami. Subtwin pokazuje na filmie Twój język, którego się uczysz, za pomocą pinyin i Twojego własnego języka. Kliknij słowo odpowiadające karcie, przeciągnij panel, aby je przesunąć, zsuń je, aby je powiększyć lub zmniejszy, dotknij elementu językowego, aby zamienić pary.</string>
     <string name="sw_enabled">Subtwin włączone</string>
-    <string name="sw_learn">Pokaż linię nauki języka</string>
+    <string name="sw_learn">Pokaż wiersz w języku, którego się uczę</string>
     <string name="sw_mine">Pokaż mój język</string>
     <string name="sw_reading">Pokaż pinyin / wymowę</string>
     <string name="sw_reading_unknown">Tylko powyższych słów jeszcze nie znam</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Zapytaj, czy sztuczna inteligencja potrzebuje modelu sztucznej inteligencji: wybierz jeden tutaj.</string>
     <string name="speed_note">Zobacz film przedstawiający przycisk szybkości urządzenia Netflix i menu szybkości urządzenia YouTube, gdy jest ono otwarte.</string>
     <string name="words_all">Wszystko</string>
-    <string name="words_study">Aby się uczyć</string>
+    <string name="words_study">Do nauki</string>
     <string name="words_known">Znany</string>
     <string name="words_search">Szukaj</string>
     <string name="words_count">%1$d słów</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Region (na przykład Europa Zachodnia) lub pełny gospodarz</string>
     <string name="tap_voice">Stuknij głos, aby go wybrać, a następnie Przetestuj, aby go usłyszeć.</string>
     <string name="tap_to_show">Kliknij, aby wyświetlić tłumaczenie</string>
-    <string name="chip_lines">Linie</string>
-    <string name="lines_title">Najnowsze linie</string>
-    <string name="lines_empty">Jeszcze nie ma linii. Pojawiają się tutaj podczas odtwarzania wideo.</string>
+    <string name="chip_lines">Wiersze</string>
+    <string name="lines_title">Ostatnie wiersze</string>
+    <string name="lines_empty">Nie ma jeszcze wierszy. Pojawią się tutaj podczas odtwarzania wideo.</string>
     <string name="backup_save">Powtórz słowa</string>
     <string name="backup_load">Przywróć</string>
     <string name="backup_hint">Plik kopii zapasowej jest taki sam jak plik rozszerzenia Chrome (Ustawienia > Informacje), więc słowa przenoszą się w obie strony. Przywróć dodaje słowa i nigdy żadnych nie usuwa.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Obydwa korzystają z funkcji odtwarzania i wstrzymywania aplikacji wideo, podobnie jak przyciski słuchawek. Aby kontynuować, naciśnij przycisk odtwarzania w aplikacji wideo.</string>
     <string name="apps_title">Aplikacje</string>
     <string name="apps_hint">Wyłącz opcję Subtwin dla jednej aplikacji i pozostaw ją włączoną dla pozostałych.</string>
-    <string name="style_title">Styl linii</string>
+    <string name="style_title">Styl wierszy</string>
     <string name="style_default">Domyślne</string>
     <string name="style_cinema">Kino</string>
     <string name="style_contrast">Wysoki kontrast</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Ta aplikacja blokuje zrzuty ekranu, więc Subtwin nie może tutaj odczytać napisów. Napisy YouTube nadal działają.</string>
     <string name="words_more">Pokaż więcej (pozostało: %1$d)</string>
     <string name="ocr_script_missing">Czytnik telefonu zna tylko litery łacińskie, chińskie, japońskie, koreańskie i dewanagari, więc nie może odczytać %1$s. Wybierz czytnik AI powyżej.</string>
+    <string name="no_phone_voice">Ten telefon nie ma głosu dla języka %1$s. Możesz go dodać w ustawieniach zamiany tekstu na mowę.</string>
+    <string name="voice_not_started">Głos telefonu nie uruchomił się. Spróbuj ponownie.</string>
+    <string name="engine_fallback">%1$s nie odpowiada (%2$s). Na razie zastępuje go inny tłumacz.</string>
+    <string name="hold_title">Zostaw wiersz po zniknięciu napisu</string>
+    <string name="hold_next">Do następnego wiersza</string>
+    <string name="sw_chips_auto">Ukryj przyciski panelu, dopóki go nie dotknę</string>
+    <string name="panel_settings">Ustawienia</string>
+    <string name="panel_off">Wyłącz</string>
+    <string name="panel_off_done">Subtwin jest wstrzymany. Włącz go ponownie w aplikacji.</string>
+    <string name="tile_add">Dodaj przycisk do szybkich ustawień</string>
+    <string name="sec_show">Co pokazuje panel</string>
+    <string name="sec_place">Rozmiar i miejsce</string>
+    <string name="sw_stand_in">Użyj Google, gdy mój tłumacz zawiedzie</string>
+    <string name="stand_in_hint">Wyłączone: pomaga tylko tłumacz offline w telefonie. Włączone: wiersz dostaje też Google, za darmo i bez klucza.</string>
+    <string name="word_reading">Wymowa</string>
+    <string name="phone_voice_settings">Ustawienia głosu telefonu</string>
+    <string name="ocr_ai_no_model">Ten czytnik potrzebuje modelu AI. Wybierz go na karcie Tłumaczenie.</string>
+    <string name="status_paused">Subtwin jest wstrzymany</string>
 </resources>

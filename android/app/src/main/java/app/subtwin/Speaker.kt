@@ -33,6 +33,10 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     private var player: MediaPlayer? = null
     private var playerFile: File? = null
     @Volatile private var generation = 0
+    /** The cloud request of the line being fetched: called off when the next line comes. */
+    @Volatile private var call: Net.Call? = null
+    /** A single word (a tapped word) is what is being said, not a line of the video. */
+    @Volatile private var wordMode = false
     private val warnedLangs = HashSet<String>()
     private val audioCache = object : LinkedHashMap<String, ByteArray>(32, 0.75f, true) {
         override fun removeEldestEntry(e: MutableMap.MutableEntry<String, ByteArray>?) = size > 40
@@ -87,9 +91,21 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         if (gen == generation) dropFocus()
     }
 
+    @Volatile private var phoneFailed = false
+
     private fun ensurePhone() {
+        // An engine that did not start (being updated, just installed) is asked again.
+        if (phoneFailed) {
+            runCatching { phone?.shutdown() }
+            phone = null
+            phoneReady = false
+        }
         if (phone == null) {
-            phone = TextToSpeech(ctx.applicationContext) { phoneReady = it == TextToSpeech.SUCCESS }.also {
+            phoneFailed = false
+            phone = TextToSpeech(ctx.applicationContext) {
+                phoneReady = it == TextToSpeech.SUCCESS
+                phoneFailed = !phoneReady
+            }.also {
                 it.setAudioAttributes(attrs)
                 it.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     private fun gen(id: String?) = id?.substringAfter("subtwin-", "")?.toIntOrNull() ?: -1
@@ -108,6 +124,9 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         get() = synchronized(lock) { player?.let { runCatching { it.isPlaying }.getOrDefault(false) } ?: false } ||
             (phone?.isSpeaking == true)
 
+    /** One of the video's lines is being read (Spoken Captions), so the video is playing. */
+    val speakingLine: Boolean get() = speaking && !wordMode
+
     /** Stops speaking and gives the sound back to the video. */
     fun stop() {
         halt()
@@ -117,6 +136,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     /** Stops the current clip but keeps audio focus: a new line follows at once. */
     private fun halt() {
         generation++
+        call?.cancel()
+        call = null
         phone?.stop()
         synchronized(lock) {
             player?.let {
@@ -143,20 +164,23 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     /** TTS engines know Hebrew as "he" and Cantonese as "zh-HK". */
     private fun locale(lang: String): Locale = when (lang.lowercase()) {
         "iw" -> Locale.forLanguageTag("he")
+        "no" -> Locale.forLanguageTag("nb-NO")
         "yue" -> Locale.forLanguageTag("zh-HK")
         else -> Locale.forLanguageTag(lang)
     }
 
-    /** Speaks [text] in [lang]. A new call interrupts the previous one. */
     /** One word (a tapped word, the word list): the word voice when one is set. */
     fun speakWord(text: String, lang: String, speed: Float = 0.9f) {
         val id = prefs.wordTts
         if (id.isBlank()) speak(text, lang, speed) else speak(text, lang, speed, id, prefs.wordVoice.trim())
+        wordMode = true
     }
 
+    /** Speaks [text] in [lang]. A new call interrupts the previous one. */
     fun speak(text: String, lang: String, speed: Float, providerId: String = prefs.ttsProvider, voiceOverride: String = "") {
         if (text.isBlank()) return
         halt()
+        wordMode = false
         val gen = generation
         val rate = speed.coerceIn(0.5f, 2f)
         var p = Providers.tts(providerId)
@@ -170,7 +194,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
                     dropFocusIfCurrent(gen)
                     if (synchronized(warnedLangs) { warnedLangs.add(lang) }) {
-                        onError?.invoke("No phone voice for ${Langs.en(lang)}. Add it in Android Settings > Text-to-speech, or pick a cloud voice.")
+                        onError?.invoke(ctx.getString(R.string.no_phone_voice, Langs.get(lang)?.native ?: lang))
                     }
                     return@go
                 }
@@ -180,12 +204,26 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             }
             if (phoneReady) go() else worker.execute {
                 // First use: give the engine a moment to start.
-                repeat(30) { if (!phoneReady) Thread.sleep(100) }
-                if (gen == generation && phoneReady) go() else dropFocusIfCurrent(gen)
+                try {
+                    repeat(30) { if (!phoneReady && !phoneFailed && gen == generation) Thread.sleep(100) }
+                } catch (_: InterruptedException) {
+                    return@execute
+                }
+                if (gen == generation && phoneReady) go() else {
+                    dropFocusIfCurrent(gen)
+                    if (gen == generation) onError?.invoke(ctx.getString(R.string.voice_not_started))
+                }
             }
             return
         }
         worker.execute {
+            // Lines wait here one behind the other: one that is already over is not fetched
+            // (and not paid for), and the one being fetched is called off, or a slow voice
+            // fell further behind the video with every line.
+            if (gen != generation) return@execute
+            val mine = Net.Call()
+            call = mine
+            Net.current.set(mine)
             try {
                 val key = "${p.id}|${prefs.model(p.id)}|${voiceOverride.ifBlank { prefs.voice(p.id) }}|${prefs.baseUrl(p.id)}|$lang|$text"
                 val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text, lang, voiceOverride).also {
@@ -196,7 +234,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             } catch (e: Exception) {
                 dropFocusIfCurrent(gen)
                 if (gen != generation) return@execute
-                if (!fallback || Net.current.get()?.cancelled == true) {
+                if (!fallback) {
                     onError?.invoke("${p.name}: ${e.message}")
                     return@execute
                 }
@@ -206,6 +244,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 onError?.invoke(String.format(fallbackNote, p.name, (e.message ?: "error").take(80)))
                 speak(text, lang, speed, "phone")
                 return@execute
+            } finally {
+                Net.current.remove()
             }
             // The cloud voice answered: next failure starts over at one minute.
             cloudRestMs = 60_000L
@@ -227,6 +267,14 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 val body = JSONObject().put("model", model).put("voice", voice).put("input", text)
                     .put("response_format", "mp3")
                 Net.request("$base/audio/speech", "POST", h, body.toString().toByteArray(), 20000)
+            }
+            "grok-tts" -> {
+                val body = JSONObject().put("text", text).put("voice_id", voice).put("language", grokLang(lang))
+                    .put("output_format", JSONObject().put("codec", "mp3").put("sample_rate", 24000).put("bit_rate", 128000))
+                Net.request(
+                    "$base/v1/tts", "POST",
+                    mapOf("Authorization" to "Bearer $key", "Content-Type" to "application/json"), body.toString().toByteArray(), 20000
+                )
             }
             "elevenlabs" -> {
                 val v = voice.ifBlank { elevenDefault(key) }
@@ -357,6 +405,16 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         if (Regex("^(zh|cmn)(-|$)").containsMatchIn(l)) return if (Regex("hant|-tw|-hk|-mo").containsMatchIn(l)) "zh-TW" else "zh-CN"
         val b = l.substringBefore('-')
         return mapOf("he" to "iw", "nb" to "no", "nn" to "no", "tl" to "fil", "in" to "id", "ji" to "yi")[b] ?: b
+    }
+
+    /** Grok Voice's languages (the extension's GROK_TTS_LANG); any other is left to its own detection. */
+    private fun grokLang(lang: String): String = when (val k = langKey(lang)) {
+        "zh-CN", "zh-TW" -> "zh"
+        "ar" -> "ar-SA"
+        "pt" -> if (lang.equals("pt-PT", true)) "pt-PT" else "pt-BR"
+        "es" -> "es-ES"
+        "en", "bn", "fr", "de", "hi", "id", "it", "ja", "ko", "ru", "tr", "vi" -> k
+        else -> "auto"
     }
 
     /** Speechify's language field: zh-CN / zh-TW, else the Chirp locale (ar-XA > ar-SA). */

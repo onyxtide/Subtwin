@@ -51,6 +51,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import kotlin.math.abs
 
 /**
@@ -89,6 +90,7 @@ class SubtwinService : AccessibilityService() {
         @Volatile
         var instance: SubtwinService? = null
 
+        private const val NOTE_GAP = 5 * 60_000L
         private val TIME = Regex("^[\\d:./ -]+$")
         // Netflix: "Speed (1.5x)" / "Ταχύτητα (1x)" on the speed button.
         private val NF_SPEED = Regex("\\((\\d+(?:[.,]\\d+)?)\\s?[x×]\\)")
@@ -101,6 +103,8 @@ class SubtwinService : AccessibilityService() {
         private val CR_CONTROLS = setOf("playback_button", "seek_bar", "video_controls_container")
         /** How long a playing video may go without a subtitle before the "turn subtitles on" hint. */
         private const val NO_SUBS_MS = 15_000L
+        /** The same once subtitles have been read: a quiet scene can last. */
+        private const val QUIET_MS = 150_000L
         private val PLAYER_IDS = setOf(
             "playerTappableContainerTestTag", "exo_subtitles", "subtitles_renderer", "exo_content_frame",
             "playback_button", "seek_bar", "video_controls_container",
@@ -196,16 +200,35 @@ class SubtwinService : AccessibilityService() {
     private var diagShot = ""
     private var diagOcr = ""
 
-    private val scanRunnable = Runnable { onScan() }
+    /**
+     * One bad frame or tree must not take the service down: Android switches a crashed
+     * accessibility service off, and it has to be turned on by hand again.
+     */
+    private inline fun safely(what: String, f: () -> Unit) {
+        try {
+            f()
+        } catch (e: Exception) {
+            dlog("$what failed: ${e.javaClass.simpleName} ${e.message}")
+        }
+    }
+
+    private var scanWaiting = false
+    private val scanRunnable = Runnable {
+        scanWaiting = false
+        safely("scan") { onScan() }
+    }
     @Volatile private var ocrBusy = false
+    @Volatile private var ocrStarted = 0L
     // Android 11-13 allow one accessibility screenshot per second; 14+ allow about three.
     // A tick is skipped while the last OCR still runs, so this is the gap between reads.
     private val ocrPeriod = if (Build.VERSION.SDK_INT >= 34) 400L else 1050L
     private val ocrRunnable = object : Runnable {
         override fun run() {
             if (fg != null && fg != YT) {
-                ocrTick()
-                main.postDelayed(this, ocrPeriod)
+                safely("ocr tick") { ocrTick() }
+                main.removeCallbacks(this)
+                // Browsing the app's menus: nothing to read, so look less often.
+                if (fg != null && fg != YT) main.postDelayed(this, if (idle) maxOf(ocrPeriod, 1000L) else ocrPeriod)
             }
         }
     }
@@ -213,12 +236,15 @@ class SubtwinService : AccessibilityService() {
     private val watchRunnable = object : Runnable {
         override fun run() {
             if (fg == null) return
-            checkForeground()
+            safely("watch") { checkForeground() }
             // YouTube sends no events while a video without captions just plays.
             if (fg == YT && prefs.enabled) checkNoSubs(landscape)
+            main.removeCallbacks(this)
             if (fg != null) main.postDelayed(this, if (lostAt != 0L) 500L else 1500L)
         }
     }
+    /** No player on the screen of an app read by OCR. */
+    private var idle = false
     /** When the video app stopped being in front; 0 while it is. */
     private var lostAt = 0L
 
@@ -235,16 +261,43 @@ class SubtwinService : AccessibilityService() {
     private var ytPending = ""
     /** When the caption now waiting first changed; 0 when nothing waits. */
     private var ytPendingSince = 0L
-    private val ytRunnable = Runnable { ytPendingSince = 0L; onCaption(ytPending, fromOcr = false) }
+    private val ytRunnable = Runnable { ytPendingSince = 0L; safely("caption") { onCaption(ytPending, fromOcr = false) } }
+
+    // The subtitle on the panel has gone from the video, and stays a little (Settings >
+    // Keep a line). 0 while it is still there.
+    private var goneAt = 0L
+    /** The line whose translation is on the panel, to give a late one its time too. */
+    private var shownGen = -1
+    private val clearRunnable = object : Runnable {
+        override fun run() {
+            if (goneAt == 0L) return
+            // Its translation is still on the way: a short line must not go unread.
+            if (shownGen != generation && SystemClock.uptimeMillis() - goneAt < 6000) main.postDelayed(this, 250) else clearLine()
+        }
+    }
+    /** What the subtitles of this video are in, from its longer lines. */
+    private var trackLang = ""
+    private var trackNext = ""
+    /** You switched the pair by hand while the subtitles were in this language: it stays. */
+    @Volatile private var heldLang = ""
+    @Volatile private var lastDetected = ""
+    private val noteRunnable = Runnable { endNote() }
+    private val notedAt = HashMap<String, Long>()
+    // How far the panel's window starts from the top of the screen.
+    private var panelShift = 0
+    private var panelMovedAt = 0L
+    private var cardLp: WindowManager.LayoutParams? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        Crash.install(this)
         instance = this
         prefs = Prefs(this)
         translator = Translator(prefs)
         speaker = Speaker(this, prefs)
         speaker.onError = { msg -> main.post { showNote(msg) } }
         speaker.fallbackNote = getString(R.string.voice_fallback)
+        translator.onStandIn = { name, why -> main.post { noteOnce("engine", getString(R.string.engine_fallback, name, why)) } }
         Words.init(this)
         work.execute { Hsk.init(this) }
         work.execute { ZhDict.load(this); ZhChars.load(this) }
@@ -281,6 +334,13 @@ class SubtwinService : AccessibilityService() {
         closeArea()
         closeHistory()
         band = null
+        // The card stays open, as wide as the new orientation lets it be.
+        cardLp?.let { lp ->
+            lp.width = cardWidth()
+            card?.let { try { wm.updateViewLayout(it, lp) } catch (_: Exception) {} }
+        }
+        // Another app language (Android 13+ has it per app): the panel's own words too.
+        labels()
         placeOverlay()
         overlay?.requestLayout()
     }
@@ -294,20 +354,37 @@ class SubtwinService : AccessibilityService() {
             o.pairLabel = pairLabel()
             o.voiceOn = prefs.ttsOn
             o.invalidate()
-            if (!prefs.enabled || fg == null) {
-                // Changed from the Subtwin screen: nothing to show over it.
+            if (!prefs.enabled) {
+                // Off: nothing is read or timed until it is on again.
+                setForeground(null)
                 hideOverlay()
                 return@post
             }
-            o.requestLayout()
-            val src = current
-            if (src.isNotEmpty()) {
-                current = ""
-                onCaption(src, fromOcr = false)
-            } else {
-                updateDiag()
+            if (fg == null) {
+                // Changed from the Subtwin screen: nothing to show over it. Turned on from
+                // the quick settings over a paused video, no event would start the reading.
+                hideOverlay()
+                if (!scanWaiting) {
+                    scanWaiting = true
+                    main.postDelayed(scanRunnable, 300)
+                }
+                return@post
             }
+            o.requestLayout()
+            if (current.isNotEmpty()) redo() else updateDiag()
         }
+    }
+
+    /** The line on the panel once more, with other settings or another pair. */
+    private fun redo() {
+        val src = current
+        if (src.isEmpty()) return
+        val gone = goneAt != 0L
+        current = ""
+        goneAt = 0L
+        onCaption(src, fromOcr = false)
+        // Its subtitle had already gone: it is not to stay for good.
+        if (gone) lineGone()
     }
 
     // ------------------------------------------------------------------ reading
@@ -322,8 +399,12 @@ class SubtwinService : AccessibilityService() {
                 dlog("screen ${short(pkg)} ${cls.substringAfterLast('.')}")
             }
         }
-        main.removeCallbacks(scanRunnable)
-        main.postDelayed(scanRunnable, 100)
+        // At most one scan in 100 ms, and never put off: a player that sends an event
+        // every few milliseconds (a progress bar) kept pushing the scan away.
+        if (!scanWaiting) {
+            scanWaiting = true
+            main.postDelayed(scanRunnable, 100)
+        }
     }
 
     private fun short(pkg: String?) = NAMES[pkg] ?: "-"
@@ -335,6 +416,7 @@ class SubtwinService : AccessibilityService() {
      * another app does.
      */
     private fun foregroundRoot(): kotlin.Pair<String, AccessibilityNodeInfo>? {
+        otherAppInFront = false
         val ws: List<AccessibilityWindowInfo> = try { windows } catch (_: Exception) { emptyList() }
         val dm = resources.displayMetrics
         val big = dm.widthPixels.toLong() * dm.heightPixels * 2 / 5
@@ -348,12 +430,23 @@ class SubtwinService : AccessibilityService() {
         }
         val root = top?.root ?: return null
         val pkg = root.packageName?.toString() ?: return null
-        return if (pkg in APPS) pkg to root else null
+        if (pkg in APPS) return pkg to root
+        otherAppInFront = true
+        return null
     }
+
+    /** The last look found another app (or the home screen) in front, not merely nothing. */
+    private var otherAppInFront = false
 
     /** No video app in front: hide after a short grace, so a passing system window does not blink the panel. */
     private fun lost() {
-        if (fg == null || ownWindowOpen()) return
+        if (fg == null) return
+        // Our card or list is open. It goes only when another app is surely in front:
+        // it used to stay over the home screen until it was closed by hand.
+        if (ownWindowOpen() && !otherAppInFront) {
+            lostAt = 0L
+            return
+        }
         val now = SystemClock.uptimeMillis()
         if (lostAt == 0L) lostAt = now
         if (now - lostAt >= 1000) setForeground(null)
@@ -365,12 +458,37 @@ class SubtwinService : AccessibilityService() {
         val was = fg
         fg = pkg
         current = ""
+        // Answers still on the way belong to the app that was left.
+        generation++
+        goneAt = 0L
+        main.removeCallbacks(clearRunnable)
+        // Coming back to a paused video, its caption is the same one: it must count as
+        // new, or the panel stayed empty until the next line.
+        ytPending = ""
+        ytPendingSince = 0L
+        main.removeCallbacks(ytRunnable)
+        lastCaptionAt = 0L
+        trackLang = ""
+        trackNext = ""
+        idle = false
+        if (was != null) hideOverlay()
+        // Straight from one video app to another: the card and the list belong to the first.
+        if (was != null && pkg != null) {
+            removeCard(resume = false)
+            closeHistory()
+            closeArea()
+        }
         // Recent lines belong to one app: a different video app starts a new list.
         if (pkg != null && pkg != historyPkg) {
             history.clear()
             historyPkg = pkg
         }
         dlog("app ${short(was)} -> ${short(pkg)}")
+        // The status line starts over too: it kept the name of the app before.
+        diagApp = short(pkg)
+        diagPlayer = ""
+        diagShot = ""
+        diagOcr = ""
         lostAt = 0L
         playerSince = 0L
         if (noSubsShown) {
@@ -386,8 +504,8 @@ class SubtwinService : AccessibilityService() {
             main.removeCallbacks(ytRunnable)
             main.removeCallbacks(ocrRunnable)
             main.removeCallbacks(watchRunnable)
-            hideOverlay()
-            removeCard()
+            // Not played again by itself: the video was left behind.
+            removeCard(resume = false)
             closeHistory()
             closeArea()
             if (::speaker.isInitialized) speaker.stop()
@@ -411,7 +529,7 @@ class SubtwinService : AccessibilityService() {
     private fun ownWindowOpen() = card != null || historyView != null || areaView != null
 
     private fun checkForeground() {
-        if (fg == null || ownWindowOpen()) return
+        if (fg == null) return
         val found = foregroundRoot()
         if (found == null) lost() else setForeground(found.first)
     }
@@ -674,7 +792,13 @@ class SubtwinService : AccessibilityService() {
         if (!prefs.enabled || Build.VERSION.SDK_INT < 30) return
         // Not while the word card or the line list covers the screen: it takes focus
         // from the video app, and its own text must not be read as a subtitle.
-        if (ocrBusy || ownWindowOpen()) return
+        if (ownWindowOpen()) return
+        if (ocrBusy) {
+            // Android never answered the last screenshot: reading must not stop for good.
+            if (SystemClock.uptimeMillis() - ocrStarted < 15_000) return
+            dlog("screenshot lost, trying again")
+            ocrBusy = false
+        }
         // The app blocked the last screenshot: wait before trying again.
         if (SystemClock.uptimeMillis() < secureUntil) return
         if (!(getSystemService(POWER_SERVICE) as PowerManager).isInteractive) return
@@ -685,6 +809,7 @@ class SubtwinService : AccessibilityService() {
             (sc.pkg == NF && lastClass[NF]?.contains("PlayerActivity") == true) ||
             // Apps whose player Subtwin does not know: a video plays fullscreen, sideways.
             (sc.pkg != NF && sc.pkg != CR && landscape)
+        idle = !inPlayer
         diagApp = short(sc.pkg)
         diagPlayer = if (inPlayer) "player yes" + (if (sc.controls) ", controls shown" else "") else "player not found"
         if (!inPlayer) {
@@ -722,6 +847,7 @@ class SubtwinService : AccessibilityService() {
         val rec = if (prefs.ocrEngine == "ai") null else recognizer()
         val started = SystemClock.uptimeMillis()
         ocrBusy = true
+        ocrStarted = started
         try {
             takeScreenshot(Display.DEFAULT_DISPLAY, ocrExec, object : TakeScreenshotCallback {
                 override fun onSuccess(s: ScreenshotResult) =
@@ -792,7 +918,22 @@ class SubtwinService : AccessibilityService() {
                 aiOcr(c, started, shotMs)
                 return
             }
-            val res = Tasks.await(rec.process(InputImage.fromBitmap(c, 0)), 5, TimeUnit.SECONDS)
+            val task = rec.process(InputImage.fromBitmap(c, 0))
+            val res = try {
+                Tasks.await(task, 12, TimeUnit.SECONDS)
+            } catch (e: TimeoutException) {
+                // A slow phone, or the reader still loading: it goes on with this picture,
+                // which must not be freed under it. Whoever finishes last cleans up.
+                val a = crop
+                val b = full
+                crop = null
+                full = null
+                task.addOnCompleteListener {
+                    if (a !== b) a?.recycle()
+                    b?.recycle()
+                }
+                throw e
+            }
             val picked = mutableListOf<Pair<String, Rect?>>()
             val found = Rect()
             for (b in res.textBlocks) {
@@ -838,7 +979,7 @@ class SubtwinService : AccessibilityService() {
             dlog("ocr failed: ${e.message}")
             main.post { diagOcr = "OCR error: ${e.message}"; updateDiag() }
         } finally {
-            if (crop != null && crop !== full) crop.recycle()
+            if (crop !== full) crop?.recycle()
             full?.recycle()
             ocrBusy = false
         }
@@ -974,7 +1115,11 @@ class SubtwinService : AccessibilityService() {
         } catch (e: Exception) {
             // A model that cannot see, or no key: wait before asking again.
             aiAt = SystemClock.uptimeMillis() + 10_000
-            main.post { diagOcr = "AI reader: ${e.message}"; updateDiag() }
+            main.post {
+                diagOcr = "AI reader: ${e.message}"
+                updateDiag()
+                if (fg != null) noteOnce("reader", "${getString(R.string.ocr_ai)}: ${e.message}")
+            }
             return
         }
         aiMask = mask
@@ -1066,12 +1211,9 @@ class SubtwinService : AccessibilityService() {
             empties++
             // OCR misses a frame now and then; YouTube removes its node for real.
             if (!fromOcr || empties >= 2) {
-                if (current.isNotEmpty()) {
-                    current = ""
+                if (current.isNotEmpty() && goneAt == 0L) {
                     shadowStop()
-                    generation++
-                    speaker.stop()
-                    if (prefs.diag && fg != null) showDiagOnly() else hideOverlay()
+                    lineGone()
                 }
             }
             return
@@ -1082,6 +1224,9 @@ class SubtwinService : AccessibilityService() {
             noSubsShown = false
             overlay?.note = ""
         }
+        val wasGone = goneAt != 0L
+        goneAt = 0L
+        main.removeCallbacks(clearRunnable)
         if (similar(t, current)) {
             // A line fading in can be read half-formed on its first frame. A fuller read
             // of the same line soon after replaces it once, so the clean text is translated.
@@ -1096,7 +1241,8 @@ class SubtwinService : AccessibilityService() {
             }
             return
         }
-        if (current.isNotEmpty()) shadowStop()
+        // A YouTube caption still being written is not a line that ended.
+        if (current.isNotEmpty() && !wasGone && !Logic.grows(current, t)) shadowStop()
         current = t
         lineAt = SystemClock.uptimeMillis()
         lineGrown = false
@@ -1107,6 +1253,21 @@ class SubtwinService : AccessibilityService() {
         val pair = prefs.pair
         val hist = history.toList()
         work.execute { process(t, pair, gen, hist) }
+    }
+
+    /** The subtitle went away. The line stays as long as Settings say, a voice reading it finishes. */
+    private fun lineGone() {
+        val hold = prefs.holdMs
+        goneAt = SystemClock.uptimeMillis()
+        main.removeCallbacks(clearRunnable)
+        if (hold == 0) clearLine() else if (hold > 0) main.postDelayed(clearRunnable, hold.toLong())
+    }
+
+    private fun clearLine() {
+        goneAt = 0L
+        current = ""
+        generation++
+        if (prefs.diag && fg != null) showDiagOnly() else if (overlay?.note.isNullOrEmpty()) hideOverlay() else showDiagOnly()
     }
 
     // ------------------------------------------------------------------ pausing the video
@@ -1134,8 +1295,8 @@ class SubtwinService : AccessibilityService() {
     private fun shadowStop() {
         if (!prefs.shadowPause || fg == null || ownWindowOpen()) return
         if (!audioMgr.isMusicActive) return
-        // Spoken Captions still reading the line: let it finish first.
-        main.postDelayed({ if (fg != null) mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE) }, if (prefs.ttsOn) 900L else 150L)
+        // The voice is not the video: Spoken Captions reads the line to its end meanwhile.
+        main.postDelayed({ if (fg != null) mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE) }, 150L)
     }
 
     /**
@@ -1149,12 +1310,18 @@ class SubtwinService : AccessibilityService() {
             return
         }
         val now = SystemClock.uptimeMillis()
+        // A paused video, or a caption that is simply still there, is not missing subtitles.
+        if (!audioMgr.isMusicActive || (current.isNotEmpty() && goneAt == 0L)) {
+            playerSince = 0L
+            return
+        }
         if (playerSince == 0L) playerSince = now
         if (noSubsShown || ownWindowOpen()) return
-        if (now - maxOf(playerSince, lastCaptionAt) < NO_SUBS_MS) return
+        // Subtitles were read a while ago: they are on, and the film is having a quiet scene.
+        if (now - maxOf(playerSince, lastCaptionAt) < if (lastCaptionAt == 0L) NO_SUBS_MS else QUIET_MS) return
         noSubsShown = true
-        dlog("no subtitles for ${NO_SUBS_MS / 1000} s: hint shown")
-        showNote(getString(if (fg == YT) R.string.note_no_subs_yt else R.string.note_no_subs))
+        dlog("no subtitles: hint shown")
+        showNote(getString(if (fg == YT) R.string.note_no_subs_yt else R.string.note_no_subs), 15_000)
     }
 
     /** Language of a line: kana means Japanese, hangul Korean, Han alone Chinese, else ML Kit. */
@@ -1168,28 +1335,46 @@ class SubtwinService : AccessibilityService() {
                 else -> {}
             }
         }
-        val id = try {
-            Tasks.await(langId.identifyLanguage(text), 3, TimeUnit.SECONDS)
+        val cands = try {
+            Tasks.await(langId.identifyPossibleLanguages(text), 3, TimeUnit.SECONDS).map { it.languageTag to it.confidence }
         } catch (_: Exception) {
-            "und"
+            emptyList()
         }
         // Kanji-only Japanese lines are rare; trust ML Kit only when it says Japanese.
-        if (han) return if (id == "ja") "ja" else "zh"
-        return id
+        if (han) return if (cands.maxByOrNull { it.second }?.takeIf { it.second >= 0.5f }?.first == "ja") "ja" else "zh"
+        val p = prefs.pair
+        // The other saved pairs count as well: short Spanish lines on a Chinese pair were
+        // taken for Portuguese, and the panel did not change to the Spanish pair.
+        val likely = listOf(p.learn, p.mine) + prefs.pairs.map { it.learn }
+        return Logic.pickLang(text, cands, track(Logic.sure(text, cands)), likely)
     }
 
-    private fun process(src0: String, pairIn: Prefs.Pair, gen: Int, hist: List<Rendered> = emptyList()) {
+    /** Follows the video's language: two clear lines in a row in another one change it. */
+    @Synchronized
+    private fun track(sure: String?): String {
+        if (sure != null) {
+            if (trackLang.isEmpty() || (!Langs.same(sure, trackLang) && Langs.same(sure, trackNext))) trackLang = sure
+            trackNext = sure
+        }
+        return trackLang
+    }
+
+    private fun process(src0: String, pairIn: Prefs.Pair, gen: Int, hist: List<Rendered>) =
+        safely("line") { translateLine(src0, pairIn, gen, hist) }
+
+    private fun translateLine(src0: String, pairIn: Prefs.Pair, gen: Int, hist: List<Rendered>) {
         // YouTube's automatic captions write a thinking sound as "mm", which every
         // translator reads as millimetres (毫米). Written "hmm" it is a hesitation.
         val src = if (fg == YT) Translator.cleanAsr(src0) else src0
         if (fg == YT && Translator.isFiller(src)) {
             // Only a hesitation: nothing to translate or to read aloud.
             val r = Rendered(src, src, "\u2026", pairIn.learn)
-            main.post { if (gen == generation && fg != null) { lastLine = r; render(r) } }
+            main.post { if (gen == generation && fg != null) { lastLine = r; shownGen = gen; render(r) } }
             return
         }
         val lang = detect(src)
         if (gen != generation) return
+        lastDetected = lang
         val pair = autoPair(lang) ?: pairIn
         val from = lang.takeIf { it != "und" }
         // The learning line is still needed for the voice when it reads that line but the panel hides it.
@@ -1205,6 +1390,8 @@ class SubtwinService : AccessibilityService() {
         val calls = ArrayList<Net.Call>()
         fun start(to: String): Future<String> {
             val call = Net.Call()
+            // A subtitle cannot wait for the 15 s a word card may take.
+            call.timeoutMs = 10_000
             calls.add(call)
             return net.submit<String> {
                 Net.current.set(call)
@@ -1246,7 +1433,12 @@ class SubtwinService : AccessibilityService() {
             // The subtitle is already in the learning language: show it (with pinyin) at
             // once, and your language when the translation arrives.
             val early = Rendered(src, src, "\u2026", pair.learn)
-            main.post { if (gen == generation && fg != null) render(early) }
+            main.post {
+                if (gen != generation || fg == null) return@post
+                // The line on the panel is this one now: a tap, a copy or Known acts on it.
+                lastLine = early
+                render(early)
+            }
         }
         val learnTr = get(learnF)
         val mineTr = get(mineF)
@@ -1268,20 +1460,32 @@ class SubtwinService : AccessibilityService() {
             learnLang = from ?: pair.learn
         }
         if (note.isEmpty() && ((needLearn && Translator.fellBack(src, pair.learn)) || (needMine && Translator.fellBack(src, pair.mine)))) {
-            note = getString(R.string.note_phone_fallback)
+            main.post { if (gen == generation && fg != null) noteOnce("google", getString(R.string.note_phone_fallback)) }
         }
         val r = Rendered(src, learn, mine, learnLang, third, if (keepOriginal) lang else pair.mine)
         main.post {
             if (gen != generation || fg == null) return@post
+            // Tapped open while the translation was on its way: it stays open.
+            if (revealed != null && revealed?.source == r.source) revealed = r
             lastLine = r
-            if (history.firstOrNull()?.source != r.source) {
-                history.addFirst(r)
-                while (history.size > 40) history.removeLast()
-            }
+            shownGen = gen
+            // A line read again more fully (faded in, or a caption still being written)
+            // takes the place of its first half instead of standing next to it.
+            val top = history.firstOrNull()
+            if (top != null && (top.source == r.source || similar(top.source, r.source) ||
+                    (Logic.grows(top.source, r.source) && r.at - top.at < 10_000))) history.removeFirst()
+            history.addFirst(r)
+            while (history.size > 40) history.removeLast()
             render(r, note)
+            // The subtitle has already gone: the translation still gets its time to be read.
+            if (goneAt != 0L && prefs.holdMs > 0) {
+                main.removeCallbacks(clearRunnable)
+                main.postDelayed(clearRunnable, prefs.holdMs.toLong())
+            }
             if (prefs.ttsOn) {
-                val (say, sayLang) = if (prefs.ttsRead == "mine" && r.mine.isNotBlank()) r.mine to r.mineLang.ifEmpty { pair.mine } else r.learn to r.learnLang
-                speaker.speak(say, sayLang, currentSpeed())
+                val (line, sayLang) = if (prefs.ttsRead == "mine" && r.mine.isNotBlank()) r.mine to r.mineLang.ifEmpty { pair.mine } else r.learn to r.learnLang
+                val say = Logic.speakable(line)
+                if (say.isNotEmpty()) speaker.speak(say, sayLang, currentSpeed())
             }
         }
     }
@@ -1316,7 +1520,7 @@ class SubtwinService : AccessibilityService() {
     // Lines are processed on two threads: the streak is counted under a lock.
     @Synchronized
     private fun autoPair(lang: String): Prefs.Pair? {
-        if (!prefs.pairAuto) return null
+        if (!prefs.pairAuto || (heldLang.isNotEmpty() && Langs.same(heldLang, lang))) return null
         val pairs = prefs.pairs
         val cur = prefs.pair
         val idx = if (lang == "und" || Langs.same(lang, cur.learn) || Langs.same(lang, cur.mine)) -1
@@ -1413,11 +1617,13 @@ class SubtwinService : AccessibilityService() {
         // The panel's own box for third-language subtitles: only shown when it applies.
         o.thirdLabel = if (r.third.isNotEmpty() && prefs.showMine) getString(R.string.third_check, Langs.get(prefs.pair.mine)?.native ?: prefs.pair.mine) else ""
         o.thirdOn = prefs.thirdNative
-        o.note = note
+        if (note.isNotEmpty()) setNote(note)
         o.pairLabel = pairLabel()
         o.voiceOn = prefs.ttsOn
         o.diag = if (prefs.diag) diagText() else ""
-        showOverlay()
+        // For TalkBack: the panel is drawn, so it has to say what is on it.
+        o.contentDescription = listOf(r.learn, if (o.mineHidden) "" else o.mineText).filter { it.isNotBlank() }.joinToString("\n")
+        showOverlay(newLine = true)
         // Romanization line for the learning language when it is not Latin and not Chinese
         // (Chinese has pinyin per word). Not for your own language: you can read that.
         val pair = prefs.pair
@@ -1442,9 +1648,36 @@ class SubtwinService : AccessibilityService() {
         }
     }
 
-    private fun showNote(msg: String) {
+    /** The panel's red line, for as long as it takes to read. */
+    private fun setNote(msg: String, ms: Long = 0) {
         val o = overlay ?: return
         o.note = msg
+        main.removeCallbacks(noteRunnable)
+        main.postDelayed(noteRunnable, maxOf(ms, 6000L, msg.length * 70L))
+    }
+
+    private fun endNote() {
+        val o = overlay ?: return
+        if (o.note.isEmpty()) return
+        o.note = ""
+        // Nothing else on the panel: it was there only for the note.
+        if (current.isEmpty()) showDiagOnly() else {
+            o.requestLayout()
+            o.invalidate()
+        }
+    }
+
+    /** The same news at most every five minutes, not on every line. */
+    private fun noteOnce(key: String, msg: String) {
+        val now = SystemClock.uptimeMillis()
+        if (now - (notedAt[key] ?: -NOTE_GAP) < NOTE_GAP) return
+        notedAt[key] = now
+        showNote(msg)
+    }
+
+    private fun showNote(msg: String, ms: Long = 0) {
+        val o = overlay ?: return
+        setNote(msg, ms)
         if (o.visibility != View.VISIBLE && fg != null) showDiagOnly()
         o.requestLayout()
         o.invalidate()
@@ -1518,10 +1751,6 @@ class SubtwinService : AccessibilityService() {
 
     private fun createOverlay() {
         val o = OverlayView(this, prefs)
-        o.voiceOnLabel = getString(R.string.chip_voice_on)
-        o.voiceOffLabel = getString(R.string.chip_voice_off)
-        o.tapToShowLabel = getString(R.string.tap_to_show)
-        o.linesLabel = getString(R.string.chip_lines)
         o.onLinesTap = { openHistory() }
         o.onReveal = { revealed = lastLine }
         o.onLongPress = { copyLine() }
@@ -1548,11 +1777,15 @@ class SubtwinService : AccessibilityService() {
             val n = prefs.pairs.size
             if (n > 1) {
                 prefs.activePair = (prefs.activePair + 1) % n
+                // Picked by hand: "Pick the pair by the video's language" changed it back
+                // two lines later. It waits now until the subtitles change language.
+                heldLang = lastDetected
                 o.pairLabel = pairLabel()
-                val src = current
-                current = ""
-                if (src.isNotEmpty()) onCaption(src, fromOcr = false)
+                redo()
+                o.requestLayout()
                 o.invalidate()
+            } else {
+                showNote(getString(R.string.pairs_hint))
             }
         }
         o.onVoiceTap = {
@@ -1569,6 +1802,7 @@ class SubtwinService : AccessibilityService() {
         }
         o.onDragEnd = {
             prefs.setOverlayY(landscape, lp.y)
+            panelMovedAt = SystemClock.uptimeMillis()
             // Let go over the subtitles: it slides back above them, or OCR could not read them.
             if (keepOffSubtitles(save = true)) showNote(getString(R.string.note_kept_off))
         }
@@ -1576,6 +1810,7 @@ class SubtwinService : AccessibilityService() {
         o.onWordTap = { token, line -> openCard(token, line) }
         overlay = o
         overlayLp = lp
+        labels()
         placeOverlay()
         try {
             wm.addView(o, lp)
@@ -1585,53 +1820,78 @@ class SubtwinService : AccessibilityService() {
         }
     }
 
-    private fun placeOverlay() {
-        val lp = overlayLp ?: return
+    private fun labels() {
+        val o = overlay ?: return
+        o.voiceOnLabel = getString(R.string.chip_voice_on)
+        o.voiceOffLabel = getString(R.string.chip_voice_off)
+        o.tapToShowLabel = getString(R.string.tap_to_show)
+        o.linesLabel = getString(R.string.chip_lines)
+        speaker.fallbackNote = getString(R.string.voice_fallback)
+    }
+
+    /**
+     * Where you put the panel. Default: top of the screen in fullscreen (below the strip
+     * that pulls down the notifications, so the panel is easy to drag), under the video
+     * when upright.
+     */
+    private fun homeY(): Int {
         val h = resources.displayMetrics.heightPixels
         val saved = prefs.overlayY(landscape)
-        // Default: top of the screen in fullscreen (below the strip that pulls down the
-        // notifications, so the panel is easy to drag), under the video when upright.
-        lp.y = if (saved >= 0) saved.coerceAtMost(h - dp(60)) else if (landscape) dp(28) else (h * 0.34).toInt()
+        return if (saved >= 0) saved.coerceAtMost(h - dp(60)) else if (landscape) dp(28) else (h * 0.34).toInt()
+    }
+
+    private fun placeOverlay() {
+        val lp = overlayLp ?: return
+        lp.y = homeY()
+        panelMovedAt = SystemClock.uptimeMillis()
         overlay?.let { try { wm.updateViewLayout(it, lp) } catch (_: Exception) {} }
     }
 
-    private fun showOverlay() {
+    private fun showOverlay(newLine: Boolean = false) {
         val o = overlay ?: return
         if (fg == null) return
         o.visibility = View.VISIBLE
         o.requestLayout()
         o.invalidate()
-        o.post { keepOffSubtitles(save = false) }
+        o.post { keepOffSubtitles(save = false, fromHome = newLine) }
     }
 
     /**
      * The panel must not cover the subtitles: OCR reads the screen, so a subtitle under
      * the panel cannot be read and the panel would stop updating. When it overlaps where
      * subtitles were last read (or, sideways, the bottom quarter where they usually are),
-     * it moves just above them.
+     * it moves just above them. [fromHome]: starts again from where you put it, so a tall
+     * line that pushed the panel up does not leave it up there for the short ones.
      */
-    private fun keepOffSubtitles(save: Boolean): Boolean {
+    private fun keepOffSubtitles(save: Boolean, fromHome: Boolean = false): Boolean {
         val o = overlay ?: return false
         val lp = overlayLp ?: return false
         val app = fg ?: return false
-        if (app == YT || !o.isShown || o.height == 0) return false
+        if (app == YT || !o.isShown || o.height == 0 || o.touching) return false
+        val now = SystemClock.uptimeMillis()
+        val loc = IntArray(2)
+        o.getLocationOnScreen(loc)
+        // Just after a move the window still reports its old place.
+        if (now - panelMovedAt > 300) panelShift = loc[1] - lp.y
+        val start = if (fromHome) homeY() else lp.y
         val dm = resources.displayMetrics
         val key = app + if (landscape) "L" else "P"
         val subs = band?.takeIf { bandKey == key }
-            ?: if (landscape) Rect(0, (dm.heightPixels * 0.74).toInt(), dm.widthPixels, dm.heightPixels) else return false
-        val loc = IntArray(2)
-        o.getLocationOnScreen(loc)
-        val panel = Rect(loc[0], loc[1], loc[0] + o.width, loc[1] + o.height)
-        val zone = Rect(subs).apply { inset(0, -dp(4)) }
-        if (!Rect.intersects(panel, zone)) return false
-        val shift = loc[1] - lp.y
-        var y = zone.top - o.height - dp(6) - shift
-        if (y < 0) {
-            val below = zone.bottom + dp(6) - shift
-            if (below + o.height <= dm.heightPixels) y = below else return false
+            ?: if (landscape) Rect(0, (dm.heightPixels * 0.74).toInt(), dm.widthPixels, dm.heightPixels) else Rect()
+        val top = start + panelShift
+        val panel = Rect(loc[0], top, loc[0] + o.width, top + o.height)
+        val zone = Rect(subs).apply { if (!isEmpty) inset(0, -dp(4)) }
+        var y = start
+        if (!zone.isEmpty && Rect.intersects(panel, zone)) {
+            y = zone.top - o.height - dp(6) - panelShift
+            if (y < 0) {
+                val below = zone.bottom + dp(6) - panelShift
+                y = if (below + o.height <= dm.heightPixels) below else start
+            }
         }
         if (y == lp.y) return false
         lp.y = y
+        panelMovedAt = now
         try { wm.updateViewLayout(o, lp) } catch (_: Exception) {}
         if (save) prefs.setOverlayY(landscape, y)
         return true
@@ -1646,30 +1906,28 @@ class SubtwinService : AccessibilityService() {
 
     // ------------------------------------------------------------------ word card
 
-    /**
-     * A scroll box never taller than most of the screen: a long word card (an AI
-     * answer, a long gloss) scrolls inside the window instead of running off the top
-     * and bottom of the screen where it cannot be reached.
-     */
-    private fun cappedScroll(share: Float = 0.86f): ScrollView = object : ScrollView(this) {
-        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-            val maxH = ((resources.displayMetrics.heightPixels - statusBar()) * share).toInt()
-            super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST))
-        }
-    }
-
     /** The app's skin, also for the word card, the line list and the read area. */
     private fun skin() = Skins.get(prefs.uiSkin)
 
-    private fun removeCard() {
+    private val playRunnable = Runnable {
+        cardPaused = false
+        mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY)
+    }
+
+    private fun removeCard(resume: Boolean = true) {
         card?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         card = null
+        cardLp = null
         if (cardPaused) {
-            cardPaused = false
-            mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY)
+            // A moment later: tapping the next word closes this card first, and the video
+            // started again under the new card.
+            main.removeCallbacks(playRunnable)
+            if (resume) main.postDelayed(playRunnable, 500) else cardPaused = false
         }
         cardGen++
     }
+
+    private fun cardWidth() = minOf((resources.displayMetrics.widthPixels * 0.9).toInt(), dp(440))
 
     /**
      * The characters of a Chinese word on its card, as in the extension: each one with
@@ -1677,7 +1935,7 @@ class SubtwinService : AccessibilityService() {
      * character the parts are marked as giving the meaning or the sound; otherwise the
      * Make Me a Hanzi hint says how it came to be.
      */
-    private fun addCharRows(box: LinearLayout, word: String, reading: String) {
+    private fun addCharRows(box: LinearLayout, word: String, reading: String, meaningShown: Boolean) {
         val rows = try { ZhChars.rows(word, reading.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }) } catch (_: Exception) { emptyList() }
         if (rows.isEmpty()) return
         val dim = Color.rgb(160, 154, 196)
@@ -1690,7 +1948,8 @@ class SubtwinService : AccessibilityService() {
                 head.append(" ")
             }
             head.append(r.def)
-            box.addView(TextView(this).apply {
+            // One character is the whole word: its meaning already stands above.
+            if (rows.size > 1 || !meaningShown) box.addView(TextView(this).apply {
                 text = head
                 textSize = 15f
                 setTextColor(Color.rgb(230, 228, 240))
@@ -1728,13 +1987,16 @@ class SubtwinService : AccessibilityService() {
 
     private fun openCard(token: Token, line: String, from: Rendered? = null) {
         removeCard()
+        main.removeCallbacks(playRunnable)
         val gen = cardGen
         val pair = prefs.pair
-        val src = from ?: lastLine
+        // The line the word was tapped in, also when the next one came in the meantime.
+        val src = from ?: lastLine?.takeIf { it.learn == line } ?: history.firstOrNull { it.learn == line } ?: lastLine
         val lang = src?.learnLang ?: pair.learn
         val word = token.text.trim()
-        // Asked before the word is spoken: our own voice must not count as the video playing.
-        if (prefs.cardPause && !cardPaused && audioMgr.isMusicActive && !speaker.speaking) {
+        // Asked before the word is spoken: our own voice must not count as the video playing,
+        // unless it is reading a line of it.
+        if (prefs.cardPause && !cardPaused && audioMgr.isMusicActive && (!speaker.speaking || speaker.speakingLine)) {
             cardPaused = true
             mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE)
         }
@@ -1742,7 +2004,7 @@ class SubtwinService : AccessibilityService() {
         var translation = ""
         var reading = token.reading ?: ""
         // The sentence goes into your word list with the word, so you keep its context.
-        val ctxTr = src?.takeIf { it.learn == line }?.mine.orEmpty()
+        val ctxTr = src?.takeIf { it.learn == line }?.mine?.takeIf { it != "\u2026" }.orEmpty()
 
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1760,7 +2022,7 @@ class SubtwinService : AccessibilityService() {
             setPadding(0, dp(2), 0, dp(2))
         }
         val wordV = tv(30f, Color.WHITE, true).apply { text = word }
-        val readV = tv(16f, Color.rgb(92, 200, 200)).apply { text = reading }
+        val readV = tv(16f, Color.rgb(92, 200, 200)).apply { text = reading; visibility = if (reading.isBlank()) View.GONE else View.VISIBLE }
         val glossV = tv(13f, Color.rgb(190, 184, 220)).apply { text = token.gloss ?: "" }
         val trV = tv(18f, Color.rgb(255, 209, 102)).apply { text = "..." }
         val aiV = tv(14f, Color.rgb(230, 228, 240))
@@ -1776,7 +2038,7 @@ class SubtwinService : AccessibilityService() {
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         box.addView(readV)
         if (!token.gloss.isNullOrBlank()) box.addView(glossV)
-        if (Langs.isZh(lang)) addCharRows(box, word, reading)
+        if (Langs.isZh(lang)) addCharRows(box, word, reading, !token.gloss.isNullOrBlank())
         box.addView(trV)
         val sensesV = tv(13f, Color.rgb(190, 184, 220)).apply { visibility = View.GONE }
         box.addView(sensesV)
@@ -1875,7 +2137,7 @@ class SubtwinService : AccessibilityService() {
                 code == KeyEvent.KEYCODE_BACK
             }
         }
-        val w = minOf((resources.displayMetrics.widthPixels * 0.9).toInt(), dp(440))
+        val w = cardWidth()
         val clp = WindowManager.LayoutParams(
             w, WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
@@ -1885,6 +2147,7 @@ class SubtwinService : AccessibilityService() {
         try {
             wm.addView(scroll, clp)
             card = scroll
+            cardLp = clp
             scroll.requestFocus()
         } catch (e: Exception) {
             dlog("card failed: ${e.message}")
@@ -1951,6 +2214,7 @@ class SubtwinService : AccessibilityService() {
                 if (rm.isNotBlank()) {
                     reading = rm
                     readV.text = rm
+                    readV.visibility = View.VISIBLE
                 }
                 Words.find(word, lang)?.let {
                     if (it.translation.isBlank() && translation.isNotBlank()) Words.save(word, lang, reading, translation, it.known)
@@ -1966,21 +2230,39 @@ class SubtwinService : AccessibilityService() {
         historyView = null
     }
 
-    /** The last lines, newest first. Tap any word for its card; your language under each line. */
+    private fun openApp() {
+        try {
+            startActivity(android.content.Intent(this, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: Exception) {
+            dlog("settings failed: ${e.message}")
+        }
+    }
+
+    /**
+     * The last lines, newest first. Tap any word for its card, play a line again, your
+     * language under each. The way to Subtwin's settings and its off switch are here too.
+     */
     private fun openHistory() {
         if (historyView != null) {
             closeHistory()
             return
         }
-        val box = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(12), dp(16), dp(12))
-            background = GradientDrawable().apply {
-                setColor(skin().surface)
-                cornerRadius = dp(16).toFloat()
-                setStroke(dp(1), skin().second)
-            }
+        val skin = skin()
+        fun pill(label: String, action: () -> Unit) = Button(this).apply {
+            text = label
+            isAllCaps = false
+            textSize = 14f
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply { setColor(skin.line); cornerRadius = dp(22).toFloat() }
+            minHeight = dp(44)
+            minimumHeight = dp(44)
+            minWidth = 0
+            minimumWidth = 0
+            setPadding(dp(14), 0, dp(14), 0)
+            setOnClickListener { action() }
         }
+        fun wrap() = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) }
+
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         head.addView(TextView(this).apply {
             text = getString(R.string.lines_title)
@@ -1988,30 +2270,23 @@ class SubtwinService : AccessibilityService() {
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        head.addView(pill(getString(R.string.card_close)) { closeHistory() }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)))
+        val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         // Apps read from the picture: set the read area by hand from here.
-        if (fg != null && fg != YT) head.addView(Button(this).apply {
-            text = getString(R.string.area_btn)
-            isAllCaps = false
-            textSize = 14f
-            setTextColor(Color.WHITE)
-            background = GradientDrawable().apply { setColor(skin().line); cornerRadius = dp(22).toFloat() }
-            minHeight = dp(44)
-            minimumHeight = dp(44)
-            setPadding(dp(14), 0, dp(14), 0)
-            setOnClickListener { openArea() }
-        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-        head.addView(Button(this).apply {
-            text = getString(R.string.card_close)
-            isAllCaps = false
-            textSize = 14f
-            setTextColor(Color.WHITE)
-            background = GradientDrawable().apply { setColor(skin().line); cornerRadius = dp(22).toFloat() }
-            minHeight = dp(44)
-            minimumHeight = dp(44)
-            setPadding(dp(14), 0, dp(14), 0)
-            setOnClickListener { closeHistory() }
-        })
-        box.addView(head)
+        if (fg != null && fg != YT) tools.addView(pill(getString(R.string.area_btn)) { openArea() }, wrap())
+        tools.addView(pill(getString(R.string.panel_settings)) {
+            closeHistory()
+            openApp()
+        }, wrap())
+        tools.addView(pill(getString(R.string.panel_off)) {
+            closeHistory()
+            speaker.stop()
+            prefs.enabled = false
+            refresh()
+            android.widget.Toast.makeText(this, getString(R.string.panel_off_done), android.widget.Toast.LENGTH_LONG).show()
+        }, wrap())
+
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         if (history.isEmpty()) {
             box.addView(TextView(this).apply {
                 text = getString(R.string.lines_empty)
@@ -2022,7 +2297,7 @@ class SubtwinService : AccessibilityService() {
         }
         for (r in history.toList()) {
             val toks = tokens(r.learn, r.learnLang)
-            val sb = android.text.SpannableStringBuilder()
+            val sb = SpannableStringBuilder()
             for (t in toks) {
                 val start = sb.length
                 sb.append(t.text)
@@ -2033,30 +2308,58 @@ class SubtwinService : AccessibilityService() {
                             ds.color = Color.WHITE
                             ds.isUnderlineText = false
                         }
-                    }, start, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    }, start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 }
             }
-            box.addView(TextView(this).apply {
+            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            col.addView(TextView(this).apply {
                 text = sb
                 textSize = 20f
                 setTextColor(Color.WHITE)
                 movementMethod = android.text.method.LinkMovementMethod.getInstance()
                 highlightColor = Color.argb(80, 92, 200, 200)
-                setPadding(0, dp(10), 0, 0)
             })
-            if (r.mine.isNotBlank() && r.mine != r.learn) box.addView(TextView(this).apply {
+            if (r.mine.isNotBlank() && r.mine != r.learn) col.addView(TextView(this).apply {
                 text = r.mine
                 textSize = 15f
                 setTextColor(Color.rgb(255, 209, 102))
-                setPadding(0, dp(2), 0, dp(6))
+                setPadding(0, dp(2), 0, 0)
             })
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, dp(8), 0, dp(8))
+            }
+            row.addView(col, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
+            val say = Logic.speakable(r.learn)
+            if (say.isNotEmpty()) row.addView(pill("\u25b6\ufe0e") { speaker.speak(say, r.learnLang, currentSpeed()) }.apply {
+                contentDescription = getString(R.string.card_listen)
+                setPadding(0, 0, 0, 0)
+            }, LinearLayout.LayoutParams(dp(44), dp(44)))
+            box.addView(row)
         }
-        // As tall as its lines, at most 70 % of the screen.
-        val scroll = cappedScroll(0.7f).apply {
-            addView(box)
+        // The title and the buttons stay in place; only the lines scroll.
+        val root = object : LinearLayout(this) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                val maxH = ((screenBounds().height() - statusBar()) * 0.78f).toInt()
+                super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST))
+            }
+        }.apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = GradientDrawable().apply {
+                setColor(skin.surface)
+                cornerRadius = dp(16).toFloat()
+                setStroke(dp(1), skin.second)
+            }
+            addView(head)
+            addView(android.widget.HorizontalScrollView(this@SubtwinService).apply { isHorizontalScrollBarEnabled = false; addView(tools) },
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8); bottomMargin = dp(4) })
+            addView(ScrollView(this@SubtwinService).apply { addView(box) },
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             isFocusableInTouchMode = true
         }
-        scroll.setOnTouchListener { v, e ->
+        root.setOnTouchListener { v, e ->
             // A tap outside closes the list, except on the word card opened from it.
             if (e.actionMasked == MotionEvent.ACTION_OUTSIDE && card == null) {
                 closeHistory()
@@ -2064,7 +2367,7 @@ class SubtwinService : AccessibilityService() {
             }
             false
         }
-        scroll.setOnKeyListener { _, code, e ->
+        root.setOnKeyListener { _, code, e ->
             if (code == KeyEvent.KEYCODE_BACK && e.action == KeyEvent.ACTION_UP) {
                 closeHistory()
                 true
@@ -2080,9 +2383,9 @@ class SubtwinService : AccessibilityService() {
             PixelFormat.TRANSLUCENT
         ).apply { gravity = Gravity.CENTER }
         try {
-            wm.addView(scroll, lp)
-            historyView = scroll
-            scroll.requestFocus()
+            wm.addView(root, lp)
+            historyView = root
+            root.requestFocus()
         } catch (e: Exception) {
             dlog("lines failed: ${e.message}")
         }

@@ -11,7 +11,7 @@ open_app_info|Alkalmazásinformációk
 restricted_hint|Kiszürkült a kapcsoló? Nyissa meg az Alkalmazásinformációkat, koppintson a hárompontos menüre, majd a „Korlátozott beállítások engedélyezése” elemre, és próbálja újra.
 how_to|Nyissa meg a következőt: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vagy bilibili, és játsszon le valamit felirattal. A Subtwin megmutatja a pinyinnel tanult nyelvet és a saját nyelvedet a videón. Koppintson egy szóra a kártyájához, húzza a panelt a mozgatásához, csípje össze a nagyításhoz vagy kicsinyítéshez, koppintson a nyelvi chipre a párok váltásához.
 sw_enabled|Subtwin bekapcsolva
-sw_learn|Mutasd meg a tanulási nyelv sort
+sw_learn|A tanult nyelv sorának mutatása
 sw_mine|Mutasd a nyelvemet
 sw_reading|Mutasd a pinjin / kiejtést
 sw_reading_unknown|Csak a fenti szavakat még nem tudom
@@ -80,7 +80,7 @@ device_note|Ingyenes és offline, soha nem korlátozott az arány. Minden nyelv 
 ai_needs_llm|Kérdezze meg, hogy a mesterséges intelligencia modellre van szüksége: válasszon egyet itt.
 speed_note|Kövesse a videót: Netflix sebességgombja és YouTube sebességmenüje nyitva van.
 words_all|Mind
-words_study|Tanulni
+words_study|Tanulandó
 words_known|Ismert
 words_search|Keresés
 words_count|%1$d szó
@@ -98,7 +98,7 @@ duck_hint|Az Android minden beszédsor alatt lehalkítja a videót, és utána v
 azure_region|Régió (például westeurope) vagy teljes fogadó
 tap_voice|Koppintson egy hangra a kiválasztásához, majd a Teszt meghallgatásához.
 tap_to_show|Koppintson a fordítás megjelenítéséhez
-chip_lines|Vonalak
+chip_lines|Sorok
 lines_title|Legutóbbi sorok
 lines_empty|Még nincsenek sorok. Itt jelennek meg a videó lejátszása közben.
 backup_save|Tartsa vissza a szavakat
@@ -131,7 +131,7 @@ sw_shadow_pause|Szünet minden sor után (az ismétléshez)
 pause_hint|Mindkettő a videoalkalmazás lejátszását és szüneteltetését használja, például a fejhallgató gombjait. A folytatáshoz nyomja meg a lejátszást a videóalkalmazásban.
 apps_title|Alkalmazások elemre
 apps_hint|Kapcsolja ki a(z) Subtwin funkciót az egyik alkalmazásnál, és tartsa bekapcsolva a többinél.
-style_title|Vonalstílus
+style_title|Sorok stílusa
 style_default|Alapértelmezett
 style_cinema|Mozi
 style_contrast|Magas kontraszt
@@ -216,3 +216,21 @@ note_old_android|A(z) Netflix, Crunchyroll és a többi alkalmazás beolvasása 
 note_secure|Ez az alkalmazás blokkolja a képernyőképeket, így Subtwin nem tudja itt elolvasni a feliratait. A(z) YouTube felirat továbbra is működik.
 words_more|Továbbiak megjelenítése (%1$d maradt)
 ocr_script_missing|A telefon olvasója csak latin, kínai, japán, koreai és dévanagari betűket ismer, így nem tudja olvasni a %1$s nyelvet. Válassza ki a fenti AI-olvasót.
+no_phone_voice|Ezen a telefonon nincs hang ehhez: %1$s. A telefon szövegfelolvasó beállításaiban adhatsz hozzá.
+voice_not_started|A telefon hangja nem indult el. Próbáld újra.
+engine_fallback|%1$s nem válaszolt (%2$s). Egyelőre egy másik fordító helyettesíti.
+hold_title|Sor megtartása a felirat vége után
+hold_next|A következő sorig
+sw_chips_auto|A panel gombjainak elrejtése, amíg rá nem koppintok
+panel_settings|Beállítások
+panel_off|Kikapcsolás
+panel_off_done|A Subtwin szünetel. Az alkalmazásban kapcsolhatod be újra.
+tile_add|Gomb hozzáadása a gyorsbeállításokhoz
+sec_show|Mit mutasson a panel
+sec_place|Méret és hely
+sw_stand_in|A Google ugorjon be, ha a fordítóm nem válaszol
+stand_in_hint|Ki: csak a telefon offline fordítója ugrik be. Be: a sort a Google is megkapja, ingyen és kulcs nélkül.
+word_reading|Kiejtés
+phone_voice_settings|A telefon hangbeállításai
+ocr_ai_no_model|Ehhez az olvasóhoz MI-modell kell. Válassz egyet a Fordítás lapon.
+status_paused|A Subtwin szünetel

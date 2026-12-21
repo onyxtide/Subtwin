@@ -13,7 +13,7 @@
     <string name="restricted_hint">Chuyển sang màu xám? Mở Thông tin ứng dụng, nhấn vào menu ba chấm, sau đó nhấn vào \"Cho phép cài đặt bị hạn chế\" và thử lại.</string>
     <string name="how_to">Mở YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo hoặc bilibili và phát nội dung nào đó có phụ đề. Subtwin hiển thị ngôn ngữ đang học của bạn bằng bính âm và ngôn ngữ của riêng bạn qua video. Nhấn vào một từ cho thẻ của nó, kéo bảng để di chuyển, chụm để phóng to hoặc thu nhỏ, nhấn vào chip ngôn ngữ để chuyển đổi cặp.</string>
     <string name="sw_enabled">Subtwin bật</string>
-    <string name="sw_learn">Hiển thị dòng học ngôn ngữ</string>
+    <string name="sw_learn">Hiện dòng của ngôn ngữ tôi đang học</string>
     <string name="sw_mine">Hiển thị ngôn ngữ của tôi</string>
     <string name="sw_reading">Hiển thị bính âm / phát âm</string>
     <string name="sw_reading_unknown">Chỉ có những từ trên tôi chưa biết</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Hỏi AI cần một mô hình AI: chọn một mô hình ở đây.</string>
     <string name="speed_note">Theo dõi video đọc nút tốc độ của Netflix và menu tốc độ của YouTube khi nút này mở.</string>
     <string name="words_all">Tất cả</string>
-    <string name="words_study">để học</string>
+    <string name="words_study">Cần học</string>
     <string name="words_known">Đã biết</string>
     <string name="words_search">Tìm kiếm</string>
     <string name="words_count">%1$d từ</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Vùng (ví dụ Westeurope) hoặc máy chủ đầy đủ</string>
     <string name="tap_voice">Nhấn vào một giọng nói để chọn giọng nói đó, sau đó Kiểm tra để nghe giọng nói đó.</string>
     <string name="tap_to_show">Nhấn để hiển thị bản dịch</string>
-    <string name="chip_lines">dòng</string>
+    <string name="chip_lines">Dòng</string>
     <string name="lines_title">Dòng gần đây</string>
-    <string name="lines_empty">Chưa có dòng nào. Chúng xuất hiện ở đây khi video phát.</string>
+    <string name="lines_empty">Chưa có dòng nào. Các dòng xuất hiện ở đây khi video phát.</string>
     <string name="backup_save">Sao lưu từ</string>
     <string name="backup_load">Khôi phục</string>
     <string name="backup_hint">Tệp sao lưu giống với tệp mở rộng của Chrome (Cài đặt > Giới thiệu), vì vậy các từ di chuyển theo cả hai cách. Khôi phục thêm từ và không bao giờ xóa bất kỳ từ nào.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Cả hai đều sử dụng tính năng phát và tạm dừng của ứng dụng video, giống như nút tai nghe. Nhấn play trong ứng dụng video để tiếp tục.</string>
     <string name="apps_title">Ứng dụng</string>
     <string name="apps_hint">Tắt Subtwin cho một ứng dụng và bật cho các ứng dụng khác.</string>
-    <string name="style_title">Kiểu đường</string>
+    <string name="style_title">Kiểu dòng</string>
     <string name="style_default">Mặc định</string>
     <string name="style_cinema">Rạp chiếu phim</string>
     <string name="style_contrast">Độ tương phản cao</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Ứng dụng này chặn ảnh chụp màn hình nên Subtwin không thể đọc phụ đề tại đây. Phụ đề YouTube vẫn hoạt động.</string>
     <string name="words_more">Hiển thị thêm (còn %1$d)</string>
     <string name="ocr_script_missing">Đầu đọc của điện thoại chỉ biết chữ Latinh, tiếng Trung, tiếng Nhật, tiếng Hàn và chữ Devanagari nên không đọc được %1$s. Chọn trình đọc AI ở trên.</string>
+    <string name="no_phone_voice">Điện thoại này không có giọng đọc cho %1$s. Bạn có thể thêm trong phần cài đặt chuyển văn bản thành giọng nói.</string>
+    <string name="voice_not_started">Giọng đọc của điện thoại không khởi động được. Hãy thử lại.</string>
+    <string name="engine_fallback">%1$s không trả lời (%2$s). Tạm thời một trình dịch khác thay thế.</string>
+    <string name="hold_title">Giữ dòng lại sau khi phụ đề kết thúc</string>
+    <string name="hold_next">Đến dòng tiếp theo</string>
+    <string name="sw_chips_auto">Ẩn các nút trên bảng cho đến khi tôi chạm vào</string>
+    <string name="panel_settings">Cài đặt</string>
+    <string name="panel_off">Tắt</string>
+    <string name="panel_off_done">Subtwin đang tạm dừng. Hãy bật lại trong ứng dụng.</string>
+    <string name="tile_add">Thêm nút vào cài đặt nhanh</string>
+    <string name="sec_show">Bảng hiển thị những gì</string>
+    <string name="sec_place">Kích thước và vị trí</string>
+    <string name="sw_stand_in">Dùng Google khi trình dịch của tôi gặp lỗi</string>
+    <string name="stand_in_hint">Tắt: chỉ trình dịch ngoại tuyến của điện thoại thay thế. Bật: Google cũng nhận dòng đó, miễn phí và không cần khóa.</string>
+    <string name="word_reading">Phát âm</string>
+    <string name="phone_voice_settings">Cài đặt giọng đọc của điện thoại</string>
+    <string name="ocr_ai_no_model">Trình đọc này cần một mô hình AI. Hãy chọn trong thẻ Dịch.</string>
+    <string name="status_paused">Subtwin đang tạm dừng</string>
 </resources>

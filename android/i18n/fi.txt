@@ -11,7 +11,7 @@ open_app_info|Sovelluksen tiedot
 restricted_hint|Vaihto harmaaksi? Avaa Sovellustiedot, napauta kolmen pisteen valikkoa, sitten "Salli rajoitetut asetukset" ja yritä uudelleen.
 how_to|Avaa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo tai bilibili ja toista jotain tekstityksellä. Subtwin näyttää opiskelukielesi pinyinillä ja omalla kielelläsi videon päällä. Napauta sen kortin sanaa, siirrä sitä vetämällä paneelia, suurenna tai pienennä sitä nipistämällä ja vaihda pareja napauttamalla kielisirua.
 sw_enabled|Subtwin päällä
-sw_learn|Näytä oppimiskielen rivi
+sw_learn|Näytä opiskelemani kielen rivi
 sw_mine|Näytä kieleni
 sw_reading|Näytä pinyin / ääntäminen
 sw_reading_unknown|Vain edellä sanoja en tiedä vielä
@@ -80,7 +80,7 @@ device_note|Ilmainen ja offline-tilassa, hintaa ei koskaan rajoitettu. Jokainen 
 ai_needs_llm|Kysy tekoäly tarvitsee tekoälymallin: valitse yksi täältä.
 speed_note|Seuraa videota, jossa lukee käyttäjän Netflix nopeuspainike ja käyttäjän YouTube nopeusvalikko sen ollessa auki.
 words_all|Kaikki
-words_study|Opiskelemaan
+words_study|Opeteltavat
 words_known|Tunnettu
 words_search|Etsi
 words_count|%1$d sanaa
@@ -98,7 +98,7 @@ duck_hint|Android kääntää videon alaspäin jokaisen puhutun rivin aikana ja 
 azure_region|Alue (esimerkiksi länsi-eurooppa) tai täysi isäntä
 tap_voice|Valitse ääni napauttamalla sitä ja kuule se sitten Testaa.
 tap_to_show|Näytä käännös napauttamalla
-chip_lines|Linjat
+chip_lines|Rivit
 lines_title|Viimeisimmät rivit
 lines_empty|Ei vielä rivejä. Ne näkyvät täällä videon toiston aikana.
 backup_save|Peruuta sanat
@@ -131,7 +131,7 @@ sw_shadow_pause|Tauko jokaisen rivin jälkeen (toistaaksesi sen)
 pause_hint|Molemmat käyttävät videosovelluksen toistoa ja taukoa, kuten kuulokkeiden painikkeita. Jatka painamalla toistoa videosovelluksessa.
 apps_title|Sovellukset
 apps_hint|Poista Subtwin käytöstä yhdestä sovelluksesta ja pidä se päällä muissa sovelluksissa.
-style_title|Viivan tyyli
+style_title|Rivien tyyli
 style_default|Oletus
 style_cinema|Elokuvateatteri
 style_contrast|Korkea kontrasti
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll ja muut sovellukset luetaan näytöltä, j
 note_secure|Tämä sovellus estää kuvakaappaukset, joten Subtwin ei voi lukea sen tekstityksiä täällä. YouTube captions still work.
 words_more|Näytä lisää (%1$d jäljellä)
 ocr_script_missing|Puhelimen lukija osaa vain latinaa, kiinaa, japania, koreaa ja devanagari kirjaimia, joten se ei voi lukea %1$s. Valitse ylhäältä AI-lukija.
+no_phone_voice|Tässä puhelimessa ei ole ääntä kielelle %1$s. Voit lisätä sellaisen puhelimen tekstistä puheeksi -asetuksissa.
+voice_not_started|Puhelimen ääni ei käynnistynyt. Yritä uudelleen.
+engine_fallback|%1$s ei vastannut (%2$s). Toinen kääntäjä paikkaa toistaiseksi.
+hold_title|Pidä rivi näkyvissä tekstityksen päätyttyä
+hold_next|Seuraavaan riviin asti
+sw_chips_auto|Piilota paneelin painikkeet, kunnes napautan sitä
+panel_settings|Asetukset
+panel_off|Sammuta
+panel_off_done|Subtwin on tauolla. Käynnistä se uudelleen sovelluksessa.
+tile_add|Lisää painike pika-asetuksiin
+sec_show|Mitä paneeli näyttää
+sec_place|Koko ja paikka
+sw_stand_in|Käytä Googlea, jos kääntäjäni ei vastaa
+stand_in_hint|Pois: vain puhelimen offline-kääntäjä auttaa. Päällä: myös Google saa rivin, ilmaiseksi ja ilman avainta.
+word_reading|Ääntäminen
+phone_voice_settings|Puhelimen ääniasetukset
+ocr_ai_no_model|Tämä lukija tarvitsee tekoälymallin. Valitse malli Käännös-välilehdellä.
+status_paused|Subtwin on tauolla

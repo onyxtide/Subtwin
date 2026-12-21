@@ -13,7 +13,7 @@
     <string name="restricted_hint">Tombolnya berwarna abu-abu? Buka Info aplikasi, ketuk menu tiga titik, lalu \"Izinkan pengaturan terbatas\", dan coba lagi.</string>
     <string name="how_to">Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.</string>
     <string name="sw_enabled">Subtwin aktif</string>
-    <string name="sw_learn">Tunjukkan garis pembelajaran bahasa</string>
+    <string name="sw_learn">Tampilkan baris bahasa yang saya pelajari</string>
     <string name="sw_mine">Tunjukkan bahasa saya</string>
     <string name="sw_reading">Tampilkan pinyin / pengucapan</string>
     <string name="sw_reading_unknown">Hanya kata-kata di atas yang saya belum tahu</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Tanyakan AI membutuhkan model AI: pilih satu di sini.</string>
     <string name="speed_note">Ikuti video yang membaca tombol kecepatan Netflix dan menu kecepatan YouTube saat terbuka.</string>
     <string name="words_all">Semua</string>
-    <string name="words_study">Untuk belajar</string>
+    <string name="words_study">Untuk dipelajari</string>
     <string name="words_known">Diketahui</string>
     <string name="words_search">Cari</string>
     <string name="words_count">%1$d kata</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Wilayah (misalnya Eropa Barat) atau tuan rumah penuh</string>
     <string name="tap_voice">Ketuk suara untuk memilihnya, lalu Uji untuk mendengarnya.</string>
     <string name="tap_to_show">Ketuk untuk menampilkan terjemahannya</string>
-    <string name="chip_lines">Garis</string>
+    <string name="chip_lines">Baris</string>
     <string name="lines_title">Baris terbaru</string>
-    <string name="lines_empty">Belum ada garis. Mereka muncul di sini saat video diputar.</string>
+    <string name="lines_empty">Belum ada baris. Baris muncul di sini saat video diputar.</string>
     <string name="backup_save">Cadangkan kata-kata</string>
     <string name="backup_load">Pulihkan</string>
     <string name="backup_hint">File cadangannya sama dengan ekstensi Chrome (Pengaturan > Tentang), jadi kata-katanya berpindah ke dua arah. Pulihkan menambahkan kata-kata dan tidak pernah menghapus satu pun.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Keduanya menggunakan fitur putar dan jeda pada aplikasi video, seperti tombol headphone. Tekan putar di aplikasi video untuk melanjutkan.</string>
     <string name="apps_title">Aplikasi</string>
     <string name="apps_hint">Nonaktifkan Subtwin untuk satu aplikasi dan tetap aktifkan untuk aplikasi lainnya.</string>
-    <string name="style_title">Gaya garis</string>
+    <string name="style_title">Gaya baris</string>
     <string name="style_default">Bawaan</string>
     <string name="style_cinema">Bioskop</string>
     <string name="style_contrast">Kontras tinggi</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Aplikasi ini memblokir tangkapan layar, jadi Subtwin tidak dapat membaca subjudulnya di sini. YouTube teks masih berfungsi.</string>
     <string name="words_more">Tampilkan lagi (%1$d tersisa)</string>
     <string name="ocr_script_missing">Pembaca ponsel hanya mengetahui huruf Latin, China, Jepang, Korea, dan Dewanagari, sehingga tidak dapat membaca %1$s. Pilih pembaca AI di atas.</string>
+    <string name="no_phone_voice">Ponsel ini tidak punya suara untuk %1$s. Anda bisa menambahkannya di setelan text-to-speech ponsel.</string>
+    <string name="voice_not_started">Suara ponsel tidak mau mulai. Coba lagi.</string>
+    <string name="engine_fallback">%1$s tidak menjawab (%2$s). Untuk sementara digantikan penerjemah lain.</string>
+    <string name="hold_title">Pertahankan baris setelah subtitelnya selesai</string>
+    <string name="hold_next">Sampai baris berikutnya</string>
+    <string name="sw_chips_auto">Sembunyikan tombol panel sampai saya mengetuknya</string>
+    <string name="panel_settings">Setelan</string>
+    <string name="panel_off">Matikan</string>
+    <string name="panel_off_done">Subtwin dijeda. Nyalakan lagi di aplikasi.</string>
+    <string name="tile_add">Tambahkan tombol ke setelan cepat</string>
+    <string name="sec_show">Yang ditampilkan panel</string>
+    <string name="sec_place">Ukuran dan posisi</string>
+    <string name="sw_stand_in">Pakai Google jika penerjemah saya gagal</string>
+    <string name="stand_in_hint">Mati: hanya penerjemah offline ponsel yang menggantikan. Nyala: Google juga menerima baris itu, gratis dan tanpa kunci.</string>
+    <string name="word_reading">Pelafalan</string>
+    <string name="phone_voice_settings">Setelan suara ponsel</string>
+    <string name="ocr_ai_no_model">Pembaca ini memerlukan model AI. Pilih satu di tab Terjemahan.</string>
+    <string name="status_paused">Subtwin dijeda</string>
 </resources>
