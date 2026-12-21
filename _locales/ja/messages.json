@@ -704,7 +704,7 @@
     "message": "翻訳言語の一覧"
   },
   "langsIntro": {
-    "message": "ポップアップで選べる翻訳言語です。"
+    "message": "あなたの2つの言語、保存した言語ペア、ポップアップに表示する言語。"
   },
   "langsKept": {
     "message": "ポップアップに表示"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice は公式に 20 言語をサポートしています。その他の言語は自動検出を使うため、発音が不安定な場合があります。"
+  },
+  "autoSizeLabel": {
+    "message": "プレーヤーの大きさに合わせて字幕を拡大縮小する"
+  },
+  "menuSize": {
+    "message": "字幕の大きさ"
+  },
+  "menuSizeDown": {
+    "message": "字幕を小さく"
+  },
+  "menuSizeUp": {
+    "message": "字幕を大きく"
+  },
+  "txCopy": {
+    "message": "コピー"
+  },
+  "txCopied": {
+    "message": "コピーしました"
+  },
+  "txCopyFailed": {
+    "message": "コピーできませんでした"
+  },
+  "useNow": {
+    "message": "今すぐ字幕の翻訳に使う"
+  },
+  "useNowDone": {
+    "message": "Subtwin は $1 で翻訳するようになりました。"
+  },
+  "wtMore": {
+    "message": "さらに $1 件表示"
+  },
+  "pracStart": {
+    "message": "練習する"
+  },
+  "pracDue": {
+    "message": "練習できる単語: $1"
+  },
+  "pracNone": {
+    "message": "今日復習する単語はありません。先に練習することもできます。"
+  },
+  "pracShow": {
+    "message": "答えを見る"
+  },
+  "pracAgain": {
+    "message": "もう一度"
+  },
+  "pracGot": {
+    "message": "わかった"
+  },
+  "pracAsk": {
+    "message": "出題のしかた"
+  },
+  "pracWord": {
+    "message": "単語"
+  },
+  "pracMeaning": {
+    "message": "意味"
+  },
+  "pracSound": {
+    "message": "音声"
+  },
+  "pracLeft": {
+    "message": "残り $1"
+  },
+  "pracDone": {
+    "message": "今回は終わりです。練習した単語: $1"
+  },
+  "pracMore": {
+    "message": "もっと練習する"
+  },
+  "pracClose": {
+    "message": "リストに戻る"
+  },
+  "pracHint": {
+    "message": "正解するたびに次までの間隔が延びます: 1、2、4、8、16、その後は32日。キー: スペースで答えを表示、1 は「もう一度」、2 は「わかった」、3 で単語を既知にします。"
   }
 }

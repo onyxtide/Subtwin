@@ -891,7 +891,7 @@
     "message": "Als dit aan staat, wordt de vertaling van elke ondertitel uitgesproken zodra die verschijnt; een regel waarvan de vertaling niet op tijd klaar is, wordt overgeslagen in plaats van later ingehaald. Terwijl een regel spreekt, zakt het originele geluid naar het niveau hieronder. Een te lange regel vertraagt het beeld een beetje en leent de pauze erna: bij cloudstemmen en bij die van de browser; de schakelaar eronder blijft vertragen zodat er meer regels klaar zijn."
   },
   "langsIntro": {
-    "message": "Welke vertaaltalen de popup aanbiedt."
+    "message": "Je twee talen, je opgeslagen paren en de talen die de pop-up aanbiedt."
   },
   "langsKept": {
     "message": "Getoond in de popup"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice ondersteunt officieel 20 talen. Andere talen gebruiken automatische detectie, waardoor de uitspraak kan variëren."
+  },
+  "autoSizeLabel": {
+    "message": "Ondertitels meeschalen met de speler"
+  },
+  "menuSize": {
+    "message": "Grootte van de ondertitels"
+  },
+  "menuSizeDown": {
+    "message": "Kleinere ondertitels"
+  },
+  "menuSizeUp": {
+    "message": "Grotere ondertitels"
+  },
+  "txCopy": {
+    "message": "Kopiëren"
+  },
+  "txCopied": {
+    "message": "Gekopieerd"
+  },
+  "txCopyFailed": {
+    "message": "Kopiëren is niet gelukt"
+  },
+  "useNow": {
+    "message": "Nu gebruiken voor de ondertitels"
+  },
+  "useNowDone": {
+    "message": "Subtwin vertaalt nu met $1."
+  },
+  "wtMore": {
+    "message": "Nog $1 tonen"
+  },
+  "pracStart": {
+    "message": "Oefenen"
+  },
+  "pracDue": {
+    "message": "Klaar om te oefenen: $1"
+  },
+  "pracNone": {
+    "message": "Vandaag hoef je niets te herhalen. Je kunt wel vooruit oefenen."
+  },
+  "pracShow": {
+    "message": "Antwoord tonen"
+  },
+  "pracAgain": {
+    "message": "Opnieuw"
+  },
+  "pracGot": {
+    "message": "Wist ik"
+  },
+  "pracAsk": {
+    "message": "Vragen met"
+  },
+  "pracWord": {
+    "message": "Het woord"
+  },
+  "pracMeaning": {
+    "message": "De betekenis"
+  },
+  "pracSound": {
+    "message": "De klank"
+  },
+  "pracLeft": {
+    "message": "Nog $1"
+  },
+  "pracDone": {
+    "message": "Klaar voor nu. Geoefende woorden: $1."
+  },
+  "pracMore": {
+    "message": "Meer oefenen"
+  },
+  "pracClose": {
+    "message": "Terug naar de lijst"
+  },
+  "pracHint": {
+    "message": "Elk goed antwoord maakt de wachttijd tot de volgende keer langer: 1, 2, 4, 8, 16 en dan 32 dagen. Toetsen: spatie toont het antwoord, 1 is 'Opnieuw', 2 is 'Wist ik', 3 markeert het woord als bekend."
   }
 }

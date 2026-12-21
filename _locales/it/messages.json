@@ -704,7 +704,7 @@
     "message": "Lingue di traduzione"
   },
   "langsIntro": {
-    "message": "Quali lingue di traduzione ti offre il popup."
+    "message": "Le tue due lingue, le coppie salvate e le lingue offerte dal popup."
   },
   "langsKept": {
     "message": "Mostrate nel popup"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice supporta ufficialmente 20 lingue. Le altre lingue usano il rilevamento automatico, quindi la pronuncia può variare."
+  },
+  "autoSizeLabel": {
+    "message": "Adatta i sottotitoli alle dimensioni del player"
+  },
+  "menuSize": {
+    "message": "Dimensione dei sottotitoli"
+  },
+  "menuSizeDown": {
+    "message": "Sottotitoli più piccoli"
+  },
+  "menuSizeUp": {
+    "message": "Sottotitoli più grandi"
+  },
+  "txCopy": {
+    "message": "Copia"
+  },
+  "txCopied": {
+    "message": "Copiato"
+  },
+  "txCopyFailed": {
+    "message": "Impossibile copiare"
+  },
+  "useNow": {
+    "message": "Usalo subito per i sottotitoli"
+  },
+  "useNowDone": {
+    "message": "Subtwin ora traduce con $1."
+  },
+  "wtMore": {
+    "message": "Mostrane altre $1"
+  },
+  "pracStart": {
+    "message": "Esercitati"
+  },
+  "pracDue": {
+    "message": "Pronte per l'esercizio: $1"
+  },
+  "pracNone": {
+    "message": "Oggi non c'è nulla da ripassare. Puoi comunque esercitarti in anticipo."
+  },
+  "pracShow": {
+    "message": "Mostra la risposta"
+  },
+  "pracAgain": {
+    "message": "Ancora"
+  },
+  "pracGot": {
+    "message": "La sapevo"
+  },
+  "pracAsk": {
+    "message": "Chiedi con"
+  },
+  "pracWord": {
+    "message": "La parola"
+  },
+  "pracMeaning": {
+    "message": "Il significato"
+  },
+  "pracSound": {
+    "message": "Il suono"
+  },
+  "pracLeft": {
+    "message": "Rimaste: $1"
+  },
+  "pracDone": {
+    "message": "Finito per ora. Parole esercitate: $1."
+  },
+  "pracMore": {
+    "message": "Continua a esercitarti"
+  },
+  "pracClose": {
+    "message": "Torna all'elenco"
+  },
+  "pracHint": {
+    "message": "Ogni risposta giusta allunga l'attesa fino alla successiva: 1, 2, 4, 8, 16, poi 32 giorni. Tasti: Spazio mostra la risposta, 1 è «Ancora», 2 è «La sapevo», 3 segna la parola come conosciuta."
   }
 }

@@ -890,7 +890,7 @@
     "message": "開著時，每句字幕出現就朗讀它的譯文；來不及翻譯的句子會被跳過，之後也不會補讀。朗讀期間，原聲會降到下面設定的檔位。句子長到讀不完時，畫面會稍微放慢、借用後面的空隙，雲端音色和瀏覽器自帶的音色都這樣；想讓更多句子讀完，開下面那個開關。"
   },
   "langsIntro": {
-    "message": "彈出視窗裡可以選哪些譯文語言。"
+    "message": "你的兩種語言、儲存的語言組合，以及彈出視窗裡提供的語言。"
   },
   "langsKept": {
     "message": "彈出視窗裡顯示的"
@@ -2018,5 +2018,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice 官方支援 20 種語言。其他語言會使用自動偵測，發音效果可能不穩定。"
+  },
+  "autoSizeLabel": {
+    "message": "字幕大小隨播放器大小變化"
+  },
+  "menuSize": {
+    "message": "字幕大小"
+  },
+  "menuSizeDown": {
+    "message": "縮小字幕"
+  },
+  "menuSizeUp": {
+    "message": "放大字幕"
+  },
+  "txCopy": {
+    "message": "複製"
+  },
+  "txCopied": {
+    "message": "已複製"
+  },
+  "txCopyFailed": {
+    "message": "複製失敗"
+  },
+  "useNow": {
+    "message": "現在就用它翻譯字幕"
+  },
+  "useNowDone": {
+    "message": "Subtwin 現在用 $1 翻譯。"
+  },
+  "wtMore": {
+    "message": "再顯示 $1 個"
+  },
+  "pracStart": {
+    "message": "練習"
+  },
+  "pracDue": {
+    "message": "可以練習：$1 個"
+  },
+  "pracNone": {
+    "message": "今天沒有到期的詞，也可以提前練習。"
+  },
+  "pracShow": {
+    "message": "顯示答案"
+  },
+  "pracAgain": {
+    "message": "再來"
+  },
+  "pracGot": {
+    "message": "記得"
+  },
+  "pracAsk": {
+    "message": "出題方式"
+  },
+  "pracWord": {
+    "message": "單詞"
+  },
+  "pracMeaning": {
+    "message": "詞義"
+  },
+  "pracSound": {
+    "message": "發音"
+  },
+  "pracLeft": {
+    "message": "還剩 $1 個"
+  },
+  "pracDone": {
+    "message": "這一輪結束了。練習了 $1 個詞。"
+  },
+  "pracMore": {
+    "message": "繼續練習"
+  },
+  "pracClose": {
+    "message": "返回列表"
+  },
+  "pracHint": {
+    "message": "每答對一次，下次出現的間隔就更長：1、2、4、8、16，最後 32 天。按鍵：空白鍵顯示答案，1 是「再來」，2 是「記得」，3 把這個詞標為認識。"
   }
 }

@@ -891,7 +891,7 @@
     "message": "Quan està activat, es pronuncia la traducció de cada subtítol a mesura que apareix; una línia la traducció de la qual no és a punt a temps s'omet en lloc de recuperar-la després. Mentre sona una línia, l'àudio original baixa al nivell indicat a sota. Una línia llarga alenteix una mica la imatge i aprofita el buit de després: amb veus al núvol i amb les del navegador; l'interruptor de sota continua alentint perquè acabin més línies."
   },
   "langsIntro": {
-    "message": "Quines llengües de traducció ofereix el popup."
+    "message": "Les teves dues llengües, les parelles desades i les llengües que ofereix la finestra emergent."
   },
   "langsKept": {
     "message": "Es mostren al popup"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice admet oficialment 20 idiomes. La resta fan servir la detecció automàtica, així que la pronunciació pot variar."
+  },
+  "autoSizeLabel": {
+    "message": "Ajusta els subtítols a la mida del reproductor"
+  },
+  "menuSize": {
+    "message": "Mida dels subtítols"
+  },
+  "menuSizeDown": {
+    "message": "Subtítols més petits"
+  },
+  "menuSizeUp": {
+    "message": "Subtítols més grans"
+  },
+  "txCopy": {
+    "message": "Copia"
+  },
+  "txCopied": {
+    "message": "Copiat"
+  },
+  "txCopyFailed": {
+    "message": "No s'ha pogut copiar"
+  },
+  "useNow": {
+    "message": "Fes-lo servir ara per als subtítols"
+  },
+  "useNowDone": {
+    "message": "Subtwin ara tradueix amb $1."
+  },
+  "wtMore": {
+    "message": "Mostra'n $1 més"
+  },
+  "pracStart": {
+    "message": "Practica"
+  },
+  "pracDue": {
+    "message": "A punt per practicar: $1"
+  },
+  "pracNone": {
+    "message": "Avui no toca repassar res. Tot i així, pots avançar pràctica."
+  },
+  "pracShow": {
+    "message": "Mostra la resposta"
+  },
+  "pracAgain": {
+    "message": "Una altra vegada"
+  },
+  "pracGot": {
+    "message": "La sabia"
+  },
+  "pracAsk": {
+    "message": "Pregunta amb"
+  },
+  "pracWord": {
+    "message": "La paraula"
+  },
+  "pracMeaning": {
+    "message": "El significat"
+  },
+  "pracSound": {
+    "message": "El so"
+  },
+  "pracLeft": {
+    "message": "Queden: $1"
+  },
+  "pracDone": {
+    "message": "Fet per ara. Paraules practicades: $1."
+  },
+  "pracMore": {
+    "message": "Practica més"
+  },
+  "pracClose": {
+    "message": "Torna a la llista"
+  },
+  "pracHint": {
+    "message": "Cada resposta correcta allarga l'espera fins a la següent: 1, 2, 4, 8, 16 i després 32 dies. Tecles: Espai mostra la resposta, 1 és «Una altra vegada», 2 és «La sabia» i 3 marca la paraula com a coneguda."
   }
 }

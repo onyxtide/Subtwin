@@ -891,7 +891,7 @@
     "message": "When on, each subtitle's translation is spoken as it appears; a line whose translation isn't ready in time is skipped rather than caught up on later. While a line speaks, the video's own audio drops to the level set below. A line that runs long slows the picture a little and borrows the gap after it, with cloud voices and with the browser's own; the switch below keeps slowing so more of them finish."
   },
   "langsIntro": {
-    "message": "Which translation languages the popup offers."
+    "message": "Your two languages, your saved pairs, and the languages the popup offers."
   },
   "langsKept": {
     "message": "Shown in the popup"
@@ -2110,5 +2110,89 @@
   "ttsGrokLangNote": {
     "message": "Grok Voice officially supports 20 languages. Other languages use auto-detect, so pronunciation may vary.",
     "description": "Short note shown under Grok Voice when the selected language is officially supported."
+  },
+  "autoSizeLabel": {
+    "message": "Scale the subtitles with the player size"
+  },
+  "menuSize": {
+    "message": "Subtitle size"
+  },
+  "menuSizeDown": {
+    "message": "Smaller subtitles"
+  },
+  "menuSizeUp": {
+    "message": "Larger subtitles"
+  },
+  "txCopy": {
+    "message": "Copy"
+  },
+  "txCopied": {
+    "message": "Copied"
+  },
+  "txCopyFailed": {
+    "message": "Could not copy"
+  },
+  "useNow": {
+    "message": "Use it for the subtitles now"
+  },
+  "useNowDone": {
+    "message": "Subtwin now translates with $1.",
+    "description": "$1 = a provider name such as DeepSeek"
+  },
+  "wtMore": {
+    "message": "Show $1 more",
+    "description": "$1 = a number of list rows"
+  },
+  "pracStart": {
+    "message": "Practice",
+    "description": "Button: start practicing the words"
+  },
+  "pracDue": {
+    "message": "Ready to practice: $1",
+    "description": "$1 = a number of words"
+  },
+  "pracNone": {
+    "message": "Nothing is due today. You can still practice ahead."
+  },
+  "pracShow": {
+    "message": "Show the answer"
+  },
+  "pracAgain": {
+    "message": "Again",
+    "description": "Button: I did not know this word, ask me again"
+  },
+  "pracGot": {
+    "message": "Got it",
+    "description": "Button: I knew this word"
+  },
+  "pracAsk": {
+    "message": "Ask with",
+    "description": "Label of a menu: what the practice card shows first (the word, its meaning or its sound)"
+  },
+  "pracWord": {
+    "message": "The word"
+  },
+  "pracMeaning": {
+    "message": "Its meaning"
+  },
+  "pracSound": {
+    "message": "Its sound"
+  },
+  "pracLeft": {
+    "message": "$1 left",
+    "description": "$1 = words left in this practice session"
+  },
+  "pracDone": {
+    "message": "Done for now. Words practiced: $1.",
+    "description": "$1 = a number of words"
+  },
+  "pracMore": {
+    "message": "Practice more"
+  },
+  "pracClose": {
+    "message": "Back to the list"
+  },
+  "pracHint": {
+    "message": "Each right answer makes the wait before the next one longer: 1, 2, 4, 8, 16, then 32 days. Keys: Space shows the answer, 1 is Again, 2 is Got it, 3 marks the word as known."
   }
 }

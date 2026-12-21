@@ -891,7 +891,7 @@
     "message": "Når den er på, leses oversettelsen av hver undertekst når den dukker opp; en linje der oversettelsen ikke er klar i tide, hoppes over i stedet for å tas igjen senere. Mens en linje leses, synker originallyden til nivået satt under. En linje som varer for lenge, senker bildet litt og låner pausen etterpå: med sky-stemmer og med nettleserens egne; bryteren under fortsetter å senke for at flere linjer skal bli ferdige."
   },
   "langsIntro": {
-    "message": "Hvilke oversettelsesspråk popupen tilbyr."
+    "message": "De to språkene dine, de lagrede parene og språkene som popup-vinduet tilbyr."
   },
   "langsKept": {
     "message": "Vises i popupen"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice støtter offisielt 20 språk. Andre språk bruker automatisk gjenkjenning, så uttalen kan variere."
+  },
+  "autoSizeLabel": {
+    "message": "Skaler undertekstene med spillerens størrelse"
+  },
+  "menuSize": {
+    "message": "Undertekststørrelse"
+  },
+  "menuSizeDown": {
+    "message": "Mindre undertekster"
+  },
+  "menuSizeUp": {
+    "message": "Større undertekster"
+  },
+  "txCopy": {
+    "message": "Kopier"
+  },
+  "txCopied": {
+    "message": "Kopiert"
+  },
+  "txCopyFailed": {
+    "message": "Kunne ikke kopiere"
+  },
+  "useNow": {
+    "message": "Bruk den til undertekstene nå"
+  },
+  "useNowDone": {
+    "message": "Subtwin oversetter nå med $1."
+  },
+  "wtMore": {
+    "message": "Vis $1 til"
+  },
+  "pracStart": {
+    "message": "Øv"
+  },
+  "pracDue": {
+    "message": "Klar til å øve: $1"
+  },
+  "pracNone": {
+    "message": "Ingenting står for tur i dag. Du kan likevel øve på forhånd."
+  },
+  "pracShow": {
+    "message": "Vis svaret"
+  },
+  "pracAgain": {
+    "message": "Igjen"
+  },
+  "pracGot": {
+    "message": "Kunne det"
+  },
+  "pracAsk": {
+    "message": "Spør med"
+  },
+  "pracWord": {
+    "message": "Ordet"
+  },
+  "pracMeaning": {
+    "message": "Betydningen"
+  },
+  "pracSound": {
+    "message": "Lyden"
+  },
+  "pracLeft": {
+    "message": "$1 igjen"
+  },
+  "pracDone": {
+    "message": "Ferdig for nå. Øvde ord: $1."
+  },
+  "pracMore": {
+    "message": "Øv mer"
+  },
+  "pracClose": {
+    "message": "Tilbake til listen"
+  },
+  "pracHint": {
+    "message": "Hvert riktige svar gjør ventetiden til neste gang lengre: 1, 2, 4, 8, 16 og så 32 dager. Taster: Mellomrom viser svaret, 1 er «Igjen», 2 er «Kunne det», 3 merker ordet som kjent."
   }
 }

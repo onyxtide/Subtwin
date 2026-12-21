@@ -121,5 +121,25 @@ let refused = "";
 try { A.anthropicText({ stop_reason: "refusal", content: [] }); } catch (e) { refused = e.code; }
 eq("refusal is an error", refused, "badShape");
 
-console.log(fails ? "groups: " + fails + " of " + checks + " checks FAILED" : "groups: all " + checks + " checks pass");
-process.exit(fails ? 1 : 0);
+// ---- answers and refusals (background.js)
+const bgSrc = fs.readFileSync(path.join(root, "background.js"), "utf8");
+const B = { console, URLSearchParams, liveSecrets: new Set() };
+vm.createContext(B);
+vm.runInContext(["tag", "unpackNumbered", "unpackGrouped", "redactSecrets", "bodyDetail", "throwForStatus"]
+  .map((n) => (bgSrc.includes("async function " + n + "(") ? "async " : "") + grab(bgSrc, n)).join("\n") + "\n" +
+  grabConst(bgSrc, "KEY_REFUSED_RE") + "\n" + grabConst(bgSrc, "NOT_CHAT_RE") + "\n" +
+  "this.un = unpackNumbered; this.tfs = throwForStatus;", B);
+eq("full-width bar", B.un("1\uff5c\u4f60\u597d\n2|\u518d\u89c1", 2), ["\u4f60\u597d", "\u518d\u89c1"]);
+const refuse = async (status, body) => {
+  try { await B.tfs({ ok: status < 400, status, headers: { get: () => null }, text: async () => body }, "x"); return "ok"; }
+  catch (e) { return e.code || String(e); }
+};
+(async () => {
+  eq("xAI wrong key", await refuse(400, '{"code":"Client specified an invalid argument","error":"Incorrect API key provided: xa***ey."}'), "auth");
+  eq("Gemini wrong key", await refuse(400, '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key."}}'), "auth");
+  eq("a plain 401", await refuse(401, "{}"), "auth");
+  eq("a wrong model is not the key", (await refuse(400, '{"error":{"message":"The model gpt-x does not exist"}}')) === "auth", false);
+
+  console.log(fails ? "groups: " + fails + " of " + checks + " checks FAILED" : "groups: all " + checks + " checks pass");
+  process.exit(fails ? 1 : 0);
+})();

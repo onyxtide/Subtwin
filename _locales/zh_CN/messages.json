@@ -891,7 +891,7 @@
     "message": "开着时，每句字幕出现就朗读它的译文；来不及翻译的句子会被跳过，之后也不会补读。朗读期间，原声会降到下面设定的档位。句子长到读不完时，画面会稍微放慢、借用后面的空隙，云端音色和浏览器自带的音色都这样；想让更多句子读完，开下面那个开关。"
   },
   "langsIntro": {
-    "message": "弹窗里可以选哪些译文语言。"
+    "message": "你的两种语言、保存的语言组合，以及弹窗里提供的语言。"
   },
   "langsKept": {
     "message": "弹窗里显示的"
@@ -2019,5 +2019,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice 官方支持 20 种语言。其他语言会使用自动检测，发音效果可能不稳定。"
+  },
+  "autoSizeLabel": {
+    "message": "字幕大小随播放器大小变化"
+  },
+  "menuSize": {
+    "message": "字幕大小"
+  },
+  "menuSizeDown": {
+    "message": "缩小字幕"
+  },
+  "menuSizeUp": {
+    "message": "放大字幕"
+  },
+  "txCopy": {
+    "message": "复制"
+  },
+  "txCopied": {
+    "message": "已复制"
+  },
+  "txCopyFailed": {
+    "message": "复制失败"
+  },
+  "useNow": {
+    "message": "现在就用它翻译字幕"
+  },
+  "useNowDone": {
+    "message": "Subtwin 现在用 $1 翻译。"
+  },
+  "wtMore": {
+    "message": "再显示 $1 个"
+  },
+  "pracStart": {
+    "message": "练习"
+  },
+  "pracDue": {
+    "message": "可以练习：$1 个"
+  },
+  "pracNone": {
+    "message": "今天没有到期的词，也可以提前练习。"
+  },
+  "pracShow": {
+    "message": "显示答案"
+  },
+  "pracAgain": {
+    "message": "再来"
+  },
+  "pracGot": {
+    "message": "记得"
+  },
+  "pracAsk": {
+    "message": "出题方式"
+  },
+  "pracWord": {
+    "message": "单词"
+  },
+  "pracMeaning": {
+    "message": "词义"
+  },
+  "pracSound": {
+    "message": "发音"
+  },
+  "pracLeft": {
+    "message": "还剩 $1 个"
+  },
+  "pracDone": {
+    "message": "这一轮结束了。练习了 $1 个词。"
+  },
+  "pracMore": {
+    "message": "继续练习"
+  },
+  "pracClose": {
+    "message": "返回列表"
+  },
+  "pracHint": {
+    "message": "每答对一次，下次出现的间隔就更长：1、2、4、8、16，最后 32 天。按键：空格显示答案，1 是“再来”，2 是“记得”，3 把这个词标为认识。"
   }
 }

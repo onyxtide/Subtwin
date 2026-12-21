@@ -704,7 +704,7 @@
     "message": "Danh sách ngôn ngữ dịch"
   },
   "langsIntro": {
-    "message": "Những ngôn ngữ dịch mà popup đề xuất."
+    "message": "Hai ngôn ngữ của bạn, các cặp đã lưu và các ngôn ngữ mà cửa sổ bật lên cung cấp."
   },
   "langsKept": {
     "message": "Hiện trong popup"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice hỗ trợ chính thức 20 ngôn ngữ. Các ngôn ngữ khác dùng tự động phát hiện, nên cách phát âm có thể khác nhau."
+  },
+  "autoSizeLabel": {
+    "message": "Phóng to thu nhỏ phụ đề theo kích thước trình phát"
+  },
+  "menuSize": {
+    "message": "Cỡ phụ đề"
+  },
+  "menuSizeDown": {
+    "message": "Phụ đề nhỏ hơn"
+  },
+  "menuSizeUp": {
+    "message": "Phụ đề lớn hơn"
+  },
+  "txCopy": {
+    "message": "Sao chép"
+  },
+  "txCopied": {
+    "message": "Đã sao chép"
+  },
+  "txCopyFailed": {
+    "message": "Không sao chép được"
+  },
+  "useNow": {
+    "message": "Dùng ngay cho phụ đề"
+  },
+  "useNowDone": {
+    "message": "Subtwin hiện dịch bằng $1."
+  },
+  "wtMore": {
+    "message": "Hiện thêm $1"
+  },
+  "pracStart": {
+    "message": "Luyện tập"
+  },
+  "pracDue": {
+    "message": "Sẵn sàng luyện tập: $1"
+  },
+  "pracNone": {
+    "message": "Hôm nay không có từ nào cần ôn. Bạn vẫn có thể luyện trước."
+  },
+  "pracShow": {
+    "message": "Hiện đáp án"
+  },
+  "pracAgain": {
+    "message": "Lại"
+  },
+  "pracGot": {
+    "message": "Đã nhớ"
+  },
+  "pracAsk": {
+    "message": "Hỏi bằng"
+  },
+  "pracWord": {
+    "message": "Từ"
+  },
+  "pracMeaning": {
+    "message": "Nghĩa của từ"
+  },
+  "pracSound": {
+    "message": "Âm thanh của từ"
+  },
+  "pracLeft": {
+    "message": "Còn $1"
+  },
+  "pracDone": {
+    "message": "Tạm xong. Số từ đã luyện: $1."
+  },
+  "pracMore": {
+    "message": "Luyện tập thêm"
+  },
+  "pracClose": {
+    "message": "Quay lại danh sách"
+  },
+  "pracHint": {
+    "message": "Mỗi câu trả lời đúng kéo dài thời gian chờ đến lần sau: 1, 2, 4, 8, 16, rồi 32 ngày. Phím: dấu cách hiện đáp án, 1 là \"Lại\", 2 là \"Đã nhớ\", 3 đánh dấu từ là đã biết."
   }
 }

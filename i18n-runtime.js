@@ -81,14 +81,19 @@
     // "$$" is a literal dollar sign in the messages format: set aside first,
     // so neither a placeholder nor a substituted value is affected.
     msg = msg.replace(/\$\$/g, "\u0000");
-    const ph = entry.placeholders || {};
-    for (const name of Object.keys(ph)) {
-      const idx = parseInt(String(ph[name].content || "").slice(1), 10);
-      const val = subs && subs[idx - 1] != null ? String(subs[idx - 1]) : "";
-      // A function, so a "$" in the value (a title, a price) is not read as
-      // a replacement pattern.
-      msg = msg.replace(new RegExp("\\$" + name + "\\$", "gi"), () => val);
+    const ph = {};
+    for (const name of Object.keys(entry.placeholders || {})) {
+      ph[name.toLowerCase()] = parseInt(String(entry.placeholders[name].content || "").slice(1), 10);
     }
+    const val = (idx) => (subs && subs[idx - 1] != null ? String(subs[idx - 1]) : "");
+    // $NAME$ through the placeholders, and a bare $1 the way Chrome's own
+    // getMessage takes it. One pass with a function, so a "$" in a value (a
+    // title, a price) is never read as a pattern.
+    msg = msg.replace(/\$([A-Za-z0-9_@]+)\$|\$([1-9])/g, (all, name, n) => {
+      if (n) return val(+n);
+      const idx = ph[name.toLowerCase()];
+      return idx ? val(idx) : all;
+    });
     return msg.replace(/\u0000/g, "$");
   }
 

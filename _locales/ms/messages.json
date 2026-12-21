@@ -891,7 +891,7 @@
     "message": "Bila hidup, terjemahan setiap sari kata disebut bila ia muncul; baris yang terjemahannya tak siap sempat dilangkau, bukan dikejar kemudian. Semasa baris disebut, audio asal turun ke aras yang diset di bawah. Baris yang panjang perlahan gambar sikit dan pinjam jurang selepasnya: dengan suara awan dan dengan suara sendiri pelayar; suis di bawah kekalkan perlahan supaya lebih banyak baris siap."
   },
   "langsIntro": {
-    "message": "Bahasa terjemahan mana yang pop timbul tawarkan."
+    "message": "Dua bahasa anda, pasangan yang disimpan dan bahasa yang ditawarkan oleh tetingkap timbul."
   },
   "langsKept": {
     "message": "Ditunjukkan dalam pop timbul"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice menyokong secara rasmi 20 bahasa. Bahasa lain menggunakan pengesanan automatik, jadi sebutan mungkin berbeza."
+  },
+  "autoSizeLabel": {
+    "message": "Laraskan sari kata dengan saiz pemain"
+  },
+  "menuSize": {
+    "message": "Saiz sari kata"
+  },
+  "menuSizeDown": {
+    "message": "Sari kata lebih kecil"
+  },
+  "menuSizeUp": {
+    "message": "Sari kata lebih besar"
+  },
+  "txCopy": {
+    "message": "Salin"
+  },
+  "txCopied": {
+    "message": "Disalin"
+  },
+  "txCopyFailed": {
+    "message": "Tidak dapat menyalin"
+  },
+  "useNow": {
+    "message": "Gunakan untuk sari kata sekarang"
+  },
+  "useNowDone": {
+    "message": "Subtwin kini menterjemah dengan $1."
+  },
+  "wtMore": {
+    "message": "Tunjukkan $1 lagi"
+  },
+  "pracStart": {
+    "message": "Berlatih"
+  },
+  "pracDue": {
+    "message": "Sedia untuk dilatih: $1"
+  },
+  "pracNone": {
+    "message": "Tiada apa-apa untuk diulang kaji hari ini. Anda masih boleh berlatih lebih awal."
+  },
+  "pracShow": {
+    "message": "Tunjukkan jawapan"
+  },
+  "pracAgain": {
+    "message": "Sekali lagi"
+  },
+  "pracGot": {
+    "message": "Saya tahu"
+  },
+  "pracAsk": {
+    "message": "Tanya dengan"
+  },
+  "pracWord": {
+    "message": "Perkataan"
+  },
+  "pracMeaning": {
+    "message": "Maksudnya"
+  },
+  "pracSound": {
+    "message": "Bunyinya"
+  },
+  "pracLeft": {
+    "message": "Berbaki: $1"
+  },
+  "pracDone": {
+    "message": "Selesai buat masa ini. Perkataan dilatih: $1."
+  },
+  "pracMore": {
+    "message": "Berlatih lagi"
+  },
+  "pracClose": {
+    "message": "Kembali ke senarai"
+  },
+  "pracHint": {
+    "message": "Setiap jawapan betul memanjangkan tempoh sebelum yang seterusnya: 1, 2, 4, 8, 16, kemudian 32 hari. Kekunci: Ruang menunjukkan jawapan, 1 ialah \"Sekali lagi\", 2 ialah \"Saya tahu\", 3 menandakan perkataan sebagai diketahui."
   }
 }

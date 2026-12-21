@@ -704,7 +704,7 @@
     "message": "번역 언어 목록"
   },
   "langsIntro": {
-    "message": "팝업에서 고를 수 있는 번역 언어입니다."
+    "message": "두 언어, 저장한 언어 쌍, 팝업에 표시할 언어."
   },
   "langsKept": {
     "message": "팝업에 표시"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice는 공식적으로 20개 언어를 지원합니다. 다른 언어는 자동 감지를 사용하므로 발음이 달라질 수 있습니다."
+  },
+  "autoSizeLabel": {
+    "message": "플레이어 크기에 맞춰 자막 크기 조절"
+  },
+  "menuSize": {
+    "message": "자막 크기"
+  },
+  "menuSizeDown": {
+    "message": "자막 작게"
+  },
+  "menuSizeUp": {
+    "message": "자막 크게"
+  },
+  "txCopy": {
+    "message": "복사"
+  },
+  "txCopied": {
+    "message": "복사됨"
+  },
+  "txCopyFailed": {
+    "message": "복사하지 못했습니다"
+  },
+  "useNow": {
+    "message": "지금 자막에 사용하기"
+  },
+  "useNowDone": {
+    "message": "이제 Subtwin이 $1(으)로 번역합니다."
+  },
+  "wtMore": {
+    "message": "$1개 더 보기"
+  },
+  "pracStart": {
+    "message": "연습하기"
+  },
+  "pracDue": {
+    "message": "연습할 단어: $1"
+  },
+  "pracNone": {
+    "message": "오늘 복습할 단어가 없습니다. 미리 연습할 수는 있습니다."
+  },
+  "pracShow": {
+    "message": "정답 보기"
+  },
+  "pracAgain": {
+    "message": "다시"
+  },
+  "pracGot": {
+    "message": "알았어요"
+  },
+  "pracAsk": {
+    "message": "문제 유형"
+  },
+  "pracWord": {
+    "message": "단어"
+  },
+  "pracMeaning": {
+    "message": "뜻"
+  },
+  "pracSound": {
+    "message": "소리"
+  },
+  "pracLeft": {
+    "message": "남은 단어: $1"
+  },
+  "pracDone": {
+    "message": "지금은 끝났습니다. 연습한 단어: $1"
+  },
+  "pracMore": {
+    "message": "더 연습하기"
+  },
+  "pracClose": {
+    "message": "목록으로 돌아가기"
+  },
+  "pracHint": {
+    "message": "맞힐 때마다 다음까지의 간격이 길어집니다: 1, 2, 4, 8, 16, 그다음은 32일. 키: 스페이스는 정답 보기, 1은 '다시', 2는 '알았어요', 3은 아는 단어로 표시."
   }
 }

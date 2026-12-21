@@ -704,7 +704,7 @@
     "message": "Idiomas de tradução"
   },
   "langsIntro": {
-    "message": "Quais idiomas o popup oferece para você traduzir."
+    "message": "Seus dois idiomas, seus pares salvos e os idiomas que o pop-up oferece."
   },
   "langsKept": {
     "message": "Exibidos no popup"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "O Grok Voice oferece suporte oficial a 20 idiomas. Outros idiomas usam detecção automática, portanto a pronúncia pode variar."
+  },
+  "autoSizeLabel": {
+    "message": "Ajustar as legendas ao tamanho do player"
+  },
+  "menuSize": {
+    "message": "Tamanho das legendas"
+  },
+  "menuSizeDown": {
+    "message": "Legendas menores"
+  },
+  "menuSizeUp": {
+    "message": "Legendas maiores"
+  },
+  "txCopy": {
+    "message": "Copiar"
+  },
+  "txCopied": {
+    "message": "Copiado"
+  },
+  "txCopyFailed": {
+    "message": "Não foi possível copiar"
+  },
+  "useNow": {
+    "message": "Usar agora nas legendas"
+  },
+  "useNowDone": {
+    "message": "O Subtwin agora traduz com $1."
+  },
+  "wtMore": {
+    "message": "Mostrar mais $1"
+  },
+  "pracStart": {
+    "message": "Praticar"
+  },
+  "pracDue": {
+    "message": "Prontas para praticar: $1"
+  },
+  "pracNone": {
+    "message": "Nada para revisar hoje. Mesmo assim, você pode adiantar a prática."
+  },
+  "pracShow": {
+    "message": "Mostrar a resposta"
+  },
+  "pracAgain": {
+    "message": "De novo"
+  },
+  "pracGot": {
+    "message": "Eu sabia"
+  },
+  "pracAsk": {
+    "message": "Perguntar com"
+  },
+  "pracWord": {
+    "message": "A palavra"
+  },
+  "pracMeaning": {
+    "message": "O significado"
+  },
+  "pracSound": {
+    "message": "O som"
+  },
+  "pracLeft": {
+    "message": "Restam: $1"
+  },
+  "pracDone": {
+    "message": "Pronto por enquanto. Palavras praticadas: $1."
+  },
+  "pracMore": {
+    "message": "Praticar mais"
+  },
+  "pracClose": {
+    "message": "Voltar à lista"
+  },
+  "pracHint": {
+    "message": "Cada resposta certa aumenta a espera até a próxima: 1, 2, 4, 8, 16 e depois 32 dias. Teclas: Espaço mostra a resposta, 1 é “De novo”, 2 é “Eu sabia”, 3 marca a palavra como conhecida."
   }
 }

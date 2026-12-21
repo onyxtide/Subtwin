@@ -891,7 +891,7 @@
     "message": "Kad je uključeno, prijevod svakog titla izgovara se čim se pojavi; redak čiji prijevod nije stigao na vrijeme preskače se, a ne nadoknađuje kasnije. Dok se redak izgovara, izvorni zvuk padne na razinu postavljenu dolje. Redak koji traje predugo malo uspori sliku i posudi prazninu iza sebe: i s glasovima u oblaku i s vlastitim glasovima preglednika; prekidač dolje drži usporavanje kako bi više redaka završilo."
   },
   "langsIntro": {
-    "message": "Koje jezike prijevoda nudi prozorčić."
+    "message": "Vaša dva jezika, spremljeni parovi i jezici koje nudi skočni prozor."
   },
   "langsKept": {
     "message": "Prikazani u prozorčiću"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice službeno podržava 20 jezika. Ostali jezici koriste automatsko prepoznavanje, pa izgovor može varirati."
+  },
+  "autoSizeLabel": {
+    "message": "Prilagodi titlove veličini playera"
+  },
+  "menuSize": {
+    "message": "Veličina titlova"
+  },
+  "menuSizeDown": {
+    "message": "Manji titlovi"
+  },
+  "menuSizeUp": {
+    "message": "Veći titlovi"
+  },
+  "txCopy": {
+    "message": "Kopiraj"
+  },
+  "txCopied": {
+    "message": "Kopirano"
+  },
+  "txCopyFailed": {
+    "message": "Kopiranje nije uspjelo"
+  },
+  "useNow": {
+    "message": "Koristi odmah za titlove"
+  },
+  "useNowDone": {
+    "message": "Subtwin sada prevodi pomoću $1."
+  },
+  "wtMore": {
+    "message": "Prikaži još $1"
+  },
+  "pracStart": {
+    "message": "Vježbaj"
+  },
+  "pracDue": {
+    "message": "Spremno za vježbu: $1"
+  },
+  "pracNone": {
+    "message": "Danas nema ničega na redu. Ipak možete vježbati unaprijed."
+  },
+  "pracShow": {
+    "message": "Prikaži odgovor"
+  },
+  "pracAgain": {
+    "message": "Ponovno"
+  },
+  "pracGot": {
+    "message": "Znam"
+  },
+  "pracAsk": {
+    "message": "Pitaj"
+  },
+  "pracWord": {
+    "message": "Riječju"
+  },
+  "pracMeaning": {
+    "message": "Značenjem"
+  },
+  "pracSound": {
+    "message": "Zvukom"
+  },
+  "pracLeft": {
+    "message": "Preostalo: $1"
+  },
+  "pracDone": {
+    "message": "Gotovo za sada. Uvježbane riječi: $1."
+  },
+  "pracMore": {
+    "message": "Vježbaj još"
+  },
+  "pracClose": {
+    "message": "Natrag na popis"
+  },
+  "pracHint": {
+    "message": "Svaki točan odgovor produljuje čekanje do sljedećeg puta: 1, 2, 4, 8, 16, zatim 32 dana. Tipke: razmaknica prikazuje odgovor, 1 je „Ponovno“, 2 je „Znam“, 3 označava riječ kao poznatu."
   }
 }
