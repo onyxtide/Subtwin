@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Tvoja glasovna usluga ne radi, pa čita glas preglednika."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice službeno podržava 20 jezika, a $NAME$ nije jedan od njih. Umjesto toga koristit će automatsko prepoznavanje, pa izgovor može varirati.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice službeno podržava 20 jezika. Ostali jezici koriste automatsko prepoznavanje, pa izgovor može varirati."
   }
 }

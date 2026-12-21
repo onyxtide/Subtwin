@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Layanan suaramu tidak berfungsi, jadi suara browser yang membaca."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice secara resmi mendukung 20 bahasa, dan $NAME$ bukan salah satunya. Sebagai gantinya akan digunakan deteksi otomatis, sehingga pelafalan dapat bervariasi.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice secara resmi mendukung 20 bahasa. Bahasa lain menggunakan deteksi otomatis, sehingga pelafalan dapat bervariasi."
   }
 }

@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Taletjenesten din virker ikke, så nettleserens stemme leser."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice støtter offisielt 20 språk, og $NAME$ er ikke et av dem. Automatisk gjenkjenning brukes i stedet, så uttalen kan variere.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice støtter offisielt 20 språk. Andre språk bruker automatisk gjenkjenning, så uttalen kan variere."
   }
 }

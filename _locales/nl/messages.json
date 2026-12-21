@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Je spraakdienst werkt niet, dus leest de stem van de browser."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice ondersteunt officieel 20 talen, en $NAME$ hoort daar niet bij. In plaats daarvan wordt automatische detectie gebruikt, waardoor de uitspraak kan variëren.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice ondersteunt officieel 20 talen. Andere talen gebruiken automatische detectie, waardoor de uitspraak kan variëren."
   }
 }

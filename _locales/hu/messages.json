@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "A hangszolgáltatásod nem működik, ezért a böngésző hangja olvas."
+  },
+  "ttsGrokLangWarn": {
+    "message": "A Grok Voice hivatalosan 20 nyelvet támogat, és a(z) $NAME$ nincs köztük. Helyette automatikus felismerést használ, ezért a kiejtés eltérhet.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "A Grok Voice hivatalosan 20 nyelvet támogat. Más nyelvek automatikus felismerést használnak, ezért a kiejtés eltérhet."
   }
 }

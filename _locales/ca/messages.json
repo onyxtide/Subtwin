@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "El teu servei de veu no funciona, així que llegeix la veu del navegador."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice admet oficialment 20 idiomes i $NAME$ no n'és un. En comptes d'això farà servir la detecció automàtica, així que la pronunciació pot variar.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice admet oficialment 20 idiomes. La resta fan servir la detecció automàtica, així que la pronunciació pot variar."
   }
 }

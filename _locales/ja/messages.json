@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "音声サービスが動作していないため、ブラウザーの音声で読み上げています。"
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice は公式に 20 言語をサポートしており、$NAME$ は含まれていません。代わりに自動検出が使われるため、発音が不安定な場合があります。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice は公式に 20 言語をサポートしています。その他の言語は自動検出を使うため、発音が不安定な場合があります。"
   }
 }

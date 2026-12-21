@@ -2097,5 +2097,18 @@
   "ttsStatusFallback": {
     "message": "Your voice service is not working, so the browser's voice is reading.",
     "description": "Popup status line while the browser's voice stands in for a failed voice service."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice officially supports 20 languages, and $NAME$ is not one of them. It will use auto-detect instead, so pronunciation may vary.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    },
+    "description": "Warning shown when Grok Voice is selected with a language outside its 20 officially supported languages."
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice officially supports 20 languages. Other languages use auto-detect, so pronunciation may vary.",
+    "description": "Short note shown under Grok Voice when the selected language is officially supported."
   }
 }

@@ -2013,5 +2013,16 @@
   },
   "ttsStatusFallback": {
     "message": "Tu servicio de voz no funciona, así que lee la voz del navegador."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice admite oficialmente 20 idiomas y $NAME$ no es uno de ellos. Usará la detección automática en su lugar, por lo que la pronunciación puede variar.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice admite oficialmente 20 idiomas. Los demás idiomas usan detección automática, por lo que la pronunciación puede variar."
   }
 }

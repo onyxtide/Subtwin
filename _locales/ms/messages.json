@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Perkhidmatan suara anda tidak berfungsi, jadi suara pelayar yang membaca."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice menyokong secara rasmi 20 bahasa, dan $NAME$ bukan salah satu daripadanya. Pengesanan automatik akan digunakan sebagai ganti, jadi sebutan mungkin berbeza.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice menyokong secara rasmi 20 bahasa. Bahasa lain menggunakan pengesanan automatik, jadi sebutan mungkin berbeza."
   }
 }

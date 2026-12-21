@@ -2008,5 +2008,16 @@
   },
   "ttsStatusFallback": {
     "message": "你的语音服务无法使用，所以由浏览器的声音朗读。"
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice 官方支持 20 种语言，$NAME$ 不在其中。它会改用自动检测，发音效果可能不稳定。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice 官方支持 20 种语言。其他语言会使用自动检测，发音效果可能不稳定。"
   }
 }

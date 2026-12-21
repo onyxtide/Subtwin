@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Il tuo servizio vocale non funziona, quindi legge la voce del browser."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice supporta ufficialmente 20 lingue e $NAME$ non è tra queste. Verrà usato il rilevamento automatico, quindi la pronuncia può variare.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice supporta ufficialmente 20 lingue. Le altre lingue usano il rilevamento automatico, quindi la pronuncia può variare."
   }
 }

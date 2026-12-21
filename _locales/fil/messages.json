@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Hindi gumagana ang iyong voice service, kaya ang boses ng browser ang nagbabasa."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Opisyal na sinusuportahan ng Grok Voice ang 20 wika, at hindi kabilang dito ang $NAME$. Gagamit ito ng auto-detect sa halip, kaya maaaring mag-iba ang bigkas.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Opisyal na sinusuportahan ng Grok Voice ang 20 wika. Ang ibang wika ay gumagamit ng auto-detect, kaya maaaring mag-iba ang bigkas."
   }
 }

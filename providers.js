@@ -578,8 +578,20 @@
     "yoZ06aMxZJJ28mfd3POQ": ["Sam", "m"]
   };
 
+  // Grok Voice's 28 built-in voice ids are lowercase; show them capitalized.
+  const GROK_VOICE_NAMES = {
+    eve: "Eve", ara: "Ara", rex: "Rex", sal: "Sal", leo: "Leo",
+    altair: "Altair", atlas: "Atlas", aurora: "Aurora", carina: "Carina",
+    castor: "Castor", celeste: "Celeste", cosmo: "Cosmo", helios: "Helios",
+    helix: "Helix", iris: "Iris", kepler: "Kepler", liora: "Liora",
+    lumen: "Lumen", luna: "Luna", lux: "Lux", naksh: "Naksh",
+    orion: "Orion", perseus: "Perseus", rigel: "Rigel", sirius: "Sirius",
+    ursa: "Ursa", zagan: "Zagan", zenith: "Zenith"
+  };
+
   function ttsVoiceLabel(voiceId, langNativeName, genderWord) {
     const id = String(voiceId || "");
+    if (GROK_VOICE_NAMES[id]) return GROK_VOICE_NAMES[id];
     const mai = /^(Harper|Grant):MAI-Voice-(2\.1)(-Flash)?$/.exec(id);
     if (mai) {
       const g = genderWord ? genderWord(mai[1] === "Harper" ? "f" : "m") : "";
@@ -735,7 +747,7 @@
     if (p.kind === "elevenlabs") return /^[A-Za-z0-9]{16,32}$/.test(voice);
     // These three carry the voice in a JSON field, never a URL.
     if (p.kind === "fish-audio") return /^[a-f0-9]{24,40}$/.test(voice);
-    if (p.kind === "speechify" || p.kind === "soniox") return /^[A-Za-z0-9_\-]{2,64}$/.test(voice);
+    if (p.kind === "speechify" || p.kind === "soniox" || p.kind === "grok-tts") return /^[A-Za-z0-9_\-]{2,64}$/.test(voice);
     return false;
   }
 
@@ -854,6 +866,27 @@
     // zh, zh-Hans and nb-NO through the same key table every voice lookup uses.
     const loc = MAI_LOCALE[tl] || MAI_LOCALE[ttsLangKey(tl)] || MAI_LOCALE[tl.split(/[-_]/)[0]] || "";
     return loc ? { name: loc + "-" + m[1] + ":" + m[2], locale: loc } : { name: "", locale: "" };
+  }
+
+  // Grok Voice TTS officially supports 20 BCP-47 language codes (plus "auto").
+  // Subtwin target codes outside this list map to "" so the UI can warn the
+  // user and background.js can send "auto" instead of triggering an HTTP 400.
+  const GROK_TTS_EXACT = {
+    "ar-eg": "ar-EG", "ar-sa": "ar-SA", "ar-ae": "ar-AE",
+    "pt-br": "pt-BR", "pt-pt": "pt-PT",
+    "es-mx": "es-MX", "es-es": "es-ES"
+  };
+  const GROK_TTS_LANG = {
+    "en": "en", "ar": "ar-SA", "bn": "bn", "zh-CN": "zh", "zh-TW": "zh",
+    "fr": "fr", "de": "de", "hi": "hi", "id": "id", "it": "it",
+    "ja": "ja", "ko": "ko", "pt": "pt-BR", "ru": "ru", "es": "es-ES",
+    "tr": "tr", "vi": "vi"
+  };
+  function grokLangFor(code) {
+    const raw = String(code || "").trim().replace(/_/g, "-").toLowerCase();
+    if (!raw) return "";
+    if (GROK_TTS_EXACT[raw]) return GROK_TTS_EXACT[raw];
+    return GROK_TTS_LANG[ttsLangKey(raw)] || "";
   }
 
   // Does this voice apply to the language being read RIGHT NOW? A short family
@@ -1012,6 +1045,29 @@
       keyUrl: "https://platform.openai.com/api-keys",
       pricingUrl: "https://openai.com/api/pricing/",
       tint: "#10A37F", initials: "AI"
+    },
+    {
+      // Grok Voice (xAI / SpaceXSI Text to Speech REST API): 28 built-in
+      // multilingual voices plus optional custom voices, raw MP3 output.
+      // Officially supports 20 BCP-47 languages; other languages fall back
+      // to "auto" (auto-detect) with varying pronunciation accuracy.
+      id: "grok-tts", name: "Grok Voice", short: "Grok", kind: "grok-tts",
+      baseUrl: "https://api.grok.com",
+      origin: "https://api.grok.com",
+      defaultModel: "",
+      models: [],
+      voices: [
+        "eve", "ara", "rex", "sal", "leo",
+        "altair", "atlas", "aurora", "carina", "castor", "celeste", "cosmo",
+        "helios", "helix", "iris", "kepler", "liora", "lumen", "luna", "lux",
+        "naksh", "orion", "perseus", "rigel", "sirius", "ursa", "zagan", "zenith"
+      ],
+      defaultVoice: "eve",
+      listVoices: true,
+      keyHint: "xai-…",
+      keyUrl: "https://console.x.ai/",
+      pricingUrl: "https://docs.grok.com/developers/models/text-to-speech",
+      tint: "#5A5A5A", initials: "X"
     },
     {
       id: "google-tts", name: "Google Cloud TTS", short: "Google", kind: "google-tts",
@@ -1282,7 +1338,7 @@
   ];
   const TTS_TIERS = {
     free: ["local-speech", "custom-speech"],
-    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "elevenlabs",
+    global: ["gemini-tts", "google-tts", "azure-speech", "openai-tts", "grok-tts", "elevenlabs",
              "speechify", "fish-audio", "soniox"],
     china: ["qwen-tts"]
   };
@@ -1363,9 +1419,10 @@
       voiceTier: ttsVoiceTier,
       mergeFetched: ttsMergeFetched,
       voiceAppliesTo: ttsVoiceAppliesTo,
-      localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE },
+      localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE, grok: GROK_TTS_LANG },
       langKey: ttsLangKey,
-      maiVoiceFor
+      maiVoiceFor,
+      grokLangFor
     }
   };
 })(typeof self !== "undefined" ? self : this);

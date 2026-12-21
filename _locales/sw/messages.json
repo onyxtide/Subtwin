@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Huduma yako ya sauti haifanyi kazi, kwa hivyo sauti ya kivinjari inasoma."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice inasaidia rasmi lugha 20, na $NAME$ si mojawapo. Badala yake itatumia utambuzi wa kiotomatiki, kwa hivyo matamshi yanaweza kutofautiana.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice inasaidia rasmi lugha 20. Lugha nyingine hutumia utambuzi wa kiotomatiki, kwa hivyo matamshi yanaweza kutofautiana."
   }
 }

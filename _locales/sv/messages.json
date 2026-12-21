@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Din rösttjänst fungerar inte, så webbläsarens röst läser."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice stöder officiellt 20 språk, och $NAME$ är inte ett av dem. Automatisk identifiering används i stället, så uttalet kan variera.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice stöder officiellt 20 språk. Andra språk använder automatisk identifiering, så uttalet kan variera."
   }
 }

@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Twoja usługa głosowa nie działa, więc czyta głos przeglądarki."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice oficjalnie obsługuje 20 języków, a $NAME$ nie należy do nich. Zamiast tego użyje automatycznego wykrywania, więc wymowa może się różnić.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice oficjalnie obsługuje 20 języków. Inne języki używają automatycznego wykrywania, więc wymowa może się różnić."
   }
 }

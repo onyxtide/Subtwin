@@ -145,7 +145,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 
 **自带 AI 服务**
 - **翻译**：默认免费（网站自带的字幕翻译或 Google 翻译），也可以填入自己的 Key，使用 DeepSeek、OpenAI、Gemini、Claude、Grok、Kimi、智谱 GLM、通义千问、豆包、硅基流动、OpenRouter 或 DeepL；也支持通过 Ollama 或任何 OpenAI 兼容接口使用本地模型。
-- **语音**：浏览器自带语音（无需 Key），或 OpenAI、Google Cloud、Qwen-TTS、ElevenLabs、Azure 语音、自定义接口。
+- **语音**：浏览器自带语音（无需 Key），或 OpenAI、Grok Voice、Google Cloud、Qwen-TTS、ElevenLabs、Azure 语音、自定义接口。
 - 随时切换服务商。Key 只保存在你的电脑上（见[隐私](#-隐私)）。
 
 **在你看视频的地方都能用**

@@ -159,7 +159,7 @@ When you update, Chrome asks for permission to read the four new sites. Netflix,
 
 **Bring your own AI**
 - **Translation**: free by default (the site's own track or Google Translate), or your own key for DeepSeek, OpenAI, Gemini, Claude, Grok, Kimi, GLM, Qwen, Doubao, SiliconFlow, OpenRouter or DeepL. Local models through Ollama or any OpenAI-compatible endpoint also work.
-- **Voices**: your browser's own voices with no key, or Gemini TTS, Google Cloud, Azure Speech (with MAI-Voice), OpenAI, ElevenLabs, Speechify, Fish Audio, Soniox, Qwen-TTS or a custom endpoint. Spoken Captions and word hovering can use different voices. See [docs/providers.md](docs/providers.md).
+- **Voices**: your browser's own voices with no key, or Gemini TTS, Google Cloud, Azure Speech (with MAI-Voice), OpenAI, Grok Voice, ElevenLabs, Speechify, Fish Audio, Soniox, Qwen-TTS or a custom endpoint. Spoken Captions and word hovering can use different voices. See [docs/providers.md](docs/providers.md).
 - Switch provider any time. Keys stay on your computer (see [Privacy](#-privacy)).
 
 **Everywhere you watch**

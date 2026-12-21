@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Dein Sprachdienst funktioniert nicht, deshalb liest die Stimme des Browsers."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice unterstützt offiziell 20 Sprachen, und $NAME$ gehört nicht dazu. Stattdessen wird die automatische Erkennung verwendet, daher kann die Aussprache variieren.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice unterstützt offiziell 20 Sprachen. Andere Sprachen nutzen die automatische Erkennung, daher kann die Aussprache variieren."
   }
 }

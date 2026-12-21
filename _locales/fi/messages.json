@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Äänipalvelusi ei toimi, joten selaimen ääni lukee."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice tukee virallisesti 20 kieltä, eikä $NAME$ ole yksi niistä. Sen sijaan käytetään automaattista tunnistusta, joten ääntäminen voi vaihdella.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice tukee virallisesti 20 kieltä. Muut kielet käyttävät automaattista tunnistusta, joten ääntäminen voi vaihdella."
   }
 }
