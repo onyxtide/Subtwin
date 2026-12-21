@@ -11,7 +11,7 @@ open_app_info|Informácie o aplikácii
 restricted_hint|Prepnúť na sivú farbu? Otvorte informácie o aplikácii, klepnite na trojbodkovú ponuku, potom na „Povoliť obmedzené nastavenia“ a skúste to znova.
 how_to|Otvorte YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo alebo bilibili a prehrajte si niečo so zapnutými titulkami. Subtwin zobrazuje váš jazyk, ktorý sa učíte, pomocou pchin-jinu a vášho vlastného jazyka vo videu. Klepnite na slovo pre jeho kartu, potiahnite panel, aby ste ho presunuli, zoštipnutím ho zväčšite alebo zmenšite, klepnutím na jazykový čip prepnite páry.
 sw_enabled|Subtwin zapnuté
-sw_learn|Ukážte riadok učenia sa jazyka
+sw_learn|Zobraziť riadok v jazyku, ktorý sa učím
 sw_mine|Ukáž môj jazyk
 sw_reading|Zobraziť pchin-jin / výslovnosť
 sw_reading_unknown|Len nad slovami, ktoré ešte nepoznám
@@ -80,7 +80,7 @@ device_note|Bezplatné a offline, nikdy obmedzené. Každý jazyk sa stiahne raz
 ai_needs_llm|Opýtajte sa AI potrebuje model AI: vyberte si jeden tu.
 speed_note|Sledujte video čítajúce tlačidlo rýchlosti Netflix a ponuku rýchlosti YouTube, keď je otvorené.
 words_all|Všetky
-words_study|Študovať
+words_study|Na učenie
 words_known|Známy
 words_search|Hľadať
 words_count|Počet slov: %1$d
@@ -98,7 +98,7 @@ duck_hint|Android stiahne video počas každého hovoreného riadku a po ňom ho
 azure_region|Región (napríklad západná Európa) alebo úplný hostiteľ
 tap_voice|Klepnutím vyberte hlas a potom ho počujte klepnutím na tlačidlo Test.
 tap_to_show|Klepnutím zobrazíte preklad
-chip_lines|Čiary
+chip_lines|Riadky
 lines_title|Nedávne riadky
 lines_empty|Zatiaľ žiadne riadky. Zobrazujú sa tu počas prehrávania videa.
 backup_save|Zálohujte slová
@@ -131,7 +131,7 @@ sw_shadow_pause|Pauza po každom riadku (na zopakovanie)
 pause_hint|Obidve používajú prehrávanie a pozastavenie videoaplikácie, napríklad tlačidlá slúchadiel. Pokračujte stlačením tlačidla prehrávania v aplikácii videa.
 apps_title|Aplikácie
 apps_hint|Vypnite Subtwin pre jednu aplikáciu a ponechajte ju zapnutú pre ostatné.
-style_title|Štýl čiary
+style_title|Štýl riadkov
 style_default|Predvolené
 style_cinema|Kino
 style_contrast|Vysoký kontrast
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll a ďalšie aplikácie sa čítajú z obraz
 note_secure|Táto aplikácia blokuje snímky obrazovky, takže Subtwin tu nemôže čítať svoje titulky. YouTube titulkov stále funguje.
 words_more|Zobraziť viac (zostáva %1$d)
 ocr_script_missing|Čítačka telefónu pozná iba latinské, čínske, japonské, kórejské a dévanágarské písmená, takže nedokáže prečítať %1$s. Vyššie si vyberte čítačku AI.
+no_phone_voice|Tento telefón nemá hlas pre jazyk %1$s. Môžete ho pridať v nastaveniach prevodu textu na reč.
+voice_not_started|Hlas telefónu sa nespustil. Skúste to znova.
+engine_fallback|%1$s neodpovedá (%2$s). Zatiaľ ho zastupuje iný prekladač.
+hold_title|Ponechať riadok po skončení titulku
+hold_next|Do ďalšieho riadka
+sw_chips_auto|Skryť tlačidlá panela, kým naň neťuknem
+panel_settings|Nastavenia
+panel_off|Vypnúť
+panel_off_done|Subtwin je pozastavený. Znova ho zapnete v aplikácii.
+tile_add|Pridať tlačidlo do rýchlych nastavení
+sec_show|Čo panel ukazuje
+sec_place|Veľkosť a umiestnenie
+sw_stand_in|Použiť Google, keď môj prekladač zlyhá
+stand_in_hint|Vypnuté: zaskočí len offline prekladač telefónu. Zapnuté: riadok dostane aj Google, zadarmo a bez kľúča.
+word_reading|Výslovnosť
+phone_voice_settings|Nastavenia hlasu telefónu
+ocr_ai_no_model|Táto čítačka potrebuje model AI. Vyberte ho na karte Preklad.
+status_paused|Subtwin je pozastavený

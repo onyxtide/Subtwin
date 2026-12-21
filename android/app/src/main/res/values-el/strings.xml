@@ -231,4 +231,22 @@
     <string name="note_secure">Αυτή η εφαρμογή μπλοκάρει τα στιγμιότυπα οθόνης, οπότε το Subtwin δεν μπορεί να διαβάσει τους υπότιτλούς της εδώ. Οι υπότιτλοι του YouTube δουλεύουν κανονικά.</string>
     <string name="words_more">Περισσότερα (απομένουν %1$d)</string>
     <string name="ocr_script_missing">Ο αναγνώστης του κινητού ξέρει μόνο λατινικά, κινεζικά, ιαπωνικά, κορεατικά και ντεβαναγκάρι γράμματα, οπότε δεν μπορεί να διαβάσει %1$s. Διάλεξε τον αναγνώστη AI παραπάνω.</string>
+    <string name="no_phone_voice">Αυτό το κινητό δεν έχει φωνή για %1$s. Μπορείς να προσθέσεις μία στις ρυθμίσεις εκφώνησης κειμένου του κινητού.</string>
+    <string name="voice_not_started">Η φωνή του κινητού δεν ξεκίνησε. Δοκίμασε ξανά.</string>
+    <string name="engine_fallback">Το %1$s δεν απάντησε (%2$s). Προς το παρόν το αντικαθιστά άλλος μεταφραστής.</string>
+    <string name="hold_title">Κράτα τη γραμμή αφού τελειώσει ο υπότιτλος</string>
+    <string name="hold_next">Μέχρι την επόμενη γραμμή</string>
+    <string name="sw_chips_auto">Κρύψε τα κουμπιά του πλαισίου μέχρι να το πατήσω</string>
+    <string name="panel_settings">Ρυθμίσεις</string>
+    <string name="panel_off">Απενεργοποίηση</string>
+    <string name="panel_off_done">Το Subtwin είναι σε παύση. Ενεργοποίησέ το ξανά στην εφαρμογή.</string>
+    <string name="tile_add">Προσθήκη κουμπιού στις γρήγορες ρυθμίσεις</string>
+    <string name="sec_show">Τι δείχνει το πλαίσιο</string>
+    <string name="sec_place">Μέγεθος και θέση</string>
+    <string name="sw_stand_in">Να αναλαμβάνει η Google αν αποτύχει ο μεταφραστής μου</string>
+    <string name="stand_in_hint">Ανενεργό: αναλαμβάνει μόνο ο μεταφραστής του κινητού εκτός σύνδεσης. Ενεργό: τη γραμμή παίρνει και η Google, δωρεάν και χωρίς κλειδί.</string>
+    <string name="word_reading">Προφορά</string>
+    <string name="phone_voice_settings">Ρυθμίσεις φωνής του κινητού</string>
+    <string name="ocr_ai_no_model">Αυτός ο αναγνώστης χρειάζεται μοντέλο AI. Διάλεξε ένα στην καρτέλα Μετάφραση.</string>
+    <string name="status_paused">Το Subtwin είναι σε παύση</string>
 </resources>

@@ -13,7 +13,7 @@
     <string name="restricted_hint">Je, ungependa kubadili rangi ya kijivu? Fungua maelezo ya Programu, gusa menyu ya vitone tatu, kisha \"Ruhusu mipangilio iliyowekewa vikwazo\", na ujaribu tena.</string>
     <string name="how_to">Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.</string>
     <string name="sw_enabled">Subtwin imewashwa</string>
-    <string name="sw_learn">Onyesha mstari wa kujifunza-lugha</string>
+    <string name="sw_learn">Onyesha mstari wa lugha ninayojifunza</string>
     <string name="sw_mine">Onyesha lugha yangu</string>
     <string name="sw_reading">Onyesha pinyin / matamshi</string>
     <string name="sw_reading_unknown">Maneno ya juu tu bado sijui</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Uliza AI inahitaji modeli ya AI: chagua moja hapa.</string>
     <string name="speed_note">Fuata video inasoma kitufe cha kasi cha Netflix na menyu ya kasi ya YouTube wakati imefunguliwa.</string>
     <string name="words_all">Wote</string>
-    <string name="words_study">Kusoma</string>
+    <string name="words_study">Za kujifunza</string>
     <string name="words_known">Inajulikana</string>
     <string name="words_search">Tafuta</string>
     <string name="words_count">%1$d maneno</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Programu hii huzuia picha za skrini, kwa hivyo Subtwin haiwezi kusoma manukuu yake hapa. YouTube manukuu bado yanafanya kazi.</string>
     <string name="words_more">Onyesha zaidi (zimebaki %1$d)</string>
     <string name="ocr_script_missing">Msomaji wa simu anajua herufi za Kilatini, Kichina, Kijapani, Kikorea na Devanagari pekee, kwa hivyo haiwezi kusoma %1$s. Chagua msomaji wa AI hapo juu.</string>
+    <string name="no_phone_voice">Simu hii haina sauti ya %1$s. Unaweza kuiongeza kwenye mipangilio ya simu ya kusoma maandishi.</string>
+    <string name="voice_not_started">Sauti ya simu haikuanza. Jaribu tena.</string>
+    <string name="engine_fallback">%1$s haikujibu (%2$s). Kwa sasa mtafsiri mwingine anachukua nafasi.</string>
+    <string name="hold_title">Weka mstari baada ya manukuu yake kuisha</string>
+    <string name="hold_next">Hadi mstari unaofuata</string>
+    <string name="sw_chips_auto">Ficha vitufe vya paneli hadi niiguse</string>
+    <string name="panel_settings">Mipangilio</string>
+    <string name="panel_off">Zima</string>
+    <string name="panel_off_done">Subtwin imesitishwa. Iwashe tena kwenye programu.</string>
+    <string name="tile_add">Ongeza kitufe kwenye mipangilio ya haraka</string>
+    <string name="sec_show">Paneli inaonyesha nini</string>
+    <string name="sec_place">Ukubwa na mahali</string>
+    <string name="sw_stand_in">Tumia Google mtafsiri wangu akishindwa</string>
+    <string name="stand_in_hint">Imezimwa: mtafsiri wa simu wa nje ya mtandao pekee husaidia. Imewashwa: Google pia hupokea mstari, bure na bila ufunguo.</string>
+    <string name="word_reading">Matamshi</string>
+    <string name="phone_voice_settings">Mipangilio ya sauti ya simu</string>
+    <string name="ocr_ai_no_model">Kisomaji hiki kinahitaji modeli ya AI. Chagua moja kwenye kichupo cha Tafsiri.</string>
+    <string name="status_paused">Subtwin imesitishwa</string>
 </resources>

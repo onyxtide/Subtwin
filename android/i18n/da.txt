@@ -11,7 +11,7 @@ open_app_info|App info
 restricted_hint|Switch nedtonet? Åbn appinfo, tryk på menuen med tre prikker, derefter på "Tillad begrænsede indstillinger", og prøv igen.
 how_to|Åbn YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili og afspil noget med undertekster på. Subtwin viser dit læresprog med pinyin og dit eget sprog over videoen. Tryk på et ord for dets kort, træk panelet for at flytte det, klem det for at gøre det større eller mindre, tryk på sprogchippen for at skifte par.
 sw_enabled|Subtwin tændt
-sw_learn|Vis sprogindlæringslinjen
+sw_learn|Vis linjen på det sprog, jeg lærer
 sw_mine|Vis mit sprog
 sw_reading|Vis pinyin / udtale
 sw_reading_unknown|Kun ovenstående ord kender jeg ikke endnu
@@ -80,7 +80,7 @@ device_note|Gratis og offline, aldrig rate begrænset. Hvert sprog downloades é
 ai_needs_llm|Spørg AI har brug for en AI-model: vælg en her.
 speed_note|Følg videoen læser Netflixs hastighedsknap og YouTubes hastighedsmenu, mens den er åben.
 words_all|Alle
-words_study|At studere
+words_study|Skal læres
 words_known|Kendt
 words_search|Søg
 words_count|%1$d ord
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll og de andre apps læses fra skærmen, som 
 note_secure|Denne app blokerer skærmbilleder, så Subtwin kan ikke læse dens undertekster her. YouTube billedtekster virker stadig.
 words_more|Vis mere (%1$d tilbage)
 ocr_script_missing|Telefonens læser kender kun latinske, kinesiske, japanske, koreanske og devanagari bogstaver, så den kan ikke læse %1$s. Vælg AI-læseren ovenfor.
+no_phone_voice|Denne telefon har ingen stemme til %1$s. Du kan tilføje en i telefonens indstillinger for tekst til tale.
+voice_not_started|Telefonens stemme startede ikke. Prøv igen.
+engine_fallback|%1$s svarede ikke (%2$s). En anden oversætter træder til indtil videre.
+hold_title|Behold en linje, når dens undertekst slutter
+hold_next|Indtil næste linje
+sw_chips_auto|Skjul panelets knapper, indtil jeg trykker på det
+panel_settings|Indstillinger
+panel_off|Slå fra
+panel_off_done|Subtwin er sat på pause. Slå det til igen i appen.
+tile_add|Tilføj knappen til hurtige indstillinger
+sec_show|Hvad panelet viser
+sec_place|Størrelse og placering
+sw_stand_in|Lad Google træde til, hvis min oversætter fejler
+stand_in_hint|Fra: kun telefonens offlineoversætter træder til. Til: Google får også linjen, gratis og uden nøgle.
+word_reading|Udtale
+phone_voice_settings|Telefonens stemmeindstillinger
+ocr_ai_no_model|Denne læser kræver en AI-model. Vælg en på fanen Oversættelse.
+status_paused|Subtwin er sat på pause

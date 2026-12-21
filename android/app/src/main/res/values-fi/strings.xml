@@ -13,7 +13,7 @@
     <string name="restricted_hint">Vaihto harmaaksi? Avaa Sovellustiedot, napauta kolmen pisteen valikkoa, sitten \"Salli rajoitetut asetukset\" ja yritä uudelleen.</string>
     <string name="how_to">Avaa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo tai bilibili ja toista jotain tekstityksellä. Subtwin näyttää opiskelukielesi pinyinillä ja omalla kielelläsi videon päällä. Napauta sen kortin sanaa, siirrä sitä vetämällä paneelia, suurenna tai pienennä sitä nipistämällä ja vaihda pareja napauttamalla kielisirua.</string>
     <string name="sw_enabled">Subtwin päällä</string>
-    <string name="sw_learn">Näytä oppimiskielen rivi</string>
+    <string name="sw_learn">Näytä opiskelemani kielen rivi</string>
     <string name="sw_mine">Näytä kieleni</string>
     <string name="sw_reading">Näytä pinyin / ääntäminen</string>
     <string name="sw_reading_unknown">Vain edellä sanoja en tiedä vielä</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Kysy tekoäly tarvitsee tekoälymallin: valitse yksi täältä.</string>
     <string name="speed_note">Seuraa videota, jossa lukee käyttäjän Netflix nopeuspainike ja käyttäjän YouTube nopeusvalikko sen ollessa auki.</string>
     <string name="words_all">Kaikki</string>
-    <string name="words_study">Opiskelemaan</string>
+    <string name="words_study">Opeteltavat</string>
     <string name="words_known">Tunnettu</string>
     <string name="words_search">Etsi</string>
     <string name="words_count">%1$d sanaa</string>
@@ -104,7 +104,7 @@
     <string name="azure_region">Alue (esimerkiksi länsi-eurooppa) tai täysi isäntä</string>
     <string name="tap_voice">Valitse ääni napauttamalla sitä ja kuule se sitten Testaa.</string>
     <string name="tap_to_show">Näytä käännös napauttamalla</string>
-    <string name="chip_lines">Linjat</string>
+    <string name="chip_lines">Rivit</string>
     <string name="lines_title">Viimeisimmät rivit</string>
     <string name="lines_empty">Ei vielä rivejä. Ne näkyvät täällä videon toiston aikana.</string>
     <string name="backup_save">Peruuta sanat</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Molemmat käyttävät videosovelluksen toistoa ja taukoa, kuten kuulokkeiden painikkeita. Jatka painamalla toistoa videosovelluksessa.</string>
     <string name="apps_title">Sovellukset</string>
     <string name="apps_hint">Poista Subtwin käytöstä yhdestä sovelluksesta ja pidä se päällä muissa sovelluksissa.</string>
-    <string name="style_title">Viivan tyyli</string>
+    <string name="style_title">Rivien tyyli</string>
     <string name="style_default">Oletus</string>
     <string name="style_cinema">Elokuvateatteri</string>
     <string name="style_contrast">Korkea kontrasti</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Tämä sovellus estää kuvakaappaukset, joten Subtwin ei voi lukea sen tekstityksiä täällä. YouTube captions still work.</string>
     <string name="words_more">Näytä lisää (%1$d jäljellä)</string>
     <string name="ocr_script_missing">Puhelimen lukija osaa vain latinaa, kiinaa, japania, koreaa ja devanagari kirjaimia, joten se ei voi lukea %1$s. Valitse ylhäältä AI-lukija.</string>
+    <string name="no_phone_voice">Tässä puhelimessa ei ole ääntä kielelle %1$s. Voit lisätä sellaisen puhelimen tekstistä puheeksi -asetuksissa.</string>
+    <string name="voice_not_started">Puhelimen ääni ei käynnistynyt. Yritä uudelleen.</string>
+    <string name="engine_fallback">%1$s ei vastannut (%2$s). Toinen kääntäjä paikkaa toistaiseksi.</string>
+    <string name="hold_title">Pidä rivi näkyvissä tekstityksen päätyttyä</string>
+    <string name="hold_next">Seuraavaan riviin asti</string>
+    <string name="sw_chips_auto">Piilota paneelin painikkeet, kunnes napautan sitä</string>
+    <string name="panel_settings">Asetukset</string>
+    <string name="panel_off">Sammuta</string>
+    <string name="panel_off_done">Subtwin on tauolla. Käynnistä se uudelleen sovelluksessa.</string>
+    <string name="tile_add">Lisää painike pika-asetuksiin</string>
+    <string name="sec_show">Mitä paneeli näyttää</string>
+    <string name="sec_place">Koko ja paikka</string>
+    <string name="sw_stand_in">Käytä Googlea, jos kääntäjäni ei vastaa</string>
+    <string name="stand_in_hint">Pois: vain puhelimen offline-kääntäjä auttaa. Päällä: myös Google saa rivin, ilmaiseksi ja ilman avainta.</string>
+    <string name="word_reading">Ääntäminen</string>
+    <string name="phone_voice_settings">Puhelimen ääniasetukset</string>
+    <string name="ocr_ai_no_model">Tämä lukija tarvitsee tekoälymallin. Valitse malli Käännös-välilehdellä.</string>
+    <string name="status_paused">Subtwin on tauolla</string>
 </resources>

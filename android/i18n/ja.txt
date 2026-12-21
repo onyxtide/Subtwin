@@ -216,3 +216,21 @@ note_old_android|Netflix、Crunchyroll などのアプリは画面から読み�
 note_secure|このアプリはスクリーンショットを禁止しているため、Subtwin はここで字幕を読めません。YouTube の字幕は引き続き使えます。
 words_more|さらに表示（残り %1$d）
 ocr_script_missing|端末の文字認識はラテン文字・中国語・日本語・韓国語・デーヴァナーガリーにしか対応していないため、%1$s を読めません。上で AI リーダーを選んでください。
+no_phone_voice|このスマホには%1$sの音声がありません。スマホのテキスト読み上げ設定で追加できます。
+voice_not_started|スマホの音声を開始できませんでした。もう一度お試しください。
+engine_fallback|%1$sから応答がありません（%2$s）。しばらく別の翻訳が代わりをします。
+hold_title|字幕が消えたあとも行を残す
+hold_next|次の行まで
+sw_chips_auto|タップするまでパネルのボタンを隠す
+panel_settings|設定
+panel_off|オフにする
+panel_off_done|Subtwinは一時停止中です。アプリでもう一度オンにしてください。
+tile_add|クイック設定にボタンを追加
+sec_show|パネルに表示するもの
+sec_place|サイズと位置
+sw_stand_in|自分の翻訳が使えないときはGoogleで代用する
+stand_in_hint|オフ：スマホのオフライン翻訳だけが代わりをします。オン：Googleにも行が送られます（無料、キー不要）。
+word_reading|発音
+phone_voice_settings|スマホの音声設定
+ocr_ai_no_model|この読み取りにはAIモデルが必要です。翻訳タブで選んでください。
+status_paused|Subtwinは一時停止中です

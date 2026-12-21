@@ -13,7 +13,7 @@
     <string name="restricted_hint">Perjungimas pilkas? Atidarykite programos informaciją, bakstelėkite trijų taškų meniu, tada „Leisti ribotus nustatymus“ ir bandykite dar kartą.</string>
     <string name="how_to">Atidarykite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo arba bilibili ir paleiskite ką nors su subtitrais. Subtwin vaizdo įraše rodo jūsų mokymosi kalbą naudojant pinyin ir jūsų kalbą. Palieskite kortelės žodį, vilkite skydelį, kad jį perkeltumėte, suimkite, kad padidintumėte ar sumažintumėte, palieskite kalbos lustą, kad pakeistumėte poras.</string>
     <string name="sw_enabled">Subtwin įjungta</string>
-    <string name="sw_learn">Parodykite mokymosi kalbos eilutę</string>
+    <string name="sw_learn">Rodyti eilutę kalba, kurios mokausi</string>
     <string name="sw_mine">Parodyk mano kalbą</string>
     <string name="sw_reading">Rodyti pinyin / tarimą</string>
     <string name="sw_reading_unknown">Tik aukščiau žodžių aš dar nežinau</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Paklauskite AI, reikia AI modelio: pasirinkite vieną čia.</string>
     <string name="speed_note">Stebėkite vaizdo įrašą, kuriame rodomas Netflix greičio mygtukas ir YouTube greičio meniu, kai jis atidarytas.</string>
     <string name="words_all">Visi</string>
-    <string name="words_study">Studijuoti</string>
+    <string name="words_study">Mokytis</string>
     <string name="words_known">Žinomas</string>
     <string name="words_search">Ieškoti</string>
     <string name="words_count">%1$d žodžiai</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Regionas (pavyzdžiui, Vakarų Europa) arba pilnas šeimininkas</string>
     <string name="tap_voice">Palieskite balsą, kad jį pasirinktumėte, tada Išbandyti, kad išgirstumėte.</string>
     <string name="tap_to_show">Palieskite, kad būtų rodomas vertimas</string>
-    <string name="chip_lines">Linijos</string>
+    <string name="chip_lines">Eilutės</string>
     <string name="lines_title">Naujausios eilutės</string>
-    <string name="lines_empty">Dar nėra eilučių. Jie rodomi čia paleidžiant vaizdo įrašą.</string>
+    <string name="lines_empty">Dar nėra eilučių. Jos rodomos čia, kai leidžiamas vaizdo įrašas.</string>
     <string name="backup_save">Pakartokite žodžius</string>
     <string name="backup_load">Atkurti</string>
     <string name="backup_hint">Atsarginės kopijos failas yra toks pat kaip Chrome plėtinio (Nustatymai > Apie), todėl žodžiai juda abiem kryptimis. Atkūrimas prideda žodžių ir niekada nepašalina.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Abi naudoja vaizdo įrašų programos paleidimą ir pristabdymą, pavyzdžiui, ausinių mygtukus. Norėdami tęsti, vaizdo įrašų programoje paspauskite paleisti.</string>
     <string name="apps_title">Programėlės</string>
     <string name="apps_hint">Išjunkite Subtwin vienoje programoje ir palikite ją įjungtą kitoms.</string>
-    <string name="style_title">Linijinis stilius</string>
+    <string name="style_title">Eilučių stilius</string>
     <string name="style_default">Numatytoji</string>
     <string name="style_cinema">Kinas</string>
     <string name="style_contrast">Didelis kontrastas</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Ši programa blokuoja ekrano kopijas, todėl Subtwin negali čia skaityti jos subtitrų. YouTube subtitrai vis dar veikia.</string>
     <string name="words_more">Rodyti daugiau (liko %1$d)</string>
     <string name="ocr_script_missing">Telefono skaitytuvas žino tik lotyniškas, kinų, japonų, korėjiečių ir devanagarų raides, todėl negali skaityti %1$s. Pasirinkite aukščiau esantį AI skaitytuvą.</string>
+    <string name="no_phone_voice">Šis telefonas neturi balso kalbai %1$s. Jį galite pridėti telefono teksto į kalbą nustatymuose.</string>
+    <string name="voice_not_started">Telefono balsas nepasileido. Bandykite dar kartą.</string>
+    <string name="engine_fallback">%1$s neatsakė (%2$s). Kol kas jį pakeičia kitas vertėjas.</string>
+    <string name="hold_title">Palikti eilutę pasibaigus subtitrui</string>
+    <string name="hold_next">Iki kitos eilutės</string>
+    <string name="sw_chips_auto">Slėpti skydelio mygtukus, kol jo nepaliesiu</string>
+    <string name="panel_settings">Nustatymai</string>
+    <string name="panel_off">Išjungti</string>
+    <string name="panel_off_done">„Subtwin“ pristabdyta. Vėl įjunkite programėlėje.</string>
+    <string name="tile_add">Pridėti mygtuką į sparčiuosius nustatymus</string>
+    <string name="sec_show">Ką rodo skydelis</string>
+    <string name="sec_place">Dydis ir vieta</string>
+    <string name="sw_stand_in">Naudoti „Google“, jei mano vertėjas neatsako</string>
+    <string name="stand_in_hint">Išjungta: padeda tik telefono vertėjas neprisijungus. Įjungta: eilutę gauna ir „Google“, nemokamai ir be rakto.</string>
+    <string name="word_reading">Tarimas</string>
+    <string name="phone_voice_settings">Telefono balso nustatymai</string>
+    <string name="ocr_ai_no_model">Šiam skaitytuvui reikia DI modelio. Pasirinkite jį vertimo skirtuke.</string>
+    <string name="status_paused">„Subtwin“ pristabdyta</string>
 </resources>

@@ -222,4 +222,22 @@
     <string name="note_secure">Questa app blocca gli screenshot, quindi Subtwin non può leggerne i sottotitoli qui. I sottotitoli di YouTube funzionano comunque.</string>
     <string name="words_more">Mostra altro (ne restano %1$d)</string>
     <string name="ocr_script_missing">Il lettore del telefono conosce solo le scritture latina, cinese, giapponese, coreana e devanagari, quindi non può leggere %1$s. Scegli il lettore IA qui sopra.</string>
+    <string name="no_phone_voice">Questo telefono non ha una voce per %1$s. Puoi aggiungerne una nelle impostazioni di sintesi vocale del telefono.</string>
+    <string name="voice_not_started">La voce del telefono non si è avviata. Riprova.</string>
+    <string name="engine_fallback">%1$s non ha risposto (%2$s). Per ora lo sostituisce un altro traduttore.</string>
+    <string name="hold_title">Tenere la riga dopo la fine del sottotitolo</string>
+    <string name="hold_next">Fino alla riga successiva</string>
+    <string name="sw_chips_auto">Nascondi i pulsanti del pannello finché non lo tocco</string>
+    <string name="panel_settings">Impostazioni</string>
+    <string name="panel_off">Disattiva</string>
+    <string name="panel_off_done">Subtwin è in pausa. Riattivalo nell\'app.</string>
+    <string name="tile_add">Aggiungi il pulsante alle impostazioni rapide</string>
+    <string name="sec_show">Cosa mostra il pannello</string>
+    <string name="sec_place">Dimensioni e posizione</string>
+    <string name="sw_stand_in">Usa Google se il mio traduttore non risponde</string>
+    <string name="stand_in_hint">Disattivato: interviene solo il traduttore offline del telefono. Attivato: anche Google riceve la riga, gratis e senza chiave.</string>
+    <string name="word_reading">Pronuncia</string>
+    <string name="phone_voice_settings">Impostazioni voce del telefono</string>
+    <string name="ocr_ai_no_model">Questo lettore ha bisogno di un modello di IA. Scegline uno nella scheda Traduzione.</string>
+    <string name="status_paused">Subtwin è in pausa</string>
 </resources>

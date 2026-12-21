@@ -11,7 +11,7 @@ open_app_info|App-info
 restricted_hint|Schakelaar grijs weergegeven? Open App-info, tik op het menu met drie stippen en vervolgens op 'Beperkte instellingen toestaan' en probeer het opnieuw.
 how_to|Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo of bilibili en speel iets af met ondertiteling. Subtwin laat in de video zien hoe je taal leert met pinyin en je eigen taal. Tik op een woord voor de bijbehorende kaart, sleep het paneel om het te verplaatsen, knijp erin om het groter of kleiner te maken, tik op de taalchip om van paar te wisselen.
 sw_enabled|Subtwin ingeschakeld
-sw_learn|Laat de leertaallijn zien
+sw_learn|Toon de regel in de taal die ik leer
 sw_mine|Toon mijn taal
 sw_reading|Toon pinyin / uitspraak
 sw_reading_unknown|Alleen bovenstaande woorden weet ik nog niet
@@ -80,7 +80,7 @@ device_note|Gratis en offline, nooit een tariefbeperking. Elke taal wordt één 
 ai_needs_llm|Vraag of AI een AI-model nodig heeft: kies er hier één.
 speed_note|Volg de video en lees de snelheidsknop van Netflix en het snelheidsmenu van YouTube terwijl dit geopend is.
 words_all|Allemaal
-words_study|Om te studeren
+words_study|Te leren
 words_known|Bekend
 words_search|Zoeken
 words_count|%1$d woorden
@@ -98,9 +98,9 @@ duck_hint|Android zet de video zachter tijdens elke gesproken lijn en schakelt d
 azure_region|Regio (bijvoorbeeld West-Europa) of volledige host
 tap_voice|Tik op een stem om deze te kiezen en vervolgens op Test om deze te horen.
 tap_to_show|Tik om de vertaling weer te geven
-chip_lines|Lijnen
-lines_title|Recente lijnen
-lines_empty|Nog geen lijnen. Ze verschijnen hier terwijl de video wordt afgespeeld.
+chip_lines|Regels
+lines_title|Recente regels
+lines_empty|Nog geen regels. Ze verschijnen hier terwijl de video speelt.
 backup_save|Maak een back-up van woorden
 backup_load|Herstellen
 backup_hint|Het back-upbestand is hetzelfde als dat van de extensie Chrome (Instellingen > Info), dus woorden bewegen beide kanten op. Herstellen voegt woorden toe en verwijdert nooit woorden.
@@ -131,7 +131,7 @@ sw_shadow_pause|Pauzeer na elke regel (om deze te herhalen)
 pause_hint|Beiden gebruiken de afspeel- en pauzefunctie van de video-app, zoals hoofdtelefoonknoppen. Druk op play in de video-app om verder te gaan.
 apps_title|Apps
 apps_hint|Schakel Subtwin uit voor één app en laat deze ingeschakeld voor de andere.
-style_title|Lijnstijl
+style_title|Stijl van de regels
 style_default|Standaard
 style_cinema|Bioscoop
 style_contrast|Hoog contrast
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll en de andere apps worden gelezen vanaf het
 note_secure|Deze app blokkeert schermafbeeldingen, dus Subtwin kan de ondertitels hier niet lezen. YouTube ondertitels werken nog steeds.
 words_more|Meer weergeven (nog %1$d)
 ocr_script_missing|De lezer van de telefoon kent alleen Latijnse, Chinese, Japanse, Koreaanse en Devanagari-letters en kan dus geen %1$s lezen. Kies de AI-lezer hierboven.
+no_phone_voice|Deze telefoon heeft geen stem voor %1$s. Je kunt er een toevoegen in de instellingen voor tekst-naar-spraak.
+voice_not_started|De stem van de telefoon is niet gestart. Probeer het opnieuw.
+engine_fallback|%1$s antwoordde niet (%2$s). Voorlopig valt een andere vertaler in.
+hold_title|Een regel laten staan nadat de ondertitel verdwijnt
+hold_next|Tot de volgende regel
+sw_chips_auto|Knoppen van het paneel verbergen tot ik erop tik
+panel_settings|Instellingen
+panel_off|Uitzetten
+panel_off_done|Subtwin is gepauzeerd. Zet het in de app weer aan.
+tile_add|Knop toevoegen aan snelle instellingen
+sec_show|Wat het paneel toont
+sec_place|Grootte en plaats
+sw_stand_in|Google laten invallen als mijn vertaler niet werkt
+stand_in_hint|Uit: alleen de offline vertaler van de telefoon valt in. Aan: Google krijgt de regel ook, gratis en zonder sleutel.
+word_reading|Uitspraak
+phone_voice_settings|Steminstellingen van de telefoon
+ocr_ai_no_model|Deze lezer heeft een AI-model nodig. Kies er een op het tabblad Vertaling.
+status_paused|Subtwin is gepauzeerd

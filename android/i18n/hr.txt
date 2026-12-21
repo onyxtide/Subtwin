@@ -11,7 +11,7 @@ open_app_info|Informacije o aplikaciji
 restricted_hint|Prekidač zasivljen? Otvorite Informacije o aplikaciji, dodirnite izbornik s tri točke, zatim "Dopusti ograničene postavke" i pokušajte ponovno.
 how_to|Otvorite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ili bilibili i pustite nešto s uključenim titlovima. Subtwin prikazuje jezik koji učite s pinyinom i svoj jezik preko videozapisa. Dodirnite riječ za njegovu karticu, povucite ploču da je pomaknete, stisnite je da je povećate ili smanjite, dodirnite jezični čip da biste promijenili parove.
 sw_enabled|Subtwin uključeno
-sw_learn|Pokažite liniju za učenje jezika
+sw_learn|Prikaži redak na jeziku koji učim
 sw_mine|Pokaži moj jezik
 sw_reading|Prikaži pinyin / izgovor
 sw_reading_unknown|Samo gornje riječi još ne znam
@@ -80,7 +80,7 @@ device_note|Besplatno i izvanmrežno, nikad ograničena stopa. Svaki jezik preuz
 ai_needs_llm|Ask AI treba AI model: odaberite jedan ovdje.
 speed_note|Pratite videozapis koji čita gumb za brzinu Netflix i izbornik brzine za YouTube dok je otvoren.
 words_all|sve
-words_study|Učiti
+words_study|Za učenje
 words_known|poznato
 words_search|Traži
 words_count|%1$d riječi
@@ -98,8 +98,8 @@ duck_hint|Android smanjuje video tijekom svake izgovorene linije i vraća ga nak
 azure_region|Regija (na primjer zapadna Europa) ili puni domaćin
 tap_voice|Dodirnite glas da biste ga odabrali, zatim Testirajte da biste ga čuli.
 tap_to_show|Dodirnite za prikaz prijevoda
-chip_lines|Linije
-lines_title|Nedavni redovi
+chip_lines|Redci
+lines_title|Nedavni redci
 lines_empty|Još nema redaka. Pojavljuju se ovdje tijekom reprodukcije videozapisa.
 backup_save|Sigurnosne kopije riječi
 backup_load|Vratiti
@@ -131,7 +131,7 @@ sw_shadow_pause|Pauza nakon svakog retka (za ponavljanje)
 pause_hint|Oba koriste reprodukciju i pauzu videoaplikacije, poput tipki na slušalicama. Pritisnite play u video aplikaciji za nastavak.
 apps_title|aplikacije
 apps_hint|Isključite Subtwin za jednu aplikaciju i ostavite ga uključenim za ostale.
-style_title|Stil linije
+style_title|Stil redaka
 style_default|Zadano
 style_cinema|kino
 style_contrast|Visoki kontrast
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll i ostale aplikacije čitaju se sa zaslona 
 note_secure|Ova aplikacija blokira snimke zaslona, tako da Subtwin ovdje ne može čitati svoje titlove. YouTube titlovi i dalje rade.
 words_more|Prikaži više (preostalo %1$d)
 ocr_script_missing|Čitač telefona poznaje samo latinična, kineska, japanska, korejska i devanagari slova, tako da ne može čitati %1$s. Odaberite AI čitač iznad.
+no_phone_voice|Ovaj telefon nema glas za %1$s. Možete ga dodati u postavkama pretvaranja teksta u govor.
+voice_not_started|Glas telefona nije se pokrenuo. Pokušajte ponovno.
+engine_fallback|%1$s nije odgovorio (%2$s). Zasad ga zamjenjuje drugi prevoditelj.
+hold_title|Zadrži redak nakon kraja titla
+hold_next|Do sljedećeg retka
+sw_chips_auto|Sakrij gumbe ploče dok je ne dodirnem
+panel_settings|Postavke
+panel_off|Isključi
+panel_off_done|Subtwin je pauziran. Ponovno ga uključite u aplikaciji.
+tile_add|Dodaj gumb u brze postavke
+sec_show|Što ploča prikazuje
+sec_place|Veličina i mjesto
+sw_stand_in|Koristi Google ako moj prevoditelj zakaže
+stand_in_hint|Isključeno: uskače samo izvanmrežni prevoditelj telefona. Uključeno: redak dobiva i Google, besplatno i bez ključa.
+word_reading|Izgovor
+phone_voice_settings|Postavke glasa telefona
+ocr_ai_no_model|Ovaj čitač treba AI model. Odaberite ga na kartici Prijevod.
+status_paused|Subtwin je pauziran

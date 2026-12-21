@@ -222,4 +222,22 @@
     <string name="note_secure">Este app bloqueia capturas de tela, então o Subtwin não consegue ler as legendas dele aqui. As legendas do YouTube continuam funcionando.</string>
     <string name="words_more">Mostrar mais (faltam %1$d)</string>
     <string name="ocr_script_missing">O leitor do celular só conhece letras latinas, chinesas, japonesas, coreanas e devanágari, então não consegue ler %1$s. Escolha o leitor com IA acima.</string>
+    <string name="no_phone_voice">Este telefone não tem voz para %1$s. Você pode adicionar uma nas configurações de texto para fala do telefone.</string>
+    <string name="voice_not_started">A voz do telefone não iniciou. Tente de novo.</string>
+    <string name="engine_fallback">%1$s não respondeu (%2$s). Outro tradutor assume por enquanto.</string>
+    <string name="hold_title">Manter a linha depois que a legenda termina</string>
+    <string name="hold_next">Até a próxima linha</string>
+    <string name="sw_chips_auto">Ocultar os botões do painel até eu tocar nele</string>
+    <string name="panel_settings">Configurações</string>
+    <string name="panel_off">Desativar</string>
+    <string name="panel_off_done">O Subtwin está em pausa. Ative de novo no app.</string>
+    <string name="tile_add">Adicionar o botão às configurações rápidas</string>
+    <string name="sec_show">O que o painel mostra</string>
+    <string name="sec_place">Tamanho e posição</string>
+    <string name="sw_stand_in">Usar o Google se meu tradutor falhar</string>
+    <string name="stand_in_hint">Desativado: só o tradutor offline do telefone assume. Ativado: o Google também recebe a linha, grátis e sem chave.</string>
+    <string name="word_reading">Pronúncia</string>
+    <string name="phone_voice_settings">Configurações de voz do telefone</string>
+    <string name="ocr_ai_no_model">Este leitor precisa de um modelo de IA. Escolha um na aba Tradução.</string>
+    <string name="status_paused">O Subtwin está em pausa</string>
 </resources>

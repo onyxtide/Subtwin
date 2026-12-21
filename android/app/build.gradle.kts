@@ -12,10 +12,11 @@ android {
         // Runs on 8.0+; reading Netflix and Crunchyroll needs Android 11+ (screenshot API).
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "0.9.2"
+        versionCode = 15
+        versionName = "0.10.0"
         // Phones in use are 64-bit ARM; keeps the bundled OCR model small.
-        ndk { abiFilters += listOf("arm64-v8a") }
+        // (-PtestAbi=x86_64 adds the emulator's for a test build.)
+        ndk { abiFilters += listOfNotNull("arm64-v8a", findProperty("testAbi") as String?) }
         // The UI languages (the extension's 44); drop the other locales libraries bring.
         resourceConfigurations += listOf(
             "en", "el", "es", "fr", "de", "it", "pt", "ru", "tr", "ja", "ko", "zh-rCN",
@@ -39,6 +40,7 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 dependencies {
@@ -59,4 +61,6 @@ dependencies {
 
     // JVM unit tests (offline readings checked against the extension's translit.js).
     testImplementation("junit:junit:4.13.2")
+    // Opens the app's own screens on the PC, without a phone (ScreensTest).
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }

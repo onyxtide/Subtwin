@@ -13,7 +13,7 @@
     <string name="restricted_hint">Prepnúť na sivú farbu? Otvorte informácie o aplikácii, klepnite na trojbodkovú ponuku, potom na „Povoliť obmedzené nastavenia“ a skúste to znova.</string>
     <string name="how_to">Otvorte YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo alebo bilibili a prehrajte si niečo so zapnutými titulkami. Subtwin zobrazuje váš jazyk, ktorý sa učíte, pomocou pchin-jinu a vášho vlastného jazyka vo videu. Klepnite na slovo pre jeho kartu, potiahnite panel, aby ste ho presunuli, zoštipnutím ho zväčšite alebo zmenšite, klepnutím na jazykový čip prepnite páry.</string>
     <string name="sw_enabled">Subtwin zapnuté</string>
-    <string name="sw_learn">Ukážte riadok učenia sa jazyka</string>
+    <string name="sw_learn">Zobraziť riadok v jazyku, ktorý sa učím</string>
     <string name="sw_mine">Ukáž môj jazyk</string>
     <string name="sw_reading">Zobraziť pchin-jin / výslovnosť</string>
     <string name="sw_reading_unknown">Len nad slovami, ktoré ešte nepoznám</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Opýtajte sa AI potrebuje model AI: vyberte si jeden tu.</string>
     <string name="speed_note">Sledujte video čítajúce tlačidlo rýchlosti Netflix a ponuku rýchlosti YouTube, keď je otvorené.</string>
     <string name="words_all">Všetky</string>
-    <string name="words_study">Študovať</string>
+    <string name="words_study">Na učenie</string>
     <string name="words_known">Známy</string>
     <string name="words_search">Hľadať</string>
     <string name="words_count">Počet slov: %1$d</string>
@@ -104,7 +104,7 @@
     <string name="azure_region">Región (napríklad západná Európa) alebo úplný hostiteľ</string>
     <string name="tap_voice">Klepnutím vyberte hlas a potom ho počujte klepnutím na tlačidlo Test.</string>
     <string name="tap_to_show">Klepnutím zobrazíte preklad</string>
-    <string name="chip_lines">Čiary</string>
+    <string name="chip_lines">Riadky</string>
     <string name="lines_title">Nedávne riadky</string>
     <string name="lines_empty">Zatiaľ žiadne riadky. Zobrazujú sa tu počas prehrávania videa.</string>
     <string name="backup_save">Zálohujte slová</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Obidve používajú prehrávanie a pozastavenie videoaplikácie, napríklad tlačidlá slúchadiel. Pokračujte stlačením tlačidla prehrávania v aplikácii videa.</string>
     <string name="apps_title">Aplikácie</string>
     <string name="apps_hint">Vypnite Subtwin pre jednu aplikáciu a ponechajte ju zapnutú pre ostatné.</string>
-    <string name="style_title">Štýl čiary</string>
+    <string name="style_title">Štýl riadkov</string>
     <string name="style_default">Predvolené</string>
     <string name="style_cinema">Kino</string>
     <string name="style_contrast">Vysoký kontrast</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Táto aplikácia blokuje snímky obrazovky, takže Subtwin tu nemôže čítať svoje titulky. YouTube titulkov stále funguje.</string>
     <string name="words_more">Zobraziť viac (zostáva %1$d)</string>
     <string name="ocr_script_missing">Čítačka telefónu pozná iba latinské, čínske, japonské, kórejské a dévanágarské písmená, takže nedokáže prečítať %1$s. Vyššie si vyberte čítačku AI.</string>
+    <string name="no_phone_voice">Tento telefón nemá hlas pre jazyk %1$s. Môžete ho pridať v nastaveniach prevodu textu na reč.</string>
+    <string name="voice_not_started">Hlas telefónu sa nespustil. Skúste to znova.</string>
+    <string name="engine_fallback">%1$s neodpovedá (%2$s). Zatiaľ ho zastupuje iný prekladač.</string>
+    <string name="hold_title">Ponechať riadok po skončení titulku</string>
+    <string name="hold_next">Do ďalšieho riadka</string>
+    <string name="sw_chips_auto">Skryť tlačidlá panela, kým naň neťuknem</string>
+    <string name="panel_settings">Nastavenia</string>
+    <string name="panel_off">Vypnúť</string>
+    <string name="panel_off_done">Subtwin je pozastavený. Znova ho zapnete v aplikácii.</string>
+    <string name="tile_add">Pridať tlačidlo do rýchlych nastavení</string>
+    <string name="sec_show">Čo panel ukazuje</string>
+    <string name="sec_place">Veľkosť a umiestnenie</string>
+    <string name="sw_stand_in">Použiť Google, keď môj prekladač zlyhá</string>
+    <string name="stand_in_hint">Vypnuté: zaskočí len offline prekladač telefónu. Zapnuté: riadok dostane aj Google, zadarmo a bez kľúča.</string>
+    <string name="word_reading">Výslovnosť</string>
+    <string name="phone_voice_settings">Nastavenia hlasu telefónu</string>
+    <string name="ocr_ai_no_model">Táto čítačka potrebuje model AI. Vyberte ho na karte Preklad.</string>
+    <string name="status_paused">Subtwin je pozastavený</string>
 </resources>

@@ -222,4 +222,22 @@
     <string name="note_secure">このアプリはスクリーンショットを禁止しているため、Subtwin はここで字幕を読めません。YouTube の字幕は引き続き使えます。</string>
     <string name="words_more">さらに表示（残り %1$d）</string>
     <string name="ocr_script_missing">端末の文字認識はラテン文字・中国語・日本語・韓国語・デーヴァナーガリーにしか対応していないため、%1$s を読めません。上で AI リーダーを選んでください。</string>
+    <string name="no_phone_voice">このスマホには%1$sの音声がありません。スマホのテキスト読み上げ設定で追加できます。</string>
+    <string name="voice_not_started">スマホの音声を開始できませんでした。もう一度お試しください。</string>
+    <string name="engine_fallback">%1$sから応答がありません（%2$s）。しばらく別の翻訳が代わりをします。</string>
+    <string name="hold_title">字幕が消えたあとも行を残す</string>
+    <string name="hold_next">次の行まで</string>
+    <string name="sw_chips_auto">タップするまでパネルのボタンを隠す</string>
+    <string name="panel_settings">設定</string>
+    <string name="panel_off">オフにする</string>
+    <string name="panel_off_done">Subtwinは一時停止中です。アプリでもう一度オンにしてください。</string>
+    <string name="tile_add">クイック設定にボタンを追加</string>
+    <string name="sec_show">パネルに表示するもの</string>
+    <string name="sec_place">サイズと位置</string>
+    <string name="sw_stand_in">自分の翻訳が使えないときはGoogleで代用する</string>
+    <string name="stand_in_hint">オフ：スマホのオフライン翻訳だけが代わりをします。オン：Googleにも行が送られます（無料、キー不要）。</string>
+    <string name="word_reading">発音</string>
+    <string name="phone_voice_settings">スマホの音声設定</string>
+    <string name="ocr_ai_no_model">この読み取りにはAIモデルが必要です。翻訳タブで選んでください。</string>
+    <string name="status_paused">Subtwinは一時停止中です</string>
 </resources>

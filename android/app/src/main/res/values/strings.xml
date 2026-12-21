@@ -13,7 +13,7 @@
     <string name="status_off">Subtwin is off. Turn it on in Accessibility settings.</string>
     <string name="open_accessibility">Accessibility settings</string>
     <string name="open_app_info">App info</string>
-    <string name="restricted_hint">Switch greyed out? Open App info, tap the three-dot menu, then "Allow restricted settings", and try again.</string>
+    <string name="restricted_hint">Switch greyed out? Open App info, tap the three-dot menu, then \"Allow restricted settings\", and try again.</string>
     <string name="how_to">Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo or bilibili and play something with subtitles on. Subtwin shows your learning language with pinyin and your own language over the video. Tap a word for its card, drag the panel to move it, pinch it to make it bigger or smaller, tap the language chip to switch pairs.</string>
     <string name="sw_enabled">Subtwin on</string>
     <string name="sw_learn">Show the learning-language line</string>
@@ -234,4 +234,23 @@
     <string name="note_secure">This app blocks screenshots, so Subtwin cannot read its subtitles here. YouTube captions still work.</string>
     <string name="words_more">Show more (%1$d left)</string>
     <string name="ocr_script_missing">The phone\'s reader knows only Latin, Chinese, Japanese, Korean and Devanagari letters, so it cannot read %1$s. Pick the AI reader above.</string>
+    <string name="no_phone_voice">This phone has no voice for %1$s. You can add one in the phone\'s text-to-speech settings.</string>
+    <string name="voice_not_started">The phone\'s voice did not start. Please try again.</string>
+    <string name="engine_fallback">%1$s did not answer (%2$s). Another translator stands in for now.</string>
+    <string name="hold_title">Keep a line after its subtitle ends</string>
+    <string name="hold_next">Until the next line</string>
+    <string name="sw_chips_auto">Hide the panel buttons until I tap it</string>
+    <string name="panel_settings">Settings</string>
+    <string name="panel_off">Turn off</string>
+    <string name="panel_off_done">Subtwin is paused. Turn it on again in the app.</string>
+    <string name="tile_add">Add the quick settings button</string>
+    <string name="sec_show">What the panel shows</string>
+    <string name="sec_place">Size and place</string>
+    <string name="sw_stand_in">Let Google step in if my translator fails</string>
+    <string name="stand_in_hint">Off: only the phone\'s offline translator steps in. On: Google gets the line too, free and without a key.</string>
+    <string name="word_reading">Pronunciation</string>
+    <string name="phone_voice_settings">Phone voice settings</string>
+    <string name="ocr_ai_no_model">This reader needs an AI model. Pick one in the Translation tab.</string>
+    <string name="status_paused">Subtwin is paused</string>
+    <string name="secs_value" translatable="false">%1$d s</string>
 </resources>

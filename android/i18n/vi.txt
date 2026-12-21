@@ -11,7 +11,7 @@ open_app_info|Thông tin ứng dụng
 restricted_hint|Chuyển sang màu xám? Mở Thông tin ứng dụng, nhấn vào menu ba chấm, sau đó nhấn vào "Cho phép cài đặt bị hạn chế" và thử lại.
 how_to|Mở YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo hoặc bilibili và phát nội dung nào đó có phụ đề. Subtwin hiển thị ngôn ngữ đang học của bạn bằng bính âm và ngôn ngữ của riêng bạn qua video. Nhấn vào một từ cho thẻ của nó, kéo bảng để di chuyển, chụm để phóng to hoặc thu nhỏ, nhấn vào chip ngôn ngữ để chuyển đổi cặp.
 sw_enabled|Subtwin bật
-sw_learn|Hiển thị dòng học ngôn ngữ
+sw_learn|Hiện dòng của ngôn ngữ tôi đang học
 sw_mine|Hiển thị ngôn ngữ của tôi
 sw_reading|Hiển thị bính âm / phát âm
 sw_reading_unknown|Chỉ có những từ trên tôi chưa biết
@@ -80,7 +80,7 @@ device_note|Miễn phí và ngoại tuyến, không bao giờ bị giới hạn 
 ai_needs_llm|Hỏi AI cần một mô hình AI: chọn một mô hình ở đây.
 speed_note|Theo dõi video đọc nút tốc độ của Netflix và menu tốc độ của YouTube khi nút này mở.
 words_all|Tất cả
-words_study|để học
+words_study|Cần học
 words_known|Đã biết
 words_search|Tìm kiếm
 words_count|%1$d từ
@@ -98,9 +98,9 @@ duck_hint|Android tắt video trong mỗi dòng nói và sao lưu sau đó. Thay
 azure_region|Vùng (ví dụ Westeurope) hoặc máy chủ đầy đủ
 tap_voice|Nhấn vào một giọng nói để chọn giọng nói đó, sau đó Kiểm tra để nghe giọng nói đó.
 tap_to_show|Nhấn để hiển thị bản dịch
-chip_lines|dòng
+chip_lines|Dòng
 lines_title|Dòng gần đây
-lines_empty|Chưa có dòng nào. Chúng xuất hiện ở đây khi video phát.
+lines_empty|Chưa có dòng nào. Các dòng xuất hiện ở đây khi video phát.
 backup_save|Sao lưu từ
 backup_load|Khôi phục
 backup_hint|Tệp sao lưu giống với tệp mở rộng của Chrome (Cài đặt > Giới thiệu), vì vậy các từ di chuyển theo cả hai cách. Khôi phục thêm từ và không bao giờ xóa bất kỳ từ nào.
@@ -131,7 +131,7 @@ sw_shadow_pause|Tạm dừng sau mỗi dòng (để lặp lại)
 pause_hint|Cả hai đều sử dụng tính năng phát và tạm dừng của ứng dụng video, giống như nút tai nghe. Nhấn play trong ứng dụng video để tiếp tục.
 apps_title|Ứng dụng
 apps_hint|Tắt Subtwin cho một ứng dụng và bật cho các ứng dụng khác.
-style_title|Kiểu đường
+style_title|Kiểu dòng
 style_default|Mặc định
 style_cinema|Rạp chiếu phim
 style_contrast|Độ tương phản cao
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll và các ứng dụng khác được đọ
 note_secure|Ứng dụng này chặn ảnh chụp màn hình nên Subtwin không thể đọc phụ đề tại đây. Phụ đề YouTube vẫn hoạt động.
 words_more|Hiển thị thêm (còn %1$d)
 ocr_script_missing|Đầu đọc của điện thoại chỉ biết chữ Latinh, tiếng Trung, tiếng Nhật, tiếng Hàn và chữ Devanagari nên không đọc được %1$s. Chọn trình đọc AI ở trên.
+no_phone_voice|Điện thoại này không có giọng đọc cho %1$s. Bạn có thể thêm trong phần cài đặt chuyển văn bản thành giọng nói.
+voice_not_started|Giọng đọc của điện thoại không khởi động được. Hãy thử lại.
+engine_fallback|%1$s không trả lời (%2$s). Tạm thời một trình dịch khác thay thế.
+hold_title|Giữ dòng lại sau khi phụ đề kết thúc
+hold_next|Đến dòng tiếp theo
+sw_chips_auto|Ẩn các nút trên bảng cho đến khi tôi chạm vào
+panel_settings|Cài đặt
+panel_off|Tắt
+panel_off_done|Subtwin đang tạm dừng. Hãy bật lại trong ứng dụng.
+tile_add|Thêm nút vào cài đặt nhanh
+sec_show|Bảng hiển thị những gì
+sec_place|Kích thước và vị trí
+sw_stand_in|Dùng Google khi trình dịch của tôi gặp lỗi
+stand_in_hint|Tắt: chỉ trình dịch ngoại tuyến của điện thoại thay thế. Bật: Google cũng nhận dòng đó, miễn phí và không cần khóa.
+word_reading|Phát âm
+phone_voice_settings|Cài đặt giọng đọc của điện thoại
+ocr_ai_no_model|Trình đọc này cần một mô hình AI. Hãy chọn trong thẻ Dịch.
+status_paused|Subtwin đang tạm dừng

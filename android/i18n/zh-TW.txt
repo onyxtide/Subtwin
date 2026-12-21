@@ -11,7 +11,7 @@ open_app_info|應用程式訊息
 restricted_hint|開關變灰了？開啟應用程式訊息，點擊三點選單，然後點擊“允許受限設定”，然後重試。
 how_to|開啟 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或 bilibili 並播放有字幕的內容。 Subtwin 透過影片顯示您學習的語言（附拼音）和您自己的語言。點擊卡片上的單詞，拖曳面板來移動它，捏住它以使其變大或變小，點擊語言晶片來切換配對。
 sw_enabled|Subtwin開啟
-sw_learn|顯示學習語言線
+sw_learn|顯示我學習語言的那一行
 sw_mine|顯示我的語言
 sw_reading|顯示拼音/發音
 sw_reading_unknown|只有上面幾個字我還不認識
@@ -80,7 +80,7 @@ device_note|免費且離線，無費率限制。每種語言下載一次（約 3
 ai_needs_llm|Ask AI 需要一個 AI 模型：在此處選擇一個。
 speed_note|依照影片讀取 Netflix 的速度按鈕和 YouTube 開啟時的速度選單。
 words_all|全部
-words_study|學習
+words_study|待學習
 words_known|已知
 words_search|搜尋
 words_count|%1$d 個字
@@ -98,9 +98,9 @@ duck_hint|Android 在每次說出台詞時將影片音量調低，並在台詞�
 azure_region|區域（例如西歐）或完整主機
 tap_voice|點擊一個聲音來選擇它，然後測試以聽到它。
 tap_to_show|點擊即可顯示翻譯
-chip_lines|線路
-lines_title|最近線路
-lines_empty|還沒有線路。當影片播放時，它們會出現在此處。
+chip_lines|記錄
+lines_title|最近的字幕行
+lines_empty|還沒有字幕行。影片播放時會出現在這裡。
 backup_save|備份單字
 backup_load|恢復
 backup_hint|備份檔案與 Chrome 擴充功能的檔案相同（設定 > 關於），因此單字可以雙向移動。恢復會新增文字，但不會刪除任何文字。
@@ -131,7 +131,7 @@ sw_shadow_pause|每行後暫停（重複）
 pause_hint|兩者都使用視訊應用程式的播放和暫停，就像耳機按鈕一樣。按視訊應用程式中的“播放”繼續。
 apps_title|應用程式
 apps_hint|為一個應用程式關閉 Subtwin，並為其他應用程式保持開啟。
-style_title|線條樣式
+style_title|字幕樣式
 style_default|預設
 style_cinema|電影院
 style_contrast|高對比度
@@ -216,3 +216,21 @@ note_old_android|從螢幕讀取 Netflix、Crunchyroll 和其他應用程序，�
 note_secure|此應用程式會阻止螢幕截圖，因此 Subtwin 無法在此處讀取其字幕。 YouTube 字幕仍然有效。
 words_more|顯示更多（剩下 %1$d 個）
 ocr_script_missing|手機內建的辨識只認得拉丁、中文、日文、韓文和天城文字母，所以讀不了%1$s。請在上方選擇 AI 辨識。
+no_phone_voice|這支手機沒有%1$s的語音。你可以在手機的文字轉語音設定中新增。
+voice_not_started|手機語音無法啟動，請再試一次。
+engine_fallback|%1$s 沒有回應（%2$s），暫時由其他翻譯代替。
+hold_title|字幕消失後保留該行
+hold_next|直到下一行
+sw_chips_auto|點按面板前隱藏按鈕
+panel_settings|設定
+panel_off|關閉
+panel_off_done|Subtwin 已暫停。可在應用程式中重新開啟。
+tile_add|新增快速設定按鈕
+sec_show|面板顯示的內容
+sec_place|大小和位置
+sw_stand_in|我的翻譯失敗時由 Google 代替
+stand_in_hint|關閉：只由手機的離線翻譯代替。開啟：該行也會傳送給 Google，免費且不需金鑰。
+word_reading|發音
+phone_voice_settings|手機語音設定
+ocr_ai_no_model|此辨識方式需要 AI 模型，請在「翻譯」分頁中選擇。
+status_paused|Subtwin 已暫停

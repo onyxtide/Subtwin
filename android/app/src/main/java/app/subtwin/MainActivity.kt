@@ -46,6 +46,8 @@ class MainActivity : Activity() {
     private lateinit var tabScroll: HorizontalScrollView
     private lateinit var scroller: ScrollView
     private var tab = 0
+    /** onCreate has just drawn the page: onResume right after it need not. */
+    private var built = false
     // The skin's colours (Settings > About > Look), read once per screen build.
     private var skin = Skins.ALL[0]
     private val bg get() = skin.bg
@@ -58,7 +60,9 @@ class MainActivity : Activity() {
     private val line get() = skin.line
     private val io = Executors.newSingleThreadExecutor()
     private var testSpeaker: Speaker? = null
-    private val wordsListener: () -> Unit = { runOnUiThread { if (tab == 4) show(4, keepScroll = true) } }
+    private val wordsListener: () -> Unit = { runOnUiThread { if (tab == 4) refreshWords?.invoke() } }
+    /** Draws the list again without touching the fields: a word being typed used to be lost. */
+    private var refreshWords: (() -> Unit)? = null
     private var wordFilter = 0 // 0 all, 1 to study, 2 known
     private var wordsShown = 300
     /** Words tab: Select mode (tick several words), and the last removal that can be undone. */
@@ -84,25 +88,16 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Crash.install(this)
         prefs = Prefs(this)
         skin = Skins.get(prefs.uiSkin)
         Words.init(this)
         tab = savedInstanceState?.getInt("tab") ?: 0
+        savedInstanceState?.getStringArrayList("open")?.let { openSections.clear(); openSections.addAll(it) }
         @Suppress("DEPRECATION")
         window.statusBarColor = bg
         @Suppress("DEPRECATION")
         window.navigationBarColor = bg
-        // The app is dark whatever the phone's theme: in light mode Android drew a dark
-        // clock and battery on the dark header, where they could not be seen.
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.insetsController?.setSystemBarsAppearance(0,
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
-        } else {
-            @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility and
-                (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or (if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)).inv()
-        }
-
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(bg)
@@ -164,19 +159,36 @@ class MainActivity : Activity() {
         scroller = ScrollView(this).apply { addView(body) }
         root.addView(scroller, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        // The app is dark whatever the phone's theme: in light mode Android drew a dark
+        // clock and battery on the dark header, where they could not be seen.
+        // Only once the window has its content: before that, asking for the insets
+        // controller crashes on Android 11 and newer (0.9.2 could not be opened).
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.insetsController?.setSystemBarsAppearance(0,
+                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility and
+                (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or (if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)).inv()
+        }
         show(tab)
+        built = true
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt("tab", tab)
+        outState.putStringArrayList("open", ArrayList(openSections))
     }
 
     override fun onResume() {
         super.onResume()
         Words.listen(wordsListener)
         // Pair or voice may have changed from the panel while the app was in the background.
-        if (tab != 2) show(tab, keepScroll = true)
+        // Not while a field is being filled in: a key is often copied from another app.
+        if (built) built = false
+        else if (tab == 4) refreshWords?.invoke()
+        else if (tab != 2 && currentFocus !is EditText) show(tab, keepScroll = true)
     }
 
     override fun onPause() {
@@ -241,6 +253,14 @@ class MainActivity : Activity() {
         }
     }
 
+    /** Shows a dialog in the skin's colours; Android's own is grey. */
+    private fun dress(d: AlertDialog) {
+        d.show()
+        d.window?.setBackgroundDrawable(android.graphics.drawable.InsetDrawable(
+            GradientDrawable().apply { setColor(card); cornerRadius = dp(20).toFloat(); setStroke(dp(1), line) }, dp(16)))
+        for (w in listOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE)) d.getButton(w)?.apply { setTextColor(coral); isAllCaps = false }
+    }
+
     /** Asks where to save a file of [type] named [name], then [onActivityResult] writes it. */
     private fun saveAs(type: String, name: String, req: Int) {
         @Suppress("DEPRECATION")
@@ -301,6 +321,8 @@ class MainActivity : Activity() {
         tab = i
         buildTabs()
         body.removeAllViews()
+        previews.clear()
+        refreshWords = null
         when (i) {
             0 -> startTab()
             1 -> langsTab()
@@ -314,6 +336,104 @@ class MainActivity : Activity() {
     }
 
     // ---------------------------------------------------------------- helpers
+
+    /** Everything [build] adds goes into [box] instead of the page itself. */
+    private fun inside(box: LinearLayout, build: () -> Unit) {
+        val page = body
+        body = box
+        try {
+            build()
+        } finally {
+            body = page
+        }
+    }
+
+    /** Sections that are open. The first one is, so the page does not look empty. */
+    private val openSections = hashSetOf("show")
+
+    /** A title that opens and closes what is under it: the settings page was one endless list. */
+    private fun section(id: String, title: String, build: () -> Unit) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 0, 0, dp(10)) }
+        val arrow = TextView(this).apply { textSize = 18f; setTextColor(teal); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
+        val head = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(54)
+            background = RippleDrawable(ColorStateList.valueOf(line), null, android.graphics.drawable.ColorDrawable(Color.WHITE))
+            addView(TextView(this@MainActivity).apply { text = title; textSize = 17f; setTextColor(ink) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(arrow)
+        }
+        fun paint() {
+            val open = id in openSections
+            arrow.text = if (open) "\u2212" else "+"
+            box.visibility = if (open) View.VISIBLE else View.GONE
+            // Built when it is first opened.
+            if (open && box.childCount == 0) inside(box, build)
+            head.contentDescription = "$title, ${arrow.text}"
+        }
+        head.setOnClickListener {
+            if (!openSections.remove(id)) openSections.add(id)
+            paint()
+        }
+        divider()
+        body.addView(head)
+        body.addView(box)
+        paint()
+    }
+
+    /** A slider with its name and value, from [min] to [max] in steps of [step]. */
+    private fun slider(name: String, min: Int, max: Int, step: Int, value: Int, label: (Int) -> String, set: (Int) -> Unit) {
+        val head = para("$name: ${label(value)}", ink, 15f)
+        body.addView(styled(SeekBar(this)).apply {
+            this.max = (max - min) / step
+            progress = (value - min) / step
+            contentDescription = name
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
+                    if (!user) return
+                    val v = min + p * step
+                    set(v)
+                    head.text = "$name: ${label(v)}"
+                    changed()
+                }
+                override fun onStartTrackingTouch(s: SeekBar?) {}
+                override fun onStopTrackingTouch(s: SeekBar?) {}
+            })
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)))
+    }
+
+    /** A field that opens a searchable list of all languages: 85 are too many for a plain menu. */
+    private fun langButton(code: String, onPick: (String) -> Unit) {
+        lateinit var b: Button
+        b = addButton(Langs.label(code) + "  \u25be") {
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), 0) }
+            val list = android.widget.ListView(this)
+            val shown = ArrayList(Langs.ALL)
+            val ad = object : ArrayAdapter<Langs.Lang>(this, android.R.layout.simple_list_item_1, shown) {
+                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View =
+                    (super.getView(position, convertView, parent) as TextView).apply { text = Langs.label(shown[position].code); setTextColor(ink); textSize = 16f }
+            }
+            list.adapter = ad
+            inside(box) {
+                field(getString(R.string.words_search), "", plain = true) { q ->
+                    val k = q.trim().lowercase()
+                    shown.clear()
+                    shown.addAll(Langs.ALL.filter { k.isEmpty() || it.native.lowercase().contains(k) || it.en.lowercase().contains(k) || it.code.lowercase() == k })
+                    ad.notifyDataSetChanged()
+                }
+            }
+            box.addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(360), 1f))
+            val dlg = AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert).setView(box).setNegativeButton(R.string.cancel, null).create()
+            list.setOnItemClickListener { _, _, i, _ ->
+                shown.getOrNull(i)?.let { l ->
+                    onPick(l.code)
+                    b.text = Langs.label(l.code) + "  \u25be"
+                }
+                dlg.dismiss()
+            }
+            dress(dlg)
+        }
+    }
 
     private fun heading(s: String) = body.addView(TextView(this).apply {
         text = s
@@ -367,7 +487,7 @@ class MainActivity : Activity() {
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         thumbTintList = ColorStateList(states, intArrayOf(coral, skin.muted))
         trackTintList = ColorStateList(states, intArrayOf(Color.argb(136, Color.red(coral), Color.green(coral), Color.blue(coral)), skin.lineHi))
-        setOnCheckedChangeListener { _, b -> onChange(b); SubtwinService.instance?.refresh() }
+        setOnCheckedChangeListener { _, b -> onChange(b); changed() }
     })
 
     /** The app's own colours on a slider, not the phone theme's blue. */
@@ -437,9 +557,11 @@ class MainActivity : Activity() {
         sp.setPopupBackgroundDrawable(GradientDrawable().apply { setColor(card) })
         sp.setSelection(selected.coerceIn(0, labels.size - 1), false)
         sp.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            var first = true
+            // Only a real change counts: Android also reports the first position, but not always.
+            var last = sp.selectedItemPosition
             override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
-                if (first) { first = false; return }
+                if (pos == last) return
+                last = pos
                 onPick(pos)
             }
             override fun onNothingSelected(p: AdapterView<*>?) {}
@@ -468,117 +590,158 @@ class MainActivity : Activity() {
 
     private fun startTab() {
         val on = serviceOn()
-        para(getString(if (on) R.string.status_on else R.string.status_off), if (on) teal else coral, 17f)
-        if (!on) {
-            addButton(getString(R.string.open_accessibility), true) { open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-            // "Restricted settings" for apps not from a store came with Android 13.
-            if (Build.VERSION.SDK_INT >= 33) {
-                para(getString(R.string.restricted_hint))
-                addButton(getString(R.string.open_app_info)) {
-                    open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        // What Subtwin is doing right now, in one card with its switch.
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = GradientDrawable().apply { setColor(card); cornerRadius = dp(16).toFloat(); setStroke(dp(1), line) }
+        }
+        body.addView(box, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14); bottomMargin = dp(8) })
+        inside(box) {
+            val status = para("", ink, 17f)
+            fun paint() {
+                val live = on && prefs.enabled
+                status.text = getString(if (!on) R.string.status_off else if (live) R.string.status_on else R.string.status_paused)
+                status.setTextColor(if (live) teal else coral)
+            }
+            paint()
+            if (!on) {
+                addButton(getString(R.string.open_accessibility), true) { open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                // "Restricted settings" for apps not from a store came with Android 13.
+                if (Build.VERSION.SDK_INT >= 33) {
+                    para(getString(R.string.restricted_hint))
+                    addButton(getString(R.string.open_app_info)) {
+                        open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                    }
                 }
+            } else {
+                switch(getString(R.string.sw_enabled), prefs.enabled) { prefs.enabled = it; paint() }
             }
         }
         if (Build.VERSION.SDK_INT < 30) para(getString(R.string.old_android), coral)
-        para(getString(R.string.how_to), ink)
-        divider()
-        switch(getString(R.string.sw_enabled), prefs.enabled) { prefs.enabled = it }
-        switch(getString(R.string.sw_learn), prefs.showLearn) { prefs.showLearn = it }
-        switch(getString(R.string.sw_mine), prefs.showMine) { prefs.showMine = it }
-        switch(getString(R.string.sw_reading), prefs.showReading) { prefs.showReading = it }
-        switch(getString(R.string.sw_reading_unknown), prefs.readingUnknownOnly) { prefs.readingUnknownOnly = it }
-        switch(getString(R.string.sw_recall), prefs.blurNative) { prefs.blurNative = it; SubtwinService.instance?.refresh() }
-        switch(getString(R.string.sw_card_pause), prefs.cardPause) { prefs.cardPause = it }
-        switch(getString(R.string.sw_shadow_pause), prefs.shadowPause) { prefs.shadowPause = it }
-        para(getString(R.string.pause_hint), dim, 12f)
-        heading(getString(R.string.apps_title))
-        para(getString(R.string.apps_hint))
-        // One switch per app (bilibili has three packages, one switch).
-        SubtwinService.NAMES.entries.groupBy({ it.value }, { it.key }).forEach { (name, pkgs) ->
-            switch(name, pkgs.none { it in prefs.appOff }) { on ->
-                prefs.appOff = if (on) prefs.appOff - pkgs.toSet() else prefs.appOff + pkgs
+        para(getString(R.string.how_to))
+        if (Build.VERSION.SDK_INT >= 33) addButton(getString(R.string.tile_add)) { addTile() }
+        section("show", getString(R.string.sec_show)) {
+            preview()
+            switch(getString(R.string.sw_learn), prefs.showLearn) { prefs.showLearn = it }
+            switch(getString(R.string.sw_mine), prefs.showMine) { prefs.showMine = it }
+            switch(getString(R.string.sw_reading), prefs.showReading) { prefs.showReading = it }
+            switch(getString(R.string.sw_reading_unknown), prefs.readingUnknownOnly) { prefs.readingUnknownOnly = it }
+            switch(getString(R.string.sw_recall), prefs.blurNative) { prefs.blurNative = it }
+            switch(getString(R.string.sw_chips_auto), prefs.chipsAuto) { prefs.chipsAuto = it }
+            para(getString(R.string.hold_title), ink, 15f)
+            val holds = listOf(0, 2000, 5000, -1)
+            spinner(holds.map { if (it == 0) getString(R.string.tone_off) else if (it < 0) getString(R.string.hold_next) else getString(R.string.secs_value, it / 1000) },
+                holds.indexOf(prefs.holdMs).takeIf { it >= 0 } ?: 1) { prefs.holdMs = holds[it] }
+            switch(getString(R.string.sw_card_pause), prefs.cardPause) { prefs.cardPause = it }
+            switch(getString(R.string.sw_shadow_pause), prefs.shadowPause) { prefs.shadowPause = it }
+            para(getString(R.string.pause_hint), dim, 12f)
+            para(getString(R.string.copy_hint), dim, 12f)
+            para(getString(R.string.phrase_hint), dim, 12f)
+        }
+        section("style", getString(R.string.style_title)) { lineStyle() }
+        section("place", getString(R.string.sec_place)) {
+            preview()
+            slider(getString(R.string.text_size), 12, 40, 1, prefs.textSize, { getString(R.string.text_size_value, it) }) { prefs.textSize = it }
+            slider(getString(R.string.panel_width), 40, 100, 5, prefs.panelWidth, { getString(R.string.percent_value, it) }) { prefs.panelWidth = it }
+            slider(getString(R.string.bg_opacity), 0, 100, 5, prefs.bgOpacity, { getString(R.string.percent_value, it) }) { prefs.bgOpacity = it }
+            addButton(getString(R.string.reset_position)) {
+                prefs.resetOverlayY()
+                changed()
+                toast(getString(R.string.reset_position_done))
             }
         }
-        ocrOptions()
-        lineStyle()
-        heading(getString(R.string.tone_colors))
-        val tones = listOf("off", "pinyin", "both")
-        spinner(
-            listOf(getString(R.string.tone_off), getString(R.string.tone_pinyin), getString(R.string.tone_both)),
-            tones.indexOf(prefs.toneColors).coerceAtLeast(0)
-        ) {
-            prefs.toneColors = tones[it]
-            SubtwinService.instance?.refresh()
-        }
-        heading(getString(R.string.text_size))
-        val sizeLabel = para(getString(R.string.text_size_value, prefs.textSize), ink)
-        body.addView(styled(SeekBar(this)).apply {
-            // 12 to 40, the same range as pinching the subtitles.
-            max = 28
-            progress = (prefs.textSize - 12).coerceIn(0, 28)
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
-                    prefs.textSize = p + 12
-                    sizeLabel.text = getString(R.string.text_size_value, p + 12)
-                    SubtwinService.instance?.refresh()
+        section("apps", getString(R.string.apps_title)) {
+            para(getString(R.string.apps_hint))
+            // One switch per app (bilibili has three packages, one switch).
+            SubtwinService.NAMES.entries.groupBy({ it.value }, { it.key }).forEach { (name, pkgs) ->
+                switch(name, pkgs.none { it in prefs.appOff }) { on ->
+                    prefs.appOff = if (on) prefs.appOff - pkgs.toSet() else prefs.appOff + pkgs
                 }
-                override fun onStartTrackingTouch(s: SeekBar?) {}
-                override fun onStopTrackingTouch(s: SeekBar?) {}
-            })
-        })
-        heading(getString(R.string.panel_width))
-        val widthLabel = para(getString(R.string.percent_value, prefs.panelWidth), ink)
-        body.addView(styled(SeekBar(this)).apply {
-            max = 12
-            progress = (prefs.panelWidth - 40) / 5
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
-                    if (!user) return
-                    prefs.panelWidth = 40 + p * 5
-                    widthLabel.text = getString(R.string.percent_value, prefs.panelWidth)
-                    SubtwinService.instance?.refresh()
-                }
-                override fun onStartTrackingTouch(s: SeekBar?) {}
-                override fun onStopTrackingTouch(s: SeekBar?) {}
-            })
-        })
-        heading(getString(R.string.bg_opacity))
-        val opLabel = para(getString(R.string.percent_value, prefs.bgOpacity), ink)
-        body.addView(styled(SeekBar(this)).apply {
-            max = 20
-            progress = prefs.bgOpacity / 5
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
-                    prefs.bgOpacity = p * 5
-                    opLabel.text = getString(R.string.percent_value, p * 5)
-                    SubtwinService.instance?.refresh()
-                }
-                override fun onStartTrackingTouch(s: SeekBar?) {}
-                override fun onStopTrackingTouch(s: SeekBar?) {}
-            })
-        })
-        addButton(getString(R.string.reset_position)) {
-            prefs.resetOverlayY()
-            SubtwinService.instance?.refresh()
-            toast(getString(R.string.reset_position_done))
+            }
         }
-        heading(getString(R.string.diag_title))
-        switch(getString(R.string.sw_diag), prefs.diag) { prefs.diag = it }
-        para(getString(R.string.diag_hint))
-        addButton(getString(R.string.share_diag)) {
-            val text = SubtwinService.diagnostics().ifBlank { getString(R.string.diag_empty) }
-            open(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "Subtwin diagnostics")
-                putExtra(Intent.EXTRA_TEXT, "Subtwin ${packageManager.getPackageInfo(packageName, 0).versionName}, " +
-                    "Android ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL}\n\n$text")
-            }, getString(R.string.share_diag)))
+        section("ocr", getString(R.string.ocr_title)) { ocrOptions() }
+        section("diag", getString(R.string.diag_title)) {
+            switch(getString(R.string.sw_diag), prefs.diag) { prefs.diag = it }
+            para(getString(R.string.diag_hint))
+            addButton(getString(R.string.share_diag)) {
+                val crash = Crash.last(this)
+                val text = SubtwinService.diagnostics().ifBlank { getString(R.string.diag_empty) } +
+                    if (crash.isNotBlank()) "\n\nLast crash: $crash" else ""
+                open(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "Subtwin diagnostics")
+                    putExtra(Intent.EXTRA_TEXT, "Subtwin ${packageManager.getPackageInfo(packageName, 0).versionName}, " +
+                        "Android ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL}\n\n$text")
+                }, getString(R.string.share_diag)))
+            }
         }
+    }
+
+    /** Android 13+: asks to put the Subtwin button into the quick settings. */
+    @androidx.annotation.RequiresApi(33)
+    private fun addTile() {
+        try {
+            getSystemService(android.app.StatusBarManager::class.java).requestAddTileService(
+                android.content.ComponentName(this, SubtwinTile::class.java), getString(R.string.app_name),
+                android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_tile), mainExecutor) {}
+        } catch (_: Exception) {
+            toast(getString(R.string.no_app))
+        }
+    }
+
+    // A panel with a sample line, drawn by the same code as the one over the video.
+    private val previews = ArrayList<OverlayView>()
+
+    private fun preview() {
+        val o = OverlayView(this, prefs, preview = true)
+        val frame = android.widget.FrameLayout(this).apply {
+            // Something like a video behind it, so colours, outline and background can be judged.
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(62, 92, 118), Color.rgb(176, 140, 104), Color.rgb(48, 62, 54))).apply { cornerRadius = dp(12).toFloat() }
+            setPadding(dp(8), dp(14), dp(8), dp(14))
+            clipToOutline = true
+        }
+        frame.addView(o, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        body.addView(frame, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6); bottomMargin = dp(6) })
+        o.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        o.voiceOnLabel = getString(R.string.chip_voice_on)
+        o.voiceOffLabel = getString(R.string.chip_voice_off)
+        o.linesLabel = getString(R.string.chip_lines)
+        o.tapToShowLabel = getString(R.string.tap_to_show)
+        previews.add(o)
+        syncPreview(o)
+    }
+
+    private fun syncPreview(o: OverlayView) {
+        val pair = prefs.pair
+        o.pairLabel = "${pair.learn.substringBefore('-').uppercase()} > ${pair.mine.substringBefore('-').uppercase()}"
+        o.voiceOn = prefs.ttsOn
+        o.mineHidden = prefs.blurNative
+        o.mineText = if (prefs.showMine) Sample.line(pair.mine) else ""
+        o.showReadingFor = { t -> prefs.showReading && (!prefs.readingUnknownOnly || !Words.isKnown(t.text, pair.learn)) }
+        if (!prefs.showLearn && prefs.showMine) o.learnTokens = emptyList()
+        else if (o.learnTokens.isEmpty()) io.execute {
+            val t = Sample.tokens(this, pair.learn)
+            runOnUiThread {
+                o.learnTokens = t
+                o.requestLayout()
+                o.invalidate()
+            }
+        }
+        o.requestLayout()
+        o.invalidate()
+    }
+
+    /** A setting changed: the previews here and the panel over the video. */
+    private fun changed() {
+        previews.forEach { syncPreview(it) }
+        SubtwinService.instance?.refresh()
     }
 
     /** The extension's Line style: presets, colours, outline, order and font. */
     private fun lineStyle() {
-        heading(getString(R.string.style_title))
+        preview()
         val presets = listOf("default", "cinema", "contrast", "warm")
         val presetNames = listOf(R.string.style_default, R.string.style_cinema, R.string.style_contrast, R.string.style_warm).map { getString(it) }
         val cur = presets.indexOf(prefs.stylePreset)
@@ -590,23 +753,36 @@ class MainActivity : Activity() {
         }
         // A short palette: the extension's preset colours and a few more that read well on video.
         val colours = listOf(
-            0xFFFFFFFF.toInt(), 0xFFFFD166.toInt(), 0xFFFFE98A.toInt(), 0xFFFFFF00.toInt(), 0xFFFFC857.toInt(),
-            0xFF5CC8C8.toInt(), 0xFF8FE388.toInt(), 0xFFF2766B.toInt(), 0xFFB9B3D6.toInt(), 0xFFF3ECE4.toInt(),
+            0xFFFFFFFF.toInt() to R.string.col_white, 0xFFFFD166.toInt() to R.string.col_gold, 0xFFFFE98A.toInt() to R.string.col_pale_yellow,
+            0xFFFFFF00.toInt() to R.string.col_yellow, 0xFFFFC857.toInt() to R.string.col_amber, 0xFF5CC8C8.toInt() to R.string.col_teal,
+            0xFF8FE388.toInt() to R.string.col_green, 0xFFF2766B.toInt() to R.string.col_coral, 0xFFB9B3D6.toInt() to R.string.col_lilac,
+            0xFFF3ECE4.toInt() to R.string.col_cream,
         )
-        val names = listOf(
-            R.string.col_white, R.string.col_gold, R.string.col_pale_yellow, R.string.col_yellow, R.string.col_amber,
-            R.string.col_teal, R.string.col_green, R.string.col_coral, R.string.col_lilac, R.string.col_cream,
-        ).map { getString(it) }
         fun colourPicker(label: Int, value: Int, set: (Int) -> Unit) {
             para(getString(label))
-            val i = colours.indexOf(value)
-            spinner(names + if (i < 0) listOf(getString(R.string.style_custom)) else emptyList(), if (i < 0) colours.size else i) { k ->
-                if (k < colours.size && colours[k] != value) {
-                    set(colours[k])
-                    prefs.stylePreset = "custom"
-                    SubtwinService.instance?.refresh()
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            for ((col, name) in colours) row.addView(android.widget.FrameLayout(this).apply {
+                contentDescription = getString(name)
+                isSelected = col == value
+                val dot = View(this@MainActivity).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(col)
+                    }
                 }
-            }
+                addView(dot, android.widget.FrameLayout.LayoutParams(dp(28), dp(28), Gravity.CENTER))
+                // The one in use has a ring.
+                if (col == value) background = android.graphics.drawable.InsetDrawable(GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setStroke(dp(2), coral)
+                }, dp(4))
+                setOnClickListener {
+                    set(col)
+                    prefs.stylePreset = "custom"
+                    show(0, keepScroll = true)
+                }
+            }, LinearLayout.LayoutParams(dp(46), dp(46)))
+            body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(row) })
         }
         colourPicker(R.string.style_learn_colour, prefs.learnColor) { prefs.learnColor = it }
         colourPicker(R.string.style_mine_colour, prefs.mineColor) { prefs.mineColor = it }
@@ -618,10 +794,17 @@ class MainActivity : Activity() {
             R.string.font_mono, R.string.font_casual, R.string.font_cursive).map { getString(it) }
         spinner(fontNames, fonts.indexOf(prefs.font).coerceAtLeast(0)) { i ->
             prefs.font = fonts[i]
-            SubtwinService.instance?.refresh()
+            changed()
         }
-        para(getString(R.string.copy_hint), dim, 12f)
-        para(getString(R.string.phrase_hint), dim, 12f)
+        para(getString(R.string.tone_colors))
+        val tones = listOf("off", "pinyin", "both")
+        spinner(
+            listOf(getString(R.string.tone_off), getString(R.string.tone_pinyin), getString(R.string.tone_both)),
+            tones.indexOf(prefs.toneColors).coerceAtLeast(0)
+        ) {
+            prefs.toneColors = tones[it]
+            changed()
+        }
     }
 
     private fun link(label: String, url: String) = addButton(label) { open(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -702,16 +885,15 @@ class MainActivity : Activity() {
             divider()
         }
         heading(getString(R.string.pair_add))
-        val labels = Langs.ALL.map { Langs.label(it.code) }
         val device = Locale.getDefault().language
-        var mine = Langs.ALL.indexOfFirst { Langs.same(it.code, device) }.let { if (it >= 0) it else Langs.ALL.indexOfFirst { l -> l.code == "en" } }
-        var learn = Langs.ALL.indexOfFirst { it.code == if (Langs.same(device, "en")) "es" else "en" }.coerceAtLeast(0)
+        var mine = Langs.get(device)?.code ?: "en"
+        var learn = if (Langs.same(device, "en")) "es" else "en"
         para(getString(R.string.pair_learn))
-        spinner(labels, learn) { learn = it }
+        langButton(learn) { learn = it }
         para(getString(R.string.pair_mine))
-        spinner(labels, mine) { mine = it }
+        langButton(mine) { mine = it }
         addButton(getString(R.string.pair_add), true) {
-            val np = Prefs.Pair(Langs.ALL[learn].code, Langs.ALL[mine].code)
+            val np = Prefs.Pair(learn, mine)
             when {
                 Langs.same(np.learn, np.mine) -> toast(getString(R.string.pair_same))
                 prefs.pairs.any { it == np } -> toast(getString(R.string.pair_exists))
@@ -729,7 +911,8 @@ class MainActivity : Activity() {
         keyUrl: String, models: List<String> = emptyList(), voice: String? = null,
         sites: List<Providers.Site> = emptyList(), modelNote: String = "", tr: Providers.Tr? = null,
         voices: List<String> = emptyList(), regionField: Boolean = false, hasModel: Boolean = true,
-    ) {
+    ): EditText? {
+        var voiceField: EditText? = null
         val llm = kind == "llm" || kind == "openai-speech"
         var serverField: EditText? = null
         if (sites.isNotEmpty()) {
@@ -772,8 +955,10 @@ class MainActivity : Activity() {
                             r.onSuccess { ids ->
                                 if (ids.isEmpty()) para(getString(R.string.no_models), coral, 13f, list)
                                 para(getString(R.string.tap_model), dim, 12f, list)
+                                val rows = ArrayList<TextView>()
                                 for (m in ids.take(150)) {
                                     list.addView(TextView(this).apply {
+                                        rows.add(this)
                                         text = m
                                         textSize = 14f
                                         setTextColor(if (m == prefs.model(id)) gold else ink)
@@ -781,6 +966,7 @@ class MainActivity : Activity() {
                                         setOnClickListener {
                                             prefs.setModel(id, m)
                                             modelField.setText(m)
+                                            rows.forEach { it.setTextColor(if (it === this) gold else ink) }
                                         }
                                     })
                                 }
@@ -793,14 +979,17 @@ class MainActivity : Activity() {
         }
         if (voice != null) {
             val vf = field(getString(R.string.voice), prefs.voice(id), if (voice.isNotBlank()) getString(R.string.default_value, voice) else "") { prefs.setVoice(id, it) }
+            voiceField = vf
             if (voices.isNotEmpty()) {
                 // Suggested voices: tap one to pick it, then Test to hear it.
                 para(getString(R.string.tap_voice), dim, 12f)
                 val flow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                 var row: LinearLayout? = null
+                val cells = ArrayList<TextView>()
                 voices.forEachIndexed { i, v ->
                     if (i % 2 == 0) row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }.also { flow.addView(it) }
                     row!!.addView(TextView(this).apply {
+                        cells.add(this)
                         text = v.removeSuffix("MultilingualNeural")
                         textSize = 13f
                         setTextColor(if (v == prefs.voice(id).ifBlank { voice }) gold else ink)
@@ -808,6 +997,7 @@ class MainActivity : Activity() {
                         setOnClickListener {
                             prefs.setVoice(id, v)
                             vf.setText(v)
+                            cells.forEach { it.setTextColor(if (it === this) gold else ink) }
                         }
                     }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 }
@@ -815,6 +1005,7 @@ class MainActivity : Activity() {
             }
         }
         if (keyUrl.isNotBlank()) addButton(getString(R.string.get_key)) { open(Intent(Intent.ACTION_VIEW, Uri.parse(keyUrl))) }
+        return voiceField
     }
 
     private fun trBlock(p: Providers.Tr) = providerBlock(
@@ -833,7 +1024,14 @@ class MainActivity : Activity() {
         when (p.kind) {
             "google" -> para(getString(R.string.google_note))
             "device" -> para(getString(R.string.device_note))
-            else -> trBlock(p)
+            else -> {
+                trBlock(p)
+                // A model on your own computer keeps the lines there: Google never steps in for it.
+                if (p.id !in Translator.LOCAL_AI) {
+                    switch(getString(R.string.sw_stand_in), prefs.standIn) { prefs.standIn = it }
+                    para(getString(R.string.stand_in_hint), dim, 12f)
+                }
+            }
         }
         val result = TextView(this)
         addButton(getString(R.string.test), true) {
@@ -872,11 +1070,12 @@ class MainActivity : Activity() {
 
     /** Netflix, Crunchyroll and the other apps are read from the picture: which reader, which letters, which area. */
     private fun ocrOptions() {
-        heading(getString(R.string.ocr_title))
         val engines = listOf("local", "ai")
         spinner(listOf(getString(R.string.ocr_local), getString(R.string.ocr_ai)), engines.indexOf(prefs.ocrEngine).coerceAtLeast(0)) {
             prefs.ocrEngine = engines[it]
+            show(0, keepScroll = true)
         }
+        if (prefs.ocrEngine == "ai" && Translator(prefs).aiModel() == null) para(getString(R.string.ocr_ai_no_model), coral, 13f)
         para(getString(R.string.ocr_ai_hint), dim, 12f)
         // The phone's reader knows Latin, Chinese, Japanese, Korean and Devanagari only.
         val learnBase = prefs.pair.learn.substringBefore('-').lowercase()
@@ -915,26 +1114,42 @@ class MainActivity : Activity() {
         }
         val p = Providers.tts(prefs.ttsProvider)
         val out = TextView(this).apply { setTextColor(dim); textSize = 13f; setTextIsSelectable(true) }
-        if (p.kind != "phone") {
-            providerBlock(
+        if (p.kind == "phone") {
+            addButton(getString(R.string.phone_voice_settings)) { open(Intent("com.android.settings.TTS_SETTINGS")) }
+        } else {
+            val vf = providerBlock(
                 p.id, p.kind, p.needsKey, p.editableBase, p.baseUrl, p.defaultModel, p.keyUrl, p.models, voice = p.defaultVoice,
                 sites = p.sites, voices = p.voices, regionField = p.needsRegion, hasModel = p.hasModel,
             )
             if (p.kind == "elevenlabs") {
+                val mineBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                 addButton(getString(R.string.load_voices)) {
-                    out.setTextColor(dim)
-                    out.text = "…"
+                    mineBox.removeAllViews()
+                    para("…", dim, 13f, mineBox)
                     io.execute {
-                        val r = try {
-                            val v = speaker().elevenVoices(prefs.key(p.id))
-                            if (prefs.voice(p.id).isBlank() && v.isNotEmpty()) prefs.setVoice(p.id, v[0].first)
-                            v.joinToString("\n") { "${it.second}: ${it.first}" }
-                        } catch (e: Exception) {
-                            "⚠ ${e.message}"
+                        val r = runCatching { speaker().elevenVoices(prefs.key(p.id)) }
+                        runOnUiThread {
+                            mineBox.removeAllViews()
+                            r.onSuccess { found ->
+                                if (prefs.voice(p.id).isBlank() && found.isNotEmpty()) vf?.setText(found[0].first)
+                                para(getString(R.string.tap_voice), dim, 12f, mineBox)
+                                val rows = ArrayList<TextView>()
+                                for ((id, name) in found) mineBox.addView(TextView(this).apply {
+                                    rows.add(this)
+                                    text = name
+                                    textSize = 15f
+                                    setTextColor(if (id == prefs.voice(p.id)) gold else ink)
+                                    setPadding(0, dp(10), 0, dp(10))
+                                    setOnClickListener {
+                                        vf?.setText(id)
+                                        rows.forEach { it.setTextColor(if (it === this) gold else ink) }
+                                    }
+                                })
+                            }.onFailure { para("⚠ ${it.message}", coral, 13f, mineBox) }
                         }
-                        runOnUiThread { out.text = r }
                     }
                 }
+                body.addView(mineBox)
             }
         }
         addButton(getString(R.string.test), true) {
@@ -998,39 +1213,17 @@ class MainActivity : Activity() {
     }
 
     private fun wordsTab() {
-        val all = Words.all()
-        // Backup and restore: the same file as the extension, so words move between
-        // Chrome and the phone (and survive a new phone).
-        val files = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val day = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(java.util.Date())
-        // Also with no words: the backup keeps the settings too.
-        run {
-            files.addView(button(getString(R.string.backup_save)) { saveAs("application/json", "subtwin-backup-$day.json", REQ_BACKUP) },
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-        }
-        files.addView(button(getString(R.string.backup_load)) {
-            @Suppress("DEPRECATION")
-            try {
-                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "application/octet-stream"))
-                }, REQ_RESTORE)
-            } catch (_: ActivityNotFoundException) {
-                toast(getString(R.string.no_app))
-            }
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
-        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(files) })
-        para(getString(R.string.backup_hint), dim, 12f)
-        para(getString(R.string.backup_settings_hint), dim, 12f)
+        fun wrap() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) }
+        fun strip(row: LinearLayout) = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(row) }
+        fun row() = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(6), 0, 0) }
         // Add a word by hand: saved to study (or as known in the Known list), its
         // meaning and reading filled in the background.
         heading(getString(R.string.word_add_title))
         var typed = ""
         val addField = field(getString(R.string.word_add_hint, Langs.label(prefs.pair.learn)), "", plain = true) { typed = it }
-        addButton(getString(R.string.word_add_btn), true) {
+        fun add() {
             val w = typed.trim()
-            if (w.isEmpty()) return@addButton
+            if (w.isEmpty()) return
             val pair = prefs.pair
             val known = wordFilter == 2
             Words.save(w, pair.learn, "", "", known)
@@ -1041,84 +1234,148 @@ class MainActivity : Activity() {
                 if (Langs.isZh(pair.learn)) ZhDict.load(this)
                 val rd = if (Langs.isZh(pair.learn)) ZhDict.segment(w).mapNotNull { it.reading }.joinToString(" ")
                 else if (Translit.needsReading(w)) Translit.romanize(w, pair.learn) else ""
-                if (tr.isNotBlank() || rd.isNotBlank()) Words.save(w, pair.learn, rd, tr, known)
+                // Marked or removed while the translation was on its way: that stays as it is.
+                Words.find(w, pair.learn)?.let { now -> if (tr.isNotBlank() || rd.isNotBlank()) Words.save(w, pair.learn, rd, tr, now.known) }
             }
         }
-        if (System.currentTimeMillis() < undoUntil && undoWords.isNotEmpty()) {
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(10), 0, 0) }
-            row.addView(TextView(this).apply {
-                text = getString(R.string.words_removed, undoWords.size)
-                setTextColor(gold)
-                textSize = 14f
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            row.addView(button(getString(R.string.undo), primary = true) {
-                Words.putBack(undoWords)
-                undoWords = emptyList()
-                undoUntil = 0L
-                show(4, keepScroll = true)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
-            body.addView(row)
-        }
-        if (all.isEmpty()) {
-            para(getString(R.string.words_empty), dim, 15f)
-            return
-        }
-        val exports = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(6), 0, 0) }
-        exports.addView(button(getString(R.string.words_export), primary = true) { saveAs("text/csv", "subtwin-words.csv", REQ_CSV) },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-        exports.addView(button(getString(R.string.words_anki)) { saveAs("text/plain", "subtwin-anki.txt", REQ_ANKI) },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
-        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(exports) })
-        // filter and search
-        val filters = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(8), 0, 0) }
-        listOf(R.string.words_all, R.string.words_study, R.string.words_known).forEachIndexed { i, res ->
-            filters.addView(button(getString(res), primary = i == wordFilter) { wordFilter = i; show(4) },
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-        }
-        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(filters) })
-        // Select several, then mark or remove them; or clear the whole list shown.
-        val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(6), 0, 0) }
-        tools.addView(button(getString(if (selecting) R.string.words_select_done else R.string.words_select), primary = selecting) {
-            selecting = !selecting
-            selected.clear()
-            show(4, keepScroll = true)
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-        if (selecting) {
-            tools.addView(button(getString(R.string.words_select_all)) {
-                selected.addAll(shownWords(all))
-                show(4, keepScroll = true)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-            tools.addView(button(getString(R.string.words_known)) {
-                // Cleared first: setKnown redraws the list, which must not show the ticks again.
-                val pick = selected.toList(); selected.clear(); Words.setKnown(pick, true)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-            tools.addView(button(getString(R.string.words_study)) {
-                val pick = selected.toList(); selected.clear(); Words.setKnown(pick, false)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-            tools.addView(button(getString(R.string.remove)) { removeWithUndo(selected.toList()) },
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(6) })
-        } else {
-            tools.addView(button(getString(R.string.words_clear)) {
-                val shown = shownWords(all)
-                if (shown.isEmpty()) return@button
-                AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                    .setMessage(getString(R.string.words_clear_q, shown.size))
-                    .setPositiveButton(R.string.words_clear) { _, _ -> removeWithUndo(shown) }
-                    .setNegativeButton(R.string.cancel, null)
-                    .show()
-            }.apply { setTextColor(coral) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
-        }
-        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(tools) })
+        addField.setOnEditorActionListener { _, _, _ -> add(); true }
+        addButton(getString(R.string.word_add_btn), true) { add() }
+
+        val undoBox = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(10), 0, 0) }
+        body.addView(undoBox)
+        val empty = para(getString(R.string.words_empty), dim, 15f)
+        // Everything about the list. Hidden while there are no words.
+        val lower = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, 0) }
+        body.addView(lower)
+        val filters = row()
+        lower.addView(strip(filters))
+        val tools = row()
+        lower.addView(strip(tools))
         val listBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         // Redrawn once typing pauses, not on every letter.
-        val refill = Runnable { fillWords(listBox, all) }
-        field(getString(R.string.words_search), wordQuery, plain = true) { q ->
-            wordQuery = q
-            listBox.removeCallbacks(refill)
-            listBox.postDelayed(refill, 200)
+        val refill = Runnable { fillWords(listBox) }
+        inside(lower) {
+            field(getString(R.string.words_search), wordQuery, plain = true) { q ->
+                wordQuery = q
+                listBox.removeCallbacks(refill)
+                listBox.postDelayed(refill, 200)
+            }
         }
-        body.addView(listBox)
-        fillWords(listBox, all)
+        lower.addView(listBox)
+
+        fun draw() {
+            val all = Words.all()
+            undoBox.removeAllViews()
+            if (System.currentTimeMillis() < undoUntil && undoWords.isNotEmpty()) {
+                undoBox.addView(TextView(this).apply {
+                    text = getString(R.string.words_removed, undoWords.size)
+                    setTextColor(gold)
+                    textSize = 14f
+                }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                undoBox.addView(button(getString(R.string.undo), primary = true) {
+                    val back = undoWords
+                    undoWords = emptyList()
+                    undoUntil = 0L
+                    Words.putBack(back)
+                    refreshWords?.invoke()
+                }, wrap())
+            }
+            empty.visibility = if (all.isEmpty()) View.VISIBLE else View.GONE
+            lower.visibility = if (all.isEmpty()) View.GONE else View.VISIBLE
+            filters.removeAllViews()
+            listOf(R.string.words_all, R.string.words_study, R.string.words_known).forEachIndexed { i, res ->
+                filters.addView(button(getString(res), primary = i == wordFilter) { wordFilter = i; wordsShown = 300; refreshWords?.invoke() }, wrap())
+            }
+            // Select several, then mark or remove them; or clear the whole list shown.
+            tools.removeAllViews()
+            tools.addView(button(getString(if (selecting) R.string.words_select_done else R.string.words_select), primary = selecting) {
+                selecting = !selecting
+                selected.clear()
+                refreshWords?.invoke()
+            }, wrap())
+            if (selecting) {
+                tools.addView(button(getString(R.string.words_select_all)) {
+                    selected.addAll(shownWords(Words.all()))
+                    refreshWords?.invoke()
+                }, wrap())
+                fun mark(known: Boolean) {
+                    // Cleared first: setKnown redraws the list, which must not show the ticks again.
+                    val pick = selected.toList()
+                    selected.clear()
+                    Words.setKnown(pick, known)
+                }
+                tools.addView(button(getString(R.string.words_known)) { mark(true) }, wrap())
+                tools.addView(button(getString(R.string.words_study)) { mark(false) }, wrap())
+                tools.addView(button(getString(R.string.remove)) { removeWithUndo(selected.toList()) }, wrap())
+            } else {
+                tools.addView(button(getString(R.string.words_clear)) {
+                    val shown = shownWords(Words.all())
+                    if (shown.isEmpty()) return@button
+                    AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                        .setMessage(getString(R.string.words_clear_q, shown.size))
+                        .setPositiveButton(R.string.words_clear) { _, _ -> removeWithUndo(shown) }
+                        .setNegativeButton(R.string.cancel, null)
+                        .create().let { dress(it) }
+                }.apply { setTextColor(coral) }, wrap())
+            }
+            fillWords(listBox)
+        }
+        refreshWords = { draw() }
+        draw()
+
+        // Backup and restore: the same file as the extension, so words move between
+        // Chrome and the phone (and survive a new phone). Also with no words: the
+        // backup keeps the settings too.
+        val filesAt = body.indexOfChild(undoBox)
+        val files = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        body.addView(files, filesAt)
+        inside(files) {
+            section("backup", getString(R.string.backup_save)) {
+                val day = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(java.util.Date())
+                val save = row()
+                save.addView(button(getString(R.string.backup_save), primary = true) { saveAs("application/json", "subtwin-backup-$day.json", REQ_BACKUP) }, wrap())
+                save.addView(button(getString(R.string.backup_load)) {
+                    @Suppress("DEPRECATION")
+                    try {
+                        startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "application/octet-stream"))
+                        }, REQ_RESTORE)
+                    } catch (_: ActivityNotFoundException) {
+                        toast(getString(R.string.no_app))
+                    }
+                }, wrap())
+                body.addView(strip(save))
+                para(getString(R.string.backup_hint), dim, 12f)
+                para(getString(R.string.backup_settings_hint), dim, 12f)
+                val exports = row()
+                exports.addView(button(getString(R.string.words_export)) { saveAs("text/csv", "subtwin-words.csv", REQ_CSV) }, wrap())
+                exports.addView(button(getString(R.string.words_anki)) { saveAs("text/plain", "subtwin-anki.txt", REQ_ANKI) }, wrap())
+                body.addView(strip(exports))
+            }
+            divider()
+        }
+    }
+
+    /** A saved word: its reading and meaning can be corrected, and it can be marked known. */
+    private fun editWord(w: Words.Word) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(16), dp(24), 0) }
+        var reading = w.reading
+        var meaning = w.translation
+        var known = w.known
+        inside(box) {
+            para(w.word, ink, 24f).typeface = Typeface.DEFAULT_BOLD
+            field(getString(R.string.word_reading), reading, plain = true) { reading = it }
+            field(getString(R.string.card_meaning).replaceFirstChar { it.uppercase() }, meaning, plain = true) { meaning = it }
+            switch(getString(R.string.card_known), known) { known = it }
+            if (w.ctx.isNotBlank()) para(if (w.ctxTr.isNotBlank()) "${w.ctx}\n${w.ctxTr}" else w.ctx, dim, 13f)
+        }
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setView(ScrollView(this).apply { addView(box) })
+            .setPositiveButton(R.string.card_save) { _, _ -> Words.edit(w, reading, meaning, known) }
+            .setNegativeButton(R.string.cancel, null)
+            .create().let { dress(it) }
     }
 
     /** The words the filter and the search show right now. */
@@ -1138,12 +1395,12 @@ class MainActivity : Activity() {
         selected.clear()
         Words.removeAll(words)
         // The Undo row goes away by itself after 5 seconds.
-        scroller.postDelayed({ if (tab == 4 && System.currentTimeMillis() >= undoUntil) show(4, keepScroll = true) }, 5100)
+        scroller.postDelayed({ if (tab == 4 && System.currentTimeMillis() >= undoUntil) refreshWords?.invoke() }, 5100)
     }
 
-    private fun fillWords(box: LinearLayout, all: List<Words.Word>) {
+    private fun fillWords(box: LinearLayout) {
         box.removeAllViews()
-        val shown = shownWords(all)
+        val shown = shownWords(Words.all())
         para(getString(R.string.words_count, shown.size), dim, 12f, box)
         var lastLang = ""
         // A long list is drawn in pages: thousands of rows at once froze the screen.
@@ -1169,7 +1426,11 @@ class MainActivity : Activity() {
                 buttonTintList = ColorStateList.valueOf(coral)
                 setOnCheckedChangeListener { _, b -> if (b) selected.add(w) else selected.remove(w) }
             })
-            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            val col = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                background = RippleDrawable(ColorStateList.valueOf(line), null, android.graphics.drawable.ColorDrawable(Color.WHITE))
+                setOnClickListener { editWord(w) }
+            }
             col.addView(TextView(this).apply {
                 text = w.word
                 textSize = 22f
@@ -1186,22 +1447,28 @@ class MainActivity : Activity() {
             })
             row.addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             if (w.known) row.addView(TextView(this).apply { text = getString(R.string.known_badge); textSize = 12f; setTextColor(dim); setPadding(dp(6), 0, dp(6), 0) })
-            row.addView(button("▶") { speaker().speakWord(w.word, w.lang) }.apply {
+            row.addView(button("▶\ufe0e") {
+                speaker().apply {
+                    fallback = true
+                    onError = { msg -> runOnUiThread { toast(msg) } }
+                    speakWord(w.word, w.lang)
+                }
+            }.apply {
                 contentDescription = getString(R.string.card_listen)
-            }, LinearLayout.LayoutParams(dp(48), dp(44)).apply { marginEnd = dp(4) })
+            }, LinearLayout.LayoutParams(dp(56), dp(44)).apply { marginEnd = dp(4) })
             row.addView(button("✕") {
                 AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
                     .setMessage(getString(R.string.words_remove_q, w.word))
-                    .setPositiveButton(R.string.remove) { _, _ -> Words.remove(w) }
+                    .setPositiveButton(R.string.remove) { _, _ -> removeWithUndo(listOf(w)) }
                     .setNegativeButton(R.string.cancel, null)
-                    .show()
-            }.apply { contentDescription = getString(R.string.remove) }, LinearLayout.LayoutParams(dp(48), dp(44)))
+                    .create().let { dress(it) }
+            }.apply { contentDescription = getString(R.string.remove) }, LinearLayout.LayoutParams(dp(56), dp(44)))
             box.addView(row)
             box.addView(View(this).apply { setBackgroundColor(line) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)))
         }
         if (sorted.size > wordsShown) box.addView(button(getString(R.string.words_more, sorted.size - wordsShown)) {
             wordsShown += 300
-            fillWords(box, all)
+            fillWords(box)
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48)))
     }
 }

@@ -13,7 +13,7 @@
     <string name="restricted_hint">Comutatorul este dezactivat? Deschideți informații despre aplicație, atingeți meniul cu trei puncte, apoi „Permiteți setări restricționate” și încercați din nou.</string>
     <string name="how_to">Deschideți YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo sau bilibili și redați ceva cu subtitrări activate. Subtwin arată limba dvs. de învățat cu pinyin și propria dvs. limbă peste videoclip. Atingeți un cuvânt pentru cardul său, trageți panoul pentru a-l muta, prindeți-l pentru a-l mări sau mai mic, atingeți cipul de limbă pentru a schimba perechile.</string>
     <string name="sw_enabled">Subtwin activat</string>
-    <string name="sw_learn">Afișați linia de învățare a limbii</string>
+    <string name="sw_learn">Arată rândul în limba pe care o învăț</string>
     <string name="sw_mine">Arată limba mea</string>
     <string name="sw_reading">Afișați pinyin / pronunție</string>
     <string name="sw_reading_unknown">Doar mai sus de cuvinte pe care nu le cunosc încă</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Întrebați AI are nevoie de un model AI: alegeți unul aici.</string>
     <string name="speed_note">Urmăriți videoclipul în timp ce este deschis butonul de viteză al lui Netflix și meniul de viteză al lui YouTube.</string>
     <string name="words_all">Toate</string>
-    <string name="words_study">A studia</string>
+    <string name="words_study">De învățat</string>
     <string name="words_known">Cunoscut</string>
     <string name="words_search">Caută</string>
     <string name="words_count">%1$d cuvinte</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Regiune (de exemplu Europa de Vest) sau gazdă completă</string>
     <string name="tap_voice">Atingeți o voce pentru a o alege, apoi Testați pentru a o auzi.</string>
     <string name="tap_to_show">Atingeți pentru a afișa traducerea</string>
-    <string name="chip_lines">Linii</string>
+    <string name="chip_lines">Rânduri</string>
     <string name="lines_title">Rânduri recente</string>
-    <string name="lines_empty">Încă nu există linii. Ele apar aici pe măsură ce se redă videoclipul.</string>
+    <string name="lines_empty">Încă nu există rânduri. Apar aici pe măsură ce se redă videoclipul.</string>
     <string name="backup_save">Faceți backup cuvintelor</string>
     <string name="backup_load">Restaurați</string>
     <string name="backup_hint">Fișierul de rezervă este același cu extensia Chrome (Setări > Despre), așa că cuvintele se deplasează în ambele sensuri. Restaurare adaugă cuvinte și nu elimină niciodată niciunul.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Ambele folosesc redarea și pauză ale aplicației video, precum butoanele căștilor. Apăsați pe redare în aplicația video pentru a continua.</string>
     <string name="apps_title">Aplicații</string>
     <string name="apps_hint">Dezactivați Subtwin pentru o aplicație și păstrați-l activat pentru celelalte.</string>
-    <string name="style_title">Stilul de linie</string>
+    <string name="style_title">Stilul rândurilor</string>
     <string name="style_default">Implicit</string>
     <string name="style_cinema">Cinematograf</string>
     <string name="style_contrast">Contrast ridicat</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Această aplicație blochează capturile de ecran, așa că Subtwin nu poate citi subtitrările aici. YouTube subtitrări încă funcționează.</string>
     <string name="words_more">Afișați mai multe (%1$d rămase)</string>
     <string name="ocr_script_missing">Cititorul telefonului știe doar litere latină, chineză, japoneză, coreeană și devanagari, așa că nu poate citi %1$s. Alegeți cititorul AI de mai sus.</string>
+    <string name="no_phone_voice">Acest telefon nu are voce pentru %1$s. Poți adăuga una în setările de transformare a textului în vorbire.</string>
+    <string name="voice_not_started">Vocea telefonului nu a pornit. Încearcă din nou.</string>
+    <string name="engine_fallback">%1$s nu a răspuns (%2$s). Deocamdată îl înlocuiește alt traducător.</string>
+    <string name="hold_title">Păstrează rândul după ce dispare subtitrarea</string>
+    <string name="hold_next">Până la rândul următor</string>
+    <string name="sw_chips_auto">Ascunde butoanele panoului până îl ating</string>
+    <string name="panel_settings">Setări</string>
+    <string name="panel_off">Oprește</string>
+    <string name="panel_off_done">Subtwin este în pauză. Pornește-l din nou în aplicație.</string>
+    <string name="tile_add">Adaugă butonul în setările rapide</string>
+    <string name="sec_show">Ce arată panoul</string>
+    <string name="sec_place">Mărime și poziție</string>
+    <string name="sw_stand_in">Folosește Google dacă traducătorul meu nu răspunde</string>
+    <string name="stand_in_hint">Oprit: ajută doar traducătorul offline al telefonului. Pornit: și Google primește rândul, gratuit și fără cheie.</string>
+    <string name="word_reading">Pronunție</string>
+    <string name="phone_voice_settings">Setările vocii telefonului</string>
+    <string name="ocr_ai_no_model">Acest cititor are nevoie de un model AI. Alege unul în fila Traducere.</string>
+    <string name="status_paused">Subtwin este în pauză</string>
 </resources>

@@ -11,7 +11,7 @@ open_app_info|Informasi aplikasi
 restricted_hint|Tombolnya berwarna abu-abu? Buka Info aplikasi, ketuk menu tiga titik, lalu "Izinkan pengaturan terbatas", dan coba lagi.
 how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.
 sw_enabled|Subtwin aktif
-sw_learn|Tunjukkan garis pembelajaran bahasa
+sw_learn|Tampilkan baris bahasa yang saya pelajari
 sw_mine|Tunjukkan bahasa saya
 sw_reading|Tampilkan pinyin / pengucapan
 sw_reading_unknown|Hanya kata-kata di atas yang saya belum tahu
@@ -80,7 +80,7 @@ device_note|Gratis dan offline, tarif tidak pernah dibatasi. Setiap bahasa diund
 ai_needs_llm|Tanyakan AI membutuhkan model AI: pilih satu di sini.
 speed_note|Ikuti video yang membaca tombol kecepatan Netflix dan menu kecepatan YouTube saat terbuka.
 words_all|Semua
-words_study|Untuk belajar
+words_study|Untuk dipelajari
 words_known|Diketahui
 words_search|Cari
 words_count|%1$d kata
@@ -98,9 +98,9 @@ duck_hint|Android mengecilkan video pada setiap kalimat yang diucapkan dan menca
 azure_region|Wilayah (misalnya Eropa Barat) atau tuan rumah penuh
 tap_voice|Ketuk suara untuk memilihnya, lalu Uji untuk mendengarnya.
 tap_to_show|Ketuk untuk menampilkan terjemahannya
-chip_lines|Garis
+chip_lines|Baris
 lines_title|Baris terbaru
-lines_empty|Belum ada garis. Mereka muncul di sini saat video diputar.
+lines_empty|Belum ada baris. Baris muncul di sini saat video diputar.
 backup_save|Cadangkan kata-kata
 backup_load|Pulihkan
 backup_hint|File cadangannya sama dengan ekstensi Chrome (Pengaturan > Tentang), jadi kata-katanya berpindah ke dua arah. Pulihkan menambahkan kata-kata dan tidak pernah menghapus satu pun.
@@ -131,7 +131,7 @@ sw_shadow_pause|Jeda setelah setiap baris (untuk mengulanginya)
 pause_hint|Keduanya menggunakan fitur putar dan jeda pada aplikasi video, seperti tombol headphone. Tekan putar di aplikasi video untuk melanjutkan.
 apps_title|Aplikasi
 apps_hint|Nonaktifkan Subtwin untuk satu aplikasi dan tetap aktifkan untuk aplikasi lainnya.
-style_title|Gaya garis
+style_title|Gaya baris
 style_default|Bawaan
 style_cinema|Bioskop
 style_contrast|Kontras tinggi
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll dan aplikasi lainnya dibaca dari layar, ya
 note_secure|Aplikasi ini memblokir tangkapan layar, jadi Subtwin tidak dapat membaca subjudulnya di sini. YouTube teks masih berfungsi.
 words_more|Tampilkan lagi (%1$d tersisa)
 ocr_script_missing|Pembaca ponsel hanya mengetahui huruf Latin, China, Jepang, Korea, dan Dewanagari, sehingga tidak dapat membaca %1$s. Pilih pembaca AI di atas.
+no_phone_voice|Ponsel ini tidak punya suara untuk %1$s. Anda bisa menambahkannya di setelan text-to-speech ponsel.
+voice_not_started|Suara ponsel tidak mau mulai. Coba lagi.
+engine_fallback|%1$s tidak menjawab (%2$s). Untuk sementara digantikan penerjemah lain.
+hold_title|Pertahankan baris setelah subtitelnya selesai
+hold_next|Sampai baris berikutnya
+sw_chips_auto|Sembunyikan tombol panel sampai saya mengetuknya
+panel_settings|Setelan
+panel_off|Matikan
+panel_off_done|Subtwin dijeda. Nyalakan lagi di aplikasi.
+tile_add|Tambahkan tombol ke setelan cepat
+sec_show|Yang ditampilkan panel
+sec_place|Ukuran dan posisi
+sw_stand_in|Pakai Google jika penerjemah saya gagal
+stand_in_hint|Mati: hanya penerjemah offline ponsel yang menggantikan. Nyala: Google juga menerima baris itu, gratis dan tanpa kunci.
+word_reading|Pelafalan
+phone_voice_settings|Setelan suara ponsel
+ocr_ai_no_model|Pembaca ini memerlukan model AI. Pilih satu di tab Terjemahan.
+status_paused|Subtwin dijeda

@@ -222,4 +222,22 @@
     <string name="note_secure">Bu uygulama ekran görüntüsünü engelliyor, bu yüzden Subtwin altyazılarını burada okuyamıyor. YouTube altyazıları çalışmaya devam ediyor.</string>
     <string name="words_more">Daha fazla göster (%1$d kaldı)</string>
     <string name="ocr_script_missing">Telefonun okuyucusu yalnızca Latin, Çin, Japon, Kore ve Devanagari harflerini tanır, bu yüzden %1$s okuyamaz. Yukarıdan yapay zekâ okuyucusunu seçin.</string>
+    <string name="no_phone_voice">Bu telefonda %1$s için ses yok. Telefonun metin okuma ayarlarından ekleyebilirsin.</string>
+    <string name="voice_not_started">Telefonun sesi başlamadı. Lütfen tekrar dene.</string>
+    <string name="engine_fallback">%1$s yanıt vermedi (%2$s). Şimdilik başka bir çevirmen devrede.</string>
+    <string name="hold_title">Altyazısı bitince satırı ekranda tut</string>
+    <string name="hold_next">Sonraki satıra kadar</string>
+    <string name="sw_chips_auto">Dokunana kadar panel düğmelerini gizle</string>
+    <string name="panel_settings">Ayarlar</string>
+    <string name="panel_off">Kapat</string>
+    <string name="panel_off_done">Subtwin duraklatıldı. Uygulamadan yeniden açabilirsin.</string>
+    <string name="tile_add">Hızlı ayarlara düğme ekle</string>
+    <string name="sec_show">Panelde görünenler</string>
+    <string name="sec_place">Boyut ve konum</string>
+    <string name="sw_stand_in">Çevirmenim yanıt vermezse Google devreye girsin</string>
+    <string name="stand_in_hint">Kapalı: yalnızca telefonun çevrimdışı çevirmeni devreye girer. Açık: satır Google\'a da gider, ücretsiz ve anahtarsız.</string>
+    <string name="word_reading">Telaffuz</string>
+    <string name="phone_voice_settings">Telefonun ses ayarları</string>
+    <string name="ocr_ai_no_model">Bu okuyucu bir yapay zekâ modeli ister. Çeviri sekmesinden birini seç.</string>
+    <string name="status_paused">Subtwin duraklatıldı</string>
 </resources>

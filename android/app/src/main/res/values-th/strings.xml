@@ -13,7 +13,7 @@
     <string name="restricted_hint">เปลี่ยนเป็นสีเทาเหรอ? เปิดข้อมูลแอป แตะเมนู 3 จุด จากนั้น \"อนุญาตการตั้งค่าแบบจำกัด\" แล้วลองอีกครั้ง</string>
     <string name="how_to">เปิด YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo หรือ bilibili และเล่นรายการที่มีคำบรรยาย Subtwin แสดงภาษาการเรียนรู้ของคุณด้วยพินอินและภาษาของคุณเองผ่านวิดีโอ แตะคำบนการ์ด ลากแผงเพื่อย้าย บีบเพื่อทำให้ใหญ่ขึ้นหรือเล็กลง แตะชิปภาษาเพื่อสลับคู่</string>
     <string name="sw_enabled">Subtwin เปิดอยู่</string>
-    <string name="sw_learn">แสดงบรรทัดการเรียนรู้ภาษา</string>
+    <string name="sw_learn">แสดงบรรทัดภาษาที่ฉันเรียน</string>
     <string name="sw_mine">แสดงภาษาของฉัน</string>
     <string name="sw_reading">แสดงพินอิน / การออกเสียง</string>
     <string name="sw_reading_unknown">มีเพียงคำข้างต้นเท่านั้นที่ฉันยังไม่รู้</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">ถาม AI ต้องการโมเดล AI: เลือกหนึ่งรายการที่นี่</string>
     <string name="speed_note">ปฏิบัติตามวิดีโอเพื่ออ่านปุ่มความเร็วของ Netflix และเมนูความเร็วของ YouTube ขณะที่เปิดอยู่</string>
     <string name="words_all">ทั้งหมด</string>
-    <string name="words_study">เพื่อศึกษา</string>
+    <string name="words_study">ต้องเรียน</string>
     <string name="words_known">รู้จัก</string>
     <string name="words_search">ค้นหา</string>
     <string name="words_count">%1$d คำ</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">ภูมิภาค (เช่น ยุโรปตะวันตก) หรือโฮสต์เต็มรูปแบบ</string>
     <string name="tap_voice">แตะเสียงเพื่อเลือก จากนั้นทดสอบเพื่อฟัง</string>
     <string name="tap_to_show">แตะเพื่อแสดงคำแปล</string>
-    <string name="chip_lines">เส้น</string>
-    <string name="lines_title">เส้นล่าสุด</string>
-    <string name="lines_empty">ยังไม่มีเส้นเลย ปรากฏที่นี่ขณะเล่นวิดีโอ</string>
+    <string name="chip_lines">บรรทัด</string>
+    <string name="lines_title">บรรทัดล่าสุด</string>
+    <string name="lines_empty">ยังไม่มีบรรทัด จะปรากฏที่นี่ขณะเล่นวิดีโอ</string>
     <string name="backup_save">สำรองคำ</string>
     <string name="backup_load">คืนค่า</string>
     <string name="backup_hint">ไฟล์สำรองจะเหมือนกับส่วนขยายของ Chrome (การตั้งค่า > เกี่ยวกับ) ดังนั้นคำต่างๆ จึงเคลื่อนย้ายได้ทั้งสองทาง Restore จะเพิ่มคำและจะไม่ลบคำใด ๆ</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">ทั้งสองใช้การเล่นและหยุดชั่วคราวของแอปวิดีโอ เช่น ปุ่มหูฟัง กดเล่นในแอปวิดีโอเพื่อดำเนินการต่อ</string>
     <string name="apps_title">แอพ</string>
     <string name="apps_hint">ปิด Subtwin สำหรับแอปหนึ่งและเปิดไว้สำหรับแอปอื่นๆ</string>
-    <string name="style_title">สไตล์เส้น</string>
+    <string name="style_title">รูปแบบบรรทัด</string>
     <string name="style_default">ค่าเริ่มต้น</string>
     <string name="style_cinema">โรงภาพยนตร์</string>
     <string name="style_contrast">คอนทราสต์สูง</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">แอปพลิเคชันนี้บล็อกภาพหน้าจอ ดังนั้น Subtwin จึงไม่สามารถอ่านคำบรรยายได้ที่นี่ คำบรรยาย YouTube ยังคงใช้งานได้</string>
     <string name="words_more">แสดงเพิ่มเติม (เหลือ %1$d)</string>
     <string name="ocr_script_missing">เครื่องอ่านโทรศัพท์รู้เฉพาะตัวอักษรละติน จีน ญี่ปุ่น เกาหลี และเทวนาครี ดังนั้นจึงไม่สามารถอ่าน %1$s ได้ เลือกเครื่องอ่าน AI ด้านบน</string>
+    <string name="no_phone_voice">โทรศัพท์เครื่องนี้ไม่มีเสียงสำหรับ %1$s คุณเพิ่มได้ในการตั้งค่าการอ่านออกเสียงข้อความของโทรศัพท์</string>
+    <string name="voice_not_started">เสียงของโทรศัพท์ไม่เริ่มทำงาน โปรดลองอีกครั้ง</string>
+    <string name="engine_fallback">%1$s ไม่ตอบสนอง (%2$s) ตอนนี้มีตัวแปลอื่นทำงานแทน</string>
+    <string name="hold_title">คงบรรทัดไว้หลังคำบรรยายหายไป</string>
+    <string name="hold_next">จนถึงบรรทัดถัดไป</string>
+    <string name="sw_chips_auto">ซ่อนปุ่มของแผงจนกว่าฉันจะแตะ</string>
+    <string name="panel_settings">การตั้งค่า</string>
+    <string name="panel_off">ปิด</string>
+    <string name="panel_off_done">Subtwin หยุดชั่วคราวอยู่ เปิดอีกครั้งได้ในแอป</string>
+    <string name="tile_add">เพิ่มปุ่มในการตั้งค่าด่วน</string>
+    <string name="sec_show">สิ่งที่แผงแสดง</string>
+    <string name="sec_place">ขนาดและตำแหน่ง</string>
+    <string name="sw_stand_in">ใช้ Google แทนเมื่อตัวแปลของฉันใช้ไม่ได้</string>
+    <string name="stand_in_hint">ปิด: มีเพียงตัวแปลออฟไลน์ของโทรศัพท์ที่ทำงานแทน เปิด: Google ได้รับบรรทัดด้วย ฟรีและไม่ต้องใช้คีย์</string>
+    <string name="word_reading">การออกเสียง</string>
+    <string name="phone_voice_settings">การตั้งค่าเสียงของโทรศัพท์</string>
+    <string name="ocr_ai_no_model">ตัวอ่านนี้ต้องใช้โมเดล AI เลือกได้ในแท็บการแปล</string>
+    <string name="status_paused">Subtwin หยุดชั่วคราวอยู่</string>
 </resources>
