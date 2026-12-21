@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Seu serviço de voz não está funcionando, então a voz do navegador está lendo."
+  },
+  "ttsGrokLangWarn": {
+    "message": "O Grok Voice oferece suporte oficial a 20 idiomas, e $NAME$ não está entre eles. Ele usará detecção automática, portanto a pronúncia pode variar.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "O Grok Voice oferece suporte oficial a 20 idiomas. Outros idiomas usam detecção automática, portanto a pronúncia pode variar."
   }
 }

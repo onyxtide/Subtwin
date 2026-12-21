@@ -140,6 +140,29 @@ eq("diag other path dropped", D.diagPageRef("https://www.youtube.com/@someone/vi
   eq("Groq suggests only free-tier models", !!groq && groq.models.every((m) => /gpt-oss/.test(m)), true);
   const mistral = P.get("mistral");
   eq("Mistral suggests nothing unverified", mistral && mistral.models.length, 0);
+  const grokTts = P.tts.get("grok-tts");
+  eq("Grok Voice origin", grokTts && grokTts.origin, "https://api.grok.com");
+  eq("Grok Voice default", grokTts && grokTts.defaultVoice, "eve");
+  eq("Grok Voice listVoices", grokTts && grokTts.listVoices, true);
+  eq("Grok Voice built-in count", grokTts && grokTts.voices.length, 28);
+  eq("Grok lang en", P.tts.grokLangFor("en"), "en");
+  eq("Grok lang zh-CN", P.tts.grokLangFor("zh-CN"), "zh");
+  eq("Grok lang zh-TW", P.tts.grokLangFor("zh-TW"), "zh");
+  eq("Grok lang pt", P.tts.grokLangFor("pt"), "pt-BR");
+  eq("Grok lang pt-PT", P.tts.grokLangFor("pt-PT"), "pt-PT");
+  eq("Grok lang es", P.tts.grokLangFor("es"), "es-ES");
+  eq("Grok lang es-MX", P.tts.grokLangFor("es-MX"), "es-MX");
+  eq("Grok lang ar", P.tts.grokLangFor("ar"), "ar-SA");
+  eq("Grok lang ar-EG", P.tts.grokLangFor("ar-EG"), "ar-EG");
+  eq("Grok lang el unlisted", P.tts.grokLangFor("el"), "");
+  eq("Grok lang nl unlisted", P.tts.grokLangFor("nl"), "");
+  eq("Grok lang th unlisted", P.tts.grokLangFor("th"), "");
+  eq("Grok owns eve", P.tts.voiceOwned(grokTts, "eve"), true);
+  eq("Grok owns custom id", P.tts.voiceOwned(grokTts, "nlbqfwie"), true);
+  eq("Grok rejects bad id", P.tts.voiceOwned(grokTts, "../bad"), false);
+  eq("Grok label eve", P.tts.voiceLabel("eve"), "Eve");
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  eq("manifest allows api.grok.com", manifest.optional_host_permissions.includes("https://api.grok.com/*"), true);
 }
 
 console.log(fails ? `${fails} of ${checks} checks failed` : `integrity: all ${checks} checks pass`);

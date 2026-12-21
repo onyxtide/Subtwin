@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Vaša hlasová služba nefunguje, takže číta hlas prehliadača."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice oficiálne podporuje 20 jazykov a jazyk $NAME$ medzi nimi nie je. Namiesto toho použije automatickú detekciu, takže sa výslovnosť môže líšiť.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice oficiálne podporuje 20 jazykov. Ostatné jazyky používajú automatickú detekciu, takže sa výslovnosť môže líšiť."
   }
 }

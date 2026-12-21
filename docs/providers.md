@@ -44,11 +44,14 @@ vendors change those allowances often. Check the provider's pricing page.
 | Global | Google Cloud TTS | Chirp 3 HD | $30 |
 | Global | Azure Speech | Multilingual neural, MAI-Voice 2.1 and 2.1 Flash (preview) | about $15 (neural) |
 | Global | OpenAI TTS | gpt-4o-mini-tts | token billed; tts-1 $15. Shuts down 2027-01-06 |
+| Global | Grok Voice | 28 built-in voices (20 official languages; others use auto-detect) | $15 |
 | Global | ElevenLabs | Multilingual v2 | $40 to $80 |
 | Global | Speechify | simba-3.5 (48 languages) | see speechify.ai/text-to-speech-api |
 | Global | Fish Audio | s3-pro | see fish.audio |
 | Global | Soniox | tts-rt-v2 (60+ languages) | about $0.70 per hour of speech |
 | China | Qwen-TTS | qwen3-tts-flash | |
+
+Grok Voice (xAI / SpaceXSI Text to Speech) officially supports 20 BCP-47 languages (`en`, `ar-EG`, `ar-SA`, `ar-AE`, `bn`, `zh`, `fr`, `de`, `hi`, `id`, `it`, `ja`, `ko`, `pt-BR`, `pt-PT`, `ru`, `es-MX`, `es-ES`, `tr`, `vi`). Other languages fall back to `auto` (auto-detect), so pronunciation quality may vary.
 
 MAI-Voice 2.1 (Microsoft, public preview) is reached through Azure Speech with the same key: pick a Harper or Grant MAI voice. It speaks 24 locales (Chinese, Spanish as es-MX, Korean, Russian, Hindi, Thai and more, but not Greek, Japanese or Arabic); for other languages the Multilingual default voice speaks. MAI-Transcribe is speech-to-text, so it is not a voice provider.
 

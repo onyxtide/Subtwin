@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Sinu häleteenus ei tööta, seega loeb brauseri hääl."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice toetab ametlikult 20 keelt ja $NAME$ ei kuulu nende hulka. Selle asemel kasutatakse automaatset tuvastamist, seega võib hääldus erineda.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice toetab ametlikult 20 keelt. Teised keeled kasutavad automaatset tuvastamist, seega võib hääldus erineda."
   }
 }

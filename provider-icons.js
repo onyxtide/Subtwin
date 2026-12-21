@@ -105,7 +105,7 @@
   // Gemini TTS is Gemini, and the custom speech endpoint is the same kind of
   // self-hosted server as the custom translation one.
   const SAME_HOUSE = { "openai-tts": "openai", "qwen-tts": "qwen",
-    "gemini-tts": "gemini", "custom-speech": "custom" };
+    "gemini-tts": "gemini", "grok-tts": "grok", "custom-speech": "custom" };
 
   function iconFor(provider) {
     const id = provider && (SAME_HOUSE[provider.id] || provider.id);

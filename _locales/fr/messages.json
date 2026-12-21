@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Votre service vocal ne fonctionne pas, c'est la voix du navigateur qui lit."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice prend officiellement en charge 20 langues, et $NAME$ n'en fait pas partie. La détection automatique sera utilisée à la place, la prononciation peut donc varier.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice prend officiellement en charge 20 langues. Les autres langues utilisent la détection automatique, la prononciation peut donc varier."
   }
 }

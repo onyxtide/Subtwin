@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "Dịch vụ giọng nói của bạn không hoạt động, nên giọng của trình duyệt đang đọc."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice hỗ trợ chính thức 20 ngôn ngữ và $NAME$ không nằm trong số đó. Dịch vụ sẽ dùng tự động phát hiện thay thế, nên cách phát âm có thể khác nhau.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice hỗ trợ chính thức 20 ngôn ngữ. Các ngôn ngữ khác dùng tự động phát hiện, nên cách phát âm có thể khác nhau."
   }
 }

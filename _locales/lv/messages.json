@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Tavs balss pakalpojums nedarbojas, tāpēc lasa pārlūka balss."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice oficiāli atbalsta 20 valodas, un $NAME$ nav starp tām. Tā vietā tiks izmantota automātiskā noteikšana, tāpēc izruna var atšķirties.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice oficiāli atbalsta 20 valodas. Citas valodas izmanto automātisko noteikšanu, tāpēc izruna var atšķirties."
   }
 }

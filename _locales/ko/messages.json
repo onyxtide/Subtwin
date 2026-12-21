@@ -1998,5 +1998,16 @@
   },
   "ttsStatusFallback": {
     "message": "음성 서비스가 작동하지 않아 브라우저 음성으로 읽고 있습니다."
+  },
+  "ttsGrokLangWarn": {
+    "message": "Grok Voice는 공식적으로 20개 언어를 지원하며 $NAME$은(는) 포함되지 않습니다. 대신 자동 감지를 사용하므로 발음이 달라질 수 있습니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "Grok Voice는 공식적으로 20개 언어를 지원합니다. 다른 언어는 자동 감지를 사용하므로 발음이 달라질 수 있습니다."
   }
 }

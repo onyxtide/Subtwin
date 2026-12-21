@@ -3109,6 +3109,27 @@ async function ttsSynthesize(text, t, targetLang) {
         body: JSON.stringify({ text: text, model: t.model || t.provider.defaultModel,
           language: lang, voice: t.voice || t.provider.defaultVoice, audio_format: "mp3" }) }
     };
+  } else if (kind === "grok-tts") {
+    // Grok Voice TTS: 20 officially supported BCP-47 languages, plus "auto"
+    // for everything else so unlisted codes are never rejected with 400.
+    // Returns raw MP3 bytes directly.
+    const lang = PROVIDERS.tts.grokLangFor(targetLang) || "auto";
+    req = {
+      url: t.provider.baseUrl + "/v1/tts",
+      init: {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + t.key,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          text: text,
+          voice_id: t.voice || t.provider.defaultVoice,
+          language: lang,
+          output_format: { codec: "mp3", sample_rate: 24000, bit_rate: 128000 }
+        })
+      }
+    };
   } else if (kind === "gemini-tts") {
     // Gemini's Interactions API. The model detects the language from the
     // text, so one voice reads every language.
@@ -3633,6 +3654,42 @@ async function ttsVoices(asked) {
   }
   if (p.kind === "speechify" || p.kind === "fish-audio" || p.kind === "soniox") {
     return ttsVoicesSimple(p, t, targetLang);
+  }
+  if (p.kind === "grok-tts") {
+    try {
+      res = await fetch(p.baseUrl + "/v1/tts/voices",
+        { headers: { Authorization: "Bearer " + t.key },
+          signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
+    } catch (_e) {
+      throw tag(new Error("voices fetch failed"), { netfail: true, code: "netfail" });
+    }
+    await ttsThrowForStatus(res);
+    const data = await res.json().catch(() => null);
+    const ids = [];
+    const names = {};
+    const add = (id, name) => {
+      id = String(id || "");
+      if (!id || ids.includes(id)) return;
+      ids.push(id);
+      if (name) names[id] = String(name);
+    };
+    for (const v of (data && data.voices) || []) {
+      if (v && v.voice_id) add(v.voice_id, v.name);
+    }
+    // Custom voices are optional and may be gated or unavailable for some keys.
+    try {
+      const res2 = await fetch(p.baseUrl + "/v1/custom-voices",
+        { headers: { Authorization: "Bearer " + t.key },
+          signal: AbortSignal.timeout(TTS_TIMEOUT_MS) });
+      if (res2.ok) {
+        const data2 = await res2.json().catch(() => null);
+        for (const v of (data2 && data2.voices) || []) {
+          if (v && v.voice_id) add(v.voice_id, v.name);
+        }
+      }
+    } catch (_e) { /* keep built-in voices when custom voices are unavailable */ }
+    return { voices: ids, names: names, listable: true,
+      forKey: await keyFingerprint(t.key), forBase: ttsCatalogBase(t) };
   }
   // azure-speech
   try {

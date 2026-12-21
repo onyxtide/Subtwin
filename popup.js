@@ -1170,6 +1170,24 @@ async function paintTtsCard() {
     }
     broken.hidden = !say;
   }
+  const lw = $("ttsLangWarn");
+  if (lw) {
+    const lang = voiceLang();
+    const reg = self.YTDS_PROVIDERS && self.YTDS_PROVIDERS.tts;
+    const warn = live && speaks && current && current.kind === "grok-tts" && lang &&
+      !(reg && reg.grokLangFor && reg.grokLangFor(lang));
+    if (warn) {
+      const info = self.YTDS_LANGS && self.YTDS_LANGS.get(lang);
+      const name = (info && info.native) || lang;
+      lw.textContent = tsub("ttsGrokLangWarn", [name],
+        "Grok Voice officially supports 20 languages, and " + name +
+        " is not one of them. It will use auto-detect instead, so pronunciation may vary.");
+      lw.hidden = false;
+    } else {
+      lw.textContent = "";
+      lw.hidden = true;
+    }
+  }
   // Readiness just changed: the status line was drawn under the old answer.
   // …and so did "can the stored provider actually sound", which that line now
   // reads too: watching only `ready` left it saying "read-aloud on (Kore)"
@@ -1319,7 +1337,7 @@ function initTtsWatch() {
       // whether the card can offer the switch at all is decided from it. Left
       // off, the popup went on answering from the address it read when it
       // opened.
-      for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl", "learnLang", "ttsRead"]) {
+      for (const k of ["ttsProvider", "ttsVoice", "ttsRegion", "ttsBaseUrl", "learnLang", "ttsRead", "targetLang"]) {
         if (!changes[k]) continue;
         state[k] = changes[k].newValue == null ? "" : String(changes[k].newValue);
         touched = true;
@@ -2650,6 +2668,7 @@ function wire() {
     }
     setKey("targetLang", e.target.value);
     paintPairs();
+    paintTtsCard();
     probeFonts().then(paintFontOptions);   // the translation line's language just changed
   });
   guardArrows($("targetLang"));

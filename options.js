@@ -2102,7 +2102,35 @@ function showTtsVoiceMsg(text, kind) {
   el.hidden = !text;
 }
 
+function paintTtsLangWarn(p) {
+  const el = $("ttsLangWarn");
+  if (!el) return;
+  if (!p || p.kind !== "grok-tts") {
+    el.textContent = "";
+    el.className = "ohint";
+    el.hidden = true;
+    return;
+  }
+  const lang = voiceLang();
+  const ok = !lang || !!(P.tts.grokLangFor && P.tts.grokLangFor(lang));
+  if (!ok) {
+    const info = LANGS && LANGS.get(lang);
+    const name = (info && info.native) || lang;
+    el.className = "ohint warn";
+    el.textContent = tfill("ttsGrokLangWarn",
+      "Grok Voice officially supports 20 languages, and $1 is not one of them. It will use auto-detect instead, so pronunciation may vary.",
+      [name]);
+    el.hidden = false;
+  } else {
+    el.className = "ohint";
+    el.textContent = t("ttsGrokLangNote",
+      "Grok Voice officially supports 20 languages. Other languages use auto-detect, so pronunciation may vary.");
+    el.hidden = false;
+  }
+}
+
 function paintTtsVoices(p) {
+  paintTtsLangWarn(p);
   const sel = $("ttsVoiceSel");
   sel.textContent = "";
   // A custom server rarely publishes a voice list, so the menu gives way to a
@@ -4010,6 +4038,21 @@ function hoverPaint() {
   const needKey = !prov.keyless && !ttsStored[prov.id];
   km.hidden = !(mode === "own" && on && needKey);
   km.textContent = t("hoverNeedKey", "Add this provider's key on the Spoken Captions page first. Until then the browser voice says the word.");
+  const lw = $("hoverLangWarn");
+  if (lw) {
+    const warn = mode === "own" && on && prov.kind === "grok-tts" && lang &&
+      !(P.tts.grokLangFor && P.tts.grokLangFor(lang));
+    lw.hidden = !warn;
+    if (warn) {
+      const info = LANGS && LANGS.get(lang);
+      const name = (info && info.native) || lang;
+      lw.textContent = tfill("ttsGrokLangWarn",
+        "Grok Voice officially supports 20 languages, and $1 is not one of them. It will use auto-detect instead, so pronunciation may vary.",
+        [name]);
+    } else {
+      lw.textContent = "";
+    }
+  }
 }
 function hoverSave(patch) {
   Object.assign(hoverState, patch);

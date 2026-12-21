@@ -2002,5 +2002,16 @@
   },
   "ttsStatusFallback": {
     "message": "Tavo balso paslauga neveikia, todėl skaito naršyklės balsas."
+  },
+  "ttsGrokLangWarn": {
+    "message": "„Grok Voice“ oficialiai palaiko 20 kalbų, o $NAME$ nėra tarp jų. Vietoj to bus naudojamas automatinis atpažinimas, todėl tarimas gali skirtis.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "ttsGrokLangNote": {
+    "message": "„Grok Voice“ oficialiai palaiko 20 kalbų. Kitos kalbos naudoja automatinį atpažinimą, todėl tarimas gali skirtis."
   }
 }
