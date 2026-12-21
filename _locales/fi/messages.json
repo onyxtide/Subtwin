@@ -704,7 +704,7 @@
     "message": "Käännöskielet"
   },
   "langsIntro": {
-    "message": "Mitä kieliä ponnahdusikkuna tarjoaa käännöskohteeksi."
+    "message": "Kaksi kieltäsi, tallennetut kieliparit ja ponnahdusikkunan tarjoamat kielet."
   },
   "langsKept": {
     "message": "Näytetään ponnahdusikkunassa"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice tukee virallisesti 20 kieltä. Muut kielet käyttävät automaattista tunnistusta, joten ääntäminen voi vaihdella."
+  },
+  "autoSizeLabel": {
+    "message": "Skaalaa tekstitykset soittimen koon mukaan"
+  },
+  "menuSize": {
+    "message": "Tekstityksen koko"
+  },
+  "menuSizeDown": {
+    "message": "Pienemmät tekstitykset"
+  },
+  "menuSizeUp": {
+    "message": "Suuremmat tekstitykset"
+  },
+  "txCopy": {
+    "message": "Kopioi"
+  },
+  "txCopied": {
+    "message": "Kopioitu"
+  },
+  "txCopyFailed": {
+    "message": "Kopiointi ei onnistunut"
+  },
+  "useNow": {
+    "message": "Käytä sitä nyt tekstityksiin"
+  },
+  "useNowDone": {
+    "message": "Subtwin kääntää nyt palvelulla $1."
+  },
+  "wtMore": {
+    "message": "Näytä $1 lisää"
+  },
+  "pracStart": {
+    "message": "Harjoittele"
+  },
+  "pracDue": {
+    "message": "Valmiina harjoiteltavaksi: $1"
+  },
+  "pracNone": {
+    "message": "Tänään ei ole kerrattavaa. Voit silti harjoitella etukäteen."
+  },
+  "pracShow": {
+    "message": "Näytä vastaus"
+  },
+  "pracAgain": {
+    "message": "Uudelleen"
+  },
+  "pracGot": {
+    "message": "Osasin"
+  },
+  "pracAsk": {
+    "message": "Kysy"
+  },
+  "pracWord": {
+    "message": "Sanalla"
+  },
+  "pracMeaning": {
+    "message": "Merkityksellä"
+  },
+  "pracSound": {
+    "message": "Ääntämyksellä"
+  },
+  "pracLeft": {
+    "message": "Jäljellä: $1"
+  },
+  "pracDone": {
+    "message": "Valmista tältä erää. Harjoiteltuja sanoja: $1."
+  },
+  "pracMore": {
+    "message": "Harjoittele lisää"
+  },
+  "pracClose": {
+    "message": "Takaisin luetteloon"
+  },
+  "pracHint": {
+    "message": "Jokainen oikea vastaus pidentää odotusta seuraavaan kertaan: 1, 2, 4, 8, 16 ja sitten 32 päivää. Näppäimet: välilyönti näyttää vastauksen, 1 on ”Uudelleen”, 2 on ”Osasin”, 3 merkitsee sanan tutuksi."
   }
 }

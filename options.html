@@ -142,6 +142,7 @@
       <button type="button" class="obtn primary" id="testBtn" data-i18n="byoTest">保存并测通</button>
       <p class="omsg" id="msg" role="status" aria-live="polite" hidden></p>
 
+      <button type="button" class="obtn ghost" id="useNow" data-i18n="useNow" hidden>Use it for the subtitles now</button>
       <p class="onote" id="optAfterSetup" data-i18n="optAfterSetup">
         配好之后回到扩展弹窗，把「翻译引擎」切到「自带 Key」。
       </p>
@@ -171,6 +172,10 @@
         <p class="ohint" data-i18n="startTargetHint">
           装好时按你浏览器的语言偏好猜了一个。不对就在这里换，之后也随时能在弹窗里改。
         </p>
+        <div class="orow">
+          <label for="startLearnSel" data-i18n="learnLangLabel">我在学的语言</label>
+          <select id="startLearnSel"></select>
+        </div>
       </div>
       <ol class="osteps">
         <li class="ostep">
@@ -350,23 +355,6 @@
          remove button: the same wall that moved provider setup here. So the
          list is arranged here and the popup just shows the result. -->
     <section class="odetail" id="secLangs" hidden>
-      <div class="olangs">
-        <div class="olang-col">
-          <h2 class="olabel" id="langsKeptHd" data-i18n="langsKept">弹窗里显示的</h2>
-          <p class="ohint" data-i18n="langsKeptHint">这些会出现在弹窗的「译文语言」下拉里。至少留一个。</p>
-          <a class="oskip" href="#langsMoreHd" data-i18n="fontsSkipList">跳过这份名单</a>
-          <ul class="olang-list" id="langKept" aria-labelledby="langsKeptHd"></ul>
-        </div>
-        <div class="olang-col">
-          <!-- tabindex="-1" 不是装饰：h2 默认不可聚焦，跳过链接指过来焦点
-               根本不会动，链接就成了一句做不到的话。-1 = 可被程序聚焦、
-               不进 Tab 序列。 -->
-          <h2 class="olabel" id="langsMoreHd" tabindex="-1" data-i18n="langsMore">其他语言</h2>
-          <p class="ohint" data-i18n="langsMoreHint">点 + 加进上面的列表。这份列表按免费引擎和 DeepL 支持的译文语言来列。</p>
-          <a class="oskip" href="#langReset" data-i18n="fontsSkipList">跳过这份名单</a>
-          <ul class="olang-list" id="langMore" aria-labelledby="langsMoreHd"></ul>
-        </div>
-      </div>
       <!-- Netflix / Crunchyroll: the site's own subtitle track to show as the
            original line. -->
       <div class="orow">
@@ -400,6 +388,23 @@
       </div>
       <p class="ohint" data-i18n="thirdLineHint">For example only English subtitles while you learn Chinese: Chinese on top and your language below. Each line is then translated twice, so cost (with a paid AI model) and delay may rise. Off: the subtitles' own language stays below.</p>
       <p class="ohint" data-i18n="learnLangHint">在 Netflix 和 Crunchyroll 上，原文那一行用这个语言的官方字幕。选「与音频相同」时跟随视频的原声语言。</p>
+      <div class="olangs">
+        <div class="olang-col">
+          <h2 class="olabel" id="langsKeptHd" data-i18n="langsKept">弹窗里显示的</h2>
+          <p class="ohint" data-i18n="langsKeptHint">这些会出现在弹窗的「译文语言」下拉里。至少留一个。</p>
+          <a class="oskip" href="#langsMoreHd" data-i18n="fontsSkipList">跳过这份名单</a>
+          <ul class="olang-list" id="langKept" aria-labelledby="langsKeptHd"></ul>
+        </div>
+        <div class="olang-col">
+          <!-- tabindex="-1" 不是装饰：h2 默认不可聚焦，跳过链接指过来焦点
+               根本不会动，链接就成了一句做不到的话。-1 = 可被程序聚焦、
+               不进 Tab 序列。 -->
+          <h2 class="olabel" id="langsMoreHd" tabindex="-1" data-i18n="langsMore">其他语言</h2>
+          <p class="ohint" data-i18n="langsMoreHint">点 + 加进上面的列表。这份列表按免费引擎和 DeepL 支持的译文语言来列。</p>
+          <a class="oskip" href="#langReset" data-i18n="fontsSkipList">跳过这份名单</a>
+          <ul class="olang-list" id="langMore" aria-labelledby="langsMoreHd"></ul>
+        </div>
+      </div>
       <p class="omsg" id="langMsg" role="status" aria-live="polite" hidden></p>
       <button type="button" class="obtn ghost" id="langReset" data-i18n="langsReset">恢复默认</button>
     </section>
@@ -486,15 +491,37 @@
         <select id="wtLang" aria-label="Language" data-i18n-aria="wtLangLabel"></select>
       </div>
       <p class="ohint" id="wtHint"></p>
+      <!-- Practice: the words of To study asked one at a time (practice.js
+           holds the schedule). While it runs it takes the list's place. -->
+      <div class="prac-start" id="pracStart" hidden>
+        <button type="button" class="obtn primary" id="pracGo" data-i18n="pracStart">Practice</button>
+        <span class="ohint" id="pracInfo"></span>
+      </div>
+      <div class="prac" id="pracBox" hidden>
+        <div class="prac-top">
+          <span class="ohint" id="pracLeft" role="status" aria-live="polite"></span>
+          <label for="pracAsk"><span data-i18n="pracAsk">Ask with</span></label>
+          <select id="pracAsk">
+            <option value="word" data-i18n="pracWord">The word</option>
+            <option value="tr" data-i18n="pracMeaning">Its meaning</option>
+            <option value="say" data-i18n="pracSound">Its sound</option>
+          </select>
+          <button type="button" class="obtn ghost" id="pracClose" data-i18n="pracClose">Back to the list</button>
+        </div>
+        <div class="prac-card" id="pracCard"></div>
+        <div class="prac-acts" id="pracActs"></div>
+        <p class="ohint" data-i18n="pracHint">Each right answer makes the wait before the next one longer: 1, 2, 4, 8, 16, then 32 days. Keys: Space shows the answer, 1 is Again, 2 is Got it, 3 marks the word as known.</p>
+      </div>
       <div class="oknown" id="knownBox">
         <div class="oknown-bar">
           <input type="text" id="knownAdd" spellcheck="false" autocomplete="off"
                  data-i18n-ph="wtAddPh" placeholder="Add words, separated by spaces" aria-labelledby="knownAddBtn" />
-          <button type="button" class="obtn" id="knownAddBtn" data-i18n="knownAddBtn">Add</button>
+          <button type="button" class="obtn ghost" id="knownAddBtn" data-i18n="knownAddBtn">Add</button>
           <input type="text" id="knownFilter" spellcheck="false" autocomplete="off"
                  data-i18n-ph="knownFilterPh" data-i18n-aria="knownFilterPh" placeholder="Search" aria-label="Search" />
         </div>
         <ul class="oknown-list wt-list" id="knownList"></ul>
+        <button type="button" class="olink wt-more" id="wtMore" hidden></button>
         <div class="oknown-bar">
           <button type="button" class="obtn ghost" id="knownCsv" data-i18n="knownExportCsv">Export CSV</button>
           <button type="button" class="obtn ghost" id="knownAnki" data-i18n="knownExportAnki">Export for Anki</button>
@@ -931,6 +958,7 @@
   <script src="provider-icons.js"></script>
   <script src="i18n-runtime.js"></script>
   <script src="diag.js"></script>
+  <script src="practice.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

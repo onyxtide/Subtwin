@@ -704,7 +704,7 @@
     "message": "Çeviri dilleri"
   },
   "langsIntro": {
-    "message": "Popup'un çeviri için sunduğu diller."
+    "message": "İki diliniz, kayıtlı çiftleriniz ve açılır pencerenin sunduğu diller."
   },
   "langsKept": {
     "message": "Popup'ta görünenler"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice resmi olarak 20 dili destekler. Diğer dillerde otomatik algılama kullanılır, bu nedenle telaffuz değişebilir."
+  },
+  "autoSizeLabel": {
+    "message": "Altyazıları oynatıcının boyutuna göre ölçekle"
+  },
+  "menuSize": {
+    "message": "Altyazı boyutu"
+  },
+  "menuSizeDown": {
+    "message": "Daha küçük altyazı"
+  },
+  "menuSizeUp": {
+    "message": "Daha büyük altyazı"
+  },
+  "txCopy": {
+    "message": "Kopyala"
+  },
+  "txCopied": {
+    "message": "Kopyalandı"
+  },
+  "txCopyFailed": {
+    "message": "Kopyalanamadı"
+  },
+  "useNow": {
+    "message": "Altyazılar için şimdi kullan"
+  },
+  "useNowDone": {
+    "message": "Subtwin artık $1 ile çeviriyor."
+  },
+  "wtMore": {
+    "message": "$1 tane daha göster"
+  },
+  "pracStart": {
+    "message": "Alıştırma yap"
+  },
+  "pracDue": {
+    "message": "Alıştırmaya hazır: $1"
+  },
+  "pracNone": {
+    "message": "Bugün tekrar edilecek bir şey yok. Yine de önceden alıştırma yapabilirsiniz."
+  },
+  "pracShow": {
+    "message": "Cevabı göster"
+  },
+  "pracAgain": {
+    "message": "Tekrar"
+  },
+  "pracGot": {
+    "message": "Bildim"
+  },
+  "pracAsk": {
+    "message": "Şununla sor"
+  },
+  "pracWord": {
+    "message": "Kelime"
+  },
+  "pracMeaning": {
+    "message": "Anlamı"
+  },
+  "pracSound": {
+    "message": "Sesi"
+  },
+  "pracLeft": {
+    "message": "Kalan: $1"
+  },
+  "pracDone": {
+    "message": "Şimdilik bu kadar. Çalışılan kelimeler: $1."
+  },
+  "pracMore": {
+    "message": "Daha fazla alıştırma"
+  },
+  "pracClose": {
+    "message": "Listeye dön"
+  },
+  "pracHint": {
+    "message": "Her doğru cevap bir sonrakine kadarki süreyi uzatır: 1, 2, 4, 8, 16, sonra 32 gün. Tuşlar: Boşluk cevabı gösterir, 1 \"Tekrar\", 2 \"Bildim\", 3 kelimeyi biliniyor olarak işaretler."
   }
 }

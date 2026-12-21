@@ -891,7 +891,7 @@
     "message": "Når det er slået til, læses hver underteksts oversættelse op, når den kommer frem; en linje, hvis oversættelse ikke er klar i tide, springes over i stedet for at blive indhentet senere. Mens en linje taler, falder originallyden til det niveau, der er sat nedenfor. En linje, der trækker ud, sænker billedet lidt og låner hullet efter den: både med cloud-stemmer og med browserens egne; kontakten nedenfor holder nedsætningen, så flere linjer bliver færdige."
   },
   "langsIntro": {
-    "message": "Hvilke oversættelsessprog popuppen tilbyder."
+    "message": "Dine to sprog, dine gemte par og de sprog, som popup-vinduet tilbyder."
   },
   "langsKept": {
     "message": "Vises i popuppen"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice understøtter officielt 20 sprog. Andre sprog bruger automatisk genkendelse, så udtalen kan variere."
+  },
+  "autoSizeLabel": {
+    "message": "Tilpas underteksterne til afspillerens størrelse"
+  },
+  "menuSize": {
+    "message": "Undertekststørrelse"
+  },
+  "menuSizeDown": {
+    "message": "Mindre undertekster"
+  },
+  "menuSizeUp": {
+    "message": "Større undertekster"
+  },
+  "txCopy": {
+    "message": "Kopiér"
+  },
+  "txCopied": {
+    "message": "Kopieret"
+  },
+  "txCopyFailed": {
+    "message": "Kunne ikke kopiere"
+  },
+  "useNow": {
+    "message": "Brug den til underteksterne nu"
+  },
+  "useNowDone": {
+    "message": "Subtwin oversætter nu med $1."
+  },
+  "wtMore": {
+    "message": "Vis $1 mere"
+  },
+  "pracStart": {
+    "message": "Øv dig"
+  },
+  "pracDue": {
+    "message": "Klar til at øve: $1"
+  },
+  "pracNone": {
+    "message": "Der er intet på programmet i dag. Du kan stadig øve på forhånd."
+  },
+  "pracShow": {
+    "message": "Vis svaret"
+  },
+  "pracAgain": {
+    "message": "Igen"
+  },
+  "pracGot": {
+    "message": "Kunne det"
+  },
+  "pracAsk": {
+    "message": "Spørg med"
+  },
+  "pracWord": {
+    "message": "Ordet"
+  },
+  "pracMeaning": {
+    "message": "Betydningen"
+  },
+  "pracSound": {
+    "message": "Lyden"
+  },
+  "pracLeft": {
+    "message": "$1 tilbage"
+  },
+  "pracDone": {
+    "message": "Færdig for nu. Øvede ord: $1."
+  },
+  "pracMore": {
+    "message": "Øv mere"
+  },
+  "pracClose": {
+    "message": "Tilbage til listen"
+  },
+  "pracHint": {
+    "message": "Hvert rigtigt svar gør ventetiden til næste gang længere: 1, 2, 4, 8, 16 og så 32 dage. Taster: Mellemrum viser svaret, 1 er \"Igen\", 2 er \"Kunne det\", 3 markerer ordet som kendt."
   }
 }

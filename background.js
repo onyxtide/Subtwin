@@ -377,8 +377,8 @@ function makeLane(opts) {
     // a 900ms look-ahead, and the ceiling is the 15s synthesis timeout, by
     // which point the line has been off screen for a dozen seconds. The
     // look-ahead exists to make read-aloud prompt; it must not be what makes it
-    // late. Read-aloud only: on the translate lanes several visible cues are
-    // legitimately urgent at once and batching is the point.
+    // late. The own-key translate lane has it too: its urgent queue still
+    // travels as one batch, so several visible cues share a request.
     urgentSlot: !!opts.urgentSlot,
     persistKey: opts.persistKey || "",
     gateUntil: 0,
@@ -430,6 +430,10 @@ const byoLane = makeLane({
   maxBatch: 8,
   maxBatchChars: 1800,
   persistKey: "ytdsByoGate",
+  // The watched line does not wait for a look-ahead batch, a download chunk or
+  // a summary already on its way: each of those can take a slow model tens of
+  // seconds, and the line would be long gone.
+  urgentSlot: true,
   send: byoSend
 });
 
@@ -727,7 +731,10 @@ async function pump(lane, only) {
       }
       // Batching lane, nothing urgent pending: wait briefly for neighbours so
       // prefetch travels in one paid request instead of eight.
-      if (lane.coalesceMs && !lane.qUrgent.length && lane.qNormal.length < lane.maxBatch) {
+      // (With a slot of its own the watched line is not in this queue, so it is
+      // neither held up here nor a reason to send the prefetch in crumbs.)
+      if (lane.coalesceMs && only !== "urgent" && (only === "normal" || !lane.qUrgent.length) &&
+          lane.qNormal.length < lane.maxBatch) {
         await sleep(lane.coalesceMs);
       }
       const batch = takeBatch(lane, only);
@@ -1370,7 +1377,12 @@ async function saveWordCard(word, l, tl, py) {
   const card = await buildWordCard(word, l, tl, py);
   const key = l + "|" + word;
   await vocabLocked(async () => {
-    const got = await localGet({ wordCards: {} });
+    const got = await localGet({ wordCards: {}, knownWords: [], studyInfo: {} });
+    // Taken off both lists while the card was being built (a star pressed
+    // twice): keep nothing, or the card would stay behind with no word.
+    const listed = (got.knownWords || []).indexOf(word) >= 0 ||
+      Object.prototype.hasOwnProperty.call(got.studyInfo || {}, word);
+    if (!listed) return;
     const cards = (got && got.wordCards) || {};
     cards[key] = card;
     await localSet({ wordCards: cards });
@@ -1418,6 +1430,7 @@ function vocabEdit(ops, opts) {
       const w = String((op && op.word) || "").slice(0, 80);
       if (!w) continue;
       const box = op.list === "study" ? study : info;
+      if (op.ifThere && !has(box, w)) continue;         // practice: never brings a removed word back
       if (op.entry == null) {
         delete box[w];
         if (op.list !== "study") words = words.filter((x) => x !== w);
@@ -1817,7 +1830,7 @@ function unpackNumbered(raw, n) {
   if (fenced) body = fenced[1];
   const found = new Map();
   for (const line of body.split(/\r?\n/)) {
-    const m = /^\s*[>*\-\s]*(\d+)\s*\|(.*)$/.exec(line);
+    const m = /^\s*[>*\-\s]*(\d+)\s*[|｜](.*)$/.exec(line);
     if (!m) continue;
     const id = Number(m[1]);
     // A label outside 1..n is not this batch's answer: the shape is off.
@@ -1860,7 +1873,7 @@ function unpackGrouped(raw, groups) {
   if (fenced) body = fenced[1];
   const found = new Map();                        // "g.k" -> translation
   for (const line of body.split(/\r?\n/)) {
-    const m = /^\s*[>*\-\s]*(\d+)\s*\.\s*(\d+)\s*\|(.*)$/.exec(line);
+    const m = /^\s*[>*\-\s]*(\d+)\s*\.\s*(\d+)\s*[|｜](.*)$/.exec(line);
     if (!m) continue;
     const gi = Number(m[1]), k = Number(m[2]);
     const g = groups[gi - 1];
@@ -2093,7 +2106,7 @@ async function llmOnce(texts, targetLang, target, opts) {
   // Single line, unnumbered answer: the most common harmless deviation.
   if (bareOk && texts.length === 1) {
     const bare = String(content).replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
-    const line = bare.split(/\r?\n/)[0].replace(/^\s*\d+\s*\|/, "").trim();
+    const line = bare.split(/\r?\n/)[0].replace(/^\s*\d+(?:\s*\.\s*\d+)?\s*[|｜]/, "").trim();
     if (line) return [line];
   }
   return null;
@@ -2537,6 +2550,7 @@ function redactSecrets(text) {
 // a key that was never wrong, and cost us the ability to tell from his report
 // which of the two he had actually hit.
 const NOT_CHAT_RE = /not a chat model|not supported in the v1\/chat\/completions|only supported in v1\/responses|use v1\/completions|does not support (?:chat|the chat)/i;
+const KEY_REFUSED_RE = /(incorrect|invalid|wrong|missing|expired|unknown) api[ _-]?key|api[ _-]?key (is |was )?(not valid|not found|invalid|incorrect|expired|missing)|invalid[_ ]api[_ ]?key|API_KEY_INVALID|authentication[_ ]failed/i;
 async function throwForStatus(res, who) {
   if (res.ok) return;
   const s = res.status;
@@ -2547,7 +2561,9 @@ async function throwForStatus(res, who) {
   // it to the page, and displayed none of it. Keys are stripped by
   // redactSecrets; what is left is the provider's own words.
   const detail = await bodyDetail(res);
-  if (s === 401) {
+  // xAI and Google answer a wrong key with a 400 ("Incorrect API key
+  // provided", "API key not valid"): it is the key, not the model name.
+  if (s === 401 || (s === 400 && KEY_REFUSED_RE.test(detail))) {
     throw tag(new Error(who + " auth " + s), { authFailed: true, code: "auth", detail: detail });
   }
   if (s === 403) {
@@ -2846,7 +2862,9 @@ async function bodyDetail(res) {
   try {
     const j = JSON.parse(body);
     const e = j && (j.error || j.err || j);
-    msg = String((e && (e.message || e.msg)) || j.message || j.msg || "");
+    // xAI sends the sentence itself as `error`, not an object holding one.
+    msg = typeof e === "string" ? e
+      : String((e && (e.message || e.msg)) || j.message || j.msg || "");
   } catch (_e) { /* not JSON: fall back to the raw text */ }
   return redactSecrets((msg || body).replace(/\s+/g, " ").trim()).slice(0, 200);
 }
@@ -2894,8 +2912,8 @@ async function ttsThrowForStatus(res) {
   // guide already told the reader that a 403 here means the API is not
   // switched on; the product contradicted the guide.
   const detail = await bodyDetail(res);
-  if (res.status === 401) {
-    throw tag(new Error("tts auth 401"),
+  if (res.status === 401 || (res.status === 400 && KEY_REFUSED_RE.test(detail))) {
+    throw tag(new Error("tts auth " + res.status),
       creditGone(detail) ? { rateLimited: true, code: "quota", detail: detail }
                          : { code: "auth", detail: detail });
   }
@@ -4319,7 +4337,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     cfgRefresh()
       .then(() => ttsModels(msg.provider))
       .then((r) => sendResponse(Object.assign({ ok: true }, r)))
-      .catch((e) => sendResponse({ ok: false, code: (e && e.code) || "failed" }));
+      .catch((e) => sendResponse({ ok: false, code: (e && e.code) || "failed",
+        detail: (e && e.detail) || "" }));
     return true;
   }
   if (msg && msg.type === "ttsVoices") {
@@ -4337,6 +4356,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((err) => sendResponse({
         ok: false,
         code: (err && err.code) || "failed",
+        // The provider's own words, shown under ours like the test button does.
+        detail: (err && err.detail) || "",
         error: String(err)
       }));
     return true;

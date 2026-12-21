@@ -891,7 +891,7 @@
     "message": "Keď je zapnuté, preklad každého titulku sa vysloví, len čo sa objaví; riadok, ktorého preklad nie je včas pripravený, sa preskočí a neskôr sa nedobehne. Kým sa riadok vyslovuje, pôvodný zvuk klesne na úroveň nastavenú nižšie. Riadok, ktorý trvá dlhšie, trochu spomalí obraz a využije medzeru za ním: pri cloudových hlasoch aj pri hlase prehliadača; prepínač nižšie spomaľuje, aby skončilo viac riadkov."
   },
   "langsIntro": {
-    "message": "Ktoré jazyky ti vyskakovacie okno ponúka na preklad."
+    "message": "Vaše dva jazyky, uložené dvojice a jazyky, ktoré ponúka vyskakovacie okno."
   },
   "langsKept": {
     "message": "Vo vyskakovacom okne"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice oficiálne podporuje 20 jazykov. Ostatné jazyky používajú automatickú detekciu, takže sa výslovnosť môže líšiť."
+  },
+  "autoSizeLabel": {
+    "message": "Meniť veľkosť titulkov podľa veľkosti prehrávača"
+  },
+  "menuSize": {
+    "message": "Veľkosť titulkov"
+  },
+  "menuSizeDown": {
+    "message": "Menšie titulky"
+  },
+  "menuSizeUp": {
+    "message": "Väčšie titulky"
+  },
+  "txCopy": {
+    "message": "Kopírovať"
+  },
+  "txCopied": {
+    "message": "Skopírované"
+  },
+  "txCopyFailed": {
+    "message": "Kopírovanie sa nepodarilo"
+  },
+  "useNow": {
+    "message": "Použiť hneď na titulky"
+  },
+  "useNowDone": {
+    "message": "Subtwin teraz prekladá pomocou $1."
+  },
+  "wtMore": {
+    "message": "Zobraziť ďalších $1"
+  },
+  "pracStart": {
+    "message": "Precvičovať"
+  },
+  "pracDue": {
+    "message": "Pripravené na precvičenie: $1"
+  },
+  "pracNone": {
+    "message": "Dnes nie je nič na rade. Môžete však precvičovať dopredu."
+  },
+  "pracShow": {
+    "message": "Zobraziť odpoveď"
+  },
+  "pracAgain": {
+    "message": "Znova"
+  },
+  "pracGot": {
+    "message": "Viem"
+  },
+  "pracAsk": {
+    "message": "Pýtať sa pomocou"
+  },
+  "pracWord": {
+    "message": "Slova"
+  },
+  "pracMeaning": {
+    "message": "Významu"
+  },
+  "pracSound": {
+    "message": "Zvuku"
+  },
+  "pracLeft": {
+    "message": "Zostáva: $1"
+  },
+  "pracDone": {
+    "message": "Zatiaľ hotovo. Precvičené slová: $1."
+  },
+  "pracMore": {
+    "message": "Precvičovať ďalej"
+  },
+  "pracClose": {
+    "message": "Späť na zoznam"
+  },
+  "pracHint": {
+    "message": "Každá správna odpoveď predĺži čakanie do ďalšieho razu: 1, 2, 4, 8, 16 a potom 32 dní. Klávesy: medzerník zobrazí odpoveď, 1 je „Znova“, 2 je „Viem“, 3 označí slovo ako známe."
   }
 }

@@ -200,6 +200,15 @@ button.ytds-toggle:focus-visible {
 .ytds-mi[aria-pressed="true"] .ytds-mi-state { color: var(--ytds-accent, #f2766b); }
 .ytds-mi-state .ytds-check { visibility: hidden; }
 .ytds-mi[aria-pressed="true"] .ytds-mi-state .ytds-check { visibility: visible; }
+.ytds-mi-steps {
+  display: flex; align-items: center; gap: 12px; padding: 2px 10px 2px 14px; min-height: 32px;
+  color: var(--ytds-txt, #f4f2fb); font: 400 13px/1.35 Roboto, Arial, sans-serif;
+}
+.ytds-mi-steps .ytds-mi-step {
+  flex: none; justify-content: center; width: 28px; min-height: 26px; padding: 0; margin-left: -6px;
+  border: 1px solid var(--ytds-scroll, #3a3266); border-radius: 7px; font-size: 15px; line-height: 1;
+}
+.ytds-mi-val { flex: none; min-width: 20px; margin-left: -6px; text-align: center; font-variant-numeric: tabular-nums; }
 .ytds-mi-go { color: var(--ytds-muted, #b9b3d6); }
 .ytds-msep { height: 1px; margin: 5px 0; background: var(--ytds-scroll, #3a3266); }
 
@@ -222,6 +231,13 @@ button.ytds-toggle:focus-visible {
   padding: 10px 14px 8px; border-bottom: 1px solid var(--ytds-scroll, #3a3266);
 }
 .ytds-sum-title { font-weight: 500; }
+.ytds-tx-copy {
+  margin-left: auto; margin-right: 6px; border: 1px solid var(--ytds-scroll, #3a3266); border-radius: 7px;
+  background: transparent; color: var(--ytds-muted, #b9b3d6); font: inherit; font-size: 12px;
+  line-height: 1; padding: 5px 10px; cursor: pointer;
+}
+.ytds-tx-copy:hover { background: var(--ytds-line, #2e2752); color: var(--ytds-txt, #f4f2fb); }
+.ytds-tx-copy:focus-visible, .ytds-tx-list:focus-visible { outline: 2px solid var(--ytds-accent, #f2766b); outline-offset: -2px; }
 .ytds-sum-close {
   border: 0; background: transparent; color: var(--ytds-muted, #b9b3d6);
   font-size: 18px; line-height: 1; cursor: pointer;

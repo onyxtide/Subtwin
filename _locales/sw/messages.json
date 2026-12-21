@@ -891,7 +891,7 @@
     "message": "Ikiwasha, tafsiri ya kila manukuu husomwa inapoonekana; mstari ambao tafsiri yake haijawa tayari kwa wakati hurukwa badala ya kuchelewa kuusoma baadaye. Mstari unaposomwa, sauti asili hushuka hadi kiasi kilichowekwa hapa chini. Mstari mrefu hupunguza kasi ya picha kidogo na kutumia pengo linalofuata: kwa sauti za wingu na za kivinjari chako; swichi hapa chini inaendelea kupunguza kasi ili mistari zaidi imalizike."
   },
   "langsIntro": {
-    "message": "Ni lugha zipi za tafsiri ibukizi inazotoa."
+    "message": "Lugha zako mbili, jozi ulizohifadhi na lugha zinazotolewa na dirisha ibukizi."
   },
   "langsKept": {
     "message": "Zinaonyeshwa kwenye ibukizi"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice inasaidia rasmi lugha 20. Lugha nyingine hutumia utambuzi wa kiotomatiki, kwa hivyo matamshi yanaweza kutofautiana."
+  },
+  "autoSizeLabel": {
+    "message": "Badilisha ukubwa wa manukuu kulingana na kichezaji"
+  },
+  "menuSize": {
+    "message": "Ukubwa wa manukuu"
+  },
+  "menuSizeDown": {
+    "message": "Manukuu madogo zaidi"
+  },
+  "menuSizeUp": {
+    "message": "Manukuu makubwa zaidi"
+  },
+  "txCopy": {
+    "message": "Nakili"
+  },
+  "txCopied": {
+    "message": "Imenakiliwa"
+  },
+  "txCopyFailed": {
+    "message": "Imeshindwa kunakili"
+  },
+  "useNow": {
+    "message": "Itumie kwa manukuu sasa"
+  },
+  "useNowDone": {
+    "message": "Subtwin sasa inatafsiri kwa $1."
+  },
+  "wtMore": {
+    "message": "Onyesha $1 zaidi"
+  },
+  "pracStart": {
+    "message": "Fanya mazoezi"
+  },
+  "pracDue": {
+    "message": "Tayari kwa mazoezi: $1"
+  },
+  "pracNone": {
+    "message": "Hakuna la kurudia leo. Bado unaweza kufanya mazoezi mapema."
+  },
+  "pracShow": {
+    "message": "Onyesha jibu"
+  },
+  "pracAgain": {
+    "message": "Tena"
+  },
+  "pracGot": {
+    "message": "Nilijua"
+  },
+  "pracAsk": {
+    "message": "Uliza kwa"
+  },
+  "pracWord": {
+    "message": "Neno"
+  },
+  "pracMeaning": {
+    "message": "Maana yake"
+  },
+  "pracSound": {
+    "message": "Sauti yake"
+  },
+  "pracLeft": {
+    "message": "Zimebaki: $1"
+  },
+  "pracDone": {
+    "message": "Imekamilika kwa sasa. Maneno yaliyofanyiwa mazoezi: $1."
+  },
+  "pracMore": {
+    "message": "Fanya mazoezi zaidi"
+  },
+  "pracClose": {
+    "message": "Rudi kwenye orodha"
+  },
+  "pracHint": {
+    "message": "Kila jibu sahihi huongeza muda wa kusubiri hadi lijalo: siku 1, 2, 4, 8, 16, kisha 32. Vitufe: Nafasi huonyesha jibu, 1 ni \"Tena\", 2 ni \"Nilijua\", 3 huweka neno kuwa linalojulikana."
   }
 }

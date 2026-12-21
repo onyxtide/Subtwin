@@ -704,7 +704,7 @@
     "message": "Langues de traduction"
   },
   "langsIntro": {
-    "message": "Langues proposées dans le popup pour traduire."
+    "message": "Vos deux langues, vos paires enregistrées et les langues proposées par la fenêtre de l'extension."
   },
   "langsKept": {
     "message": "Affichées dans le popup"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice prend officiellement en charge 20 langues. Les autres langues utilisent la détection automatique, la prononciation peut donc varier."
+  },
+  "autoSizeLabel": {
+    "message": "Adapter les sous-titres à la taille du lecteur"
+  },
+  "menuSize": {
+    "message": "Taille des sous-titres"
+  },
+  "menuSizeDown": {
+    "message": "Sous-titres plus petits"
+  },
+  "menuSizeUp": {
+    "message": "Sous-titres plus grands"
+  },
+  "txCopy": {
+    "message": "Copier"
+  },
+  "txCopied": {
+    "message": "Copié"
+  },
+  "txCopyFailed": {
+    "message": "Copie impossible"
+  },
+  "useNow": {
+    "message": "L'utiliser maintenant pour les sous-titres"
+  },
+  "useNowDone": {
+    "message": "Subtwin traduit maintenant avec $1."
+  },
+  "wtMore": {
+    "message": "En afficher $1 de plus"
+  },
+  "pracStart": {
+    "message": "S'entraîner"
+  },
+  "pracDue": {
+    "message": "Prêts à réviser : $1"
+  },
+  "pracNone": {
+    "message": "Rien à réviser aujourd'hui. Vous pouvez quand même prendre de l'avance."
+  },
+  "pracShow": {
+    "message": "Afficher la réponse"
+  },
+  "pracAgain": {
+    "message": "Encore"
+  },
+  "pracGot": {
+    "message": "Je savais"
+  },
+  "pracAsk": {
+    "message": "Interroger avec"
+  },
+  "pracWord": {
+    "message": "Le mot"
+  },
+  "pracMeaning": {
+    "message": "Son sens"
+  },
+  "pracSound": {
+    "message": "Sa prononciation"
+  },
+  "pracLeft": {
+    "message": "Restants : $1"
+  },
+  "pracDone": {
+    "message": "Terminé pour l'instant. Mots travaillés : $1."
+  },
+  "pracMore": {
+    "message": "Continuer à s'entraîner"
+  },
+  "pracClose": {
+    "message": "Retour à la liste"
+  },
+  "pracHint": {
+    "message": "Chaque bonne réponse allonge l'attente avant la suivante : 1, 2, 4, 8, 16, puis 32 jours. Touches : Espace affiche la réponse, 1 est « Encore », 2 est « Je savais », 3 marque le mot comme connu."
   }
 }

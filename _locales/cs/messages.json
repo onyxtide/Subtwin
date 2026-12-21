@@ -704,7 +704,7 @@
     "message": "Jazyky překladu"
   },
   "langsIntro": {
-    "message": "Které jazyky vám vyskakovací okno nabízí k překladu."
+    "message": "Vaše dva jazyky, uložené dvojice a jazyky, které nabízí vyskakovací okno."
   },
   "langsKept": {
     "message": "Ve vyskakovacím okně"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice oficiálně podporuje 20 jazyků. Ostatní jazyky používají automatickou detekci, takže se výslovnost může lišit."
+  },
+  "autoSizeLabel": {
+    "message": "Měnit velikost titulků podle velikosti přehrávače"
+  },
+  "menuSize": {
+    "message": "Velikost titulků"
+  },
+  "menuSizeDown": {
+    "message": "Menší titulky"
+  },
+  "menuSizeUp": {
+    "message": "Větší titulky"
+  },
+  "txCopy": {
+    "message": "Kopírovat"
+  },
+  "txCopied": {
+    "message": "Zkopírováno"
+  },
+  "txCopyFailed": {
+    "message": "Kopírování se nezdařilo"
+  },
+  "useNow": {
+    "message": "Použít hned pro titulky"
+  },
+  "useNowDone": {
+    "message": "Subtwin teď překládá pomocí $1."
+  },
+  "wtMore": {
+    "message": "Zobrazit dalších $1"
+  },
+  "pracStart": {
+    "message": "Procvičovat"
+  },
+  "pracDue": {
+    "message": "Připraveno k procvičení: $1"
+  },
+  "pracNone": {
+    "message": "Dnes není nic na řadě. Můžete ale procvičovat dopředu."
+  },
+  "pracShow": {
+    "message": "Zobrazit odpověď"
+  },
+  "pracAgain": {
+    "message": "Znovu"
+  },
+  "pracGot": {
+    "message": "Věděl(a) jsem"
+  },
+  "pracAsk": {
+    "message": "Ptát se pomocí"
+  },
+  "pracWord": {
+    "message": "Slova"
+  },
+  "pracMeaning": {
+    "message": "Významu"
+  },
+  "pracSound": {
+    "message": "Zvuku"
+  },
+  "pracLeft": {
+    "message": "Zbývá: $1"
+  },
+  "pracDone": {
+    "message": "Prozatím hotovo. Procvičená slova: $1."
+  },
+  "pracMore": {
+    "message": "Procvičovat dál"
+  },
+  "pracClose": {
+    "message": "Zpět na seznam"
+  },
+  "pracHint": {
+    "message": "Každá správná odpověď prodlouží čekání do příště: 1, 2, 4, 8, 16 a pak 32 dní. Klávesy: mezerník zobrazí odpověď, 1 je „Znovu“, 2 je „Věděl(a) jsem“, 3 označí slovo jako známé."
   }
 }

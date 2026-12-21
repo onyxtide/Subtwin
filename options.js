@@ -469,10 +469,15 @@ function paintShowKey(inputId, wrapId) {
 // "When you are done here, switch the popup's engine over" is a to-do. Once the
 // popup IS on the own-key engine it has been done, and a permanent line under
 // the primary button is telling the reader to do something they already did.
-// Read only: writing `engine` from this page was ruled out (HCI audit §五).
+// This page never switches the engine by itself (HCI audit §五). Once the key
+// has passed its test, a button offers it: one press here instead of a trip
+// to the popup, and it is still the reader who switches.
 function paintAfterSetupNote(engine) {
-  const el = $("optAfterSetup");
-  if (el) el.hidden = engine === "byo";
+  const el = $("optAfterSetup"), use = $("useNow");
+  const p = current();
+  const ready = engine !== "byo" && !!p && p.id === state.byoProvider && !!verifiedOk[p.id];
+  if (use) use.hidden = !ready;
+  if (el) el.hidden = engine === "byo" || ready;
 }
 
 // The two rows are the same idea twice, so they are one function. `which`
@@ -657,6 +662,24 @@ function renderDetail() {
   renderModelField(p);
   paintKeyField(p);
   showMsg("", null);
+  paintAfterSetupNote(state.engine);
+}
+
+function initUseNow() {
+  const b = $("useNow");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    const p = current();
+    if (!p) return;
+    // backend is the old name of the same setting, kept in step for a copy on
+    // an older version (the popup writes both too).
+    chrome.storage.sync.set({ engine: "byo", backend: "gtx" }, () => {
+      if (chrome.runtime.lastError) return;
+      state.engine = "byo";
+      paintAfterSetupNote("byo");
+      showMsg(tfill("useNowDone", "Subtwin now translates with $1.", [providerLabel(p)]), "ok");
+    });
+  });
 }
 
 // `detail` is the provider's own sentence, already redacted and capped in the
@@ -940,11 +963,13 @@ async function runTest(pl) {
       byoInUseBeforeTest = null;          // it worked: this IS the one in use now
       renderList();
       showMsg(tsub("byoTestOk", [sample], "连接成功：" + sample), "ok");
+      paintAfterSetupNote(state.engine);
       freshenModels(pl.provider);
     } else {
       markVerified(pl.provider.id, false);
       restoreByoAfterFailedTest(pl);
       showMsg(testErrText(resp && resp.code, pl.provider), "err", resp && resp.detail);
+      paintAfterSetupNote(state.engine);
     }
   } finally {
     paintKeyField(pl.provider);
@@ -2094,10 +2119,16 @@ let localVoiceTimer = 0;
 
 // Hoisted out of initReadaloud: the voice painter needs it too, and it closes
 // over nothing.
-function showTtsVoiceMsg(text, kind) {
+function showTtsVoiceMsg(text, kind, detail) {
   const el = $("ttsVoiceMsg");
   if (!el) return;
   el.textContent = text || "";
+  if (text && detail) {               // the service's own words, as showMsg does
+    const line = document.createElement("span");
+    line.className = "omsg-raw";
+    line.textContent = detail;
+    el.appendChild(line);
+  }
   el.className = "ohint" + (kind ? " " + kind : "");
   el.hidden = !text;
 }
@@ -2586,8 +2617,9 @@ function initReadaloud() {
       chrome.storage.sync.set({ ttsComplete: complete.checked });
     });
   }
-  const learn = $("learnLang");
-  if (learn && LANGS) {
+  // Two doors to one setting: the first-run card and the languages pane.
+  for (const learn of [$("learnLang"), $("startLearnSel")]) {
+    if (!learn || !LANGS) continue;
     const same = document.createElement("option");
     same.value = "";
     same.textContent = t("learnLangNone", "Not set");
@@ -2731,6 +2763,7 @@ function initReadaloud() {
     chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.knownWords) paintKnown(); });
   }
   initKnownList();
+  initUseNow();
   initBackup();
   const follow = $("ttsFollowSpeed");
   if (follow) {
@@ -3047,7 +3080,7 @@ function initReadaloud() {
         if (!resp || !resp.ok) {
           // Falling back to the built-in family is the honest failure: a voice
           // list is not something a user can type in by hand.
-          showTtsVoiceMsg(listErrText(resp && resp.code, p), "err");
+          showTtsVoiceMsg(listErrText(resp && resp.code, p), "err", resp && resp.detail);
           done();
           return;
         }
@@ -3887,7 +3920,8 @@ function wtRows(d, list) {
     const i = info[w] || {};
     const l = wtLangOf(w, i);
     return { w, l, py: i.py || wtReading(w, l), tr: i.tr || "", t: i.t || 0,
-      sent: i.sent || "", sentTr: i.sentTr || "", src: i.src || "", at: i.at, vt: i.vt || "" };
+      sent: i.sent || "", sentTr: i.sentTr || "", src: i.src || "", at: i.at, vt: i.vt || "",
+      box: i.box || 0, due: i.due || 0 };
   }).sort((a, b) => (b.t - a.t) || a.w.localeCompare(b.w));
 }
 function wtLangName(code) {
@@ -3929,14 +3963,21 @@ async function wtRemove(list, word) {
   else { delete d.info[word]; d.words = d.words.filter((x) => x !== word); }
   wtSave(d);
 }
+// The practice schedule belongs to To study: a word that leaves the list
+// starts over if it ever comes back.
+function wtUnscheduled(e) {
+  const out = Object.assign({}, e || {});
+  delete out.box; delete out.due;
+  return out;
+}
 async function wtMove(from, word) {
   const d = await wtLoad();
   if (from === "known") {
-    d.study[word] = Object.assign({}, d.info[word] || {}, { t: Date.now() });
+    d.study[word] = Object.assign(wtUnscheduled(d.info[word]), { t: Date.now() });
     delete d.info[word];
     d.words = d.words.filter((x) => x !== word);
   } else {
-    d.info[word] = Object.assign({}, d.study[word] || {}, { t: Date.now() });
+    d.info[word] = Object.assign(wtUnscheduled(d.study[word]), { t: Date.now() });
     if (!d.words.includes(word)) d.words.push(word);
     delete d.study[word];
   }
@@ -3945,21 +3986,27 @@ async function wtMove(from, word) {
 async function wtAddWords(list, raw, langPick) {
   const d = await wtLoad();
   const fresh = [];
+  let added = 0;
   for (const w0 of raw) {
     const w = wtKey(w0);
     if (!w) continue;
     const l = langPick || wtLangOf(w, null) || state.learnLang || "";
     const has = list === "study" ? !!d.study[w] : d.words.includes(w);
     if (has) continue;
-    const entry = { py: wtReading(w, l), tr: "", lang: state.targetLang, l, t: Date.now() };
+    // On the other list already: it moves, with the meaning and the sentence
+    // it was met in.
+    const was = list === "study" ? (d.words.includes(w) ? d.info[w] : null) : d.study[w];
+    const entry = Object.assign({ py: wtReading(w, l), tr: "", lang: state.targetLang, l },
+      wtUnscheduled(was), { t: Date.now() });
     if (list === "study") { d.study[w] = entry; }
     else { d.words.push(w); d.info[w] = entry; }
     // A word is on one list at a time.
     if (list === "study" && d.words.includes(w)) { d.words = d.words.filter((x) => x !== w); delete d.info[w]; }
     if (list === "known") delete d.study[w];
-    fresh.push([w, l]);
+    if (!entry.tr) fresh.push([w, l]);
+    added++;
   }
-  if (!fresh.length) return;
+  if (!added) return;
   wtSave(d);
   // Meaning (and a reading the page cannot work out) filled in as they come.
   for (const [w, l] of fresh) {
@@ -4282,6 +4329,165 @@ async function wcardBuild(r) {
   return resp && resp.ok ? resp.card : null;
 }
 
+// ---- practice ------------------------------------------------------------------
+// The words of To study, one at a time: the word (or its meaning, or its
+// sound), then the answer, then the reader says how it went. practice.js
+// decides when a word comes back; the answer is kept with the word (box, due).
+function initPractice() {
+  const PR = self.YTDS_PRACTICE;
+  const start = $("pracStart"), box = $("pracBox"), card = $("pracCard"), acts = $("pracActs"), ask = $("pracAsk");
+  if (!PR || !start || !box) return { paint() {}, stop() {} };
+  let rows = [], cards = {};
+  let line = null;              // the words left in this session; null = not practicing
+  let shown = false;            // the answer is on screen
+  let done = 0;
+  let missed = new Set();
+  const button = (cls, label, key, run) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "obtn " + cls; b.textContent = label;
+    if (key) { const k = document.createElement("kbd"); k.textContent = key; b.append(" ", k); }
+    b.addEventListener("click", run);
+    return b;
+  };
+  const div = (cls, text, lang) => {
+    const e = document.createElement("div");
+    e.className = cls; e.dir = "auto";
+    if (text) e.textContent = text;
+    if (lang) e.lang = lang;
+    return e;
+  };
+  const sayIt = (r) => hoverSay(r.w, r.l);
+  // A word saved without a meaning cannot be asked by its meaning.
+  const askOf = (r) => (ask.value === "tr" && !(r.tr || (wcardFor(cards, r) || {}).tr)) ? "word" : ask.value;
+  const drawAnswer = (r) => {
+    const c = wcardFor(cards, r);
+    const old = card.querySelector(".prac-answer");
+    const a = div("prac-answer");
+    const how = askOf(r), tr = r.tr || (c && c.tr) || "", py = r.py || (c && c.py) || "";
+    if (how !== "word") a.appendChild(div("prac-big", r.w, r.l));
+    if (py) a.appendChild(div("prac-py", py));
+    if (tr && how !== "tr") a.appendChild(div("prac-tr", tr));
+    const more = div("kw-card");
+    more.innerHTML = wcardHtml(c, r, false);
+    if (more.innerHTML) a.appendChild(more);
+    if (old) old.replaceWith(a); else card.appendChild(a);
+  };
+  const draw = () => {
+    const on = !!line;
+    box.hidden = !on;
+    $("knownBox").hidden = on;
+    start.hidden = on || wtList !== "study" || !rows.length;
+    if (!on) return;
+    card.textContent = ""; acts.textContent = "";
+    const r = line[0];
+    $("pracLeft").textContent = r ? tfill("pracLeft", "$1 left", [String(line.length)])
+      : tfill("pracDone", "Done for now. Words practiced: $1.", [String(done)]);
+    card.hidden = !r;
+    if (!r) {
+      acts.append(button("primary", t("pracMore", "Practice more"), "", () => begin()),
+        button("ghost", t("pracClose", "Back to the list"), "", stop));
+      acts.firstChild.focus({ preventScroll: true });
+      return;
+    }
+    const how = askOf(r);
+    if (how === "tr") card.appendChild(div("prac-big prac-mean", r.tr || (wcardFor(cards, r) || {}).tr));
+    else if (how === "word") card.appendChild(div("prac-big", r.w, r.l));
+    const s = document.createElement("button");
+    s.type = "button"; s.className = "kw-act prac-say"; s.innerHTML = WT_ICON.say;
+    s.title = t("wordCardSay", "Say it"); s.setAttribute("aria-label", s.title);
+    s.addEventListener("click", () => sayIt(r));
+    s.hidden = how === "tr" && !shown;           // the sound would give the word away
+    card.appendChild(s);
+    if (!shown) {
+      acts.appendChild(button("primary", t("pracShow", "Show the answer"), "", reveal));
+    } else {
+      drawAnswer(r);
+      acts.append(button("ghost", t("pracAgain", "Again"), "1", () => answer("again")),
+        button("primary", t("pracGot", "Got it"), "2", () => answer("got")),
+        button("ghost", t("wtMoveKnown", "Mark as known"), "3", () => answer("known")));
+    }
+    const main = acts.querySelector(".primary");
+    if (main) main.focus({ preventScroll: true });
+    if (how === "say" && !shown) sayIt(r);
+  };
+  const reveal = () => {
+    if (!line || !line[0] || shown) return;
+    shown = true;
+    const r = line[0];
+    draw();
+    if (askOf(r) !== "say" && hoverState.hoverSpeak !== "off") sayIt(r);
+    if (!wcardFor(cards, r)) {
+      wcardBuild(r).then((c) => {
+        if (!c) return;
+        cards[wcardKey(r.l, r.w)] = c;
+        if (line && line[0] === r && shown) drawAnswer(r);
+      }, () => { /* the answer stands without its card */ });
+    }
+  };
+  const answer = (how) => {
+    if (!line || !line[0] || !shown) return;
+    const r = line[0];
+    line = line.slice(1);
+    shown = false;
+    if (how === "known") {
+      done++;
+      wtMove("study", r.w);
+    } else {
+      const next = PR.grade(r, how === "got", Date.now(), missed.has(r.w));
+      if (how === "again") { missed.add(r.w); line = PR.requeue(line, r); } else done++;
+      sendToBackground({ type: "vocabEdit", ops: [{ list: "study", word: r.w, entry: next, merge: true, ifThere: true }] });
+    }
+    draw();
+  };
+  const begin = () => {
+    line = PR.queue(rows, Date.now(), true);
+    if (!line.length) { stop(); return; }
+    shown = false; done = 0; missed = new Set();
+    draw();
+  };
+  const stop = () => {
+    if (!line) return;
+    const had = box.contains(document.activeElement);
+    line = null;
+    hoverSayStop();
+    draw();
+    if (had && !start.hidden) $("pracGo").focus({ preventScroll: true });
+  };
+  $("pracGo").addEventListener("click", begin);
+  $("pracClose").addEventListener("click", stop);
+  try { chrome.storage.local.get({ pracAsk: "word" }, (g) => { ask.value = (g && g.pracAsk) || "word"; if (!ask.value) ask.value = "word"; }); }
+  catch (_e) { /* the first choice stands */ }
+  ask.addEventListener("change", () => { chrome.storage.local.set({ pracAsk: ask.value }); if (line && line[0]) draw(); });
+  document.addEventListener("keydown", (e) => {
+    if (!line || !line[0] || $("secWords").hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || "")) return;
+    const key = e.key;
+    if (key === " " && !shown) { e.preventDefault(); reveal(); }
+    else if (shown && (key === "1" || key === "2" || key === "3")) {
+      e.preventDefault();
+      answer(key === "1" ? "again" : key === "2" ? "got" : "known");
+    }
+  });
+  return {
+    stop,
+    // The list was read again: new counts, and any word removed meanwhile
+    // (in the player, on another page) leaves the session.
+    paint(studyRows, cardMap) {
+      rows = studyRows; cards = cardMap;
+      const n = rows.filter((r) => PR.isDue(r, Date.now())).length;
+      $("pracInfo").textContent = n ? tfill("pracDue", "Ready to practice: $1", [String(n)])
+        : t("pracNone", "Nothing is due today. You can still practice ahead.");
+      if (!line) { draw(); return; }
+      const left = line.filter((r) => rows.some((x) => x.w === r.w));
+      if (left.length !== line.length) {
+        if (left[0] !== line[0]) shown = false;
+        line = left;
+        draw();
+      }
+    },
+  };
+}
+
 function initKnownList() {
   const list = $("knownList");
   if (!list) return;
@@ -4348,6 +4554,27 @@ function initKnownList() {
     if (state.learnLang) out.push(state.learnLang);
     return out;
   };
+  const ROWS = 300;
+  let limit = ROWS;
+  // The list is rebuilt on every change, which dropped the keyboard's place:
+  // each press on a row sent Tab back to the top of the page. Remember which
+  // button of which row had the focus and give it back afterwards.
+  const focusSpot = () => {
+    const el = document.activeElement;
+    const li = el && list.contains(el) ? el.closest("li") : null;
+    if (!li) return null;
+    const w = li.dataset.w, at = [...list.children].indexOf(li);
+    const cls = ["kw-hz", "kw-sel", "kw-say", "kw-move", "kw-del"].find((c) => el.classList.contains(c));
+    return () => {
+      const rows = [...list.children].filter((x) => x.dataset.w);
+      const row = rows.find((x) => x.dataset.w === w);
+      const next = row || rows[Math.min(at, rows.length - 1)];
+      if (!next) return;
+      const to = (cls && next.querySelector("." + cls)) || next.querySelector(".kw-acts button:last-of-type");
+      if (to) to.focus({ preventScroll: true });
+    };
+  };
+  const practice = initPractice();
   const paint = async () => {
     const d = await wtLoad();
     const cards = await wcardLoad();
@@ -4380,6 +4607,7 @@ function initKnownList() {
       ? t("wtStudyHint", "Words you starred on the word card in the player. They are underlined in the subtitles until you mark them as known.")
       : t("wtKnownHint", "Words you marked with Known on the word card. Their reading is no longer shown over them.");
     const q = String((filter && filter.value) || "").trim().toLowerCase();
+    const back = focusSpot();
     list.textContent = "";
     list.classList.toggle("wt-selecting", selecting);
     const other = wtList === "study" ? "known" : "study";
@@ -4388,8 +4616,12 @@ function initKnownList() {
       if (langPick && wtBase(r.l) !== wtBase(langPick)) continue;
       if (q && !(r.w.toLowerCase().includes(q) || r.py.toLowerCase().includes(q) || r.tr.toLowerCase().includes(q))) continue;
       visible.push(r);
+      // Every row is built again on every change: thousands of them made each
+      // press on this page wait. The rest is one press away.
+      if (visible.length > limit) continue;
       const key = wtList + "|" + r.w;
       const li = document.createElement("li");
+      li.dataset.w = r.w;
       const pend = pending.get(key);
       if (pend) li.classList.add("kw-pending");
       if (selecting) {
@@ -4475,6 +4707,13 @@ function initKnownList() {
       list.appendChild(li);
     }
     lastVisible = visible;
+    const more = $("wtMore");
+    if (more) {
+      more.hidden = visible.length <= limit;
+      more.textContent = tfill("wtMore", "Show $1 more", [String(Math.min(ROWS, visible.length - limit))]);
+    }
+    if (back) back();
+    practice.paint(all.study.filter((r) => !langPick || wtBase(r.l) === wtBase(langPick)), cards);
     const clr = $("wtClear");
     if (clr) {
       clr.disabled = !visible.length;
@@ -4546,11 +4785,12 @@ function initKnownList() {
       setTimeout(paint, 0);
     }
   });
-  tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; selected.clear(); paint(); }));
+  tabs.forEach((b) => b.addEventListener("click", () => { wtList = b.dataset.list; selected.clear(); limit = ROWS; practice.stop(); paint(); }));
   wireTablistKeys(document.querySelector(".wt-tabs"), ".wt-tab");
   tabs.forEach((b) => b.setAttribute("aria-controls", "knownList"));
-  if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; selected.clear(); paint(); });
-  if (filter) filter.addEventListener("input", paint);
+  if (langSel) langSel.addEventListener("change", () => { langPick = langSel.value; selected.clear(); limit = ROWS; practice.stop(); paint(); });
+  if (filter) filter.addEventListener("input", () => { limit = ROWS; paint(); });
+  if ($("wtMore")) $("wtMore").addEventListener("click", () => { limit += ROWS; paint(); });
   const doAdd = () => {
     const words = String(add.value || "").split(/[\s,，、;；\/]+/).map((x) => x.trim()).filter(Boolean);
     add.value = "";

@@ -704,7 +704,7 @@
     "message": "Übersetzungssprachen"
   },
   "langsIntro": {
-    "message": "Welche Sprachen das Popup zum Übersetzen anbietet."
+    "message": "Ihre beiden Sprachen, Ihre gespeicherten Paare und die Sprachen, die das Popup anbietet."
   },
   "langsKept": {
     "message": "Im Popup angezeigt"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice unterstützt offiziell 20 Sprachen. Andere Sprachen nutzen die automatische Erkennung, daher kann die Aussprache variieren."
+  },
+  "autoSizeLabel": {
+    "message": "Untertitel an die Größe des Players anpassen"
+  },
+  "menuSize": {
+    "message": "Untertitelgröße"
+  },
+  "menuSizeDown": {
+    "message": "Kleinere Untertitel"
+  },
+  "menuSizeUp": {
+    "message": "Größere Untertitel"
+  },
+  "txCopy": {
+    "message": "Kopieren"
+  },
+  "txCopied": {
+    "message": "Kopiert"
+  },
+  "txCopyFailed": {
+    "message": "Kopieren nicht möglich"
+  },
+  "useNow": {
+    "message": "Jetzt für die Untertitel verwenden"
+  },
+  "useNowDone": {
+    "message": "Subtwin übersetzt jetzt mit $1."
+  },
+  "wtMore": {
+    "message": "$1 weitere anzeigen"
+  },
+  "pracStart": {
+    "message": "Üben"
+  },
+  "pracDue": {
+    "message": "Bereit zum Üben: $1"
+  },
+  "pracNone": {
+    "message": "Heute steht nichts an. Sie können trotzdem im Voraus üben."
+  },
+  "pracShow": {
+    "message": "Antwort zeigen"
+  },
+  "pracAgain": {
+    "message": "Nochmal"
+  },
+  "pracGot": {
+    "message": "Gewusst"
+  },
+  "pracAsk": {
+    "message": "Abfragen mit"
+  },
+  "pracWord": {
+    "message": "Dem Wort"
+  },
+  "pracMeaning": {
+    "message": "Der Bedeutung"
+  },
+  "pracSound": {
+    "message": "Dem Klang"
+  },
+  "pracLeft": {
+    "message": "Noch $1"
+  },
+  "pracDone": {
+    "message": "Fertig für jetzt. Geübte Wörter: $1."
+  },
+  "pracMore": {
+    "message": "Weiter üben"
+  },
+  "pracClose": {
+    "message": "Zurück zur Liste"
+  },
+  "pracHint": {
+    "message": "Jede richtige Antwort verlängert die Pause bis zum nächsten Mal: 1, 2, 4, 8, 16, dann 32 Tage. Tasten: Leertaste zeigt die Antwort, 1 ist „Nochmal“, 2 ist „Gewusst“, 3 markiert das Wort als bekannt."
   }
 }

@@ -891,7 +891,7 @@
     "message": "När det är på läses varje undertexts översättning upp när den dyker upp; en rad vars översättning inte hinner fram hoppas över i stället för att tas igen senare. Medan en rad talar sänks originalljudet till nivån som ställs in nedan. En rad som drar ut på tiden saktar ner bilden lite och lånar luckan efter den: både med molnröster och med webbläsarens egna; omkopplaren nedan håller kvar nedsaktningen så att fler rader hinner bli klara."
   },
   "langsIntro": {
-    "message": "Vilka översättningsspråk popupen erbjuder."
+    "message": "Dina två språk, dina sparade par och språken som popupfönstret erbjuder."
   },
   "langsKept": {
     "message": "Visas i popupen"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice stöder officiellt 20 språk. Andra språk använder automatisk identifiering, så uttalet kan variera."
+  },
+  "autoSizeLabel": {
+    "message": "Anpassa undertexterna efter spelarens storlek"
+  },
+  "menuSize": {
+    "message": "Undertextstorlek"
+  },
+  "menuSizeDown": {
+    "message": "Mindre undertexter"
+  },
+  "menuSizeUp": {
+    "message": "Större undertexter"
+  },
+  "txCopy": {
+    "message": "Kopiera"
+  },
+  "txCopied": {
+    "message": "Kopierat"
+  },
+  "txCopyFailed": {
+    "message": "Det gick inte att kopiera"
+  },
+  "useNow": {
+    "message": "Använd den för undertexterna nu"
+  },
+  "useNowDone": {
+    "message": "Subtwin översätter nu med $1."
+  },
+  "wtMore": {
+    "message": "Visa $1 till"
+  },
+  "pracStart": {
+    "message": "Öva"
+  },
+  "pracDue": {
+    "message": "Redo att öva: $1"
+  },
+  "pracNone": {
+    "message": "Inget står på tur i dag. Du kan ändå öva i förväg."
+  },
+  "pracShow": {
+    "message": "Visa svaret"
+  },
+  "pracAgain": {
+    "message": "Igen"
+  },
+  "pracGot": {
+    "message": "Kunde det"
+  },
+  "pracAsk": {
+    "message": "Fråga med"
+  },
+  "pracWord": {
+    "message": "Ordet"
+  },
+  "pracMeaning": {
+    "message": "Betydelsen"
+  },
+  "pracSound": {
+    "message": "Ljudet"
+  },
+  "pracLeft": {
+    "message": "$1 kvar"
+  },
+  "pracDone": {
+    "message": "Klart för nu. Övade ord: $1."
+  },
+  "pracMore": {
+    "message": "Öva mer"
+  },
+  "pracClose": {
+    "message": "Tillbaka till listan"
+  },
+  "pracHint": {
+    "message": "Varje rätt svar gör väntan till nästa gång längre: 1, 2, 4, 8, 16 och sedan 32 dagar. Tangenter: Mellanslag visar svaret, 1 är ”Igen”, 2 är ”Kunde det”, 3 markerar ordet som känt."
   }
 }
