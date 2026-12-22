@@ -216,3 +216,21 @@ note_old_android|Netflix、Crunchyroll 等其他应用要从屏幕读取字幕�
 note_secure|此应用禁止截屏，所以 Subtwin 无法在这里读取它的字幕。YouTube 字幕仍可正常使用。
 words_more|显示更多（还剩 %1$d 个）
 ocr_script_missing|手机自带的识别只认拉丁、中文、日文、韩文和天城文字母，所以读不了%1$s。请在上方选择 AI 识别。
+no_phone_voice|这部手机没有%1$s的语音。你可以在手机的文字转语音设置中添加。
+voice_not_started|手机语音未能启动，请重试。
+engine_fallback|%1$s 没有响应（%2$s），暂时由其他翻译代替。
+hold_title|字幕消失后保留该行
+hold_next|直到下一行
+sw_chips_auto|点按面板前隐藏按钮
+panel_settings|设置
+panel_off|关闭
+panel_off_done|Subtwin 已暂停。可在应用中重新开启。
+tile_add|添加快捷设置按钮
+sec_show|面板显示的内容
+sec_place|大小和位置
+sw_stand_in|我的翻译失败时由 Google 代替
+stand_in_hint|关闭：只由手机的离线翻译代替。开启：该行也会发送给 Google，免费且无需密钥。
+word_reading|发音
+phone_voice_settings|手机语音设置
+ocr_ai_no_model|此识别方式需要 AI 模型，请在“翻译”标签页中选择。
+status_paused|Subtwin 已暂停

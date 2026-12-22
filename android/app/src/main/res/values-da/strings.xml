@@ -13,7 +13,7 @@
     <string name="restricted_hint">Switch nedtonet? Åbn appinfo, tryk på menuen med tre prikker, derefter på \"Tillad begrænsede indstillinger\", og prøv igen.</string>
     <string name="how_to">Åbn YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili og afspil noget med undertekster på. Subtwin viser dit læresprog med pinyin og dit eget sprog over videoen. Tryk på et ord for dets kort, træk panelet for at flytte det, klem det for at gøre det større eller mindre, tryk på sprogchippen for at skifte par.</string>
     <string name="sw_enabled">Subtwin tændt</string>
-    <string name="sw_learn">Vis sprogindlæringslinjen</string>
+    <string name="sw_learn">Vis linjen på det sprog, jeg lærer</string>
     <string name="sw_mine">Vis mit sprog</string>
     <string name="sw_reading">Vis pinyin / udtale</string>
     <string name="sw_reading_unknown">Kun ovenstående ord kender jeg ikke endnu</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Spørg AI har brug for en AI-model: vælg en her.</string>
     <string name="speed_note">Følg videoen læser Netflixs hastighedsknap og YouTubes hastighedsmenu, mens den er åben.</string>
     <string name="words_all">Alle</string>
-    <string name="words_study">At studere</string>
+    <string name="words_study">Skal læres</string>
     <string name="words_known">Kendt</string>
     <string name="words_search">Søg</string>
     <string name="words_count">%1$d ord</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Denne app blokerer skærmbilleder, så Subtwin kan ikke læse dens undertekster her. YouTube billedtekster virker stadig.</string>
     <string name="words_more">Vis mere (%1$d tilbage)</string>
     <string name="ocr_script_missing">Telefonens læser kender kun latinske, kinesiske, japanske, koreanske og devanagari bogstaver, så den kan ikke læse %1$s. Vælg AI-læseren ovenfor.</string>
+    <string name="no_phone_voice">Denne telefon har ingen stemme til %1$s. Du kan tilføje en i telefonens indstillinger for tekst til tale.</string>
+    <string name="voice_not_started">Telefonens stemme startede ikke. Prøv igen.</string>
+    <string name="engine_fallback">%1$s svarede ikke (%2$s). En anden oversætter træder til indtil videre.</string>
+    <string name="hold_title">Behold en linje, når dens undertekst slutter</string>
+    <string name="hold_next">Indtil næste linje</string>
+    <string name="sw_chips_auto">Skjul panelets knapper, indtil jeg trykker på det</string>
+    <string name="panel_settings">Indstillinger</string>
+    <string name="panel_off">Slå fra</string>
+    <string name="panel_off_done">Subtwin er sat på pause. Slå det til igen i appen.</string>
+    <string name="tile_add">Tilføj knappen til hurtige indstillinger</string>
+    <string name="sec_show">Hvad panelet viser</string>
+    <string name="sec_place">Størrelse og placering</string>
+    <string name="sw_stand_in">Lad Google træde til, hvis min oversætter fejler</string>
+    <string name="stand_in_hint">Fra: kun telefonens offlineoversætter træder til. Til: Google får også linjen, gratis og uden nøgle.</string>
+    <string name="word_reading">Udtale</string>
+    <string name="phone_voice_settings">Telefonens stemmeindstillinger</string>
+    <string name="ocr_ai_no_model">Denne læser kræver en AI-model. Vælg en på fanen Oversættelse.</string>
+    <string name="status_paused">Subtwin er sat på pause</string>
 </resources>

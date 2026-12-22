@@ -13,7 +13,7 @@
     <string name="restricted_hint">स्विच धूसर हो गया? ऐप जानकारी खोलें, तीन-बिंदु मेनू पर टैप करें, फिर \"प्रतिबंधित सेटिंग्स की अनुमति दें\", और पुनः प्रयास करें।</string>
     <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo या bilibili खोलें और उपशीर्षक के साथ कुछ चलाएं। Subtwin पिनयिन के साथ आपकी सीखने की भाषा और वीडियो पर आपकी अपनी भाषा दिखाता है। किसी शब्द को उसके कार्ड के लिए टैप करें, उसे स्थानांतरित करने के लिए पैनल को खींचें, उसे बड़ा या छोटा करने के लिए उसे पिंच करें, जोड़े बदलने के लिए भाषा चिप पर टैप करें।</string>
     <string name="sw_enabled">Subtwin चालू</string>
-    <string name="sw_learn">सीखने-भाषा की रेखा दिखाएँ</string>
+    <string name="sw_learn">सीखी जा रही भाषा की लाइन दिखाएँ</string>
     <string name="sw_mine">मेरी भाषा दिखाओ</string>
     <string name="sw_reading">पिनयिन/उच्चारण दिखाएँ</string>
     <string name="sw_reading_unknown">केवल उपरोक्त शब्द मैं अभी तक नहीं जानता</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">पूछें एआई को एआई मॉडल की आवश्यकता है: यहां एक चुनें।</string>
     <string name="speed_note">जब वीडियो खुला हो तो उसका अनुसरण करें, Netflix का स्पीड बटन और YouTube का स्पीड मेनू पढ़ें।</string>
     <string name="words_all">सब</string>
-    <string name="words_study">पढ़ाई करना</string>
+    <string name="words_study">सीखने के लिए</string>
     <string name="words_known">ज्ञात</string>
     <string name="words_search">खोजें</string>
     <string name="words_count">%1$d शब्द</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">यह ऐप स्क्रीनशॉट को ब्लॉक कर देता है, इसलिए Subtwin यहां इसके उपशीर्षक नहीं पढ़ सकता। YouTube कैप्शन अभी भी काम करते हैं।</string>
     <string name="words_more">और दिखाएँ (%1$d बाकी)</string>
     <string name="ocr_script_missing">फ़ोन का रीडर केवल लैटिन, चीनी, जापानी, कोरियाई और देवनागरी अक्षर जानता है, इसलिए वह %1$s नहीं पढ़ सकता है। ऊपर दिए गए AI रीडर को चुनें।</string>
+    <string name="no_phone_voice">इस फ़ोन में %1$s के लिए कोई आवाज़ नहीं है। आप फ़ोन की टेक्स्ट-टू-स्पीच सेटिंग में इसे जोड़ सकते हैं।</string>
+    <string name="voice_not_started">फ़ोन की आवाज़ शुरू नहीं हुई। फिर से कोशिश करें।</string>
+    <string name="engine_fallback">%1$s ने जवाब नहीं दिया (%2$s)। अभी के लिए दूसरा अनुवादक काम कर रहा है।</string>
+    <string name="hold_title">सबटाइटल खत्म होने के बाद भी लाइन रखें</string>
+    <string name="hold_next">अगली लाइन तक</string>
+    <string name="sw_chips_auto">टैप करने तक पैनल के बटन छिपाएँ</string>
+    <string name="panel_settings">सेटिंग</string>
+    <string name="panel_off">बंद करें</string>
+    <string name="panel_off_done">Subtwin रुका हुआ है। इसे ऐप में फिर से चालू करें।</string>
+    <string name="tile_add">क्विक सेटिंग में बटन जोड़ें</string>
+    <string name="sec_show">पैनल क्या दिखाए</string>
+    <string name="sec_place">आकार और जगह</string>
+    <string name="sw_stand_in">मेरा अनुवादक विफल हो तो Google का इस्तेमाल करें</string>
+    <string name="stand_in_hint">बंद: केवल फ़ोन का ऑफ़लाइन अनुवादक मदद करता है। चालू: लाइन Google को भी मिलती है, मुफ़्त और बिना कुंजी के।</string>
+    <string name="word_reading">उच्चारण</string>
+    <string name="phone_voice_settings">फ़ोन की आवाज़ सेटिंग</string>
+    <string name="ocr_ai_no_model">इस रीडर को AI मॉडल चाहिए। अनुवाद टैब में कोई चुनें।</string>
+    <string name="status_paused">Subtwin रुका हुआ है</string>
 </resources>

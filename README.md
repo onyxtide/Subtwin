@@ -221,7 +221,9 @@ in neither of your languages into yours, and tells you when a video shows no
 subtitles. Since 0.9.0 it has most of the extension's features too: character
 parts and example sentences on word cards, AI word cards, phrase lookup, the
 extra voices, an AI reader and a hand-set read area for OCR, the six skins and
-the extension's 44 interface languages. Its word lists back up to the same file as the
+the extension's 44 interface languages. 0.10.0 adds a preview of the panel in its
+settings, a quick settings button, lines that stay long enough to read, a play
+button for each recent line, editable words and Grok Voice. Its word lists back up to the same file as the
 extension, so words move between Chrome and the phone. It is in testing; see
 [android/README.md](android/README.md).
 

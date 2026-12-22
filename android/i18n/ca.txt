@@ -11,7 +11,7 @@ open_app_info|Informació de l'aplicació
 restricted_hint|Canvi en gris? Obriu la informació de l'aplicació, toqueu el menú de tres punts, després "Permet la configuració restringida" i torneu-ho a provar.
 how_to|Obriu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili i reproduïu alguna cosa amb subtítols activats. Subtwin mostra el vostre idioma d'aprenentatge amb pinyin i el vostre propi idioma al vídeo. Toqueu una paraula per a la seva targeta, arrossegueu el tauler per moure-la, pessigueu-la per fer-la més gran o més petita, toqueu el xip d'idioma per canviar de parelles.
 sw_enabled|Subtwin activat
-sw_learn|Mostra la línia d'aprenentatge-idioma
+sw_learn|Mostra la línia de l'idioma que aprenc
 sw_mine|Mostra el meu idioma
 sw_reading|Mostra pinyin / pronunciació
 sw_reading_unknown|Només per sobre de paraules que encara no conec
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll i les altres aplicacions es llegeixen des 
 note_secure|Aquesta aplicació bloqueja les captures de pantalla, de manera que Subtwin no pot llegir els seus subtítols aquí. YouTube subtítols encara funcionen.
 words_more|Mostra'n més (en queden %1$d)
 ocr_script_missing|El lector del telèfon només sap lletres llatines, xineses, japoneses, coreanes i devanagari, de manera que no pot llegir %1$s. Trieu el lector AI a dalt.
+no_phone_voice|Aquest telèfon no té veu per a %1$s. Pots afegir-ne una a la configuració de text a veu del telèfon.
+voice_not_started|La veu del telèfon no s'ha iniciat. Torna-ho a provar.
+engine_fallback|%1$s no ha respost (%2$s). De moment el substitueix un altre traductor.
+hold_title|Mantenir la línia quan acaba el subtítol
+hold_next|Fins a la línia següent
+sw_chips_auto|Amaga els botons del panell fins que el toqui
+panel_settings|Configuració
+panel_off|Desactiva
+panel_off_done|Subtwin està en pausa. Torna'l a activar a l'aplicació.
+tile_add|Afegeix el botó a la configuració ràpida
+sec_show|Què mostra el panell
+sec_place|Mida i posició
+sw_stand_in|Fes servir Google si el meu traductor falla
+stand_in_hint|Desactivat: només hi ajuda el traductor sense connexió del telèfon. Activat: Google també rep la línia, gratis i sense clau.
+word_reading|Pronúncia
+phone_voice_settings|Configuració de veu del telèfon
+ocr_ai_no_model|Aquest lector necessita un model d'IA. Tria'n un a la pestanya Traducció.
+status_paused|Subtwin està en pausa

@@ -11,7 +11,7 @@ open_app_info|Impormasyon ng app
 restricted_hint|Naka-grey out? Buksan ang Impormasyon ng App, i-tap ang tatlong tuldok na menu, pagkatapos ay "Pahintulutan ang mga pinaghihigpitang setting," at subukang muli.
 how_to|Buksan ang YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili at maglaro ng isang bagay na may mga subtitle. Ipinapakita ng Subtwin ang iyong pag-aaral ng wika gamit ang pinyin at sarili mong wika sa video. I-tap ang isang salita para sa card nito, i-drag ang panel para ilipat ito, kurutin ito para palakihin o maliit ito, i-tap ang language chip para lumipat ng pares.
 sw_enabled|Subtwin sa
-sw_learn|Ipakita ang linya ng pag-aaral ng wika
+sw_learn|Ipakita ang linya sa wikang pinag-aaralan ko
 sw_mine|Ipakita ang aking wika
 sw_reading|Ipakita ang pinyin / pagbigkas
 sw_reading_unknown|Sa itaas lang ng mga salita ang hindi ko pa alam
@@ -80,7 +80,7 @@ device_note|Libre at offline, hindi kailanman limitado ang rate. Ang bawat wika 
 ai_needs_llm|Tanungin ang AI na nangangailangan ng modelo ng AI: pumili ng isa dito.
 speed_note|Sundin ang video na basahin ang speed button ni Netflix at ang speed menu ni YouTube habang ito ay bukas.
 words_all|Lahat
-words_study|Upang mag-aral
+words_study|Pag-aaralan
 words_known|Kilala
 words_search|Maghanap
 words_count|%1$d salita
@@ -216,3 +216,21 @@ note_old_android|Binabasa ang Netflix, Crunchyroll at ang iba pang mga app mula 
 note_secure|Hinaharangan ng app na ito ang mga screenshot, kaya hindi mabasa ni Subtwin ang mga subtitle nito dito. Gumagana pa rin ang YouTube mga caption.
 words_more|Magpakita pa (%1$d ang natitira)
 ocr_script_missing|Latin, Chinese, Japanese, Korean at Devanagari letter lang ang alam ng reader ng telepono, kaya hindi nito mabasa ang %1$s. Piliin ang AI reader sa itaas.
+no_phone_voice|Walang boses para sa %1$s ang teleponong ito. Makakapagdagdag ka sa text-to-speech settings ng telepono.
+voice_not_started|Hindi nagsimula ang boses ng telepono. Pakisubukan ulit.
+engine_fallback|Hindi sumagot ang %1$s (%2$s). Ibang tagasalin muna ang papalit.
+hold_title|Panatilihin ang linya pagkatapos ng subtitle nito
+hold_next|Hanggang sa susunod na linya
+sw_chips_auto|Itago ang mga button ng panel hanggang i-tap ko ito
+panel_settings|Mga Setting
+panel_off|I-off
+panel_off_done|Naka-pause ang Subtwin. I-on ulit ito sa app.
+tile_add|Idagdag ang button sa quick settings
+sec_show|Ano ang ipinapakita ng panel
+sec_place|Laki at lugar
+sw_stand_in|Gamitin ang Google kapag pumalya ang tagasalin ko
+stand_in_hint|Naka-off: ang offline na tagasalin lang ng telepono ang papalit. Naka-on: matatanggap din ng Google ang linya, libre at walang key.
+word_reading|Pagbigkas
+phone_voice_settings|Mga setting ng boses ng telepono
+ocr_ai_no_model|Kailangan ng AI model ang reader na ito. Pumili ng isa sa tab ng Pagsasalin.
+status_paused|Naka-pause ang Subtwin

@@ -13,7 +13,7 @@
     <string name="restricted_hint">Bytaren är grå? Öppna appinformation, tryck på menyn med tre punkter och sedan på \"Tillåt begränsade inställningar\" och försök igen.</string>
     <string name="how_to">Öppna YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili och spela upp något med undertexter på. Subtwin visar ditt lärande språk med pinyin och ditt eget språk över videon. Tryck på ett ord för dess kort, dra panelen för att flytta det, nyp det för att göra det större eller mindre, tryck på språkchippet för att byta par.</string>
     <string name="sw_enabled">Subtwin på</string>
-    <string name="sw_learn">Visa språkinlärningslinjen</string>
+    <string name="sw_learn">Visa raden på språket jag lär mig</string>
     <string name="sw_mine">Visa mitt språk</string>
     <string name="sw_reading">Visa pinyin / uttal</string>
     <string name="sw_reading_unknown">Bara ovanstående ord vet jag inte ännu</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Ask AI behöver en AI-modell: välj en här.</string>
     <string name="speed_note">Följ videon läser Netflixs hastighetsknapp och YouTubes hastighetsmeny medan den är öppen.</string>
     <string name="words_all">Alla</string>
-    <string name="words_study">Att studera</string>
+    <string name="words_study">Att lära</string>
     <string name="words_known">Känd</string>
     <string name="words_search">Sök</string>
     <string name="words_count">%1$d ord</string>
@@ -104,7 +104,7 @@
     <string name="azure_region">Region (till exempel västeuropa) eller fullvärd</string>
     <string name="tap_voice">Tryck på en röst för att välja den och sedan Testa för att höra den.</string>
     <string name="tap_to_show">Tryck för att visa översättningen</string>
-    <string name="chip_lines">Linjer</string>
+    <string name="chip_lines">Rader</string>
     <string name="lines_title">Senaste raderna</string>
     <string name="lines_empty">Inga rader än. De visas här när videon spelas upp.</string>
     <string name="backup_save">Säkerhetskopiera ord</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Båda använder videoappens uppspelning och paus, som hörlursknappar. Tryck på spela upp i videoappen för att fortsätta.</string>
     <string name="apps_title">Appar</string>
     <string name="apps_hint">Stäng av Subtwin för en app och behåll den på för de andra.</string>
-    <string name="style_title">Linjestil</string>
+    <string name="style_title">Radernas stil</string>
     <string name="style_default">Standard</string>
     <string name="style_cinema">Bio</string>
     <string name="style_contrast">Hög kontrast</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Den här appen blockerar skärmdumpar, så Subtwin kan inte läsa dess undertexter här. YouTube bildtexter fungerar fortfarande.</string>
     <string name="words_more">Visa mer (%1$d kvar)</string>
     <string name="ocr_script_missing">Telefonens läsare kan bara latinska, kinesiska, japanska, koreanska och devanagari bokstäver, så den kan inte läsa %1$s. Välj AI-läsaren ovan.</string>
+    <string name="no_phone_voice">Den här telefonen har ingen röst för %1$s. Du kan lägga till en i telefonens inställningar för text till tal.</string>
+    <string name="voice_not_started">Telefonens röst startade inte. Försök igen.</string>
+    <string name="engine_fallback">%1$s svarade inte (%2$s). En annan översättare hoppar in så länge.</string>
+    <string name="hold_title">Behåll en rad när dess undertext är slut</string>
+    <string name="hold_next">Till nästa rad</string>
+    <string name="sw_chips_auto">Dölj panelens knappar tills jag trycker på den</string>
+    <string name="panel_settings">Inställningar</string>
+    <string name="panel_off">Stäng av</string>
+    <string name="panel_off_done">Subtwin är pausat. Slå på det igen i appen.</string>
+    <string name="tile_add">Lägg till knappen i snabbinställningarna</string>
+    <string name="sec_show">Vad panelen visar</string>
+    <string name="sec_place">Storlek och plats</string>
+    <string name="sw_stand_in">Låt Google hoppa in om min översättare inte svarar</string>
+    <string name="stand_in_hint">Av: bara telefonens offlineöversättare hoppar in. På: Google får också raden, gratis och utan nyckel.</string>
+    <string name="word_reading">Uttal</string>
+    <string name="phone_voice_settings">Telefonens röstinställningar</string>
+    <string name="ocr_ai_no_model">Den här läsaren behöver en AI-modell. Välj en på fliken Översättning.</string>
+    <string name="status_paused">Subtwin är pausat</string>
 </resources>

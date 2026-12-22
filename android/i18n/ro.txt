@@ -11,7 +11,7 @@ open_app_info|Informații despre aplicație
 restricted_hint|Comutatorul este dezactivat? Deschideți informații despre aplicație, atingeți meniul cu trei puncte, apoi „Permiteți setări restricționate” și încercați din nou.
 how_to|Deschideți YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo sau bilibili și redați ceva cu subtitrări activate. Subtwin arată limba dvs. de învățat cu pinyin și propria dvs. limbă peste videoclip. Atingeți un cuvânt pentru cardul său, trageți panoul pentru a-l muta, prindeți-l pentru a-l mări sau mai mic, atingeți cipul de limbă pentru a schimba perechile.
 sw_enabled|Subtwin activat
-sw_learn|Afișați linia de învățare a limbii
+sw_learn|Arată rândul în limba pe care o învăț
 sw_mine|Arată limba mea
 sw_reading|Afișați pinyin / pronunție
 sw_reading_unknown|Doar mai sus de cuvinte pe care nu le cunosc încă
@@ -80,7 +80,7 @@ device_note|Gratuit și offline, nu este niciodată limitat. Fiecare limbă se d
 ai_needs_llm|Întrebați AI are nevoie de un model AI: alegeți unul aici.
 speed_note|Urmăriți videoclipul în timp ce este deschis butonul de viteză al lui Netflix și meniul de viteză al lui YouTube.
 words_all|Toate
-words_study|A studia
+words_study|De învățat
 words_known|Cunoscut
 words_search|Caută
 words_count|%1$d cuvinte
@@ -98,9 +98,9 @@ duck_hint|Android reduce videoclipul în timpul fiecărei linii rostite și face
 azure_region|Regiune (de exemplu Europa de Vest) sau gazdă completă
 tap_voice|Atingeți o voce pentru a o alege, apoi Testați pentru a o auzi.
 tap_to_show|Atingeți pentru a afișa traducerea
-chip_lines|Linii
+chip_lines|Rânduri
 lines_title|Rânduri recente
-lines_empty|Încă nu există linii. Ele apar aici pe măsură ce se redă videoclipul.
+lines_empty|Încă nu există rânduri. Apar aici pe măsură ce se redă videoclipul.
 backup_save|Faceți backup cuvintelor
 backup_load|Restaurați
 backup_hint|Fișierul de rezervă este același cu extensia Chrome (Setări > Despre), așa că cuvintele se deplasează în ambele sensuri. Restaurare adaugă cuvinte și nu elimină niciodată niciunul.
@@ -131,7 +131,7 @@ sw_shadow_pause|Pauză după fiecare rând (pentru a o repeta)
 pause_hint|Ambele folosesc redarea și pauză ale aplicației video, precum butoanele căștilor. Apăsați pe redare în aplicația video pentru a continua.
 apps_title|Aplicații
 apps_hint|Dezactivați Subtwin pentru o aplicație și păstrați-l activat pentru celelalte.
-style_title|Stilul de linie
+style_title|Stilul rândurilor
 style_default|Implicit
 style_cinema|Cinematograf
 style_contrast|Contrast ridicat
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll și celelalte aplicații sunt citite de pe
 note_secure|Această aplicație blochează capturile de ecran, așa că Subtwin nu poate citi subtitrările aici. YouTube subtitrări încă funcționează.
 words_more|Afișați mai multe (%1$d rămase)
 ocr_script_missing|Cititorul telefonului știe doar litere latină, chineză, japoneză, coreeană și devanagari, așa că nu poate citi %1$s. Alegeți cititorul AI de mai sus.
+no_phone_voice|Acest telefon nu are voce pentru %1$s. Poți adăuga una în setările de transformare a textului în vorbire.
+voice_not_started|Vocea telefonului nu a pornit. Încearcă din nou.
+engine_fallback|%1$s nu a răspuns (%2$s). Deocamdată îl înlocuiește alt traducător.
+hold_title|Păstrează rândul după ce dispare subtitrarea
+hold_next|Până la rândul următor
+sw_chips_auto|Ascunde butoanele panoului până îl ating
+panel_settings|Setări
+panel_off|Oprește
+panel_off_done|Subtwin este în pauză. Pornește-l din nou în aplicație.
+tile_add|Adaugă butonul în setările rapide
+sec_show|Ce arată panoul
+sec_place|Mărime și poziție
+sw_stand_in|Folosește Google dacă traducătorul meu nu răspunde
+stand_in_hint|Oprit: ajută doar traducătorul offline al telefonului. Pornit: și Google primește rândul, gratuit și fără cheie.
+word_reading|Pronunție
+phone_voice_settings|Setările vocii telefonului
+ocr_ai_no_model|Acest cititor are nevoie de un model AI. Alege unul în fila Traducere.
+status_paused|Subtwin este în pauză

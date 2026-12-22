@@ -11,7 +11,7 @@ open_app_info|Maelezo ya programu
 restricted_hint|Je, ungependa kubadili rangi ya kijivu? Fungua maelezo ya Programu, gusa menyu ya vitone tatu, kisha "Ruhusu mipangilio iliyowekewa vikwazo", na ujaribu tena.
 how_to|Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.
 sw_enabled|Subtwin imewashwa
-sw_learn|Onyesha mstari wa kujifunza-lugha
+sw_learn|Onyesha mstari wa lugha ninayojifunza
 sw_mine|Onyesha lugha yangu
 sw_reading|Onyesha pinyin / matamshi
 sw_reading_unknown|Maneno ya juu tu bado sijui
@@ -80,7 +80,7 @@ device_note|Bila malipo na nje ya mtandao, kamwe usiweke kiwango kikomo. Kila lu
 ai_needs_llm|Uliza AI inahitaji modeli ya AI: chagua moja hapa.
 speed_note|Fuata video inasoma kitufe cha kasi cha Netflix na menyu ya kasi ya YouTube wakati imefunguliwa.
 words_all|Wote
-words_study|Kusoma
+words_study|Za kujifunza
 words_known|Inajulikana
 words_search|Tafuta
 words_count|%1$d maneno
@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll na programu zingine husomwa kutoka kwenye 
 note_secure|Programu hii huzuia picha za skrini, kwa hivyo Subtwin haiwezi kusoma manukuu yake hapa. YouTube manukuu bado yanafanya kazi.
 words_more|Onyesha zaidi (zimebaki %1$d)
 ocr_script_missing|Msomaji wa simu anajua herufi za Kilatini, Kichina, Kijapani, Kikorea na Devanagari pekee, kwa hivyo haiwezi kusoma %1$s. Chagua msomaji wa AI hapo juu.
+no_phone_voice|Simu hii haina sauti ya %1$s. Unaweza kuiongeza kwenye mipangilio ya simu ya kusoma maandishi.
+voice_not_started|Sauti ya simu haikuanza. Jaribu tena.
+engine_fallback|%1$s haikujibu (%2$s). Kwa sasa mtafsiri mwingine anachukua nafasi.
+hold_title|Weka mstari baada ya manukuu yake kuisha
+hold_next|Hadi mstari unaofuata
+sw_chips_auto|Ficha vitufe vya paneli hadi niiguse
+panel_settings|Mipangilio
+panel_off|Zima
+panel_off_done|Subtwin imesitishwa. Iwashe tena kwenye programu.
+tile_add|Ongeza kitufe kwenye mipangilio ya haraka
+sec_show|Paneli inaonyesha nini
+sec_place|Ukubwa na mahali
+sw_stand_in|Tumia Google mtafsiri wangu akishindwa
+stand_in_hint|Imezimwa: mtafsiri wa simu wa nje ya mtandao pekee husaidia. Imewashwa: Google pia hupokea mstari, bure na bila ufunguo.
+word_reading|Matamshi
+phone_voice_settings|Mipangilio ya sauti ya simu
+ocr_ai_no_model|Kisomaji hiki kinahitaji modeli ya AI. Chagua moja kwenye kichupo cha Tafsiri.
+status_paused|Subtwin imesitishwa

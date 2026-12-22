@@ -13,7 +13,7 @@
     <string name="restricted_hint">Vai slēdzis ir pelēks? Atveriet lietotnes informāciju, pieskarieties trīs punktu izvēlnei, pēc tam “Atļaut ierobežotos iestatījumus” un mēģiniet vēlreiz.</string>
     <string name="how_to">Atveriet YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vai bilibili un atskaņojiet kaut ko ar ieslēgtiem subtitriem. Subtwin parāda jūsu valodu, ko mācāties ar piņjinu, un jūsu valodu virs videoklipa. Pieskarieties vārdam tās kartītei, velciet paneli, lai to pārvietotu, saspiediet to, lai to palielinātu vai samazinātu, pieskarieties valodas mikroshēmai, lai pārslēgtu pārus.</string>
     <string name="sw_enabled">Subtwin ieslēgts</string>
-    <string name="sw_learn">Parādiet mācību valodas līniju</string>
+    <string name="sw_learn">Rādīt rindu valodā, kuru mācos</string>
     <string name="sw_mine">Parādiet manu valodu</string>
     <string name="sw_reading">Rādīt pinjiņ / izrunu</string>
     <string name="sw_reading_unknown">Tikai virs vārdiem es vēl nezinu</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Pajautājiet, vai AI ir nepieciešams AI modelis: izvēlieties vienu šeit.</string>
     <string name="speed_note">Sekojot videoklipam, tiek rādīta lietotāja Netflix ātruma poga un lietotāja YouTube ātruma izvēlne, kamēr tā ir atvērta.</string>
     <string name="words_all">Visi</string>
-    <string name="words_study">Lai studētu</string>
+    <string name="words_study">Jāmācās</string>
     <string name="words_known">Zināms</string>
     <string name="words_search">Meklēt</string>
     <string name="words_count">%1$d vārdi</string>
@@ -104,9 +104,9 @@
     <string name="azure_region">Reģions (piemēram, Rietumeiropa) vai pilna uzņēmēja</string>
     <string name="tap_voice">Pieskarieties balsij, lai to izvēlētos, un pēc tam Testēt, lai to dzirdētu.</string>
     <string name="tap_to_show">Pieskarieties, lai parādītu tulkojumu</string>
-    <string name="chip_lines">Līnijas</string>
+    <string name="chip_lines">Rindas</string>
     <string name="lines_title">Pēdējās rindas</string>
-    <string name="lines_empty">Vēl nav rindu. Tie parādās šeit, kad tiek atskaņots videoklips.</string>
+    <string name="lines_empty">Vēl nav rindu. Tās parādās šeit, kad tiek atskaņots video.</string>
     <string name="backup_save">Dublējiet vārdus</string>
     <string name="backup_load">Atjaunot</string>
     <string name="backup_hint">Dublējuma fails ir tāds pats kā paplašinājuma Chrome fails (Iestatījumi > Par), tāpēc vārdi tiek pārvietoti abos virzienos. Atjaunot pievieno vārdus un nekad tos nenoņem.</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Abi izmanto video lietotnes atskaņošanu un pauzi, piemēram, austiņu pogas. Lai turpinātu, video lietotnē nospiediet atskaņošanu.</string>
     <string name="apps_title">Lietotnes</string>
     <string name="apps_hint">Izslēdziet Subtwin vienai lietotnei un atstājiet to ieslēgtu pārējām.</string>
-    <string name="style_title">Līnijas stils</string>
+    <string name="style_title">Rindu stils</string>
     <string name="style_default">Noklusējums</string>
     <string name="style_cinema">Kino</string>
     <string name="style_contrast">Augsts kontrasts</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Šī lietotne bloķē ekrānuzņēmumus, tāpēc Subtwin nevar šeit lasīt tās subtitrus. YouTube titri joprojām darbojas.</string>
     <string name="words_more">Rādīt vairāk (palikuši %1$d)</string>
     <string name="ocr_script_missing">Tālruņa lasītājs zina tikai latīņu, ķīniešu, japāņu, korejiešu un devanagaru burtus, tāpēc tas nevar lasīt %1$s. Izvēlieties iepriekš minēto AI lasītāju.</string>
+    <string name="no_phone_voice">Šajā tālrunī nav balss valodai %1$s. To var pievienot tālruņa teksta pārvēršanas runā iestatījumos.</string>
+    <string name="voice_not_started">Tālruņa balss nesāka darboties. Mēģiniet vēlreiz.</string>
+    <string name="engine_fallback">%1$s neatbildēja (%2$s). Pagaidām to aizstāj cits tulkotājs.</string>
+    <string name="hold_title">Paturēt rindu pēc subtitra beigām</string>
+    <string name="hold_next">Līdz nākamajai rindai</string>
+    <string name="sw_chips_auto">Paslēpt paneļa pogas, līdz tam pieskaros</string>
+    <string name="panel_settings">Iestatījumi</string>
+    <string name="panel_off">Izslēgt</string>
+    <string name="panel_off_done">Subtwin ir apturēts. Ieslēdziet to atkal lietotnē.</string>
+    <string name="tile_add">Pievienot pogu ātrajiem iestatījumiem</string>
+    <string name="sec_show">Ko rāda panelis</string>
+    <string name="sec_place">Izmērs un vieta</string>
+    <string name="sw_stand_in">Izmantot Google, ja mans tulkotājs neatbild</string>
+    <string name="stand_in_hint">Izslēgts: palīdz tikai tālruņa bezsaistes tulkotājs. Ieslēgts: rindu saņem arī Google, bez maksas un bez atslēgas.</string>
+    <string name="word_reading">Izruna</string>
+    <string name="phone_voice_settings">Tālruņa balss iestatījumi</string>
+    <string name="ocr_ai_no_model">Šim lasītājam vajag MI modeli. Izvēlieties to tulkošanas cilnē.</string>
+    <string name="status_paused">Subtwin ir apturēts</string>
 </resources>

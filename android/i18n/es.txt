@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll y las demás apps se leen de la pantalla, 
 note_secure|Esta app bloquea las capturas de pantalla, así que Subtwin no puede leer sus subtítulos aquí. Los subtítulos de YouTube siguen funcionando.
 words_more|Mostrar más (quedan %1$d)
 ocr_script_missing|El lector del teléfono solo conoce letras latinas, chinas, japonesas, coreanas y devanagari, así que no puede leer %1$s. Elige arriba el lector con IA.
+no_phone_voice|Este teléfono no tiene voz para %1$s. Puedes añadir una en los ajustes de texto a voz del teléfono.
+voice_not_started|La voz del teléfono no se inició. Inténtalo de nuevo.
+engine_fallback|%1$s no respondió (%2$s). Otro traductor lo sustituye por ahora.
+hold_title|Mantener la línea cuando termina su subtítulo
+hold_next|Hasta la línea siguiente
+sw_chips_auto|Ocultar los botones del panel hasta que lo toque
+panel_settings|Ajustes
+panel_off|Desactivar
+panel_off_done|Subtwin está en pausa. Vuelve a activarlo en la app.
+tile_add|Añadir el botón de ajustes rápidos
+sec_show|Qué muestra el panel
+sec_place|Tamaño y posición
+sw_stand_in|Usar Google si falla mi traductor
+stand_in_hint|Desactivado: solo ayuda el traductor sin conexión del teléfono. Activado: Google también recibe la línea, gratis y sin clave.
+word_reading|Pronunciación
+phone_voice_settings|Ajustes de voz del teléfono
+ocr_ai_no_model|Este lector necesita un modelo de IA. Elige uno en la pestaña Traducción.
+status_paused|Subtwin está en pausa

@@ -158,6 +158,17 @@ object Providers {
             "https://api.openai.com/v1", "gpt-4o-mini-tts", "alloy", keyUrl = "https://platform.openai.com/api-keys"
         ),
         Tts(
+            "grok-tts", "Grok Voice", "grok-tts", Tier.GLOBAL,
+            // The address in xAI's own API reference. The key is the one Grok translation uses.
+            "https://api.x.ai", "", "eve", keyUrl = "https://console.x.ai/",
+            voices = listOf(
+                "eve", "ara", "rex", "sal", "leo", "altair", "atlas", "aurora", "carina", "castor", "celeste", "cosmo",
+                "helios", "helix", "iris", "kepler", "liora", "lumen", "luna", "lux", "naksh", "orion", "perseus",
+                "rigel", "sirius", "ursa", "zagan", "zenith",
+            ),
+            hasModel = false,
+        ),
+        Tts(
             "google-tts", "Google Cloud TTS (Chirp 3 HD)", "google-tts", Tier.GLOBAL,
             "https://texttospeech.googleapis.com", "", "Kore", keyUrl = "https://console.cloud.google.com/apis/credentials",
             // Chirp 3 HD family names: the language is added from the line being read.

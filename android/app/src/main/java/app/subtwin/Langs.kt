@@ -93,7 +93,7 @@ object Langs {
         Lang("so", "Soomaali", "Somali", null),
     )
 
-    fun get(code: String): Lang? = ALL.firstOrNull { it.code == code } ?: ALL.firstOrNull { it.code.substringBefore('-') == code.substringBefore('-') }
+    fun get(code: String): Lang? = ALL.firstOrNull { it.code == code } ?: ALL.firstOrNull { same(it.code, code) }
 
     fun en(code: String) = get(code)?.en ?: code
 
@@ -103,7 +103,22 @@ object Langs {
     /** Same base language, ignoring script/region: zh-CN ~ zh, es ~ es-419. */
     fun same(a: String?, b: String?): Boolean {
         if (a == null || b == null) return false
-        return a.substringBefore('-').lowercase() == b.substringBefore('-').lowercase()
+        return base(a) == base(b)
+    }
+
+    /**
+     * One code per language: Android, ML Kit and Google write some of them differently
+     * (he and iw, nb and no, id and in, tl and fil), so a Norwegian phone got English as
+     * its own language and Hebrew subtitles counted as a third language.
+     */
+    fun base(code: String): String = when (val b = code.replace('_', '-').substringBefore('-').lowercase()) {
+        "he" -> "iw"
+        "nb", "nn" -> "no"
+        "in" -> "id"
+        "tl" -> "fil"
+        "ji" -> "yi"
+        "cmn" -> "zh"
+        else -> b
     }
 
     fun isZh(code: String?) = code != null && code.lowercase().startsWith("zh")

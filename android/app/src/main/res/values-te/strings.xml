@@ -13,7 +13,7 @@
     <string name="restricted_hint">స్విచ్ గ్రే అవుట్? యాప్ సమాచారాన్ని తెరిచి, మూడు-చుక్కల మెనుని నొక్కి, ఆపై \"నియంత్రిత సెట్టింగ్‌లను అనుమతించు\"ని నొక్కి, మళ్లీ ప్రయత్నించండి.</string>
     <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo లేదా bilibiliని తెరిచి, ఉపశీర్షికలతో ఏదైనా ప్లే చేయండి. Subtwin వీడియోలో పిన్‌యిన్‌తో మీ నేర్చుకునే భాషను మరియు మీ స్వంత భాషను చూపుతుంది. దాని కార్డ్ కోసం ఒక పదాన్ని నొక్కండి, దానిని తరలించడానికి ప్యానెల్‌ను లాగండి, దానిని పెద్దదిగా లేదా చిన్నదిగా చేయడానికి చిటికెడు చేయండి, జతలను మార్చడానికి భాష చిప్‌ను నొక్కండి.</string>
     <string name="sw_enabled">Subtwin ఆన్</string>
-    <string name="sw_learn">లెర్నింగ్-లాంగ్వేజ్ లైన్‌ని చూపించు</string>
+    <string name="sw_learn">నేను నేర్చుకునే భాష లైన్ చూపించు</string>
     <string name="sw_mine">నా భాషను చూపించు</string>
     <string name="sw_reading">పిన్యిన్ / ఉచ్చారణను చూపించు</string>
     <string name="sw_reading_unknown">పై పదాలు మాత్రమే నాకు ఇంకా తెలియదు</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">AIకి AI మోడల్ అవసరమని అడగండి: ఇక్కడ ఒకదాన్ని ఎంచుకోండి.</string>
     <string name="speed_note">వీడియో రీడ్స్ Netflix యొక్క స్పీడ్ బటన్ మరియు YouTube యొక్క స్పీడ్ మెను తెరిచినప్పుడు దాన్ని అనుసరించండి.</string>
     <string name="words_all">అన్నీ</string>
-    <string name="words_study">చదువుకోవడానికి</string>
+    <string name="words_study">నేర్చుకోవాల్సినవి</string>
     <string name="words_known">తెలిసిన</string>
     <string name="words_search">శోధించండి</string>
     <string name="words_count">%1$d పదాలు</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">ఈ యాప్ స్క్రీన్‌షాట్‌లను బ్లాక్ చేస్తుంది, కాబట్టి Subtwin దాని ఉపశీర్షికలను ఇక్కడ చదవలేరు. YouTube శీర్షికలు ఇప్పటికీ పని చేస్తున్నాయి.</string>
     <string name="words_more">మరిన్ని చూపించు (%1$d మిగిలి ఉంది)</string>
     <string name="ocr_script_missing">ఫోన్ రీడర్‌కు లాటిన్, చైనీస్, జపనీస్, కొరియన్ మరియు దేవనాగరి అక్షరాలు మాత్రమే తెలుసు, కనుక ఇది %1$sని చదవదు. ఎగువన AI రీడర్‌ను ఎంచుకోండి.</string>
+    <string name="no_phone_voice">ఈ ఫోన్‌లో %1$s కోసం వాయిస్ లేదు. ఫోన్ టెక్స్ట్-టు-స్పీచ్ సెట్టింగ్‌లలో ఒకటి జోడించవచ్చు.</string>
+    <string name="voice_not_started">ఫోన్ వాయిస్ ప్రారంభం కాలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="engine_fallback">%1$s స్పందించలేదు (%2$s). ప్రస్తుతానికి మరో అనువాదకం పనిచేస్తోంది.</string>
+    <string name="hold_title">సబ్‌టైటిల్ ముగిసిన తర్వాత కూడా లైన్‌ను ఉంచు</string>
+    <string name="hold_next">తదుపరి లైన్ వరకు</string>
+    <string name="sw_chips_auto">నేను తాకే వరకు ప్యానెల్ బటన్‌లను దాచు</string>
+    <string name="panel_settings">సెట్టింగ్‌లు</string>
+    <string name="panel_off">ఆఫ్ చేయి</string>
+    <string name="panel_off_done">Subtwin పాజ్‌లో ఉంది. యాప్‌లో మళ్లీ ఆన్ చేయండి.</string>
+    <string name="tile_add">క్విక్ సెట్టింగ్‌లలో బటన్ జోడించు</string>
+    <string name="sec_show">ప్యానెల్ ఏమి చూపుతుంది</string>
+    <string name="sec_place">పరిమాణం మరియు స్థానం</string>
+    <string name="sw_stand_in">నా అనువాదకం విఫలమైతే Google ఉపయోగించు</string>
+    <string name="stand_in_hint">ఆఫ్: ఫోన్ ఆఫ్‌లైన్ అనువాదకం మాత్రమే సహాయపడుతుంది. ఆన్: లైన్ Googleకు కూడా వెళ్తుంది, ఉచితం, కీ అవసరం లేదు.</string>
+    <string name="word_reading">ఉచ్చారణ</string>
+    <string name="phone_voice_settings">ఫోన్ వాయిస్ సెట్టింగ్‌లు</string>
+    <string name="ocr_ai_no_model">ఈ రీడర్‌కు AI మోడల్ కావాలి. అనువాదం ట్యాబ్‌లో ఒకటి ఎంచుకోండి.</string>
+    <string name="status_paused">Subtwin పాజ్‌లో ఉంది</string>
 </resources>

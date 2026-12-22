@@ -28,6 +28,8 @@ object Net {
         @Volatile var cancelled = false
             private set
         @Volatile internal var conn: HttpURLConnection? = null
+        /** The longest one request of this call may wait, 0 = the request's own limit. */
+        @Volatile var timeoutMs = 0
         fun cancel() {
             cancelled = true
             runCatching { conn?.disconnect() }
@@ -108,8 +110,9 @@ object Net {
         call?.conn = c
         try {
             c.requestMethod = method
-            c.connectTimeout = timeoutMs
-            c.readTimeout = timeoutMs
+            val limit = call?.timeoutMs?.takeIf { it in 1 until timeoutMs } ?: timeoutMs
+            c.connectTimeout = limit
+            c.readTimeout = limit
             for ((k, v) in headers) c.setRequestProperty(k, v)
             if (body != null) {
                 c.doOutput = true
@@ -144,14 +147,14 @@ object Net {
     }
 }
 
+/** An earlier line ([s]) and its translation ([t]) into the language now asked for. */
+data class Ctx(val s: String, val t: String = "")
+
 /**
  * A string field, "" when missing or JSON null. org.json's optString gives the four
  * letters "null" for a null value: a model answering "content": null showed "null"
  * as a subtitle, and a backup with "py": null saved "null" as a reading.
  */
-/** An earlier line ([s]) and its translation ([t]) into the language now asked for. */
-data class Ctx(val s: String, val t: String = "")
-
 fun JSONObject.str(k: String): String = if (isNull(k)) "" else optString(k, "")
 fun JSONArray.str(i: Int): String = if (isNull(i)) "" else optString(i, "")
 
@@ -182,6 +185,7 @@ object OnDevice {
             "iw" -> "he"
             "fil" -> "tl"
             "nb", "nn" -> "no"
+            "in" -> "id"
             else -> b
         }
         return TranslateLanguage.fromLanguageTag(base)
@@ -270,6 +274,11 @@ class Translator(private val prefs: Prefs) {
         private val FILLER = Regex("^(?:h?m{2,}|hm+|uh+|um+|erm)[.,!?…]*$", RegexOption.IGNORE_CASE)
         fun isFiller(t: String) = FILLER.matches(t.trim())
 
+        /** After a failure, how long a stand-in translates before your own engine is asked again. */
+        private const val ENGINE_REST = 20_000L
+        /** Servers that may sit in your own home: their lines never go to Google. */
+        val LOCAL_AI = setOf("custom", "ollama", "lmstudio")
+
         private const val CTX_MAX_LINES = 3
         private const val CTX_MAX_CHARS = 240
 
@@ -299,6 +308,16 @@ class Translator(private val prefs: Prefs) {
         fun fellBack(text: String, to: String) = fellBackSet.contains("$to|$text")
     }
 
+    /**
+     * Your own translator failed: (its name, why). Set by the panel, which says so once.
+     * With it set, another translator may stand in for the line, see [standIn]. The Test
+     * button leaves it unset and shows the provider's own error.
+     */
+    var onStandIn: ((String, String) -> Unit)? = null
+    private var engineKey = ""
+    @Volatile private var engineRestUntil = 0L
+    @Volatile private var engineRestMs = ENGINE_REST
+
     private fun googleResting() = System.currentTimeMillis() < restUntil
 
     private fun rest() {
@@ -319,14 +338,64 @@ class Translator(private val prefs: Prefs) {
         // The source language is part of the key: 手紙 is a letter in Japanese, toilet paper in Chinese.
         val k = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|${from.orEmpty()}|$to|$text"
         cached(k)?.let { return it }
-        val out = when (p.kind) {
-            "llm" -> llmTranslate(p, text, to, cleanContext(ctx, text))
-            "deepl" -> deepl(p, text, to, cleanContext(ctx, text))
-            "device" -> OnDevice.translate(text, from ?: throw IllegalStateException("language not recognised"), to)
-            else -> googleOrPhone(text, to, from)
+        if (onStandIn != null && (p.kind == "llm" || p.kind == "deepl")) {
+            // Another engine, model or key: it has not failed yet.
+            val ek = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|${prefs.key(p.id).hashCode()}"
+            synchronized(this) {
+                if (ek != engineKey) {
+                    engineKey = ek
+                    engineRestUntil = 0L
+                    engineRestMs = ENGINE_REST
+                }
+            }
+            if (System.currentTimeMillis() < engineRestUntil) standIn(p, text, to, from)?.let { return it }
+            try {
+                return Logic.oneLine(engine(p, text, to, from, ctx)).also {
+                    engineRestMs = ENGINE_REST
+                    put(k, it)
+                }
+            } catch (e: Exception) {
+                if (Net.current.get()?.cancelled == true || e is InterruptedException) throw e
+                // Not kept in the cache: the next time the line comes, your own engine is asked.
+                val r = standIn(p, text, to, from) ?: throw e
+                engineRestUntil = System.currentTimeMillis() + engineRestMs
+                engineRestMs = (engineRestMs * 2).coerceAtMost(5 * 60_000L)
+                onStandIn?.invoke(p.name, (e.message ?: "error").take(100))
+                return r
+            }
         }
+        val out = Logic.oneLine(engine(p, text, to, from, ctx))
         put(k, out)
         return out
+    }
+
+    private fun engine(p: Providers.Tr, text: String, to: String, from: String?, ctx: List<Ctx>): String = when (p.kind) {
+        "llm" -> llmTranslate(p, text, to, cleanContext(ctx, text)).ifBlank { throw IllegalStateException("${p.name}: empty answer") }
+        "deepl" -> deepl(p, text, to, cleanContext(ctx, text))
+        "device" -> OnDevice.translate(text, from ?: throw IllegalStateException("language not recognised"), to)
+        else -> googleOrPhone(text, to, from)
+    }
+
+    /**
+     * The line from another translator when your own does not answer, or null: the phone's
+     * own when it has both languages (nothing leaves the phone), else Google when you
+     * allowed it in Settings, and never for an AI on your own network.
+     */
+    private fun standIn(p: Providers.Tr, text: String, to: String, from: String?): String? {
+        val google = prefs.standIn && p.id !in LOCAL_AI
+        if (google && !googleResting()) {
+            try {
+                return Logic.oneLine(google(text, to, from ?: "auto").first).ifBlank { null }
+            } catch (e: Exception) {
+                if (e is Net.HttpError && e.code == 429) rest()
+                if (Net.current.get()?.cancelled == true) throw e
+            }
+        }
+        return try {
+            if (OnDevice.supports(from, to) && OnDevice.ready(from, to)) OnDevice.translate(text, from!!, to) else null
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun googleOrPhone(text: String, to: String, from: String?): String {
@@ -340,6 +409,10 @@ class Translator(private val prefs: Prefs) {
             } catch (e: Net.HttpError) {
                 if (e.code != 429 && e.code != 403 && e.code != 503) throw e
                 rest()
+            } catch (e: java.io.IOException) {
+                // No connection (a downloaded film on a plane): the phone's translator, when it has the languages.
+                if (Net.current.get()?.cancelled == true || !OnDevice.supports(from, to) || !OnDevice.ready(from, to)) throw e
+                return OnDevice.translate(text, from!!, to)
             }
         }
         if (OnDevice.supports(from, to)) {

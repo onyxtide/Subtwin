@@ -70,8 +70,21 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("readingUnknownOnly", true)
         set(v) = p.edit().putBoolean("readingUnknownOnly", v).apply()
     var textSize: Int
-        get() = p.getInt("textSize", 18)
-        set(v) = p.edit().putInt("textSize", v).apply()
+        get() = p.getInt("textSize", 18).coerceIn(12, 40)
+        set(v) = p.edit().putInt("textSize", v.coerceIn(12, 40)).apply()
+
+    /**
+     * How long a line stays after its subtitle went away, in milliseconds: 0 = gone at
+     * once, -1 = until the next line. A translation comes a moment after its subtitle,
+     * so without this a short line was gone before it could be read.
+     */
+    var holdMs: Int
+        get() = p.getInt("holdMs", 2000).coerceIn(-1, 10_000)
+        set(v) = p.edit().putInt("holdMs", v).apply()
+    /** The panel's buttons (Lines, pair, voice) show only for a few seconds after a tap on it. */
+    var chipsAuto: Boolean
+        get() = p.getBoolean("chipsAuto", false)
+        set(v) = p.edit().putBoolean("chipsAuto", v).apply()
 
     /** Grey status line on the panel: what Subtwin sees (player, controls, OCR). */
     var diag: Boolean
@@ -161,8 +174,8 @@ class Prefs(ctx: Context) {
         return o
     }
 
-    private val PHONE_ONLY_BOOL = listOf("enabled", "showLearn", "showMine", "diag", "tapSpeak", "duck", "outline", "mineOnTop")
-    private val PHONE_ONLY_INT = listOf("textSize", "panelWidth", "bgOpacity", "learnColor", "mineColor")
+    private val PHONE_ONLY_BOOL = listOf("enabled", "showLearn", "showMine", "diag", "tapSpeak", "duck", "outline", "mineOnTop", "chipsAuto", "standIn")
+    private val PHONE_ONLY_INT = listOf("textSize", "panelWidth", "bgOpacity", "learnColor", "mineColor", "holdMs")
     private val PHONE_ONLY_STR = listOf("trProvider", "aiProvider", "ttsProvider", "stylePreset", "font", "wordTts", "wordVoice", "ocrEngine", "ocrScript")
 
     /** Settings only the phone has: the backup's "android" part (the extension ignores it). */
@@ -234,14 +247,14 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("pairAuto", true)
         set(v) = p.edit().putBoolean("pairAuto", v).apply()
 
-    /** Panel background opacity in percent (0 = text only, with a shadow). */
     /** Panel width in percent of the screen width (pinch the panel, or Settings). */
     var panelWidth: Int
-        get() = p.getInt("panelWidth", 92)
+        get() = p.getInt("panelWidth", 92).coerceIn(40, 100)
         set(v) = p.edit().putInt("panelWidth", v.coerceIn(40, 100)).apply()
 
+    /** Panel background opacity in percent (0 = text only, with a shadow). */
     var bgOpacity: Int
-        get() = p.getInt("bgOpacity", 85)
+        get() = p.getInt("bgOpacity", 85).coerceIn(0, 100)
         set(v) = p.edit().putInt("bgOpacity", v.coerceIn(0, 100)).apply()
 
     fun overlayY(landscape: Boolean) = p.getInt(if (landscape) "oyL" else "oyP", -1)
@@ -256,6 +269,15 @@ class Prefs(ctx: Context) {
     var aiProvider: String
         get() = p.getString("aiProvider", "") ?: ""
         set(v) = p.edit().putString("aiProvider", v).apply()
+
+    /**
+     * When your own translator does not answer, Google Translate may stand in. Off by
+     * default: the text goes only to services you picked. (The phone's own translator
+     * stands in without asking, since nothing leaves the phone.)
+     */
+    var standIn: Boolean
+        get() = p.getBoolean("standIn", false)
+        set(v) = p.edit().putBoolean("standIn", v).apply()
 
     fun key(id: String) = p.getString("key_$id", "") ?: ""
     fun setKey(id: String, v: String) = p.edit().putString("key_$id", v.trim()).apply()

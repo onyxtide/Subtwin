@@ -216,3 +216,21 @@ note_old_android|Netflix, Crunchyroll ve diğer uygulamalar ekrandan okunur; bun
 note_secure|Bu uygulama ekran görüntüsünü engelliyor, bu yüzden Subtwin altyazılarını burada okuyamıyor. YouTube altyazıları çalışmaya devam ediyor.
 words_more|Daha fazla göster (%1$d kaldı)
 ocr_script_missing|Telefonun okuyucusu yalnızca Latin, Çin, Japon, Kore ve Devanagari harflerini tanır, bu yüzden %1$s okuyamaz. Yukarıdan yapay zekâ okuyucusunu seçin.
+no_phone_voice|Bu telefonda %1$s için ses yok. Telefonun metin okuma ayarlarından ekleyebilirsin.
+voice_not_started|Telefonun sesi başlamadı. Lütfen tekrar dene.
+engine_fallback|%1$s yanıt vermedi (%2$s). Şimdilik başka bir çevirmen devrede.
+hold_title|Altyazısı bitince satırı ekranda tut
+hold_next|Sonraki satıra kadar
+sw_chips_auto|Dokunana kadar panel düğmelerini gizle
+panel_settings|Ayarlar
+panel_off|Kapat
+panel_off_done|Subtwin duraklatıldı. Uygulamadan yeniden açabilirsin.
+tile_add|Hızlı ayarlara düğme ekle
+sec_show|Panelde görünenler
+sec_place|Boyut ve konum
+sw_stand_in|Çevirmenim yanıt vermezse Google devreye girsin
+stand_in_hint|Kapalı: yalnızca telefonun çevrimdışı çevirmeni devreye girer. Açık: satır Google'a da gider, ücretsiz ve anahtarsız.
+word_reading|Telaffuz
+phone_voice_settings|Telefonun ses ayarları
+ocr_ai_no_model|Bu okuyucu bir yapay zekâ modeli ister. Çeviri sekmesinden birini seç.
+status_paused|Subtwin duraklatıldı

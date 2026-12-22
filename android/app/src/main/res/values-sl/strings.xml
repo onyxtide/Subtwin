@@ -13,7 +13,7 @@
     <string name="restricted_hint">Stikalo zatemnjeno? Odprite informacije o aplikaciji, tapnite meni s tremi pikami, nato »Dovoli omejene nastavitve« in poskusite znova.</string>
     <string name="how_to">Odprite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ali bilibili in predvajajte nekaj s podnapisi. Subtwin prikazuje vaš jezik učenja s pinjinom in vaš jezik nad videoposnetkom. Tapnite besedo za njeno kartico, povlecite ploščo, da jo premaknete, stisnite jo, da jo povečate ali pomanjšate, tapnite jezikovni čip, da zamenjate pare.</string>
     <string name="sw_enabled">Subtwin vklopljeno</string>
-    <string name="sw_learn">Pokaži vrstico učnega jezika</string>
+    <string name="sw_learn">Pokaži vrstico v jeziku, ki se ga učim</string>
     <string name="sw_mine">Pokaži moj jezik</string>
     <string name="sw_reading">Prikaži pinjin / izgovorjavo</string>
     <string name="sw_reading_unknown">Samo zgornjih besed še ne poznam</string>
@@ -85,7 +85,7 @@
     <string name="ai_needs_llm">Ask AI potrebuje model AI: izberite enega tukaj.</string>
     <string name="speed_note">Sledite videoposnetku, ki bere gumb za hitrost Netflix in meni za hitrost YouTube, ko je odprt.</string>
     <string name="words_all">Vse</string>
-    <string name="words_study">Za študij</string>
+    <string name="words_study">Za učenje</string>
     <string name="words_known">Znano</string>
     <string name="words_search">Iskanje</string>
     <string name="words_count">%1$d besed</string>
@@ -104,7 +104,7 @@
     <string name="azure_region">Regija (na primer zahodna Evropa) ali polni gostitelj</string>
     <string name="tap_voice">Tapnite glas, da ga izberete, nato Preizkusite, da ga slišite.</string>
     <string name="tap_to_show">Tapnite za prikaz prevoda</string>
-    <string name="chip_lines">Črte</string>
+    <string name="chip_lines">Vrstice</string>
     <string name="lines_title">Zadnje vrstice</string>
     <string name="lines_empty">Ni še vrstic. Med predvajanjem videa se prikažejo tukaj.</string>
     <string name="backup_save">Varnostno kopirajte besede</string>
@@ -137,7 +137,7 @@
     <string name="pause_hint">Oba uporabljata predvajanje in premor video aplikacije, kot gumbi na slušalkah. Za nadaljevanje pritisnite predvajanje v video aplikaciji.</string>
     <string name="apps_title">Aplikacije</string>
     <string name="apps_hint">Izklopite Subtwin za eno aplikacijo in pustite vključeno za druge.</string>
-    <string name="style_title">Slog črte</string>
+    <string name="style_title">Slog vrstic</string>
     <string name="style_default">Privzeto</string>
     <string name="style_cinema">kino</string>
     <string name="style_contrast">Visok kontrast</string>
@@ -222,4 +222,22 @@
     <string name="note_secure">Ta aplikacija blokira posnetke zaslona, zato Subtwin tukaj ne more brati svojih podnapisov. YouTube podnapisi še vedno delujejo.</string>
     <string name="words_more">Pokaži več (še %1$d)</string>
     <string name="ocr_script_missing">Čitalnik telefona pozna le latinske, kitajske, japonske, korejske in devanagarske črke, zato ne more brati %1$s. Zgoraj izberite bralnik AI.</string>
+    <string name="no_phone_voice">Ta telefon nima glasu za jezik %1$s. Dodate ga lahko v nastavitvah pretvorbe besedila v govor.</string>
+    <string name="voice_not_started">Glas telefona se ni zagnal. Poskusite znova.</string>
+    <string name="engine_fallback">%1$s ni odgovoril (%2$s). Za zdaj ga nadomešča drug prevajalnik.</string>
+    <string name="hold_title">Obdrži vrstico po koncu podnapisa</string>
+    <string name="hold_next">Do naslednje vrstice</string>
+    <string name="sw_chips_auto">Skrij gumbe plošče, dokler se je ne dotaknem</string>
+    <string name="panel_settings">Nastavitve</string>
+    <string name="panel_off">Izklopi</string>
+    <string name="panel_off_done">Subtwin je začasno ustavljen. Znova ga vklopite v aplikaciji.</string>
+    <string name="tile_add">Dodaj gumb v hitre nastavitve</string>
+    <string name="sec_show">Kaj kaže plošča</string>
+    <string name="sec_place">Velikost in mesto</string>
+    <string name="sw_stand_in">Uporabi Google, če moj prevajalnik odpove</string>
+    <string name="stand_in_hint">Izklopljeno: vskoči le prevajalnik telefona brez povezave. Vklopljeno: vrstico dobi tudi Google, brezplačno in brez ključa.</string>
+    <string name="word_reading">Izgovorjava</string>
+    <string name="phone_voice_settings">Nastavitve glasu telefona</string>
+    <string name="ocr_ai_no_model">Ta bralnik potrebuje model UI. Izberite ga na zavihku Prevod.</string>
+    <string name="status_paused">Subtwin je začasno ustavljen</string>
 </resources>
