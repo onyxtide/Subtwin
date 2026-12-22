@@ -891,7 +891,7 @@
     "message": "Įjungus kiekvieno subtitros vertimas ištariamas vos pasirodžius; eilutė, kurios vertimas nespėja, praleidžiama, o ne vejasi vėliau. Kol eilutė sakoma, originalus garsas krenta iki žemiau nustatytos ribos. Per ilga eilutė truputį sulėtina vaizdą ir pasiskolina tarpą po savęs: ir debesijos balsams, ir pačios naršyklės; jungiklis žemiau laiko lėtinimą, kad baigtųsi daugiau eilučių."
   },
   "langsIntro": {
-    "message": "Kurias vertimo kalbas siūlo langelis."
+    "message": "Dvi jūsų kalbos, išsaugotos poros ir iššokančiojo lango siūlomos kalbos."
   },
   "langsKept": {
     "message": "Rodomos langelyje"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "„Grok Voice“ oficialiai palaiko 20 kalbų. Kitos kalbos naudoja automatinį atpažinimą, todėl tarimas gali skirtis."
+  },
+  "autoSizeLabel": {
+    "message": "Keisti subtitrų dydį pagal grotuvo dydį"
+  },
+  "menuSize": {
+    "message": "Subtitrų dydis"
+  },
+  "menuSizeDown": {
+    "message": "Mažesni subtitrai"
+  },
+  "menuSizeUp": {
+    "message": "Didesni subtitrai"
+  },
+  "txCopy": {
+    "message": "Kopijuoti"
+  },
+  "txCopied": {
+    "message": "Nukopijuota"
+  },
+  "txCopyFailed": {
+    "message": "Nepavyko nukopijuoti"
+  },
+  "useNow": {
+    "message": "Naudoti subtitrams dabar"
+  },
+  "useNowDone": {
+    "message": "Dabar „Subtwin“ verčia su $1."
+  },
+  "wtMore": {
+    "message": "Rodyti dar $1"
+  },
+  "pracStart": {
+    "message": "Praktikuotis"
+  },
+  "pracDue": {
+    "message": "Paruošta praktikai: $1"
+  },
+  "pracNone": {
+    "message": "Šiandien nėra ką kartoti. Vis tiek galite praktikuotis iš anksto."
+  },
+  "pracShow": {
+    "message": "Rodyti atsakymą"
+  },
+  "pracAgain": {
+    "message": "Dar kartą"
+  },
+  "pracGot": {
+    "message": "Žinojau"
+  },
+  "pracAsk": {
+    "message": "Klausti pagal"
+  },
+  "pracWord": {
+    "message": "Žodį"
+  },
+  "pracMeaning": {
+    "message": "Reikšmę"
+  },
+  "pracSound": {
+    "message": "Garsą"
+  },
+  "pracLeft": {
+    "message": "Liko: $1"
+  },
+  "pracDone": {
+    "message": "Kol kas viskas. Praktikuota žodžių: $1."
+  },
+  "pracMore": {
+    "message": "Praktikuotis toliau"
+  },
+  "pracClose": {
+    "message": "Atgal į sąrašą"
+  },
+  "pracHint": {
+    "message": "Kiekvienas teisingas atsakymas pailgina laukimą iki kito karto: 1, 2, 4, 8, 16, tada 32 dienos. Klavišai: tarpas rodo atsakymą, 1 yra „Dar kartą“, 2 yra „Žinojau“, 3 pažymi žodį kaip žinomą."
   }
 }

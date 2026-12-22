@@ -704,7 +704,7 @@
     "message": "Tõlkekeeled"
   },
   "langsIntro": {
-    "message": "Millistesse keeltesse hüpikaken tõlkimist pakub."
+    "message": "Teie kaks keelt, salvestatud paarid ja keeled, mida hüpikaken pakub."
   },
   "langsKept": {
     "message": "Kuvatakse hüpikaknas"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice toetab ametlikult 20 keelt. Teised keeled kasutavad automaatset tuvastamist, seega võib hääldus erineda."
+  },
+  "autoSizeLabel": {
+    "message": "Muuda subtiitrite suurust koos pleieriga"
+  },
+  "menuSize": {
+    "message": "Subtiitrite suurus"
+  },
+  "menuSizeDown": {
+    "message": "Väiksemad subtiitrid"
+  },
+  "menuSizeUp": {
+    "message": "Suuremad subtiitrid"
+  },
+  "txCopy": {
+    "message": "Kopeeri"
+  },
+  "txCopied": {
+    "message": "Kopeeritud"
+  },
+  "txCopyFailed": {
+    "message": "Kopeerimine ebaõnnestus"
+  },
+  "useNow": {
+    "message": "Kasuta seda kohe subtiitrite jaoks"
+  },
+  "useNowDone": {
+    "message": "Subtwin tõlgib nüüd teenusega $1."
+  },
+  "wtMore": {
+    "message": "Näita veel $1"
+  },
+  "pracStart": {
+    "message": "Harjuta"
+  },
+  "pracDue": {
+    "message": "Harjutamiseks valmis: $1"
+  },
+  "pracNone": {
+    "message": "Täna pole midagi korrata. Võite siiski ette harjutada."
+  },
+  "pracShow": {
+    "message": "Näita vastust"
+  },
+  "pracAgain": {
+    "message": "Uuesti"
+  },
+  "pracGot": {
+    "message": "Teadsin"
+  },
+  "pracAsk": {
+    "message": "Küsi"
+  },
+  "pracWord": {
+    "message": "Sõnaga"
+  },
+  "pracMeaning": {
+    "message": "Tähendusega"
+  },
+  "pracSound": {
+    "message": "Häälduse järgi"
+  },
+  "pracLeft": {
+    "message": "Jäänud: $1"
+  },
+  "pracDone": {
+    "message": "Selleks korraks kõik. Harjutatud sõnu: $1."
+  },
+  "pracMore": {
+    "message": "Harjuta veel"
+  },
+  "pracClose": {
+    "message": "Tagasi loendisse"
+  },
+  "pracHint": {
+    "message": "Iga õige vastus pikendab ootamist järgmise korrani: 1, 2, 4, 8, 16, siis 32 päeva. Klahvid: tühik näitab vastust, 1 on „Uuesti“, 2 on „Teadsin“, 3 märgib sõna tuttavaks."
   }
 }

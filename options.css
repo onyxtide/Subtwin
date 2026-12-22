@@ -955,3 +955,43 @@ body { font-size: 14.5px; }
 
 /* Subtitles in the picture: one switch per site, in a row that wraps. */
 .ocr-sites { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+
+/* The first-run card: the learning language after the hint about the first. */
+.otgt .ohint + .orow { margin-top: 16px; }
+#useNow { align-self: flex-start; margin-top: 10px; }
+#useNow[hidden] { display: none; }
+
+/* ---- practice (Word Thesaurus, To study) ---- */
+.prac-start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 4px; }
+.prac-start[hidden], .prac[hidden], .prac-card[hidden], .oknown[hidden] { display: none; }
+.prac-start .ohint { margin: 0; }
+.prac-start .obtn.primary { align-self: center; }
+.prac { margin: 12px 0 14px; }
+.prac-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.prac-top .ohint { margin: 0 auto 0 0; color: var(--txt); font-weight: 600; }
+.prac-top select { width: auto; }
+.prac-top label { color: var(--muted); font-size: 13px; }
+.prac-card {
+  position: relative; margin: 12px 0; padding: 34px 24px 26px; min-height: 190px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.prac-big { font-size: 42px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.prac-mean { font-size: 26px; }
+.prac-say { position: absolute; top: 10px; inset-inline-end: 10px; display: inline-grid; place-items: center;
+  width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.prac-say[hidden] { display: none; }
+.prac-say svg { width: 20px; height: 20px; }
+.prac-say:hover { background: var(--surface-2); color: var(--txt); }
+.prac-answer { width: 100%; }
+.prac-py { color: var(--accent); font-size: 19px; margin-top: 4px; }
+.prac-tr { font-size: 20px; margin-top: 4px; }
+.prac-answer .kw-card { margin: 18px auto 0; padding-top: 14px; max-width: 520px; text-align: start;
+  border-top: 1px solid var(--line); font-size: 14px; }
+.prac-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.prac-acts + .ohint { margin-top: 16px; }
+.prac-acts .obtn.primary { align-self: auto; }
+.prac-acts kbd { font: inherit; font-size: 11px; opacity: .6; margin-inline-start: 4px;
+  padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; }
+.wt-more { margin: 8px 0 10px; }
+.wt-more[hidden] { display: none; }

@@ -891,7 +891,7 @@
     "message": "Kad ieslēgts, katra subtitra tulkojums tiek izrunāts, tiklīdz parādās; rinda, kuras tulkojums nav gatavs laikā, tiek izlaista, nevis panākta vēlāk. Kamēr rinda runā, oriģinālā skaņa krīt līdz zemāk iestatītajam līmenim. Pārāk gara rinda nedaudz palēnina attēlu un aizņemas atstarpi aiz sevis: gan mākoņa balsīm, gan paša pārlūka; slēdzis zemāk tur palēninājumu, lai vairāk rindu beigtos."
   },
   "langsIntro": {
-    "message": "Kuras tulkojuma valodas piedāvā lodziņš."
+    "message": "Jūsu divas valodas, saglabātie pāri un valodas, ko piedāvā uznirstošais logs."
   },
   "langsKept": {
     "message": "Rādītas lodziņā"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice oficiāli atbalsta 20 valodas. Citas valodas izmanto automātisko noteikšanu, tāpēc izruna var atšķirties."
+  },
+  "autoSizeLabel": {
+    "message": "Mainīt subtitru izmēru līdzi atskaņotāja izmēram"
+  },
+  "menuSize": {
+    "message": "Subtitru izmērs"
+  },
+  "menuSizeDown": {
+    "message": "Mazāki subtitri"
+  },
+  "menuSizeUp": {
+    "message": "Lielāki subtitri"
+  },
+  "txCopy": {
+    "message": "Kopēt"
+  },
+  "txCopied": {
+    "message": "Nokopēts"
+  },
+  "txCopyFailed": {
+    "message": "Neizdevās nokopēt"
+  },
+  "useNow": {
+    "message": "Izmantot subtitriem tagad"
+  },
+  "useNowDone": {
+    "message": "Subtwin tagad tulko ar $1."
+  },
+  "wtMore": {
+    "message": "Rādīt vēl $1"
+  },
+  "pracStart": {
+    "message": "Vingrināties"
+  },
+  "pracDue": {
+    "message": "Gatavs vingrinājumam: $1"
+  },
+  "pracNone": {
+    "message": "Šodien nav nekā atkārtojama. Varat vingrināties arī iepriekš."
+  },
+  "pracShow": {
+    "message": "Rādīt atbildi"
+  },
+  "pracAgain": {
+    "message": "Vēlreiz"
+  },
+  "pracGot": {
+    "message": "Zināju"
+  },
+  "pracAsk": {
+    "message": "Jautāt pēc"
+  },
+  "pracWord": {
+    "message": "Vārda"
+  },
+  "pracMeaning": {
+    "message": "Nozīmes"
+  },
+  "pracSound": {
+    "message": "Skaņas"
+  },
+  "pracLeft": {
+    "message": "Atlicis: $1"
+  },
+  "pracDone": {
+    "message": "Pagaidām viss. Izvingrinātie vārdi: $1."
+  },
+  "pracMore": {
+    "message": "Vingrināties vēl"
+  },
+  "pracClose": {
+    "message": "Atpakaļ uz sarakstu"
+  },
+  "pracHint": {
+    "message": "Katra pareiza atbilde pagarina gaidīšanu līdz nākamajai reizei: 1, 2, 4, 8, 16, tad 32 dienas. Taustiņi: atstarpe rāda atbildi, 1 ir “Vēlreiz”, 2 ir “Zināju”, 3 atzīmē vārdu kā zināmu."
   }
 }

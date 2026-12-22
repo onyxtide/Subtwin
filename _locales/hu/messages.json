@@ -891,7 +891,7 @@
     "message": "Ha be van kapcsolva, minden felirat fordítása elhangzik, ahogy megjelenik; az a sor, amelynek a fordítása nem készül el időben, kimarad, később nem hozza be. Amíg egy sor szól, az eredeti hang a lent beállított szintre esik. A túl hosszú sor kicsit lassítja a képet, és kölcsönveszi utána a szünetet: felhős hanggal és a böngésző sajátjával is; a lenti kapcsoló tovább lassít, hogy több sor fejeződhessen be."
   },
   "langsIntro": {
-    "message": "Mely fordítási nyelveket kínálja a popup."
+    "message": "A két nyelve, a mentett párok és a felugró ablakban kínált nyelvek."
   },
   "langsKept": {
     "message": "A popupban látszanak"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "A Grok Voice hivatalosan 20 nyelvet támogat. Más nyelvek automatikus felismerést használnak, ezért a kiejtés eltérhet."
+  },
+  "autoSizeLabel": {
+    "message": "A felirat mérete kövesse a lejátszó méretét"
+  },
+  "menuSize": {
+    "message": "Feliratméret"
+  },
+  "menuSizeDown": {
+    "message": "Kisebb felirat"
+  },
+  "menuSizeUp": {
+    "message": "Nagyobb felirat"
+  },
+  "txCopy": {
+    "message": "Másolás"
+  },
+  "txCopied": {
+    "message": "Másolva"
+  },
+  "txCopyFailed": {
+    "message": "Nem sikerült másolni"
+  },
+  "useNow": {
+    "message": "Használat a feliratokhoz most"
+  },
+  "useNowDone": {
+    "message": "A Subtwin mostantól ezzel fordít: $1."
+  },
+  "wtMore": {
+    "message": "További $1 megjelenítése"
+  },
+  "pracStart": {
+    "message": "Gyakorlás"
+  },
+  "pracDue": {
+    "message": "Gyakorolható: $1"
+  },
+  "pracNone": {
+    "message": "Ma nincs esedékes szó. Előre azért gyakorolhat."
+  },
+  "pracShow": {
+    "message": "Válasz megjelenítése"
+  },
+  "pracAgain": {
+    "message": "Újra"
+  },
+  "pracGot": {
+    "message": "Tudtam"
+  },
+  "pracAsk": {
+    "message": "Kérdezés ezzel"
+  },
+  "pracWord": {
+    "message": "A szó"
+  },
+  "pracMeaning": {
+    "message": "A jelentése"
+  },
+  "pracSound": {
+    "message": "A hangja"
+  },
+  "pracLeft": {
+    "message": "Hátravan: $1"
+  },
+  "pracDone": {
+    "message": "Most ennyi volt. Gyakorolt szavak: $1."
+  },
+  "pracMore": {
+    "message": "További gyakorlás"
+  },
+  "pracClose": {
+    "message": "Vissza a listához"
+  },
+  "pracHint": {
+    "message": "Minden helyes válasz megnöveli a következőig tartó várakozást: 1, 2, 4, 8, 16, majd 32 nap. Billentyűk: a szóköz megmutatja a választ, az 1 az „Újra”, a 2 a „Tudtam”, a 3 ismertnek jelöli a szót."
   }
 }

@@ -52,6 +52,7 @@ const DEFAULTS = {
   ttsCruiseVideo: 0.85,
   order: "orig-top",           // "orig-top" | "trans-top"
   rowGap: 4,
+  autoSize: false,             // text sizes follow the player's own size
   position: "bottom",          // "top" | "center" | "bottom"
   posMode: "preset",           // "preset" | "custom"
   selectText: false,           // lines take the pointer for select-and-copy
@@ -229,11 +230,7 @@ function setKey(key, val) {
 }
 
 // ---- live preview (mirrors content.js styleOverlay) ----------------------
-// English as the target is its own case: the original line IS English, so the
-// translation line shows the original's words rather than a translation of
-// them, which is exactly what the overlay shows on such a track, and what
-// stops the dropdown and the preview disagreeing. (Named here, above
-// paintPreview, because `t` is an element inside it.)
+// The two lines show the same sentence in the two languages in play.
 // Which packaged locale holds a language's own strings. Target codes and
 // locale folder names agree except where Chrome's list spells them
 // differently, and a target we ship no strings for simply has no entry.
@@ -244,48 +241,44 @@ function sampleLocaleFor(lang) {
   if (SAMPLE_LOCALE[code]) return SAMPLE_LOCALE[code];
   return code.replace("-", "_");
 }
-// The demo translation, in the language being translated INTO. It used to be
-// in the INTERFACE language, so an English interface previewing Chinese
-// subtitles showed a Spanish line: the reader had just picked Chinese from
-// the dropdown directly above it, and reasonably read that as "the choice did
-// not take". The line is fetched from the locale file for the target when we
-// ship one (an extension page may read its own packaged files, no permission
-// involved) and falls back to the interface language for a target we have no
-// strings for.
-let targetSample = { lang: "", trans: "", pending: false };
-function loadTargetSample(lang) {
+// One demo sentence per language, read from the locale file for that language
+// when we ship one (an extension page may read its own packaged files, no
+// permission involved). The English one needs no file: it is the sentence all
+// the others translate.
+const SAMPLE_EN = "The quick brown fox";
+const samples = new Map();     // language code -> sentence, "" = none shipped
+const samplesAsked = new Set();
+const baseOf = (code) => String(code || "").toLowerCase().split(/[-_]/)[0];
+// The sentence in `lang`; undefined while its file is on the way.
+function sampleIn(lang) {
+  if (baseOf(lang) === "en") return SAMPLE_EN;
+  if (samples.has(lang)) return samples.get(lang);
+  if (samplesAsked.has(lang)) return undefined;
+  samplesAsked.add(lang);
   const loc = sampleLocaleFor(lang);
-  if (!loc || targetSample.lang === lang) return;
-  targetSample = { lang, trans: "", pending: true };   // claim it before the round trip
+  const done = (msg) => { samples.set(lang, String(msg || "")); paintPreview(); };
   let url = "";
-  try { url = chrome.runtime.getURL("_locales/" + loc + "/messages.json"); }
-  catch (_e) { return; }
+  try { url = loc ? chrome.runtime.getURL("_locales/" + loc + "/messages.json") : ""; }
+  catch (_e) { /* not an extension page */ }
+  if (!url) { samples.set(lang, ""); return ""; }
   fetch(url)
     .then((r) => (r.ok ? r.json() : null))
-    .then((tbl) => {
-      const msg = tbl && tbl.sampleTrans && tbl.sampleTrans.message;
-      if (targetSample.lang !== lang) return;           // a newer target won
-      // No locale of ours for this language (a 404, or no sample in it): stop
-      // waiting, so the preview falls back to the interface language's line
-      // instead of staying on its placeholder.
-      if (!msg) { targetSample.pending = false; paintPreview(); return; }
-      targetSample.trans = String(msg);
-      targetSample.pending = false;
-      paintPreview();
-    })
-    .catch(() => { targetSample.pending = false; paintPreview(); });
+    .then((tbl) => done(tbl && tbl.sampleTrans && tbl.sampleTrans.message))
+    .catch(() => done(""));
+  return undefined;
 }
-const previewSample = () => {
-  const mine = targetSample.lang === state.targetLang;
-  // While the target's own sample is on its way, keep whatever is on screen
-  // rather than painting the interface language's line for a moment and then
-  // replacing it: an English interface picking Chinese would flash a Spanish
-  // line, which is exactly the "did that take?" this change is here to end.
-  const trans = mine
-    ? (targetSample.trans || (targetSample.pending ? "" : t("sampleTrans", "敏捷的棕色狐狸")))
-    : t("sampleTrans", "敏捷的棕色狐狸");
-  return { orig: t("sampleOrig", "The quick brown fox"), trans };
-};
+// Which language the preview's upper line stands for: the video in front of
+// the reader, else the language they are learning, else plain English. It used
+// to be English always, so an English reader saw the same sentence twice and
+// could not tell which line was which.
+function previewOrigLang() {
+  const target = baseOf(state.targetLang);
+  for (const l of [tabLang, state.learnLang]) {
+    if (l && baseOf(l) !== target && sampleIn(l) !== "") return l;
+  }
+  return target === "en" ? "es" : "en";
+}
+const ownSample = () => t("sampleTrans", "敏捷的棕色狐狸");
 function paintPreview() {
   const ov = $("prevOverlay"), o = $("prevOrig"), t = $("prevTrans");
   if (!ov || !o || !t) return;
@@ -302,16 +295,16 @@ function paintPreview() {
   o.style.display = state.showOriginal ? "" : "none";
   // The lines say what language they are in, as the subtitle layer's do:
   // Japanese kanji must not be drawn with simplified-Chinese glyphs here either.
-  o.lang = (typeof tabLang === "string" && tabLang) || "";
+  const ol = previewOrigLang();
+  o.lang = ol;
   t.lang = String(state.targetLang || "");
-  const tl = t.lang.toLowerCase();
-  loadTargetSample(state.targetLang);
-  const sample = previewSample();
-  const next = (tl === "en" || tl.indexOf("en-") === 0) ? sample.orig : sample.trans;
-  // An empty answer means the target's own sample is still on its way: leave
-  // what is on screen rather than blanking the line or flashing the interface
-  // language's sentence in the gap. On the first paint there is nothing to
-  // keep, so the markup's own line stands until the real one lands.
+  // undefined = its file is still on the way: leave what is on screen rather
+  // than flashing another language's sentence in the gap. A language we ship
+  // no sentence for falls back to the interface's own.
+  const origNext = sampleIn(ol);
+  if (origNext) o.textContent = origNext;
+  const got = sampleIn(state.targetLang);
+  const next = got === "" ? ownSample() : got;
   if (next) t.textContent = next;
 
   t.style.fontFamily = fontStack(state.transFont);
@@ -757,7 +750,6 @@ async function paintEngineStatus() {
     el.hidden = false;
     return;
   }
-  if (state.engine !== "auto") return;      // manual choice: stay quiet
   // The page waited for a track, re-pressed CC, and found no caption text on
   // screen either: say so, with a door to the About pane's "Something not working"
   // card. Not a warning: the diagnostics button is for faults, and a video
@@ -773,6 +765,7 @@ async function paintEngineStatus() {
     el.hidden = false;
     return;
   }
+  if (state.engine !== "auto") return;      // manual choice: stay quiet
   if (!r.engine) return;                    // no cues yet
   el.textContent = r.engine === "gtx"
     ? t("backendStatusGtx", "本视频：智能整句（Google）")
@@ -1654,6 +1647,10 @@ function setLineFold(open, persist) {
   $("lineCard").classList.toggle("open", !!open);
   $("lineFold").setAttribute("aria-expanded", String(!!open));
   $("lineBody").hidden = !open;
+  // The controls sit well below the preview they change: keep it in view.
+  const pv = $("preview"), hd = document.querySelector(".hd");
+  pv.classList.toggle("pinned", !!open);
+  pv.style.top = open && hd ? hd.offsetHeight + "px" : "";
   if (open && $("lineFont")) paintFontOptions();   // names were cut against a hidden select
   if (persist) {
     try { chrome.storage.local.set({ uiLineOpen: !!open }); } catch (_e) { /* ignore */ }
@@ -2636,6 +2633,7 @@ function bindUI() {
   $("backend").value = state.engine;
   $("backendGtxHint").hidden = state.engine !== "gtx";
   paintExportEngine();
+  $("autoSize").checked = !!state.autoSize;
   $("rowGap").value = state.rowGap;
   $("rowGapV").textContent = state.rowGap + "px";
   paintSegs();
@@ -2656,6 +2654,7 @@ function wire() {
   $("diagCopy").addEventListener("click", onDiagCopy);
   $("updateNotes").addEventListener("change", (e) => setKey("updateNotes", e.target.checked));
   $("selectText").addEventListener("change", (e) => setKey("selectText", e.target.checked));
+  $("autoSize").addEventListener("change", (e) => setKey("autoSize", e.target.checked));
   $("blurNative").addEventListener("change", (e) => setKey("blurNative", e.target.checked));
   $("shadowPause").addEventListener("change", (e) => setKey("shadowPause", e.target.checked));
   $("studyKeys").addEventListener("change", (e) => setKey("studyKeys", e.target.checked));
@@ -2892,7 +2891,7 @@ function wire() {
   $("tryDrag").addEventListener("click", async () => {
     const tab = await getActiveTab();
     const resp = tab && tab.id != null
-      ? await sendToTab(tab.id, { type: "flashHandle" })
+      ? await sendToTab(tab.id, { type: "flashHandle" }, 900)
       : null;
     if (resp && resp.ok) return;
     // Report in the explanation slot, not on the button: the button is three

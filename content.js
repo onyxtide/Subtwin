@@ -135,6 +135,7 @@
                                  // popup.js DEFAULTS contract stays in sync
     order: "orig-top",           // which line on top: "orig-top" | "trans-top"
     rowGap: 4,                   // px between the two lines
+    autoSize: false,             // sizes follow the player: bigger in full screen
     position: "bottom",          // preset anchor: "top" | "center" | "bottom"
     posMode: "preset",           // "preset" | "custom" (custom set by dragging)
     // Let the pointer reach the two subtitle lines so their text can be
@@ -847,6 +848,7 @@
         player.appendChild(overlay);
         player.classList.add("ytds-host");
         observePlayerControls(player);
+        if (settings.autoSize) { watchPlayerSize(); paintSizes(); }
       }
       return overlay;
     }
@@ -963,9 +965,7 @@
     const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, Math.round(v)));
     settings.origSize = clampSize(resizing.orig * f);
     settings.transSize = clampSize(resizing.trans * f);
-    for (const el of [origEl, transEl]) {
-      if (el) el.style.fontSize = settings[stylePrefix(el) + "Size"] + "px";
-    }
+    paintSizes();
     e.preventDefault();
     e.stopPropagation();
   }
@@ -1502,8 +1502,54 @@
     return (el === origEl) !== learnIsTrans() ? "orig" : "trans";
   }
 
+  // The sizes in the settings are pixels, so the same subtitle looked small in
+  // full screen and crowded a little player. With autoSize on they are what a
+  // player AUTO_SIZE_BASE pixels tall shows, and follow its height from there.
+  const AUTO_SIZE_BASE = 600;
+  let sizeObserver = null, sizeObserved = null, sizeScaleNow = 1;
+  function sizeScale() {
+    if (!settings.autoSize) return 1;
+    const p = overlay && overlay.parentNode;
+    const h = (p && p.clientHeight) || 0;
+    return h ? Math.max(0.6, Math.min(2.5, h / AUTO_SIZE_BASE)) : 1;
+  }
+  function linePx(p) {
+    return Math.round((Number(settings[p + "Size"]) || 22) * sizeScaleNow * 10) / 10 + "px";
+  }
+  function paintSizes() {
+    for (const el of [origEl, transEl]) if (el) el.style.fontSize = linePx(stylePrefix(el));
+  }
+  function watchPlayerSize() {
+    const p = overlay && settings.autoSize ? overlay.parentNode : null;
+    if (sizeObserved !== p) {
+      if (sizeObserver) { sizeObserver.disconnect(); sizeObserver = null; }
+      sizeObserved = p;
+      if (p) {
+        sizeObserver = new ResizeObserver(() => {
+          if (!overlay || sizeObserved !== overlay.parentNode) return;
+          const k = sizeScale();
+          if (Math.abs(k - sizeScaleNow) < 0.01) return;
+          sizeScaleNow = k;
+          paintSizes();
+          applyPosition();
+        });
+        sizeObserver.observe(p);
+      }
+    }
+    sizeScaleNow = sizeScale();
+  }
+  // The menu's A- and A+: both lines by the same step, so they keep their ratio.
+  function stepSizes(dir) {
+    const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, v));
+    settings.origSize = clampSize((Number(settings.origSize) || 22) + 2 * dir);
+    settings.transSize = clampSize((Number(settings.transSize) || 24) + 2 * dir);
+    if (overlay) { paintSizes(); applyPosition(); }
+    extCall(() => chrome.storage.sync.set({ origSize: settings.origSize, transSize: settings.transSize }));
+  }
+
   function styleOverlay() {
     if (!overlay) return;
+    watchPlayerSize();
     applySelectText();
 
     // spacing + order
@@ -1523,7 +1569,7 @@
     for (const el of [origEl, transEl]) {
       const p = stylePrefix(el);
       el.style.fontFamily = fontStack(settings[p + "Font"]);
-      el.style.fontSize = settings[p + "Size"] + "px";
+      el.style.fontSize = linePx(p);
       el.style.color = settings[p + "Color"];
       el.style.background = rgba(settings[p + "Bg"], settings[p + "BgOpacity"]);
       el.style.textShadow = outlineShadow(settings[p + "Stroke"], settings[p + "StrokeOpacity"]);
@@ -1545,6 +1591,8 @@
     if (liftObserver) { liftObserver.disconnect(); liftObserver = null; }
     if (liftRaf) { cancelAnimationFrame(liftRaf); liftRaf = 0; }
     controlsLift = 0;
+    if (sizeObserver) { sizeObserver.disconnect(); sizeObserver = null; }
+    sizeObserved = null;
     // An open word card, its voice and a half-done resize belong to this
     // overlay: left standing, wordCardHover stayed true across a navigation
     // and the next card never closed.
@@ -2783,7 +2831,7 @@
       return;
     }
     const notes = [];
-    let failed = 0;
+    let failed = 0, lastFail = null;
     const step = (i) => {
       // Redundant with the reply-side epoch check below and kept on purpose
       // (the D83/D85 double-guard shape): each survives alone, the pair died
@@ -2792,7 +2840,7 @@
       if (myEpoch !== sumEpoch) return;             // closed / cancelled
       if (i >= total) {
         const good = notes.filter((x) => x != null);
-        if (!good.length) { sumFail(null); return; }
+        if (!good.length) { sumFail(lastFail); return; }
         extCall(() => chrome.runtime.sendMessage(
           { type: "sumReduce", notes: good, targetLang: settings.targetLang }, (resp) => {
             if (myEpoch !== sumEpoch) return;
@@ -2806,8 +2854,13 @@
       extCall(() => chrome.runtime.sendMessage(
         { type: "sumMap", text: chunks[i], targetLang: settings.targetLang }, (resp) => {
           if (myEpoch !== sumEpoch) return;
-          if (chrome.runtime.lastError || !resp || !resp.ok) { failed++; notes[i] = null; }
-          else notes[i] = resp.notes;
+          if (chrome.runtime.lastError || !resp || !resp.ok) {
+            // A refused key or an empty wallet is the same for every part that
+            // is left: say so now instead of asking for each of them.
+            if (resp && EXPORT_FATAL.has(resp.code)) { sumFail(resp); return; }
+            failed++; notes[i] = null;
+            lastFail = resp || lastFail;
+          } else notes[i] = resp.notes;
           step(i + 1);
         }));
     };
@@ -2913,6 +2966,7 @@
     hoverSpeak: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 17l3.6-10h.8L12 17M5.4 13.4h5.2"/><path d="M15 9.8a3 3 0 0 1 0 4.4M17.6 7.6a6.2 6.2 0 0 1 0 8.8"/></svg>',
     selectText: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="3.2" y="6.6" width="13.6" height="4.8" rx="1.4"/><path d="M6 9h8M6 16.4h12"/></svg>',
     summary: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>',
+    size: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M3.5 18L8.5 6l5 12M5.3 14h6.4"/><path d="M15 18l3-7.2 3 7.2M16 15.6h4"/></svg>',
     pair: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 7h9M8.5 5v2c0 3.5-2 6-4.5 7M6 10c1 2 3 3.6 5.5 4.4"/><path d="M12.5 19l3.5-9 3.5 9M13.7 16.2h4.6"/></svg>',
     shadowPause: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><rect x="5" y="5" width="4" height="14" rx="1.2"/><rect x="11.5" y="5" width="4" height="14" rx="1.2"/><path d="M19 8.5v7"/></svg>',
     transcript: '<svg class="ytds-mi-icon" ' + MENU_SVG_ATTRS + '><path d="M4 6.5h2M8.5 6.5h11.5M4 12h2M8.5 12h11.5M4 17.5h2M8.5 17.5h8"/></svg>',
@@ -3208,6 +3262,9 @@
       show: () => thirdLangCase(),
       get: () => settings.thirdLine !== "original",
       set: (on) => (on ? "native" : "original") },
+    { key: "size", label: () => ct("menuSize", "Subtitle size"), step: (dir) => stepSizes(dir),
+      value: () => String(settings.transSize), names: () => [
+        ct("menuSizeDown", "Smaller subtitles"), ct("menuSizeUp", "Larger subtitles")] },
     // Per site: the stored value is the whole map, this row flips its entry.
     { key: "ocrSites", label: () => ct("menuOcr", "Read subtitles in the picture"),
       show: () => ocrSiteOk(),
@@ -3266,6 +3323,37 @@
       if (!def || def.action) continue;                    // action rows, not switches
       el.setAttribute("aria-pressed", menuRowOn(def) ? "true" : "false");
     }
+  }
+
+  // A row with a value to nudge: the name, then minus, the value and plus. The
+  // two buttons carry the menu's class, so the arrow keys reach them too.
+  function menuStepRow(row) {
+    const box = document.createElement("div");
+    box.className = "ytds-mi-steps";
+    box.innerHTML = (MENU_ICONS[row.key] || "") + '<span class="ytds-mi-label"></span>';
+    box.querySelector(".ytds-mi-label").textContent = row.label();
+    const val = document.createElement("span");
+    val.className = "ytds-mi-val";
+    val.textContent = row.value();
+    const names = row.names();
+    const mk = (dir, text) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ytds-mi ytds-mi-step";
+      b.textContent = text;
+      b.title = names[dir < 0 ? 0 : 1];
+      b.setAttribute("aria-label", b.title);
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (orphaned) { closeMenu(); return; }
+        row.step(dir);
+        val.textContent = row.value();
+      });
+      return b;
+    };
+    box.append(mk(-1, "\u2212"), val, mk(1, "+"));
+    return box;
   }
 
   function openMenu() {
@@ -3334,6 +3422,7 @@
         sep.className = "ytds-msep ytds-msep-act";
         menuEl.appendChild(sep);
       }
+      if (row.step) { menuEl.appendChild(menuStepRow(row)); continue; }
       const b = document.createElement("button");
       b.type = "button";
       b.className = "ytds-mi";
@@ -3366,6 +3455,15 @@
           settings[row.key] = val;
           paintMenuRows();
           if (row.key === "thirdLine") paintSourceInfo();
+          // Reading the picture brings a row of its own (where to read): show
+          // it now, not the next time the menu is opened.
+          if (row.key === "ocrSites") {
+            const typed = document.activeElement === b;
+            ocrSync();
+            openMenu();
+            const again = typed && menuEl && menuEl.querySelector('.ytds-mi[data-key="ocrSites"]');
+            if (again) { try { again.focus(); } catch (_e) { /* ignore */ } }
+          }
           extCall(() => chrome.storage.sync.set({ [row.key]: val }));
           return;
         }
@@ -3534,6 +3632,30 @@
     const none = txEl && txEl.querySelector(".ytds-tx-none");
     if (none) none.hidden = shown > 0;
   }
+  // The lines the panel shows (all, or what the search found), each with its
+  // time and the translation it has so far.
+  async function txCopyText() {
+    if (!txRows) return false;
+    txFill(0, txRows.length - 1);
+    const out = [];
+    for (const r of txRows) {
+      if (!r || r.row.hidden) continue;
+      const o = r.row.querySelector(".ytds-tx-o"), at = r.row.querySelector(".ytds-tx-at");
+      out.push(at.textContent + "  " + o.textContent + (r.tr.textContent ? "\n" + r.tr.textContent : ""));
+    }
+    if (!out.length) return false;
+    const text = out.join("\n") + "\n";
+    try { await navigator.clipboard.writeText(text); return true; } catch (_e) { /* the old way below */ }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0";
+    (txEl || document.body).appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
   function txScrollTo(idx) {
     const r = txRows && txRows[idx];
     if (!r || !txListEl || r.row.hidden) return;
@@ -3606,11 +3728,25 @@
     }
     txEl.addEventListener("wheel", () => { txUserAt = Date.now(); }, { passive: true });
     txEl.addEventListener("touchmove", () => { txUserAt = Date.now(); }, { passive: true });
+    // Dragging the scrollbar and scrolling by key are the reader's too: only
+    // the wheel and touch counted, so the list jumped back under both.
+    txEl.addEventListener("keydown", (e) => {
+      if (/^(Arrow|Page|Home|End|Tab)/.test(e.key || "")) txUserAt = Date.now();
+    }, true);
     txEl.tabIndex = -1;
     txEl.setAttribute("role", "region");
     txEl.setAttribute("aria-label", ct("menuTranscript", "Transcript"));
     const head = sumNode("div", "ytds-sum-head");
     head.appendChild(sumNode("span", "ytds-sum-title", ct("menuTranscript", "Transcript")));
+    const copy = sumNode("button", "ytds-tx-copy", ct("txCopy", "Copy"));
+    copy.type = "button";
+    copy.addEventListener("click", () => {
+      txCopyText().then((ok) => {
+        copy.textContent = ok ? ct("txCopied", "Copied") : ct("txCopyFailed", "Could not copy");
+        setTimeout(() => { copy.textContent = ct("txCopy", "Copy"); }, 1600);
+      });
+    });
+    head.appendChild(copy);
     const close = sumNode("button", "ytds-sum-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", ct("sumClose", "Close"));
@@ -3627,6 +3763,13 @@
       if (!txQuery && txActive >= 0) txScrollTo(txActive);
     });
     txListEl = sumNode("div", "ytds-tx-list");
+    txListEl.tabIndex = 0;                    // scrollable by keyboard
+    let barDrag = false;
+    txListEl.addEventListener("pointerdown", (e) => { barDrag = e.target === txListEl; });
+    txListEl.addEventListener("scroll", () => { if (barDrag) txUserAt = Date.now(); }, { passive: true });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) {
+      txListEl.addEventListener(ev, () => { barDrag = false; });
+    }
     txListEl.addEventListener("click", (e) => {
       const row = e.target && e.target.closest && e.target.closest(".ytds-tx-row");
       if (!row) return;
@@ -6206,7 +6349,7 @@
     const reqVid = cueVideoId;
     const reqEpoch = cueEpoch;
     const sent = extCall(() => chrome.runtime.sendMessage(
-      { type: "translate", text: cue.text, targetLang: transLang() },
+      { type: "translate", text: cue.text, targetLang: transLang(), urgent: idx === activeCueIdx },
       (resp) => {
         transInflight.delete(idx);
         if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
@@ -6465,6 +6608,23 @@
     sendConfig();                    // sendConfig sees gtxFellBack -> mode "tlang"
   }
 
+  // One bad answer used to cost the whole sentence: a failed request is asked
+  // again "when next active", and a line that stays on screen never becomes
+  // active again. A few more tries, further apart, while it is still there.
+  const groupRetries = new Map();                 // group key -> tries so far
+  const RETRY_WAITS = [900, 3000, 8000];
+  function retryActiveGroup(gIdx, key, epoch) {
+    const n = groupRetries.get(key) || 0;
+    if (n >= RETRY_WAITS.length) return;
+    setTimeout(() => {
+      if (orphaned || epoch !== cueEpoch || activeGroupIdx !== gIdx || activeCueIdx < 0) return;
+      if (transCache.has(key) || transInflight.has("g" + gIdx)) return;
+      if (groupRetries.size > 500) groupRetries.clear();
+      groupRetries.set(key, n + 1);
+      gtxRequestGroup(gIdx, true);
+    }, RETRY_WAITS[n]);
+  }
+
   // Translate one sentence group, deduped by cache + in-flight set, painting the
   // result iff a cue of that group is still active. The active sentence goes on
   // the background's urgent lane; prefetch rides the normal lane.
@@ -6517,7 +6677,7 @@
       request,
       (resp) => {
         transInflight.delete(ik);
-        if (chrome.runtime.lastError) return;       // worker asleep; retried on demand
+        if (chrome.runtime.lastError) { retryActiveGroup(gIdx, key, reqEpoch); return; }
         if (reqEpoch !== cueEpoch) return;          // loop restarted / re-config
         if (reqVid !== cueVideoId) return;          // navigated away
         // Aligned answer: one line per cue, cached per cue so the normal
@@ -6560,6 +6720,7 @@
         } else if (resp && !resp.shed) {
           gtxNetFails = 0;           // a real HTTP answer: the endpoint is reachable
         }
+        if (!resp || !EXPORT_FATAL.has(resp.code)) retryActiveGroup(gIdx, key, reqEpoch);
       }
     ));
     if (!sent) transInflight.delete(ik);   // nothing left; do not wait on a reply
@@ -6735,7 +6896,8 @@
       const token = ++lastReqToken;
       const tl = targetLang || transLang();
       extCall(() => chrome.runtime.sendMessage(
-        { type: "translate", text, targetLang: tl, context: fbContext(text, tl) },
+        // urgent: this is the line on screen, not a look-ahead.
+        { type: "translate", text, targetLang: tl, urgent: true, context: fbContext(text, tl) },
         (resp) => {
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
@@ -6745,8 +6907,10 @@
             // scrape mode never knows the track language, so the identical-
             // output dedupe is the only same-language guard on this path
             setTranslation(dedupeTrans(resp.translated, text), text);
-          } else if (transEl && transEl.classList.contains("ytds-wait")) {
-            setTranslation("");               // no answer: no "…" left for good
+          } else {
+            // No answer: neither a "…" left for good nor the line before's
+            // translation standing under this one.
+            setTranslation("", "");
           }
         }
       ));
@@ -7566,10 +7730,10 @@
       exportPlan.targetLang === transLang();
   }
 
-  function sendExportChunk(groups, context) {
+  function sendExportChunk(groups, context, targetLang) {
     return new Promise((resolve) => {
       const sent = extCall(() => chrome.runtime.sendMessage(
-        { type: "exportTranslate", groups, targetLang: transLang(), context },
+        { type: "exportTranslate", groups, targetLang, context },
         (resp) => {
           if (chrome.runtime.lastError) { resolve({ ok: false, code: "worker" }); return; }
           resolve(resp || { ok: false, code: "worker" });
@@ -7650,7 +7814,7 @@
           return finishExport(run, { ok: false, reason: "cancelled" });
         }
         const groups = chunk.map((idxs) => idxs.map((i) => cues[i].text));
-        const resp = await sendExportChunk(groups, ctx);
+        const resp = await sendExportChunk(groups, ctx, plan.targetLang);
         if (resp && resp.ok && Array.isArray(resp.values) && resp.values.length === chunk.length) {
           for (let g = 0; g < chunk.length; g++) {
             const row = resp.values[g] || [];

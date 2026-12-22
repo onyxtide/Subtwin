@@ -704,7 +704,7 @@
     "message": "Idiomas de traducción"
   },
   "langsIntro": {
-    "message": "Qué idiomas de traducción te ofrece el popup."
+    "message": "Tus dos idiomas, tus pares guardados y los idiomas que ofrece la ventana emergente."
   },
   "langsKept": {
     "message": "En el popup"
@@ -2024,5 +2024,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice admite oficialmente 20 idiomas. Los demás idiomas usan detección automática, por lo que la pronunciación puede variar."
+  },
+  "autoSizeLabel": {
+    "message": "Ajustar los subtítulos al tamaño del reproductor"
+  },
+  "menuSize": {
+    "message": "Tamaño de los subtítulos"
+  },
+  "menuSizeDown": {
+    "message": "Subtítulos más pequeños"
+  },
+  "menuSizeUp": {
+    "message": "Subtítulos más grandes"
+  },
+  "txCopy": {
+    "message": "Copiar"
+  },
+  "txCopied": {
+    "message": "Copiado"
+  },
+  "txCopyFailed": {
+    "message": "No se pudo copiar"
+  },
+  "useNow": {
+    "message": "Usarlo ya para los subtítulos"
+  },
+  "useNowDone": {
+    "message": "Subtwin ahora traduce con $1."
+  },
+  "wtMore": {
+    "message": "Mostrar $1 más"
+  },
+  "pracStart": {
+    "message": "Practicar"
+  },
+  "pracDue": {
+    "message": "Listas para practicar: $1"
+  },
+  "pracNone": {
+    "message": "Hoy no toca repasar nada. Aun así puedes adelantar práctica."
+  },
+  "pracShow": {
+    "message": "Mostrar la respuesta"
+  },
+  "pracAgain": {
+    "message": "Otra vez"
+  },
+  "pracGot": {
+    "message": "La sabía"
+  },
+  "pracAsk": {
+    "message": "Preguntar con"
+  },
+  "pracWord": {
+    "message": "La palabra"
+  },
+  "pracMeaning": {
+    "message": "Su significado"
+  },
+  "pracSound": {
+    "message": "Su sonido"
+  },
+  "pracLeft": {
+    "message": "Quedan: $1"
+  },
+  "pracDone": {
+    "message": "Listo por ahora. Palabras practicadas: $1."
+  },
+  "pracMore": {
+    "message": "Practicar más"
+  },
+  "pracClose": {
+    "message": "Volver a la lista"
+  },
+  "pracHint": {
+    "message": "Cada respuesta correcta alarga la espera hasta la siguiente: 1, 2, 4, 8, 16 y luego 32 días. Teclas: Espacio muestra la respuesta, 1 es «Otra vez», 2 es «La sabía» y 3 marca la palabra como conocida."
   }
 }

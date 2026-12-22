@@ -891,7 +891,7 @@
     "message": "Ko je vklopljeno, se prevod vsakega podnapisa izgovori, ko se prikaže; vrstica, katere prevod ni pravočasno pripravljen, se preskoči in se kasneje ne dohiteva. Medtem ko vrstica govori, izvirni zvok pade na raven, nastavljeno spodaj. Vrstica, ki traja predolgo, malo upočasni sliko in si izposodi vrzel za njo: pri oblačnih glasovih in pri lastnih glasovih brskalnika; stikalo spodaj drži upočasnitev, da se konča več vrstic."
   },
   "langsIntro": {
-    "message": "Katere jezike prevoda ponuja pojavno okno."
+    "message": "Vaša dva jezika, shranjeni pari in jeziki, ki jih ponuja pojavno okno."
   },
   "langsKept": {
     "message": "Prikazani v pojavnem oknu"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice uradno podpira 20 jezikov. Drugi jeziki uporabljajo samodejno zaznavanje, zato se lahko izgovorjava razlikuje."
+  },
+  "autoSizeLabel": {
+    "message": "Prilagodi podnapise velikosti predvajalnika"
+  },
+  "menuSize": {
+    "message": "Velikost podnapisov"
+  },
+  "menuSizeDown": {
+    "message": "Manjši podnapisi"
+  },
+  "menuSizeUp": {
+    "message": "Večji podnapisi"
+  },
+  "txCopy": {
+    "message": "Kopiraj"
+  },
+  "txCopied": {
+    "message": "Kopirano"
+  },
+  "txCopyFailed": {
+    "message": "Kopiranje ni uspelo"
+  },
+  "useNow": {
+    "message": "Uporabi takoj za podnapise"
+  },
+  "useNowDone": {
+    "message": "Subtwin zdaj prevaja z $1."
+  },
+  "wtMore": {
+    "message": "Pokaži še $1"
+  },
+  "pracStart": {
+    "message": "Vadi"
+  },
+  "pracDue": {
+    "message": "Pripravljeno za vajo: $1"
+  },
+  "pracNone": {
+    "message": "Danes ni ničesar na vrsti. Vseeno lahko vadite vnaprej."
+  },
+  "pracShow": {
+    "message": "Pokaži odgovor"
+  },
+  "pracAgain": {
+    "message": "Znova"
+  },
+  "pracGot": {
+    "message": "Vem"
+  },
+  "pracAsk": {
+    "message": "Vprašaj z"
+  },
+  "pracWord": {
+    "message": "Besedo"
+  },
+  "pracMeaning": {
+    "message": "Pomenom"
+  },
+  "pracSound": {
+    "message": "Zvokom"
+  },
+  "pracLeft": {
+    "message": "Še $1"
+  },
+  "pracDone": {
+    "message": "Za zdaj končano. Vadene besede: $1."
+  },
+  "pracMore": {
+    "message": "Vadi še"
+  },
+  "pracClose": {
+    "message": "Nazaj na seznam"
+  },
+  "pracHint": {
+    "message": "Vsak pravilen odgovor podaljša čakanje do naslednjega: 1, 2, 4, 8, 16, nato 32 dni. Tipke: preslednica pokaže odgovor, 1 je »Znova«, 2 je »Vem«, 3 označi besedo kot znano."
   }
 }

@@ -186,7 +186,18 @@
     }
     // Human subtitles first, the site's own order otherwise.
     tracks.sort((a, b) => (a.kind === "ai") - (b.kind === "ai"));
-    setTracks(videoIdFromLocation(), tracks);
+    setTracks(biliVideoId(data), tracks);
+  }
+  // The answer names its own video. Going to the next one, the player can ask
+  // before the address changes: filed under the old address, its subtitles
+  // showed over the old video for a moment and the new one ended up with none.
+  function biliVideoId(data) {
+    const here = videoIdFromLocation();
+    const bv = String(data.bvid || "");
+    if (!/^BV[0-9A-Za-z]+$/.test(bv) || !/^BV/.test(here)) return here;
+    const part = Number(data.page_no) || 0;
+    if (!part) return here.split("-p")[0] === bv ? here : bv;
+    return bv + (part > 1 ? "-p" + part : "");
   }
 
   // ---- Vimeo ------------------------------------------------------------------

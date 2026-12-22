@@ -13,9 +13,33 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.8.6. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.9.0. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
 
-## 🆕 New in 1.8
+## 🆕 New in 1.9
+
+| | |
+|---|---|
+| 🃏 **Practice your words** | The *To study* list in the Word Thesaurus has a Practice button. It asks one word at a time, by the word, its meaning or its sound, then shows the whole word card with the sentence you met it in. Each right answer makes the wait before the next one longer (1, 2, 4, 8, 16, then 32 days); a missed word comes back in the same round. Works with the keyboard, and stays on your computer. |
+| 🔠 **Subtitle size in the player** | The player menu has − and + for the subtitle size. A new switch in the popup scales the subtitles with the player, so they are larger in full screen and smaller in a small window. |
+| 📋 **Copy the transcript** | One button copies every line with its time and translation. |
+| 🔌 **Use a provider right away** | After "Save and test" succeeds, a button switches the subtitles to that provider. No trip to the popup. |
+| 🗣️ **Grok Voice** | xAI's voices for Spoken Captions and word hovering, with your own key. |
+
+<img src="docs/screenshot-practice.png" width="560" alt="Practice in the Word Thesaurus: the Chinese word 学习 with its pinyin, its meaning and the sentence it came from, and the buttons Again, Got it and Mark as known">
+
+**Fixed in 1.9.0**
+
+- **The line you are watching goes first.** With your own AI model, the line on screen no longer waits behind lines being translated ahead, a download or a summary.
+- **A line that failed is asked again.** When the translation service stumbles, the line on screen is tried again a few times while it stays there, and page-text mode no longer leaves the previous translation under a new line.
+- **A wrong key says so.** xAI and Google answer a wrong key in an unusual way, and Subtwin blamed the model or the address. It now says the key was refused. The voice list shows the service's own words too.
+- **Answers with a full-width bar.** Some models number their lines with "｜" instead of "|", and the number showed on screen.
+- **Transcript that stays where you put it.** Dragging its scrollbar or scrolling with the keyboard is no longer undone by the next line.
+- **Summary stops when it must.** With a refused key or no credit left, it stops at once and says why.
+- **bilibili's next video.** Going to the next video could show the old video's subtitles for a moment or leave the new one with none.
+- **Popup.** The preview shows the two languages you picked (it showed the same English sentence twice for English readers), and it stays in view while you style the lines, as does the header. "No subtitle track found" now shows with a translation engine picked by hand too.
+- **Settings.** Getting started asks for both languages, and Translation languages begins with them. Long word lists open faster and the keyboard keeps its place in them. Adding a word that is on the other list keeps its meaning and sentence. A star pressed twice no longer leaves a word card behind.
+
+## New in 1.8
 
 | | |
 |---|---|
@@ -153,7 +177,7 @@ When you update, Chrome asks for permission to read the four new sites. Netflix,
 - **Readings only where you need them.** Lines show a reading over the words you don't know yet: pinyin for Chinese, romaji for Japanese, romanization for Korean, and Latin letters for Russian, Greek, Hindi, Arabic, Hebrew, Thai and many more. Press Known on the word card and its reading goes away (a plain click on a word does nothing, so a stray click while watching changes nothing).
 - **Word card on hover.** Hover a word to see its reading, a translation into your language and dictionary senses. Chinese words also get measure words and each character with its components and a memory hint.
 - **Hear the word.** Each word can be said aloud on hover, with its own voice, or stay silent. Settings live in the Word Hovering tab.
-- **Word Thesaurus.** Your *Known* and *To study* words in one place, each with its saved word card (reading, meaning, characters and their parts, roots, an example), to edit, listen to and export to CSV or Anki with the whole card on the back.
+- **Word Thesaurus.** Your *Known* and *To study* words in one place, each with its saved word card (reading, meaning, characters and their parts, roots, an example), to edit, listen to and export to CSV or Anki with the whole card on the back. *To study* has a practice mode that brings each word back when you are about to forget it.
 - **Language pairs.** Save the pairs you study (say Chinese → Greek and Spanish → Greek) and switch with one click.
 - **Spoken Captions, at the video's speed.** Lines can be spoken in the learning language or in yours. The voice follows the player's speed (0.25x to 4x), so slow-motion practice stays in sync.
 

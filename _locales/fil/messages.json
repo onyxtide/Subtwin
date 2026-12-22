@@ -891,7 +891,7 @@
     "message": "Kapag naka-on, binibigkas ang pagsasalin ng bawat subtitle paglitaw nito; ang linyang hindi pa handa ang pagsasalin sa oras ay nilalaktawan, hindi hinahabol mamaya. Habang may linya na nagsasalita, bumababa ang orihinal na audio sa antas na naka-set sa ibaba. Ang mahabang linya ay medyo binabagal ang larawan at humihiram sa agwat pagkatapos: sa cloud na boses at sa sarili ng browser; pinapanatili ng switch sa ibaba ang pagbagal para mas maraming linya ang matapos."
   },
   "langsIntro": {
-    "message": "Aling wika ng pagsasalin ang inaalok ng popup."
+    "message": "Ang dalawa mong wika, ang mga naka-save na pares, at ang mga wikang iniaalok ng popup."
   },
   "langsKept": {
     "message": "Ipinapakita sa popup"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Opisyal na sinusuportahan ng Grok Voice ang 20 wika. Ang ibang wika ay gumagamit ng auto-detect, kaya maaaring mag-iba ang bigkas."
+  },
+  "autoSizeLabel": {
+    "message": "Isabay ang laki ng subtitle sa laki ng player"
+  },
+  "menuSize": {
+    "message": "Laki ng subtitle"
+  },
+  "menuSizeDown": {
+    "message": "Mas maliit na subtitle"
+  },
+  "menuSizeUp": {
+    "message": "Mas malaking subtitle"
+  },
+  "txCopy": {
+    "message": "Kopyahin"
+  },
+  "txCopied": {
+    "message": "Nakopya"
+  },
+  "txCopyFailed": {
+    "message": "Hindi makopya"
+  },
+  "useNow": {
+    "message": "Gamitin na ito sa mga subtitle"
+  },
+  "useNowDone": {
+    "message": "Nagsasalin na ngayon ang Subtwin gamit ang $1."
+  },
+  "wtMore": {
+    "message": "Magpakita ng $1 pa"
+  },
+  "pracStart": {
+    "message": "Magsanay"
+  },
+  "pracDue": {
+    "message": "Handa nang sanayin: $1"
+  },
+  "pracNone": {
+    "message": "Walang nakatakda ngayon. Puwede ka pa ring magsanay nang maaga."
+  },
+  "pracShow": {
+    "message": "Ipakita ang sagot"
+  },
+  "pracAgain": {
+    "message": "Ulitin"
+  },
+  "pracGot": {
+    "message": "Alam ko"
+  },
+  "pracAsk": {
+    "message": "Magtanong gamit ang"
+  },
+  "pracWord": {
+    "message": "Salita"
+  },
+  "pracMeaning": {
+    "message": "Kahulugan nito"
+  },
+  "pracSound": {
+    "message": "Tunog nito"
+  },
+  "pracLeft": {
+    "message": "Natitira: $1"
+  },
+  "pracDone": {
+    "message": "Tapos na muna. Mga salitang nasanay: $1."
+  },
+  "pracMore": {
+    "message": "Magsanay pa"
+  },
+  "pracClose": {
+    "message": "Bumalik sa listahan"
+  },
+  "pracHint": {
+    "message": "Bawat tamang sagot ay nagpapahaba ng hintay bago ang susunod: 1, 2, 4, 8, 16, at 32 araw. Mga key: ipinapakita ng Space ang sagot, 1 ay \"Ulitin\", 2 ay \"Alam ko\", at minamarkahan ng 3 ang salita bilang alam na."
   }
 }

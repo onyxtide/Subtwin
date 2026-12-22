@@ -891,7 +891,7 @@
     "message": "Kalau nyala, terjemahan tiap subtitle diucapkan saat muncul; baris yang terjemahannya belum siap tepat waktu dilewati, bukan dikejar belakangan. Saat sebuah baris berbicara, audio asli turun ke tingkat yang disetel di bawah. Baris yang kepanjangan sedikit memperlambat gambar dan meminjam jeda sesudahnya: dengan suara cloud dan suara browser sendiri; sakelar di bawah terus memperlambat agar lebih banyak baris selesai."
   },
   "langsIntro": {
-    "message": "Bahasa terjemahan mana yang ditawarkan popup."
+    "message": "Dua bahasa Anda, pasangan yang disimpan, dan bahasa yang ditawarkan popup."
   },
   "langsKept": {
     "message": "Ditampilkan di popup"
@@ -2013,5 +2013,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice secara resmi mendukung 20 bahasa. Bahasa lain menggunakan deteksi otomatis, sehingga pelafalan dapat bervariasi."
+  },
+  "autoSizeLabel": {
+    "message": "Sesuaikan ukuran subtitel dengan ukuran pemutar"
+  },
+  "menuSize": {
+    "message": "Ukuran subtitel"
+  },
+  "menuSizeDown": {
+    "message": "Subtitel lebih kecil"
+  },
+  "menuSizeUp": {
+    "message": "Subtitel lebih besar"
+  },
+  "txCopy": {
+    "message": "Salin"
+  },
+  "txCopied": {
+    "message": "Disalin"
+  },
+  "txCopyFailed": {
+    "message": "Tidak dapat menyalin"
+  },
+  "useNow": {
+    "message": "Gunakan untuk subtitel sekarang"
+  },
+  "useNowDone": {
+    "message": "Subtwin kini menerjemahkan dengan $1."
+  },
+  "wtMore": {
+    "message": "Tampilkan $1 lagi"
+  },
+  "pracStart": {
+    "message": "Latihan"
+  },
+  "pracDue": {
+    "message": "Siap dilatih: $1"
+  },
+  "pracNone": {
+    "message": "Tidak ada yang jatuh tempo hari ini. Anda tetap bisa berlatih lebih awal."
+  },
+  "pracShow": {
+    "message": "Tampilkan jawaban"
+  },
+  "pracAgain": {
+    "message": "Lagi"
+  },
+  "pracGot": {
+    "message": "Sudah tahu"
+  },
+  "pracAsk": {
+    "message": "Tanya dengan"
+  },
+  "pracWord": {
+    "message": "Kata"
+  },
+  "pracMeaning": {
+    "message": "Artinya"
+  },
+  "pracSound": {
+    "message": "Bunyinya"
+  },
+  "pracLeft": {
+    "message": "Tersisa: $1"
+  },
+  "pracDone": {
+    "message": "Selesai untuk saat ini. Kata yang dilatih: $1."
+  },
+  "pracMore": {
+    "message": "Latihan lagi"
+  },
+  "pracClose": {
+    "message": "Kembali ke daftar"
+  },
+  "pracHint": {
+    "message": "Setiap jawaban benar memperpanjang jeda sampai berikutnya: 1, 2, 4, 8, 16, lalu 32 hari. Tombol: Spasi menampilkan jawaban, 1 adalah \"Lagi\", 2 adalah \"Sudah tahu\", 3 menandai kata sebagai sudah dikenal."
   }
 }

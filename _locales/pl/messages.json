@@ -704,7 +704,7 @@
     "message": "Języki tłumaczenia"
   },
   "langsIntro": {
-    "message": "Języki, na które możesz tłumaczyć w popupie."
+    "message": "Twoje dwa języki, zapisane pary i języki dostępne w wyskakującym okienku."
   },
   "langsKept": {
     "message": "Widoczne w popupie"
@@ -2009,5 +2009,80 @@
   },
   "ttsGrokLangNote": {
     "message": "Grok Voice oficjalnie obsługuje 20 języków. Inne języki używają automatycznego wykrywania, więc wymowa może się różnić."
+  },
+  "autoSizeLabel": {
+    "message": "Dopasuj napisy do rozmiaru odtwarzacza"
+  },
+  "menuSize": {
+    "message": "Rozmiar napisów"
+  },
+  "menuSizeDown": {
+    "message": "Mniejsze napisy"
+  },
+  "menuSizeUp": {
+    "message": "Większe napisy"
+  },
+  "txCopy": {
+    "message": "Kopiuj"
+  },
+  "txCopied": {
+    "message": "Skopiowano"
+  },
+  "txCopyFailed": {
+    "message": "Nie udało się skopiować"
+  },
+  "useNow": {
+    "message": "Użyj teraz do napisów"
+  },
+  "useNowDone": {
+    "message": "Subtwin tłumaczy teraz za pomocą $1."
+  },
+  "wtMore": {
+    "message": "Pokaż jeszcze $1"
+  },
+  "pracStart": {
+    "message": "Ćwicz"
+  },
+  "pracDue": {
+    "message": "Gotowe do ćwiczenia: $1"
+  },
+  "pracNone": {
+    "message": "Na dziś nie ma nic do powtórki. Możesz jednak ćwiczyć z wyprzedzeniem."
+  },
+  "pracShow": {
+    "message": "Pokaż odpowiedź"
+  },
+  "pracAgain": {
+    "message": "Jeszcze raz"
+  },
+  "pracGot": {
+    "message": "Znam"
+  },
+  "pracAsk": {
+    "message": "Pytaj przez"
+  },
+  "pracWord": {
+    "message": "Słowo"
+  },
+  "pracMeaning": {
+    "message": "Znaczenie"
+  },
+  "pracSound": {
+    "message": "Dźwięk"
+  },
+  "pracLeft": {
+    "message": "Pozostało: $1"
+  },
+  "pracDone": {
+    "message": "Na razie koniec. Przećwiczone słowa: $1."
+  },
+  "pracMore": {
+    "message": "Ćwicz dalej"
+  },
+  "pracClose": {
+    "message": "Wróć do listy"
+  },
+  "pracHint": {
+    "message": "Każda dobra odpowiedź wydłuża przerwę do następnego razu: 1, 2, 4, 8, 16, a potem 32 dni. Klawisze: spacja pokazuje odpowiedź, 1 to „Jeszcze raz”, 2 to „Znam”, 3 oznacza słowo jako znane."
   }
 }
