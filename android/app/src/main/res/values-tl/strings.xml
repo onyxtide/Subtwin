@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Nagpapakita ng dalawahang subtitle sa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili. Binabasa nito ang subtitle sa screen sa loob ng mga app na ito lamang. Ang text na iyong tina-type ay hindi kailanman nababasa, at ang mga screenshot para sa pagkilala ng teksto ay hindi kailanman umaalis sa iyong telepono.</string>
+    <string name="service_desc">Nagpapakita ng dalawahang subtitle sa ibabaw ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili. Binabasa lang nito ang subtitle sa screen sa loob ng mga app na ito. Hindi kailanman binabasa ang tina-type mo. Ang mga screenshot para sa pagkilala ng teksto ay nananatili sa telepono mo bilang default, at ipinapadala lang sa pinili mong AI provider kung bubuksan mo ang AI reader sa Mga Setting.</string>
+    <string name="disclosure_title">Pahintulot sa Accessibility</string>
+    <string name="disclosure_body">Ginagamit lang ng Subtwin ang Accessibility Service ng Android sa loob ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili upang basahin ang mga subtitle sa screen at ipakita ang dalawahang subtitle at binibigkas na caption sa ibabaw ng video.\n\nKapag hindi nagbibigay ng teksto ng subtitle ang video app, kinukunan ng Subtwin ang bahagi ng subtitle para makilala ang teksto. Gumagana ang pagkilala sa telepono mo bilang default; ipinapadala lang ang mga larawan sa sarili mong AI provider kung pipiliin mo ang AI reader sa Mga Setting. Ipinapadala ang teksto ng subtitle sa pinili mong serbisyo ng pagsasalin upang isalin ito. Ang tina-type mo sa mga password o text field ay hindi kailanman binabasa o sine-save.\n\nSumasang-ayon ka bang buksan ang mga setting ng Accessibility at i-on ang Subtwin?</string>
+    <string name="disclosure_agree">Sumang-ayon at magpatuloy</string>
+    <string name="disclosure_decline">Hindi muna</string>
     <string name="tab_start">Magsimula</string>
     <string name="tab_langs">Mga wika</string>
     <string name="tab_translate">Pagsasalin</string>

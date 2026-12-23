@@ -1,12 +1,12 @@
 # Privacy Policy: Subtwin
 
-**Effective date:** 13 December 2026
-**Extension:** Subtwin (Chrome / Chromium browser extension)
+**Effective date:** 23 December 2026
+**Products:** Subtwin browser extension (Chrome / Chromium) and Subtwin for Android (`app.subtwin`)
 **Developer:** onyxtide · Source code: https://github.com/onyxtide/Subtwin
 
 Subtwin is based on the MIT-licensed [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro. This policy is adapted from that project's policy and describes Subtwin only.
 
-This extension is built to be private by design. It has **no account system, no analytics, no tracking, no advertising, and no server operated by the developer.** Everything runs locally in your browser.
+Subtwin is built to be private by design. It has **no account system, no developer analytics, no tracking, no advertising, and no server operated by the developer.** Everything runs locally on your device.
 
 ---
 
@@ -104,6 +104,34 @@ The use of information received through this extension adheres to the [Chrome We
 
 ---
 
+## Subtwin for Android (`app.subtwin`)
+
+Subtwin for Android follows the same privacy design as the browser extension: **no accounts, no ads, no developer analytics, and no developer-operated server.**
+
+### 1. Android Accessibility Service (prominent disclosure and scope)
+Subtwin uses Android's `AccessibilityService` API solely to show dual subtitles, word lookups and optional spoken captions over video playback. Before sending you to Android Accessibility settings, the app displays an in-app prominent disclosure and asks for your explicit consent.
+
+- **Supported video apps only:** The service is restricted in its manifest configuration to YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili (including bilibili international and HD variants). It is not active in other apps.
+- **No keylogging or form reading:** Subtwin never reads passwords, text fields, notifications, messages or personal app content, and does not change system settings or perform automated clicks on your behalf.
+- **Reading subtitles:** On YouTube, Subtwin reads only the caption text node exposed by the player. On apps that do not expose subtitle text in the accessibility tree, Subtwin captures only the subtitle strip of the screen (Android 11+ `takeScreenshot`) while a video is playing, blacking out the status bar and Subtwin's own overlay.
+
+### 2. Text recognition (OCR) on Android
+- **On-device reader (default):** By default, subtitle strips are read locally on your phone using Google ML Kit (Chinese and Latin bundled inside the app; Japanese, Korean and Devanagari models downloaded on demand through Google Play Services). Screenshots never leave your phone and are discarded from memory immediately after recognition.
+- **Your AI model (optional, off by default):** Only if you explicitly switch the subtitle reader to your own AI model in Settings is the cropped subtitle strip sent as a JPEG image to the AI provider you configured, solely to transcribe the subtitle text. That provider's privacy policy governs its handling of the image.
+
+### 3. Translation, Spoken Captions and Word Cards on Android
+- **Translation:** Subtitle lines currently on screen are sent to Google's public Translate endpoint (`translate.googleapis.com`) by default, translated offline with on-device ML Kit models when you choose the phone translator (or as an offline fallback when models are installed), or sent to your own API provider / local LAN server (such as Ollama or LM Studio on your home Wi-Fi) if you configure one in Settings.
+- **Spoken Captions (optional, off by default):** Uses your phone's built-in Text-to-Speech voices by default (no network request from Subtwin). If you configure a cloud speech provider with your own API key, only the line being spoken is sent to that provider to synthesize audio.
+- **Word cards and examples:** When you tap a word in a subtitle, Chinese dictionary entries come from offline data bundled in the app; meanings use your chosen translator, and optional example sentences are fetched for that single word from **Tatoeba** (`api.tatoeba.org`, https://tatoeba.org/en/terms_of_use).
+
+### 4. Local storage, API keys and backups on Android
+Your settings, saved vocabulary lists and any API keys you enter are stored locally in app-private storage (`SharedPreferences` / internal files). Android cloud backup (`android:allowBackup="false"`) and device-to-device transfer of your settings/keys (`data_extraction_rules.xml`) are disabled. Manual backup files you export from the Words tab never include your API keys. You can delete all saved data at any time by clearing the app's storage or uninstalling the app.
+
+### 5. Google ML Kit and Google Play Services diagnostics
+Subtwin for Android includes Google ML Kit libraries for on-device text recognition, language identification and on-device translation. As part of Google ML Kit's standard SDK behavior, ML Kit may send limited operational diagnostics (such as model download/initialization status, inference latency and an installation-scoped identifier) to Google Play Services, governed by Google's privacy policy: https://policies.google.com/privacy. Subtwin adds no third-party analytics, crash-reporting or advertising SDKs of its own.
+
+---
+
 ## Website and email
 
 Subtwin's website is https://subtwin.stream. It is a static page with no cookies, no analytics, no tracking scripts and no forms. It is served by Cloudflare, which, like any web host, handles the technical connection data (such as your IP address) needed to deliver the page, under Cloudflare's own privacy policy: https://www.cloudflare.com/privacypolicy/. After a feature update (for example 1.6 to 1.7) the extension opens this site's "What's new" page once, so the page view reaches Cloudflare like any other visit. The address carries only the new version number and the page language (`en` or `zh`), never anything about you or what you watch. You can turn this off in the popup with "Open release notes after updates"; smaller updates only show a NEW badge on the icon.
@@ -112,7 +140,7 @@ If you write to an address at `subtwin.stream` (for example bugs@, ideas@ or hel
 
 ## Children's privacy
 
-The extension collects no personal data from anyone, including children.
+Subtwin collects no personal data from anyone, including children.
 
 ## Changes to this policy
 

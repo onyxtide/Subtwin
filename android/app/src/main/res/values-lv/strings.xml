@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Rāda dubultos subtitrus šādās valodās: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili. Tas nolasa subtitrus ekrānā tikai šajās lietotnēs. Jūsu rakstītais teksts nekad netiek lasīts, un teksta atpazīšanas ekrānuzņēmumi nekad netiek atstāti jūsu tālrunī.</string>
+    <string name="service_desc">Rāda dubultus subtitrus virs YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili. Lasa ekrāna subtitrus tikai šajās lietotnēs. Jūsu rakstītais teksts nekad netiek lasīts. Ekrānuzņēmumi teksta atpazīšanai pēc noklusējuma paliek tālrunī un tiek nosūtīti izvēlētajam AI pakalpojumu sniedzējam tikai tad, ja Iestatījumos ieslēdzat AI lasītāju.</string>
+    <string name="disclosure_title">Pieejamības atļauja</string>
+    <string name="disclosure_body">Subtwin izmanto Android pieejamības pakalpojumu tikai lietotnēs YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili, lai lasītu ekrāna subtitrus un rādītu dubultus subtitrus un balss lasīšanu virs video.\n\nKad video lietotne nesniedz subtitru tekstu, Subtwin uzņem subtitru apgabalu teksta atpazīšanai. Atpazīšana pēc noklusējuma notiek jūsu tālrunī; attēli tiek sūtīti jūsu AI pakalpojumu sniedzējam tikai tad, ja Iestatījumos izvēlaties AI lasītāju. Subtitru teksts tiek sūtīts izvēlētajam tulkošanas pakalpojumam. Parolēs vai teksta laukos ievadītais teksts nekad netiek lasīts vai saglabāts.\n\nVai piekrītat atvērt pieejamības iestatījumus un ieslēgt Subtwin?</string>
+    <string name="disclosure_agree">Piekrist un turpināt</string>
+    <string name="disclosure_decline">Ne tagad</string>
     <string name="tab_start">Sākt</string>
     <string name="tab_langs">Valodas</string>
     <string name="tab_translate">Tulkošana</string>

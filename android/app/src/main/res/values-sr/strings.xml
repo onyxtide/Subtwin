@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Приказује двоструке титлове за YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Чита титл на екрану само унутар ових апликација. Текст који унесете се никада не чита, а снимци екрана за препознавање текста никада не напуштају ваш телефон.</string>
+    <string name="service_desc">Приказује двоструке титлове преко YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Чита титлове на екрану само у овим апликацијама. Текст који куцате се никада не чита. Снимци за препознавање текста подразумевано остају на телефону и шаљу се вашем AI провајдеру само ако у Подешавањима укључите AI читач.</string>
+    <string name="disclosure_title">Дозвола за приступачност</string>
+    <string name="disclosure_body">Subtwin користи Android услугу приступачности само у апликацијама YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili ради читања титлова на екрану и приказивања двоструких титлова и говорног читања преко видеа.\n\nКада видео апликација не даје текст титлова, Subtwin снима област титлова ради препознавања текста. Препознавање подразумевано ради на вашем телефону; слике се шаљу вашем AI провајдеру само ако у Подешавањима изаберете AI читач. Текст титлова се шаље изабраној услузи превођења. Текст који уносите у лозинке или поља за текст се никада не чита нити чува.\n\nДа ли се слажете да отворите подешавања приступачности и укључите Subtwin?</string>
+    <string name="disclosure_agree">Слажем се и настави</string>
+    <string name="disclosure_decline">Не сада</string>
     <string name="tab_start">Почни</string>
     <string name="tab_langs">Језици</string>
     <string name="tab_translate">Превод</string>

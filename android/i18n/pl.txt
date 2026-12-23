@@ -1,4 +1,8 @@
-service_desc|Pokazuje podwójne napisy nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Odczytuje napisy na ekranie tylko w tych aplikacjach. Wpisywany tekst nigdy nie jest czytany, a zrzuty ekranu służące do rozpoznawania tekstu nigdy nie opuszczają Twojego telefonu.
+service_desc|Wyświetla podwójne napisy nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Odczytuje napisy na ekranie tylko w tych aplikacjach. Wpisywany tekst nigdy nie jest czytany. Zrzuty ekranu do rozpoznawania tekstu domyślnie zostają na telefonie i są wysyłane do wybranego dostawcy AI tylko po włączeniu czytnika AI w Ustawieniach.
+disclosure_title|Uprawnienie ułatwień dostępu
+disclosure_body|Subtwin używa usługi ułatwień dostępu Androida wyłącznie w aplikacjach YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili, aby odczytywać napisy na ekranie i wyświetlać podwójne napisy oraz lektora nad wideo.\n\nGdy aplikacja wideo nie udostępnia tekstu napisów, Subtwin przechwytuje obszar napisów do rozpoznawania tekstu. Rozpoznawanie działa domyślnie lokalnie na telefonie; obrazy są wysyłane do Twojego dostawcy AI tylko po wybraniu czytnika AI w Ustawieniach. Tekst napisów jest wysyłany do wybranej usługi tłumaczenia. Tekst wpisywany w hasłach lub polach tekstowych nigdy nie jest odczytywany ani zapisywany.\n\nCzy zgadzasz się otworzyć ustawienia ułatwień dostępu i włączyć Subtwin?
+disclosure_agree|Zgadzam się i kontynuuj
+disclosure_decline|Nie teraz
 tab_start|Zacznij
 tab_langs|Języki
 tab_translate|Tłumaczenie

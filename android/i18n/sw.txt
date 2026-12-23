@@ -1,4 +1,8 @@
-service_desc|Inaonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili. Inasoma manukuu kwenye skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe, na picha za skrini za utambuzi wa maandishi haziondoki kwenye simu yako.
+service_desc|Huonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili. Husoma manukuu ya skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe. Picha za skrini za kutambua maandishi hubaki kwenye simu yako kwa chaguomsingi na hutumwa kwa mtoa huduma wako wa AI ikiwa tu utawasha kisoma cha AI katika Mipangilio.
+disclosure_title|Ruhusa ya Ufikivu
+disclosure_body|Subtwin hutumia Huduma ya Ufikivu ya Android ndani ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili pekee kusoma manukuu kwenye skrini na kuonyesha manukuu mawili na usomaji wa sauti juu ya video.\n\nProgramu ya video isipotoa maandishi ya manukuu, Subtwin hunasa eneo la manukuu kwa utambuzi wa maandishi. Utambuzi hufanyika kwenye simu yako kwa chaguomsingi; picha hutumwa kwa mtoa huduma wako wa AI ikiwa tu utachagua kisoma cha AI katika Mipangilio. Maandishi ya manukuu hutumwa kwa huduma ya tafsiri uliyochagua. Maandishi unayoandika kwenye nywila au sehemu za maandishi hayasomwi wala kuhifadhiwa kamwe.\n\nJe, unakubali kufungua mipangilio ya Ufikivu na kuwasha Subtwin?
+disclosure_agree|Kubali na uendelee
+disclosure_decline|Si sasa
 tab_start|Anza
 tab_langs|Lugha
 tab_translate|Tafsiri

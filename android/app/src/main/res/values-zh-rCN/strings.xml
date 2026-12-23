@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和哔哩哔哩上显示双语字幕。只在这些应用里读取屏幕上的字幕。你输入的文字绝不会被读取，用于文字识别的截图也不会离开你的手机。</string>
+    <string name="service_desc">在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 上显示双语字幕。仅在这些应用内读取屏幕上的字幕，绝不读取您输入的任何文字。用于文字识别的截图默认留在手机本地，仅在您在设置中开启 AI 识别时才会发送到您选择的 AI 服务商。</string>
+    <string name="disclosure_title">无障碍权限说明</string>
+    <string name="disclosure_body">Subtwin 仅在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 应用内使用 Android 无障碍服务，用于读取屏幕上的字幕并在视频上方显示双语字幕与语音朗读。\n\n当视频应用不提供字幕文本时，Subtwin 会截取字幕区域进行文字识别。默认情况下识别完全在手机本地运行；仅当您在设置中选择 AI 识别时，字幕条图片才会发送到您自己的 AI 服务商。字幕文本会发送到您选择的翻译服务以获取译文。您在密码框或输入框中输入的任何内容绝不会被读取或保存。\n\n您同意打开无障碍设置并开启 Subtwin 吗？</string>
+    <string name="disclosure_agree">同意并继续</string>
+    <string name="disclosure_decline">暂不</string>
     <string name="tab_start">开始</string>
     <string name="tab_langs">语言</string>
     <string name="tab_translate">翻译</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili üzerinde çift altyazı gösterir. Ekrandaki altyazıyı yalnızca bu uygulamalarda okur. Yazdıklarınız asla okunmaz ve metin tanıma için alınan ekran görüntüleri telefonunuzdan hiç çıkmaz.</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili üzerinde çift altyazı gösterir. Yalnızca bu uygulamalardaki ekran altyazılarını okur. Yazdığınız metinler asla okunmaz. Metin tanıma ekran görüntüleri varsayılan olarak telefonunuzda kalır ve yalnızca Ayarlar\'da yapay zeka okuyucuyu açarsanız seçtiğiniz yapay zeka sağlayıcısına gönderilir.</string>
+    <string name="disclosure_title">Erişilebilirlik izni</string>
+    <string name="disclosure_body">Subtwin, Android Erişilebilirlik Hizmetini yalnızca YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili içinde ekrandaki altyazıları okumak ve video üzerinde çift altyazı ile sesli altyazı göstermek için kullanır.\n\nBir video uygulaması altyazı metnini paylaşmadığında Subtwin, metin tanıma için altyazı alanını yakalar. Tanıma varsayılan olarak telefonunuzda çalışır; görüntüler yalnızca Ayarlar\'da yapay zeka okuyucuyu seçerseniz kendi yapay zeka sağlayıcınıza gönderilir. Altyazı metni çevrilmek üzere seçtiğiniz çeviri hizmetine gönderilir. Şifre veya metin alanlarına yazdığınız hiçbir şey okunmaz veya saklanmaz.\n\nErişilebilirlik ayarlarını açıp Subtwin\'i etkinleştirmeyi kabul ediyor musunuz?</string>
+    <string name="disclosure_agree">Kabul et ve devam et</string>
+    <string name="disclosure_decline">Şimdi değil</string>
     <string name="tab_start">Başlangıç</string>
     <string name="tab_langs">Diller</string>
     <string name="tab_translate">Çeviri</string>

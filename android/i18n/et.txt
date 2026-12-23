@@ -1,4 +1,8 @@
-service_desc|Näitab topeltsubtiitreid YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili kohta. See loeb ekraanil olevaid subtiitreid ainult nendes rakendustes. Sisestatud teksti ei loeta kunagi ja tekstituvastuse ekraanipildid ei lahku kunagi teie telefonist.
+service_desc|Kuvab topeltsubtiitreid rakenduste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili peal. Loeb ekraanisubtiitreid ainult nendes rakendustes. Sinu sisestatud teksti ei loeta kunagi. Tekstituvastuse ekraanipildid jäävad vaikimisi telefoni ja saadetakse valitud tehisaru pakkujale ainult siis, kui lülitad Seadetes sisse AI-lugeja.
+disclosure_title|Hõlbustusluba
+disclosure_body|Subtwin kasutab Androidi hõlbustusteenust ainult rakendustes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili, et lugeda ekraanil olevaid subtiitreid ning kuvada video kohal topeltsubtiitreid ja ettelugemist.\n\nKui videorakendus ei edasta subtiitrite teksti, jäädvustab Subtwin tekstituvastuseks subtiitrite ala. Tuvastus töötab vaikimisi telefonis; pilte saadetakse sinu AI-pakkujale ainult siis, kui valid Seadetes AI-lugeja. Subtiitrite tekst saadetakse tõlkimiseks valitud tõlketeenusele. Paroolidesse või tekstiväljadele sisestatud teksti ei loeta ega salvestata kunagi.\n\nKas nõustud avama hõlbustusseaded ja lülitama Subtwini sisse?
+disclosure_agree|Nõustu ja jätka
+disclosure_decline|Mitte praegu
 tab_start|Alusta
 tab_langs|Keeled
 tab_translate|Tõlge

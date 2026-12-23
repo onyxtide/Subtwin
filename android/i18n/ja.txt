@@ -1,4 +1,8 @@
-service_desc|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili の上に二か国語字幕を表示します。画面上の字幕を読むのはこれらのアプリ内だけです。入力した文字は読まれず、文字認識用のスクリーンショットが端末の外に出ることはありません。
+service_desc|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili の上に二言語字幕を表示します。これらのアプリ内の画面字幕のみを読み取ります。入力した文字は一切読み取りません。文字認識のスクリーンショットは既定で端末内にとどまり、設定でAIリーダーを有効にした場合のみ選択したAIプロバイダーに送信されます。
+disclosure_title|ユーザー補助の権限
+disclosure_body|Subtwin は、YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili のアプリ内でのみ Android のユーザー補助サービスを使用し、画面上の字幕を読み取って動画の上に二言語字幕と音声読み上げを表示します。\n\n動画アプリが字幕テキストを公開していない場合、Subtwin は文字認識のために字幕領域をキャプチャします。認識は既定で端末上で行われ、設定でAIリーダーを選んだ場合のみ画像がご自身のAIプロバイダーに送信されます。字幕テキストは翻訳のために選択した翻訳サービスへ送信されます。パスワードや入力欄に入力した内容が読み取られたり保存されたりすることはありません。\n\nユーザー補助の設定を開いて Subtwin をオンにすることに同意しますか？
+disclosure_agree|同意して続行
+disclosure_decline|今はしない
 tab_start|ホーム
 tab_langs|言語
 tab_translate|翻訳

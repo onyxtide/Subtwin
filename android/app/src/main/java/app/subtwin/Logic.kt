@@ -23,9 +23,18 @@ object Logic {
 
     /** Languages whose own letters fit [text]: a Latin line is never Greek or Chinese. */
     private fun scriptFits(text: String, lang: String): Boolean {
-        val c = text.firstOrNull { it.isLetter() } ?: return true
-        val n = Langs.get(lang)?.native?.firstOrNull { it.isLetter() } ?: return true
-        return Character.UnicodeScript.of(c.code) == Character.UnicodeScript.of(n.code)
+        val letters = text.filter { it.isLetter() }
+        if (letters.isEmpty()) return true
+        val want = Langs.get(lang)?.native?.firstOrNull { it.isLetter() }?.let { Character.UnicodeScript.of(it.code) } ?: return true
+        if (lang.substringBefore('-').equals("sr", true) &&
+            letters.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }) return true
+        if (want == Character.UnicodeScript.HAN || want == Character.UnicodeScript.HIRAGANA || want == Character.UnicodeScript.KATAKANA) {
+            return letters.any {
+                val s = Character.UnicodeScript.of(it.code)
+                s == Character.UnicodeScript.HAN || s == Character.UnicodeScript.HIRAGANA || s == Character.UnicodeScript.KATAKANA
+            }
+        }
+        return letters.any { Character.UnicodeScript.of(it.code) == want }
     }
 
     /** A guess of the language reader is trusted on its own from here. */

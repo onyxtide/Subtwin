@@ -172,21 +172,30 @@ The pinyin dictionary `app/src/main/assets/zh_words.tsv` is generated from
 
 ## Build
 
-Needs JDK 17+ and the Android SDK (platform 35, build-tools 35).
+Needs JDK 17+ and the Android SDK (platform 36).
 
 ```
 cd android
 echo "sdk.dir=/path/to/android-sdk" > local.properties
-./gradlew :app:assembleRelease
+# Sideload APK (signed with the debug key when no release keystore is configured):
+./gradlew :app:assembleSideloadRelease
+# Google Play App Bundle (.aab):
+./gradlew :app:bundlePlayRelease
 ```
 
-The APK is `app/build/outputs/apk/release/app-release.apk`, signed with the
-debug key (sideload only). Only arm64 phones are built for, to keep it small. For
-an emulator on a PC add `-PtestAbi=x86_64`.
+For Google Play uploads, create a release upload keystore (kept outside git) and
+add `android/keystore.properties` (gitignored) with `storeFile`, `storePassword`,
+`keyAlias` and `keyPassword`, or pass `SUBTWIN_KEYSTORE`, `SUBTWIN_STORE_PASS`,
+`SUBTWIN_KEY_ALIAS` and `SUBTWIN_KEY_PASS` via environment variables.
+
+The `play` flavor omits external PayPal/Ko-fi links to comply with Google Play
+Payments Policy; the `sideload` flavor keeps them. Only arm64 phones are built
+for, to keep it small. For an emulator on a PC add `-PtestAbi=x86_64`.
 
 ## Install
 
-1. Install the APK.
-2. Android 13+: Settings > Apps > Subtwin > the three-dot menu > Allow
-   restricted settings (needed for sideloaded accessibility apps).
-3. Settings > Accessibility > Installed apps > Subtwin > On.
+1. Install from Google Play, or sideload the APK.
+2. Sideload on Android 13+: Settings > Apps > Subtwin > the three-dot menu > Allow
+   restricted settings (not needed for Google Play installs).
+3. Open Subtwin, review and agree to the Accessibility disclosure, then turn on
+   Subtwin in Settings > Accessibility > Installed apps > Subtwin.

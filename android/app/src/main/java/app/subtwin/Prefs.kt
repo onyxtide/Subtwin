@@ -32,8 +32,14 @@ class Prefs(ctx: Context) {
      * (Spanish and Chinese when the phone is in English).
      */
     private fun defaultPairs(): String {
-        val device = java.util.Locale.getDefault().language
-        val mine = Langs.ALL.firstOrNull { Langs.same(it.code, device) }?.code ?: "en"
+        val loc = java.util.Locale.getDefault()
+        val device = loc.language
+        val mine = if (device.equals("zh", true) &&
+            (loc.script.equals("Hant", true) || loc.country.uppercase() in setOf("TW", "HK", "MO"))) {
+            "zh-TW"
+        } else {
+            Langs.ALL.firstOrNull { Langs.same(it.code, device) }?.code ?: "en"
+        }
         return listOf("en", "es", "zh-CN").filter { !Langs.same(it, mine) }.take(2).joinToString(";") { "$it>$mine" }
     }
 

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Menunjukkan dwi sari kata melebihi YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili. Ia membaca sari kata pada skrin dalam apl ini sahaja. Teks yang anda taip tidak pernah dibaca dan tangkapan skrin untuk pengecaman teks tidak pernah meninggalkan telefon anda.</string>
+    <string name="service_desc">Memaparkan sari kata berganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili. Hanya membaca sari kata skrin di dalam aplikasi ini. Teks yang anda taip tidak pernah dibaca. Tangkapan skrin untuk pengecaman teks kekal pada telefon secara lalai, dan hanya dihantar kepada penyedia AI pilihan anda jika anda menghidupkan pembaca AI dalam Tetapan.</string>
+    <string name="disclosure_title">Kebenaran Kebolehcapaian</string>
+    <string name="disclosure_body">Subtwin hanya menggunakan Perkhidmatan Kebolehcapaian Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili untuk membaca sari kata skrin serta memaparkan sari kata berganda dan kapsyen bersuara di atas video.\n\nApabila aplikasi video tidak mendedahkan teks sari kata, Subtwin merakam kawasan sari kata untuk pengecaman teks. Pengecaman berjalan pada telefon anda secara lalai; imej hanya dihantar kepada penyedia AI anda sendiri jika anda memilih pembaca AI dalam Tetapan. Teks sari kata dihantar kepada perkhidmatan terjemahan pilihan anda untuk diterjemah. Teks yang anda taip dalam kata laluan atau medan teks tidak pernah dibaca atau disimpan.\n\nAdakah anda bersetuju untuk membuka tetapan Kebolehcapaian dan menghidupkan Subtwin?</string>
+    <string name="disclosure_agree">Setuju dan teruskan</string>
+    <string name="disclosure_decline">Bukan sekarang</string>
     <string name="tab_start">Mulakan</string>
     <string name="tab_langs">Bahasa</string>
     <string name="tab_translate">Terjemahan</string>

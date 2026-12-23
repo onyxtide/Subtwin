@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Hiển thị phụ đề kép trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili. Nó chỉ đọc phụ đề trên màn hình bên trong các ứng dụng này. Văn bản bạn nhập sẽ không bao giờ được đọc và ảnh chụp màn hình để nhận dạng văn bản sẽ không bao giờ rời khỏi điện thoại của bạn.</string>
+    <string name="service_desc">Hiển thị phụ đề song ngữ trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili. Chỉ đọc phụ đề trên màn hình trong các ứng dụng này. Không bao giờ đọc văn bản bạn gõ. Ảnh chụp để nhận dạng văn bản mặc định ở lại trên điện thoại và chỉ được gửi tới nhà cung cấp AI bạn chọn nếu bạn bật trình đọc AI trong Cài đặt.</string>
+    <string name="disclosure_title">Quyền Trợ năng</string>
+    <string name="disclosure_body">Subtwin chỉ sử dụng Dịch vụ Trợ năng của Android bên trong YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili để đọc phụ đề trên màn hình và hiển thị phụ đề song ngữ cùng giọng đọc trên video.\n\nKhi ứng dụng video không cung cấp văn bản phụ đề, Subtwin chụp vùng phụ đề để nhận dạng văn bản. Mặc định quá trình nhận dạng chạy trên điện thoại; hình ảnh chỉ được gửi tới nhà cung cấp AI của bạn nếu bạn chọn trình đọc AI trong Cài đặt. Văn bản phụ đề được gửi tới dịch vụ dịch bạn chọn để dịch. Văn bản bạn nhập vào mật khẩu hoặc ô nhập liệu không bao giờ bị đọc hay lưu trữ.\n\nBạn có đồng ý mở cài đặt Trợ năng và bật Subtwin không?</string>
+    <string name="disclosure_agree">Đồng ý và tiếp tục</string>
+    <string name="disclosure_decline">Để sau</string>
     <string name="tab_start">Bắt đầu</string>
     <string name="tab_langs">Ngôn ngữ</string>
     <string name="tab_translate">Dịch thuật</string>

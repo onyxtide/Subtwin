@@ -1,4 +1,8 @@
-service_desc|Menampilkan subtitel ganda pada YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili. Bunyinya subtitle di layar di dalam aplikasi ini saja. Teks yang Anda ketik tidak pernah terbaca, dan tangkapan layar untuk pengenalan teks tidak pernah keluar dari ponsel Anda.
+service_desc|Menampilkan subtitle ganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili. Hanya membaca subtitle di layar dalam aplikasi tersebut. Teks yang Anda ketik tidak pernah dibaca. Tangkapan layar untuk pengenalan teks tetap di ponsel secara default, dan hanya dikirim ke penyedia AI pilihan Anda jika Anda mengaktifkan pembaca AI di Setelan.
+disclosure_title|Izin Aksesibilitas
+disclosure_body|Subtwin hanya menggunakan Layanan Aksesibilitas Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili untuk membaca subtitle di layar serta menampilkan subtitle ganda dan teks bersuara di atas video.\n\nSaat aplikasi video tidak menyediakan teks subtitle, Subtwin mengambil area subtitle untuk pengenalan teks. Pengenalan berjalan di ponsel Anda secara default; gambar hanya dikirim ke penyedia AI Anda sendiri jika Anda memilih pembaca AI di Setelan. Teks subtitle dikirim ke layanan terjemahan pilihan Anda untuk diterjemahkan. Teks yang Anda ketik di kata sandi atau kolom teks tidak pernah dibaca atau disimpan.\n\nApakah Anda setuju membuka setelan Aksesibilitas dan mengaktifkan Subtwin?
+disclosure_agree|Setuju dan lanjutkan
+disclosure_decline|Nanti saja
 tab_start|Mulai
 tab_langs|Bahasa
 tab_translate|Terjemahan

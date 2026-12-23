@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">แสดงคำบรรยายคู่บน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo และ bilibili โดยจะอ่านคำบรรยายบนหน้าจอภายในแอปเหล่านี้เท่านั้น ข้อความที่คุณพิมพ์จะไม่ถูกอ่าน และภาพหน้าจอสำหรับการจดจำข้อความจะไม่มีวันออกจากโทรศัพท์ของคุณ</string>
+    <string name="service_desc">แสดงคำบรรยายสองภาษาบน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo และ bilibili อ่านคำบรรยายบนหน้าจอเฉพาะในแอปเหล่านี้เท่านั้น ไม่เคยอ่านข้อความที่คุณพิมพ์ ภาพหน้าจอสำหรับการรู้จำข้อความจะอยู่ในโทรศัพท์ของคุณตามค่าเริ่มต้น และจะส่งไปยังผู้ให้บริการ AI ที่คุณเลือกเฉพาะเมื่อคุณเปิดใช้งานตัวอ่าน AI ในการตั้งค่า</string>
+    <string name="disclosure_title">สิทธิ์การช่วยเหลือพิเศษ</string>
+    <string name="disclosure_body">Subtwin ใช้บริการการช่วยเหลือพิเศษของ Android เฉพาะภายใน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo และ bilibili เพื่ออ่านคำบรรยายบนหน้าจอและแสดงคำบรรยายสองภาษารวมถึงเสียงอ่านทับวิดีโอ\n\nเมื่อแอปวิดีโอไม่ส่งข้อความคำบรรยาย Subtwin จะจับภาพพื้นที่คำบรรยายเพื่อรู้จำข้อความ การรู้จำทำงานบนโทรศัพท์ของคุณตามค่าเริ่มต้น ภาพจะถูกส่งไปยังผู้ให้บริการ AI ของคุณเฉพาะเมื่อคุณเลือกตัวอ่าน AI ในการตั้งค่า ข้อความคำบรรยายจะถูกส่งไปยังบริการแปลภาษาที่คุณเลือกเพื่อแปล ข้อความที่คุณพิมพ์ในรหัสผ่านหรือช่องข้อความจะไม่ถูกอ่านหรือบันทึกเลย\n\nคุณยินยอมที่จะเปิดการตั้งค่าการช่วยเหลือพิเศษและเปิดใช้งาน Subtwin หรือไม่?</string>
+    <string name="disclosure_agree">ยินยอมและดำเนินการต่อ</string>
+    <string name="disclosure_decline">ไม่ใช่ตอนนี้</string>
     <string name="tab_start">เริ่ม</string>
     <string name="tab_langs">ภาษา</string>
     <string name="tab_translate">การแปล</string>

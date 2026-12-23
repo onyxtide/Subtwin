@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Näyttää kaksoistekstitykset: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili. Se lukee tekstityksen näytöllä vain näiden sovellusten sisällä. Kirjoittamasi tekstiä ei koskaan lueta, ja tekstintunnistuksen kuvakaappaukset eivät koskaan poistu puhelimestasi.</string>
+    <string name="service_desc">Näyttää kaksikieliset tekstitykset YouTube-, Netflix-, Crunchyroll-, Prime Video-, Disney+-, Vimeo- ja bilibili-sovellusten päällä. Lukee ruudun tekstityksiä vain näissä sovelluksissa. Kirjoittamaasi tekstiä ei lueta koskaan. Tekstintunnistuksen kuvakaappaukset pysyvät oletuksena puhelimessasi ja lähetetään valitsemallesi tekoälypalvelulle vain, jos otat AI-lukijan käyttöön Asetuksissa.</string>
+    <string name="disclosure_title">Esteettömyyslupa</string>
+    <string name="disclosure_body">Subtwin käyttää Androidin esteettömyyspalvelua vain YouTube-, Netflix-, Crunchyroll-, Prime Video-, Disney+-, Vimeo- ja bilibili-sovelluksissa lukeakseen ruudulla näkyvät tekstitykset ja näyttääkseen kaksikieliset tekstitykset sekä puhetekstitykset videon päällä.\n\nKun videosovellus ei tarjoa tekstitystekstiä, Subtwin kaappaa tekstitysalueen tekstintunnistusta varten. Tunnistus toimii oletuksena puhelimessasi; kuvia lähetetään omalle tekoälypalvelullesi vain, jos valitset AI-lukijan Asetuksissa. Tekstitysteksti lähetetään valitsemaasi käännöspalveluun käännettäväksi. Salasanoihin tai tekstikenttiin kirjoittamaasi tekstiä ei lueta eikä tallenneta koskaan.\n\nHyväksytkö esteettömyysasetusten avaamisen ja Subtwinin käyttöönoton?</string>
+    <string name="disclosure_agree">Hyväksy ja jatka</string>
+    <string name="disclosure_decline">Ei nyt</string>
     <string name="tab_start">Aloita</string>
     <string name="tab_langs">Kielet</string>
     <string name="tab_translate">Käännös</string>

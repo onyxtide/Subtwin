@@ -1,4 +1,8 @@
-service_desc|Rodo dvigubus subtitrus YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ir bilibili. Jis skaito subtitrus ekrane tik šiose programose. Įvedamas tekstas niekada neskaitomas, o teksto atpažinimo ekrano kopijos niekada nepalieka jūsų telefono.
+service_desc|Rodo dvigubus subtitrus virš YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ir bilibili. Skaito ekrano subtitrus tik šiose programėlėse. Jūsų vedamas tekstas niekada neskaitomas. Teksto atpažinimo ekrano kopijos pagal numatytuosius nustatymus lieka telefone ir siunčiamos pasirinktam DI tiekėjui tik jei Nustatymuose įjungiate DI skaitytuvą.
+disclosure_title|Prieinamumo leidimas
+disclosure_body|Subtwin naudoja Android prieinamumo paslaugą tik programėlėse YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ir bilibili, kad skaitytų ekrano subtitrus ir rodytų dvigubus subtitrus bei įgarsinimą virš vaizdo įrašo.\n\nKai vaizdo programėlė nepateikia subtitrų teksto, Subtwin užfiksuoja subtitrų sritį teksto atpažinimui. Atpažinimas pagal numatytuosius nustatymus vyksta jūsų telefone; vaizdai siunčiami jūsų DI tiekėjui tik jei Nustatymuose pasirenkate DI skaitytuvą. Subtitrų tekstas siunčiamas pasirinktai vertimo paslaugai išversti. Slaptažodžiuose ar teksto laukuose vedamas tekstas niekada neskaitomas ir nesaugomas.\n\nAr sutinkate atidaryti prieinamumo nustatymus ir įjungti Subtwin?
+disclosure_agree|Sutikti ir tęsti
+disclosure_decline|Ne dabar
 tab_start|Pradėti
 tab_langs|Kalbos
 tab_translate|Vertimas

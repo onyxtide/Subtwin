@@ -1,4 +1,8 @@
-service_desc|Afișează subtitrări duble peste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili. Citește subtitrarea pe ecran numai în interiorul acestor aplicații. Textul pe care îl tastați nu este citit niciodată, iar capturile de ecran pentru recunoașterea textului nu părăsesc telefonul dvs.
+service_desc|Afișează subtitrări duble peste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili. Citește subtitrările de pe ecran doar în aceste aplicații. Textul tastat nu este citit niciodată. Capturile pentru recunoașterea textului rămân implicit pe telefon și sunt trimise furnizorului AI ales doar dacă activezi cititorul AI în Setări.
+disclosure_title|Permisiune de accesibilitate
+disclosure_body|Subtwin folosește Serviciul de accesibilitate Android doar în YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili pentru a citi subtitrările de pe ecran și a afișa subtitrări duble și citire vocală peste videoclip.\n\nCând o aplicație video nu expune textul subtitrărilor, Subtwin capturează zona subtitrărilor pentru recunoașterea textului. Recunoașterea rulează implicit pe telefon; imaginile sunt trimise furnizorului tău AI doar dacă alegi cititorul AI în Setări. Textul subtitrărilor este trimis serviciului de traducere ales pentru traducere. Textul tastat în parole sau câmpuri de text nu este citit sau stocat niciodată.\n\nEști de acord să deschizi setările de accesibilitate și să activezi Subtwin?
+disclosure_agree|De acord și continuă
+disclosure_decline|Nu acum
 tab_start|Începeți
 tab_langs|Limbi
 tab_translate|Traducere

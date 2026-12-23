@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Mostra legendas duplas em YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili. Lê a legenda no ecrã apenas dentro desses aplicativos. O texto que escreve nunca é lido e as capturas de ecrã para reconhecimento de texto nunca saem do seu telefone.</string>
+    <string name="service_desc">Mostra legendas duplas sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili. Lê as legendas no ecrã apenas nestas aplicações. O que escreve nunca é lido. As capturas para reconhecimento de texto permanecem no telemóvel por predefinição e só são enviadas ao seu fornecedor de IA se ativar o leitor de IA nas Definições.</string>
+    <string name="disclosure_title">Permissão de Acessibilidade</string>
+    <string name="disclosure_body">O Subtwin utiliza o Serviço de Acessibilidade do Android apenas no YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili para ler as legendas no ecrã e apresentar legendas duplas e narração sobre o vídeo.\n\nQuando uma aplicação de vídeo não disponibiliza o texto das legendas, o Subtwin captura a área das legendas para reconhecimento de texto. O reconhecimento decorre no telemóvel por predefinição; as imagens só são enviadas ao seu fornecedor de IA se escolher o leitor de IA nas Definições. O texto das legendas é enviado ao serviço de tradução escolhido para tradução. O que escreve em palavras-passe ou campos de texto nunca é lido nem guardado.\n\nConcorda em abrir as definições de Acessibilidade e ativar o Subtwin?</string>
+    <string name="disclosure_agree">Concordar e continuar</string>
+    <string name="disclosure_decline">Agora não</string>
     <string name="tab_start">Começar</string>
     <string name="tab_langs">Idiomas</string>
     <string name="tab_translate">Tradução</string>

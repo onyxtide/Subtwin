@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo এবং bilibili এর উপরে দ্বৈত সাবটাইটেল দেখায়৷ এটি শুধুমাত্র এই অ্যাপগুলির ভিতরে স্ক্রিনে থাকা সাবটাইটেলটি পড়ে। আপনার টাইপ করা পাঠ্য কখনই পড়া হয় না এবং পাঠ্য শনাক্তকরণের জন্য স্ক্রিনশটগুলি কখনই আপনার ফোন থেকে যায় না।</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo এবং bilibili-এর ওপর দ্বৈত সাবটাইটেল দেখায়। শুধুমাত্র এই অ্যাপগুলোর ভেতরে পর্দার সাবটাইটেল পড়ে। আপনি যা টাইপ করেন তা কখনো পড়া হয় না। টেক্সট চেনার স্ক্রিনশট ডিফল্টভাবে আপনার ফোনেই থাকে এবং কেবল সেটিংসে AI রিডার চালু করলেই আপনার নির্বাচিত AI প্রদানকারীর কাছে পাঠানো হয়।</string>
+    <string name="disclosure_title">অ্যাক্সেসিবিলিটি অনুমতি</string>
+    <string name="disclosure_body">Subtwin শুধুমাত্র YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo এবং bilibili-এর ভেতরে পর্দার সাবটাইটেল পড়তে এবং ভিডিওর ওপর দ্বৈত সাবটাইটেল ও ভয়েস ক্যাপশন দেখাতে Android-এর অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে।\n\nকোনো ভিডিও অ্যাপ সাবটাইটেল টেক্সট না দিলে, Subtwin টেক্সট চেনার জন্য সাবটাইটেল অংশের স্ক্রিনশট নেয়। ডিফল্টভাবে এটি আপনার ফোনেই চলে; কেবল সেটিংসে AI রিডার বেছে নিলেই ছবি আপনার AI প্রদানকারীর কাছে পাঠানো হয়। অনুবাদের জন্য সাবটাইটেল টেক্সট আপনার নির্বাচিত অনুবাদ পরিষেবায় পাঠানো হয়। পাসওয়ার্ড বা টেক্সট ফিল্ডে আপনি যা টাইপ করেন তা কখনো পড়া বা সংরক্ষণ করা হয় না।\n\nআপনি কি অ্যাক্সেসিবিলিটি সেটিংস খুলে Subtwin চালু করতে সম্মত?</string>
+    <string name="disclosure_agree">সম্মত এবং এগিয়ে যান</string>
+    <string name="disclosure_decline">এখন নয়</string>
     <string name="tab_start">শুরু করুন</string>
     <string name="tab_langs">ভাষা</string>
     <string name="tab_translate">অনুবাদ</string>

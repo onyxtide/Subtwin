@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Zobrazuje duální titulky přes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo a bilibili. Přečte titulky na obrazovce pouze v těchto aplikacích. Text, který napíšete, se nikdy nepřečte a snímky obrazovky pro rozpoznání textu nikdy neopustí váš telefon.</string>
+    <string name="service_desc">Zobrazuje dvojité titulky nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo a bilibili. Čte titulky na obrazovce pouze v těchto aplikacích. Text, který píšete, se nikdy nečte. Snímky pro rozpoznávání textu zůstávají ve výchozím nastavení v telefonu a vašemu AI poskytovateli se posílají jen tehdy, když v Nastavení zapnete AI čtečku.</string>
+    <string name="disclosure_title">Oprávnění Usnadnění</string>
+    <string name="disclosure_body">Subtwin používá službu Usnadnění Androidu pouze v aplikacích YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo a bilibili ke čtení titulků na obrazovce a zobrazování dvojitých titulků a hlasového čtení nad videem.\n\nKdyž video aplikace neposkytuje text titulků, Subtwin zachytí oblast titulků pro rozpoznání textu. Rozpoznávání běží ve výchozím nastavení v telefonu; obrázky se odesílají vašemu AI poskytovateli pouze pokud v Nastavení vyberete AI čtečku. Text titulků se odesílá vybrané překladové službě. Text, který píšete do hesel nebo textových polí, se nikdy nečte ani neukládá.\n\nSouhlasíte s otevřením nastavení Usnadnění a zapnutím Subtwin?</string>
+    <string name="disclosure_agree">Souhlasit a pokračovat</string>
+    <string name="disclosure_decline">Teď ne</string>
     <string name="tab_start">Začněte</string>
     <string name="tab_langs">Jazyky</string>
     <string name="tab_translate">Překlad</string>

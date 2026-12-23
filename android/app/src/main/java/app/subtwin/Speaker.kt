@@ -136,10 +136,9 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     /** Stops the current clip but keeps audio focus: a new line follows at once. */
     private fun halt() {
         generation++
-        call?.cancel()
-        call = null
-        phone?.stop()
         synchronized(lock) {
+            call?.cancel()
+            call = null
             player?.let {
                 try {
                     it.stop()
@@ -152,6 +151,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             playerFile?.delete()
             playerFile = null
         }
+        phone?.stop()
     }
 
     fun shutdown() {
@@ -169,18 +169,33 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         else -> Locale.forLanguageTag(lang)
     }
 
+    private fun runWorker(block: () -> Unit) {
+        if (worker.isShutdown) return
+        try {
+            worker.execute(block)
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
+        }
+    }
+
     /** One word (a tapped word, the word list): the word voice when one is set. */
     fun speakWord(text: String, lang: String, speed: Float = 0.9f) {
         val id = prefs.wordTts
-        if (id.isBlank()) speak(text, lang, speed) else speak(text, lang, speed, id, prefs.wordVoice.trim())
-        wordMode = true
+        if (id.isBlank()) speak(text, lang, speed, isWord = true)
+        else speak(text, lang, speed, id, prefs.wordVoice.trim(), isWord = true)
     }
 
     /** Speaks [text] in [lang]. A new call interrupts the previous one. */
-    fun speak(text: String, lang: String, speed: Float, providerId: String = prefs.ttsProvider, voiceOverride: String = "") {
-        if (text.isBlank()) return
+    fun speak(
+        text: String,
+        lang: String,
+        speed: Float,
+        providerId: String = prefs.ttsProvider,
+        voiceOverride: String = "",
+        isWord: Boolean = false,
+    ) {
+        if (text.isBlank() || worker.isShutdown) return
         halt()
-        wordMode = false
+        wordMode = isWord
         val gen = generation
         val rate = speed.coerceIn(0.5f, 2f)
         var p = Providers.tts(providerId)
@@ -193,7 +208,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 val r = tts.setLanguage(locale(lang))
                 if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
                     dropFocusIfCurrent(gen)
-                    if (synchronized(warnedLangs) { warnedLangs.add(lang) }) {
+                    if (!fallback || synchronized(warnedLangs) { warnedLangs.add(lang) }) {
                         onError?.invoke(ctx.getString(R.string.no_phone_voice, Langs.get(lang)?.native ?: lang))
                     }
                     return@go
@@ -202,12 +217,12 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                 takeFocus()
                 if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "subtwin-$gen") != TextToSpeech.SUCCESS) dropFocusIfCurrent(gen)
             }
-            if (phoneReady) go() else worker.execute {
+            if (phoneReady) go() else runWorker {
                 // First use: give the engine a moment to start.
                 try {
                     repeat(30) { if (!phoneReady && !phoneFailed && gen == generation) Thread.sleep(100) }
                 } catch (_: InterruptedException) {
-                    return@execute
+                    return@runWorker
                 }
                 if (gen == generation && phoneReady) go() else {
                     dropFocusIfCurrent(gen)
@@ -216,35 +231,38 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
             }
             return
         }
-        worker.execute {
+        runWorker {
             // Lines wait here one behind the other: one that is already over is not fetched
             // (and not paid for), and the one being fetched is called off, or a slow voice
             // fell further behind the video with every line.
-            if (gen != generation) return@execute
             val mine = Net.Call()
-            call = mine
+            synchronized(lock) {
+                if (gen != generation) return@runWorker
+                call = mine
+            }
             Net.current.set(mine)
             try {
                 val key = "${p.id}|${prefs.model(p.id)}|${voiceOverride.ifBlank { prefs.voice(p.id) }}|${prefs.baseUrl(p.id)}|$lang|$text"
                 val bytes = synchronized(audioCache) { audioCache[key] } ?: synth(p, text, lang, voiceOverride).also {
                     synchronized(audioCache) { audioCache[key] = it }
                 }
-                if (gen != generation) return@execute
+                if (gen != generation) return@runWorker
                 play(bytes, rate, gen)
             } catch (e: Exception) {
                 dropFocusIfCurrent(gen)
-                if (gen != generation) return@execute
+                if (gen != generation) return@runWorker
                 if (!fallback) {
                     onError?.invoke("${p.name}: ${e.message}")
-                    return@execute
+                    return@runWorker
                 }
                 // Mario: a voice that does not work falls back to the phone's own voices.
                 cloudRestUntil = System.currentTimeMillis() + cloudRestMs
                 cloudRestMs = (cloudRestMs * 2).coerceAtMost(10 * 60_000L)
                 onError?.invoke(String.format(fallbackNote, p.name, (e.message ?: "error").take(80)))
-                speak(text, lang, speed, "phone")
-                return@execute
+                speak(text, lang, speed, "phone", isWord = isWord)
+                return@runWorker
             } finally {
+                synchronized(lock) { if (call === mine) call = null }
                 Net.current.remove()
             }
             // The cloud voice answered: next failure starts over at one minute.

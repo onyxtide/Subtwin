@@ -75,7 +75,9 @@ object Net {
      * private address ranges.
      */
     private fun requireSafeScheme(u: URL) {
-        if (!u.protocol.equals("http", true)) return
+        val proto = u.protocol.lowercase()
+        if (proto == "https") return
+        if (proto != "http") throw IllegalArgumentException("Only https:// (or local http://) addresses are allowed")
         val host = u.host.lowercase().trim('[', ']')
         if (host == "localhost" || host.endsWith(".local") || host.endsWith(".lan") || host.endsWith(".home.arpa")) return
         val addrs = try {
@@ -382,6 +384,13 @@ class Translator(private val prefs: Prefs) {
      * allowed it in Settings, and never for an AI on your own network.
      */
     private fun standIn(p: Providers.Tr, text: String, to: String, from: String?): String? {
+        try {
+            if (OnDevice.supports(from, to) && OnDevice.ready(from, to)) {
+                val local = OnDevice.translate(text, from!!, to)
+                if (local.isNotBlank()) return local
+            }
+        } catch (_: Exception) {
+        }
         val google = prefs.standIn && p.id !in LOCAL_AI
         if (google && !googleResting()) {
             try {
@@ -391,11 +400,7 @@ class Translator(private val prefs: Prefs) {
                 if (Net.current.get()?.cancelled == true) throw e
             }
         }
-        return try {
-            if (OnDevice.supports(from, to) && OnDevice.ready(from, to)) OnDevice.translate(text, from!!, to) else null
-        } catch (_: Exception) {
-            null
-        }
+        return null
     }
 
     private fun googleOrPhone(text: String, to: String, from: String?): String {

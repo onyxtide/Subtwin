@@ -1,4 +1,8 @@
-service_desc|顯示 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 的雙字幕。它僅讀取這些應用程式內螢幕上的字幕。您鍵入的文字永遠不會被閱讀，用於文字辨識的螢幕截圖也永遠不會離開您的手機。
+service_desc|在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 上顯示雙語字幕。僅在這些應用程式內讀取螢幕上的字幕，絕不讀取您輸入的任何文字。用於文字辨識的截圖預設留在手機本機，僅在您於設定中開啟 AI 辨識時才會傳送到您選擇的 AI 服務商。
+disclosure_title|無障礙權限說明
+disclosure_body|Subtwin 僅在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 應用程式內使用 Android 無障礙服務，用於讀取螢幕上的字幕並在影片上方顯示雙語字幕與語音朗讀。\n\n當影片應用程式不提供字幕文字時，Subtwin 會擷取字幕區域進行文字辨識。預設情況下辨識完全在手機本機執行；僅當您在設定中選擇 AI 辨識時，字幕條圖片才會傳送到您自己的 AI 服務商。字幕文字會傳送到您選擇的翻譯服務以取得譯文。您在密碼欄或輸入欄中輸入的任何內容絕不會被讀取或儲存。\n\n您同意開啟無障礙設定並啟用 Subtwin 嗎？
+disclosure_agree|同意並繼續
+disclosure_decline|暫不
 tab_start|開始
 tab_langs|語言
 tab_translate|翻譯

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Subtwin</title>
-<meta name="description" content="Subtwin privacy policy: no accounts, no analytics, no tracking. What the extension, the website and the feedback email handle, and why.">
+<meta name="description" content="Subtwin privacy policy: no accounts, no tracking. What the browser extension, the Android app, the website and the feedback email handle, and why.">
 <link rel="canonical" href="https://subtwin.stream/privacy">
 <meta name="theme-color" content="#120e26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Subtwin">
 <meta property="og:title" content="Privacy policy · Subtwin">
-<meta property="og:description" content="No accounts, no analytics, no tracking. What the extension, the website and the feedback email handle, and why.">
+<meta property="og:description" content="No accounts, no tracking. What the browser extension, the Android app, the website and the feedback email handle, and why.">
 <meta property="og:url" content="https://subtwin.stream/privacy">
 <meta property="og:image" content="https://subtwin.stream/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -28,11 +28,11 @@
 </header>
 <main class="doc">
 <h1>Privacy Policy: Subtwin</h1>
-<p><strong>Effective date:</strong> 13 December 2026
-<strong>Extension:</strong> Subtwin (Chrome / Chromium browser extension)
+<p><strong>Effective date:</strong> 23 December 2026
+<strong>Products:</strong> Subtwin browser extension (Chrome / Chromium) and Subtwin for Android (<code>app.subtwin</code>)
 <strong>Developer:</strong> onyxtide · Source code: <a href="https://github.com/onyxtide/Subtwin" rel="noopener">https://github.com/onyxtide/Subtwin</a></p>
 <p>Subtwin is based on the MIT-licensed <a href="https://github.com/Gythiro/yt-dual-subs" rel="noopener">Dual Subtitles for YouTube</a> by Gythiro. This policy is adapted from that project&#39;s policy and describes Subtwin only.</p>
-<p>This extension is built to be private by design. It has <strong>no account system, no analytics, no tracking, no advertising, and no server operated by the developer.</strong> Everything runs locally in your browser.</p>
+<p>Subtwin is built to be private by design. It has <strong>no account system, no developer analytics, no tracking, no advertising, and no server operated by the developer.</strong> Everything runs locally on your device.</p>
 <hr>
 <h2>What the extension does NOT collect</h2>
 <p>The developer does <strong>not</strong> collect, store, receive, sell, or share any personal or sensitive user data. Specifically, the extension does <strong>not</strong> collect:</p>
@@ -103,11 +103,36 @@ has no server to receive it (see &quot;Your own API key&quot; below);</li>
 <h2>Limited Use</h2>
 <p>The use of information received through this extension adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" rel="noopener">Chrome Web Store User Data Policy</a>, including the <strong>Limited Use</strong> requirements. Caption text is used only for the extension&#39;s single, user-facing purpose: presenting the captions of the video you are watching in your language: shown on screen as bilingual subtitles and, at your request, read aloud or condensed into a summary, and is never used for any other purpose, transferred to the developer, or sold.</p>
 <hr>
+<h2>Subtwin for Android (<code>app.subtwin</code>)</h2>
+<p>Subtwin for Android follows the same privacy design as the browser extension: <strong>no accounts, no ads, no developer analytics, and no developer-operated server.</strong></p>
+<h3>1. Android Accessibility Service (prominent disclosure and scope)</h3>
+<p>Subtwin uses Android&#39;s <code>AccessibilityService</code> API solely to show dual subtitles, word lookups and optional spoken captions over video playback. Before sending you to Android Accessibility settings, the app displays an in-app prominent disclosure and asks for your explicit consent.</p>
+<ul>
+<li><strong>Supported video apps only:</strong> The service is restricted in its manifest configuration to YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili (including bilibili international and HD variants). It is not active in other apps.</li>
+<li><strong>No keylogging or form reading:</strong> Subtwin never reads passwords, text fields, notifications, messages or personal app content, and does not change system settings or perform automated clicks on your behalf.</li>
+<li><strong>Reading subtitles:</strong> On YouTube, Subtwin reads only the caption text node exposed by the player. On apps that do not expose subtitle text in the accessibility tree, Subtwin captures only the subtitle strip of the screen (Android 11+ <code>takeScreenshot</code>) while a video is playing, blacking out the status bar and Subtwin&#39;s own overlay.</li>
+</ul>
+<h3>2. Text recognition (OCR) on Android</h3>
+<ul>
+<li><strong>On-device reader (default):</strong> By default, subtitle strips are read locally on your phone using Google ML Kit (Chinese and Latin bundled inside the app; Japanese, Korean and Devanagari models downloaded on demand through Google Play Services). Screenshots never leave your phone and are discarded from memory immediately after recognition.</li>
+<li><strong>Your AI model (optional, off by default):</strong> Only if you explicitly switch the subtitle reader to your own AI model in Settings is the cropped subtitle strip sent as a JPEG image to the AI provider you configured, solely to transcribe the subtitle text. That provider&#39;s privacy policy governs its handling of the image.</li>
+</ul>
+<h3>3. Translation, Spoken Captions and Word Cards on Android</h3>
+<ul>
+<li><strong>Translation:</strong> Subtitle lines currently on screen are sent to Google&#39;s public Translate endpoint (<code>translate.googleapis.com</code>) by default, translated offline with on-device ML Kit models when you choose the phone translator (or as an offline fallback when models are installed), or sent to your own API provider / local LAN server (such as Ollama or LM Studio on your home Wi-Fi) if you configure one in Settings.</li>
+<li><strong>Spoken Captions (optional, off by default):</strong> Uses your phone&#39;s built-in Text-to-Speech voices by default (no network request from Subtwin). If you configure a cloud speech provider with your own API key, only the line being spoken is sent to that provider to synthesize audio.</li>
+<li><strong>Word cards and examples:</strong> When you tap a word in a subtitle, Chinese dictionary entries come from offline data bundled in the app; meanings use your chosen translator, and optional example sentences are fetched for that single word from <strong>Tatoeba</strong> (<code>api.tatoeba.org</code>, <a href="https://tatoeba.org/en/terms_of_use" rel="noopener">https://tatoeba.org/en/terms_of_use</a>).</li>
+</ul>
+<h3>4. Local storage, API keys and backups on Android</h3>
+<p>Your settings, saved vocabulary lists and any API keys you enter are stored locally in app-private storage (<code>SharedPreferences</code> / internal files). Android cloud backup (<code>android:allowBackup=&quot;false&quot;</code>) and device-to-device transfer of your settings/keys (<code>data_extraction_rules.xml</code>) are disabled. Manual backup files you export from the Words tab never include your API keys. You can delete all saved data at any time by clearing the app&#39;s storage or uninstalling the app.</p>
+<h3>5. Google ML Kit and Google Play Services diagnostics</h3>
+<p>Subtwin for Android includes Google ML Kit libraries for on-device text recognition, language identification and on-device translation. As part of Google ML Kit&#39;s standard SDK behavior, ML Kit may send limited operational diagnostics (such as model download/initialization status, inference latency and an installation-scoped identifier) to Google Play Services, governed by Google&#39;s privacy policy: <a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>. Subtwin adds no third-party analytics, crash-reporting or advertising SDKs of its own.</p>
+<hr>
 <h2>Website and email</h2>
 <p>Subtwin&#39;s website is <a href="https://subtwin.stream" rel="noopener">https://subtwin.stream</a>. It is a static page with no cookies, no analytics, no tracking scripts and no forms. It is served by Cloudflare, which, like any web host, handles the technical connection data (such as your IP address) needed to deliver the page, under Cloudflare&#39;s own privacy policy: <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">https://www.cloudflare.com/privacypolicy/</a>. After a feature update (for example 1.6 to 1.7) the extension opens this site&#39;s &quot;What&#39;s new&quot; page once, so the page view reaches Cloudflare like any other visit. The address carries only the new version number and the page language (<code>en</code> or <code>zh</code>), never anything about you or what you watch. You can turn this off in the popup with &quot;Open release notes after updates&quot;; smaller updates only show a NEW badge on the icon.</p>
 <p>If you write to an address at <code>subtwin.stream</code> (for example bugs@, ideas@ or hello@), your message is forwarded by Cloudflare Email Routing to the developer&#39;s personal inbox. Your email address and what you write are used only to read and answer your message and to fix or improve Subtwin. They are not added to any mailing list, not shared with anyone else, and you can ask for the conversation to be deleted at any time.</p>
 <h2>Children&#39;s privacy</h2>
-<p>The extension collects no personal data from anyone, including children.</p>
+<p>Subtwin collects no personal data from anyone, including children.</p>
 <h2>Changes to this policy</h2>
 <p>If this policy changes, the updated version will be posted at this URL with a revised effective date.</p>
 <h2>Contact</h2>

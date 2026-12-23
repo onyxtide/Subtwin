@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Mostra subtítols dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Només llegeix el subtítol a la pantalla dins d\'aquestes aplicacions. El text que escriviu no es llegeix mai i les captures de pantalla per al reconeixement de text mai surten del telèfon.</string>
+    <string name="service_desc">Mostra subtítols dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Llegeix els subtítols de pantalla només dins d\'aquestes aplicacions. Mai llegeix el que escrius. Les captures per al reconeixement de text es queden al telèfon per defecte i només s\'envien al teu proveïdor d\'IA si actives el lector d\'IA a Configuració.</string>
+    <string name="disclosure_title">Permís d\'accessibilitat</string>
+    <string name="disclosure_body">Subtwin utilitza el servei d\'accessibilitat d\'Android només dins de YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili per llegir els subtítols en pantalla i mostrar subtítols dobles i lectura en veu alta sobre el vídeo.\n\nQuan una aplicació de vídeo no exposa el text dels subtítols, Subtwin captura la zona dels subtítols per reconèixer el text. El reconeixement s\'executa al telèfon per defecte; les imatges només s\'envien al teu proveïdor d\'IA si tries el lector d\'IA a Configuració. El text dels subtítols s\'envia al servei de traducció escollit per traduir-lo. El que escrius en contrasenyes o camps de text no es llegeix ni s\'emmagatzema mai.\n\nAcceptes obrir la configuració d\'accessibilitat i activar Subtwin?</string>
+    <string name="disclosure_agree">Accepta i continua</string>
+    <string name="disclosure_decline">Ara no</string>
     <string name="tab_start">Comença</string>
     <string name="tab_langs">Idiomes</string>
     <string name="tab_translate">Traducció</string>

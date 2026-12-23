@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo और bilibili पर दोहरे उपशीर्षक दिखाता है। यह केवल इन ऐप्स के अंदर स्क्रीन पर उपशीर्षक पढ़ता है। आपके द्वारा टाइप किया गया टेक्स्ट कभी नहीं पढ़ा जाता है, और टेक्स्ट पहचान के लिए स्क्रीनशॉट आपके फ़ोन से कभी नहीं छूटते हैं।</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo और bilibili के ऊपर दोहरे उपशीर्षक दिखाता है। यह केवल इन्हीं ऐप्स में स्क्रीन के उपशीर्षक पढ़ता है। आप जो टाइप करते हैं उसे कभी नहीं पढ़ा जाता। टेक्स्ट पहचान के स्क्रीनशॉट डिफ़ॉल्ट रूप से आपके फ़ोन में ही रहते हैं, और केवल सेटिंग्स में AI रीडर चालू करने पर आपके चुने हुए AI प्रदाता को भेजे जाते हैं।</string>
+    <string name="disclosure_title">एक्सेसिबिलिटी अनुमति</string>
+    <string name="disclosure_body">Subtwin केवल YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo और bilibili के भीतर Android की एक्सेसिबिलिटी सेवा का उपयोग करके स्क्रीन के उपशीर्षक पढ़ता है और वीडियो के ऊपर दोहरे उपशीर्षक व बोले गए कैप्शन दिखाता है।\n\nजब कोई वीडियो ऐप उपशीर्षक टेक्स्ट उपलब्ध नहीं कराता, तो Subtwin टेक्स्ट पहचान के लिए उपशीर्षक क्षेत्र का स्क्रीनशॉट लेता है। पहचान डिफ़ॉल्ट रूप से आपके फ़ोन पर चलती है; सेटिंग्स में AI रीडर चुनने पर ही छवियाँ आपके AI प्रदाता को भेजी जाती हैं। अनुवाद के लिए उपशीर्षक टेक्स्ट आपकी चुनी हुई अनुवाद सेवा को भेजा जाता है। पासवर्ड या टेक्स्ट फ़ील्ड में टाइप किया गया टेक्स्ट कभी नहीं पढ़ा या सहेजा जाता।\n\nक्या आप एक्सेसिबिलिटी सेटिंग्स खोलने और Subtwin चालू करने के लिए सहमत हैं?</string>
+    <string name="disclosure_agree">सहमत हों और जारी रखें</string>
+    <string name="disclosure_decline">अभी नहीं</string>
     <string name="tab_start">प्रारंभ करें</string>
     <string name="tab_langs">भाषाएँ</string>
     <string name="tab_translate">अनुवाद</string>

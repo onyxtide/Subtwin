@@ -25,4 +25,12 @@ class SubtwinTile : TileService() {
         t.label = getString(R.string.app_name)
         t.updateTile()
     }
+
+    companion object {
+        fun sync(ctx: android.content.Context) {
+            runCatching {
+                requestListeningState(ctx.applicationContext, android.content.ComponentName(ctx.applicationContext, SubtwinTile::class.java))
+            }
+        }
+    }
 }

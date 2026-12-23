@@ -282,6 +282,8 @@ class MainActivity : Activity() {
             startActivity(i)
         } catch (_: ActivityNotFoundException) {
             toast(getString(R.string.no_app))
+        } catch (_: SecurityException) {
+            toast(getString(R.string.no_app))
         }
     }
 
@@ -606,16 +608,20 @@ class MainActivity : Activity() {
             }
             paint()
             if (!on) {
-                addButton(getString(R.string.open_accessibility), true) { open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                addButton(getString(R.string.open_accessibility), true) { showAccessibilityDisclosure() }
                 // "Restricted settings" for apps not from a store came with Android 13.
-                if (Build.VERSION.SDK_INT >= 33) {
+                if (Build.VERSION.SDK_INT >= 33 && !installedFromPlay()) {
                     para(getString(R.string.restricted_hint))
                     addButton(getString(R.string.open_app_info)) {
                         open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
                     }
                 }
             } else {
-                switch(getString(R.string.sw_enabled), prefs.enabled) { prefs.enabled = it; paint() }
+                switch(getString(R.string.sw_enabled), prefs.enabled) {
+                    prefs.enabled = it
+                    paint()
+                    SubtwinTile.sync(this)
+                }
             }
         }
         if (Build.VERSION.SDK_INT < 30) para(getString(R.string.old_android), coral)
@@ -721,13 +727,17 @@ class MainActivity : Activity() {
         o.mineText = if (prefs.showMine) Sample.line(pair.mine) else ""
         o.showReadingFor = { t -> prefs.showReading && (!prefs.readingUnknownOnly || !Words.isKnown(t.text, pair.learn)) }
         if (!prefs.showLearn && prefs.showMine) o.learnTokens = emptyList()
-        else if (o.learnTokens.isEmpty()) io.execute {
-            val t = Sample.tokens(this, pair.learn)
-            runOnUiThread {
-                o.learnTokens = t
-                o.requestLayout()
-                o.invalidate()
+        else if (o.learnTokens.isEmpty() && !io.isShutdown) try {
+            io.execute {
+                val t = Sample.tokens(this, pair.learn)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed || (!prefs.showLearn && prefs.showMine)) return@runOnUiThread
+                    o.learnTokens = t
+                    o.requestLayout()
+                    o.invalidate()
+                }
             }
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
         }
         o.requestLayout()
         o.invalidate()
@@ -786,7 +796,13 @@ class MainActivity : Activity() {
         }
         colourPicker(R.string.style_learn_colour, prefs.learnColor) { prefs.learnColor = it }
         colourPicker(R.string.style_mine_colour, prefs.mineColor) { prefs.mineColor = it }
-        switch(getString(R.string.sw_outline), prefs.outline) { prefs.outline = it; prefs.stylePreset = "custom" }
+        switch(getString(R.string.sw_outline), prefs.outline) {
+            prefs.outline = it
+            if (prefs.stylePreset != "custom") {
+                prefs.stylePreset = "custom"
+                show(0, keepScroll = true)
+            }
+        }
         switch(getString(R.string.sw_mine_top), prefs.mineOnTop) { prefs.mineOnTop = it }
         para(getString(R.string.font_label))
         val fonts = listOf("", "sans-serif", "sans-serif-condensed", "serif", "monospace", "casual", "cursive")
@@ -833,13 +849,33 @@ class MainActivity : Activity() {
                 putExtra(Intent.EXTRA_TEXT, "\n\n---\nSubtwin $version, Android ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL}")
             })
         }
-        heading(getString(R.string.support_title))
-        para(getString(R.string.support_body), ink)
-        link("PayPal", "https://www.paypal.com/biz/profile/marioathanasiou")
-        link("Ko-fi", "https://ko-fi.com/mariokade")
+        if (BuildConfig.SHOW_SUPPORT_LINKS) {
+            heading(getString(R.string.support_title))
+            para(getString(R.string.support_body), ink)
+            link("PayPal", "https://www.paypal.com/biz/profile/marioathanasiou")
+            link("Ko-fi", "https://ko-fi.com/mariokade")
+        }
         heading(getString(R.string.about_credits_title))
         para(getString(R.string.about_credits), dim, 12f)
         para(getString(R.string.about_credits2), dim, 12f)
+    }
+
+    /** True when installed through Google Play, where Android 13 restricted-settings prompts do not apply. */
+    private fun installedFromPlay(): Boolean = if (Build.VERSION.SDK_INT >= 30) {
+        runCatching { packageManager.getInstallSourceInfo(packageName).installingPackageName }.getOrNull() == "com.android.vending"
+    } else {
+        false
+    }
+
+    /** Prominent in-app disclosure before sending the user to Accessibility settings (Play policy). */
+    private fun showAccessibilityDisclosure() {
+        val d = AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(R.string.disclosure_title)
+            .setMessage(R.string.disclosure_body)
+            .setPositiveButton(R.string.disclosure_agree) { _, _ -> open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+            .setNegativeButton(R.string.disclosure_decline, null)
+            .create()
+        dress(d)
     }
 
     private fun langsTab() {
@@ -1160,17 +1196,21 @@ class MainActivity : Activity() {
             // The test shows the voice's own error instead of standing in with the phone's.
             sp.fallback = false
             sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
-            io.execute {
-                // Say hello in the language you learn.
-                val sample = if (Langs.same(pair.learn, "en")) "Hello, nice to meet you." else try {
-                    Translator(prefs).translate("Hello, nice to meet you.", pair.learn, "en")
-                } catch (_: Exception) {
-                    "Hello, nice to meet you."
+            if (!io.isShutdown) try {
+                io.execute {
+                    // Say hello in the language you learn.
+                    val sample = if (Langs.same(pair.learn, "en")) "Hello, nice to meet you." else try {
+                        Translator(prefs).translate("Hello, nice to meet you.", pair.learn, "en")
+                    } catch (_: Exception) {
+                        "Hello, nice to meet you."
+                    }
+                    runOnUiThread {
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        out.text = sample
+                        sp.speak(sample, pair.learn, if (prefs.fixedSpeed > 0) prefs.fixedSpeed else 1f)
+                    }
                 }
-                runOnUiThread {
-                    out.text = sample
-                    sp.speak(sample, pair.learn, if (prefs.fixedSpeed > 0) prefs.fixedSpeed else 1f)
-                }
+            } catch (_: java.util.concurrent.RejectedExecutionException) {
             }
         }
         body.addView(out)
@@ -1198,14 +1238,20 @@ class MainActivity : Activity() {
                 sp.fallback = false
                 sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
                 val learn = prefs.pair.learn
-                io.execute {
-                    // A word in the language you learn, as the cards will say it.
-                    val word = when {
-                        Langs.isZh(learn) -> "你好"
-                        Langs.same(learn, "en") -> "hello"
-                        else -> runCatching { Translator(prefs).translate("hello", learn, "en") }.getOrDefault("hello")
+                if (!io.isShutdown) try {
+                    io.execute {
+                        // A word in the language you learn, as the cards will say it.
+                        val word = when {
+                            Langs.isZh(learn) -> "你好"
+                            Langs.same(learn, "en") -> "hello"
+                            else -> runCatching { Translator(prefs).translate("hello", learn, "en") }.getOrDefault("hello")
+                        }
+                        runOnUiThread {
+                            if (isFinishing || isDestroyed) return@runOnUiThread
+                            sp.speakWord(word, if (word == "hello") "en" else learn)
+                        }
                     }
-                    runOnUiThread { sp.speakWord(word, if (word == "hello") "en" else learn) }
+                } catch (_: java.util.concurrent.RejectedExecutionException) {
                 }
             }
         }

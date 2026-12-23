@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Zeigt doppelte Untertitel über YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo und bilibili. Liest den Untertitel auf dem Bildschirm nur in diesen Apps. Was du tippst, wird nie gelesen, und Bildschirmfotos für die Texterkennung verlassen nie dein Handy.</string>
+    <string name="service_desc">Zeigt doppelte Untertitel über YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo und bilibili an. Liest Bildschirm-Untertitel nur in diesen Apps. Was du tippst, wird niemals gelesen. Screenshots für die Texterkennung bleiben standardmäßig auf deinem Telefon und werden nur dann an deinen gewählten KI-Anbieter gesendet, wenn du den KI-Leser in den Einstellungen aktivierst.</string>
+    <string name="disclosure_title">Bedienungshilfen-Berechtigung</string>
+    <string name="disclosure_body">Subtwin verwendet den Android-Bedienungshilfendienst nur in YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo und bilibili, um Untertitel auf dem Bildschirm zu lesen und doppelte Untertitel sowie gesprochene Untertitel über dem Video anzuzeigen.\n\nWenn eine Video-App keinen Untertiteltext bereitstellt, erfasst Subtwin den Untertitelbereich zur Texterkennung. Die Erkennung läuft standardmäßig lokal auf deinem Telefon; Bilder werden nur an deinen eigenen KI-Anbieter gesendet, wenn du in den Einstellungen den KI-Leser wählst. Untertiteltext wird zum Übersetzen an deinen gewählten Übersetzungsdienst gesendet. Text, den du in Passwörter oder Textfelder eingibst, wird niemals gelesen oder gespeichert.\n\nBist du einverstanden, die Bedienungshilfen-Einstellungen zu öffnen und Subtwin einzuschalten?</string>
+    <string name="disclosure_agree">Zustimmen und fortfahren</string>
+    <string name="disclosure_decline">Nicht jetzt</string>
     <string name="tab_start">Start</string>
     <string name="tab_langs">Sprachen</string>
     <string name="tab_translate">Übersetzung</string>

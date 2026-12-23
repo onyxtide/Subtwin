@@ -1,4 +1,8 @@
-service_desc|Prikazuje dvostruke titlove preko YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Čita titlove na ekranu samo unutar ovih aplikacija. Tekst koji upisujete nikada se ne čita, a snimke zaslona za prepoznavanje teksta nikada ne napuštaju vaš telefon.
+service_desc|Prikazuje dvostruke titlove preko YouTubea, Netflixa, Crunchyrolla, Prime Videa, Disney+, Vimea i bilibilija. Čita titlove na zaslonu samo unutar ovih aplikacija. Tekst koji upisujete nikad se ne čita. Snimke za prepoznavanje teksta prema zadanim postavkama ostaju na telefonu i šalju se odabranom AI davatelju samo ako u Postavkama uključite AI čitač.
+disclosure_title|Dopuštenje za pristupačnost
+disclosure_body|Subtwin koristi Androidovu uslugu pristupačnosti samo unutar aplikacija YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili kako bi čitao titlove na zaslonu te prikazivao dvostruke titlove i izgovorene titlove preko videa.\n\nKada video aplikacija ne pruža tekst titlova, Subtwin snima područje titlova radi prepoznavanja teksta. Prepoznavanje se prema zadanim postavkama izvodi na vašem telefonu; slike se šalju vašem AI davatelju samo ako u Postavkama odaberete AI čitač. Tekst titlova šalje se odabranoj usluzi za prevođenje. Tekst koji unosite u lozinke ili tekstualna polja nikad se ne čita niti sprema.\n\nSlažete li se otvoriti postavke pristupačnosti i uključiti Subtwin?
+disclosure_agree|Prihvati i nastavi
+disclosure_decline|Ne sada
 tab_start|Start
 tab_langs|jezici
 tab_translate|Prijevod

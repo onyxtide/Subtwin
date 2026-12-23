@@ -1,4 +1,8 @@
-service_desc|Viser doble undertekster over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili. Den leser kun underteksten på skjermen i disse appene. Tekst du skriver blir aldri lest, og skjermbilder for tekstgjenkjenning forlater aldri telefonen.
+service_desc|Viser doble undertekster over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili. Leser kun undertekster på skjermen i disse appene. Tekst du skriver leses aldri. Skjermbilder for tekstgjenkjenning forblir som standard på telefonen din og sendes kun til din valgte AI-leverandør hvis du aktiverer AI-leseren i Innstillinger.
+disclosure_title|Tilgjengelighetstillatelse
+disclosure_body|Subtwin bruker Androids tilgjengelighetstjeneste kun i YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili for å lese undertekster på skjermen og vise doble undertekster og opplesning over videoen.\n\nNår en videoapp ikke gir tilgang til undertekstteksten, tar Subtwin et bilde av undertekstområdet for tekstgjenkjenning. Gjenkjenning kjører som standard på telefonen din; bilder sendes kun til din egen AI-leverandør hvis du velger AI-leseren i Innstillinger. Underteksttekst sendes til valgt oversettelsestjeneste for å oversettes. Tekst du skriver i passord eller tekstfelt leses eller lagres aldri.\n\nGodtar du å åpne tilgjengelighetsinnstillingene og slå på Subtwin?
+disclosure_agree|Godta og fortsett
+disclosure_decline|Ikke nå
 tab_start|Start
 tab_langs|Språk
 tab_translate|Oversettelse

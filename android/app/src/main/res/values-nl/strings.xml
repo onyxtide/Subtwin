@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Toont dubbele ondertiteling over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili. Het leest alleen de ondertiteling op het scherm in deze apps. Tekst die u typt, wordt nooit gelezen en schermafbeeldingen voor tekstherkenning verlaten uw telefoon nooit.</string>
+    <string name="service_desc">Toont dubbele ondertiteling over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili. Leest alleen ondertiteling op het scherm binnen deze apps. Wat je typt wordt nooit gelezen. Screenshots voor tekstherkenning blijven standaard op je telefoon en worden alleen naar je gekozen AI-provider gestuurd als je de AI-lezer inschakelt in Instellingen.</string>
+    <string name="disclosure_title">Toegankelijkheidstoestemming</string>
+    <string name="disclosure_body">Subtwin gebruikt de Android-toegankelijkheidsservice alleen binnen YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili om ondertiteling op het scherm te lezen en dubbele ondertiteling en voorlezen over de video te tonen.\n\nWanneer een video-app geen ondertiteltekst beschikbaar stelt, maakt Subtwin een opname van het ondertitelgebied voor tekstherkenning. Herkenning draait standaard op je telefoon; afbeeldingen worden alleen naar je eigen AI-provider gestuurd als je de AI-lezer kiest in Instellingen. Ondertiteltekst wordt naar je gekozen vertaaldienst gestuurd om te vertalen. Tekst die je typt in wachtwoorden of tekstvelden wordt nooit gelezen of opgeslagen.\n\nGa je akkoord om de toegankelijkheidsinstellingen te openen en Subtwin in te schakelen?</string>
+    <string name="disclosure_agree">Akkoord en doorgaan</string>
+    <string name="disclosure_decline">Niet nu</string>
     <string name="tab_start">Begin</string>
     <string name="tab_langs">Talen</string>
     <string name="tab_translate">Vertaling</string>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Kettős feliratokat jelenít meg: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo és bilibili. Csak ezeken az alkalmazásokon belül olvassa be a képernyőn megjelenő feliratot. A beírt szöveget soha nem olvassa el a rendszer, és a szövegfelismerő képernyőképek soha nem hagyják el a telefont.</string>
+    <string name="service_desc">Kettős feliratot jelenít meg a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo és bilibili felett. Csak ezekben az alkalmazásokban olvassa a képernyőn lévő feliratokat. A beírt szöveget soha nem olvassa. A szövegfelismeréshez készült képernyőképek alapértelmezés szerint a telefonodon maradnak, és csak akkor kerülnek a választott AI-szolgáltatóhoz, ha a Beállításokban bekapcsolod az AI-olvasót.</string>
+    <string name="disclosure_title">Kisegítő lehetőségek engedélye</string>
+    <string name="disclosure_body">A Subtwin kizárólag a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo és bilibili alkalmazásokban használja az Android kisegítő szolgáltatását a képernyőn lévő feliratok olvasásához, valamint a kettős feliratok és felolvasás megjelenítéséhez a videó felett.\n\nHa egy videóalkalmazás nem adja át a felirat szövegét, a Subtwin rögzíti a felirat területét szövegfelismeréshez. A felismerés alapértelmezés szerint a telefonodon fut; képek csak akkor kerülnek a saját AI-szolgáltatódhoz, ha a Beállításokban az AI-olvasót választod. A felirat szövege fordítás céljából a választott fordítószolgáltatáshoz kerül. A jelszavakba vagy szövegmezőkbe írt szöveget soha nem olvassa és nem tárolja.\n\nElfogadod, hogy megnyissuk a Kisegítő lehetőségek beállításait és bekapcsold a Subtwint?</string>
+    <string name="disclosure_agree">Elfogadás és folytatás</string>
+    <string name="disclosure_decline">Most nem</string>
     <string name="tab_start">Indítsa el</string>
     <string name="tab_langs">Nyelvek</string>
     <string name="tab_translate">Fordítás</string>

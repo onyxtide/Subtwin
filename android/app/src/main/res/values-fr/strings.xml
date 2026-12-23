@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Affiche des sous-titres doubles sur YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili. Lit le sous-titre à l\'écran uniquement dans ces applis. Ce que vous tapez n\'est jamais lu, et les captures pour la reconnaissance du texte ne quittent jamais votre téléphone.</string>
+    <string name="service_desc">Affiche des doubles sous-titres sur YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili. Lit les sous-titres à l\'écran uniquement dans ces applications. Ce que vous tapez n\'est jamais lu. Les captures pour la reconnaissance de texte restent sur votre téléphone par défaut et ne sont envoyées à votre fournisseur d\'IA que si vous activez le lecteur IA dans les Paramètres.</string>
+    <string name="disclosure_title">Autorisation d\'accessibilité</string>
+    <string name="disclosure_body">Subtwin utilise le service d\'accessibilité d\'Android uniquement dans YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili pour lire les sous-titres à l\'écran et afficher des doubles sous-titres ainsi que des sous-titres parlés sur la vidéo.\n\nLorsqu\'une application vidéo ne fournit pas le texte des sous-titres, Subtwin capture la zone des sous-titres pour reconnaître le texte. La reconnaissance s\'exécute sur votre téléphone par défaut; les images ne sont envoyées à votre propre fournisseur d\'IA que si vous choisissez le lecteur IA dans les Paramètres. Le texte des sous-titres est envoyé au service de traduction que vous choisissez pour le traduire. Ce que vous tapez dans les mots de passe ou les champs de texte n\'est jamais lu ni stocké.\n\nAcceptez-vous d\'ouvrir les paramètres d\'accessibilité et d\'activer Subtwin ?</string>
+    <string name="disclosure_agree">Accepter et continuer</string>
+    <string name="disclosure_decline">Pas maintenant</string>
     <string name="tab_start">Accueil</string>
     <string name="tab_langs">Langues</string>
     <string name="tab_translate">Traduction</string>

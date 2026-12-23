@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Subtwin</string>
-    <string name="service_desc">Shows dual subtitles over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili. It reads the subtitle on screen inside these apps only. Text you type is never read, and screenshots for text recognition never leave your phone.</string>
+    <string name="service_desc">Shows dual subtitles over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili. Reads on-screen subtitles inside these apps only. Text you type is never read. Screenshots for text recognition stay on your phone by default, and are sent to your chosen AI provider only if you enable the AI reader in Settings.</string>
+    <string name="disclosure_title">Accessibility permission</string>
+    <string name="disclosure_body">Subtwin uses Android\'s Accessibility Service only inside YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili to read on-screen subtitles and display dual subtitles and spoken captions over the video.\n\nWhen a video app does not expose subtitle text, Subtwin captures the subtitle area for text recognition. Recognition runs on your phone by default; images are sent to your own AI provider only if you choose the AI reader in Settings. Subtitle text is sent to your chosen translation service to translate it. Text you type in passwords or text fields is never read or stored.\n\nDo you agree to open Accessibility settings and turn on Subtwin?</string>
+    <string name="disclosure_agree">Agree and continue</string>
+    <string name="disclosure_decline">Not now</string>
 
     <string name="tab_start">Start</string>
     <string name="tab_langs">Languages</string>

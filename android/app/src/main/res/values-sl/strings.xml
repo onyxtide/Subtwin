@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Prikazuje dvojne podnapise v YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo in bilibili. Prebere podnapise na zaslonu samo znotraj teh aplikacij. Besedilo, ki ga vtipkate, ni nikoli prebrano, posnetki zaslona za prepoznavanje besedila pa nikoli ne zapustijo vašega telefona.</string>
+    <string name="service_desc">Prikazuje dvojne podnapise nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo in bilibili. Podnapise na zaslonu bere samo v teh aplikacijah. Besedilo, ki ga vnašate, se nikoli ne bere. Posnetki za prepoznavanje besedila privzeto ostanejo v telefonu in se pošljejo izbranemu ponudniku UI le, če v Nastavitvah vklopite UI-bralnik.</string>
+    <string name="disclosure_title">Dovoljenje za dostopnost</string>
+    <string name="disclosure_body">Subtwin uporablja storitev dostopnosti Android samo v aplikacijah YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo in bilibili za branje podnapisov na zaslonu ter prikaz dvojnih podnapisov in govorjenih podnapisov nad videom.\n\nKo video aplikacija ne omogoča besedila podnapisov, Subtwin zajame območje podnapisov za prepoznavanje besedila. Prepoznavanje privzeto poteka v telefonu; slike se pošljejo vašemu ponudniku UI le, če v Nastavitvah izberete UI-bralnik. Besedilo podnapisov se pošlje izbrani prevajalski storitvi za prevod. Besedilo, ki ga vnašate v gesla ali besedilna polja, se nikoli ne bere ali shranjuje.\n\nAli se strinjate, da odprete nastavitve dostopnosti in vklopite Subtwin?</string>
+    <string name="disclosure_agree">Strinjam se in nadaljuj</string>
+    <string name="disclosure_decline">Ne zdaj</string>
     <string name="tab_start">Začetek</string>
     <string name="tab_langs">Jeziki</string>
     <string name="tab_translate">Prevajanje</string>

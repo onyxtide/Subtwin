@@ -302,11 +302,13 @@ class SubtwinService : AccessibilityService() {
         work.execute { Hsk.init(this) }
         work.execute { ZhDict.load(this); ZhChars.load(this) }
         createOverlay()
+        SubtwinTile.sync(this)
         dlog("service on, Android ${Build.VERSION.SDK_INT}")
     }
 
     override fun onDestroy() {
         instance = null
+        SubtwinTile.sync(this)
         main.removeCallbacksAndMessages(null)
         removeCard()
         closeHistory()
@@ -349,6 +351,7 @@ class SubtwinService : AccessibilityService() {
     fun refresh() {
         main.post {
             if (!::prefs.isInitialized) return@post
+            SubtwinTile.sync(this)
             placeOverlay()
             val o = overlay ?: return@post
             o.pairLabel = pairLabel()
@@ -429,8 +432,15 @@ class SubtwinService : AccessibilityService() {
             if (top == null || w.layer > top.layer) top = w
         }
         val root = top?.root ?: return null
-        val pkg = root.packageName?.toString() ?: return null
+        val pkg = root.packageName?.toString()
+        if (pkg == null) {
+            @Suppress("DEPRECATION")
+            root.recycle()
+            return null
+        }
         if (pkg in APPS) return pkg to root
+        @Suppress("DEPRECATION")
+        root.recycle()
         otherAppInFront = true
         return null
     }
@@ -531,7 +541,12 @@ class SubtwinService : AccessibilityService() {
     private fun checkForeground() {
         if (fg == null) return
         val found = foregroundRoot()
-        if (found == null) lost() else setForeground(found.first)
+        if (found == null) lost() else {
+            val pkg = found.first
+            @Suppress("DEPRECATION")
+            found.second.recycle()
+            setForeground(pkg)
+        }
     }
 
     /** Reads the foreground app's tree (main thread). Null when no video app is in front. */
@@ -795,7 +810,8 @@ class SubtwinService : AccessibilityService() {
         if (ownWindowOpen()) return
         if (ocrBusy) {
             // Android never answered the last screenshot: reading must not stop for good.
-            if (SystemClock.uptimeMillis() - ocrStarted < 15_000) return
+            val waitMs = if (prefs.ocrEngine == "ai") 35_000L else 15_000L
+            if (SystemClock.uptimeMillis() - ocrStarted < waitMs) return
             dlog("screenshot lost, trying again")
             ocrBusy = false
         }
@@ -846,25 +862,28 @@ class SubtwinService : AccessibilityService() {
         // The AI reader needs no ML Kit model.
         val rec = if (prefs.ocrEngine == "ai") null else recognizer()
         val started = SystemClock.uptimeMillis()
+        val shotPkg = sc.pkg
         ocrBusy = true
         ocrStarted = started
         try {
             takeScreenshot(Display.DEFAULT_DISPLAY, ocrExec, object : TakeScreenshotCallback {
                 override fun onSuccess(s: ScreenshotResult) =
-                    onShot(s, region, exclude, labels, known, rec, started, key, thin != null, centreTol)
+                    onShot(s, shotPkg, region, exclude, labels, known, rec, started, key, thin != null, centreTol)
 
                 override fun onFailure(code: Int) {
                     ocrBusy = false
-                    val why = when (code) {
-                        ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT -> return // just too soon; next tick
-                        ERROR_TAKE_SCREENSHOT_NO_ACCESSIBILITY_ACCESS -> "no screenshot permission: turn Subtwin off and on in Accessibility"
-                        ERROR_TAKE_SCREENSHOT_SECURE_WINDOW -> {
+                    val isSecure = Build.VERSION.SDK_INT >= 33 && code == ERROR_TAKE_SCREENSHOT_SECURE_WINDOW
+                    val why = when {
+                        code == ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT -> return // just too soon; next tick
+                        code == ERROR_TAKE_SCREENSHOT_NO_ACCESSIBILITY_ACCESS -> "no screenshot permission: turn Subtwin off and on in Accessibility"
+                        isSecure -> {
                             // DRM or a secure window: say so once, instead of the
                             // "turn subtitles on" hint later, and stop asking every 400 ms.
                             main.post {
+                                if (fg != shotPkg) return@post
                                 secureUntil = SystemClock.uptimeMillis() + 30_000
-                                if (!secureNoted.contains(fg)) {
-                                    fg?.let { secureNoted.add(it) }
+                                if (!secureNoted.contains(shotPkg)) {
+                                    secureNoted.add(shotPkg)
                                     noSubsShown = true
                                     showNote(getString(R.string.note_secure))
                                 }
@@ -886,7 +905,7 @@ class SubtwinService : AccessibilityService() {
     /** Runs on [ocrExec]: crop and recognise off the main thread. */
     @androidx.annotation.RequiresApi(30)
     private fun onShot(
-        s: AccessibilityService.ScreenshotResult, region0: Rect, exclude: List<Rect>, labels: List<Rect>,
+        s: AccessibilityService.ScreenshotResult, shotPkg: String, region0: Rect, exclude: List<Rect>, labels: List<Rect>,
         known: Set<String>, rec: TextRecognizer?, started: Long, key: String, wasThin: Boolean, centreTol: Float,
     ) {
         var full: Bitmap? = null
@@ -915,7 +934,7 @@ class SubtwinService : AccessibilityService() {
             val c = crop ?: throw IllegalStateException("empty screenshot")
             val shotMs = SystemClock.uptimeMillis() - started
             if (rec == null) {
-                aiOcr(c, started, shotMs)
+                aiOcr(c, shotPkg, started, shotMs)
                 return
             }
             val task = rec.process(InputImage.fromBitmap(c, 0))
@@ -961,6 +980,7 @@ class SubtwinService : AccessibilityService() {
             val text = joinLines(lines)
             val h = screenBounds().height()
             main.post {
+                if (fg != shotPkg || !prefs.enabled) return@post
                 if (lines.isNotEmpty() && !found.isEmpty && lines.size <= 4 && found.height() < h * 0.35) {
                     band = Rect(found)
                     bandKey = key
@@ -998,6 +1018,7 @@ class SubtwinService : AccessibilityService() {
      * The subtitle area of a screenshot as a small software bitmap, with our own windows
      * blacked out. Drawn on the GPU, so the full screen is never copied to the CPU.
      */
+    @androidx.annotation.RequiresApi(28)
     private fun cropOnGpu(hw: Bitmap, region: Rect, exclude: List<Rect>): Bitmap {
         val w = region.width()
         val h = region.height()
@@ -1073,11 +1094,12 @@ class SubtwinService : AccessibilityService() {
     }
 
     /** Runs on [ocrExec]: the strip goes to the AI model when its text changed. */
-    private fun aiOcr(c: Bitmap, started: Long, shotMs: Long) {
+    private fun aiOcr(c: Bitmap, shotPkg: String, started: Long, shotMs: Long) {
         val mask = textMask(c)
         val n = mask.count { it }
         val prev = aiMask
         fun post(text: String, note: String) = main.post {
+            if (fg != shotPkg || !prefs.enabled) return@post
             diagShot = "shot ok ${shotMs} ms"
             diagOcr = note
             onCaption(text, fromOcr = true)
@@ -1377,15 +1399,16 @@ class SubtwinService : AccessibilityService() {
         lastDetected = lang
         val pair = autoPair(lang) ?: pairIn
         val from = lang.takeIf { it != "und" }
-        // The learning line is still needed for the voice when it reads that line but the panel hides it.
+        // The learning or native line is still needed for the voice when it reads that line while the panel hides it.
         val speakLearn = prefs.ttsOn && prefs.ttsRead == "learn"
+        val speakMine = prefs.ttsOn && prefs.ttsRead == "mine"
         val needLearn = (prefs.showLearn || speakLearn) && !Langs.same(lang, pair.learn)
         // Subtitles in a third language: your line is a second translation of them,
         // or (box off on the panel or in Settings) the subtitle text itself.
         val third = if (from != null && !Langs.same(lang, pair.learn) && !Langs.same(lang, pair.mine) &&
             !Langs.same(pair.learn, pair.mine)) lang else ""
         val keepOriginal = third.isNotEmpty() && !prefs.thirdNative
-        val needMine = prefs.showMine && !Langs.same(lang, pair.mine) && !keepOriginal
+        val needMine = (prefs.showMine || speakMine) && !Langs.same(lang, pair.mine) && !keepOriginal
         var note = ""
         val calls = ArrayList<Net.Call>()
         fun start(to: String): Future<String> {
@@ -1432,7 +1455,7 @@ class SubtwinService : AccessibilityService() {
         if (!needLearn && needMine && Langs.same(lang, pair.learn)) {
             // The subtitle is already in the learning language: show it (with pinyin) at
             // once, and your language when the translation arrives.
-            val early = Rendered(src, src, "\u2026", pair.learn)
+            val early = Rendered(src, src, if (prefs.showMine) "\u2026" else "", pair.learn)
             main.post {
                 if (gen != generation || fg == null) return@post
                 // The line on the panel is this one now: a tap, a copy or Known acts on it.
@@ -1447,12 +1470,12 @@ class SubtwinService : AccessibilityService() {
             Langs.same(lang, pair.learn) -> src
             else -> learnTr
         }
-        val mine = when {
-            !prefs.showMine -> ""
+        val mineResolved = when {
             Langs.same(lang, pair.mine) -> src
             keepOriginal -> src
             else -> mineTr
         }
+        val mine = if (prefs.showMine) mineResolved else ""
         var learnLang = pair.learn
         if (learn.isBlank() && mine.isBlank()) {
             // Nothing translated: show the line as it came.
@@ -1483,7 +1506,7 @@ class SubtwinService : AccessibilityService() {
                 main.postDelayed(clearRunnable, prefs.holdMs.toLong())
             }
             if (prefs.ttsOn) {
-                val (line, sayLang) = if (prefs.ttsRead == "mine" && r.mine.isNotBlank()) r.mine to r.mineLang.ifEmpty { pair.mine } else r.learn to r.learnLang
+                val (line, sayLang) = if (prefs.ttsRead == "mine" && mineResolved.isNotBlank()) mineResolved to r.mineLang.ifEmpty { pair.mine } else r.learn to r.learnLang
                 val say = Logic.speakable(line)
                 if (say.isNotEmpty()) speaker.speak(say, sayLang, currentSpeed())
             }
@@ -2112,6 +2135,14 @@ class SubtwinService : AccessibilityService() {
                 val maxH = ((screenBounds().height() - statusBar()) * 0.86f).toInt()
                 super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST))
             }
+
+            override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+                if (e.keyCode == KeyEvent.KEYCODE_BACK) {
+                    if (e.action == KeyEvent.ACTION_UP) removeCard()
+                    return true
+                }
+                return super.dispatchKeyEvent(e)
+            }
         }.apply {
             orientation = LinearLayout.VERTICAL
             background = bg
@@ -2127,15 +2158,6 @@ class SubtwinService : AccessibilityService() {
                 v.performClick()
             }
             false
-        }
-        // Back closes the card, not the video behind it.
-        scroll.setOnKeyListener { _, code, e ->
-            if (code == KeyEvent.KEYCODE_BACK && e.action == KeyEvent.ACTION_UP) {
-                removeCard()
-                true
-            } else {
-                code == KeyEvent.KEYCODE_BACK
-            }
         }
         val w = cardWidth()
         val clp = WindowManager.LayoutParams(
@@ -2156,70 +2178,76 @@ class SubtwinService : AccessibilityService() {
         // Fill in the translation (and romanization outside Chinese) in the background.
         // With "Use my AI model for word cards" on, the model gives the reading, meaning,
         // senses, example and roots; any failure falls back to the free sources.
-        net.execute {
-            val ai = if (prefs.wordAi && translator.aiModel() != null) {
-                try { translator.wordInfo(word, lang, pair.mine) } catch (_: Exception) { null }
-            } else null
-            var err = ""
-            val tr = ai?.tr?.takeIf { it.isNotBlank() } ?: try {
-                translator.translate(word, pair.mine, lang)
-            } catch (e: Exception) {
-                err = e.message ?: "translation failed"
-                ""
-            }
-            val rm = if (token.reading == null && hasNonLatinLetters(word) && !Langs.same(lang, pair.mine)) {
-                ai?.roman?.takeIf { it.isNotBlank() }
-                    ?: Translit.romanize(word, lang).ifBlank { translator.romanize(word, lang) }
-            } else ""
-            val aiEx = ai?.example.orEmpty()
-            if (aiEx.isBlank()) {
-                // Tatoeba can be slow: its sentence arrives on its own, never holding the translation.
-                net.execute {
-                    val ex = try { translator.example(word, lang, pair.mine) } catch (_: Exception) { "" }
-                    if (ex.isNotBlank()) main.post {
-                        if (gen != cardGen) return@post
-                        exV.text = getString(R.string.card_example, ex)
+        if (!net.isShutdown) try {
+            net.execute {
+                val ai = if (prefs.wordAi && translator.aiModel() != null) {
+                    try { translator.wordInfo(word, lang, pair.mine) } catch (_: Exception) { null }
+                } else null
+                var err = ""
+                val tr = ai?.tr?.takeIf { it.isNotBlank() } ?: try {
+                    translator.translate(word, pair.mine, lang)
+                } catch (e: Exception) {
+                    err = e.message ?: "translation failed"
+                    ""
+                }
+                val rm = if (token.reading == null && hasNonLatinLetters(word) && !Langs.same(lang, pair.mine)) {
+                    ai?.roman?.takeIf { it.isNotBlank() }
+                        ?: Translit.romanize(word, lang).ifBlank { translator.romanize(word, lang) }
+                } else ""
+                val aiEx = ai?.example.orEmpty()
+                if (aiEx.isBlank() && !net.isShutdown) {
+                    // Tatoeba can be slow: its sentence arrives on its own, never holding the translation.
+                    try {
+                        net.execute {
+                            val ex = try { translator.example(word, lang, pair.mine) } catch (_: Exception) { "" }
+                            if (ex.isNotBlank()) main.post {
+                                if (gen != cardGen) return@post
+                                exV.text = getString(R.string.card_example, ex)
+                                exV.visibility = View.VISIBLE
+                            }
+                        }
+                    } catch (_: java.util.concurrent.RejectedExecutionException) {
+                    }
+                }
+                main.post {
+                    if (gen != cardGen) return@post
+                    if (aiEx.isNotBlank()) {
+                        exV.text = getString(R.string.card_example, aiEx)
                         exV.visibility = View.VISIBLE
                     }
+                    if (ai != null) {
+                        val senses = ai.senses.joinToString("\n") { (pos, terms) ->
+                            (if (pos.isNotBlank()) "$pos: " else "") + terms.joinToString(", ")
+                        }
+                        if (senses.isNotBlank()) {
+                            sensesV.text = senses
+                            sensesV.visibility = View.VISIBLE
+                        }
+                        if (ai.roots.isNotBlank()) {
+                            rootsV.text = ai.roots
+                            rootsV.visibility = View.VISIBLE
+                        }
+                    }
+                    if (tr.isNotBlank()) {
+                        translation = tr
+                        trV.text = tr
+                    } else {
+                        // An error is shown, never saved as the meaning.
+                        trV.setTextColor(Color.rgb(242, 118, 107))
+                        trV.textSize = 13f
+                        trV.text = err
+                    }
+                    if (rm.isNotBlank()) {
+                        reading = rm
+                        readV.text = rm
+                        readV.visibility = View.VISIBLE
+                    }
+                    Words.find(word, lang)?.let {
+                        if (it.translation.isBlank() && translation.isNotBlank()) Words.save(word, lang, reading, translation, it.known)
+                    }
                 }
             }
-            main.post {
-                if (gen != cardGen) return@post
-                if (aiEx.isNotBlank()) {
-                    exV.text = getString(R.string.card_example, aiEx)
-                    exV.visibility = View.VISIBLE
-                }
-                if (ai != null) {
-                    val senses = ai.senses.joinToString("\n") { (pos, terms) ->
-                        (if (pos.isNotBlank()) "$pos: " else "") + terms.joinToString(", ")
-                    }
-                    if (senses.isNotBlank()) {
-                        sensesV.text = senses
-                        sensesV.visibility = View.VISIBLE
-                    }
-                    if (ai.roots.isNotBlank()) {
-                        rootsV.text = ai.roots
-                        rootsV.visibility = View.VISIBLE
-                    }
-                }
-                if (tr.isNotBlank()) {
-                    translation = tr
-                    trV.text = tr
-                } else {
-                    // An error is shown, never saved as the meaning.
-                    trV.setTextColor(Color.rgb(242, 118, 107))
-                    trV.textSize = 13f
-                    trV.text = err
-                }
-                if (rm.isNotBlank()) {
-                    reading = rm
-                    readV.text = rm
-                    readV.visibility = View.VISIBLE
-                }
-                Words.find(word, lang)?.let {
-                    if (it.translation.isBlank() && translation.isNotBlank()) Words.save(word, lang, reading, translation, it.known)
-                }
-            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
         }
     }
 
@@ -2232,7 +2260,11 @@ class SubtwinService : AccessibilityService() {
 
     private fun openApp() {
         try {
-            startActivity(android.content.Intent(this, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            startActivity(android.content.Intent(this, MainActivity::class.java).addFlags(
+                android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                    android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+            ))
         } catch (e: Exception) {
             dlog("settings failed: ${e.message}")
         }
@@ -2344,6 +2376,14 @@ class SubtwinService : AccessibilityService() {
                 val maxH = ((screenBounds().height() - statusBar()) * 0.78f).toInt()
                 super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST))
             }
+
+            override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+                if (e.keyCode == KeyEvent.KEYCODE_BACK) {
+                    if (e.action == KeyEvent.ACTION_UP) closeHistory()
+                    return true
+                }
+                return super.dispatchKeyEvent(e)
+            }
         }.apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(12), dp(16), dp(12))
@@ -2366,14 +2406,6 @@ class SubtwinService : AccessibilityService() {
                 v.performClick()
             }
             false
-        }
-        root.setOnKeyListener { _, code, e ->
-            if (code == KeyEvent.KEYCODE_BACK && e.action == KeyEvent.ACTION_UP) {
-                closeHistory()
-                true
-            } else {
-                code == KeyEvent.KEYCODE_BACK
-            }
         }
         val dm = resources.displayMetrics
         val lp = WindowManager.LayoutParams(

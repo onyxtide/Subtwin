@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Показва двойни субтитри над YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Той чете субтитрите на екрана само в тези приложения. Текстът, който въвеждате, никога не се чете, а екранните снимки за разпознаване на текст никога не напускат телефона ви.</string>
+    <string name="service_desc">Показва двойни субтитри върху YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Чете субтитрите на екрана само в тези приложения. Въведеният текст никога не се чете. Снимките за разпознаване на текст остават на телефона по подразбиране и се изпращат до избрания AI доставчик само ако включите AI четеца в Настройки.</string>
+    <string name="disclosure_title">Разрешение за достъпност</string>
+    <string name="disclosure_body">Subtwin използва услугата за достъпност на Android само в YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili, за да чете субтитрите на екрана и да показва двойни субтитри и гласово четене върху видеото.\n\nКогато видео приложение не предоставя текст на субтитрите, Subtwin заснема областта на субтитрите за разпознаване на текст. По подразбиране разпознаването работи на телефона; изображения се изпращат до вашия AI доставчик само ако изберете AI четеца в Настройки. Текстът на субтитрите се изпраща до избраната услуга за превод. Текстът в пароли и полета за въвеждане никога не се чете и не се съхранява.\n\nСъгласни ли сте да отворите настройките за достъпност и да включите Subtwin?</string>
+    <string name="disclosure_agree">Съгласен съм, напред</string>
+    <string name="disclosure_decline">Не сега</string>
     <string name="tab_start">Започнете</string>
     <string name="tab_langs">Езици</string>
     <string name="tab_translate">Превод</string>
