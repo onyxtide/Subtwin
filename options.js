@@ -3332,6 +3332,7 @@ function initCrossPageSync() {
           const cur = current();
           if (cur && $("key") && !$("key").value) paintKeyField(cur);
           if (listSec === "setup") renderList();
+          paintAfterSetupNote(state.engine);
         }
         if (changes.ttsKeys) {
           paintTtsUse();                       // a key appearing/vanishing flips the lock
@@ -3450,6 +3451,7 @@ function initCrossPageSync() {
       if (c.byoProvider) {
         state.byoProvider = String(c.byoProvider.newValue || "");
         renderList();                          // the "in use" tag follows the popup's pick
+        paintAfterSetupNote(state.engine);
       }
       if (c.langShown) {
         const next = c.langShown.newValue || null;
@@ -3996,8 +3998,15 @@ async function wtAddWords(list, raw, langPick) {
     // On the other list already: it moves, with the meaning and the sentence
     // it was met in.
     const was = list === "study" ? (d.words.includes(w) ? d.info[w] : null) : d.study[w];
-    const entry = Object.assign({ py: wtReading(w, l), tr: "", lang: state.targetLang, l },
-      wtUnscheduled(was), { t: Date.now() });
+    const prev = wtUnscheduled(was);
+    const lang = langPick || prev.l || l;
+    const entry = Object.assign({}, prev, {
+      l: lang,
+      py: (langPick && langPick !== prev.l ? wtReading(w, lang) : (prev.py || wtReading(w, lang))),
+      tr: prev.tr || "",
+      lang: prev.lang || state.targetLang,
+      t: Date.now()
+    });
     if (list === "study") { d.study[w] = entry; }
     else { d.words.push(w); d.info[w] = entry; }
     // A word is on one list at a time.
@@ -4115,7 +4124,9 @@ function hoverSave(patch) {
 // One word voice at a time: a second press stops the first, and its blob URL
 // is released whether it played to the end, failed or was cut off.
 let hoverAudio = null, hoverSaySeq = 0;
-function hoverSayStop() {
+function hoverSayStop(bump) {
+  if (bump) hoverSaySeq++;
+  try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch (_e) { /* ignore */ }
   if (!hoverAudio) return;
   try { hoverAudio.a.pause(); } catch (_e) { /* ignore */ }
   URL.revokeObjectURL(hoverAudio.url);
@@ -4123,7 +4134,7 @@ function hoverSayStop() {
 }
 function hoverSay(word, lang, onDone) {
   const seq = ++hoverSaySeq;
-  hoverSayStop();
+  hoverSayStop(false);
   const mode = hoverMode();
   const browserSay = () => { wtSayBrowser(word, lang); if (onDone) onDone(true); };
   if (hoverState.hoverSpeak === "off" || mode === "browser") { browserSay(); return; }
@@ -4131,16 +4142,16 @@ function hoverSay(word, lang, onDone) {
   if (mode === "own") ask.word = { provider: hoverState.hoverTtsProvider || "local-speech", voice: hoverState.hoverTtsVoice };
   try {
     chrome.runtime.sendMessage(ask, (resp) => {
+      if (seq !== hoverSaySeq) { if (onDone) onDone(true); return; }   // a newer word or stop won
       if (chrome.runtime.lastError || !resp || !resp.ok) { browserSay(); if (onDone) onDone(false, resp); return; }
       if (resp.local || !resp.b64) { wtSayBrowser(word, lang, resp.voice); if (onDone) onDone(true); return; }
-      if (seq !== hoverSaySeq) { if (onDone) onDone(true); return; }   // a newer word was asked for
       try {
         const bytes = Uint8Array.from(atob(resp.b64), (c) => c.charCodeAt(0));
         const url = URL.createObjectURL(new Blob([bytes], { type: resp.mime || "audio/mpeg" }));
         const a = new Audio(url);
-        hoverSayStop();
+        hoverSayStop(false);
         hoverAudio = { a, url };
-        const done = () => { if (hoverAudio && hoverAudio.a === a) hoverSayStop(); };
+        const done = () => { if (hoverAudio && hoverAudio.a === a) hoverSayStop(false); };
         a.onended = done;
         a.onerror = done;
         a.play().catch(done);
@@ -4277,9 +4288,10 @@ function wcardHtml(card, r, anki) {
   const from = wcSourceHtml(r, st);
   if (from) out.push(from);
   if (!card) return out.join("");
-  if (card.hsk) {
+  const hsk = Math.floor(Number(card.hsk));
+  if (hsk >= 1 && hsk <= 9) {
     out.push('<div class="wc-hsk"' + st("display:inline-block;margin:0 0 4px;padding:1px 8px;border-radius:9px;background:#eee;color:#555;font-size:.8em") +
-      ">HSK " + (card.hsk >= 7 ? "7-9" : card.hsk) + "</div>");
+      ">HSK " + (hsk >= 7 ? "7-9" : hsk) + "</div>");
   }
   if (card.scripts && card.scripts.length) {
     out.push('<div class="wc-scripts"' + st("margin:4px 0;color:#666") + ">" + card.scripts.map((x) =>
@@ -4340,6 +4352,7 @@ function initPractice() {
   let rows = [], cards = {};
   let line = null;              // the words left in this session; null = not practicing
   let shown = false;            // the answer is on screen
+  let loading = false;          // building a missing word card for the current answer
   let done = 0;
   let missed = new Set();
   const button = (cls, label, key, run) => {
@@ -4370,9 +4383,12 @@ function initPractice() {
     const more = div("kw-card");
     more.innerHTML = wcardHtml(c, r, false);
     if (more.innerHTML) a.appendChild(more);
+    if (!a.childNodes.length) {
+      a.appendChild(div("ohint", loading ? t("wcLoading", "Building the card\u2026") : t("wcNone", "No card for this word yet.")));
+    }
     if (old) old.replaceWith(a); else card.appendChild(a);
   };
-  const draw = () => {
+  const draw = (keepFocus) => {
     const on = !!line;
     box.hidden = !on;
     $("knownBox").hidden = on;
@@ -4384,16 +4400,22 @@ function initPractice() {
       : tfill("pracDone", "Done for now. Words practiced: $1.", [String(done)]);
     card.hidden = !r;
     if (!r) {
-      acts.append(button("primary", t("pracMore", "Practice more"), "", () => begin()),
-        button("ghost", t("pracClose", "Back to the list"), "", stop));
-      acts.firstChild.focus({ preventScroll: true });
+      if (rows.length) {
+        acts.append(button("primary", t("pracMore", "Practice more"), "", () => begin()),
+          button("ghost", t("pracClose", "Back to the list"), "", stop));
+      } else {
+        acts.append(button("primary", t("pracClose", "Back to the list"), "", stop));
+      }
+      if (!keepFocus && acts.firstChild) acts.firstChild.focus({ preventScroll: true });
       return;
     }
     const how = askOf(r);
     if (how === "tr") card.appendChild(div("prac-big prac-mean", r.tr || (wcardFor(cards, r) || {}).tr));
     else if (how === "word") card.appendChild(div("prac-big", r.w, r.l));
     const s = document.createElement("button");
-    s.type = "button"; s.className = "kw-act prac-say"; s.innerHTML = WT_ICON.say;
+    s.type = "button";
+    s.className = "kw-act prac-say" + (how === "say" && !shown ? " prac-say-hero" : "");
+    s.innerHTML = WT_ICON.say;
     s.title = t("wordCardSay", "Say it"); s.setAttribute("aria-label", s.title);
     s.addEventListener("click", () => sayIt(r));
     s.hidden = how === "tr" && !shown;           // the sound would give the word away
@@ -4406,34 +4428,45 @@ function initPractice() {
         button("primary", t("pracGot", "Got it"), "2", () => answer("got")),
         button("ghost", t("wtMoveKnown", "Mark as known"), "3", () => answer("known")));
     }
-    const main = acts.querySelector(".primary");
-    if (main) main.focus({ preventScroll: true });
+    if (!keepFocus) {
+      const main = acts.querySelector(".primary");
+      if (main) main.focus({ preventScroll: true });
+    }
     if (how === "say" && !shown) sayIt(r);
   };
   const reveal = () => {
     if (!line || !line[0] || shown) return;
     shown = true;
     const r = line[0];
+    const needCard = !wcardFor(cards, r);
+    loading = needCard;
     draw();
     if (askOf(r) !== "say" && hoverState.hoverSpeak !== "off") sayIt(r);
-    if (!wcardFor(cards, r)) {
+    if (needCard) {
       wcardBuild(r).then((c) => {
-        if (!c) return;
-        cards[wcardKey(r.l, r.w)] = c;
+        loading = false;
+        if (c) cards[wcardKey(r.l, r.w)] = c;
         if (line && line[0] === r && shown) drawAnswer(r);
-      }, () => { /* the answer stands without its card */ });
+      }, () => {
+        loading = false;
+        if (line && line[0] === r && shown) drawAnswer(r);
+      });
     }
   };
   const answer = (how) => {
     if (!line || !line[0] || !shown) return;
+    hoverSayStop(true);
     const r = line[0];
     line = line.slice(1);
     shown = false;
+    loading = false;
     if (how === "known") {
       done++;
+      rows = rows.filter((x) => x.w !== r.w);
       wtMove("study", r.w);
     } else {
       const next = PR.grade(r, how === "got", Date.now(), missed.has(r.w));
+      rows = rows.map((x) => x.w === r.w ? Object.assign({}, x, next) : x);
       if (how === "again") { missed.add(r.w); line = PR.requeue(line, r); } else done++;
       sendToBackground({ type: "vocabEdit", ops: [{ list: "study", word: r.w, entry: next, merge: true, ifThere: true }] });
     }
@@ -4442,14 +4475,15 @@ function initPractice() {
   const begin = () => {
     line = PR.queue(rows, Date.now(), true);
     if (!line.length) { stop(); return; }
-    shown = false; done = 0; missed = new Set();
+    shown = false; loading = false; done = 0; missed = new Set();
     draw();
   };
   const stop = () => {
     if (!line) return;
     const had = box.contains(document.activeElement);
     line = null;
-    hoverSayStop();
+    loading = false;
+    hoverSayStop(true);
     draw();
     if (had && !start.hidden) $("pracGo").focus({ preventScroll: true });
   };
@@ -4457,13 +4491,19 @@ function initPractice() {
   $("pracClose").addEventListener("click", stop);
   try { chrome.storage.local.get({ pracAsk: "word" }, (g) => { ask.value = (g && g.pracAsk) || "word"; if (!ask.value) ask.value = "word"; }); }
   catch (_e) { /* the first choice stands */ }
-  ask.addEventListener("change", () => { chrome.storage.local.set({ pracAsk: ask.value }); if (line && line[0]) draw(); });
+  ask.addEventListener("change", () => { chrome.storage.local.set({ pracAsk: ask.value }); if (line && line[0]) draw(true); });
   document.addEventListener("keydown", (e) => {
     if (!line || !line[0] || $("secWords").hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || "")) return;
     const key = e.key;
-    if (key === " " && !shown) { e.preventDefault(); reveal(); }
-    else if (shown && (key === "1" || key === "2" || key === "3")) {
+    const onBtn = e.target && e.target.closest && e.target.closest("button");
+    if (key === " ") {
+      if (!shown) {
+        if (!onBtn || acts.contains(onBtn)) { e.preventDefault(); reveal(); }
+      } else if (!onBtn || acts.contains(onBtn)) {
+        e.preventDefault();   // avoid double-tapping Space into grading "Got it"
+      }
+    } else if (shown && (key === "1" || key === "2" || key === "3")) {
       e.preventDefault();
       answer(key === "1" ? "again" : key === "2" ? "got" : "known");
     }

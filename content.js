@@ -3382,7 +3382,7 @@
     // leaves it open behind you. Every key here is swallowed before the player
     // sees it: arrows are seek and volume out there.
     menuEl.addEventListener("keydown", (e) => {
-      const keys = ["ArrowDown", "ArrowUp", "Down", "Up", "Home", "End", "Tab"];
+      const keys = ["ArrowDown", "ArrowUp", "Down", "Up", "ArrowLeft", "ArrowRight", "Left", "Right", "Home", "End", "Tab"];
       if (keys.indexOf(e.key) < 0) return;
       const rows = [...menuEl.querySelectorAll(".ytds-mi")];
       if (!rows.length) return;
@@ -3396,6 +3396,19 @@
       }
       e.preventDefault();
       e.stopPropagation();
+      if (e.key === "ArrowLeft" || e.key === "Left" || e.key === "ArrowRight" || e.key === "Right") {
+        const cur = document.activeElement;
+        const stepBox = cur && cur.closest && cur.closest(".ytds-mi-steps");
+        if (stepBox) {
+          const steps = [...stepBox.querySelectorAll(".ytds-mi-step")];
+          const si = steps.indexOf(cur);
+          if (steps.length > 1 && si >= 0) {
+            const go = (e.key === "ArrowLeft" || e.key === "Left") ? Math.max(0, si - 1) : Math.min(steps.length - 1, si + 1);
+            try { steps[go].focus(); } catch (_e) { /* ignore */ }
+          }
+        }
+        return;
+      }
       const last = rows.length - 1;
       let next = 0;
       if (e.key === "Home") next = 0;
@@ -3578,9 +3591,11 @@
   // view. A click on a line jumps there; the search box filters. Opening it
   // closes the summary and the other way round (they share the corner).
   let txEl = null, txListEl = null, txRows = null, txActive = -1, txUserAt = 0, txQuery = "", txFillAt = 0;
+  let txAutoScrollUntil = 0, txCopyBtn = null, txCopyTimer = null;
   function txClose() {
+    if (txCopyTimer) { clearTimeout(txCopyTimer); txCopyTimer = null; }
     if (txEl) { try { txEl.remove(); } catch (_e) { /* ignore */ } }
-    txEl = null; txListEl = null; txRows = null; txActive = -1; txQuery = "";
+    txEl = null; txListEl = null; txRows = null; txActive = -1; txQuery = ""; txCopyBtn = null;
   }
   // The translation of one cue, from whichever source the overlay uses, or ""
   // while there is none yet. A sentence group shows on its first cue only.
@@ -3631,6 +3646,7 @@
     }
     const none = txEl && txEl.querySelector(".ytds-tx-none");
     if (none) none.hidden = shown > 0;
+    if (txCopyBtn) txCopyBtn.disabled = shown === 0;
   }
   // The lines the panel shows (all, or what the search found), each with its
   // time and the translation it has so far.
@@ -3659,6 +3675,7 @@
   function txScrollTo(idx) {
     const r = txRows && txRows[idx];
     if (!r || !txListEl || r.row.hidden) return;
+    txAutoScrollUntil = Date.now() + 250;
     txListEl.scrollTop = Math.max(0, r.row.offsetTop - txListEl.clientHeight / 2 + r.row.offsetHeight / 2);
   }
   function txOnCue(idx) {
@@ -3680,6 +3697,7 @@
       txListEl.appendChild(sumNode("p", "ytds-tx-empty", settings.enabled
         ? ct("txEmpty", "No subtitles to list for this video yet.")
         : ct("sumNeedSubs", "Turn the subtitles on first.")));
+      if (txCopyBtn) txCopyBtn.disabled = true;
       return;
     }
     const frag = document.createDocumentFragment();
@@ -3740,10 +3758,17 @@
     head.appendChild(sumNode("span", "ytds-sum-title", ct("menuTranscript", "Transcript")));
     const copy = sumNode("button", "ytds-tx-copy", ct("txCopy", "Copy"));
     copy.type = "button";
+    txCopyBtn = copy;
     copy.addEventListener("click", () => {
+      if (copy.disabled) return;
       txCopyText().then((ok) => {
+        if (txCopyBtn !== copy) return;
         copy.textContent = ok ? ct("txCopied", "Copied") : ct("txCopyFailed", "Could not copy");
-        setTimeout(() => { copy.textContent = ct("txCopy", "Copy"); }, 1600);
+        if (txCopyTimer) clearTimeout(txCopyTimer);
+        txCopyTimer = setTimeout(() => {
+          txCopyTimer = null;
+          if (txCopyBtn === copy) copy.textContent = ct("txCopy", "Copy");
+        }, 1600);
       });
     });
     head.appendChild(copy);
@@ -3764,12 +3789,9 @@
     });
     txListEl = sumNode("div", "ytds-tx-list");
     txListEl.tabIndex = 0;                    // scrollable by keyboard
-    let barDrag = false;
-    txListEl.addEventListener("pointerdown", (e) => { barDrag = e.target === txListEl; });
-    txListEl.addEventListener("scroll", () => { if (barDrag) txUserAt = Date.now(); }, { passive: true });
-    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) {
-      txListEl.addEventListener(ev, () => { barDrag = false; });
-    }
+    txListEl.addEventListener("scroll", () => {
+      if (Date.now() > txAutoScrollUntil) txUserAt = Date.now();
+    }, { passive: true });
     txListEl.addEventListener("click", (e) => {
       const row = e.target && e.target.closest && e.target.closest(".ytds-tx-row");
       if (!row) return;
@@ -6596,6 +6618,7 @@
     gtxFellBack = true;
     transCache.clear();
     transInflight.clear();
+    groupRetries.clear();
     clearPendingTimer();
     tcueList = null;
     cueAligned = null;
@@ -6611,16 +6634,17 @@
   // One bad answer used to cost the whole sentence: a failed request is asked
   // again "when next active", and a line that stays on screen never becomes
   // active again. A few more tries, further apart, while it is still there.
-  const groupRetries = new Map();                 // group key -> tries so far
+  const groupRetries = new Map();                 // epoch + group key -> tries so far
   const RETRY_WAITS = [900, 3000, 8000];
   function retryActiveGroup(gIdx, key, epoch) {
-    const n = groupRetries.get(key) || 0;
+    const rkey = epoch + " " + key;
+    const n = groupRetries.get(rkey) || 0;
     if (n >= RETRY_WAITS.length) return;
     setTimeout(() => {
       if (orphaned || epoch !== cueEpoch || activeGroupIdx !== gIdx || activeCueIdx < 0) return;
       if (transCache.has(key) || transInflight.has("g" + gIdx)) return;
       if (groupRetries.size > 500) groupRetries.clear();
-      groupRetries.set(key, n + 1);
+      groupRetries.set(rkey, n + 1);
       gtxRequestGroup(gIdx, true);
     }, RETRY_WAITS[n]);
   }

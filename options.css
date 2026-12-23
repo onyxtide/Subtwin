@@ -983,7 +983,12 @@ body { font-size: 14.5px; }
 .prac-say[hidden] { display: none; }
 .prac-say svg { width: 20px; height: 20px; }
 .prac-say:hover { background: var(--surface-2); color: var(--txt); }
+.prac-say.prac-say-hero { position: static; width: 72px; height: 72px; border-radius: 50%;
+  background: var(--surface-2); color: var(--accent); border: 1px solid var(--line); }
+.prac-say.prac-say-hero svg { width: 32px; height: 32px; }
+.prac-say.prac-say-hero:hover { border-color: var(--accent); color: var(--txt); }
 .prac-answer { width: 100%; }
+.prac-answer .ohint { margin: 12px 0 0; }
 .prac-py { color: var(--accent); font-size: 19px; margin-top: 4px; }
 .prac-tr { font-size: 20px; margin-top: 4px; }
 .prac-answer .kw-card { margin: 18px auto 0; padding-top: 14px; max-width: 520px; text-align: start;
