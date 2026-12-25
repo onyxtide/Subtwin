@@ -238,7 +238,7 @@ Subtwin 一直免费，没有广告，也不需要账号。如果它对你的学
 
 ## 📜 许可证
 
-代码采用 [MIT 许可证](LICENSE)，其中保留了 Gythiro 原项目的版权声明。`vendor/zhdict/` 中的词典数据沿用各自的许可证（CC BY-SA 4.0 和 LGPL 3.0+），详见 [vendor/zhdict/README.md](vendor/zhdict/README.md)。`vendor/tesseract/` 中的 Tesseract.js 采用 Apache License 2.0。
+Subtwin 自己的代码采用 [MITNC-1.0 许可证](LICENSE)；来自 Gythiro 原项目的部分仍采用其 [MIT 许可证](LICENSES/MIT-Gythiro.txt)。`vendor/zhdict/` 中的词典数据沿用各自的许可证（CC BY-SA 4.0 和 LGPL 3.0+），详见 [vendor/zhdict/README.md](vendor/zhdict/README.md)。`vendor/tesseract/` 中的 Tesseract.js 采用 Apache License 2.0。
 
 问题反馈和建议：[提交 issue](https://github.com/onyxtide/Subtwin/issues)。
 
