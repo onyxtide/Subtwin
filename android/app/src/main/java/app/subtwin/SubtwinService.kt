@@ -892,6 +892,11 @@ class SubtwinService : AccessibilityService() {
             return
         }
         if (!inPlayer) {
+            // Back in the app's menus, or comments opened: the last line stayed over them for good.
+            if (current.isNotEmpty()) {
+                main.removeCallbacks(clearRunnable)
+                clearLine()
+            }
             checkNoSubs(false)
             updateDiag()
             return
