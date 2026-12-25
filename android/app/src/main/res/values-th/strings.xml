@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">แสดงคำบรรยายสองภาษาบน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo และ bilibili อ่านคำบรรยายบนหน้าจอเฉพาะในแอปเหล่านี้เท่านั้น ไม่เคยอ่านข้อความที่คุณพิมพ์ ภาพหน้าจอสำหรับการรู้จำข้อความจะอยู่ในโทรศัพท์ของคุณตามค่าเริ่มต้น และจะส่งไปยังผู้ให้บริการ AI ที่คุณเลือกเฉพาะเมื่อคุณเปิดใช้งานตัวอ่าน AI ในการตั้งค่า</string>
+    <string name="service_desc">แสดงคำบรรยายสองภาษาบน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo และ bilibili อ่านคำบรรยายบนหน้าจอเฉพาะในแอปเหล่านี้เท่านั้น ไม่เคยอ่านข้อความที่คุณพิมพ์ ภาพหน้าจอสำหรับการรู้จำข้อความจะอยู่ในโทรศัพท์ของคุณตามค่าเริ่มต้น และจะส่งไปยังผู้ให้บริการ AI ที่คุณเลือกเฉพาะเมื่อคุณเปิดใช้งานตัวอ่าน AI ในการตั้งค่า Instagram, Facebook และ X จะถูกอ่านเฉพาะเมื่อคุณเปิดใช้ และเฉพาะเมื่อวิดีโอเต็มหน้าจอเท่านั้น</string>
     <string name="disclosure_title">สิทธิ์การช่วยเหลือพิเศษ</string>
-    <string name="disclosure_body">Subtwin ใช้บริการการช่วยเหลือพิเศษของ Android เฉพาะภายใน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo และ bilibili เพื่ออ่านคำบรรยายบนหน้าจอและแสดงคำบรรยายสองภาษารวมถึงเสียงอ่านทับวิดีโอ\n\nเมื่อแอปวิดีโอไม่ส่งข้อความคำบรรยาย Subtwin จะจับภาพพื้นที่คำบรรยายเพื่อรู้จำข้อความ การรู้จำทำงานบนโทรศัพท์ของคุณตามค่าเริ่มต้น ภาพจะถูกส่งไปยังผู้ให้บริการ AI ของคุณเฉพาะเมื่อคุณเลือกตัวอ่าน AI ในการตั้งค่า ข้อความคำบรรยายจะถูกส่งไปยังบริการแปลภาษาที่คุณเลือกเพื่อแปล ข้อความที่คุณพิมพ์ในรหัสผ่านหรือช่องข้อความจะไม่ถูกอ่านหรือบันทึกเลย\n\nคุณยินยอมที่จะเปิดการตั้งค่าการช่วยเหลือพิเศษและเปิดใช้งาน Subtwin หรือไม่?</string>
+    <string name="disclosure_body">Subtwin ใช้บริการการช่วยเหลือพิเศษของ Android เฉพาะภายใน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo และ bilibili เพื่ออ่านคำบรรยายบนหน้าจอและแสดงคำบรรยายสองภาษารวมถึงเสียงอ่านทับวิดีโอ Instagram, Facebook และ X จะถูกอ่านเฉพาะเมื่อคุณเปิดใช้ และเฉพาะเมื่อวิดีโอเต็มหน้าจอเท่านั้น\n\nเมื่อแอปวิดีโอไม่ส่งข้อความคำบรรยาย Subtwin จะจับภาพพื้นที่คำบรรยายเพื่อรู้จำข้อความ การรู้จำทำงานบนโทรศัพท์ของคุณตามค่าเริ่มต้น ภาพจะถูกส่งไปยังผู้ให้บริการ AI ของคุณเฉพาะเมื่อคุณเลือกตัวอ่าน AI ในการตั้งค่า ข้อความคำบรรยายจะถูกส่งไปยังบริการแปลภาษาที่คุณเลือกเพื่อแปล ข้อความที่คุณพิมพ์ในรหัสผ่านหรือช่องข้อความจะไม่ถูกอ่านหรือบันทึกเลย\n\nคุณยินยอมที่จะเปิดการตั้งค่าการช่วยเหลือพิเศษและเปิดใช้งาน Subtwin หรือไม่?</string>
     <string name="disclosure_agree">ยินยอมและดำเนินการต่อ</string>
     <string name="disclosure_decline">ไม่ใช่ตอนนี้</string>
     <string name="tab_start">เริ่ม</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">การตั้งค่าการเข้าถึง</string>
     <string name="open_app_info">ข้อมูลแอพ</string>
     <string name="restricted_hint">เปลี่ยนเป็นสีเทาเหรอ? เปิดข้อมูลแอป แตะเมนู 3 จุด จากนั้น \"อนุญาตการตั้งค่าแบบจำกัด\" แล้วลองอีกครั้ง</string>
-    <string name="how_to">เปิด YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo หรือ bilibili และเล่นรายการที่มีคำบรรยาย Subtwin แสดงภาษาการเรียนรู้ของคุณด้วยพินอินและภาษาของคุณเองผ่านวิดีโอ แตะคำบนการ์ด ลากแผงเพื่อย้าย บีบเพื่อทำให้ใหญ่ขึ้นหรือเล็กลง แตะชิปภาษาเพื่อสลับคู่</string>
+    <string name="how_to">เปิด YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo หรือ bilibili และเล่นรายการที่มีคำบรรยาย Subtwin แสดงภาษาการเรียนรู้ของคุณด้วยพินอินและภาษาของคุณเองผ่านวิดีโอ แตะคำบนการ์ด ลากแผงเพื่อย้าย บีบเพื่อทำให้ใหญ่ขึ้นหรือเล็กลง แตะชิปภาษาเพื่อสลับคู่</string>
     <string name="sw_enabled">Subtwin เปิดอยู่</string>
     <string name="sw_learn">แสดงบรรทัดภาษาที่ฉันเรียน</string>
     <string name="sw_mine">แสดงภาษาของฉัน</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">ที่อยู่เซิร์ฟเวอร์ (เว้นว่างไว้เพื่อเป็นค่าเริ่มต้น)</string>
     <string name="optional">(ไม่จำเป็น)</string>
     <string name="load_models">โหลดโมเดล</string>
+    <string name="reload_list">รีเฟรชรายการ</string>
+    <string name="key_shared">เว้นว่าง: ใช้คีย์ %1$s ของคุณ</string>
     <string name="no_models">ผู้ให้บริการไม่ได้ระบุรุ่นไว้</string>
     <string name="tap_model">แตะรุ่นเพื่อใช้</string>
     <string name="google_note">ฟรีไม่มีกุญแจ หาก Google แจ้งว่า \"มีคำขอมากเกินไป\" (จำกัดเครือข่ายที่ไม่ว่าง) นักแปลทางโทรศัพท์จะเข้าดำเนินการต่อไประยะหนึ่ง</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">ไม่พบคำบรรยาย เปิดคำบรรยายในแอปวิดีโอ (เช่น เสียงและคำบรรยายใน Netflix): Subtwin อ่านจากหน้าจอและไม่สามารถเพิ่มได้</string>
     <string name="note_no_subs_yt">ไม่พบคำอธิบายภาพ แตะ CC ในโปรแกรมเล่นของ YouTube เพื่อเปิดใช้งาน: Subtwin อ่านจากหน้าจอและไม่สามารถเพิ่มได้</string>
     <string name="voice_fallback">%1$s ไม่ตอบ (%2$s) เสียงโทรศัพท์ของคุณอ่านได้ในขณะนี้ และ Subtwin ลอง %1$s อีกครั้งในอีกสักครู่</string>
+    <string name="note_live_yt">นี่คือวิดีโอสด Subtwin ไม่รองรับคำบรรยายสด รองรับเฉพาะวิดีโอที่มีคำบรรยายอยู่แล้ว</string>
+    <string name="note_live_maybe">ไม่รองรับวิดีโอสด</string>
     <string name="tab_about">เกี่ยวกับ</string>
     <string name="sw_card_pause">หยุดวิดีโอชั่วคราวขณะเปิดการ์ดคำ</string>
     <string name="sw_shadow_pause">หยุดหลังจากแต่ละบรรทัด (เพื่อทำซ้ำ)</string>
     <string name="pause_hint">ทั้งสองใช้การเล่นและหยุดชั่วคราวของแอปวิดีโอ เช่น ปุ่มหูฟัง กดเล่นในแอปวิดีโอเพื่อดำเนินการต่อ</string>
     <string name="apps_title">แอพ</string>
     <string name="apps_hint">ปิด Subtwin สำหรับแอปหนึ่งและเปิดไว้สำหรับแอปอื่นๆ</string>
+    <string name="social_title">แอปโซเชียล</string>
+    <string name="social_hint">ปิดอยู่จนกว่าคุณจะเปิด เพราะแอปเหล่านี้มีข้อความและความคิดเห็นด้วย เมื่อเปิดแล้ว Subtwin จะอ่านหน้าจอเฉพาะเมื่อวิดีโอเต็มหน้าจอ: Reels ใน Instagram และวิดีโอที่เปิดเต็มจอใน Facebook และ X</string>
     <string name="style_title">รูปแบบบรรทัด</string>
     <string name="style_default">ค่าเริ่มต้น</string>
     <string name="style_cinema">โรงภาพยนตร์</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">ข้อเสนอแนะ</string>
     <string name="about_feedback">พบข้อบกพร่องหรือมีความคิด? เขียนถึงเรา ส่งตรงถึงนักพัฒนา</string>
     <string name="about_feedback_btn">ส่งคำติชม</string>
+    <string name="tab_support">สนับสนุน</string>
     <string name="support_title">สนับสนุน Subtwin</string>
-    <string name="support_body">Subtwin ฟรีและยังคงฟรี ถ้ามันช่วยให้คุณเรียนรู้ เคล็ดลับเล็กๆ น้อยๆ จะช่วยให้คุณเรียนรู้ต่อไป</string>
+    <string name="support_body">Subtwin ใช้ฟรีและจะฟรีตลอดไป ไม่มีโฆษณาและไม่ต้องมีบัญชี หากช่วยให้คุณเรียนรู้ได้ดีขึ้น คุณสามารถสนับสนุนการพัฒนาด้วยเงินบริจาคเล็กน้อย</string>
+    <string name="support_body_play">Subtwin ใช้ฟรีและจะฟรีตลอดไป ไม่มีโฆษณาและไม่ต้องมีบัญชี หากช่วยให้คุณเรียนรู้ได้ดีขึ้น คุณสนับสนุนได้ในหนึ่งนาที: ให้คะแนน หรือบอกเพื่อนที่กำลังเรียนภาษา คนอื่น ๆ พบ Subtwin ได้ด้วยวิธีนี้</string>
+    <string name="support_rate">ให้คะแนนใน Google Play</string>
+    <string name="support_share">แชร์ Subtwin</string>
+    <string name="support_share_text">ฉันเรียนภาษาด้วย Subtwin: คำบรรยายสองภาษาพร้อมกันบน YouTube, Netflix และอื่น ๆ ใช้ฟรี %1$s</string>
     <string name="about_credits_title">เครดิต</string>
     <string name="about_credits">พจนานุกรมภาษาจีน: CC-CEDICT (CC BY-SA 4.0) HSK ระดับ: เติมคำศัพท์ HSK ให้สมบูรณ์ การจดจำข้อความและเครื่องมือแปลออฟไลน์: Google ML Kit ทางโทรศัพท์</string>
     <string name="word_add_title">เพิ่มคำ</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">ปิด: มีเพียงตัวแปลออฟไลน์ของโทรศัพท์ที่ทำงานแทน เปิด: Google ได้รับบรรทัดด้วย ฟรีและไม่ต้องใช้คีย์</string>
     <string name="word_reading">การออกเสียง</string>
     <string name="phone_voice_settings">การตั้งค่าเสียงของโทรศัพท์</string>
+    <string name="ocr_script_mine">ตัวอ่านของโทรศัพท์อ่านคำบรรยายภาษานี้ (%1$s) ไม่ได้ เปิดคำบรรยายในภาษาที่คุณเรียน หรือเลือกตัวอ่าน AI ด้านบน</string>
+    <string name="note_letters">ตัวอ่านของโทรศัพท์ไม่รู้จักตัวอักษรเหล่านี้ (%1$s) เปิดคำบรรยายภาษาอื่น หรือเลือกตัวอ่าน AI ในแท็บ เริ่ม ของ Subtwin</string>
     <string name="ocr_ai_no_model">ตัวอ่านนี้ต้องใช้โมเดล AI เลือกได้ในแท็บการแปล</string>
     <string name="status_paused">Subtwin หยุดชั่วคราวอยู่</string>
 </resources>

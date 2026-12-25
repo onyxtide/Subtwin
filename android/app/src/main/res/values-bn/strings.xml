@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo এবং bilibili-এর ওপর দ্বৈত সাবটাইটেল দেখায়। শুধুমাত্র এই অ্যাপগুলোর ভেতরে পর্দার সাবটাইটেল পড়ে। আপনি যা টাইপ করেন তা কখনো পড়া হয় না। টেক্সট চেনার স্ক্রিনশট ডিফল্টভাবে আপনার ফোনেই থাকে এবং কেবল সেটিংসে AI রিডার চালু করলেই আপনার নির্বাচিত AI প্রদানকারীর কাছে পাঠানো হয়।</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo এবং bilibili-এর ওপর দ্বৈত সাবটাইটেল দেখায়। শুধুমাত্র এই অ্যাপগুলোর ভেতরে পর্দার সাবটাইটেল পড়ে। আপনি যা টাইপ করেন তা কখনো পড়া হয় না। টেক্সট চেনার স্ক্রিনশট ডিফল্টভাবে আপনার ফোনেই থাকে এবং কেবল সেটিংসে AI রিডার চালু করলেই আপনার নির্বাচিত AI প্রদানকারীর কাছে পাঠানো হয়। Instagram, Facebook ও X কেবল আপনি চালু করলে এবং কেবল কোনো ভিডিও পুরো স্ক্রিন জুড়ে থাকলে পড়া হয়।</string>
     <string name="disclosure_title">অ্যাক্সেসিবিলিটি অনুমতি</string>
-    <string name="disclosure_body">Subtwin শুধুমাত্র YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo এবং bilibili-এর ভেতরে পর্দার সাবটাইটেল পড়তে এবং ভিডিওর ওপর দ্বৈত সাবটাইটেল ও ভয়েস ক্যাপশন দেখাতে Android-এর অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে।\n\nকোনো ভিডিও অ্যাপ সাবটাইটেল টেক্সট না দিলে, Subtwin টেক্সট চেনার জন্য সাবটাইটেল অংশের স্ক্রিনশট নেয়। ডিফল্টভাবে এটি আপনার ফোনেই চলে; কেবল সেটিংসে AI রিডার বেছে নিলেই ছবি আপনার AI প্রদানকারীর কাছে পাঠানো হয়। অনুবাদের জন্য সাবটাইটেল টেক্সট আপনার নির্বাচিত অনুবাদ পরিষেবায় পাঠানো হয়। পাসওয়ার্ড বা টেক্সট ফিল্ডে আপনি যা টাইপ করেন তা কখনো পড়া বা সংরক্ষণ করা হয় না।\n\nআপনি কি অ্যাক্সেসিবিলিটি সেটিংস খুলে Subtwin চালু করতে সম্মত?</string>
+    <string name="disclosure_body">Subtwin শুধুমাত্র YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo এবং bilibili-এর ভেতরে পর্দার সাবটাইটেল পড়তে এবং ভিডিওর ওপর দ্বৈত সাবটাইটেল ও ভয়েস ক্যাপশন দেখাতে Android-এর অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে। Instagram, Facebook ও X কেবল আপনি চালু করলে এবং কেবল কোনো ভিডিও পুরো স্ক্রিন জুড়ে থাকলে পড়া হয়।\n\nকোনো ভিডিও অ্যাপ সাবটাইটেল টেক্সট না দিলে, Subtwin টেক্সট চেনার জন্য সাবটাইটেল অংশের স্ক্রিনশট নেয়। ডিফল্টভাবে এটি আপনার ফোনেই চলে; কেবল সেটিংসে AI রিডার বেছে নিলেই ছবি আপনার AI প্রদানকারীর কাছে পাঠানো হয়। অনুবাদের জন্য সাবটাইটেল টেক্সট আপনার নির্বাচিত অনুবাদ পরিষেবায় পাঠানো হয়। পাসওয়ার্ড বা টেক্সট ফিল্ডে আপনি যা টাইপ করেন তা কখনো পড়া বা সংরক্ষণ করা হয় না।\n\nআপনি কি অ্যাক্সেসিবিলিটি সেটিংস খুলে Subtwin চালু করতে সম্মত?</string>
     <string name="disclosure_agree">সম্মত এবং এগিয়ে যান</string>
     <string name="disclosure_decline">এখন নয়</string>
     <string name="tab_start">শুরু করুন</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">অ্যাক্সেসিবিলিটি সেটিংস</string>
     <string name="open_app_info">অ্যাপের তথ্য</string>
     <string name="restricted_hint">সুইচ আউট ধূসর? অ্যাপের তথ্য খুলুন, তিন-বিন্দু মেনুতে আলতো চাপুন, তারপর \"সীমাবদ্ধ সেটিংসের অনুমতি দিন\" এবং আবার চেষ্টা করুন।</string>
-    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo বা bilibili খুলুন এবং সাবটাইটেল চালু করে কিছু খেলুন। Subtwin ভিডিওতে পিনয়িনের সাথে আপনার শেখার ভাষা এবং আপনার নিজের ভাষা দেখায়৷ এর কার্ডের জন্য একটি শব্দে আলতো চাপুন, প্যানেলটিকে সরাতে টেনে আনুন, এটিকে বড় বা ছোট করতে এটিকে চিমটি করুন, জোড়া পরিবর্তন করতে ভাষা চিপে আলতো চাপুন৷</string>
+    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo বা bilibili খুলুন এবং সাবটাইটেল চালু করে কিছু খেলুন। Subtwin ভিডিওতে পিনয়িনের সাথে আপনার শেখার ভাষা এবং আপনার নিজের ভাষা দেখায়৷ এর কার্ডের জন্য একটি শব্দে আলতো চাপুন, প্যানেলটিকে সরাতে টেনে আনুন, এটিকে বড় বা ছোট করতে এটিকে চিমটি করুন, জোড়া পরিবর্তন করতে ভাষা চিপে আলতো চাপুন৷</string>
     <string name="sw_enabled">Subtwin চালু</string>
     <string name="sw_learn">যে ভাষা শিখছি তার লাইন দেখান</string>
     <string name="sw_mine">আমার ভাষা দেখান</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">সার্ভার ঠিকানা (ডিফল্টের জন্য খালি ছেড়ে দিন)</string>
     <string name="optional">(ঐচ্ছিক)</string>
     <string name="load_models">লোড মডেল</string>
+    <string name="reload_list">তালিকা রিফ্রেশ করুন</string>
+    <string name="key_shared">খালি: আপনার %1$s কী ব্যবহার হয়</string>
     <string name="no_models">প্রদানকারী কোন মডেল তালিকাভুক্ত.</string>
     <string name="tap_model">এটি ব্যবহার করতে একটি মডেল আলতো চাপুন।</string>
     <string name="google_note">বিনামূল্যে, কোন চাবি নেই। যদি Google বলে \"অনেক বেশি অনুরোধ\" (এটি ব্যস্ত নেটওয়ার্ক সীমিত করে), ফোন অনুবাদক কিছু সময়ের জন্য গ্রহণ করে।</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">কোন সাবটাইটেল পাওয়া যায়নি. ভিডিও অ্যাপে সাবটাইটেল চালু করুন (উদাহরণস্বরূপ অডিও এবং Netflix এ সাবটাইটেল): Subtwin সেগুলি স্ক্রীন থেকে পড়ে এবং সেগুলি যোগ করতে পারে না৷</string>
     <string name="note_no_subs_yt">কোন ক্যাপশন পাওয়া যায়নি. সেগুলি চালু করতে YouTube এর প্লেয়ারে CC এ আলতো চাপুন: Subtwin স্ক্রীন থেকে সেগুলি পড়ে এবং সেগুলিকে যুক্ত করতে পারে না৷</string>
     <string name="voice_fallback">%1$s উত্তর দেয়নি (%2$s)। আপনার ফোনের নিজের ভয়েস আপাতত পড়ে, এবং Subtwin এক মিনিটের মধ্যে আবার %1$s চেষ্টা করে৷</string>
+    <string name="note_live_yt">এটি একটি লাইভ ভিডিও। Subtwin লাইভ সাবটাইটেল সমর্থন করে না, শুধু যেসব ভিডিওতে আগে থেকেই ক্যাপশন আছে সেগুলো সমর্থন করে।</string>
+    <string name="note_live_maybe">লাইভ ভিডিও সমর্থিত নয়।</string>
     <string name="tab_about">সম্পর্কে</string>
     <string name="sw_card_pause">একটি শব্দ কার্ড খোলা থাকা অবস্থায় ভিডিওটি বিরতি দিন</string>
     <string name="sw_shadow_pause">প্রতিটি লাইনের পরে বিরতি (এটি পুনরাবৃত্তি করতে)</string>
     <string name="pause_hint">উভয়ই ভিডিও অ্যাপের প্লে এবং পজ ব্যবহার করে, যেমন হেডফোন বোতাম। চালিয়ে যেতে ভিডিও অ্যাপে প্লে টিপুন।</string>
     <string name="apps_title">অ্যাপস</string>
     <string name="apps_hint">একটি অ্যাপের জন্য Subtwin বন্ধ করুন এবং অন্যদের জন্য এটি চালু রাখুন।</string>
+    <string name="social_title">সোশ্যাল অ্যাপ</string>
+    <string name="social_hint">এই অ্যাপগুলোতে মেসেজ ও মন্তব্যও থাকে, তাই আপনি চালু না করা পর্যন্ত এগুলো বন্ধ থাকে। চালু করলে, Subtwin কেবল তখনই স্ক্রিন পড়ে যখন কোনো ভিডিও পুরো স্ক্রিন জুড়ে থাকে: Instagram-এ Reels, Facebook ও X-এ ফুল স্ক্রিনে খোলা ভিডিও।</string>
     <string name="style_title">লাইন শৈলী</string>
     <string name="style_default">ডিফল্ট</string>
     <string name="style_cinema">সিনেমা</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">প্রতিক্রিয়া</string>
     <string name="about_feedback">একটি বাগ পাওয়া বা একটি ধারণা আছে? আমাদের লিখুন, এটি সরাসরি বিকাশকারীর কাছে যায়।</string>
     <string name="about_feedback_btn">প্রতিক্রিয়া পাঠান</string>
-    <string name="support_title">সমর্থন Subtwin</string>
-    <string name="support_body">Subtwin বিনামূল্যে এবং বিনামূল্যে থাকে৷ যদি এটি আপনাকে শিখতে সাহায্য করে, একটি ছোট টিপ এটি চালিয়ে যায়।</string>
+    <string name="tab_support">সহায়তা করুন</string>
+    <string name="support_title">Subtwin-কে সহায়তা করুন</string>
+    <string name="support_body">Subtwin বিনামূল্যে এবং বিনামূল্যেই থাকবে, কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট লাগে না। এটি আপনাকে শিখতে সাহায্য করলে, একটি ছোট অনুদান দিয়ে এর উন্নয়নে সহায়তা করতে পারেন।</string>
+    <string name="support_body_play">Subtwin বিনামূল্যে এবং বিনামূল্যেই থাকবে, কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট লাগে না। এটি আপনাকে শিখতে সাহায্য করলে, এক মিনিটেই সহায়তা করতে পারেন: রেটিং দিন, অথবা ভাষা শিখছে এমন কোনো বন্ধুকে জানান। অন্যরা এভাবেই এটি খুঁজে পান।</string>
+    <string name="support_rate">Google Play-তে রেটিং দিন</string>
+    <string name="support_share">Subtwin শেয়ার করুন</string>
+    <string name="support_share_text">আমি Subtwin দিয়ে ভাষা শিখছি: YouTube, Netflix ও আরও অনেক জায়গায় একসঙ্গে দুটি সাবটাইটেল। এটি বিনামূল্যে। %1$s</string>
     <string name="about_credits_title">ক্রেডিট</string>
     <string name="about_credits">চীনা অভিধান: CC-CEDICT (CC BY-SA 4.0)। HSK স্তর: সম্পূর্ণ HSK শব্দভাণ্ডার। পাঠ্য শনাক্তকরণ এবং অফলাইন অনুবাদক: Google ML Kit, ফোনে।</string>
     <string name="word_add_title">একটি শব্দ যোগ করুন</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">বন্ধ: শুধু ফোনের অফলাইন অনুবাদক সাহায্য করে। চালু: লাইনটি Google-ও পায়, বিনামূল্যে ও কী ছাড়াই।</string>
     <string name="word_reading">উচ্চারণ</string>
     <string name="phone_voice_settings">ফোনের কণ্ঠের সেটিংস</string>
+    <string name="ocr_script_mine">ফোনের রিডার এই ভাষার (%1$s) সাবটাইটেল পড়তে পারে না। আপনি যে ভাষা শিখছেন তার সাবটাইটেল চালু করুন, অথবা উপরে AI রিডার বেছে নিন।</string>
+    <string name="note_letters">ফোনের রিডার এই অক্ষরগুলো (%1$s) চেনে না। অন্য ভাষার সাবটাইটেল চালু করুন, অথবা Subtwin-এর শুরু করুন ট্যাবে AI রিডার বেছে নিন।</string>
     <string name="ocr_ai_no_model">এই রিডারের জন্য একটি AI মডেল দরকার। অনুবাদ ট্যাবে একটি বেছে নিন।</string>
     <string name="status_paused">Subtwin থেমে আছে</string>
 </resources>

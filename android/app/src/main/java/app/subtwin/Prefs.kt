@@ -120,6 +120,13 @@ class Prefs(ctx: Context) {
     var appOff: Set<String>
         get() = p.getStringSet("appOff", emptySet())?.toSet() ?: emptySet()
         set(v) = p.edit().putStringSet("appOff", v).apply()
+    /**
+     * Social apps you turned on (package names, see [Apps.SOCIAL]). Not in the backup: on a
+     * new phone you are asked again.
+     */
+    var socialOn: Set<String>
+        get() = p.getStringSet("socialOn", emptySet())?.toSet() ?: emptySet()
+        set(v) = p.edit().putStringSet("socialOn", v).apply()
     /** Pause the video while a word card is open, play again when it closes. */
     var cardPause: Boolean
         get() = p.getBoolean("cardPause", false)
@@ -286,6 +293,50 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putBoolean("standIn", v).apply()
 
     fun key(id: String) = p.getString("key_$id", "") ?: ""
+
+    /**
+     * The other entry of the same company: xAI's one key opens Grok translation and Grok
+     * Voice, but it had to be typed in both tabs.
+     */
+    private val TWIN = mapOf(
+        "grok" to "grok-tts", "gemini" to "gemini-tts", "openai" to "openai-tts",
+        "grok-tts" to "grok", "gemini-tts" to "gemini", "openai-tts" to "openai",
+    )
+
+    /**
+     * The provider whose key [id] uses while its own field is empty, or null. Only when both
+     * are at the company's own address: a key for a server of yours is never sent elsewhere.
+     */
+    fun keyFrom(id: String): String? = TWIN[id]?.takeIf { t ->
+        key(id).isBlank() && key(t).isNotBlank() && baseUrl(id).isBlank() && baseUrl(t).isBlank()
+    }
+
+    /** The key to send: the provider's own, or its twin's. */
+    fun keyFor(id: String): String = key(id).ifBlank { keyFrom(id)?.let { key(it) } ?: "" }
+
+    /**
+     * What a provider listed when you tapped Load models or Load my voices, as (id, name).
+     * It used to live on the screen only, and was gone after a look at another tab or a
+     * pause in another app. Kept until the key or the server changes. [kind]: "models" or "voices".
+     */
+    fun loaded(kind: String, id: String): List<kotlin.Pair<String, String>> = try {
+        val o = org.json.JSONObject(p.getString("loaded_${kind}_$id", "") ?: "")
+        val a = o.getJSONArray("list")
+        if (o.optInt("for") != account(id)) emptyList()
+        else (0 until a.length()).map { i -> a.getJSONArray(i).let { it.getString(0) to it.getString(1) } }
+    } catch (_: org.json.JSONException) {
+        emptyList()
+    }
+
+    /** [account]: the one the list was asked with, so a key changed meanwhile does not get the old key's list. */
+    fun setLoaded(kind: String, id: String, account: Int, list: List<kotlin.Pair<String, String>>) {
+        val a = org.json.JSONArray()
+        list.take(500).forEach { a.put(org.json.JSONArray().put(it.first).put(it.second)) }
+        p.edit().putString("loaded_${kind}_$id", org.json.JSONObject().put("for", account).put("list", a).toString()).apply()
+    }
+
+    /** Which key and server a list belongs to. */
+    fun account(id: String): Int = "${keyFor(id)}|${baseUrl(id)}".hashCode()
     fun setKey(id: String, v: String) = p.edit().putString("key_$id", v.trim()).apply()
     fun model(id: String) = p.getString("model_$id", "") ?: ""
     fun setModel(id: String, v: String) = p.edit().putString("model_$id", v.trim()).apply()
@@ -328,7 +379,13 @@ class Prefs(ctx: Context) {
     /** The voice for single words (tapped words, the word list): "" = the Spoken Captions voice. */
     var wordTts: String
         get() = p.getString("wordTts", "") ?: ""
-        set(v) = p.edit().putString("wordTts", v).apply()
+        set(v) {
+            // Each service keeps its own voice for words: the name of one service's voice
+            // was sent to the next one, which refused it.
+            if (v == wordTts) return
+            p.edit().putString("wordVoice_$wordTts", wordVoice).putString("wordVoice", p.getString("wordVoice_$v", "") ?: "")
+                .putString("wordTts", v).apply()
+        }
     /** A voice name for words only ("" = the one set for that service). */
     var wordVoice: String
         get() = p.getString("wordVoice", "") ?: ""

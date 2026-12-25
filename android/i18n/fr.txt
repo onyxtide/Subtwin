@@ -1,6 +1,6 @@
-service_desc|Affiche des doubles sous-titres sur YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili. Lit les sous-titres à l'écran uniquement dans ces applications. Ce que vous tapez n'est jamais lu. Les captures pour la reconnaissance de texte restent sur votre téléphone par défaut et ne sont envoyées à votre fournisseur d'IA que si vous activez le lecteur IA dans les Paramètres.
+service_desc|Affiche des doubles sous-titres sur YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo et bilibili. Lit les sous-titres à l'écran uniquement dans ces applications. Ce que vous tapez n'est jamais lu. Les captures pour la reconnaissance de texte restent sur votre téléphone par défaut et ne sont envoyées à votre fournisseur d'IA que si vous activez le lecteur IA dans les Paramètres. Instagram, Facebook et X ne sont lus que si vous les activez, et seulement quand une vidéo remplit l'écran.
 disclosure_title|Autorisation d'accessibilité
-disclosure_body|Subtwin utilise le service d'accessibilité d'Android uniquement dans YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo et bilibili pour lire les sous-titres à l'écran et afficher des doubles sous-titres ainsi que des sous-titres parlés sur la vidéo.\n\nLorsqu'une application vidéo ne fournit pas le texte des sous-titres, Subtwin capture la zone des sous-titres pour reconnaître le texte. La reconnaissance s'exécute sur votre téléphone par défaut; les images ne sont envoyées à votre propre fournisseur d'IA que si vous choisissez le lecteur IA dans les Paramètres. Le texte des sous-titres est envoyé au service de traduction que vous choisissez pour le traduire. Ce que vous tapez dans les mots de passe ou les champs de texte n'est jamais lu ni stocké.\n\nAcceptez-vous d'ouvrir les paramètres d'accessibilité et d'activer Subtwin ?
+disclosure_body|Subtwin utilise le service d'accessibilité d'Android uniquement dans YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo et bilibili pour lire les sous-titres à l'écran et afficher des doubles sous-titres ainsi que des sous-titres parlés sur la vidéo. Instagram, Facebook et X ne sont lus que si vous les activez, et seulement quand une vidéo remplit l'écran.\n\nLorsqu'une application vidéo ne fournit pas le texte des sous-titres, Subtwin capture la zone des sous-titres pour reconnaître le texte. La reconnaissance s'exécute sur votre téléphone par défaut; les images ne sont envoyées à votre propre fournisseur d'IA que si vous choisissez le lecteur IA dans les Paramètres. Le texte des sous-titres est envoyé au service de traduction que vous choisissez pour le traduire. Ce que vous tapez dans les mots de passe ou les champs de texte n'est jamais lu ni stocké.\n\nAcceptez-vous d'ouvrir les paramètres d'accessibilité et d'activer Subtwin ?
 disclosure_agree|Accepter et continuer
 disclosure_decline|Pas maintenant
 tab_start|Accueil
@@ -13,7 +13,7 @@ status_off|Subtwin est désactivé. Activez-le dans les paramètres d'accessibil
 open_accessibility|Paramètres d'accessibilité
 open_app_info|Infos sur l'appli
 restricted_hint|Interrupteur grisé ? Ouvrez Infos sur l'appli, touchez le menu à trois points, puis "Autoriser les paramètres restreints", et réessayez.
-how_to|Ouvrez YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili et lancez une vidéo avec sous-titres. Subtwin affiche la langue que vous apprenez avec le pinyin et votre propre langue sur la vidéo. Touchez un mot pour sa fiche, faites glisser le panneau pour le déplacer, pincez-le pour l'agrandir ou le réduire, touchez le bouton de langue pour changer de paire.
+how_to|Ouvrez YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ou bilibili et lancez une vidéo avec sous-titres. Subtwin affiche la langue que vous apprenez avec le pinyin et votre propre langue sur la vidéo. Touchez un mot pour sa fiche, faites glisser le panneau pour le déplacer, pincez-le pour l'agrandir ou le réduire, touchez le bouton de langue pour changer de paire.
 sw_enabled|Subtwin activé
 sw_learn|Afficher la ligne de la langue apprise
 sw_mine|Afficher ma langue
@@ -174,7 +174,7 @@ about_feedback_title|Avis
 about_feedback|Un bug ou une idée ? Écrivez-nous, cela arrive directement au développeur.
 about_feedback_btn|Envoyer un avis
 support_title|Soutenir Subtwin
-support_body|Subtwin est gratuit et le restera. S'il vous aide à apprendre, un petit pourboire le fait vivre.
+support_body|Subtwin est gratuit et le restera, sans publicité et sans compte. S'il vous aide à apprendre, vous pouvez soutenir son développement avec un petit don.
 about_credits_title|Crédits
 about_credits|Dictionnaire chinois : CC-CEDICT (CC BY-SA 4.0). Niveaux HSK : Complete HSK Vocabulary. Reconnaissance de texte et traducteur hors ligne : Google ML Kit, sur le téléphone.
 word_add_title|Ajouter un mot
@@ -238,3 +238,16 @@ word_reading|Prononciation
 phone_voice_settings|Paramètres de voix du téléphone
 ocr_ai_no_model|Ce lecteur a besoin d'un modèle d'IA. Choisissez-en un dans l'onglet Traduction.
 status_paused|Subtwin est en pause
+tab_support|Soutenir
+support_body_play|Subtwin est gratuit et le restera, sans publicité et sans compte. S'il vous aide à apprendre, vous pouvez le soutenir en une minute : notez-le ou parlez-en à un ami qui apprend une langue. C'est ainsi que d'autres le découvrent.
+support_rate|Noter sur Google Play
+support_share|Partager Subtwin
+support_share_text|J'apprends une langue avec Subtwin : deux sous-titres à la fois sur YouTube, Netflix et d'autres. C'est gratuit. %1$s
+ocr_script_mine|Le lecteur du téléphone ne peut pas lire les sous-titres dans cette langue (%1$s). Activez les sous-titres dans la langue que vous apprenez ou choisissez le lecteur IA ci-dessus.
+note_letters|Le lecteur du téléphone ne connaît pas ces lettres (%1$s). Activez les sous-titres dans une autre langue ou choisissez le lecteur IA dans l'onglet Accueil de Subtwin.
+note_live_yt|Cette vidéo est en direct. Subtwin ne prend pas en charge les sous-titres en direct, seulement les vidéos qui ont déjà des sous-titres.
+note_live_maybe|Les vidéos en direct ne sont pas prises en charge.
+social_title|Réseaux sociaux
+social_hint|Désactivés tant que vous ne les activez pas, car ces applications contiennent aussi des messages et des commentaires. Une fois activés, Subtwin n'y lit l'écran que lorsqu'une vidéo le remplit : les Reels sur Instagram, les vidéos ouvertes en plein écran sur Facebook et X.
+reload_list|Actualiser la liste
+key_shared|Vide : utilise votre clé %1$s

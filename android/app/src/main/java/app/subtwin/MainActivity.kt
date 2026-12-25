@@ -60,7 +60,7 @@ class MainActivity : Activity() {
     private val line get() = skin.line
     private val io = Executors.newSingleThreadExecutor()
     private var testSpeaker: Speaker? = null
-    private val wordsListener: () -> Unit = { runOnUiThread { if (tab == 4) refreshWords?.invoke() } }
+    private val wordsListener: () -> Unit = { runOnUiThread { if (tab == TAB_WORDS) refreshWords?.invoke() } }
     /** Draws the list again without touching the fields: a word being typed used to be lost. */
     private var refreshWords: (() -> Unit)? = null
     private var wordFilter = 0 // 0 all, 1 to study, 2 known
@@ -77,11 +77,31 @@ class MainActivity : Activity() {
         private const val REQ_ANKI = 42
         private const val REQ_BACKUP = 43
         private const val REQ_RESTORE = 44
-        /** Languages whose letters ML Kit on the phone cannot read: Greek, Cyrillic, Arabic, Hebrew, Thai and more. */
-        private val NO_LOCAL_OCR = setOf(
-            "el", "ru", "uk", "bg", "sr", "mk", "be", "kk", "ky", "mn", "tg", "ar", "he", "iw", "fa", "ur", "ps",
-            "th", "lo", "km", "my", "hy", "ka", "am", "bn", "ta", "te", "kn", "ml", "gu", "pa", "si", "or",
-        )
+        private const val TAB_START = 0
+        private const val TAB_LANGS = 1
+        private const val TAB_TRANSLATE = 2
+        private const val TAB_VOICE = 3
+        private const val TAB_WORDS = 4
+        private const val TAB_SUPPORT = 5
+        private const val TAB_ABOUT = 6
+        /** How many models or voices of a long list are shown before Show more. */
+        private const val LIST_SHORT = 12
+        private const val PLAY_PAGE = "https://play.google.com/store/apps/details?id=app.subtwin"
+    }
+
+    /**
+     * Work away from the screen, with [done] back on it. Nothing happens once the screen is
+     * closed: a tap in its last moment, or the answer of a slow server after it, could
+     * close the app.
+     */
+    private fun <T> away(work: () -> T, done: (Result<T>) -> Unit) {
+        try {
+            io.execute {
+                val r = runCatching(work)
+                runOnUiThread { if (!isFinishing && !isDestroyed) done(r) }
+            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
+        }
     }
 
     private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -135,7 +155,15 @@ class MainActivity : Activity() {
             text = "  " + getString(R.string.version_label, packageManager.getPackageInfo(packageName, 0).versionName)
             textSize = 12f
             setTextColor(dim)
-        })
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        // The Support tab is off the edge on most phones: its heart is always in sight.
+        head.addView(android.widget.ImageView(this).apply {
+            setImageDrawable(PixelHeart(coral, dp(22)))
+            scaleType = android.widget.ImageView.ScaleType.CENTER
+            contentDescription = getString(R.string.support_title)
+            background = RippleDrawable(ColorStateList.valueOf(line), null, null)
+            setOnClickListener { show(TAB_SUPPORT) }
+        }, LinearLayout.LayoutParams(dp(44), dp(44)))
         root.addView(head)
 
         tabs = LinearLayout(this).apply {
@@ -187,8 +215,8 @@ class MainActivity : Activity() {
         // Pair or voice may have changed from the panel while the app was in the background.
         // Not while a field is being filled in: a key is often copied from another app.
         if (built) built = false
-        else if (tab == 4) refreshWords?.invoke()
-        else if (tab != 2 && currentFocus !is EditText) show(tab, keepScroll = true)
+        else if (tab == TAB_WORDS) refreshWords?.invoke()
+        else if (tab != TAB_TRANSLATE && currentFocus !is EditText) show(tab, keepScroll = true)
     }
 
     override fun onPause() {
@@ -211,7 +239,7 @@ class MainActivity : Activity() {
         val uri = data?.data
         if (resultCode != RESULT_OK || uri == null) return
         if (requestCode == REQ_RESTORE) {
-            io.execute {
+            away({
                 val text = try {
                     contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
                 } catch (_: Exception) {
@@ -224,11 +252,12 @@ class MainActivity : Activity() {
                     prefs.restoreSettings(o.optJSONObject("sync"), o.optJSONObject("android"))
                 } catch (_: Exception) {
                 }
-                runOnUiThread {
-                    toast(if (added < 0) getString(R.string.backup_bad) else getString(R.string.backup_done, added))
-                    // A restored skin needs the screens drawn again.
-                    if (prefs.uiSkin != skin.id) recreate() else show(4)
-                }
+                added
+            }) { r ->
+                val added = r.getOrDefault(-1)
+                toast(if (added < 0) getString(R.string.backup_bad) else getString(R.string.backup_done, added))
+                // A restored skin needs the screens drawn again.
+                if (prefs.uiSkin != skin.id) recreate() else show(TAB_WORDS)
             }
             return
         }
@@ -243,13 +272,8 @@ class MainActivity : Activity() {
             REQ_BACKUP -> Words.backupJson(version, prefs.pair.mine, prefs.extensionSettings(), prefs.phoneSettings())
             else -> return
         }
-        io.execute {
-            val ok = try {
-                contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null
-            } catch (_: Exception) {
-                false
-            }
-            runOnUiThread { toast(getString(if (ok) R.string.words_exported else R.string.words_export_failed)) }
+        away({ contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null }) {
+            toast(getString(if (it.getOrDefault(false)) R.string.words_exported else R.string.words_export_failed))
         }
     }
 
@@ -289,7 +313,7 @@ class MainActivity : Activity() {
 
     private fun buildTabs() {
         tabs.removeAllViews()
-        val names = listOf(R.string.tab_start, R.string.tab_langs, R.string.tab_translate, R.string.tab_voice, R.string.tab_words, R.string.tab_about)
+        val names = listOf(R.string.tab_start, R.string.tab_langs, R.string.tab_translate, R.string.tab_voice, R.string.tab_words, R.string.tab_support, R.string.tab_about)
         names.forEachIndexed { i, res ->
             val active = i == tab
             val col = LinearLayout(this).apply {
@@ -304,12 +328,16 @@ class MainActivity : Activity() {
                 setTextColor(if (active) ink else dim)
                 if (active) typeface = Typeface.DEFAULT_BOLD
                 setPadding(dp(4), 0, dp(4), dp(8))
+                if (i == TAB_SUPPORT) {
+                    setCompoundDrawablesRelativeWithIntrinsicBounds(PixelHeart(coral, dp(15)), null, null, null)
+                    compoundDrawablePadding = dp(6)
+                }
             })
             col.addView(View(this).apply { setBackgroundColor(if (active) coral else Color.TRANSPARENT) },
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3)))
             tabs.addView(col)
         }
-        // The open tab in view, when the six do not fit across the screen.
+        // The open tab in view, when the seven do not fit across the screen.
         tabScroll.post {
             val v = tabs.getChildAt(tab) ?: return@post
             if (v.left < tabScroll.scrollX || v.right > tabScroll.scrollX + tabScroll.width) {
@@ -326,12 +354,13 @@ class MainActivity : Activity() {
         previews.clear()
         refreshWords = null
         when (i) {
-            0 -> startTab()
-            1 -> langsTab()
-            2 -> translateTab()
-            3 -> voiceTab()
-            4 -> wordsTab()
-            5 -> aboutTab()
+            TAB_START -> startTab()
+            TAB_LANGS -> langsTab()
+            TAB_TRANSLATE -> translateTab()
+            TAB_VOICE -> voiceTab()
+            TAB_WORDS -> wordsTab()
+            TAB_SUPPORT -> supportTab()
+            TAB_ABOUT -> aboutTab()
         }
         scroller.post { scroller.scrollTo(0, y) }
         SubtwinService.instance?.refresh()
@@ -660,10 +689,15 @@ class MainActivity : Activity() {
         section("apps", getString(R.string.apps_title)) {
             para(getString(R.string.apps_hint))
             // One switch per app (bilibili has three packages, one switch).
-            SubtwinService.NAMES.entries.groupBy({ it.value }, { it.key }).forEach { (name, pkgs) ->
+            Apps.VIDEO.entries.groupBy({ it.value }, { it.key }).forEach { (name, pkgs) ->
                 switch(name, pkgs.none { it in prefs.appOff }) { on ->
                     prefs.appOff = if (on) prefs.appOff - pkgs.toSet() else prefs.appOff + pkgs
                 }
+            }
+            heading(getString(R.string.social_title))
+            para(getString(R.string.social_hint))
+            for ((pkg, name) in Apps.SOCIAL) switch(name, pkg in prefs.socialOn) { on ->
+                prefs.socialOn = if (on) prefs.socialOn + pkg else prefs.socialOn - pkg
             }
         }
         section("ocr", getString(R.string.ocr_title)) { ocrOptions() }
@@ -727,17 +761,12 @@ class MainActivity : Activity() {
         o.mineText = if (prefs.showMine) Sample.line(pair.mine) else ""
         o.showReadingFor = { t -> prefs.showReading && (!prefs.readingUnknownOnly || !Words.isKnown(t.text, pair.learn)) }
         if (!prefs.showLearn && prefs.showMine) o.learnTokens = emptyList()
-        else if (o.learnTokens.isEmpty() && !io.isShutdown) try {
-            io.execute {
-                val t = Sample.tokens(this, pair.learn)
-                runOnUiThread {
-                    if (isFinishing || isDestroyed || (!prefs.showLearn && prefs.showMine)) return@runOnUiThread
-                    o.learnTokens = t
-                    o.requestLayout()
-                    o.invalidate()
-                }
+        else if (o.learnTokens.isEmpty()) away({ Sample.tokens(this, pair.learn) }) { r ->
+            if (prefs.showLearn || !prefs.showMine) r.onSuccess {
+                o.learnTokens = it
+                o.requestLayout()
+                o.invalidate()
             }
-        } catch (_: java.util.concurrent.RejectedExecutionException) {
         }
         o.requestLayout()
         o.invalidate()
@@ -758,7 +787,7 @@ class MainActivity : Activity() {
         spinner(presetNames + if (cur < 0) listOf(getString(R.string.style_custom)) else emptyList(), if (cur < 0) presets.size else cur) { i ->
             if (i < presets.size && presets[i] != prefs.stylePreset) {
                 prefs.applyPreset(presets[i])
-                show(0, keepScroll = true)
+                show(TAB_START, keepScroll = true)
             }
         }
         // A short palette: the extension's preset colours and a few more that read well on video.
@@ -789,7 +818,7 @@ class MainActivity : Activity() {
                 setOnClickListener {
                     set(col)
                     prefs.stylePreset = "custom"
-                    show(0, keepScroll = true)
+                    show(TAB_START, keepScroll = true)
                 }
             }, LinearLayout.LayoutParams(dp(46), dp(46)))
             body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(row) })
@@ -800,7 +829,7 @@ class MainActivity : Activity() {
             prefs.outline = it
             if (prefs.stylePreset != "custom") {
                 prefs.stylePreset = "custom"
-                show(0, keepScroll = true)
+                show(TAB_START, keepScroll = true)
             }
         }
         switch(getString(R.string.sw_mine_top), prefs.mineOnTop) { prefs.mineOnTop = it }
@@ -849,15 +878,53 @@ class MainActivity : Activity() {
                 putExtra(Intent.EXTRA_TEXT, "\n\n---\nSubtwin $version, Android ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL}")
             })
         }
-        if (BuildConfig.SHOW_SUPPORT_LINKS) {
-            heading(getString(R.string.support_title))
-            para(getString(R.string.support_body), ink)
-            link("PayPal", "https://www.paypal.com/biz/profile/marioathanasiou")
-            link("Ko-fi", "https://ko-fi.com/mariokade")
-        }
         heading(getString(R.string.about_credits_title))
         para(getString(R.string.about_credits), dim, 12f)
         para(getString(R.string.about_credits2), dim, 12f)
+    }
+
+    /**
+     * The Support tab. Google Play allows no payment links of an app's own, so the build for
+     * it asks for a rating or a share; the build from the website has Ko-fi and PayPal.
+     */
+    private fun supportTab() {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(20), dp(24), dp(20), dp(20))
+            background = GradientDrawable().apply { setColor(card); cornerRadius = dp(16).toFloat(); setStroke(dp(1), line) }
+        }
+        body.addView(box, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
+        box.addView(android.widget.ImageView(this).apply {
+            setImageDrawable(PixelHeart(coral, dp(72)))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        })
+        para(getString(R.string.support_title), ink, 22f, box).apply {
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setPadding(0, dp(14), 0, dp(4))
+        }
+        para(getString(if (BuildConfig.SHOW_SUPPORT_LINKS) R.string.support_body else R.string.support_body_play), ink, 15f, box).gravity = Gravity.CENTER
+        fun wide(label: String, primary: Boolean, onClick: () -> Unit) = box.addView(button(label, primary, onClick),
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)).apply { topMargin = dp(12) })
+        if (BuildConfig.SHOW_SUPPORT_LINKS) {
+            wide("Ko-fi", true) { open(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/mariokade"))) }
+            wide("PayPal", true) { open(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.paypal.com/donate/?hosted_button_id=WET87U6YLULZG"))) }
+        } else {
+            wide(getString(R.string.support_rate), true) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=app.subtwin")).setPackage("com.android.vending"))
+                } catch (_: ActivityNotFoundException) {
+                    open(Intent(Intent.ACTION_VIEW, Uri.parse(PLAY_PAGE)))
+                }
+            }
+        }
+        wide(getString(R.string.support_share), false) {
+            open(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, getString(R.string.support_share_text, if (BuildConfig.SHOW_SUPPORT_LINKS) "https://subtwin.stream" else PLAY_PAGE))
+            }, getString(R.string.support_share)))
+        }
     }
 
     /** True when installed through Google Play, where Android 13 restricted-settings prompts do not apply. */
@@ -899,7 +966,7 @@ class MainActivity : Activity() {
             if (i == prefs.activePair) {
                 row.addView(TextView(this).apply { text = getString(R.string.pair_active); setTextColor(gold); textSize = 13f })
             } else {
-                row.addView(button(getString(R.string.pair_use)) { prefs.activePair = i; show(1) },
+                row.addView(button(getString(R.string.pair_use)) { prefs.activePair = i; show(TAB_LANGS) },
                     LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)))
             }
             if (pairs.size > 1) {
@@ -914,7 +981,7 @@ class MainActivity : Activity() {
                         i == active -> 0
                         else -> active
                     }
-                    show(1)
+                    show(TAB_LANGS)
                 }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginStart = dp(6) })
             }
             body.addView(row)
@@ -935,7 +1002,7 @@ class MainActivity : Activity() {
                 prefs.pairs.any { it == np } -> toast(getString(R.string.pair_exists))
                 else -> {
                     prefs.pairs = prefs.pairs + np
-                    show(1)
+                    show(TAB_LANGS)
                 }
             }
         }
@@ -969,48 +1036,23 @@ class MainActivity : Activity() {
             ) { prefs.setBaseUrl(id, it) }
         }
         if (regionField) field(getString(R.string.azure_region), prefs.baseUrl(id), "westeurope") { prefs.setBaseUrl(id, it) }
-        if (needsKey || editableBase) field(getString(R.string.api_key), prefs.key(id), if (needsKey) "" else getString(R.string.optional), secret = true) { prefs.setKey(id, it) }
+        if (needsKey || editableBase) {
+            // One key for the two services of a company: said in the empty field.
+            val twin = prefs.keyFrom(id)?.let { t -> Providers.name(t) }
+            field(getString(R.string.api_key), prefs.key(id),
+                if (twin != null) getString(R.string.key_shared, twin) else if (needsKey) "" else getString(R.string.optional), secret = true) { prefs.setKey(id, it) }
+        }
         if (kind != "deepl" && hasModel) {
             val modelHint = if (defaultModel.isNotBlank()) getString(R.string.default_value, defaultModel) else ""
             val modelField = field(getString(R.string.model), prefs.model(id), modelHint) { prefs.setModel(id, it) }
             if (modelNote.isNotBlank()) para(modelNote, dim, 12f)
             if (models.size > 1) para(models.joinToString("  ·  "), dim, 12f)
             if (tr != null && kind == "llm") {
-                val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-                addButton(getString(R.string.load_models)) {
-                    list.removeAllViews()
-                    para("…", dim, 13f, list)
-                    io.execute {
-                        val r = try {
-                            Result.success(Translator(prefs).listModels(tr))
-                        } catch (e: Exception) {
-                            Result.failure(e)
-                        }
-                        runOnUiThread {
-                            list.removeAllViews()
-                            r.onSuccess { ids ->
-                                if (ids.isEmpty()) para(getString(R.string.no_models), coral, 13f, list)
-                                para(getString(R.string.tap_model), dim, 12f, list)
-                                val rows = ArrayList<TextView>()
-                                for (m in ids.take(150)) {
-                                    list.addView(TextView(this).apply {
-                                        rows.add(this)
-                                        text = m
-                                        textSize = 14f
-                                        setTextColor(if (m == prefs.model(id)) gold else ink)
-                                        setPadding(0, dp(8), 0, dp(8))
-                                        setOnClickListener {
-                                            prefs.setModel(id, m)
-                                            modelField.setText(m)
-                                            rows.forEach { it.setTextColor(if (it === this) gold else ink) }
-                                        }
-                                    })
-                                }
-                            }.onFailure { para("⚠ ${it.message}", coral, 13f, list) }
-                        }
-                    }
+                loadedList("models", id, R.string.load_models, R.string.tap_model, { prefs.model(id) },
+                    { Translator(prefs).listModels(tr).map { it to it } }) {
+                    prefs.setModel(id, it)
+                    modelField.setText(it)
                 }
-                body.addView(list)
             }
         }
         if (voice != null) {
@@ -1044,6 +1086,61 @@ class MainActivity : Activity() {
         return voiceField
     }
 
+    /**
+     * A button that asks a service what it offers (its models, your own voices) and the list
+     * it answered with. The list is kept with the settings: it is still there after another
+     * tab, another language pair or a week, until the key or the server changes. A refresh
+     * that fails leaves the old one in place.
+     */
+    private fun loadedList(
+        kind: String, id: String, loadLabel: Int, hint: Int, current: () -> String,
+        load: () -> List<Pair<String, String>>, onPick: (String) -> Unit,
+    ) {
+        val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        var all = false
+        lateinit var btn: Button
+        fun draw(problem: String = "") {
+            list.removeAllViews()
+            val found = prefs.loaded(kind, id)
+            btn.text = getString(if (found.isEmpty()) loadLabel else R.string.reload_list)
+            if (problem.isNotBlank()) para(problem, coral, 13f, list)
+            if (found.isEmpty()) return
+            para(getString(hint), dim, 12f, list)
+            // The one in use first, so it is in sight in a list of a hundred.
+            val now = current()
+            val sorted = found.sortedByDescending { it.first == now }
+            val rows = ArrayList<TextView>()
+            for ((value, name) in if (all) sorted else sorted.take(LIST_SHORT)) list.addView(TextView(this).apply {
+                rows.add(this)
+                text = name
+                textSize = 14f
+                setTextColor(if (value == now) gold else ink)
+                setPadding(0, dp(10), 0, dp(10))
+                setOnClickListener {
+                    onPick(value)
+                    rows.forEach { it.setTextColor(if (it === this) gold else ink) }
+                }
+            })
+            if (!all && sorted.size > LIST_SHORT) list.addView(button(getString(R.string.words_more, sorted.size - LIST_SHORT)) {
+                all = true
+                draw()
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { topMargin = dp(4) })
+        }
+        btn = addButton(getString(loadLabel)) {
+            // Asked with this key: if it is changed before the answer, the list is not kept for the new one.
+            val account = prefs.account(id)
+            btn.text = "…"
+            away(load) { r ->
+                r.onSuccess {
+                    if (it.isNotEmpty()) prefs.setLoaded(kind, id, account, it)
+                    draw(if (it.isEmpty()) getString(R.string.no_models) else "")
+                }.onFailure { draw("⚠ ${it.message}") }
+            }
+        }
+        body.addView(list)
+        draw()
+    }
+
     private fun trBlock(p: Providers.Tr) = providerBlock(
         p.id, p.kind, p.needsKey, p.editableBase, p.baseUrl, p.defaultModel, p.keyUrl, p.models,
         sites = p.sites, modelNote = p.modelNote, tr = p,
@@ -1054,7 +1151,7 @@ class MainActivity : Activity() {
         val list = Providers.TRANSLATE
         spinner(list.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" }, list.indexOfFirst { it.id == prefs.trProvider }) {
             prefs.trProvider = list[it].id
-            show(2)
+            show(TAB_TRANSLATE)
         }
         val p = Providers.tr(prefs.trProvider)
         when (p.kind) {
@@ -1076,14 +1173,9 @@ class MainActivity : Activity() {
             val mine = prefs.pair.mine
             // A sample that is not already in your language.
             val (sample, from) = if (Langs.isZh(mine)) "Nice to meet you. How are you today?" to "en" else "你好，很高兴认识你。" to "zh-CN"
-            io.execute {
-                val msg = try {
-                    Translator(prefs).translate(sample, mine, from)
-                } catch (e: Exception) {
-                    runOnUiThread { result.setTextColor(coral) }
-                    "⚠ ${e.message}"
-                }
-                runOnUiThread { result.text = getString(R.string.test_result, sample, msg) }
+            away({ Translator(prefs).translate(sample, mine, from) }) { r ->
+                r.onFailure { result.setTextColor(coral) }
+                result.text = getString(R.string.test_result, sample, r.getOrElse { "⚠ ${it.message}" })
             }
         }
         body.addView(result.apply { setTextColor(gold); textSize = 15f; setPadding(0, dp(8), 0, 0) })
@@ -1095,7 +1187,7 @@ class MainActivity : Activity() {
         val labels = listOf(getString(R.string.ai_same)) + ai.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" }
         spinner(labels, ai.indexOfFirst { it.id == prefs.aiProvider } + 1) {
             prefs.aiProvider = if (it == 0) "" else ai[it - 1].id
-            show(2)
+            show(TAB_TRANSLATE)
         }
         val aiP = prefs.aiProvider
         if (aiP.isNotBlank() && aiP != prefs.trProvider) trBlock(Providers.tr(aiP))
@@ -1109,14 +1201,15 @@ class MainActivity : Activity() {
         val engines = listOf("local", "ai")
         spinner(listOf(getString(R.string.ocr_local), getString(R.string.ocr_ai)), engines.indexOf(prefs.ocrEngine).coerceAtLeast(0)) {
             prefs.ocrEngine = engines[it]
-            show(0, keepScroll = true)
+            show(TAB_START, keepScroll = true)
         }
         if (prefs.ocrEngine == "ai" && Translator(prefs).aiModel() == null) para(getString(R.string.ocr_ai_no_model), coral, 13f)
         para(getString(R.string.ocr_ai_hint), dim, 12f)
         // The phone's reader knows Latin, Chinese, Japanese, Korean and Devanagari only.
-        val learnBase = prefs.pair.learn.substringBefore('-').lowercase()
-        if (prefs.ocrEngine != "ai" && learnBase in NO_LOCAL_OCR) {
-            para(getString(R.string.ocr_script_missing, Langs.label(prefs.pair.learn)), coral, 12f)
+        val pair = prefs.pair
+        if (prefs.ocrEngine != "ai") {
+            if (Langs.noLocalOcr(pair.learn)) para(getString(R.string.ocr_script_missing, Langs.label(pair.learn)), coral, 12f)
+            else if (Langs.noLocalOcr(pair.mine)) para(getString(R.string.ocr_script_mine, Langs.label(pair.mine)), dim, 12f)
         }
         val scripts = listOf("auto", "zh", "ja", "ko", "deva")
         spinner(
@@ -1146,7 +1239,7 @@ class MainActivity : Activity() {
         val list = Providers.SPEECH
         spinner(list.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" }, list.indexOfFirst { it.id == prefs.ttsProvider }) {
             prefs.ttsProvider = list[it].id
-            show(3)
+            show(TAB_VOICE)
         }
         val p = Providers.tts(prefs.ttsProvider)
         val out = TextView(this).apply { setTextColor(dim); textSize = 13f; setTextIsSelectable(true) }
@@ -1157,36 +1250,11 @@ class MainActivity : Activity() {
                 p.id, p.kind, p.needsKey, p.editableBase, p.baseUrl, p.defaultModel, p.keyUrl, p.models, voice = p.defaultVoice,
                 sites = p.sites, voices = p.voices, regionField = p.needsRegion, hasModel = p.hasModel,
             )
-            if (p.kind == "elevenlabs") {
-                val mineBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-                addButton(getString(R.string.load_voices)) {
-                    mineBox.removeAllViews()
-                    para("…", dim, 13f, mineBox)
-                    io.execute {
-                        val r = runCatching { speaker().elevenVoices(prefs.key(p.id)) }
-                        runOnUiThread {
-                            mineBox.removeAllViews()
-                            r.onSuccess { found ->
-                                if (prefs.voice(p.id).isBlank() && found.isNotEmpty()) vf?.setText(found[0].first)
-                                para(getString(R.string.tap_voice), dim, 12f, mineBox)
-                                val rows = ArrayList<TextView>()
-                                for ((id, name) in found) mineBox.addView(TextView(this).apply {
-                                    rows.add(this)
-                                    text = name
-                                    textSize = 15f
-                                    setTextColor(if (id == prefs.voice(p.id)) gold else ink)
-                                    setPadding(0, dp(10), 0, dp(10))
-                                    setOnClickListener {
-                                        vf?.setText(id)
-                                        rows.forEach { it.setTextColor(if (it === this) gold else ink) }
-                                    }
-                                })
-                            }.onFailure { para("⚠ ${it.message}", coral, 13f, mineBox) }
-                        }
-                    }
+            if (p.kind == "elevenlabs") loadedList("voices", p.id, R.string.load_voices, R.string.tap_voice, { prefs.voice(p.id) }, {
+                speaker().elevenVoices(prefs.keyFor(p.id)).also { found ->
+                    if (prefs.voice(p.id).isBlank() && found.isNotEmpty()) runOnUiThread { vf?.setText(found[0].first) }
                 }
-                body.addView(mineBox)
-            }
+            }) { vf?.setText(it) }
         }
         addButton(getString(R.string.test), true) {
             val pair = prefs.pair
@@ -1196,21 +1264,12 @@ class MainActivity : Activity() {
             // The test shows the voice's own error instead of standing in with the phone's.
             sp.fallback = false
             sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
-            if (!io.isShutdown) try {
-                io.execute {
-                    // Say hello in the language you learn.
-                    val sample = if (Langs.same(pair.learn, "en")) "Hello, nice to meet you." else try {
-                        Translator(prefs).translate("Hello, nice to meet you.", pair.learn, "en")
-                    } catch (_: Exception) {
-                        "Hello, nice to meet you."
-                    }
-                    runOnUiThread {
-                        if (isFinishing || isDestroyed) return@runOnUiThread
-                        out.text = sample
-                        sp.speak(sample, pair.learn, if (prefs.fixedSpeed > 0) prefs.fixedSpeed else 1f)
-                    }
-                }
-            } catch (_: java.util.concurrent.RejectedExecutionException) {
+            // Say hello in the language you learn.
+            val hello = "Hello, nice to meet you."
+            away({ if (Langs.same(pair.learn, "en")) hello else Translator(prefs).translate(hello, pair.learn, "en") }) { r ->
+                val sample = r.getOrDefault(hello)
+                out.text = sample
+                sp.speak(sample, pair.learn, if (prefs.fixedSpeed > 0) prefs.fixedSpeed else 1f)
             }
         }
         body.addView(out)
@@ -1223,7 +1282,7 @@ class MainActivity : Activity() {
         spinner(listOf(getString(R.string.word_voice_same)) + wl.map { "${groupName(it.tier)} · ${provLabel(it.id, it.name)}" },
             wl.indexOfFirst { it.id == prefs.wordTts } + 1) {
             prefs.wordTts = if (it == 0) "" else wl[it - 1].id
-            show(3)
+            show(TAB_VOICE)
         }
         val wp = prefs.wordTts
         if (wp.isNotBlank()) {
@@ -1232,26 +1291,26 @@ class MainActivity : Activity() {
                 w.id, w.kind, w.needsKey, w.editableBase, w.baseUrl, w.defaultModel, w.keyUrl, w.models, voice = w.defaultVoice,
                 sites = w.sites, voices = w.voices, regionField = w.needsRegion, hasModel = w.hasModel,
             )
-            if (w.kind != "phone") field(getString(R.string.word_voice_field), prefs.wordVoice, plain = true) { prefs.wordVoice = it }
+            if (w.kind != "phone") {
+                val wf = field(getString(R.string.word_voice_field), prefs.wordVoice, plain = true) { prefs.wordVoice = it }
+                if (w.kind == "elevenlabs") loadedList("voices", w.id, R.string.load_voices, R.string.tap_voice,
+                    { prefs.wordVoice.ifBlank { prefs.voice(w.id) } }, { speaker().elevenVoices(prefs.keyFor(w.id)) }) { wf.setText(it) }
+            }
             addButton(getString(R.string.test)) {
                 val sp = speaker()
                 sp.fallback = false
                 sp.onError = { msg -> runOnUiThread { out.setTextColor(coral); out.text = "⚠ $msg" } }
                 val learn = prefs.pair.learn
-                if (!io.isShutdown) try {
-                    io.execute {
-                        // A word in the language you learn, as the cards will say it.
-                        val word = when {
-                            Langs.isZh(learn) -> "你好"
-                            Langs.same(learn, "en") -> "hello"
-                            else -> runCatching { Translator(prefs).translate("hello", learn, "en") }.getOrDefault("hello")
-                        }
-                        runOnUiThread {
-                            if (isFinishing || isDestroyed) return@runOnUiThread
-                            sp.speakWord(word, if (word == "hello") "en" else learn)
-                        }
+                // A word in the language you learn, as the cards will say it.
+                away({
+                    when {
+                        Langs.isZh(learn) -> "你好"
+                        Langs.same(learn, "en") -> "hello"
+                        else -> Translator(prefs).translate("hello", learn, "en")
                     }
-                } catch (_: java.util.concurrent.RejectedExecutionException) {
+                }) { r ->
+                    val word = r.getOrDefault("hello")
+                    sp.speakWord(word, if (word == "hello") "en" else learn)
                 }
             }
         }
@@ -1274,7 +1333,7 @@ class MainActivity : Activity() {
             val known = wordFilter == 2
             Words.save(w, pair.learn, "", "", known)
             addField.setText("")
-            io.execute {
+            away({
                 val tr = try { Translator(prefs).translate(w, pair.mine, pair.learn) } catch (_: Exception) { "" }
                 // The dictionary is loaded by the service; Settings may be open without it.
                 if (Langs.isZh(pair.learn)) ZhDict.load(this)
@@ -1282,7 +1341,7 @@ class MainActivity : Activity() {
                 else if (Translit.needsReading(w)) Translit.romanize(w, pair.learn) else ""
                 // Marked or removed while the translation was on its way: that stays as it is.
                 Words.find(w, pair.learn)?.let { now -> if (tr.isNotBlank() || rd.isNotBlank()) Words.save(w, pair.learn, rd, tr, now.known) }
-            }
+            }) {}
         }
         addField.setOnEditorActionListener { _, _, _ -> add(); true }
         addButton(getString(R.string.word_add_btn), true) { add() }
@@ -1441,7 +1500,7 @@ class MainActivity : Activity() {
         selected.clear()
         Words.removeAll(words)
         // The Undo row goes away by itself after 5 seconds.
-        scroller.postDelayed({ if (tab == 4 && System.currentTimeMillis() >= undoUntil) refreshWords?.invoke() }, 5100)
+        scroller.postDelayed({ if (tab == TAB_WORDS && System.currentTimeMillis() >= undoUntil) refreshWords?.invoke() }, 5100)
     }
 
     private fun fillWords(box: LinearLayout) {

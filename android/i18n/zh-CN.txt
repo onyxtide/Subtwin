@@ -1,6 +1,6 @@
-service_desc|在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 上显示双语字幕。仅在这些应用内读取屏幕上的字幕，绝不读取您输入的任何文字。用于文字识别的截图默认留在手机本地，仅在您在设置中开启 AI 识别时才会发送到您选择的 AI 服务商。
+service_desc|在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo 和 bilibili 上显示双语字幕。仅在这些应用内读取屏幕上的字幕，绝不读取您输入的任何文字。用于文字识别的截图默认留在手机本地，仅在您在设置中开启 AI 识别时才会发送到您选择的 AI 服务商。仅在您开启后，且视频占满屏幕时，才会读取 Instagram、Facebook 和 X。
 disclosure_title|无障碍权限说明
-disclosure_body|Subtwin 仅在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 应用内使用 Android 无障碍服务，用于读取屏幕上的字幕并在视频上方显示双语字幕与语音朗读。\n\n当视频应用不提供字幕文本时，Subtwin 会截取字幕区域进行文字识别。默认情况下识别完全在手机本地运行；仅当您在设置中选择 AI 识别时，字幕条图片才会发送到您自己的 AI 服务商。字幕文本会发送到您选择的翻译服务以获取译文。您在密码框或输入框中输入的任何内容绝不会被读取或保存。\n\n您同意打开无障碍设置并开启 Subtwin 吗？
+disclosure_body|Subtwin 仅在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo 和 bilibili 应用内使用 Android 无障碍服务，用于读取屏幕上的字幕并在视频上方显示双语字幕与语音朗读。仅在您开启后，且视频占满屏幕时，才会读取 Instagram、Facebook 和 X。\n\n当视频应用不提供字幕文本时，Subtwin 会截取字幕区域进行文字识别。默认情况下识别完全在手机本地运行；仅当您在设置中选择 AI 识别时，字幕条图片才会发送到您自己的 AI 服务商。字幕文本会发送到您选择的翻译服务以获取译文。您在密码框或输入框中输入的任何内容绝不会被读取或保存。\n\n您同意打开无障碍设置并开启 Subtwin 吗？
 disclosure_agree|同意并继续
 disclosure_decline|暂不
 tab_start|开始
@@ -13,7 +13,7 @@ status_off|Subtwin 已关闭。请在无障碍设置中开启。
 open_accessibility|无障碍设置
 open_app_info|应用信息
 restricted_hint|开关是灰色的？打开应用信息，点右上角三个点的菜单，再点“允许受限制的设置”，然后重试。
-how_to|打开 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或哔哩哔哩，播放带字幕的内容。Subtwin 会在视频上方显示带拼音的学习语言和你的母语。点单词看卡片，拖动面板可移动，双指缩放可放大或缩小，点语言按钮切换语言组合。
+how_to|打开 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo 或哔哩哔哩，播放带字幕的内容。Subtwin 会在视频上方显示带拼音的学习语言和你的母语。点单词看卡片，拖动面板可移动，双指缩放可放大或缩小，点语言按钮切换语言组合。
 sw_enabled|开启 Subtwin
 sw_learn|显示学习语言那一行
 sw_mine|显示我的语言
@@ -174,7 +174,7 @@ about_feedback_title|反馈
 about_feedback|发现问题或有好点子？写信给我们，直接到开发者手里。
 about_feedback_btn|发送反馈
 support_title|支持 Subtwin
-support_body|Subtwin 免费，而且一直免费。如果它帮到了你，一点小费能让它走得更远。
+support_body|Subtwin 免费，并且会一直免费，没有广告，也不需要账号。如果它对您的学习有帮助，您可以用一笔小额捐款支持它的开发。
 about_credits_title|致谢
 about_credits|中文词典：CC-CEDICT（CC BY-SA 4.0）。HSK 等级：Complete HSK Vocabulary。文字识别和离线翻译：Google ML Kit，在手机上运行。
 word_add_title|添加单词
@@ -238,3 +238,16 @@ word_reading|发音
 phone_voice_settings|手机语音设置
 ocr_ai_no_model|此识别方式需要 AI 模型，请在“翻译”标签页中选择。
 status_paused|Subtwin 已暂停
+tab_support|支持
+support_body_play|Subtwin 免费，并且会一直免费，没有广告，也不需要账号。如果它对您的学习有帮助，只需一分钟就能支持它：给它评分，或告诉正在学语言的朋友。其他学习者就是这样发现它的。
+support_rate|在 Google Play 上评分
+support_share|分享 Subtwin
+support_share_text|我在用 Subtwin 学语言：在 YouTube、Netflix 等应用上同时显示两种字幕，免费。%1$s
+ocr_script_mine|手机自带的识别无法读取这种语言（%1$s）的字幕。请开启您所学语言的字幕，或在上方选择 AI 识别。
+note_letters|手机自带的识别不认识这些文字（%1$s）。请开启其他语言的字幕，或在 Subtwin 的“开始”标签页选择 AI 识别。
+note_live_yt|这是直播视频。Subtwin 不支持直播字幕，只支持已有字幕的视频。
+note_live_maybe|不支持直播视频。
+social_title|社交应用
+social_hint|这些应用里还有消息和评论，因此默认关闭，由您决定是否开启。开启后，Subtwin 只在视频占满屏幕时读取屏幕：Instagram 的 Reels，以及在 Facebook 和 X 中全屏打开的视频。
+reload_list|刷新列表
+key_shared|留空则使用您的 %1$s 密钥

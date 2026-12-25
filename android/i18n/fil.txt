@@ -1,6 +1,6 @@
-service_desc|Nagpapakita ng dalawahang subtitle sa ibabaw ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili. Binabasa lang nito ang subtitle sa screen sa loob ng mga app na ito. Hindi kailanman binabasa ang tina-type mo. Ang mga screenshot para sa pagkilala ng teksto ay nananatili sa telepono mo bilang default, at ipinapadala lang sa pinili mong AI provider kung bubuksan mo ang AI reader sa Mga Setting.
+service_desc|Nagpapakita ng dalawahang subtitle sa ibabaw ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo at bilibili. Binabasa lang nito ang subtitle sa screen sa loob ng mga app na ito. Hindi kailanman binabasa ang tina-type mo. Ang mga screenshot para sa pagkilala ng teksto ay nananatili sa telepono mo bilang default, at ipinapadala lang sa pinili mong AI provider kung bubuksan mo ang AI reader sa Mga Setting. Binabasa lang ang Instagram, Facebook at X kung i-o-on mo ang mga ito, at habang pinupuno lang ng video ang screen.
 disclosure_title|Pahintulot sa Accessibility
-disclosure_body|Ginagamit lang ng Subtwin ang Accessibility Service ng Android sa loob ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili upang basahin ang mga subtitle sa screen at ipakita ang dalawahang subtitle at binibigkas na caption sa ibabaw ng video.\n\nKapag hindi nagbibigay ng teksto ng subtitle ang video app, kinukunan ng Subtwin ang bahagi ng subtitle para makilala ang teksto. Gumagana ang pagkilala sa telepono mo bilang default; ipinapadala lang ang mga larawan sa sarili mong AI provider kung pipiliin mo ang AI reader sa Mga Setting. Ipinapadala ang teksto ng subtitle sa pinili mong serbisyo ng pagsasalin upang isalin ito. Ang tina-type mo sa mga password o text field ay hindi kailanman binabasa o sine-save.\n\nSumasang-ayon ka bang buksan ang mga setting ng Accessibility at i-on ang Subtwin?
+disclosure_body|Ginagamit lang ng Subtwin ang Accessibility Service ng Android sa loob ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo at bilibili upang basahin ang mga subtitle sa screen at ipakita ang dalawahang subtitle at binibigkas na caption sa ibabaw ng video. Binabasa lang ang Instagram, Facebook at X kung i-o-on mo ang mga ito, at habang pinupuno lang ng video ang screen.\n\nKapag hindi nagbibigay ng teksto ng subtitle ang video app, kinukunan ng Subtwin ang bahagi ng subtitle para makilala ang teksto. Gumagana ang pagkilala sa telepono mo bilang default; ipinapadala lang ang mga larawan sa sarili mong AI provider kung pipiliin mo ang AI reader sa Mga Setting. Ipinapadala ang teksto ng subtitle sa pinili mong serbisyo ng pagsasalin upang isalin ito. Ang tina-type mo sa mga password o text field ay hindi kailanman binabasa o sine-save.\n\nSumasang-ayon ka bang buksan ang mga setting ng Accessibility at i-on ang Subtwin?
 disclosure_agree|Sumang-ayon at magpatuloy
 disclosure_decline|Hindi muna
 tab_start|Magsimula
@@ -13,7 +13,7 @@ status_off|Naka-off ang Subtwin. I-on ito sa mga setting ng Accessibility.
 open_accessibility|Mga setting ng accessibility
 open_app_info|Impormasyon ng app
 restricted_hint|Naka-grey out? Buksan ang Impormasyon ng App, i-tap ang tatlong tuldok na menu, pagkatapos ay "Pahintulutan ang mga pinaghihigpitang setting," at subukang muli.
-how_to|Buksan ang YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili at maglaro ng isang bagay na may mga subtitle. Ipinapakita ng Subtwin ang iyong pag-aaral ng wika gamit ang pinyin at sarili mong wika sa video. I-tap ang isang salita para sa card nito, i-drag ang panel para ilipat ito, kurutin ito para palakihin o maliit ito, i-tap ang language chip para lumipat ng pares.
+how_to|Buksan ang YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo o bilibili at maglaro ng isang bagay na may mga subtitle. Ipinapakita ng Subtwin ang iyong pag-aaral ng wika gamit ang pinyin at sarili mong wika sa video. I-tap ang isang salita para sa card nito, i-drag ang panel para ilipat ito, kurutin ito para palakihin o maliit ito, i-tap ang language chip para lumipat ng pares.
 sw_enabled|Subtwin sa
 sw_learn|Ipakita ang linya sa wikang pinag-aaralan ko
 sw_mine|Ipakita ang aking wika
@@ -174,7 +174,7 @@ about_feedback_title|Feedback
 about_feedback|Nakahanap ng bug o may ideya? Sumulat sa amin, dumiretso ito sa developer.
 about_feedback_btn|Magpadala ng feedback
 support_title|Suportahan ang Subtwin
-support_body|Ang Subtwin ay libre at nananatiling libre. Kung makakatulong ito sa iyong matuto, ang isang maliit na tip ay nagpapanatili nito.
+support_body|Libre ang Subtwin at mananatiling libre, walang ad at walang account. Kung nakakatulong ito sa pag-aaral mo, maaari mong suportahan ang pag-develop nito sa pamamagitan ng maliit na donasyon.
 about_credits_title|Mga kredito
 about_credits|Chinese na diksyunaryo: CC-CEDICT (CC BY-SA 4.0). HSK na antas: Kumpletuhin ang HSK Bokabularyo. Pagkilala sa teksto at ang offline na tagasalin: Google ML Kit, sa telepono.
 word_add_title|Magdagdag ng salita
@@ -238,3 +238,16 @@ word_reading|Pagbigkas
 phone_voice_settings|Mga setting ng boses ng telepono
 ocr_ai_no_model|Kailangan ng AI model ang reader na ito. Pumili ng isa sa tab ng Pagsasalin.
 status_paused|Naka-pause ang Subtwin
+tab_support|Suporta
+support_body_play|Libre ang Subtwin at mananatiling libre, walang ad at walang account. Kung nakakatulong ito sa pag-aaral mo, masusuportahan mo ito sa loob ng isang minuto: i-rate ito, o sabihin sa kaibigang nag-aaral ng wika. Ganoon ito natutuklasan ng iba.
+support_rate|I-rate sa Google Play
+support_share|Ibahagi ang Subtwin
+support_share_text|Nag-aaral ako ng wika gamit ang Subtwin: dalawang subtitle nang sabay sa YouTube, Netflix at iba pa. Libre ito. %1$s
+ocr_script_mine|Hindi mababasa ng reader ng telepono ang mga subtitle sa wikang ito (%1$s). I-on ang mga subtitle sa wikang pinag-aaralan mo, o piliin ang AI reader sa itaas.
+note_letters|Hindi kilala ng reader ng telepono ang mga titik na ito (%1$s). I-on ang mga subtitle sa ibang wika, o piliin ang AI reader sa tab na Magsimula ng Subtwin.
+note_live_yt|Live na video ito. Hindi sinusuportahan ng Subtwin ang mga live na subtitle, mga video lang na mayroon nang caption.
+note_live_maybe|Hindi sinusuportahan ang mga live na video.
+social_title|Mga social app
+social_hint|Naka-off hanggang i-on mo, dahil may mga mensahe at komento rin ang mga app na ito. Kapag naka-on, binabasa lang ng Subtwin ang screen habang pinupuno ito ng video: Reels sa Instagram, mga video na binuksan nang full screen sa Facebook at X.
+reload_list|I-refresh ang listahan
+key_shared|Walang laman: ginagamit ang iyong %1$s key

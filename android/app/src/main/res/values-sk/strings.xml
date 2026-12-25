@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Zobrazuje dvojité titulky nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo a bilibili. Číta titulky na obrazovke iba v týchto aplikáciách. Text, ktorý píšete, sa nikdy nečíta. Snímky na rozpoznávanie textu zostávajú predvolene v telefóne a vášmu AI poskytovateľovi sa posielajú len vtedy, keď v Nastaveniach zapnete AI čítačku.</string>
+    <string name="service_desc">Zobrazuje dvojité titulky nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo a bilibili. Číta titulky na obrazovke iba v týchto aplikáciách. Text, ktorý píšete, sa nikdy nečíta. Snímky na rozpoznávanie textu zostávajú predvolene v telefóne a vášmu AI poskytovateľovi sa posielajú len vtedy, keď v Nastaveniach zapnete AI čítačku. Instagram, Facebook a X sa čítajú, len keď ich zapnete, a len keď video vypĺňa obrazovku.</string>
     <string name="disclosure_title">Povolenie prístupnosti</string>
-    <string name="disclosure_body">Subtwin používa službu prístupnosti Androidu iba v aplikáciách YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo a bilibili na čítanie titulkov na obrazovke a zobrazovanie dvojitých titulkov a hlasového čítania nad videom.\n\nKeď video aplikácia neposkytuje text titulkov, Subtwin zachytí oblasť titulkov na rozpoznávanie textu. Rozpoznávanie beží predvolene v telefóne; obrázky sa posielajú vášmu AI poskytovateľovi iba ak v Nastaveniach vyberiete AI čítačku. Text titulkov sa posiela vybranej prekladovej službe. Text, ktorý píšete do hesiel alebo textových polí, sa nikdy nečíta ani neukladá.\n\nSúhlasíte s otvorením nastavení prístupnosti a zapnutím Subtwin?</string>
+    <string name="disclosure_body">Subtwin používa službu prístupnosti Androidu iba v aplikáciách YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo a bilibili na čítanie titulkov na obrazovke a zobrazovanie dvojitých titulkov a hlasového čítania nad videom. Instagram, Facebook a X sa čítajú, len keď ich zapnete, a len keď video vypĺňa obrazovku.\n\nKeď video aplikácia neposkytuje text titulkov, Subtwin zachytí oblasť titulkov na rozpoznávanie textu. Rozpoznávanie beží predvolene v telefóne; obrázky sa posielajú vášmu AI poskytovateľovi iba ak v Nastaveniach vyberiete AI čítačku. Text titulkov sa posiela vybranej prekladovej službe. Text, ktorý píšete do hesiel alebo textových polí, sa nikdy nečíta ani neukladá.\n\nSúhlasíte s otvorením nastavení prístupnosti a zapnutím Subtwin?</string>
     <string name="disclosure_agree">Súhlasiť a pokračovať</string>
     <string name="disclosure_decline">Teraz nie</string>
     <string name="tab_start">Štart</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Nastavenia dostupnosti</string>
     <string name="open_app_info">Informácie o aplikácii</string>
     <string name="restricted_hint">Prepnúť na sivú farbu? Otvorte informácie o aplikácii, klepnite na trojbodkovú ponuku, potom na „Povoliť obmedzené nastavenia“ a skúste to znova.</string>
-    <string name="how_to">Otvorte YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo alebo bilibili a prehrajte si niečo so zapnutými titulkami. Subtwin zobrazuje váš jazyk, ktorý sa učíte, pomocou pchin-jinu a vášho vlastného jazyka vo videu. Klepnite na slovo pre jeho kartu, potiahnite panel, aby ste ho presunuli, zoštipnutím ho zväčšite alebo zmenšite, klepnutím na jazykový čip prepnite páry.</string>
+    <string name="how_to">Otvorte YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo alebo bilibili a prehrajte si niečo so zapnutými titulkami. Subtwin zobrazuje váš jazyk, ktorý sa učíte, pomocou pchin-jinu a vášho vlastného jazyka vo videu. Klepnite na slovo pre jeho kartu, potiahnite panel, aby ste ho presunuli, zoštipnutím ho zväčšite alebo zmenšite, klepnutím na jazykový čip prepnite páry.</string>
     <string name="sw_enabled">Subtwin zapnuté</string>
     <string name="sw_learn">Zobraziť riadok v jazyku, ktorý sa učím</string>
     <string name="sw_mine">Ukáž môj jazyk</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Adresa servera (pre predvolenú hodnotu ponechajte prázdne)</string>
     <string name="optional">(voliteľné)</string>
     <string name="load_models">Načítať modely</string>
+    <string name="reload_list">Obnoviť zoznam</string>
+    <string name="key_shared">Prázdne: použije sa váš kľúč pre %1$s</string>
     <string name="no_models">Poskytovateľ neuviedol žiadne modely.</string>
     <string name="tap_model">Klepnutím na model ho použijete.</string>
     <string name="google_note">Zadarmo, bez kľúča. Ak Google povie „príliš veľa žiadostí“ (obmedzí to vyťažené siete), na chvíľu to prevezme telefónny prekladač.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Nenašli sa žiadne titulky. Zapnutie titulkov v aplikácii videa (napríklad Zvuk a titulky v Netflix): Subtwin ich prečíta z obrazovky a nemôže ich pridať.</string>
     <string name="note_no_subs_yt">Nenašli sa žiadne titulky. Klepnutím na CC v prehrávači YouTube ich zapnete: Subtwin ich prečíta z obrazovky a nemôže ich pridať.</string>
     <string name="voice_fallback">%1$s neodpovedal (%2$s). Hlas vášho telefónu zatiaľ číta a Subtwin sa o minútu pokúsi znova %1$s.</string>
+    <string name="note_live_yt">Toto je živé vysielanie. Subtwin nepodporuje živé titulky, iba videá, ktoré už titulky majú.</string>
+    <string name="note_live_maybe">Živé vysielania nie sú podporované.</string>
     <string name="tab_about">O</string>
     <string name="sw_card_pause">Pozastavte video, kým je otvorená karta so slovom</string>
     <string name="sw_shadow_pause">Pauza po každom riadku (na zopakovanie)</string>
     <string name="pause_hint">Obidve používajú prehrávanie a pozastavenie videoaplikácie, napríklad tlačidlá slúchadiel. Pokračujte stlačením tlačidla prehrávania v aplikácii videa.</string>
     <string name="apps_title">Aplikácie</string>
     <string name="apps_hint">Vypnite Subtwin pre jednu aplikáciu a ponechajte ju zapnutú pre ostatné.</string>
+    <string name="social_title">Sociálne siete</string>
+    <string name="social_hint">Vypnuté, kým ich nezapnete, pretože v týchto aplikáciách sú aj správy a komentáre. Po zapnutí v nich Subtwin číta obrazovku, len keď ju vypĺňa video: Reels na Instagrame, videá otvorené na celú obrazovku na Facebooku a X.</string>
     <string name="style_title">Štýl riadkov</string>
     <string name="style_default">Predvolené</string>
     <string name="style_cinema">Kino</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Spätná väzba</string>
     <string name="about_feedback">Našli ste chybu alebo máte nápad? Napíšte nám, ide to priamo vývojárovi.</string>
     <string name="about_feedback_btn">Odoslať spätnú väzbu</string>
-    <string name="support_title">Podpora Subtwin</string>
-    <string name="support_body">Subtwin je zadarmo a zostane zadarmo. Ak vám to pomôže učiť sa, malý tip vám pomôže.</string>
+    <string name="tab_support">Podporiť</string>
+    <string name="support_title">Podporte Subtwin</string>
+    <string name="support_body">Subtwin je zadarmo a zadarmo zostane, bez reklám a bez účtu. Ak vám pomáha s učením, môžete jeho vývoj podporiť malým darom.</string>
+    <string name="support_body_play">Subtwin je zadarmo a zadarmo zostane, bez reklám a bez účtu. Ak vám pomáha s učením, môžete ho podporiť za minútu: ohodnoťte ho alebo o ňom povedzte niekomu, kto sa učí jazyk. Tak ho nájdu aj ostatní.</string>
+    <string name="support_rate">Ohodnotiť na Google Play</string>
+    <string name="support_share">Zdieľať Subtwin</string>
+    <string name="support_share_text">Učím sa jazyk so Subtwinom: dvoje titulky naraz na YouTube, Netflixe a inde. Je zadarmo. %1$s</string>
     <string name="about_credits_title">Kredity</string>
     <string name="about_credits">Čínsky slovník: CC-CEDICT (CC BY-SA 4.0). Úrovne HSK: Dokončite slovnú zásobu HSK. Rozpoznávanie textu a offline prekladač: Google ML Kit, v telefóne.</string>
     <string name="word_add_title">Pridajte slovo</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Vypnuté: zaskočí len offline prekladač telefónu. Zapnuté: riadok dostane aj Google, zadarmo a bez kľúča.</string>
     <string name="word_reading">Výslovnosť</string>
     <string name="phone_voice_settings">Nastavenia hlasu telefónu</string>
+    <string name="ocr_script_mine">Čítačka v telefóne nevie prečítať titulky v tomto jazyku (%1$s). Zapnite titulky v jazyku, ktorý sa učíte, alebo vyššie vyberte AI čítačku.</string>
+    <string name="note_letters">Čítačka v telefóne nepozná tieto písmená (%1$s). Zapnite titulky v inom jazyku alebo vyberte AI čítačku na karte Štart v Subtwine.</string>
     <string name="ocr_ai_no_model">Táto čítačka potrebuje model AI. Vyberte ho na karte Preklad.</string>
     <string name="status_paused">Subtwin je pozastavený</string>
 </resources>

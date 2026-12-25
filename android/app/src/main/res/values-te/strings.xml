@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo మరియు bilibili పై ద్వంద్వ ఉపశీర్షికలను చూపిస్తుంది. ఈ యాప్‌లలో మాత్రమే స్క్రీన్ ఉపశీర్షికలను చదువుతుంది. మీరు టైప్ చేసేది ఎప్పుడూ చదవబడదు. టెక్స్ట్ గుర్తింపు స్క్రీన్‌షాట్‌లు డిఫాల్ట్‌గా మీ ఫోన్‌లోనే ఉంటాయి; సెట్టింగ్‌లలో AI రీడర్ ఆన్ చేస్తేనే మీ ఎంచుకున్న AI ప్రొవైడర్‌కు పంపబడతాయి.</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo మరియు bilibili పై ద్వంద్వ ఉపశీర్షికలను చూపిస్తుంది. ఈ యాప్‌లలో మాత్రమే స్క్రీన్ ఉపశీర్షికలను చదువుతుంది. మీరు టైప్ చేసేది ఎప్పుడూ చదవబడదు. టెక్స్ట్ గుర్తింపు స్క్రీన్‌షాట్‌లు డిఫాల్ట్‌గా మీ ఫోన్‌లోనే ఉంటాయి; సెట్టింగ్‌లలో AI రీడర్ ఆన్ చేస్తేనే మీ ఎంచుకున్న AI ప్రొవైడర్‌కు పంపబడతాయి. Instagram, Facebook, X మీరు ఆన్ చేస్తేనే, వీడియో స్క్రీన్‌ను నింపినప్పుడు మాత్రమే చదవబడతాయి.</string>
     <string name="disclosure_title">యాక్సెసిబిలిటీ అనుమతి</string>
-    <string name="disclosure_body">స్క్రీన్ ఉపశీర్షికలను చదివి వీడియోపై ద్వంద్వ ఉపశీర్షికలు మరియు వాయిస్ క్యాప్షన్‌లను చూపించడానికి Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo మరియు bilibili యాప్‌లలో మాత్రమే Android యాక్సెసిబిలిటీ సేవను ఉపయోగిస్తుంది.\n\nవీడియో యాప్ ఉపశీర్షిక టెక్స్ట్‌ను అందించనప్పుడు, టెక్స్ట్ గుర్తింపు కోసం Subtwin ఉపశీర్షిక ప్రాంతాన్ని క్యాప్చర్ చేస్తుంది. గుర్తింపు డిఫాల్ట్‌గా మీ ఫోన్‌లోనే జరుగుతుంది; సెట్టింగ్‌లలో AI రీడర్ ఎంచుకుంటేనే చిత్రాలు మీ AI ప్రొవైడర్‌కు పంపబడతాయి. అనువాదం కోసం ఉపశీర్షిక టెక్స్ట్ మీరు ఎంచుకున్న అనువాద సేవకు పంపబడుతుంది. పాస్‌వర్డ్‌లు లేదా టెక్స్ట్ ఫీల్డ్‌లలో మీరు టైప్ చేసేది ఎప్పుడూ చదవబడదు లేదా నిల్వ చేయబడదు.\n\nయాక్సెసిబిలిటీ సెట్టింగ్‌లను తెరిచి Subtwin ఆన్ చేయడానికి మీరు అంగీకరిస్తున్నారా?</string>
+    <string name="disclosure_body">స్క్రీన్ ఉపశీర్షికలను చదివి వీడియోపై ద్వంద్వ ఉపశీర్షికలు మరియు వాయిస్ క్యాప్షన్‌లను చూపించడానికి Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo మరియు bilibili యాప్‌లలో మాత్రమే Android యాక్సెసిబిలిటీ సేవను ఉపయోగిస్తుంది. Instagram, Facebook, X మీరు ఆన్ చేస్తేనే, వీడియో స్క్రీన్‌ను నింపినప్పుడు మాత్రమే చదవబడతాయి.\n\nవీడియో యాప్ ఉపశీర్షిక టెక్స్ట్‌ను అందించనప్పుడు, టెక్స్ట్ గుర్తింపు కోసం Subtwin ఉపశీర్షిక ప్రాంతాన్ని క్యాప్చర్ చేస్తుంది. గుర్తింపు డిఫాల్ట్‌గా మీ ఫోన్‌లోనే జరుగుతుంది; సెట్టింగ్‌లలో AI రీడర్ ఎంచుకుంటేనే చిత్రాలు మీ AI ప్రొవైడర్‌కు పంపబడతాయి. అనువాదం కోసం ఉపశీర్షిక టెక్స్ట్ మీరు ఎంచుకున్న అనువాద సేవకు పంపబడుతుంది. పాస్‌వర్డ్‌లు లేదా టెక్స్ట్ ఫీల్డ్‌లలో మీరు టైప్ చేసేది ఎప్పుడూ చదవబడదు లేదా నిల్వ చేయబడదు.\n\nయాక్సెసిబిలిటీ సెట్టింగ్‌లను తెరిచి Subtwin ఆన్ చేయడానికి మీరు అంగీకరిస్తున్నారా?</string>
     <string name="disclosure_agree">అంగీకరించి కొనసాగండి</string>
     <string name="disclosure_decline">ఇప్పుడు కాదు</string>
     <string name="tab_start">ప్రారంభించండి</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">యాక్సెసిబిలిటీ సెట్టింగ్‌లు</string>
     <string name="open_app_info">యాప్ సమాచారం</string>
     <string name="restricted_hint">స్విచ్ గ్రే అవుట్? యాప్ సమాచారాన్ని తెరిచి, మూడు-చుక్కల మెనుని నొక్కి, ఆపై \"నియంత్రిత సెట్టింగ్‌లను అనుమతించు\"ని నొక్కి, మళ్లీ ప్రయత్నించండి.</string>
-    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo లేదా bilibiliని తెరిచి, ఉపశీర్షికలతో ఏదైనా ప్లే చేయండి. Subtwin వీడియోలో పిన్‌యిన్‌తో మీ నేర్చుకునే భాషను మరియు మీ స్వంత భాషను చూపుతుంది. దాని కార్డ్ కోసం ఒక పదాన్ని నొక్కండి, దానిని తరలించడానికి ప్యానెల్‌ను లాగండి, దానిని పెద్దదిగా లేదా చిన్నదిగా చేయడానికి చిటికెడు చేయండి, జతలను మార్చడానికి భాష చిప్‌ను నొక్కండి.</string>
+    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo లేదా bilibiliని తెరిచి, ఉపశీర్షికలతో ఏదైనా ప్లే చేయండి. Subtwin వీడియోలో పిన్‌యిన్‌తో మీ నేర్చుకునే భాషను మరియు మీ స్వంత భాషను చూపుతుంది. దాని కార్డ్ కోసం ఒక పదాన్ని నొక్కండి, దానిని తరలించడానికి ప్యానెల్‌ను లాగండి, దానిని పెద్దదిగా లేదా చిన్నదిగా చేయడానికి చిటికెడు చేయండి, జతలను మార్చడానికి భాష చిప్‌ను నొక్కండి.</string>
     <string name="sw_enabled">Subtwin ఆన్</string>
     <string name="sw_learn">నేను నేర్చుకునే భాష లైన్ చూపించు</string>
     <string name="sw_mine">నా భాషను చూపించు</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">సర్వర్ చిరునామా (డిఫాల్ట్ కోసం ఖాళీగా ఉంచండి)</string>
     <string name="optional">(ఐచ్ఛికం)</string>
     <string name="load_models">మోడళ్లను లోడ్ చేయండి</string>
+    <string name="reload_list">జాబితాను రిఫ్రెష్ చేయండి</string>
+    <string name="key_shared">ఖాళీ: మీ %1$s కీని ఉపయోగిస్తుంది</string>
     <string name="no_models">ప్రొవైడర్ మోడల్‌లను జాబితా చేయలేదు.</string>
     <string name="tap_model">మోడల్‌ను ఉపయోగించడానికి దాన్ని నొక్కండి.</string>
     <string name="google_note">ఉచితం, కీ లేదు. Google \"చాలా ఎక్కువ అభ్యర్థనలు\" (ఇది బిజీ నెట్‌వర్క్‌లను పరిమితం చేస్తుంది) అని చెబితే, ఫోన్ అనువాదకుడు కొంత సమయం పాటు బాధ్యత వహిస్తాడు.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">ఉపశీర్షికలు ఏవీ కనుగొనబడలేదు. వీడియో యాప్‌లో ఉపశీర్షికలను ఆన్ చేయండి (ఉదాహరణకు Netflixలో ఆడియో &amp; ఉపశీర్షికలు): Subtwin వాటిని స్క్రీన్ నుండి చదువుతుంది మరియు వాటిని జోడించడం సాధ్యం కాదు.</string>
     <string name="note_no_subs_yt">శీర్షికలు ఏవీ కనుగొనబడలేదు. వాటిని ఆన్ చేయడానికి YouTube ప్లేయర్‌లో CC నొక్కండి: Subtwin వాటిని స్క్రీన్ నుండి చదువుతుంది మరియు వాటిని జోడించడం సాధ్యం కాదు.</string>
     <string name="voice_fallback">%1$s సమాధానం ఇవ్వలేదు (%2$s). మీ ఫోన్ యొక్క స్వంత వాయిస్ ప్రస్తుతానికి చదవబడుతుంది మరియు Subtwin ఒక నిమిషంలో మళ్లీ %1$s ప్రయత్నిస్తుంది.</string>
+    <string name="note_live_yt">ఇది ప్రత్యక్ష వీడియో. Subtwin ప్రత్యక్ష ఉపశీర్షికలకు మద్దతు ఇవ్వదు, ఇప్పటికే క్యాప్షన్‌లు ఉన్న వీడియోలకు మాత్రమే మద్దతు ఇస్తుంది.</string>
+    <string name="note_live_maybe">ప్రత్యక్ష వీడియోలకు మద్దతు లేదు.</string>
     <string name="tab_about">గురించి</string>
     <string name="sw_card_pause">వర్డ్ కార్డ్ తెరిచినప్పుడు వీడియోను పాజ్ చేయండి</string>
     <string name="sw_shadow_pause">ప్రతి పంక్తి తర్వాత పాజ్ చేయండి (దీన్ని పునరావృతం చేయడానికి)</string>
     <string name="pause_hint">రెండూ హెడ్‌ఫోన్ బటన్‌ల వంటి వీడియో యాప్ ప్లే మరియు పాజ్‌ని ఉపయోగిస్తాయి. కొనసాగించడానికి వీడియో యాప్‌లో ప్లే నొక్కండి.</string>
     <string name="apps_title">యాప్‌లు</string>
     <string name="apps_hint">ఒక యాప్ కోసం Subtwinని ఆఫ్ చేసి, మిగతా వాటి కోసం ఆన్‌లో ఉంచండి.</string>
+    <string name="social_title">సోషల్ యాప్‌లు</string>
+    <string name="social_hint">ఈ యాప్‌లలో సందేశాలు, కామెంట్‌లు కూడా ఉంటాయి కాబట్టి మీరు ఆన్ చేసే వరకు ఇవి ఆఫ్‌లో ఉంటాయి. ఆన్ చేశాక, వీడియో స్క్రీన్‌ను నింపినప్పుడు మాత్రమే Subtwin స్క్రీన్‌ను చదువుతుంది: Instagramలో Reels, Facebook మరియు Xలో పూర్తి స్క్రీన్‌లో తెరిచిన వీడియోలు.</string>
     <string name="style_title">లైన్ శైలి</string>
     <string name="style_default">డిఫాల్ట్</string>
     <string name="style_cinema">సినిమా</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">అభిప్రాయం</string>
     <string name="about_feedback">బగ్ కనుగొనబడిందా లేదా ఏదైనా ఆలోచన ఉందా? మాకు వ్రాయండి, అది నేరుగా డెవలపర్‌కి వెళుతుంది.</string>
     <string name="about_feedback_btn">అభిప్రాయాన్ని పంపండి</string>
-    <string name="support_title">మద్దతు Subtwin</string>
-    <string name="support_body">Subtwin ఉచితం మరియు ఉచితం. ఇది మీకు నేర్చుకోవడంలో సహాయపడితే, ఒక చిన్న చిట్కా దానిని కొనసాగిస్తుంది.</string>
+    <string name="tab_support">మద్దతు</string>
+    <string name="support_title">Subtwin‌కు మద్దతు ఇవ్వండి</string>
+    <string name="support_body">Subtwin ఉచితం, ఎప్పటికీ ఉచితమే. ప్రకటనలు లేవు, ఖాతా అవసరం లేదు. ఇది మీరు నేర్చుకోవడానికి సహాయపడితే, చిన్న విరాళంతో దీని అభివృద్ధికి మద్దతు ఇవ్వవచ్చు.</string>
+    <string name="support_body_play">Subtwin ఉచితం, ఎప్పటికీ ఉచితమే. ప్రకటనలు లేవు, ఖాతా అవసరం లేదు. ఇది మీరు నేర్చుకోవడానికి సహాయపడితే, ఒక్క నిమిషంలో మద్దతు ఇవ్వవచ్చు: రేటింగ్ ఇవ్వండి, లేదా భాష నేర్చుకుంటున్న స్నేహితుడికి చెప్పండి. ఇతరులు దీన్ని అలాగే కనుగొంటారు.</string>
+    <string name="support_rate">Google Playలో రేట్ చేయండి</string>
+    <string name="support_share">Subtwin‌ను షేర్ చేయండి</string>
+    <string name="support_share_text">నేను Subtwin‌తో భాష నేర్చుకుంటున్నాను: YouTube, Netflix మరియు మరిన్నింటిలో ఒకేసారి రెండు ఉపశీర్షికలు. ఇది ఉచితం. %1$s</string>
     <string name="about_credits_title">క్రెడిట్స్</string>
     <string name="about_credits">చైనీస్ నిఘంటువు: CC-CEDICT (CC BY-SA 4.0). HSK స్థాయిలు: పూర్తి HSK పదజాలం. టెక్స్ట్ రికగ్నిషన్ మరియు ఆఫ్‌లైన్ ట్రాన్స్‌లేటర్: Google ML Kit, ఫోన్‌లో.</string>
     <string name="word_add_title">ఒక పదాన్ని జోడించండి</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">ఆఫ్: ఫోన్ ఆఫ్‌లైన్ అనువాదకం మాత్రమే సహాయపడుతుంది. ఆన్: లైన్ Googleకు కూడా వెళ్తుంది, ఉచితం, కీ అవసరం లేదు.</string>
     <string name="word_reading">ఉచ్చారణ</string>
     <string name="phone_voice_settings">ఫోన్ వాయిస్ సెట్టింగ్‌లు</string>
+    <string name="ocr_script_mine">ఫోన్ రీడర్ ఈ భాషలోని (%1$s) ఉపశీర్షికలను చదవలేదు. మీరు నేర్చుకునే భాషలో ఉపశీర్షికలను ఆన్ చేయండి, లేదా పైన AI రీడర్‌ను ఎంచుకోండి.</string>
+    <string name="note_letters">ఫోన్ రీడర్‌కు ఈ అక్షరాలు (%1$s) తెలియవు. మరో భాషలో ఉపశీర్షికలను ఆన్ చేయండి, లేదా Subtwin‌లోని ప్రారంభించండి ట్యాబ్‌లో AI రీడర్‌ను ఎంచుకోండి.</string>
     <string name="ocr_ai_no_model">ఈ రీడర్‌కు AI మోడల్ కావాలి. అనువాదం ట్యాబ్‌లో ఒకటి ఎంచుకోండి.</string>
     <string name="status_paused">Subtwin పాజ్‌లో ఉంది</string>
 </resources>

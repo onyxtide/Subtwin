@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Huonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili. Husoma manukuu ya skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe. Picha za skrini za kutambua maandishi hubaki kwenye simu yako kwa chaguomsingi na hutumwa kwa mtoa huduma wako wa AI ikiwa tu utawasha kisoma cha AI katika Mipangilio.</string>
+    <string name="service_desc">Huonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo na bilibili. Husoma manukuu ya skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe. Picha za skrini za kutambua maandishi hubaki kwenye simu yako kwa chaguomsingi na hutumwa kwa mtoa huduma wako wa AI ikiwa tu utawasha kisoma cha AI katika Mipangilio. Instagram, Facebook na X husomwa tu ukiziwasha, na wakati tu video imejaza skrini.</string>
     <string name="disclosure_title">Ruhusa ya Ufikivu</string>
-    <string name="disclosure_body">Subtwin hutumia Huduma ya Ufikivu ya Android ndani ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili pekee kusoma manukuu kwenye skrini na kuonyesha manukuu mawili na usomaji wa sauti juu ya video.\n\nProgramu ya video isipotoa maandishi ya manukuu, Subtwin hunasa eneo la manukuu kwa utambuzi wa maandishi. Utambuzi hufanyika kwenye simu yako kwa chaguomsingi; picha hutumwa kwa mtoa huduma wako wa AI ikiwa tu utachagua kisoma cha AI katika Mipangilio. Maandishi ya manukuu hutumwa kwa huduma ya tafsiri uliyochagua. Maandishi unayoandika kwenye nywila au sehemu za maandishi hayasomwi wala kuhifadhiwa kamwe.\n\nJe, unakubali kufungua mipangilio ya Ufikivu na kuwasha Subtwin?</string>
+    <string name="disclosure_body">Subtwin hutumia Huduma ya Ufikivu ya Android ndani ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo na bilibili pekee kusoma manukuu kwenye skrini na kuonyesha manukuu mawili na usomaji wa sauti juu ya video. Instagram, Facebook na X husomwa tu ukiziwasha, na wakati tu video imejaza skrini.\n\nProgramu ya video isipotoa maandishi ya manukuu, Subtwin hunasa eneo la manukuu kwa utambuzi wa maandishi. Utambuzi hufanyika kwenye simu yako kwa chaguomsingi; picha hutumwa kwa mtoa huduma wako wa AI ikiwa tu utachagua kisoma cha AI katika Mipangilio. Maandishi ya manukuu hutumwa kwa huduma ya tafsiri uliyochagua. Maandishi unayoandika kwenye nywila au sehemu za maandishi hayasomwi wala kuhifadhiwa kamwe.\n\nJe, unakubali kufungua mipangilio ya Ufikivu na kuwasha Subtwin?</string>
     <string name="disclosure_agree">Kubali na uendelee</string>
     <string name="disclosure_decline">Si sasa</string>
     <string name="tab_start">Anza</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Mipangilio ya ufikivu</string>
     <string name="open_app_info">Maelezo ya programu</string>
     <string name="restricted_hint">Je, ungependa kubadili rangi ya kijivu? Fungua maelezo ya Programu, gusa menyu ya vitone tatu, kisha \"Ruhusu mipangilio iliyowekewa vikwazo\", na ujaribu tena.</string>
-    <string name="how_to">Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.</string>
+    <string name="how_to">Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.</string>
     <string name="sw_enabled">Subtwin imewashwa</string>
     <string name="sw_learn">Onyesha mstari wa lugha ninayojifunza</string>
     <string name="sw_mine">Onyesha lugha yangu</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Anwani ya seva (acha tupu kwa chaguo-msingi)</string>
     <string name="optional">(si lazima)</string>
     <string name="load_models">Pakia mifano</string>
+    <string name="reload_list">Onyesha upya orodha</string>
+    <string name="key_shared">Tupu: hutumia ufunguo wako wa %1$s</string>
     <string name="no_models">Mtoa huduma hakuorodhesha mifano yoyote.</string>
     <string name="tap_model">Gusa muundo ili uutumie.</string>
     <string name="google_note">Bure, hakuna ufunguo. Ikiwa Google inasema \"maombi mengi\" (inapunguza mitandao yenye shughuli nyingi), kitafsiri simu huchukua muda.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Hakuna manukuu yaliyopatikana. Washa manukuu katika programu ya video (kwa mfano Sauti na Manukuu katika Netflix): Subtwin huyasoma kutoka kwenye skrini na hawezi kuyaongeza.</string>
     <string name="note_no_subs_yt">Hakuna manukuu yaliyopatikana. Gusa CC katika kichezaji cha YouTube ili kukiwasha: Subtwin anazisoma kutoka kwenye skrini na hawezi kuziongeza.</string>
     <string name="voice_fallback">%1$s hakujibu (%2$s). Sauti ya simu yako yenyewe inasomeka kwa sasa, na Subtwin inajaribu %1$s tena baada ya dakika moja.</string>
+    <string name="note_live_yt">Hii ni video ya moja kwa moja. Subtwin haitumii manukuu ya moja kwa moja, ni video ambazo tayari zina manukuu pekee.</string>
+    <string name="note_live_maybe">Video za moja kwa moja hazitumiki.</string>
     <string name="tab_about">Kuhusu</string>
     <string name="sw_card_pause">Sitisha video wakati kadi ya neno imefunguliwa</string>
     <string name="sw_shadow_pause">Sitisha baada ya kila mstari (kuirudia)</string>
     <string name="pause_hint">Zote mbili hutumia uchezaji na kusitisha programu ya video, kama vile vitufe vya vipokea sauti vinavyobanwa kichwani. Bonyeza cheza katika programu ya video ili kuendelea.</string>
     <string name="apps_title">Programu</string>
     <string name="apps_hint">Zima Subtwin kwa programu moja na uiwashe kwa zingine.</string>
+    <string name="social_title">Programu za kijamii</string>
+    <string name="social_hint">Zimezimwa hadi uziwashe, kwa sababu programu hizi pia zina ujumbe na maoni. Zikiwashwa, Subtwin husoma skrini ndani yake wakati tu video imejaza skrini: Reels kwenye Instagram, video zilizofunguliwa kwenye skrini nzima katika Facebook na X.</string>
     <string name="style_title">Mtindo wa mstari</string>
     <string name="style_default">Chaguomsingi</string>
     <string name="style_cinema">Sinema</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Maoni</string>
     <string name="about_feedback">Je, umepata mdudu au una wazo? Tuandikie, huenda moja kwa moja kwa msanidi programu.</string>
     <string name="about_feedback_btn">Tuma maoni</string>
-    <string name="support_title">Usaidizi Subtwin</string>
-    <string name="support_body">Subtwin ni bure na hukaa bila malipo. Ikikusaidia kujifunza, kidokezo kidogo huifanya iendelee.</string>
+    <string name="tab_support">Changia</string>
+    <string name="support_title">Unga mkono Subtwin</string>
+    <string name="support_body">Subtwin ni bure na itabaki bure, bila matangazo na bila akaunti. Ikiwa inakusaidia kujifunza, unaweza kuunga mkono uundaji wake kwa mchango mdogo.</string>
+    <string name="support_body_play">Subtwin ni bure na itabaki bure, bila matangazo na bila akaunti. Ikiwa inakusaidia kujifunza, unaweza kuiunga mkono kwa dakika moja: ipe ukadiriaji, au mwambie rafiki anayejifunza lugha. Hivyo ndivyo wengine huipata.</string>
+    <string name="support_rate">Kadiria kwenye Google Play</string>
+    <string name="support_share">Shiriki Subtwin</string>
+    <string name="support_share_text">Ninajifunza lugha kwa Subtwin: manukuu mawili kwa wakati mmoja kwenye YouTube, Netflix na zaidi. Ni bure. %1$s</string>
     <string name="about_credits_title">Mikopo</string>
     <string name="about_credits">Kamusi ya Kichina: CC-CEDICT (CC BY-SA 4.0). HSK viwango: Kamilisha HSK Msamiati. Utambuzi wa maandishi na mtafsiri wa nje ya mtandao: Google ML Kit, kwenye simu.</string>
     <string name="word_add_title">Ongeza neno</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Imezimwa: mtafsiri wa simu wa nje ya mtandao pekee husaidia. Imewashwa: Google pia hupokea mstari, bure na bila ufunguo.</string>
     <string name="word_reading">Matamshi</string>
     <string name="phone_voice_settings">Mipangilio ya sauti ya simu</string>
+    <string name="ocr_script_mine">Kisomaji cha simu hakiwezi kusoma manukuu ya lugha hii (%1$s). Washa manukuu ya lugha unayojifunza, au chagua kisomaji cha AI hapo juu.</string>
+    <string name="note_letters">Kisomaji cha simu hakijui herufi hizi (%1$s). Washa manukuu ya lugha nyingine, au chagua kisomaji cha AI kwenye kichupo cha Anza cha Subtwin.</string>
     <string name="ocr_ai_no_model">Kisomaji hiki kinahitaji modeli ya AI. Chagua moja kwenye kichupo cha Tafsiri.</string>
     <string name="status_paused">Subtwin imesitishwa</string>
 </resources>
