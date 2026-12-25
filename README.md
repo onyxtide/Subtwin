@@ -314,7 +314,7 @@ Subtwin is free and stays free, with no ads and no account. If it helps you lear
 
 ## 📜 License
 
-Subtwin's code is under the [MIT License](LICENSE), which keeps the original copyright notice of Gythiro's project next to ours. The dictionary data in `vendor/zhdict/` keeps its own licenses (CC BY-SA 4.0 and LGPL 3.0+); see [vendor/zhdict/README.md](vendor/zhdict/README.md). Tesseract.js in `vendor/tesseract/` is under the Apache License 2.0.
+Subtwin's own code is under [MITNC-1.0](LICENSE). The parts that come from Gythiro's project stay under its [MIT License](LICENSES/MIT-Gythiro.txt). The dictionary data in `vendor/zhdict/` keeps its own licenses (CC BY-SA 4.0 and LGPL 3.0+); see [vendor/zhdict/README.md](vendor/zhdict/README.md). Tesseract.js in `vendor/tesseract/` is under the Apache License 2.0.
 
 ---
 
