@@ -1606,11 +1606,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Bu altyazılar ne $L$ ne de $N$ değil, $S$ dilindedir. Her satır iki kez çevrilir ($L$'e ve $N$'a), böylece AI modeliniz isteklerin iki katını alır ve alt satır gecikebilir. İpucu: varsa oynatıcıda $L$ altyazı seçin.",
+    "message": "Altyazılar dil çiftinizdeki dillerden ($L$, $N$) hiçbirinde değil, bu yüzden her satır iki kez çevriliyor. Varsa bu ikisinden birindeki altyazıları seçin. Yapay zeka sağlayıcınız iki kat ücret alabilir.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1620,11 +1617,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Bu altyazılar ne $L$ ne de $N$ değil, $S$ dilindedir. Her satır iki kez çevrilir ($L$'e ve $N$'a), böylece alt satır biraz gecikebilir. İpucu: varsa oynatıcıda $L$ altyazı seçin.",
+    "message": "Altyazılar dil çiftinizdeki dillerden ($L$, $N$) hiçbirinde değil, bu yüzden her satır iki kez çevriliyor. Varsa bu ikisinden birindeki altyazıları seçin.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

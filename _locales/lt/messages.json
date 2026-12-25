@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Šie subtitrai yra $S$, nei $L$, nei $N$. Kiekviena eilutė verčiama du kartus (į $L$ ir į $N$), todėl jūsų AI modelis gauna dvigubai daugiau užklausų, o apatinė eilutė gali vėluoti. Patarimas: grotuve pasirinkite $L$ subtitrus, jei tokių yra.",
+    "message": "Subtitrai nėra nė viena iš jūsų poros kalbų ($L$, $N$), todėl kiekviena eilutė verčiama du kartus. Jei yra, pasirinkite subtitrus viena iš šių dviejų kalbų. Jūsų DI teikėjas gali apmokestinti dvigubai.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Šie subtitrai yra $S$, nei $L$, nei $N$. Kiekviena eilutė išversta du kartus (į $L$ ir į $N$), todėl apatinė eilutė gali šiek tiek atsilikti. Patarimas: grotuve pasirinkite $L$ subtitrus, jei tokių yra.",
+    "message": "Subtitrai nėra nė viena iš jūsų poros kalbų ($L$, $N$), todėl kiekviena eilutė verčiama du kartus. Jei yra, pasirinkite subtitrus viena iš šių dviejų kalbų.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

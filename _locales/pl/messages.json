@@ -1606,11 +1606,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Te napisy są w języku $S$, a nie $L$ ani $N$. Każda linia jest tłumaczona dwukrotnie (na $L$ i na $N$), więc Twój model AI otrzymuje dwukrotnie więcej żądań, a dolna linia może być opóźniona. Wskazówka: wybierz w odtwarzaczu $L$ napisów, jeśli takie istnieją.",
+    "message": "Napisy nie są w żadnym języku z Twojej pary ($L$, $N$), więc każda linijka jest tłumaczona dwa razy. Jeśli są dostępne, wybierz napisy w jednym z nich. Twój dostawca AI może naliczyć podwójną opłatę.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1620,11 +1617,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Te napisy są w języku $S$, a nie $L$ ani $N$. Każda linia jest tłumaczona dwukrotnie (na $L$ i na $N$), więc dolna linia może być nieco opóźniona. Wskazówka: wybierz w odtwarzaczu $L$ napisów, jeśli takie istnieją.",
+    "message": "Napisy nie są w żadnym języku z Twojej pary ($L$, $N$), więc każda linijka jest tłumaczona dwa razy. Jeśli są dostępne, wybierz napisy w jednym z nich.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

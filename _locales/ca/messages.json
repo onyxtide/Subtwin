@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Aquests subtítols es troben a $S$, ni a $L$ ni a $N$. Cada línia es tradueix dues vegades (a $L$ i a $N$), de manera que el vostre model d'IA rep el doble de sol·licituds i la línia inferior es pot retardar. Consell: trieu $L$ subtítols al reproductor si n'hi ha.",
+    "message": "Els subtítols no són en cap llengua de la teva parella ($L$, $N$), així que cada línia es tradueix dues vegades. Tria subtítols en una de les dues si n'hi ha. El teu proveïdor d'IA et pot cobrar el doble.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Aquests subtítols es troben a $S$, ni a $L$ ni a $N$. Cada línia es tradueix dues vegades (a $L$ i a $N$), de manera que la línia inferior es pot endarrerir una mica. Consell: trieu $L$ subtítols al reproductor si n'hi ha.",
+    "message": "Els subtítols no són en cap llengua de la teva parella ($L$, $N$), així que cada línia es tradueix dues vegades. Tria subtítols en una de les dues si n'hi ha.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

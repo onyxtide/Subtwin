@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Manukuu haya yako katika $S$, si $L$ wala $N$. Kila mstari umetafsiriwa mara mbili (katika $L$ na kwa $N$), kwa hivyo muundo wako wa AI unapata maombi mara mbili na laini ya chini inaweza kubaki. Kidokezo: chagua manukuu $L$ katika kichezaji ikiwa yapo.",
+    "message": "Manukuu hayako katika lugha yoyote ya jozi yako ($L$, $N$), kwa hivyo kila mstari unatafsiriwa mara mbili. Chagua manukuu katika moja ya hizo mbili kama yapo. Mtoa huduma wako wa AI anaweza kukutoza mara mbili.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Manukuu haya yako katika $S$, si $L$ wala $N$. Kila mstari umetafsiriwa mara mbili (katika $L$ na $N$), hivyo mstari wa chini unaweza kubaki kidogo. Kidokezo: chagua manukuu $L$ katika kichezaji ikiwa yapo.",
+    "message": "Manukuu hayako katika lugha yoyote ya jozi yako ($L$, $N$), kwa hivyo kila mstari unatafsiriwa mara mbili. Chagua manukuu katika moja ya hizo mbili kama yapo.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

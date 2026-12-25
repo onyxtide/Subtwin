@@ -380,6 +380,16 @@ function makeLane(opts) {
     // late. The own-key translate lane has it too: its urgent queue still
     // travels as one batch, so several visible cues share a request.
     urgentSlot: !!opts.urgentSlot,
+    // Subtitles in neither language of the pair need two answers per line, one
+    // into each, and one request carries one target: sent one after the other
+    // the second line always came a whole answer late. With this the other
+    // language's urgent jobs travel beside the first one's.
+    twoTargets: !!opts.twoTargets,
+    urgentTarget: "",                  // what the first urgent pump is asking for
+    // How far ahead of its pace a line on screen may be sent. What it borrows
+    // is added to the next wait, so the pace over time stays minIntervalMs;
+    // after a refusal nothing is lent.
+    borrowMs: opts.borrowMs || 0,
     persistKey: opts.persistKey || "",
     gateUntil: 0,
     backoffMs: 0,
@@ -399,14 +409,19 @@ function makeLane(opts) {
     // what they do not share is the wait for each other's request.
     pumping: false,
     pumpingUrgent: false,
+    pumpingOther: false,
     pumpingNormal: false
   };
 }
 
-// gtx: one text per request, 1.2s spacing, the tuned 3.4 numbers, unchanged.
+// gtx: one text per request, 1.2s spacing, the tuned 3.4 numbers. A line whose
+// subtitles are in neither language of the pair is two requests, and where the
+// lines are read off the screen nothing can be fetched ahead: 1.2s apart, the
+// second one landed as the line went away. So one line's worth may be borrowed.
 const gtxLane = makeLane({
   id: "gtx",
   minIntervalMs: 1200,
+  borrowMs: 2400,
   backoffBaseMs: 2000,
   backoffMaxMs: 60000,
   backoffShedMs: 8000,             // deep backoff: refuse prefetch outright
@@ -434,6 +449,7 @@ const byoLane = makeLane({
   // a summary already on its way: each of those can take a slow model tens of
   // seconds, and the line would be long gone.
   urgentSlot: true,
+  twoTargets: true,
   send: byoSend
 });
 
@@ -570,7 +586,7 @@ function noteByoStatus(code) {
 // still running and will drain its own queue. Rejecting its jobs too would turn
 // one pump's crash into lines the other pump was about to speak.
 function flushLane(lane, why, only) {
-  const jobs = only === "urgent" ? lane.qUrgent.splice(0)
+  const jobs = only === "urgent" || only === "other" ? lane.qUrgent.splice(0)
     : only === "normal" ? lane.qNormal.splice(0)
     : lane.qUrgent.splice(0).concat(lane.qNormal.splice(0));
   for (const job of jobs) job.reject(tag(new Error(why || "flushed"), { stale: true }));
@@ -667,6 +683,13 @@ function enqueue(lane, job) {
   // Each kind wakes its own pump on a lane that keeps a slot for the watched
   // line; everywhere else one pump drains both queues, urgent first.
   pump(lane, lane.urgentSlot ? (job.urgent ? "urgent" : "normal") : "");
+  if (lane.twoTargets && job.urgent && lane.pumpingUrgent) pump(lane, "other");
+}
+
+// The jobs one pump may take. "other" leaves alone what the first urgent pump
+// is on (its language's next lines ride with it, in one request).
+function pumpTakes(lane, only) {
+  return only === "other" ? (j) => !!lane.urgentTarget && j.targetLang !== lane.urgentTarget : () => true;
 }
 
 // Take the next batch: the head job decides the target language (one request
@@ -674,11 +697,15 @@ function enqueue(lane, job) {
 // Non-matching jobs stay queued and form the next batch: the head is always
 // consumed, so the pump cannot spin.
 function takeBatch(lane, only) {
-  const queues = only === "urgent" ? [lane.qUrgent]
+  const queues = only === "urgent" || only === "other" ? [lane.qUrgent]
     : only === "normal" ? [lane.qNormal]
     : [lane.qUrgent, lane.qNormal];
+  const mine = pumpTakes(lane, only);
   let head = null;
-  for (const q of queues) { if ((head = q.shift())) break; }
+  for (const q of queues) {
+    const at = q.findIndex(mine);
+    if (at >= 0) { head = q.splice(at, 1)[0]; break; }
+  }
   if (!head) return [];
   const batch = [head];
   // A solo job carries its own sender (aligned mode): one sentence per
@@ -713,10 +740,12 @@ function takeBatch(lane, only) {
 // keeps a slot for the watched line: see makeLane.
 async function pump(lane, only) {
   const flag = only === "urgent" ? "pumpingUrgent"
+    : only === "other" ? "pumpingOther"
     : only === "normal" ? "pumpingNormal" : "pumping";
   if (lane[flag]) return;
   lane[flag] = true;
   const pending = () => (only === "urgent" ? lane.qUrgent.length
+    : only === "other" ? lane.qUrgent.some(pumpTakes(lane, only))
     : only === "normal" ? lane.qNormal.length
     : lane.qUrgent.length + lane.qNormal.length);
   try {
@@ -725,21 +754,26 @@ async function pump(lane, only) {
     while (pending()) {
       // A loop, not an if: the other pump may have been asleep on this same
       // deadline, woken first, and armed a new one on its way out.
-      for (let wait = lane.gateUntil - Date.now(); wait > 0;
-           wait = lane.gateUntil - Date.now()) {
+      const lent = () => (lane.qUrgent.length && !lane.backoffMs ? lane.borrowMs : 0);
+      for (let wait = lane.gateUntil - lent() - Date.now(); wait > 0;
+           wait = lane.gateUntil - lent() - Date.now()) {
         await sleep(wait);
       }
       // Batching lane, nothing urgent pending: wait briefly for neighbours so
       // prefetch travels in one paid request instead of eight.
       // (With a slot of its own the watched line is not in this queue, so it is
       // neither held up here nor a reason to send the prefetch in crumbs.)
-      if (lane.coalesceMs && only !== "urgent" && (only === "normal" || !lane.qUrgent.length) &&
+      if (lane.coalesceMs && only !== "urgent" && only !== "other" && (only === "normal" || !lane.qUrgent.length) &&
           lane.qNormal.length < lane.maxBatch) {
         await sleep(lane.coalesceMs);
       }
       const batch = takeBatch(lane, only);
       if (!batch.length) break;
-      lane.gateUntil = Date.now() + lane.minIntervalMs;
+      if (only === "urgent" && lane.twoTargets) {
+        lane.urgentTarget = batch[0].targetLang || "";
+        if (lane.qUrgent.some(pumpTakes(lane, "other"))) pump(lane, "other");
+      }
+      lane.gateUntil = Math.max(Date.now(), lane.borrowMs ? lane.gateUntil : 0) + lane.minIntervalMs;
       // Which backoff episode this send belongs to: read before the request and
       // compared after it, so a second reply carrying the SAME refusal does not
       // double a backoff the first one already doubled. Reading a field cannot
@@ -802,6 +836,7 @@ async function pump(lane, only) {
     flushLane(lane, "pump failed: " + ((err && err.message) || err), only);
   } finally {
     lane[flag] = false;
+    if (only === "urgent") lane.urgentTarget = "";
   }
 }
 
@@ -1718,20 +1753,50 @@ function batchContext(batch) {
   const asked = new Set(batch.map((j) => j.text));
   return ctx.filter((c) => !asked.has(c.s));
 }
-function contextBlock(ctx, lang) {
+function contextBlock(ctx, lang, targetLang) {
   if (!ctx || !ctx.length) return "";
+  // An earlier answer in the wrong language must not be shown as the example
+  // to follow: a small model then goes on in it.
+  ctx = ctx.map((c) => (c.t && !lineHolds(c.t, targetLang) ? { s: c.s } : c));
   return "\nThe lines just before these in the same video, for context only. Never " +
     "translate, repeat or number them. Use them to tell who speaks to whom, to " +
     "settle pronouns, gender and formality, and to keep names and terms as they " +
     "were translated before:\n" +
     ctx.map((c) => "Earlier: " + c.s + (c.t ? "\nIn " + lang + ": " + c.t : "")).join("\n");
 }
+// The last thing the model reads before the lines. Small models (Gemini
+// Flash-Lite and its like) drift into English, or into the language of the
+// lines before, when the target is named only once at the top.
+function targetRule(lang, strict) {
+  return (strict ? "\nIMPORTANT: the last answer was not in " + lang + "." : "") +
+    "\nWrite every line in " + lang + " and in no other language, whatever language the input is in.";
+}
+// Is this answer in the target language, as far as its letters can tell? Only
+// what is certain counts: a target with a writing system of its own whose
+// letters are missing, or a Latin one answered in Greek, Chinese, Arabic...
+// Names stay Latin, so one or two Latin words are never accused.
+function lineHolds(text, targetLang) {
+  const base = String(targetLang || "").split("-")[0].toLowerCase();
+  if (!base || base === "sr") return true;          // Serbian is written both ways
+  const own = SUM_SCRIPTS[base] || /\p{Script=Latin}/u;
+  const s = String(text || "");
+  let mine = 0, latin = 0, other = 0;
+  for (const ch of s) {
+    if (own.test(ch)) mine++;
+    else if (/\p{Script=Latin}/u.test(ch)) latin++;
+    else if (/\p{L}/u.test(ch)) other++;
+  }
+  if (latin < 8 || s.trim().split(/\s+/).length < 3) latin = 0;
+  if (other < 4) other = 0;
+  return !(latin + other) || mine / (mine + latin + other) >= 0.3;
+}
+
 // DeepL's context is plain source text.
 function contextText(ctx) {
   return (ctx || []).map((c) => c.s).join(" ");
 }
 
-function alignedMessages(texts, targetLang, ctx) {
+function alignedMessages(texts, targetLang, ctx, strict) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const n = texts.length;
   const system =
@@ -1746,7 +1811,8 @@ function alignedMessages(texts, targetLang, ctx) {
     "- No notes, no markdown. Keep names and numbers as-is. Spoken register.\n" +
     SOURCE_RULES +
     NO_DASH_RULE +
-    contextBlock(ctx, lang);
+    contextBlock(ctx, lang, targetLang) +
+    targetRule(lang, strict);
   return [
     { role: "system", content: system },
     { role: "user", content: packNumbered(texts) }
@@ -1757,7 +1823,12 @@ function alignedMessages(texts, targetLang, ctx) {
 // Deliberately does NOT split-and-retry: halving the sentence would destroy the
 // alignment this mode exists for. The caller falls back to one whole line.
 async function llmAligned(texts, targetLang, target, ctx) {
-  return llmOnce(texts, targetLang, target, { aligned: true, ctx });
+  const out = await llmOnce(texts, targetLang, target, { aligned: true, ctx });
+  if (!out || lineHolds(out.join(" "), targetLang)) return out;
+  // The wrong language: asked once more, without the earlier lines.
+  let again = null;
+  try { again = await llmOnce(texts, targetLang, target, { aligned: true, strict: true }); } catch (_e) { /* keep the first */ }
+  return again && lineHolds(again.join(" "), targetLang) ? again : out;
 }
 
 async function byoAlignedSend(texts, targetLang, ctx) {
@@ -1895,7 +1966,7 @@ function unpackGrouped(raw, groups) {
   return out;
 }
 
-function llmMessages(texts, targetLang, ctx) {
+function llmMessages(texts, targetLang, ctx, strict) {
   const lang = LANG_NAMES[targetLang] || targetLang;
   const system =
     "You translate video subtitles. Translate each numbered input line into " + lang + ".\n" +
@@ -1906,7 +1977,8 @@ function llmMessages(texts, targetLang, ctx) {
     "- Keep names, numbers and code as-is. Natural spoken register, no honorific padding.\n" +
     SOURCE_RULES +
     NO_DASH_RULE +
-    contextBlock(ctx, lang);
+    contextBlock(ctx, lang, targetLang) +
+    targetRule(lang, strict);
   return [
     { role: "system", content: system },
     { role: "user", content: packNumbered(texts) }
@@ -1979,9 +2051,6 @@ function anthropicText(data) {
 // Request fields a server refused for one model, learned from its own 400s:
 // endpoint|model -> { noTemp, effort }. Lives as long as the worker does.
 const llmParamFix = new Map();
-function isOpenAiHost(endpoint) {
-  try { return new URL(endpoint).hostname === "api.openai.com"; } catch (_e) { return false; }
-}
 // OpenAI's reasoning models think before every answer unless told not to:
 // seconds per subtitle line, and a 400 for any temperature but 1. GPT-5.1 and
 // later (GPT-6 included) take "none"; the first GPT-5 models take "minimal".
@@ -1993,16 +2062,58 @@ function openAiEffort(model) {
   if (/^gpt-5(?:-|$)/.test(id)) return "minimal";
   return "";
 }
-// GPT-OSS (on Groq and elsewhere) reasons too, and takes "low": enough for a
-// subtitle line, and the answer is not spent on thinking.
-function defaultEffort(target) {
-  if (isOpenAiHost(target.endpoint)) return openAiEffort(target.model);
-  return /gpt-oss/i.test(String(target.model || "")) ? "low" : "";
+// Most providers' models now think before they answer unless told not to, some
+// at the highest level: seconds of waiting (and paid tokens) for a subtitle
+// line that needs none. What each one takes to stop, or to think as little as
+// it can, per its own documentation (read 2026-12-25):
+//   Gemini    ai.google.dev/gemini-api/docs/openai: "none" only on 2.5 Flash;
+//             "minimal" on Flash and Flash-Lite 3 to 3.6; 3.8 and 4 take "low"
+//   xAI       docs.x.ai, Reasoning: "none" on grok-4.3 only, the later ones
+//             default to "high" and go down to "low"
+//   DeepSeek  thinking on by default, thinking.type "disabled" turns it off
+//   Kimi      K3 defaults to "max" and takes "low"; K2.5 and K2.6 can be
+//             switched off; K2.7 Code always thinks
+//   GLM       5.3 and later always think and take "low"; 4.5 to 5.2 switch off
+//   OpenRouter  reasoning.effort, "none" where the model allows it
+// GPT-OSS (on Groq and elsewhere) takes "low". Everything else is left alone,
+// and a refusal by name is corrected by chatFixFor below.
+function thinkingFor(target) {
+  const model = String(target.model || "").toLowerCase().replace(/^models\//, "");
+  let host = "";
+  try { host = new URL(target.endpoint).hostname; } catch (_e) { /* no endpoint yet */ }
+  const at = (h) => host === h || host.endsWith("." + h);
+  if (host === "api.openai.com") return { effort: openAiEffort(target.model) };
+  if (host === "openrouter.ai") return { effort: /gpt-oss/.test(model) ? "low" : "none" };
+  if (/gpt-oss/.test(model)) return { effort: "low" };
+  if (host === "generativelanguage.googleapis.com") {
+    if (!/^gemini-/.test(model) || /^gemini-[12]\.0/.test(model)) return {};
+    if (/^gemini-2\.5/.test(model)) return { effort: /pro/.test(model) ? "low" : "none" };
+    return { effort: /^gemini-3(?:\.[0-6])?-flash/.test(model) ? "minimal" : "low" };
+  }
+  if (host === "api.x.ai") {
+    if (/^grok-4\.3/.test(model)) return { effort: "none" };
+    return /^grok-(?:[23]|4-)|non-reasoning/.test(model) || !/^grok-/.test(model) ? {} : { effort: "low" };
+  }
+  if (host === "api.deepseek.com") return { off: true };
+  if (at("moonshot.cn") || at("moonshot.ai")) {
+    return /^kimi-k3/.test(model) ? { effort: "low" } : /^kimi-k2\.[56](?!.*code)/.test(model) ? { off: true } : {};
+  }
+  if (at("bigmodel.cn") || at("z.ai")) {
+    const v = /^glm-(\d+)(?:\.(\d+))?/.exec(model);
+    const n = v ? +v[1] + (+(v[2] || 0)) / 10 : 0;
+    return n >= 5.3 ? { effort: "low" } : n >= 4.5 ? { off: true } : {};
+  }
+  return {};
 }
 function chatBody(target, messages, fix) {
   const body = { model: target.model, messages, stream: false };
-  const effort = fix && fix.effort !== undefined ? fix.effort : defaultEffort(target);
-  if (effort) body.reasoning_effort = effort;
+  const think = thinkingFor(target);
+  const effort = fix && fix.effort !== undefined ? fix.effort : think.effort;
+  if (effort) {
+    if (/^https:\/\/openrouter\.ai\//.test(String(target.endpoint || ""))) body.reasoning = { effort };
+    else body.reasoning_effort = effort;
+  }
+  if (think.off && !(fix && fix.noOff)) body.thinking = { type: "disabled" };
   if (!(fix && fix.noTemp)) body.temperature = 0.2;
   return Object.assign(body, target.provider.extraBody || {});
 }
@@ -2015,8 +2126,12 @@ function chatFixFor(detail, body, fix) {
   if (/temperature/i.test(d) && "temperature" in body) {
     return Object.assign({}, fix, { noTemp: true });
   }
-  if (/reasoning[_ ]?effort/i.test(d) && body.reasoning_effort) {
-    return Object.assign({}, fix, { effort: body.reasoning_effort === "none" ? "minimal" : "" });
+  if (/reasoning|thinking/i.test(d)) {
+    if (body.thinking) return Object.assign({}, fix, { noOff: true });
+    // The next level up, and in the end the server's own default.
+    const now = body.reasoning_effort || (body.reasoning && body.reasoning.effort);
+    const next = { none: "minimal", minimal: "low", low: "" }[now];
+    if (next !== undefined) return Object.assign({}, fix, { effort: next });
   }
   return null;
 }
@@ -2026,12 +2141,13 @@ function chatFixFor(detail, body, fix) {
 // opts.messages override the prompt entirely (export's grouped protocol)
 // opts.unpack   override the reply parser to match those messages
 // opts.ctx      earlier lines for context (cleanContext shape)
+// opts.strict   the answer before this one was in the wrong language: say so
 async function llmOnce(texts, targetLang, target, opts) {
   const bareOk = !!(opts && opts.bareOk);
   const ctx = (opts && opts.ctx) || null;
   const messages = (opts && opts.messages) ? opts.messages
-    : (opts && opts.aligned) ? alignedMessages(texts, targetLang, ctx)
-    : llmMessages(texts, targetLang, ctx);
+    : (opts && opts.aligned) ? alignedMessages(texts, targetLang, ctx, opts.strict)
+    : llmMessages(texts, targetLang, ctx, opts && opts.strict);
   const anthropic = isAnthropicApi(target.provider, target.endpoint);
   // extraBody carries provider-specific switches (see providers.js): notably
   // DashScope's enable_thinking:false, worth ~4x on latency.
@@ -2065,7 +2181,7 @@ async function llmOnce(texts, targetLang, target, opts) {
       await throwForStatus(res, "llm");
       break;
     } catch (err) {
-      const next = !anthropic && attempt < 3 && err && err.code === "badRequest"
+      const next = !anthropic && attempt < 5 && err && err.code === "badRequest"
         ? chatFixFor(err.detail, body, fix) : null;
       if (!next) throw err;
       llmParamFix.set(fixKey, next);
@@ -2112,13 +2228,29 @@ async function llmOnce(texts, targetLang, target, opts) {
   return null;
 }
 
+// Lines that came back in the wrong language are asked for once more, on their
+// own and without the earlier lines, and only an answer that holds replaces
+// the first: a line of nothing but names is allowed to look foreign.
+async function holdToTarget(out, texts, targetLang, target) {
+  const bad = out.map((_v, i) => i).filter((i) => !lineHolds(out[i], targetLang));
+  if (!bad.length) return out;
+  let again = null;
+  try {
+    again = await llmOnce(bad.map((i) => texts[i]), targetLang, target,
+      { bareOk: bad.length === 1, strict: true });
+  } catch (_e) { /* the first answer is paid for and stays */ }
+  const fixed = out.slice();
+  if (again) bad.forEach((i, k) => { if (again[k] && lineHolds(again[k], targetLang)) fixed[i] = again[k]; });
+  return fixed;
+}
+
 // Shape failure is not a transport failure: halve the batch and retry, down to
 // a single line, before giving up. A 200ms gap keeps the split from bursting
 // past the lane's pacing.
 async function llmTranslate(texts, targetLang, target, ctx) {
   if (!texts.length) return [];
   const out = await llmOnce(texts, targetLang, target, { bareOk: texts.length === 1, ctx });
-  if (out) return out;
+  if (out) return holdToTarget(out, texts, targetLang, target);
   if (texts.length === 1) {
     throw tag(new Error("llm line shape"), { badShape: true, code: "badShape" });
   }
@@ -2157,7 +2289,8 @@ function exportMessages(groups, targetLang, ctx) {
     "- Every line must be non-empty. No notes, no markdown.\n" +
     "- Keep names, numbers and code as-is. Natural spoken register.\n" +
     NO_DASH_RULE +
-    contextBlock(ctx, lang);
+    contextBlock(ctx, lang, targetLang) +
+    targetRule(lang);
   return [
     { role: "system", content: system },
     { role: "user", content: packGrouped(groups) }
