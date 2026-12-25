@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · HBO Max · MUBI �
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.10.0. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Meta (Instagram, Facebook) or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.10.1. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Meta (Instagram, Facebook) or Google.
 
 ## 🆕 New in 1.10
 
@@ -33,9 +33,17 @@ How the new sites work:
 | X, Facebook | The video's own captions, often automatic. Captions inside the picture can be read as well. |
 | Instagram | Instagram gives no caption file, so only captions inside the picture, once you turn on *Read subtitles in the picture* in the player menu. |
 
-Facebook was checked on the real site. HBO Max, MUBI, Cinobo, MasterClass and X were checked on imitation pages built like their players, and Instagram's reels need an account we could not test with, so if something is off there, please [tell us](https://github.com/onyxtide/Subtwin/issues).
+Facebook and HBO Max were tried on the real sites. MUBI, Cinobo, MasterClass and X were checked on imitation pages built like their players, and Instagram's reels need an account we could not test with, so if something is off there, please [tell us](https://github.com/onyxtide/Subtwin/issues).
 
 <img src="docs/screenshot-sites.png" width="560" alt="The Sites page in Subtwin's settings: seven sites that are always ready and seven more, each with a switch and a line about where its subtitles come from">
+
+**Fixed in 1.10.1**
+
+- **Two languages on HBO Max, whatever subtitles you pick.** On the sites where Subtwin reads the lines off the player (HBO Max, MUBI, Cinobo), it did not know which language they were in. With subtitles in your own language you got one line, and with any other you got that language instead of the one you are learning. It now recognises the language from the lines and always shows your pair.
+- **A clear word about double translation.** When the subtitles are in neither language of your pair, each line is translated twice. The notice now says so in plain words, tells you to pick one of the two if you can, and warns that your AI provider may charge double. It goes away once you do.
+- **− and + make both lines larger.** The popup has the same two buttons as the player menu. They move both lines, and a learning line that was the smaller one catches up.
+- **Smaller AI models keep to your pair.** Models like Gemini Flash Lite sometimes answered in English or in the wrong language of the pair. The language is now the last thing they are told, an answer in the wrong writing is asked for once more, and earlier wrong lines are no longer given to them as an example.
+- **Less waiting.** Subtwin now asks each provider's model to think as little as it can before answering, and some think at length unless told not to. On sites read off the player a line is sent sooner, and when both languages are needed they are asked for side by side.
 
 **Fixed in 1.10.0**
 
@@ -43,7 +51,8 @@ Facebook was checked on the real site. HBO Max, MUBI, Cinobo, MasterClass and X 
 - **Live channels.** `youtube.com/@channel/live` addresses are recognised as the video they show.
 - **Review link.** "Write a review" in the popup opens Subtwin's own page in the Chrome Web Store.
 
-## New in 1.9
+<details>
+<summary>New in 1.9</summary>
 
 | | |
 |---|---|
@@ -67,7 +76,10 @@ Facebook was checked on the real site. HBO Max, MUBI, Cinobo, MasterClass and X 
 - **Popup.** The preview shows the two languages you picked (it showed the same English sentence twice for English readers), and it stays in view while you style the lines, as does the header. "No subtitle track found" now shows with a translation engine picked by hand too.
 - **Settings.** Getting started asks for both languages, and Translation languages begins with them. Long word lists open faster and the keyboard keeps its place in them. Adding a word that is on the other list keeps its meaning and sentence. A star pressed twice no longer leaves a word card behind.
 
-## New in 1.8
+</details>
+
+<details>
+<summary>New in 1.8</summary>
 
 | | |
 |---|---|
@@ -120,6 +132,8 @@ When you update, Chrome asks for permission to read the four new sites. Netflix,
 - **The second line under subtitles read from the picture.** After a video with English auto-captions, Chinese read from the picture was "translated" into Chinese and the line stayed empty. It now follows the language the reader reads, shows "…" while the translation is on its way, and starts the translation without the half-second typing wait.
 - **No flicker on bright frames.** One bright frame behind the text no longer blanks the line, and a line that leaves the picture while it is still being read is not painted afterwards.
 - **One sentence at a time on fast YouTube talkers.** With YouTube's own translation of auto-captions, the learning line could pile up three sentences over one fragment of the original. It now stops at a full stop in the translation, three fragments or about 16 words. Spoken Captions still read whole sentences.
+
+</details>
 
 <details>
 <summary>New in 1.7</summary>

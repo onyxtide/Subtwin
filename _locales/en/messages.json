@@ -1903,12 +1903,9 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "The subtitles are in neither language of your pair ($L$, $N$), so each line is translated twice. Choose subtitles in one of the two if there are any. Your AI provider may charge you double.",
     "description": "Player notice: subtitles in a third language, own AI model.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1918,12 +1915,9 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "These subtitles are in $S$, neither $L$ nor $N$. Each line is translated twice (into $L$ and into $N$), so the lower line can lag a little. Tip: pick $L$ subtitles in the player if there are any.",
+    "message": "The subtitles are in neither language of your pair ($L$, $N$), so each line is translated twice. Choose subtitles in one of the two if there are any.",
     "description": "Player notice: subtitles in a third language, free engine.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

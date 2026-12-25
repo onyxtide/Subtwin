@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Šie subtitri ir šādā valodā: $S$, ne $L$, ne $N$. Katra rindiņa tiek tulkota divreiz (valodā $L$ un $N$), tāpēc jūsu AI modelis saņem divreiz vairāk pieprasījumu, un apakšējā rinda var aizkavēties. Padoms: izvēlieties $L$ subtitrus atskaņotājā, ja tādi ir.",
+    "message": "Subtitri nav nevienā no jūsu pāra valodām ($L$, $N$), tāpēc katra rinda tiek tulkota divreiz. Ja ir pieejami, izvēlieties subtitrus vienā no abām. Jūsu MI pakalpojuma sniedzējs var iekasēt dubultu maksu.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Šie subtitri ir šādā valodā: $S$, ne $L$, ne $N$. Katra rindiņa tiek tulkota divreiz (valodā $L$ un $N$), tāpēc apakšējā rinda var nedaudz aizkavēties. Padoms: izvēlieties $L$ subtitrus atskaņotājā, ja tādi ir.",
+    "message": "Subtitri nav nevienā no jūsu pāra valodām ($L$, $N$), tāpēc katra rinda tiek tulkota divreiz. Ja ir pieejami, izvēlieties subtitrus vienā no abām.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

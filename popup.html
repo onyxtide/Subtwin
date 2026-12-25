@@ -378,6 +378,16 @@
           <button type="button" class="preset" data-preset="default" data-i18n="presetDefault">Default</button>
         </div>
       </div>
+      <!-- Both lines at once, like the row in the player's menu; the slider
+           below sets one line on its own. -->
+      <div class="row" id="bothSizeRow">
+        <span id="bothSizeLabel" data-i18n="menuSize">Subtitle size</span>
+        <span class="stepper" role="group" aria-labelledby="bothSizeLabel">
+          <button type="button" id="bothSizeDown" data-i18n-aria="menuSizeDown" aria-label="Smaller subtitles">&#8722;</button>
+          <b id="bothSizeV">24</b>
+          <button type="button" id="bothSizeUp" data-i18n-aria="menuSizeUp" aria-label="Larger subtitles">+</button>
+        </span>
+      </div>
       <div class="tabs" id="lineTabs" role="tablist" aria-label="字幕行" data-i18n-aria="lineTabsAria">
         <button class="tab" id="tab-trans" data-line="trans" type="button" role="tab"
                 aria-controls="lineEditor" aria-selected="true" data-i18n="tabTrans">译文</button>

@@ -1606,11 +1606,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Need subtiitrid on $S$ keeles, ei $L$ ega $N$. Iga rida tõlgitakse kaks korda (keeleks $L$ ja $N$), nii et teie tehisintellekti mudel saab kaks korda rohkem taotlusi ja alumine rida võib viivitada. Nõuanne: valige pleieris $L$ subtiitrit, kui neid on.",
+    "message": "Subtiitrid ei ole kummaski sinu keelepaari keeles ($L$, $N$), seega tõlgitakse iga rida kaks korda. Kui võimalik, vali subtiitrid ühes neist kahest. Sinu tehisintellekti pakkuja võib võtta topelttasu.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1620,11 +1617,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Need subtiitrid on $S$ keeles, ei $L$ ega $N$. Iga rida tõlgitakse kaks korda (keeles $L$ ja $N$ keelde), nii et alumine rida võib veidi hilineda. Nõuanne: valige pleieris $L$ subtiitrit, kui neid on.",
+    "message": "Subtiitrid ei ole kummaski sinu keelepaari keeles ($L$, $N$), seega tõlgitakse iga rida kaks korda. Kui võimalik, vali subtiitrid ühes neist kahest.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

@@ -1606,11 +1606,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Questi sottotitoli sono in $S$, né in $L$ né in $N$. Ogni riga viene tradotta due volte (in $L$ e in $N$), quindi il tuo modello di IA riceve il doppio delle richieste e la riga in basso può tardare. Consiglio: scegli i sottotitoli in $L$ nel player, se ci sono.",
+    "message": "I sottotitoli non sono in nessuna lingua della tua coppia ($L$, $N$), quindi ogni riga viene tradotta due volte. Scegli sottotitoli in una delle due, se ci sono. Il tuo fornitore di IA potrebbe addebitarti il doppio.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1620,11 +1617,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Questi sottotitoli sono in $S$, né in $L$ né in $N$. Ogni riga viene tradotta due volte (in $L$ e in $N$), quindi la riga in basso può tardare un po'. Consiglio: scegli i sottotitoli in $L$ nel player, se ci sono.",
+    "message": "I sottotitoli non sono in nessuna lingua della tua coppia ($L$, $N$), quindi ogni riga viene tradotta due volte. Scegli sottotitoli in una delle due, se ci sono.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

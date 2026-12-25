@@ -2658,8 +2658,18 @@ function applyPreset(id) {
   for (const k of Object.keys(p)) setKey(k, p[k]);
   bindLineControls();
 }
+// Minus and plus: both lines, and a learning line that stood smaller catches
+// up. The same rule as stepSizes in content.js (the player's menu).
+function stepBoth(dir) {
+  const clamp = (v) => Math.max(12, Math.min(48, v));
+  const own = clamp((Number(state.transSize) || 24) + 2 * dir);
+  setKey("origSize", Math.max(own, clamp((Number(state.origSize) || 22) + 2 * dir)));
+  setKey("transSize", own);
+  bindLineControls();
+}
 function bindLineControls() {
   const m = LINE[activeLine];
+  $("bothSizeV").textContent = state.origSize;
   $("lineShowLabel").textContent =
     t("lineShow", activeLine === "trans" ? "显示译文" : "显示原文");
   $("lineShow").checked = !!state[m.show];
@@ -3019,6 +3029,8 @@ function wire() {
     setKey(LINE[activeLine].font, e.target.value);
   });
   guardArrows($("lineFont"));
+  $("bothSizeDown").addEventListener("click", () => stepBoth(-1));
+  $("bothSizeUp").addEventListener("click", () => stepBoth(1));
   $("lineSize").addEventListener("input", (e) => {
     $("lineSizeV").textContent = e.target.value + "px";
     setKey(LINE[activeLine].size, +e.target.value);

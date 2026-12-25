@@ -452,6 +452,10 @@
   // bookkeeping
   let currentVideoId = videoIdFromLocation();
   let nocuesFallback = false;   // true once we've committed to scrape mode
+  // Scrape mode: the language the lines on screen are in, read off the lines
+  // (readLineLang). A code, "und" (neither language of the pair) or "" (open).
+  let seenLang = "";
+  let seenScript = "", seenRecent = [], seenVote = "";
   let blankRecoveries = 0;      // paced re-asks when the overlay stays empty
   let blankNextAt = 0;          // earliest next recovery (the pacing half)
   let rearmedForVideo = false;  // CC already force-toggled once for this video
@@ -771,6 +775,13 @@
         setTranslation("", "");
       }
       sendConfig();
+    }
+    // Lines read off the screen: the subtitles are the same ones, but what
+    // they are translated into may not be, so the line showing is done again.
+    if (pollTimer && (needRecue || "thirdLine" in changes)) {
+      if (seenLang === "und") seenLang = "";        // it was judged against the old pair
+      lastSource = "";
+      lastTransSource = "";
     }
     // A file of the reader's own stands in for the site's track: inject's
     // fresh capture is ignored for it, so the file is re-applied under the
@@ -1422,12 +1433,13 @@
     // Reading the site's caption layer or the picture: the track id left over
     // from before belongs to a track that is no longer on screen (an English
     // track tagged the OCR'd Chinese line "en", and pinyin hid itself). The
-    // built-in picture reader knows its language; nothing else here does.
+    // built-in picture reader knows its language; for the rest it is what the
+    // lines themselves say (seenLang).
     if (typeof id !== "string" && pollTimer && !fileActive()) {
       if (settings.ocrEngine !== "ai" && ocrSupplying() && globalThis.DS_OCR && DS_OCR.langOfTess) {
         return langTag(DS_OCR.langOfTess(ocrLangNow()));
       }
-      return "";
+      return langTag(seenLang);
     }
     const tid = typeof id === "string" ? id : cueTrackId;
     if (tid.indexOf("file:") === 0) {
@@ -1539,11 +1551,15 @@
     }
     sizeScaleNow = sizeScale();
   }
-  // The menu's A- and A+: both lines by the same step, so they keep their ratio.
+  // The menu's minus and plus: both lines, the learning line first. It is the
+  // one being read letter by letter (the other is the reader's own language),
+  // so where it stood smaller, as it did out of the box, it catches up.
+  // The popup has the same two buttons: keep popup.js stepBoth in step.
   function stepSizes(dir) {
     const clampSize = (v) => Math.max(RESIZE_MIN_PX, Math.min(RESIZE_MAX_PX, v));
-    settings.origSize = clampSize((Number(settings.origSize) || 22) + 2 * dir);
-    settings.transSize = clampSize((Number(settings.transSize) || 24) + 2 * dir);
+    const own = clampSize((Number(settings.transSize) || 24) + 2 * dir);
+    settings.origSize = Math.max(own, clampSize((Number(settings.origSize) || 22) + 2 * dir));
+    settings.transSize = own;
     if (overlay) { paintSizes(); applyPosition(); }
     extCall(() => chrome.storage.sync.set({ origSize: settings.origSize, transSize: settings.transSize }));
   }
@@ -1705,14 +1721,19 @@
         // Asked a moment later on purpose: the learning line is the one being
         // studied, so its request goes into the queue first (both are urgent,
         // the queue is first come first served).
-        queueMicrotask(() => {
+        const scraped = !!pollTimer;
+        const ask = () => {
           if (origWant !== src) return;
           nativeTranslate(src, true, (tr) => {
+            if (tr && scraped) fbRemember(src, tr, settings.targetLang);
             if (origWant !== src || !overlay || !origEl) return;
             if (tr && thirdLangMode()) paintOriginal(tr);
             else origEl.classList.remove("ytds-wait");
-          }, nativeContextBefore(activeCueIdx));
-        });
+          }, scraped ? fbContext(src, settings.targetLang) : nativeContextBefore(activeCueIdx));
+        };
+        // Lines read off the screen: the learning line's own request waits for
+        // the caption to settle (scheduleTranslate), so this one does too.
+        if (scraped) setTimeout(ask, settleMs() + 20); else queueMicrotask(ask);
       }
     }
     paintOriginal(next, waiting);
@@ -1740,10 +1761,13 @@
   // The situation itself, whatever the switch says: the player menu offers
   // its checkbox only then, since anywhere else it would do nothing.
   function thirdLangCase() {
-    // The picture and the site's caption layer are shown as read: no third line.
-    if (!settings.learnLang || pollTimer) return false;
+    if (!settings.learnLang) return false;
     if (cueSameLang || !learnIsTrans()) return false;
-    const tl = trackLang();
+    // The picture is shown as read: no third line. The site's own caption
+    // layer is subtitles like any other, once its language is known.
+    const scraped = pollTimer && !fileActive();
+    if (scraped && ocrSupplying()) return false;
+    const tl = scraped ? seenLang : trackLang();
     if (!tl || sameLangCode(tl, settings.targetLang)) return false;
     return !sameLangCode(settings.learnLang, settings.targetLang);
   }
@@ -3145,7 +3169,11 @@
   // one-press way back to a single translation.
   const thirdNoticeSeen = new Set();
   function maybeThirdLangNotice() {
-    if (!thirdLangMode() || fileActive()) return;
+    if (!thirdLangMode() || fileActive()) {
+      // The reader took the tip and picked other subtitles: it has done its job.
+      if (noticeEl && noticeEl.dataset.third) hideNotice();
+      return;
+    }
     const subs = trackLang();
     const combo = [subs, settings.learnLang, settings.targetLang].join("|");
     if (thirdNoticeSeen.has(combo)) return;
@@ -3154,13 +3182,14 @@
     const paid = settings.engine === "byo";
     const text = paid
       ? tsub("thirdLangNoticePaid", names,
-        "These subtitles are in $1$, neither $2$ nor $3$. Each line is translated twice (into $2$ and into $3$), so your AI model gets twice the requests and the lower line can lag. Tip: pick $2$ subtitles in the player if there are any.")
+        "The subtitles are in neither language of your pair ($2$, $3$), so each line is translated twice. Choose subtitles in one of the two if there are any. Your AI provider may charge you double.")
       : tsub("thirdLangNoticeFree", names,
-        "These subtitles are in $1$, neither $2$ nor $3$. Each line is translated twice (into $2$ and into $3$), so the lower line can lag a little. Tip: pick $2$ subtitles in the player if there are any.");
-    showNotice(text, {
+        "The subtitles are in neither language of your pair ($2$, $3$), so each line is translated twice. Choose subtitles in one of the two if there are any.");
+    showNotice(text, subs === "und" ? null : {
       label: tsub("thirdLangKeepOriginal", [names[0]], "Show $1$ instead (one translation)"),
       run: () => extCall(() => chrome.storage.sync.set({ thirdLine: "original" }))
     }, 20000);
+    if (noticeEl) noticeEl.dataset.third = "1";
   }
 
   // The learning line still on "…" well after its sentence began, more than
@@ -3187,7 +3216,7 @@
     try { return (u || chrome.i18n.getUILanguage() || "en").replace(/_/g, "-"); } catch (_e) { return "en"; }
   }
   function langName(code) {
-    if (!code) return "?";
+    if (!code || code === "und") return "?";
     let n = code;
     // The language, not the region: "Chinese", not "Chinese (China)".
     const base = String(code).split(/[-_]/)[0];
@@ -3204,6 +3233,10 @@
     } else if (ocrSupplying()) {
       src = ct("menuSrcOcr", "Source: subtitles read from the picture");
     } else if (cueList && cueList.length && cueTrackId) {
+      src = tsub("menuSrcPlatform", [SITE_NAME, langName(trackLang())],
+        "Source: $1$ subtitles ($2$)");
+    } else if (pollTimer && (seenLang || lastSource)) {
+      // Read off the site's own caption layer, line by line: subtitles too.
       src = tsub("menuSrcPlatform", [SITE_NAME, langName(trackLang())],
         "Source: $1$ subtitles ($2$)");
     } else if (liveNow()) {
@@ -3267,7 +3300,7 @@
       get: () => settings.thirdLine !== "original",
       set: (on) => (on ? "native" : "original") },
     { key: "size", label: () => ct("menuSize", "Subtitle size"), step: (dir) => stepSizes(dir),
-      value: () => String(settings.transSize), names: () => [
+      value: () => String(settings.origSize), names: () => [
         ct("menuSizeDown", "Smaller subtitles"), ct("menuSizeUp", "Larger subtitles")] },
     // Per site: the stored value is the whole map, this row flips its entry.
     { key: "ocrSites", label: () => ct("menuOcr", "Read subtitles in the picture"),
@@ -6946,22 +6979,37 @@
   }
   function fbRemember(s, t, tl) {
     const vid = currentVideoId || location.href;
-    const last = fbHistory[fbHistory.length - 1];
-    if (last && last.vid === vid && last.tl === tl && last.s === s) { last.t = t; last.at = Date.now(); return; }
+    const had = fbHistory.find((h) => h.vid === vid && h.tl === tl && h.s === s);
+    if (had) { had.t = t; had.at = Date.now(); return; }
     fbHistory.push({ vid, tl, s, t, at: Date.now() });
-    if (fbHistory.length > CTX_LINES) fbHistory.shift();
+    // Two languages can be on screen, so the last few of each.
+    if (fbHistory.length > CTX_LINES * 2) fbHistory.shift();
   }
-  function scheduleTranslate(text, delay, targetLang) {
+  // How long a line read off the screen must stand still before it is sent.
+  // YouTube's automatic captions grow word by word; every other player draws
+  // its line whole, and waiting there only made the translation late. The line
+  // is read once more before it goes, in case it was caught half drawn.
+  const SETTLE_WHOLE_MS = 120;
+  function settleMs() { return SITE.id === "youtube" ? DEBOUNCE_MS : SETTLE_WHOLE_MS; }
+  function scheduleTranslate(text, delay, targetLang, again) {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       if (text !== lastSource) return;        // caption already moved on
+      if (again && readNativeCaption() !== text) { fallbackTick(); return; }
       if (text === lastTransSource) return;   // identical text already shown
       const token = ++lastReqToken;
       const tl = targetLang || transLang();
+      // A slow answer: the last line's translation does not stand under this
+      // line while it is awaited.
+      let answered = false;
+      setTimeout(() => {
+        if (!answered && token === lastReqToken && text === lastSource) setTranslation("…", "");
+      }, 350);
       extCall(() => chrome.runtime.sendMessage(
         // urgent: this is the line on screen, not a look-ahead.
         { type: "translate", text, targetLang: tl, urgent: true, context: fbContext(text, tl) },
         (resp) => {
+          answered = true;
           if (chrome.runtime.lastError) return;
           if (token !== lastReqToken) return;
           if (text !== lastSource) return;
@@ -6977,7 +7025,115 @@
           }
         }
       ));
-    }, delay == null ? DEBOUNCE_MS : delay);
+    }, delay == null ? settleMs() : delay);
+  }
+
+  // ---- the language of the lines on screen --------------------------------------
+  // HBO Max and the other sites without a subtitle file say nowhere here which
+  // subtitle track is on, and it decides everything: subtitles in the reader's
+  // own language are translated into the one being learned (translated into
+  // "their" language they came back unchanged, a single line, Mario's HBO Max
+  // report), and subtitles in a third one get both. So the lines are asked:
+  // first the writing system, then, where languages share it, the browser's
+  // detector, on one line if it is sure and on the last few together if not.
+  function resetSeenLang() {
+    seenLang = seenScript = seenVote = "";
+    seenRecent = [];
+  }
+  // Languages the detector mixes up on a few words: the one the reader uses wins.
+  const SEEN_KIN = [["no", "da"], ["hr", "sr", "bs"], ["id", "ms"], ["es", "gl"], ["cs", "sk"]];
+  function seenCode(code) {
+    const T = globalThis.__dsSubText, b = T.langBase(code);
+    if (!b || b === "und") return "";
+    const pair = [settings.learnLang, settings.targetLang].filter(Boolean);
+    if (pair.some((l) => T.isLangOf(l, b))) return b;
+    const kin = SEEN_KIN.find((k) => k.indexOf(b) >= 0);
+    const mine = kin && pair.find((l) => kin.indexOf(T.langBase(l)) >= 0);
+    return mine ? T.langBase(mine) : b;
+  }
+  // One more line says "this language". A first answer counts at once, and so
+  // does a change of writing system; from one language to another in the same
+  // letters it takes two lines in a row, so a line of a song does not turn the
+  // whole screen around.
+  function voteLang(code, strong) {
+    if (code === seenLang) { seenVote = ""; return; }
+    if (seenLang && seenLang !== "und" && !strong && seenVote !== code) { seenVote = code; return; }
+    seenVote = "";
+    seenLang = code;
+  }
+  function detectLang(text, cb) {
+    try {
+      chrome.i18n.detectLanguage(text, (r) => {
+        void chrome.runtime.lastError;
+        const top = r && r.languages && r.languages[0];
+        cb(top && top.language ? { code: top.language, sure: !!r.isReliable && top.percentage >= 70 } : null);
+      });
+    } catch (_e) { cb(null); }
+  }
+  // Reads the line's language, then calls done(). Same tick when the letters
+  // alone decide it.
+  function readLineLang(text, done) {
+    const T = globalThis.__dsSubText, w = T.writingOf(text);
+    if (!w) { done(); return; }                    // digits, a music note: says nothing
+    const long = w.letters >= (/^(han|kana|hang)$/.test(w.script) ? 4 : 8);
+    const other = !!seenScript && w.script !== seenScript;
+    // A name or an "OK" in other letters is not a change of subtitles.
+    if (other && !long) { done(); return; }
+    if (other) seenRecent = [];
+    const pair = [settings.learnLang, settings.targetLang].filter(Boolean);
+    if (w.langs.length === 1) {
+      let code = w.langs[0];
+      if (code === "zh") {
+        // Han characters alone: Chinese, unless this is a Japanese or a
+        // Cantonese track (or may be one: the reader has it and not Chinese).
+        const mine = (l) => pair.some((p) => T.isLangOf(p, l));
+        if (T.isLangOf(seenLang, "ja") || (!seenLang && mine("ja") && !mine("zh") && !mine("yue"))) { done(); return; }
+        code = mine("yue") && !mine("zh") ? "yue"
+          : /[們這個說來對時會為與國學後見話]/.test(text) ? "zh-Hant" : /^zh/.test(seenLang) ? seenLang : "zh-Hans";
+      }
+      seenScript = w.script;
+      voteLang(code, other || T.isLangOf(code, seenLang));
+      done();
+      return;
+    }
+    if (seenRecent.indexOf(text) < 0) seenRecent.push(text);
+    if (seenRecent.length > 4) seenRecent.shift();
+    const fits = (code) => !!code && T.writtenIn(code, w.script);
+    const settle = (code, sure) => {
+      if (code && (sure || !seenLang || seenLang === "und")) { seenScript = w.script; voteLang(code, other); }
+      else if (!code && (other || !seenLang) && !pair.some((l) => T.writtenIn(l, w.script))) {
+        // Which language is still open, but not one of the reader's two.
+        seenScript = w.script;
+        voteLang("und", true);
+      }
+      done();
+    };
+    detectLang(text, (one) => {
+      const c1 = one && seenCode(one.code);
+      if (one && one.sure && w.letters >= 12 && fits(c1)) { settle(c1, true); return; }
+      detectLang(seenRecent.join("\n"), (few) => {
+        const c2 = few && seenCode(few.code);
+        if (few && few.sure && seenRecent.join("").length >= 24 && fits(c2)) { settle(c2, true); return; }
+        // Not sure, but it names one of the reader's own two: good enough to start with.
+        const guess = [c1, c2].find((c) => fits(c) && pair.some((l) => T.isLangOf(l, c)));
+        settle(guess || "", false);
+      });
+    });
+  }
+  // Which language the second line goes into, from what the lines say, and the
+  // two lines' order and looks with it.
+  function applySeenLang(fromPicture) {
+    if (!pollTimer) return;
+    // The built-in picture reader is told its language: ocrTransLang.
+    const own = fromPicture && settings.ocrEngine !== "ai" ? "" : seenLang;
+    const next = own ? effTransLang(own) : "";
+    if (next !== cueTransLang) {
+      cueTransLang = next;
+      if (overlay) styleOverlay();
+    } else paintLineLangs();
+    // Neither of the pair's languages, but which one is not clear yet: a few
+    // more lines usually say, and the notice can then name it.
+    if (settings.enabled && own && (own !== "und" || seenRecent.length >= 4)) maybeThirdLangNotice();
   }
 
 
@@ -7274,7 +7430,6 @@
     let fromOcr = false;
     if (text) domCaptionAt = Date.now();
     else if (ocr && ocr.running) { text = ocr.text(); fromOcr = true; }
-    if (fromOcr && text && text !== lastSource) paintLineLangs();
     fallbackPace(!!text);
     if (text === lastSource) return;
     lastSource = text;
@@ -7286,6 +7441,13 @@
       return;
     }
 
+    // The built-in picture reader reads the language it was given; everything
+    // else on screen says it itself. The answer is here within the same frame.
+    if (fromOcr && settings.ocrEngine !== "ai") showScraped(text, true);
+    else readLineLang(text, () => { if (text === lastSource && pollTimer) showScraped(text, fromOcr); });
+  }
+  function showScraped(text, fromOcr) {
+    applySeenLang(fromOcr);
     setOriginal(text);
     if (fromOcr) {
       // A line read from the picture has already settled (ocr.js reads only a
@@ -7296,7 +7458,7 @@
       setTranslation("…", "");
       scheduleTranslate(text, 0, ocrTransLang());
     } else {
-      scheduleTranslate(text, DEBOUNCE_MS);
+      scheduleTranslate(text, settleMs(), "", true);
     }
   }
 
@@ -7306,10 +7468,9 @@
   // (the video's English auto-captions, say). That made the target the
   // learning language, so Chinese was "translated" into Chinese, the echo
   // guard blanked it, and the second line stayed empty. The built-in reader
-  // knows the language it reads; the AI reader does not, which counts as
-  // unknown and means the reader's own language.
+  // knows the language it reads; for the AI reader it is what its lines say.
   function ocrTransLang() {
-    let src = "";
+    let src = seenLang;
     if (settings.ocrEngine !== "ai" && globalThis.DS_OCR && globalThis.DS_OCR.langOfTess) {
       src = globalThis.DS_OCR.langOfTess(ocrLangNow());
     }
@@ -7411,6 +7572,7 @@
     cueTransLang = "";
     clearPendingTimer();
     if (settings.enabled) startFallback();
+    applySeenLang(ocrSupplying());
     paintLineLangs();
   }
 
@@ -8253,6 +8415,7 @@
     cueTrackKind = "";
     cueSameLang = false;
     cueTransLang = "";
+    resetSeenLang();
     clearPendingTimer();
     nocuesFallback = false;
     transInflight.clear();

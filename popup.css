@@ -719,6 +719,14 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
 .pair-add:hover { color: var(--txt); border-color: var(--accent); }
 
 /* Subtitle quick looks: same pill as a language pair. */
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper b { min-width: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.stepper button {
+  width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 7px;
+  background: transparent; color: var(--txt); font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
+}
+.stepper button:hover { border-color: var(--accent); }
+.stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .preset {
   padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;

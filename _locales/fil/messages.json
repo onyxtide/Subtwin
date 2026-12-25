@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Ang mga subtitle na ito ay nasa $S$, ni $L$ o $N$. Ang bawat linya ay isinalin nang dalawang beses (sa $L$ at sa $N$), kaya ang iyong AI model ay nakakakuha ng dalawang beses sa mga kahilingan at ang mas mababang linya ay maaaring ma-lag. Tip: pumili ng $L$ subtitle sa player kung mayroon man.",
+    "message": "Wala sa alinmang wika ng pares mo ($L$, $N$) ang mga subtitle, kaya dalawang beses isinasalin ang bawat linya. Pumili ng subtitle sa isa sa dalawa kung mayroon. Maaaring doble ang singilin ng AI provider mo.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Ang mga subtitle na ito ay nasa $S$, ni $L$ o $N$. Ang bawat linya ay isinalin nang dalawang beses (sa $L$ at sa $N$), kaya ang mas mababang linya ay maaaring ma-lag nang kaunti. Tip: pumili ng $L$ subtitle sa player kung mayroon man.",
+    "message": "Wala sa alinmang wika ng pares mo ($L$, $N$) ang mga subtitle, kaya dalawang beses isinasalin ang bawat linya. Pumili ng subtitle sa isa sa dalawa kung mayroon.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
