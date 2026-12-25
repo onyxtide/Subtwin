@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Tieto titulky sú v jazyku $S$, nie v jazyku $L$ ani v jazyku $N$. Každý riadok je preložený dvakrát (do $L$ a do $N$), takže váš model AI dostane dvakrát toľko požiadaviek a spodný riadok môže zaostávať. Tip: vyberte v prehrávači titulky ($L$), ak nejaké existujú.",
+    "message": "Titulky nie sú v žiadnom jazyku vášho páru ($L$, $N$), takže sa každý riadok prekladá dvakrát. Ak sú k dispozícii, vyberte titulky v jednom z nich. Váš poskytovateľ AI vám môže účtovať dvojnásobok.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Tieto titulky sú v jazyku $S$, nie v jazyku $L$ ani v jazyku $N$. Každý riadok je preložený dvakrát (do $L$ a do $N$), takže spodný riadok môže trochu zaostávať. Tip: vyberte v prehrávači titulky ($L$), ak nejaké existujú.",
+    "message": "Titulky nie sú v žiadnom jazyku vášho páru ($L$, $N$), takže sa každý riadok prekladá dvakrát. Ak sú k dispozícii, vyberte titulky v jednom z nich.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

@@ -41,6 +41,57 @@
     return !!a && a === b;
   }
 
+  // ---- which language a line is in -------------------------------------------
+  // For lines read off the screen, where nothing says it. The writing system
+  // answers for most languages; those that share one are told apart by the
+  // browser's own detector (content.js), which needs a few words.
+  const WRITING = [
+    ["el", /\p{Script=Greek}/u, "el"],
+    ["kana", /[\p{Script=Hiragana}\p{Script=Katakana}]/u, "ja"],
+    ["han", /\p{Script=Han}/u, "zh ja yue"],
+    ["hang", /\p{Script=Hangul}/u, "ko"],
+    ["cyrl", /\p{Script=Cyrillic}/u, "ru uk bg be sr mk kk ky mn tg"],
+    ["arab", /\p{Script=Arabic}/u, "ar fa ur ps ug sd ckb"],
+    ["hebr", /\p{Script=Hebrew}/u, "he yi"],
+    ["deva", /\p{Script=Devanagari}/u, "hi mr ne sa"],
+    ["beng", /\p{Script=Bengali}/u, "bn as"],
+    ["ethi", /\p{Script=Ethiopic}/u, "am ti"],
+    ["taml", /\p{Script=Tamil}/u, "ta"], ["telu", /\p{Script=Telugu}/u, "te"],
+    ["knda", /\p{Script=Kannada}/u, "kn"], ["mlym", /\p{Script=Malayalam}/u, "ml"],
+    ["gujr", /\p{Script=Gujarati}/u, "gu"], ["guru", /\p{Script=Gurmukhi}/u, "pa"],
+    ["orya", /\p{Script=Oriya}/u, "or"], ["sinh", /\p{Script=Sinhala}/u, "si"],
+    ["thai", /\p{Script=Thai}/u, "th"], ["laoo", /\p{Script=Lao}/u, "lo"],
+    ["khmr", /\p{Script=Khmer}/u, "km"], ["mymr", /\p{Script=Myanmar}/u, "my"],
+    ["tibt", /\p{Script=Tibetan}/u, "bo"],
+    ["geor", /\p{Script=Georgian}/u, "ka"], ["armn", /\p{Script=Armenian}/u, "hy"],
+    ["latn", /\p{Script=Latin}/u, ""],
+  ].map(([id, re, langs]) => ({ id, re, langs: langs ? langs.split(" ") : [] }));
+  // { script, letters, langs }: the writing most of the line's letters are in,
+  // how many there are, and the languages written in it ([] for Latin: too many
+  // to list). null for a line without letters.
+  function writingOf(text) {
+    const n = Object.create(null);
+    let all = 0;
+    for (const ch of String(text || "")) {
+      const w = WRITING.find((x) => x.re.test(ch));
+      if (w) { n[w.id] = (n[w.id] || 0) + 1; all++; }
+    }
+    if (!all) return null;
+    // Japanese is kanji with kana between; one kana among Han letters is enough.
+    if (n.kana && n.han) { n.kana += n.han; n.han = 0; }
+    const top = WRITING.reduce((a, b) => ((n[b.id] || 0) > (n[a.id] || 0) ? b : a));
+    // Only Han characters: Chinese (a Japanese line without any kana is rare).
+    const langs = top.id === "han" ? ["zh"] : top.langs;
+    return { script: top.id, letters: n[top.id], langs };
+  }
+  // Is this language written in that script? Unknown codes count as Latin.
+  function writtenIn(lang, script) {
+    const b = langBase(lang);
+    const own = WRITING.filter((w) => w.langs.indexOf(b) >= 0).map((w) => w.id);
+    if (b === "sr" || !own.length) own.push("latn");
+    return own.indexOf(script) >= 0;
+  }
+
   // ---- line text -----------------------------------------------------------
   // Scripts written without spaces between words: a wrapped line joins with
   // nothing in between. Code points, not UTF-16 halves (Extension B-G Han).
@@ -185,7 +236,7 @@
   }
 
   const api = Object.freeze({
-    langNorm, langBase, isSameLang, isLangOf,
+    langNorm, langBase, isSameLang, isLangOf, writingOf, writtenIn,
     joinText, cleanLine, joinSpeakers, decode, stripCueMarkup,
     parseTimed, parseAss, isSignStyle,
   });

@@ -1606,11 +1606,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Estas legendas estão em $S$, nem em $L$ nem em $N$. Cada linha é traduzida duas vezes (para $L$ e para $N$), então seu modelo de IA recebe o dobro de pedidos e a linha de baixo pode atrasar. Dica: escolha legendas em $L$ no player, se houver.",
+    "message": "As legendas não estão em nenhum idioma do seu par ($L$, $N$), então cada linha é traduzida duas vezes. Escolha legendas em um dos dois, se houver. Seu provedor de IA pode cobrar o dobro.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1620,11 +1617,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Estas legendas estão em $S$, nem em $L$ nem em $N$. Cada linha é traduzida duas vezes (para $L$ e para $N$), então a linha de baixo pode atrasar um pouco. Dica: escolha legendas em $L$ no player, se houver.",
+    "message": "As legendas não estão em nenhum idioma do seu par ($L$, $N$), então cada linha é traduzida duas vezes. Escolha legendas em um dos dois, se houver.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

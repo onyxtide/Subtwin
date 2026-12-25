@@ -40,8 +40,9 @@ vm.runInContext([
   grabConst(bg, "CTX_MAX_LINES"),
   grabConst(bg, "NO_DASH_RULE"),
   'const SOURCE_RULES = "";',
+  "const SUM_SCRIPTS = { el: /[\\u0370-\\u03FF]/ };",
   'const LANG_NAMES = { el: "Greek", es: "Spanish" };',
-  ...["cleanContext", "batchContext", "contextBlock", "contextText", "tailContext",
+  ...["cleanContext", "batchContext", "contextBlock", "targetRule", "lineHolds", "contextText", "tailContext",
       "packNumbered", "packGrouped", "llmMessages", "alignedMessages", "exportMessages"].map((n) => grab(bg, n)),
   "this.api = { cleanContext, batchContext, contextBlock, contextText, tailContext, llmMessages, alignedMessages, exportMessages };"
 ].join("\n"), b);

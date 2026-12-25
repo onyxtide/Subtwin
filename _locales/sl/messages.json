@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Ti podnapisi so v jeziku $S$, ne v $L$ ne v $N$. Vsaka vrstica je prevedena dvakrat (v $L$ in v $N$), tako da vaš model AI prejme dvakrat več zahtev in spodnja vrstica lahko zaostaja. Nasvet: v predvajalniku izberite $L$ podnapisov, če so.",
+    "message": "Podnapisi niso v nobenem jeziku vašega para ($L$, $N$), zato se vsaka vrstica prevede dvakrat. Če so na voljo, izberite podnapise v enem od obeh. Vaš ponudnik UI vam lahko zaračuna dvojno.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Ti podnapisi so v jeziku $S$, ne v $L$ ne v $N$. Vsaka vrstica je prevedena dvakrat (v $L$ in v $N$), zato lahko spodnja vrstica nekoliko zaostaja. Nasvet: v predvajalniku izberite $L$ podnapisov, če so.",
+    "message": "Podnapisi niso v nobenem jeziku vašega para ($L$, $N$), zato se vsaka vrstica prevede dvakrat. Če so na voljo, izberite podnapise v enem od obeh.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

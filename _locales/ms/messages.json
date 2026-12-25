@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Sari kata ini dalam $S$, bukan $L$ mahupun $N$. Setiap baris diterjemahkan dua kali (ke dalam $L$ dan ke dalam $N$), jadi model AI anda mendapat dua kali ganda permintaan dan baris bawah boleh ketinggalan. Petua: pilih $L$ sari kata dalam pemain jika ada.",
+    "message": "Sari kata bukan dalam mana-mana bahasa pasangan anda ($L$, $N$), jadi setiap baris diterjemahkan dua kali. Pilih sari kata dalam salah satu daripadanya jika ada. Penyedia AI anda mungkin mengenakan caj dua kali ganda.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Sari kata ini dalam $S$, bukan $L$ mahupun $N$. Setiap baris diterjemahkan dua kali (ke dalam $L$ dan ke $N$), jadi baris bawah boleh ketinggalan sedikit. Petua: pilih $L$ sari kata dalam pemain jika ada.",
+    "message": "Sari kata bukan dalam mana-mana bahasa pasangan anda ($L$, $N$), jadi setiap baris diterjemahkan dua kali. Pilih sari kata dalam salah satu daripadanya jika ada.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

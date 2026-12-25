@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Deze ondertitels zijn in het $S$, noch in het $L$, noch in het $N$. Elke regel wordt twee keer vertaald (in $L$ en in $N$), dus uw AI-model krijgt tweemaal zoveel verzoeken en de onderste regel kan achterlopen. Tip: kies $L$ ondertitels in de speler, als die er zijn.",
+    "message": "De ondertitels zijn in geen van de talen van je paar ($L$, $N$), dus elke regel wordt twee keer vertaald. Kies ondertitels in een van de twee als die er zijn. Je AI-aanbieder kan het dubbele in rekening brengen.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Deze ondertitels zijn in het $S$, noch in het $L$, noch in het $N$. Elke regel wordt twee keer vertaald (in $L$ en in $N$), dus de onderste regel kan wat vertraging oplopen. Tip: kies $L$ ondertitels in de speler, als die er zijn.",
+    "message": "De ondertitels zijn in geen van de talen van je paar ($L$, $N$), dus elke regel wordt twee keer vertaald. Kies ondertitels in een van de twee als die er zijn.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

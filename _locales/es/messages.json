@@ -1841,11 +1841,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Estos subtítulos están en $S$, ni en $L$ ni en $N$. Cada línea se traduce dos veces (al $L$ y al $N$), así que tu modelo de IA recibe el doble de peticiones y la línea de abajo puede retrasarse. Consejo: elige subtítulos en $L$ en el reproductor si los hay.",
+    "message": "Los subtítulos no están en ningún idioma de tu par ($L$, $N$), así que cada línea se traduce dos veces. Elige subtítulos en uno de los dos si los hay. Tu proveedor de IA puede cobrarte el doble.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1855,11 +1852,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Estos subtítulos están en $S$, ni en $L$ ni en $N$. Cada línea se traduce dos veces (al $L$ y al $N$), así que la línea de abajo puede retrasarse un poco. Consejo: elige subtítulos en $L$ en el reproductor si los hay.",
+    "message": "Los subtítulos no están en ningún idioma de tu par ($L$, $N$), así que cada línea se traduce dos veces. Elige subtítulos en uno de los dos si los hay.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
