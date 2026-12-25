@@ -33,6 +33,12 @@ eq("empty", O.tessLang(""), "");
 eq("no area: default", O.cleanArea(null), { t: 0.72, b: 0.98, l: 0.04, r: 0.96 });
 eq("clamped", O.cleanArea({ t: -1, b: 2, l: 0.1, r: 0.9 }), { t: 0, b: 1, l: 0.1, r: 0.9 });
 eq("too thin: default height", O.cleanArea({ t: 0.5, b: 0.52, l: 0, r: 1 }), { t: 0.72, b: 0.98, l: 0, r: 1 });
+// A line counts by its size in the picture: the usual strip as before, a
+// taller one (an upright video) lets a smaller part of it be a line.
+eq("line size, usual strip", O.lineScale(O.cleanArea(null), false), 1);
+eq("line size, thinner strip", O.lineScale({ t: 0.8, b: 0.95 }, false), 1);
+eq("line size, upright video", +O.lineScale(O.UPRIGHT_AREA, true).toFixed(2), 0.65);
+eq("line size, whole picture", O.lineScale({ t: 0, b: 1 }, true), 0.4);
 
 // ---- pixels: a 400 x 60 strip on a mid-grey scene
 function strip(w, h, paint) {

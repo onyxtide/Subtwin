@@ -741,13 +741,35 @@ input[hidden] { display: none; }
 .oknown-list .kw-del:hover { color: var(--txt); background: var(--surface-2); }
 .oknown-list .kw-empty { display: block; color: var(--muted-2); }
 
-/* Support card: two plain buttons, the heart tint only on hover. */
-.osupport-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.osupport-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-hi);
-  background: var(--surface-2); color: var(--txt); font-weight: 600; font-size: 13px; }
-.osupport-btn svg { width: 16px; height: 16px; }
-.osupport-btn:hover { border-color: var(--accent); color: var(--accent); }
+/* The Support tab. The heart is drawn in pixels, and it is the one thing on
+   this page that is allowed to beat: once, when the pointer arrives. */
+.pxheart { width: 14px; height: 13px; flex: none; fill: #F2766B; }
+.pxheart-hi { fill: #fff; opacity: .75; }
+.pxheart.big { width: 55px; height: 50px; margin-top: 2px; }
+.onav-support { display: flex; align-items: center; gap: 8px; }
+.onav-support:hover .pxheart, .osupport-head:hover .pxheart { animation: pxbeat .5s steps(3, end) 1; }
+@keyframes pxbeat { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pxheart { animation: none !important; } }
+.osupport-head { display: flex; gap: 20px; align-items: flex-start; }
+.osupport-head h2 { margin: 0 0 6px; font-size: 20px; }
+.osupport-head p { margin: 0; max-width: 56ch; font-size: 15px; }
+.osupport-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.osupport-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+  padding: 11px 18px; border-radius: 10px; border: 1px solid var(--accent);
+  background: transparent; color: var(--accent); font-weight: 600; font-size: 14.5px; }
+.osupport-btn svg { width: 18px; height: 18px; flex: none; }
+.osupport-btn:hover { background: var(--accent-dim); }
+.osupport-btn.kofi { background: var(--accent); color: var(--on-accent); }
+.osupport-btn.kofi:hover { filter: brightness(1.08); }
+.osupport-why { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 62ch; font-size: 14.5px; }
+#secSupport p:not(.ohint) { max-width: 62ch; font-size: 14.5px; }
+
+/* The Sites tab: one row per site, its switch, and how it works there. */
+.osites { list-style: none; margin: 0; padding: 0; }
+.osites > li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.osites > li:last-child { border-bottom: 0; }
+.osites .ochk { font-size: 14.5px; }
+.osites .ohint { margin: 3px 0 0 42px; }
 
 /* Provider list groups (free and local, global, China market). */
 .pgroup { list-style: none; margin: 10px 4px 4px; font-size: 10.5px; font-weight: 600;
@@ -907,7 +929,7 @@ input[type="text"], input[type="url"], input[type="password"], select,
 .onote, .okeyheld { background: var(--surface); }
 .wt-tabs { background: transparent; }
 .wt-tab.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.pair, .osupport-btn { background: transparent; }
+.pair { background: transparent; }
 .pair.on { background: var(--accent-dim); }
 
 /* The primary button goes quiet: outlined coral, filled only under the pointer. */

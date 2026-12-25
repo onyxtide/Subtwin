@@ -9,7 +9,7 @@
     "message": "Topeltsubtiitrid keeleõppeks"
   },
   "disclaimer": {
-    "message": "Ei ole seotud YouTube'i, Netflixi, Crunchyrolli, Prime Video, Disney+, Vimeo, bilibili ega Google'iga."
+    "message": "Ei ole seotud YouTube'i, Netflixi, Crunchyrolli, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook ega Google'iga."
   },
   "enableTitle": {
     "message": "Luba / keela"
@@ -534,7 +534,7 @@
     "message": "Versioon"
   },
   "aboutBlurb": {
-    "message": "Subtwin näitab YouTube'is, Netflixis, Crunchyrollis, Prime Videos, Disney+-is, Vimeos ja bilibilis algset rida ja sinu tõlget koos, koos pinyini, tuntud sõnade loendi ja ettelugemisega, et saaksid vaadates õppida. Avatud lähtekood, tasuta, reklaamideta."
+    "message": "Subtwin näitab YouTube'is, Netflixis, Crunchyrollis, Prime Videos, Disney+-is, HBO Maxis, MUBIs, Cinobos, MasterClassis, X-is, Instagramis, Facebookis, Vimeos ja bilibilis algset rida ja sinu tõlget koos, koos pinyini, tuntud sõnade loendi ja ettelugemisega, et saaksid vaadates õppida. Avatud lähtekood, tasuta, reklaamideta."
   },
   "aboutPrivacy": {
     "message": "Laiendil ei ole meie serverit ja see ei kogu statistikat. Subtiitrite tekst saadetakse ainult sinu valitud teenustele: valitud tõlketeenusele ning, kui need sisse lülitad, ettelugemise kõneteenusepakkujale ja kokkuvõtete jaoks seadistatud teenusepakkujale. Oma võtme kasutamisel salvestatakse võti ainult sellele arvutile."
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "Iga õige vastus pikendab ootamist järgmise korrani: 1, 2, 4, 8, 16, siis 32 päeva. Klahvid: tühik näitab vastust, 1 on „Uuesti“, 2 on „Teadsin“, 3 märgib sõna tuttavaks."
+  },
+  "optNavSites": {
+    "message": "Saidid"
+  },
+  "sitesIntro": {
+    "message": "Kus Subtwin töötab. Lülita sisse saidid, mida kasutad."
+  },
+  "sitesAlways": {
+    "message": "Kasutusvalmis"
+  },
+  "sitesMore": {
+    "message": "Veel saite"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome küsib luba iga saidi kohta ühe korra. Subtwin tegeleb seal ainult videote ja nende subtiitritega."
+  },
+  "siteHowPlayer": {
+    "message": "Loeb subtiitreid, mida pleier näitab. Lülita need kõigepealt pleieris sisse."
+  },
+  "siteHowOwn": {
+    "message": "Kasutab video enda subtiitreid. Pleieri menüüst saab lugeda ka pildi sees olevaid subtiitreid."
+  },
+  "siteHowPicture": {
+    "message": "Loeb pildi sees olevaid subtiitreid. Lülita see sisse pleieri menüüst."
+  },
+  "siteRefused": {
+    "message": "Chrome ei andnud ligipääsu saidile $SITE$, seega jääb see välja.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin on saidil $SITE$ sees. Laadi juba avatud lehed uuesti.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin on saidil $SITE$ väljas.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin võib töötada ka saidil $SITE$. Chrome küsib ühe korra, seejärel laaditakse leht uuesti.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Laadi leht uuesti"
+  },
+  "siteOnBtn": {
+    "message": "Lülita sisse: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "See on otseülekanne. Subtwin ei toeta otseülekande subtiitreid. See töötab jälle, kui salvestis on üleval."
+  },
+  "menuSrcLive": {
+    "message": "Otseülekanne: ei toetata"
+  },
+  "supportIntro": {
+    "message": "Ilma reklaamideta, ilma kontota, ilma tasulise versioonita."
+  },
+  "supportKofiBtn": {
+    "message": "Osta kohv Ko-fis"
+  },
+  "supportPaypalBtn": {
+    "message": "Anneta PayPaliga"
+  },
+  "supportPay": {
+    "message": "Üks kord, mis tahes summa. Makse toimub Ko-fis või PayPalis, mitte kunagi Subtwinis."
+  },
+  "supportWhyTitle": {
+    "message": "Mida sinu toetus teeb"
+  },
+  "supportWhy1": {
+    "message": "See hoiab Subtwini töös. Voogedastussaidid muudavad oma pleiereid ette hoiatamata ja iga muudatus vajab parandust."
+  },
+  "supportWhy2": {
+    "message": "See toob seda, mida inimesed paluvad: rohkem saite, rohkem keeli, paremaid viise ühest reast õppida."
+  },
+  "supportWhy3": {
+    "message": "See hoiab kõik kõigile avatuna. Tasulist versiooni pole ja midagi pole lukus."
+  },
+  "supportFreeTitle": {
+    "message": "Aidata saab ka rahata"
+  },
+  "supportFree": {
+    "message": "Arvustus Chrome'i veebipoes aitab teistel Subtwini leida. Samuti see, kui räägid sellest sõbrale, kes õpib keelt."
+  },
+  "supportReview": {
+    "message": "Kirjuta arvustus"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Näita ainult sisseehitatud hääli"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Hangi kõik sinu võtme hääled"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Sinu võti pakub $N$ häält. Need töötavad igas keeles ja jäävad sellesse loendisse.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -6,16 +6,40 @@
 
 **用双语字幕学语言：你在学的语言和你的母语，同时显示在画面上。**
 
-YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩哔哩 · 识别画面字幕 · 拼音 · 生词卡 · 朗读 · 自选 AI 服务
+YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · HBO Max · MUBI · Cinobo · MasterClass · X · Instagram · Facebook · Vimeo · 哔哩哔哩 · 识别画面字幕 · 拼音 · 生词卡 · 朗读 · 自选 AI 服务
 
 [English](README.md)
 
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.9.0 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.10.0 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、HBO Max、MUBI、Cinobo、MasterClass、X、Meta（Instagram、Facebook）、Google 均无关联。
 
-## 🆕 1.9 版新功能
+## 🆕 1.10 版新功能
+
+- 📺 **新增七个网站，按需开启**：**HBO Max**、**MUBI**、**Cinobo**、**MasterClass**、**X**、**Instagram** 和 **Facebook**。它们默认关闭，在设置的「网站」页，或打开该网站时在弹出窗口里开启，Chrome 会为每个网站询问一次。没有开启的网站，Subtwin 完全不会接触。
+- 📱 **竖屏视频**：Reels、Shorts 等竖屏视频里的字幕位置更高、字更小。画面识别现在为竖屏视频单独设定识别区域，小字也能读出来。
+- 🔴 **直播会直接说明**：以前看直播时 Subtwin 会提示没有找到字幕轨，现在会说明暂不支持直播字幕，录像发布后即可正常使用。
+- 🩷 **支持页**：设置里新增了带像素爱心的「支持」页。
+
+新网站的字幕来源：
+
+| 网站 | 字幕来自哪里 |
+|---|---|
+| HBO Max、MUBI、Cinobo | 以文本形式读取播放器显示的字幕，请先在播放器里打开字幕。它们的画面受保护，无法识别。 |
+| MasterClass | 播放器的字幕。 |
+| X、Facebook | 视频自带的字幕（多为自动生成）；也可以识别画面里的字幕。 |
+| Instagram | Instagram 不提供字幕文件，只能识别画面里的字幕，需要在播放器菜单里开启。 |
+
+Facebook 已在真实网站上测试。HBO Max、MUBI、Cinobo、MasterClass 和 X 是在仿照其播放器制作的页面上测试的，Instagram 的 Reels 需要登录，我们没能在真实网站上测试。如果遇到问题，请[告诉我们](https://github.com/onyxtide/Subtwin/issues)。
+
+**1.10.0 版修复**
+
+- **获取过的声音和模型列表不再丢失**：以前切换语言组合或服务商，或重新打开设置后，xAI（Grok Voice）等语音服务的声音列表和翻译服务的模型列表会消失，需要重新获取。现在会一直保留，直到你重新获取或删除 Key。
+- **频道直播地址**：`youtube.com/@频道/live` 这类地址现在能识别出正在播放的视频。
+- **评价链接**：弹出窗口里的评价链接现在打开 Subtwin 自己的商店页面。
+
+## 1.9 版新功能
 
 - 🃏 **练习生词**：词库的「待学习」列表里有一个「练习」按钮，一次考一个词，可以用单词、词义或发音出题，然后显示完整的生词卡和你遇到它时的那句话。每答对一次，下次出现的间隔就更长（1、2、4、8、16，最后 32 天）；答错的词会在同一轮里再次出现。支持键盘操作，数据只保存在你的电脑上。
 - 🔠 **在播放器里调字幕大小**：播放器菜单里有 − 和 + 两个按钮。弹出窗口新增一个开关，可以让字幕随播放器大小变化：全屏时更大，小窗口时更小。
@@ -170,6 +194,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 
 **在你看视频的地方都能用**
 - **YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和哔哩哔哩**，播放器里都有开关按钮和快捷菜单。
+- **HBO Max、MUBI、Cinobo、MasterClass、X、Instagram 和 Facebook** 也可以使用，先在设置的「网站」页开启。
 - **压在画面上的字幕**（哔哩哔哩和很多上传视频）可以从视频画面中识别，只读取字幕所在的区域，然后像其他字幕一样翻译。
 - **加载自己的字幕文件**（SRT、WebVTT、ASS/SSA），适用于没有字幕的剧集或配音版，每次点击可前后微调 0.5 秒。
 - **拖动和缩放**字幕框，拖动边缘即可调整大小，全屏下同样可用。
@@ -187,13 +212,17 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 1. 下载本仓库（绿色 **Code** 按钮 → **Download ZIP**）并解压，或者直接 `git clone`。
 1. 打开 `chrome://extensions`，开启右上角的**开发者模式**。
 1. 点击**加载已解压的扩展程序**，选择能直接看到 `manifest.json` 的那一层文件夹。
-1. 在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或哔哩哔哩打开一个视频并开启字幕。
+1. 在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或哔哩哔哩打开一个视频并开启字幕。其他网站请先在设置的「网站」页开启。
 
 支持 Chrome、Edge 及其他 Chromium 浏览器，版本 111 及以上。
 
 ## 🔒 隐私
 
 没有统计分析，没有追踪，没有账号，也没有我们自己的服务器。字幕文本只会发送给你选择的服务：翻译服务，以及你开启后的语音服务和你要求生成摘要时使用的服务商。识别画面字幕在你的电脑上进行；只有当你选择自己的 AI 模型来识别时，字幕那一条区域才会以图片形式发送给它。设置保存在 `chrome.storage.sync`；API Key 和已掌握词表保存在你电脑上的 `chrome.storage.local`，不会同步。完整政策见 [PRIVACY.md](PRIVACY.md)（英文）。
+
+## 🩷 支持 Subtwin
+
+Subtwin 一直免费，没有广告，也不需要账号。如果它对你的学习有帮助，可以通过小额捐款支持它的开发：[Ko-fi](https://ko-fi.com/mariokade) 或 [PayPal](https://www.paypal.com/donate/?hosted_button_id=WET87U6YLULZG)。在 [Chrome 网上应用店写一条评价](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd/reviews)同样很有帮助。
 
 ## 🙏 致谢
 
@@ -209,10 +238,10 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · 哔哩�
 
 ## 📜 许可证
 
-代码采用 [MIT 许可证](LICENSE)，其中保留了 Gythiro 原项目的版权声明。`vendor/zhdict/` 中的词典数据沿用各自的许可证（CC BY-SA 4.0 和 LGPL 3.0+），详见 [vendor/zhdict/README.md](vendor/zhdict/README.md)。`vendor/tesseract/` 中的 Tesseract.js 采用 Apache License 2.0。
+Subtwin 自己的代码采用 [MITNC-1.0 许可证](LICENSE)；来自 Gythiro 原项目的部分仍采用其 [MIT 许可证](LICENSES/MIT-Gythiro.txt)。`vendor/zhdict/` 中的词典数据沿用各自的许可证（CC BY-SA 4.0 和 LGPL 3.0+），详见 [vendor/zhdict/README.md](vendor/zhdict/README.md)。`vendor/tesseract/` 中的 Tesseract.js 采用 Apache License 2.0。
 
 问题反馈和建议：[提交 issue](https://github.com/onyxtide/Subtwin/issues)。
 
 ---
 
-<sub>YouTube 是 Google LLC 的商标，Netflix 是 Netflix, Inc. 的商标，Crunchyroll 是 Crunchyroll, LLC 的商标，Prime Video 是 Amazon.com, Inc. 的商标，Disney+ 是 Disney Enterprises, Inc. 的商标，Vimeo 是 Vimeo.com, Inc. 的商标，哔哩哔哩是上海宽娱数码科技有限公司的商标。这些名称仅用于说明 Subtwin 支持哪些网站。Subtwin 与它们均无关联，也未获得其认可或赞助。</sub>
+<sub>YouTube 是 Google LLC 的商标，Netflix 是 Netflix, Inc. 的商标，Crunchyroll 是 Crunchyroll, LLC 的商标，Prime Video 是 Amazon.com, Inc. 的商标，Disney+ 是 Disney Enterprises, Inc. 的商标，Vimeo 是 Vimeo.com, Inc. 的商标，哔哩哔哩是上海宽娱数码科技有限公司的商标，Instagram 和 Facebook 是 Meta Platforms, Inc. 的商标，HBO Max、MUBI、Cinobo、MasterClass 和 X 是其各自所有者的商标。这些名称仅用于说明 Subtwin 支持哪些网站。Subtwin 与它们均无关联，也未获得其认可或赞助。</sub>

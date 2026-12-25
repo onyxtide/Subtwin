@@ -9,7 +9,7 @@
     "message": "Dubbele ondertitels om talen te leren"
   },
   "disclaimer": {
-    "message": "Niet verbonden met YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili of Google."
+    "message": "Niet verbonden met YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook of Google."
   },
   "enableTitle": {
     "message": "Aan / uit"
@@ -630,7 +630,7 @@
     "message": "Geraden uit de taalvoorkeuren van je browser toen de extensie werd geïnstalleerd. Verander het hier als de gok fout is: de popup kan het altijd wijzigen."
   },
   "aboutBlurb": {
-    "message": "Subtwin toont de originele regel en je vertaling samen op YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili, met pinyin, een lijst van woorden die je kent en gesproken ondertiteling, zodat je leert terwijl je kijkt. Open source, gratis, zonder advertenties."
+    "message": "Subtwin toont de originele regel en je vertaling samen op YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo en bilibili, met pinyin, een lijst van woorden die je kent en gesproken ondertiteling, zodat je leert terwijl je kijkt. Open source, gratis, zonder advertenties."
   },
   "aboutPrivacy": {
     "message": "De extensie heeft geen server van ons en verzamelt geen statistieken. Ondertiteltekst gaat alleen naar diensten die jij koos: de vertaaldienst die je kiest en, als je ze aanzet, de spraakaanbieder voor gesproken ondertiteling en de aanbieder die je voor samenvattingen hebt ingesteld. Met je eigen sleutel blijft die alleen op deze computer."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Elk goed antwoord maakt de wachttijd tot de volgende keer langer: 1, 2, 4, 8, 16 en dan 32 dagen. Toetsen: spatie toont het antwoord, 1 is 'Opnieuw', 2 is 'Wist ik', 3 markeert het woord als bekend."
+  },
+  "optNavSites": {
+    "message": "Sites"
+  },
+  "sitesIntro": {
+    "message": "Waar Subtwin werkt. Zet de sites aan die je gebruikt."
+  },
+  "sitesAlways": {
+    "message": "Klaar voor gebruik"
+  },
+  "sitesMore": {
+    "message": "Meer sites"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome vraagt één keer per site om toestemming. Subtwin werkt daar alleen met de video's en hun ondertitels."
+  },
+  "siteHowPlayer": {
+    "message": "Leest de ondertitels die de speler toont. Zet ze eerst aan in de speler."
+  },
+  "siteHowOwn": {
+    "message": "Gebruikt de ondertitels van de video zelf. Ondertitels in het beeld kunnen ook gelezen worden, via het spelermenu."
+  },
+  "siteHowPicture": {
+    "message": "Leest ondertitels in het beeld. Zet dat aan in het spelermenu."
+  },
+  "siteRefused": {
+    "message": "Chrome gaf geen toegang tot $SITE$, dus het blijft uit.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin staat aan voor $SITE$. Laad pagina's die al open zijn opnieuw.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin staat uit voor $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin kan ook op $SITE$ werken. Chrome vraagt het één keer en daarna wordt de pagina opnieuw geladen.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Pagina opnieuw laden"
+  },
+  "siteOnBtn": {
+    "message": "Aanzetten voor $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Dit is een livevideo. Subtwin ondersteunt geen live ondertitels. Het werkt weer zodra de opname online staat."
+  },
+  "menuSrcLive": {
+    "message": "Livevideo: niet ondersteund"
+  },
+  "supportIntro": {
+    "message": "Geen advertenties, geen account, geen betaalde versie."
+  },
+  "supportKofiBtn": {
+    "message": "Trakteer op een koffie via Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Doneren met PayPal"
+  },
+  "supportPay": {
+    "message": "Eenmalig, elk bedrag. De betaling gebeurt op Ko-fi of PayPal, nooit in Subtwin zelf."
+  },
+  "supportWhyTitle": {
+    "message": "Wat je steun doet"
+  },
+  "supportWhy1": {
+    "message": "Het houdt Subtwin werkend. Streamingsites veranderen hun spelers zonder waarschuwing, en elke verandering vraagt om een aanpassing."
+  },
+  "supportWhy2": {
+    "message": "Het brengt waar mensen om vragen: meer sites, meer talen, betere manieren om van een regel te leren."
+  },
+  "supportWhy3": {
+    "message": "Het houdt alles open voor iedereen. Er is geen betaalde versie en niets zit op slot."
+  },
+  "supportFreeTitle": {
+    "message": "Helpen zonder geld"
+  },
+  "supportFree": {
+    "message": "Een recensie in de Chrome Web Store helpt anderen om Subtwin te vinden. Een vriend vertellen die een taal leert, helpt ook."
+  },
+  "supportReview": {
+    "message": "Schrijf een recensie"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Alleen de ingebouwde stemmen tonen"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Alle stemmen van je sleutel ophalen"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Je sleutel biedt $N$ stemmen. Ze werken in elke taal en blijven in deze lijst.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

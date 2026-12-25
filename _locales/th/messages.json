@@ -9,7 +9,7 @@
     "message": "คำบรรยายคู่สำหรับเรียนภาษา"
   },
   "disclaimer": {
-    "message": "ไม่ได้มีส่วนเกี่ยวข้องกับ YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili หรือ Google"
+    "message": "ไม่ได้มีส่วนเกี่ยวข้องกับ YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook หรือ Google"
   },
   "enableTitle": {
     "message": "เปิด / ปิด"
@@ -534,7 +534,7 @@
     "message": "เวอร์ชัน"
   },
   "aboutBlurb": {
-    "message": "Subtwin แสดงบรรทัดต้นฉบับและคำแปลของคุณพร้อมกันบน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo และ bilibili พร้อมพินอิน รายการคำที่คุณรู้แล้ว และการคำบรรยายแบบพูด ให้คุณเรียนไปพร้อมกับการดู โอเพนซอร์ส ฟรี ไม่มีโฆษณา"
+    "message": "Subtwin แสดงบรรทัดต้นฉบับและคำแปลของคุณพร้อมกันบน YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo และ bilibili พร้อมพินอิน รายการคำที่คุณรู้แล้ว และการคำบรรยายแบบพูด ให้คุณเรียนไปพร้อมกับการดู โอเพนซอร์ส ฟรี ไม่มีโฆษณา"
   },
   "aboutPrivacy": {
     "message": "ส่วนขยายนี้ไม่มีเซิร์ฟเวอร์ของเรา และไม่เก็บสถิติใดๆ ข้อความคำบรรยายจะถูกส่งไปเฉพาะบริการที่คุณเลือก ได้แก่ บริการแปลที่คุณเลือก และหากเปิดใช้งาน ผู้ให้บริการเสียงสำหรับคำบรรยายแบบพูด และผู้ให้บริการที่ตั้งไว้สำหรับสรุป หากใช้คีย์ของคุณเอง คีย์จะถูกเก็บไว้ในคอมพิวเตอร์เครื่องนี้เท่านั้น"
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "ทุกครั้งที่ตอบถูก จะเว้นช่วงนานขึ้นก่อนถามใหม่: 1, 2, 4, 8, 16 แล้วเป็น 32 วัน ปุ่ม: เว้นวรรคแสดงคำตอบ, 1 คือ \"อีกครั้ง\", 2 คือ \"จำได้\", 3 ทำเครื่องหมายว่ารู้คำนี้แล้ว"
+  },
+  "optNavSites": {
+    "message": "เว็บไซต์"
+  },
+  "sitesIntro": {
+    "message": "เว็บที่ Subtwin ใช้ได้ เปิดเว็บที่คุณใช้"
+  },
+  "sitesAlways": {
+    "message": "พร้อมใช้งาน"
+  },
+  "sitesMore": {
+    "message": "เว็บเพิ่มเติม"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome จะขออนุญาตหนึ่งครั้งต่อเว็บ Subtwin ทำงานเฉพาะกับวิดีโอและซับไตเติลในเว็บนั้น"
+  },
+  "siteHowPlayer": {
+    "message": "อ่านซับไตเติลที่เครื่องเล่นแสดง เปิดซับในเครื่องเล่นก่อน"
+  },
+  "siteHowOwn": {
+    "message": "ใช้ซับไตเติลของวิดีโอเอง ซับที่อยู่ในภาพก็อ่านได้ จากเมนูของเครื่องเล่น"
+  },
+  "siteHowPicture": {
+    "message": "อ่านซับไตเติลที่อยู่ในภาพ เปิดได้ในเมนูของเครื่องเล่น"
+  },
+  "siteRefused": {
+    "message": "Chrome ไม่ได้ให้สิทธิ์เข้าถึง $SITE$ จึงยังปิดอยู่",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin เปิดใช้งานบน $SITE$ แล้ว โหลดหน้าที่เปิดอยู่ใหม่อีกครั้ง",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin ปิดใช้งานบน $SITE$ แล้ว",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin ใช้บน $SITE$ ได้ด้วย Chrome จะถามหนึ่งครั้ง แล้วหน้าจะโหลดใหม่",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "โหลดหน้าใหม่"
+  },
+  "siteOnBtn": {
+    "message": "เปิดใช้บน $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "นี่คือวิดีโอสด Subtwin ไม่รองรับซับไตเติลสด จะใช้ได้อีกครั้งเมื่อมีวิดีโอบันทึกแล้ว"
+  },
+  "menuSrcLive": {
+    "message": "วิดีโอสด: ไม่รองรับ"
+  },
+  "supportIntro": {
+    "message": "ไม่มีโฆษณา ไม่ต้องมีบัญชี ไม่มีเวอร์ชันเสียเงิน"
+  },
+  "supportKofiBtn": {
+    "message": "เลี้ยงกาแฟผ่าน Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "บริจาคผ่าน PayPal"
+  },
+  "supportPay": {
+    "message": "ครั้งเดียว จำนวนเท่าไรก็ได้ การชำระเงินเกิดขึ้นบน Ko-fi หรือ PayPal ไม่ใช่ใน Subtwin"
+  },
+  "supportWhyTitle": {
+    "message": "การสนับสนุนของคุณช่วยอะไร"
+  },
+  "supportWhy1": {
+    "message": "ช่วยให้ Subtwin ใช้งานได้ต่อไป เว็บสตรีมมิงเปลี่ยนเครื่องเล่นโดยไม่แจ้งล่วงหน้า และทุกครั้งก็ต้องแก้ไข"
+  },
+  "supportWhy2": {
+    "message": "ช่วยเพิ่มสิ่งที่ผู้ใช้ขอ ทั้งเว็บ ภาษา และวิธีเรียนจากหนึ่งบรรทัดที่ดีขึ้น"
+  },
+  "supportWhy3": {
+    "message": "ช่วยให้ทุกอย่างเปิดให้ทุกคนใช้ ไม่มีเวอร์ชันเสียเงิน และไม่มีอะไรถูกล็อก"
+  },
+  "supportFreeTitle": {
+    "message": "ไม่ต้องใช้เงินก็ช่วยได้"
+  },
+  "supportFree": {
+    "message": "รีวิวใน Chrome เว็บสโตร์ช่วยให้ผู้เรียนคนอื่นเจอ Subtwin การบอกเพื่อนที่กำลังเรียนภาษาก็ช่วยได้เช่นกัน"
+  },
+  "supportReview": {
+    "message": "เขียนรีวิว"
+  },
+  "ttsBackToBuiltin": {
+    "message": "แสดงเฉพาะเสียงที่มีมาให้"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "ดึงทุกเสียงที่คีย์ของคุณใช้ได้"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "คีย์ของคุณมี $N$ เสียง ใช้ได้กับทุกภาษาและจะอยู่ในรายการนี้ต่อไป",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

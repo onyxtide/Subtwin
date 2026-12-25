@@ -9,7 +9,7 @@
     "message": "Dvojité titulky na učenie jazykov"
   },
   "disclaimer": {
-    "message": "Nesúvisí s YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ani Google."
+    "message": "Nesúvisí s YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook ani Google."
   },
   "enableTitle": {
     "message": "Zapnúť / vypnúť"
@@ -630,7 +630,7 @@
     "message": "Odhadnutý podľa jazykových preferencií prehliadača pri inštalácii rozšírenia. Ak odhad nesedí, zmeň ho tu: v okne ho môžeš zmeniť kedykoľvek."
   },
   "aboutBlurb": {
-    "message": "Subtwin zobrazuje pôvodný riadok a váš preklad spolu na YouTube, Netflixe, Crunchyrolle, Prime Video, Disney+, Vimeu a bilibili, s pinyinom, zoznamom slov, ktoré poznáte, a čítaním nahlas, takže sa učíte pri pozeraní. Otvorený kód, zadarmo, bez reklám."
+    "message": "Subtwin zobrazuje pôvodný riadok a váš preklad spolu na YouTube, Netflixe, Crunchyrolle, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeu a bilibili, s pinyinom, zoznamom slov, ktoré poznáte, a čítaním nahlas, takže sa učíte pri pozeraní. Otvorený kód, zadarmo, bez reklám."
   },
   "aboutPrivacy": {
     "message": "Rozšírenie nemá žiadny náš server a nezbiera štatistiky. Text titulkov sa odosiela len službám, ktoré si zvolil: prekladovej službe, ktorú vyberieš, a ak ich zapneš, poskytovateľovi hlasu na čítanie nahlas a poskytovateľovi, ktorého nastavíš na zhrnutia. Vlastný kľúč sa ukladá len v tomto počítači."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Každá správna odpoveď predĺži čakanie do ďalšieho razu: 1, 2, 4, 8, 16 a potom 32 dní. Klávesy: medzerník zobrazí odpoveď, 1 je „Znova“, 2 je „Viem“, 3 označí slovo ako známe."
+  },
+  "optNavSites": {
+    "message": "Weby"
+  },
+  "sitesIntro": {
+    "message": "Kde Subtwin funguje. Zapnite weby, ktoré používate."
+  },
+  "sitesAlways": {
+    "message": "Pripravené na použitie"
+  },
+  "sitesMore": {
+    "message": "Ďalšie weby"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome vás pri každom webe raz požiada o povolenie. Subtwin tam pracuje iba s videami a ich titulkami."
+  },
+  "siteHowPlayer": {
+    "message": "Číta titulky, ktoré ukazuje prehrávač. Najprv ich zapnite v prehrávači."
+  },
+  "siteHowOwn": {
+    "message": "Používa vlastné titulky videa. Titulky v obraze sa dajú čítať tiež, z ponuky prehrávača."
+  },
+  "siteHowPicture": {
+    "message": "Číta titulky v obraze. Zapnite to v ponuke prehrávača."
+  },
+  "siteRefused": {
+    "message": "Chrome nedal prístup k $SITE$, takže web zostáva vypnutý.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin je zapnutý pre $SITE$. Už otvorené stránky načítajte znova.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin je vypnutý pre $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin môže fungovať aj na $SITE$. Chrome sa raz opýta a potom sa stránka znova načíta.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Znova načítať stránku"
+  },
+  "siteOnBtn": {
+    "message": "Zapnúť pre $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Toto je živé vysielanie. Subtwin živé titulky nepodporuje. Znova bude fungovať, keď bude k dispozícii záznam."
+  },
+  "menuSrcLive": {
+    "message": "Živé vysielanie: nepodporované"
+  },
+  "supportIntro": {
+    "message": "Žiadne reklamy, žiadny účet, žiadna platená verzia."
+  },
+  "supportKofiBtn": {
+    "message": "Pozvite na kávu cez Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Prispieť cez PayPal"
+  },
+  "supportPay": {
+    "message": "Jednorazovo, ľubovoľná suma. Platba prebehne na Ko-fi alebo PayPale, nikdy vnútri Subtwinu."
+  },
+  "supportWhyTitle": {
+    "message": "Čo vaša podpora robí"
+  },
+  "supportWhy1": {
+    "message": "Udržiava Subtwin v chode. Streamovacie weby menia prehrávače bez varovania a každá zmena potrebuje opravu."
+  },
+  "supportWhy2": {
+    "message": "Prináša to, o čo ľudia žiadajú: viac webov, viac jazykov, lepšie spôsoby, ako sa učiť z jedného riadka."
+  },
+  "supportWhy3": {
+    "message": "Drží všetko otvorené pre všetkých. Neexistuje platená verzia a nič nie je zamknuté."
+  },
+  "supportFreeTitle": {
+    "message": "Pomôcť sa dá aj bez peňazí"
+  },
+  "supportFree": {
+    "message": "Recenzia v Chrome Web Store pomáha ostatným nájsť Subtwin. Rovnako keď o ňom poviete priateľovi, ktorý sa učí jazyk."
+  },
+  "supportReview": {
+    "message": "Napísať recenziu"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Zobraziť iba vstavané hlasy"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Načítať všetky hlasy vášho kľúča"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Počet hlasov, ktoré váš kľúč ponúka: $N$. Fungujú vo všetkých jazykoch a zostanú v tomto zozname.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

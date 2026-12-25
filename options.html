@@ -50,7 +50,9 @@
         <button type="button" class="onav-item" data-sec="words" data-i18n="optNavWords">Word Thesaurus</button>
         <button type="button" class="onav-item" data-sec="fonts" data-i18n="optNavFonts">字幕字体</button>
         <button type="button" class="onav-item" data-sec="picture" data-i18n="optNavPicture">Subtitles in the picture</button>
+        <button type="button" class="onav-item" data-sec="sites" data-i18n="optNavSites">Sites</button>
         <button type="button" class="onav-item" data-sec="about" data-i18n="optNavAbout">关于</button>
+        <button type="button" class="onav-item onav-support" data-sec="support"><svg class="pxheart" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h2v1h1v1h1V2h1V1h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path class="pxheart-hi" d="M2 3h2v1H3v1H2z"/></svg><span data-i18n="ftSupportLabel">Support</span></button>
       </nav>
 
       <!-- ---------------------------- provider list ------------------------ -->
@@ -811,6 +813,67 @@
       <p class="ohint" data-i18n="ttsPrivacyNote">浏览器自带的音色，多数装在你这台电脑上，由它自己念。也有几个不是：Chrome 还提供联网音色，名字以「Google」开头的那几个，用它们时，浏览器会把这句话发给它的制造商。用云服务商时，要朗读的文本只发给你选择的那一家，Key 只存在本机。</p>
     </section>
 
+    <!-- Where Subtwin works. The first list only flips the same per-site switch
+         as the player button; the second asks Chrome for the site and takes it
+         back (sites/more/list.js). options.js fills both. -->
+    <section class="oplain" id="secSites" hidden>
+      <div class="odetail">
+        <h2 class="olabel" id="sitesAlwaysLabel" data-i18n="sitesAlways">Ready to use</h2>
+        <ul class="osites" id="sitesAlways" aria-labelledby="sitesAlwaysLabel"></ul>
+      </div>
+      <div class="odetail">
+        <h2 class="olabel" id="sitesMoreLabel" data-i18n="sitesMore">More sites</h2>
+        <p class="ohint" data-i18n="sitesMoreHint">Chrome asks for your permission once per site. Subtwin works only with the videos there and their subtitles.</p>
+        <ul class="osites" id="sitesMore" aria-labelledby="sitesMoreLabel"></ul>
+        <p class="omsg" id="sitesMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- Donations. Subtwin stays free; these are the maker's own pages, opened
+         in a new tab. Nothing about giving is stored or sent. -->
+    <section class="oplain" id="secSupport" hidden>
+      <div class="odetail osupport">
+        <div class="osupport-head">
+          <svg class="pxheart big" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h2v1h1v1h1V2h1V1h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path class="pxheart-hi" d="M2 3h2v1H3v1H2z"/></svg>
+          <div>
+            <h2 data-i18n="supportTitle">Support Subtwin</h2>
+            <p data-i18n="supportBody">Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support its development with a small donation.</p>
+          </div>
+        </div>
+        <div class="osupport-row">
+          <a class="osupport-btn kofi" id="supportKofi" target="_blank" rel="noopener"
+             href="https://ko-fi.com/mariokade">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5V3M12 5V3"/>
+            </svg><span data-i18n="supportKofiBtn">Buy a coffee on Ko-fi</span></a>
+          <a class="osupport-btn" id="supportPaypal" target="_blank" rel="noopener"
+             href="https://www.paypal.com/donate/?hosted_button_id=WET87U6YLULZG">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20l2-14h6a4 4 0 0 1 0 8h-4l-1 6H7z"/>
+            </svg><span data-i18n="supportPaypalBtn">Donate with PayPal</span></a>
+        </div>
+        <p class="ohint" data-i18n="supportPay">One time, any amount. The payment happens on Ko-fi or PayPal, never inside Subtwin.</p>
+      </div>
+      <div class="odetail">
+        <h2 class="olabel" data-i18n="supportWhyTitle">What your support does</h2>
+        <ul class="osupport-why">
+          <li data-i18n="supportWhy1">It keeps Subtwin working. Streaming sites change their players without warning, and every change needs a fix.</li>
+          <li data-i18n="supportWhy2">It brings what people ask for: more sites, more languages, better ways to learn from a line.</li>
+          <li data-i18n="supportWhy3">It keeps everything open to everyone. There is no paid version, and nothing is locked.</li>
+        </ul>
+      </div>
+      <div class="odetail">
+        <h2 class="olabel" data-i18n="supportFreeTitle">No money needed</h2>
+        <p data-i18n="supportFree">A review in the Chrome Web Store helps other learners find Subtwin. So does telling a friend who is learning a language.</p>
+        <p class="olinks">
+          <a id="supportReview" target="_blank" rel="noopener" data-i18n="supportReview">Write a review</a>
+          <a id="supportSite" target="_blank" rel="noopener">subtwin.stream</a>
+        </p>
+      </div>
+    </section>
+
     <!-- Three cards in one view (the same move the Getting-started steps
          make), not a card inside a card. The first is what you SET here
          (interface language, the shortcuts door), the second what you READ
@@ -885,26 +948,6 @@
       </p>
       </div>
 
-      <!-- Donations. Subtwin stays free; these are Mario's own pages. -->
-      <div class="odetail osupport" id="support">
-        <h2 class="olabel" data-i18n="supportTitle">Support Subtwin</h2>
-        <p data-i18n="supportBody">Subtwin is free and stays free.</p>
-        <div class="osupport-row">
-          <a class="obtn osupport-btn" id="supportKofi" target="_blank" rel="noopener"
-             href="https://ko-fi.com/mariokade">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/>
-            </svg><span>Ko-fi</span></a>
-          <a class="obtn osupport-btn" id="supportPaypal" target="_blank" rel="noopener"
-             href="https://www.paypal.com/biz/profile/marioathanasiou">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 20l2-14h6a4 4 0 0 1 0 8h-4l-1 6H7z"/>
-            </svg><span>PayPal</span></a>
-        </div>
-      </div>
-
       <!-- A second card, not a sixth nav item. About is a page you READ
            (version, interface language, blurb, privacy, links); copying a
            diagnostic is something you DO, and dressed as a sixth link it read
@@ -959,6 +1002,7 @@
   <script src="i18n-runtime.js"></script>
   <script src="diag.js"></script>
   <script src="practice.js"></script>
+  <script src="sites/more/list.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

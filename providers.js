@@ -1386,9 +1386,45 @@
   // (one server's models shown for another, or one key's voices for a key that
   // may not use them), so it stays a pure function both surfaces can be tested
   // against directly.
+  // ---- which languages a fetched voice list is good for ---------------------
+  // Four services answer "which voices do you have" for ONE language: Google
+  // and Azure name voices after a locale, Speechify and Fish Audio are asked
+  // with a language. Everyone else (Grok, ElevenLabs, Soniox, a server of the
+  // reader's own) has one list for all of them. The list used to be filed
+  // under the language in force either way, so changing the language pair
+  // looked under a new name, found nothing, and the reader had to fetch the
+  // very same voices again.
+  const VOICES_PER_LANG = ["google-tts", "azure-speech", "speechify", "fish-audio"];
+  function voicesPerLanguage(p) {
+    return !!p && VOICES_PER_LANG.indexOf(p.kind) >= 0;
+  }
+  function voiceCatalogKind(p, lang) {
+    return "v " + (voicesPerLanguage(p) ? (lang || "") : "*");
+  }
+  // The stored list for this provider, language, endpoint and key. A list that
+  // an older version filed under a language is still good for a provider whose
+  // list has no language: take the longest one rather than ask for it again.
+  function pickVoices(store, p, lang, tag) {
+    if (!store || !p || !tag || !tag.ok) return null;
+    const own = store[catalogKey(voiceCatalogKind(p, lang), p.id, tag.forBase, tag.forKey)];
+    if (own && own.items && own.items.length) return own;
+    if (voicesPerLanguage(p)) return null;
+    const tail = catalogKey("", p.id, tag.forBase, tag.forKey);
+    let best = null;
+    for (const k of Object.keys(store)) {
+      if (k.slice(0, 2) !== "v " || k.slice(k.indexOf("\u0000")) !== tail) continue;
+      const hit = store[k];
+      if (hit && hit.items && hit.items.length &&
+          (!best || hit.items.length > best.items.length)) best = hit;
+    }
+    return best;
+  }
+
   root.YTDS_CATALOG = {
     key: catalogKey,
     normBase,
+    voiceKind: voiceCatalogKind,
+    pickVoices,
     pick: (store, kind, providerId, tag) => {
       if (!store || !tag || !tag.ok) return null;
       const hit = store[catalogKey(kind, providerId, tag.forBase, tag.forKey)];
@@ -1419,6 +1455,7 @@
       voiceTier: ttsVoiceTier,
       mergeFetched: ttsMergeFetched,
       voiceAppliesTo: ttsVoiceAppliesTo,
+      voicesPerLanguage,
       localeFor: { google: GOOGLE_TTS_LANG, azure: AZURE_TTS_LOCALE, grok: GROK_TTS_LANG },
       langKey: ttsLangKey,
       maiVoiceFor,

@@ -9,7 +9,7 @@
     "message": "Phụ đề kép để học ngoại ngữ"
   },
   "disclaimer": {
-    "message": "Không liên kết với YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili hay Google."
+    "message": "Không liên kết với YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook hay Google."
   },
   "enableTitle": {
     "message": "Bật / tắt"
@@ -534,7 +534,7 @@
     "message": "Phiên bản"
   },
   "aboutBlurb": {
-    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili, kèm pinyin, danh sách từ bạn đã biết và phụ đề giọng nói, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
+    "message": "Subtwin hiển thị cùng lúc dòng gốc và bản dịch của bạn trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo và bilibili, kèm pinyin, danh sách từ bạn đã biết và phụ đề giọng nói, để bạn vừa xem vừa học. Mã nguồn mở, miễn phí, không quảng cáo."
   },
   "aboutPrivacy": {
     "message": "Tiện ích không có máy chủ của chúng tôi và không thu thập thống kê. Văn bản phụ đề chỉ được gửi tới các dịch vụ bạn chọn: dịch vụ dịch bạn chọn và, nếu bật, nhà cung cấp giọng nói cho phụ đề giọng nói cùng nhà cung cấp bạn thiết lập cho tóm tắt. Khi dùng khóa của riêng bạn, khóa chỉ được lưu trên máy tính này."
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "Mỗi câu trả lời đúng kéo dài thời gian chờ đến lần sau: 1, 2, 4, 8, 16, rồi 32 ngày. Phím: dấu cách hiện đáp án, 1 là \"Lại\", 2 là \"Đã nhớ\", 3 đánh dấu từ là đã biết."
+  },
+  "optNavSites": {
+    "message": "Trang web"
+  },
+  "sitesIntro": {
+    "message": "Nơi Subtwin hoạt động. Hãy bật những trang bạn dùng."
+  },
+  "sitesAlways": {
+    "message": "Sẵn sàng sử dụng"
+  },
+  "sitesMore": {
+    "message": "Thêm trang web"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome xin phép bạn một lần cho mỗi trang. Ở đó Subtwin chỉ làm việc với video và phụ đề của chúng."
+  },
+  "siteHowPlayer": {
+    "message": "Đọc phụ đề mà trình phát hiển thị. Hãy bật phụ đề trong trình phát trước."
+  },
+  "siteHowOwn": {
+    "message": "Dùng phụ đề có sẵn của video. Phụ đề nằm trong hình cũng đọc được, từ menu của trình phát."
+  },
+  "siteHowPicture": {
+    "message": "Đọc phụ đề nằm trong hình. Hãy bật trong menu của trình phát."
+  },
+  "siteRefused": {
+    "message": "Chrome không cấp quyền truy cập $SITE$, nên trang này vẫn tắt.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin đã bật cho $SITE$. Hãy tải lại những trang đang mở.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin đã tắt cho $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin cũng có thể hoạt động trên $SITE$. Chrome hỏi bạn một lần, rồi trang sẽ tải lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Tải lại trang"
+  },
+  "siteOnBtn": {
+    "message": "Bật cho $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Đây là video trực tiếp. Subtwin không hỗ trợ phụ đề trực tiếp. Subtwin sẽ hoạt động lại khi có bản ghi."
+  },
+  "menuSrcLive": {
+    "message": "Video trực tiếp: không hỗ trợ"
+  },
+  "supportIntro": {
+    "message": "Không quảng cáo, không tài khoản, không có bản trả phí."
+  },
+  "supportKofiBtn": {
+    "message": "Mời một ly cà phê trên Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Ủng hộ qua PayPal"
+  },
+  "supportPay": {
+    "message": "Một lần, số tiền tùy ý. Việc thanh toán diễn ra trên Ko-fi hoặc PayPal, không bao giờ trong Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Sự ủng hộ của bạn giúp gì"
+  },
+  "supportWhy1": {
+    "message": "Giữ cho Subtwin hoạt động. Các trang phát video thay đổi trình phát mà không báo trước, và mỗi thay đổi đều cần sửa."
+  },
+  "supportWhy2": {
+    "message": "Mang đến những gì mọi người mong muốn: nhiều trang hơn, nhiều ngôn ngữ hơn, cách học tốt hơn từ một câu thoại."
+  },
+  "supportWhy3": {
+    "message": "Giữ mọi thứ mở cho tất cả mọi người. Không có bản trả phí và không có gì bị khóa."
+  },
+  "supportFreeTitle": {
+    "message": "Không cần tiền"
+  },
+  "supportFree": {
+    "message": "Một bài đánh giá trên Chrome Web Store giúp người học khác tìm thấy Subtwin. Kể cho một người bạn đang học ngoại ngữ cũng vậy."
+  },
+  "supportReview": {
+    "message": "Viết đánh giá"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Chỉ hiện các giọng có sẵn"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Lấy mọi giọng mà khóa của bạn dùng được"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Khóa của bạn có $N$ giọng. Chúng dùng được với mọi ngôn ngữ và sẽ ở lại trong danh sách này.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

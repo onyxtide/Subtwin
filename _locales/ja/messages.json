@@ -9,7 +9,7 @@
     "message": "語学学習のための二重字幕"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili および Google とは関係ありません。"
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook および Google とは関係ありません。"
   },
   "enableTitle": {
     "message": "有効 / 無効"
@@ -534,7 +534,7 @@
     "message": "バージョン"
   },
   "aboutBlurb": {
-    "message": "Subtwin は YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili で原文と翻訳を同時に表示し、ピンイン、覚えた単語のリスト、音声字幕も備えています。見ながら学べます。オープンソース、無料、広告なし。"
+    "message": "Subtwin は YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、X、Instagram、Facebook、Vimeo、bilibili で原文と翻訳を同時に表示し、ピンイン、覚えた単語のリスト、音声字幕も備えています。見ながら学べます。オープンソース、無料、広告なし。"
   },
   "aboutPrivacy": {
     "message": "この拡張機能に当社のサーバーはなく、統計も収集しません。字幕テキストは、選んだ翻訳サービスと、有効にした場合は音声字幕用の音声プロバイダーおよび要約用に設定したプロバイダーにのみ送られます。自分のキーを使う場合、キーはこのパソコンにのみ保存されます。"
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "正解するたびに次までの間隔が延びます: 1、2、4、8、16、その後は32日。キー: スペースで答えを表示、1 は「もう一度」、2 は「わかった」、3 で単語を既知にします。"
+  },
+  "optNavSites": {
+    "message": "サイト"
+  },
+  "sitesIntro": {
+    "message": "Subtwin が使えるサイトです。使うサイトをオンにしてください。"
+  },
+  "sitesAlways": {
+    "message": "すぐに使えるサイト"
+  },
+  "sitesMore": {
+    "message": "その他のサイト"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome がサイトごとに一度だけ許可を求めます。Subtwin が扱うのは、そこにある動画と字幕だけです。"
+  },
+  "siteHowPlayer": {
+    "message": "プレーヤーに表示された字幕を読み取ります。先にプレーヤーで字幕をオンにしてください。"
+  },
+  "siteHowOwn": {
+    "message": "動画に付いている字幕を使います。映像内の字幕もプレーヤーのメニューから読み取れます。"
+  },
+  "siteHowPicture": {
+    "message": "映像内の字幕を読み取ります。プレーヤーのメニューでオンにしてください。"
+  },
+  "siteRefused": {
+    "message": "Chrome が $SITE$ へのアクセスを許可しなかったため、オフのままです。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "$SITE$ で Subtwin がオンになりました。すでに開いているページは再読み込みしてください。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "$SITE$ で Subtwin がオフになりました。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin は $SITE$ でも使えます。Chrome が一度だけ確認し、そのあとページが再読み込みされます。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "ページを再読み込み"
+  },
+  "siteOnBtn": {
+    "message": "$SITE$ でオンにする",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "これはライブ配信です。Subtwin はライブ字幕に対応していません。録画が公開されると、また使えます。"
+  },
+  "menuSrcLive": {
+    "message": "ライブ配信：非対応"
+  },
+  "supportIntro": {
+    "message": "広告なし、アカウントなし、有料版なし。"
+  },
+  "supportKofiBtn": {
+    "message": "Ko-fi でコーヒーをおごる"
+  },
+  "supportPaypalBtn": {
+    "message": "PayPal で寄付する"
+  },
+  "supportPay": {
+    "message": "一回きり、金額は自由です。支払いは Ko-fi か PayPal で行われ、Subtwin の中では行われません。"
+  },
+  "supportWhyTitle": {
+    "message": "応援でできること"
+  },
+  "supportWhy1": {
+    "message": "Subtwin を動かし続けられます。動画サイトは予告なくプレーヤーを変更し、そのたびに修正が必要です。"
+  },
+  "supportWhy2": {
+    "message": "要望に応えられます。対応サイトや言語を増やし、一行からもっとよく学べるようにします。"
+  },
+  "supportWhy3": {
+    "message": "すべての機能を誰でも使えるままにできます。有料版はなく、制限もありません。"
+  },
+  "supportFreeTitle": {
+    "message": "お金をかけない応援"
+  },
+  "supportFree": {
+    "message": "Chrome ウェブストアのレビューは、ほかの学習者が Subtwin を見つける助けになります。語学を学んでいる友だちに教えるのも同じくらい助かります。"
+  },
+  "supportReview": {
+    "message": "レビューを書く"
+  },
+  "ttsBackToBuiltin": {
+    "message": "内蔵の音声だけを表示"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "キーで使える音声をすべて取得"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "このキーでは $N$ 種類の音声が使えます。どの言語でも使え、この一覧に残ります。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

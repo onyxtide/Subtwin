@@ -9,7 +9,7 @@
     "message": "Legendas duplas para aprender línguas"
   },
   "disclaimer": {
-    "message": "Não afiliado ao YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili nem à Google."
+    "message": "Não afiliado ao YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook nem à Google."
   },
   "enableTitle": {
     "message": "Ativar / desativar"
@@ -534,7 +534,7 @@
     "message": "Versão"
   },
   "aboutBlurb": {
-    "message": "O Subtwin mostra juntas a linha original e a sua tradução no YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili, com pinyin, uma lista das palavras que conhece e leitura em voz alta, para aprender enquanto vê. Código aberto, gratuito, sem anúncios."
+    "message": "O Subtwin mostra juntas a linha original e a sua tradução no YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo e bilibili, com pinyin, uma lista das palavras que conhece e leitura em voz alta, para aprender enquanto vê. Código aberto, gratuito, sem anúncios."
   },
   "aboutPrivacy": {
     "message": "A extensão não tem nenhum servidor nosso e não recolhe estatísticas. O texto das legendas é enviado apenas para os serviços que escolheu: o serviço de tradução que selecionar e, se os ativar, o fornecedor de voz para a leitura em voz alta e o fornecedor que configurou para os resumos. Com a sua própria chave, a chave fica guardada apenas neste computador."
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "Cada resposta certa aumenta a espera até à seguinte: 1, 2, 4, 8, 16 e depois 32 dias. Teclas: Espaço mostra a resposta, 1 é «Outra vez», 2 é «Eu sabia», 3 marca a palavra como conhecida."
+  },
+  "optNavSites": {
+    "message": "Sites"
+  },
+  "sitesIntro": {
+    "message": "Onde o Subtwin funciona. Ative os sites que utiliza."
+  },
+  "sitesAlways": {
+    "message": "Prontos a usar"
+  },
+  "sitesMore": {
+    "message": "Mais sites"
+  },
+  "sitesMoreHint": {
+    "message": "O Chrome pede a sua autorização uma vez por site. O Subtwin só trabalha com os vídeos de lá e as respetivas legendas."
+  },
+  "siteHowPlayer": {
+    "message": "Lê as legendas que o leitor mostra. Ative-as primeiro no leitor."
+  },
+  "siteHowOwn": {
+    "message": "Usa as legendas do próprio vídeo. As que estão dentro da imagem também podem ser lidas, no menu do leitor."
+  },
+  "siteHowPicture": {
+    "message": "Lê as legendas dentro da imagem. Ative essa opção no menu do leitor."
+  },
+  "siteRefused": {
+    "message": "O Chrome não deu acesso a $SITE$, por isso continua desativado.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "O Subtwin está ativado em $SITE$. Recarregue as páginas que já estão abertas.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "O Subtwin está desativado em $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "O Subtwin também pode funcionar em $SITE$. O Chrome pergunta uma vez e depois a página recarrega.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Recarregar a página"
+  },
+  "siteOnBtn": {
+    "message": "Ativar em $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Este vídeo é em direto. O Subtwin não suporta legendas em direto. Volta a funcionar quando a gravação estiver disponível."
+  },
+  "menuSrcLive": {
+    "message": "Vídeo em direto: não suportado"
+  },
+  "supportIntro": {
+    "message": "Sem anúncios, sem conta, sem versão paga."
+  },
+  "supportKofiBtn": {
+    "message": "Ofereça um café no Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Doar com PayPal"
+  },
+  "supportPay": {
+    "message": "Uma única vez, qualquer valor. O pagamento é feito no Ko-fi ou no PayPal, nunca dentro do Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "O que faz o seu apoio"
+  },
+  "supportWhy1": {
+    "message": "Mantém o Subtwin a funcionar. Os sites de streaming mudam os seus leitores sem avisar, e cada mudança precisa de uma correção."
+  },
+  "supportWhy2": {
+    "message": "Traz o que as pessoas pedem: mais sites, mais idiomas, melhores formas de aprender com uma linha."
+  },
+  "supportWhy3": {
+    "message": "Mantém tudo aberto a todos. Não há versão paga e nada está bloqueado."
+  },
+  "supportFreeTitle": {
+    "message": "Também pode ajudar sem dinheiro"
+  },
+  "supportFree": {
+    "message": "Uma crítica na Chrome Web Store ajuda outras pessoas a encontrar o Subtwin. Falar dele a um amigo que está a aprender uma língua também ajuda."
+  },
+  "supportReview": {
+    "message": "Escrever uma crítica"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Mostrar só as vozes incluídas"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Obter todas as vozes da sua chave"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "A sua chave oferece $N$ vozes. Funcionam em todos os idiomas e ficam nesta lista.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

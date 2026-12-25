@@ -3,13 +3,15 @@
   "default_locale": "en",
   "name": "__MSG_extName__",
   "short_name": "Subtwin",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "__MSG_extDesc__",
   "minimum_chrome_version": "111",
   "permissions": [
     "storage",
     "fontSettings",
-    "offscreen"
+    "offscreen",
+    "scripting",
+    "activeTab"
   ],
   "host_permissions": [
     "https://translate.googleapis.com/*"
@@ -45,7 +47,15 @@
     "http://localhost/*",
     "http://127.0.0.1/*",
     "http://[::1]/*",
-    "https://*.tts.speech.azure.cn/*"
+    "https://*.tts.speech.azure.cn/*",
+    "https://*.hbomax.com/*",
+    "https://mubi.com/*",
+    "https://*.cinobo.com/*",
+    "https://www.masterclass.com/*",
+    "https://x.com/*",
+    "https://www.instagram.com/*",
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*"
   ],
   "background": {
     "service_worker": "background.js"

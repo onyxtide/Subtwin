@@ -9,7 +9,7 @@
     "message": "భాషా అభ్యాసం కోసం ద్వంద్వ ఉపశీర్షికలు"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili లేదా Google తో సంబంధం లేదు."
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook లేదా Google తో సంబంధం లేదు."
   },
   "enableTitle": {
     "message": "ఆన్ చెయ్యి / ఆఫ్ చెయ్యి"
@@ -630,7 +630,7 @@
     "message": "ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ అయినప్పుడు నీ బ్రౌజర్ భాష అభిరుచుల నుంచి ఊహించింది. ఊహ తప్పు అయితే ఇక్కడ మార్చు: పాపప్ నుంచి ఎప్పుడైనా మార్చవచ్చు."
   },
   "aboutBlurb": {
-    "message": "Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibiliలో మూల పంక్తిని, మీ అనువాదాన్ని కలిపి చూపిస్తుంది, పిన్‌యిన్, మీకు తెలిసిన పదాల జాబితా, బిగ్గరగా చదవడంతో, చూస్తూనే నేర్చుకోవచ్చు. ఓపెన్ సోర్స్, ఉచితం, ప్రకటనలు లేవు."
+    "message": "Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo, bilibiliలో మూల పంక్తిని, మీ అనువాదాన్ని కలిపి చూపిస్తుంది, పిన్‌యిన్, మీకు తెలిసిన పదాల జాబితా, బిగ్గరగా చదవడంతో, చూస్తూనే నేర్చుకోవచ్చు. ఓపెన్ సోర్స్, ఉచితం, ప్రకటనలు లేవు."
   },
   "aboutPrivacy": {
     "message": "ఈ ఎక్స్‌టెన్షన్‌కు మా సర్వర్ లేదు, స్టాటిస్టిక్స్ తీసుకోదు. ఉపశీర్షిక టెక్స్ట్ నువ్వు ఎంచుకున్న సర్వీస్‌లకు మాత్రమే వెళ్తుంది: ఎంచుకున్న అనువాద సర్వీస్, ఆన్ చేస్తే బిగ్గరగా చదివే స్పీచ్ ప్రొవైడర్, సారాంశాలకు సెట్ చేసిన ప్రొవైడర్. సొంత కీ ఉంటే అది ఈ కంప్యూటర్‌లో మాత్రమే నిలుస్తుంది."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "ప్రతి సరైన సమాధానం తర్వాతి సారి వరకు విరామాన్ని పెంచుతుంది: 1, 2, 4, 8, 16, తర్వాత 32 రోజులు. కీలు: స్పేస్ సమాధానం చూపిస్తుంది, 1 అంటే “మళ్లీ”, 2 అంటే “తెలుసు”, 3 పదాన్ని తెలిసినదిగా గుర్తిస్తుంది."
+  },
+  "optNavSites": {
+    "message": "సైట్‌లు"
+  },
+  "sitesIntro": {
+    "message": "Subtwin పనిచేసే చోట్లు. మీరు వాడే సైట్‌లను ఆన్ చేయండి."
+  },
+  "sitesAlways": {
+    "message": "వాడటానికి సిద్ధం"
+  },
+  "sitesMore": {
+    "message": "మరిన్ని సైట్‌లు"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome ప్రతి సైట్‌కు ఒకసారి అనుమతి అడుగుతుంది. Subtwin అక్కడి వీడియోలు, వాటి ఉపశీర్షికలతో మాత్రమే పనిచేస్తుంది."
+  },
+  "siteHowPlayer": {
+    "message": "ప్లేయర్ చూపే ఉపశీర్షికలను చదువుతుంది. ముందు వాటిని ప్లేయర్‌లో ఆన్ చేయండి."
+  },
+  "siteHowOwn": {
+    "message": "వీడియో సొంత ఉపశీర్షికలను వాడుతుంది. చిత్రంలోని ఉపశీర్షికలను కూడా ప్లేయర్ మెను నుండి చదవవచ్చు."
+  },
+  "siteHowPicture": {
+    "message": "చిత్రంలోని ఉపశీర్షికలను చదువుతుంది. దీన్ని ప్లేయర్ మెనులో ఆన్ చేయండి."
+  },
+  "siteRefused": {
+    "message": "Chrome $SITE$ కు యాక్సెస్ ఇవ్వలేదు, కాబట్టి అది ఆఫ్‌లోనే ఉంటుంది.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "$SITE$ లో Subtwin ఆన్‌లో ఉంది. ఇప్పటికే తెరిచిన పేజీలను మళ్లీ లోడ్ చేయండి.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "$SITE$ లో Subtwin ఆఫ్‌లో ఉంది.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin $SITE$ లో కూడా పనిచేయగలదు. Chrome ఒకసారి అడుగుతుంది, తర్వాత పేజీ మళ్లీ లోడ్ అవుతుంది.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "పేజీని మళ్లీ లోడ్ చేయి"
+  },
+  "siteOnBtn": {
+    "message": "$SITE$ కోసం ఆన్ చేయి",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "ఇది లైవ్ వీడియో. Subtwin లైవ్ ఉపశీర్షికలకు మద్దతు ఇవ్వదు. రికార్డింగ్ వచ్చాక మళ్లీ పనిచేస్తుంది."
+  },
+  "menuSrcLive": {
+    "message": "లైవ్ వీడియో: మద్దతు లేదు"
+  },
+  "supportIntro": {
+    "message": "ప్రకటనలు లేవు, ఖాతా లేదు, పెయిడ్ వెర్షన్ లేదు."
+  },
+  "supportKofiBtn": {
+    "message": "Ko-fi లో ఒక కాఫీ ఇప్పించండి"
+  },
+  "supportPaypalBtn": {
+    "message": "PayPal తో విరాళం ఇవ్వండి"
+  },
+  "supportPay": {
+    "message": "ఒకసారి, ఎంతైనా. చెల్లింపు Ko-fi లేదా PayPal లో జరుగుతుంది, Subtwin లోపల ఎప్పుడూ కాదు."
+  },
+  "supportWhyTitle": {
+    "message": "మీ మద్దతు ఏం చేస్తుంది"
+  },
+  "supportWhy1": {
+    "message": "Subtwin పనిచేస్తూ ఉండేలా చేస్తుంది. స్ట్రీమింగ్ సైట్‌లు హెచ్చరిక లేకుండా ప్లేయర్‌లను మారుస్తాయి, ప్రతి మార్పుకు సవరణ కావాలి."
+  },
+  "supportWhy2": {
+    "message": "ప్రజలు అడిగేవి తెస్తుంది: మరిన్ని సైట్‌లు, మరిన్ని భాషలు, ఒక లైన్ నుండి నేర్చుకునే మెరుగైన మార్గాలు."
+  },
+  "supportWhy3": {
+    "message": "అన్నీ అందరికీ తెరిచి ఉంచుతుంది. పెయిడ్ వెర్షన్ లేదు, ఏదీ లాక్ చేయబడలేదు."
+  },
+  "supportFreeTitle": {
+    "message": "డబ్బు అవసరం లేదు"
+  },
+  "supportFree": {
+    "message": "Chrome వెబ్ స్టోర్‌లో ఒక సమీక్ష ఇతరులు Subtwin ను కనుగొనడానికి సహాయపడుతుంది. భాష నేర్చుకుంటున్న స్నేహితుడికి చెప్పడం కూడా."
+  },
+  "supportReview": {
+    "message": "సమీక్ష రాయండి"
+  },
+  "ttsBackToBuiltin": {
+    "message": "అంతర్నిర్మిత స్వరాలను మాత్రమే చూపు"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "మీ కీ ఇచ్చే అన్ని స్వరాలను తెప్పించు"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "మీ కీలో $N$ స్వరాలు ఉన్నాయి. అవి ప్రతి భాషలో పనిచేస్తాయి, ఈ జాబితాలోనే ఉంటాయి.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

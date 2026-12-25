@@ -15,7 +15,7 @@
 // ahead of prefetch. No internal retries for transport errors: a failed request
 // is simply re-issued by content.js when its cue is next active.
 
-importScripts("providers.js", "languages.js", "fonts.js", "zhdict.js");
+importScripts("providers.js", "languages.js", "fonts.js", "zhdict.js", "sites/more/list.js");
 const PROVIDERS = self.YTDS_PROVIDERS;
 const LANGS = self.YTDS_LANGS;
 
@@ -3948,6 +3948,67 @@ chrome.runtime.onInstalled.addListener((details) => {
     });
   });
 });
+
+// ---------------------------------------------------------------------------
+// sites the reader switches on (sites/more/list.js)
+// ---------------------------------------------------------------------------
+// The manifest lists them as optional, so Chrome runs nothing there until the
+// reader says yes. The answer is a permission, and Chrome keeps it: this only
+// keeps the registered scripts in step with it. Registered scripts survive a
+// restart of the browser but not an update of the extension, so they are
+// checked whenever the worker starts.
+const MORE_SITES = self.__dsMoreSites;
+const MORE_PAGE_JS = ["sites/more/list.js", "sites/common/subtext.js", "sites/common/duck.js", "sites/more/inject.js"];
+const MORE_UI_JS = ["fonts.js", "sites/more/list.js", "sites/more/site.js", "vendor/pinyin-pro.js", "translit.js",
+  "pinyin.js", "sites/common/subtext.js", "subparse.js", "ocr.js", "content.js"];
+const MORE_CSS = ["content.css", "sites/more/site.css"];
+
+async function moreSiteScripts() {
+  const want = [];
+  for (const s of MORE_SITES.list) {
+    const matches = [];
+    for (const o of s.origins) if (await chrome.permissions.contains({ origins: [o] })) matches.push(o);
+    if (!matches.length) continue;
+    want.push({ id: "more-" + s.id + "-page", matches, js: MORE_PAGE_JS, runAt: "document_start", world: "MAIN" });
+    want.push({ id: "more-" + s.id + "-ui", matches, js: MORE_UI_JS, css: MORE_CSS, runAt: "document_idle", world: "ISOLATED" });
+  }
+  return want;
+}
+const sameScript = (a, b) => ["matches", "js", "css"].every((k) =>
+  (a[k] || []).map((x) => String(x).replace(/^\//, "")).join("|") === (b[k] || []).join("|"));
+async function moreSitesSync() {
+  const want = await moreSiteScripts();
+  const have = (await chrome.scripting.getRegisteredContentScripts()).filter((c) => c.id.startsWith("more-"));
+  const stale = have.filter((h) => !want.some((w) => w.id === h.id && sameScript(h, w))).map((h) => h.id);
+  if (stale.length) await chrome.scripting.unregisterContentScripts({ ids: stale });
+  const fresh = want.filter((w) => !have.some((h) => h.id === w.id) || stale.includes(w.id));
+  if (fresh.length) await chrome.scripting.registerContentScripts(fresh);
+}
+// One at a time: the worker starting, the update and the grant can all ask in
+// the same moment, and registering an id twice is an error.
+let moreSitesTurn = Promise.resolve();
+function moreSitesCheck() {
+  moreSitesTurn = moreSitesTurn.then(moreSitesSync).catch((e) => { console.warn("Subtwin sites:", e && e.message); });
+  return moreSitesTurn;
+}
+// The popup notes which tab it was opened on before Chrome asks, because the
+// question can close the popup. A yes reloads that tab, and Subtwin is there.
+async function moreSitesGranted() {
+  await moreSitesCheck();
+  if (!sessionStore) return;
+  const got = await sessionStore.get({ moreSiteTab: null });
+  const w = got && got.moreSiteTab;
+  if (!w || Date.now() - w.at > 180000) return;
+  const site = MORE_SITES.byId(w.site);
+  if (!site || !(await chrome.permissions.contains({ origins: site.origins }))) return;
+  await sessionStore.remove("moreSiteTab");
+  chrome.tabs.reload(w.tab, () => void chrome.runtime.lastError);
+}
+if (chrome.scripting && chrome.permissions && chrome.permissions.onAdded) {
+  chrome.permissions.onAdded.addListener(() => { moreSitesGranted().catch(() => {}); });
+  chrome.permissions.onRemoved.addListener(() => { moreSitesCheck(); });
+  moreSitesCheck();
+}
 
 // Keyboard shortcuts. The manifest suggests no keys at all, so nothing here
 // fires until someone binds one on Chrome's own shortcuts page: no default

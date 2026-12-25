@@ -9,7 +9,7 @@
     "message": "Dubulti subtitri valodu apguvei"
   },
   "disclaimer": {
-    "message": "Nav saistīts ar YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili vai Google."
+    "message": "Nav saistīts ar YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook vai Google."
   },
   "enableTitle": {
     "message": "Ieslēgt / izslēgt"
@@ -630,7 +630,7 @@
     "message": "Uzminēta no pārlūka valodas iestatījumiem, kad paplašinājums tika instalēts. Maini šeit, ja minējums nebija trāpīgs: lodziņā to vari mainīt jebkurā brīdī."
   },
   "aboutBlurb": {
-    "message": "Subtwin kopā rāda oriģinālo rindu un tavu tulkojumu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili, ar pinjiņu, zināmo vārdu sarakstu un nolasīšanu balsī, lai tu mācītos skatoties. Atvērtais kods, bez maksas, bez reklāmām."
+    "message": "Subtwin kopā rāda oriģinālo rindu un tavu tulkojumu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo un bilibili, ar pinjiņu, zināmo vārdu sarakstu un nolasīšanu balsī, lai tu mācītos skatoties. Atvērtais kods, bez maksas, bez reklāmām."
   },
   "aboutPrivacy": {
     "message": "Paplašinājumam nav mūsu servera un tas nevāc statistiku. Subtitru teksts iet tikai pakalpojumiem, ko izvēlies: tulkošanas pakalpojumam un, ja tos ieslēdz, skaļās lasīšanas runas sniedzējam un kopsavilkumu sniedzējam, ko iestati. Ar savu atslēgu atslēga tiek glabāta tikai šajā datorā."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Katra pareiza atbilde pagarina gaidīšanu līdz nākamajai reizei: 1, 2, 4, 8, 16, tad 32 dienas. Taustiņi: atstarpe rāda atbildi, 1 ir “Vēlreiz”, 2 ir “Zināju”, 3 atzīmē vārdu kā zināmu."
+  },
+  "optNavSites": {
+    "message": "Vietnes"
+  },
+  "sitesIntro": {
+    "message": "Kur darbojas Subtwin. Ieslēdz vietnes, kuras lieto."
+  },
+  "sitesAlways": {
+    "message": "Gatavas lietošanai"
+  },
+  "sitesMore": {
+    "message": "Vairāk vietņu"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome lūdz atļauju vienu reizi katrai vietnei. Subtwin tur strādā tikai ar video un to subtitriem."
+  },
+  "siteHowPlayer": {
+    "message": "Lasa subtitrus, ko rāda atskaņotājs. Vispirms ieslēdz tos atskaņotājā."
+  },
+  "siteHowOwn": {
+    "message": "Izmanto paša video subtitrus. Arī attēlā esošos subtitrus var nolasīt no atskaņotāja izvēlnes."
+  },
+  "siteHowPicture": {
+    "message": "Lasa attēlā esošos subtitrus. Ieslēdz to atskaņotāja izvēlnē."
+  },
+  "siteRefused": {
+    "message": "Chrome nedeva piekļuvi vietnei $SITE$, tāpēc tā paliek izslēgta.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin ir ieslēgts vietnē $SITE$. Pārlādē jau atvērtās lapas.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin ir izslēgts vietnē $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin var darboties arī vietnē $SITE$. Chrome pajautās vienu reizi, pēc tam lapa tiks pārlādēta.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Pārlādēt lapu"
+  },
+  "siteOnBtn": {
+    "message": "Ieslēgt: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Šī ir tiešraide. Subtwin neatbalsta tiešraides subtitrus. Tas atkal darbosies, kad būs pieejams ieraksts."
+  },
+  "menuSrcLive": {
+    "message": "Tiešraide: netiek atbalstīta"
+  },
+  "supportIntro": {
+    "message": "Bez reklāmām, bez konta, bez maksas versijas."
+  },
+  "supportKofiBtn": {
+    "message": "Uzsauc kafiju Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Ziedot ar PayPal"
+  },
+  "supportPay": {
+    "message": "Vienu reizi, jebkura summa. Maksājums notiek Ko-fi vai PayPal, nekad pašā Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Ko dod tavs atbalsts"
+  },
+  "supportWhy1": {
+    "message": "Tas uztur Subtwin darbībā. Straumēšanas vietnes maina atskaņotājus bez brīdinājuma, un katrai izmaiņai vajag labojumu."
+  },
+  "supportWhy2": {
+    "message": "Tas dod to, ko cilvēki lūdz: vairāk vietņu, vairāk valodu, labākus veidus mācīties no vienas rindas."
+  },
+  "supportWhy3": {
+    "message": "Tas visu atstāj atvērtu visiem. Maksas versijas nav, un nekas nav bloķēts."
+  },
+  "supportFreeTitle": {
+    "message": "Var palīdzēt arī bez naudas"
+  },
+  "supportFree": {
+    "message": "Atsauksme Chrome interneta veikalā palīdz citiem atrast Subtwin. Palīdz arī pastāstīt draugam, kurš mācās valodu."
+  },
+  "supportReview": {
+    "message": "Uzrakstīt atsauksmi"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Rādīt tikai iebūvētās balsis"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Iegūt visas tavas atslēgas balsis"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Tava atslēga piedāvā balsis: $N$. Tās darbojas visās valodās un paliek šajā sarakstā.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

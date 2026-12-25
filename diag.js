@@ -83,9 +83,9 @@
     if (/(^|\.)primevideo\.com$|(^|\.)amazon\./.test(host)) return "prime video page";
     if (/(^|\.)disneyplus\.com$/.test(host)) return "disney+ page";
     if (!/(^|\.)youtube\.com$|^youtu\.be$/.test(host)) return "page on " + host;
-    const shorts = /^\/shorts\/([A-Za-z0-9_-]{6,})/.exec(u.pathname);
-    const id = shorts ? shorts[1] : u.searchParams.get("v");
-    if (id) return "youtube " + (shorts ? "shorts " : "watch ") + id;
+    const inPath = /^\/(shorts|live|embed)\/([A-Za-z0-9_-]{6,})/.exec(u.pathname);
+    const id = inPath ? inPath[2] : u.searchParams.get("v");
+    if (id) return "youtube " + (inPath ? inPath[1] : "watch") + " " + id;
     return "youtube (not a video page)";
   }
 
