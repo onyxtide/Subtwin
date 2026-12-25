@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Mostra legendas duplas sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili. Lê as legendas no ecrã apenas nestas aplicações. O que escreve nunca é lido. As capturas para reconhecimento de texto permanecem no telemóvel por predefinição e só são enviadas ao seu fornecedor de IA se ativar o leitor de IA nas Definições.</string>
+    <string name="service_desc">Mostra legendas duplas sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo e bilibili. Lê as legendas no ecrã apenas nestas aplicações. O que escreve nunca é lido. As capturas para reconhecimento de texto permanecem no telemóvel por predefinição e só são enviadas ao seu fornecedor de IA se ativar o leitor de IA nas Definições. O Instagram, o Facebook e o X só são lidos se os ligar, e só enquanto um vídeo preenche o ecrã.</string>
     <string name="disclosure_title">Permissão de Acessibilidade</string>
-    <string name="disclosure_body">O Subtwin utiliza o Serviço de Acessibilidade do Android apenas no YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili para ler as legendas no ecrã e apresentar legendas duplas e narração sobre o vídeo.\n\nQuando uma aplicação de vídeo não disponibiliza o texto das legendas, o Subtwin captura a área das legendas para reconhecimento de texto. O reconhecimento decorre no telemóvel por predefinição; as imagens só são enviadas ao seu fornecedor de IA se escolher o leitor de IA nas Definições. O texto das legendas é enviado ao serviço de tradução escolhido para tradução. O que escreve em palavras-passe ou campos de texto nunca é lido nem guardado.\n\nConcorda em abrir as definições de Acessibilidade e ativar o Subtwin?</string>
+    <string name="disclosure_body">O Subtwin utiliza o Serviço de Acessibilidade do Android apenas no YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo e bilibili para ler as legendas no ecrã e apresentar legendas duplas e narração sobre o vídeo. O Instagram, o Facebook e o X só são lidos se os ligar, e só enquanto um vídeo preenche o ecrã.\n\nQuando uma aplicação de vídeo não disponibiliza o texto das legendas, o Subtwin captura a área das legendas para reconhecimento de texto. O reconhecimento decorre no telemóvel por predefinição; as imagens só são enviadas ao seu fornecedor de IA se escolher o leitor de IA nas Definições. O texto das legendas é enviado ao serviço de tradução escolhido para tradução. O que escreve em palavras-passe ou campos de texto nunca é lido nem guardado.\n\nConcorda em abrir as definições de Acessibilidade e ativar o Subtwin?</string>
     <string name="disclosure_agree">Concordar e continuar</string>
     <string name="disclosure_decline">Agora não</string>
     <string name="tab_start">Começar</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Configurações de acessibilidade</string>
     <string name="open_app_info">Informações do aplicativo</string>
     <string name="restricted_hint">Interruptor esmaecido? Abra as informações da aplicação, toque no menu de três pontos, depois em \"Permitir definições restritas\" e tente novamente.</string>
-    <string name="how_to">Abra YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ou bilibili e reproduza algo com as legendas ativadas. Subtwin mostra a sua língua de aprendizagem com o pinyin e a sua própria língua no vídeo. Toque numa palavra para o cartão, arraste o painel para o mover, aperte-o para o tornar maior ou mais pequeno, toque no chip de idioma para trocar os pares.</string>
+    <string name="how_to">Abra YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ou bilibili e reproduza algo com as legendas ativadas. Subtwin mostra a sua língua de aprendizagem com o pinyin e a sua própria língua no vídeo. Toque numa palavra para o cartão, arraste o painel para o mover, aperte-o para o tornar maior ou mais pequeno, toque no chip de idioma para trocar os pares.</string>
     <string name="sw_enabled">Subtwin ativado</string>
     <string name="sw_learn">Mostrar a linha da língua que aprendo</string>
     <string name="sw_mine">Mostrar o meu idioma</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Endereço do servidor (deixar em branco por defeito)</string>
     <string name="optional">(opcional)</string>
     <string name="load_models">Carregar modelos</string>
+    <string name="reload_list">Atualizar a lista</string>
+    <string name="key_shared">Vazio: usa a sua chave de %1$s</string>
     <string name="no_models">O fornecedor não listou nenhum modelo.</string>
     <string name="tap_model">Toque num modelo para usá-lo.</string>
     <string name="google_note">Gratuito, sem chave. Se Google disser \"demasiados pedidos\" (isto limita as redes ocupadas), o tradutor do telefone assume o controlo durante algum tempo.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Nenhuma legenda encontrada. Ativar legendas na aplicação de vídeo (por exemplo, Áudio e legendas em Netflix): Subtwin lê-as no ecrã e não as pode adicionar.</string>
     <string name="note_no_subs_yt">Nenhuma legenda encontrada. Toque em CC no leitor de YouTube para os ativar: Subtwin lê-os no ecrã e não pode adicioná-los.</string>
     <string name="voice_fallback">%1$s não respondeu (%2$s). A voz do seu telefone lê por enquanto e Subtwin tenta %1$s novamente num minuto.</string>
+    <string name="note_live_yt">Este vídeo é em direto. O Subtwin não suporta legendas em direto, apenas vídeos que já têm legendas.</string>
+    <string name="note_live_maybe">Os vídeos em direto não são suportados.</string>
     <string name="tab_about">Sobre</string>
     <string name="sw_card_pause">Pausar o vídeo enquanto um cartão de palavras estiver aberto</string>
     <string name="sw_shadow_pause">Faça uma pausa após cada linha (para a repetir)</string>
     <string name="pause_hint">Ambos utilizam a reprodução e a pausa da aplicação de vídeo, como os botões dos auscultadores. Prima play na aplicação de vídeo para continuar.</string>
     <string name="apps_title">Aplicativos</string>
     <string name="apps_hint">Desative o Subtwin para uma aplicação e mantenha-o ativado para as outras.</string>
+    <string name="social_title">Redes sociais</string>
+    <string name="social_hint">Desligadas até as ligar, porque estas aplicações também contêm mensagens e comentários. Depois de ligadas, o Subtwin só lê o ecrã enquanto um vídeo o preenche: Reels no Instagram, vídeos abertos em ecrã inteiro no Facebook e no X.</string>
     <string name="style_title">Estilo de linha</string>
     <string name="style_default">Padrão</string>
     <string name="style_cinema">Cinema</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Comentários</string>
     <string name="about_feedback">Encontrou um bug ou tem uma ideia? Escreva-nos, vai direto para o desenvolvedor.</string>
     <string name="about_feedback_btn">Enviar comentários</string>
-    <string name="support_title">Suporte Subtwin</string>
-    <string name="support_body">Subtwin é gratuito e continua a ser gratuito. Se o ajuda a aprender, uma pequena dica mantém-no a funcionar.</string>
+    <string name="tab_support">Apoiar</string>
+    <string name="support_title">Apoie o Subtwin</string>
+    <string name="support_body">O Subtwin é gratuito e continuará gratuito, sem anúncios e sem conta. Se o ajuda a aprender, pode apoiar o seu desenvolvimento com um pequeno donativo.</string>
+    <string name="support_body_play">O Subtwin é gratuito e continuará gratuito, sem anúncios e sem conta. Se o ajuda a aprender, pode apoiá-lo num minuto: avalie-o ou fale dele a um amigo que esteja a aprender uma língua. É assim que outras pessoas o encontram.</string>
+    <string name="support_rate">Avaliar no Google Play</string>
+    <string name="support_share">Partilhar o Subtwin</string>
+    <string name="support_share_text">Estou a aprender uma língua com o Subtwin: duas legendas ao mesmo tempo no YouTube, na Netflix e mais. É grátis. %1$s</string>
     <string name="about_credits_title">Créditos</string>
     <string name="about_credits">Dicionário chinês: CC-CEDICT (CC BY-SA 4.0). HSK níveis: Complete HSK Vocabulário. Reconhecimento de texto e tradutor offline: Google ML Kit, no telefone.</string>
     <string name="word_add_title">Adicione uma palavra</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Desativado: só o tradutor offline do telemóvel ajuda. Ativado: o Google também recebe a linha, grátis e sem chave.</string>
     <string name="word_reading">Pronúncia</string>
     <string name="phone_voice_settings">Definições de voz do telemóvel</string>
+    <string name="ocr_script_mine">O leitor do telemóvel não consegue ler legendas nesta língua (%1$s). Ative as legendas na língua que está a aprender ou escolha acima o leitor de IA.</string>
+    <string name="note_letters">O leitor do telemóvel não conhece estas letras (%1$s). Ative as legendas noutra língua ou escolha o leitor de IA no separador Começar do Subtwin.</string>
     <string name="ocr_ai_no_model">Este leitor precisa de um modelo de IA. Escolha um no separador Tradução.</string>
     <string name="status_paused">O Subtwin está em pausa</string>
 </resources>

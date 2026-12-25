@@ -1,6 +1,6 @@
-service_desc|Huonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili. Husoma manukuu ya skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe. Picha za skrini za kutambua maandishi hubaki kwenye simu yako kwa chaguomsingi na hutumwa kwa mtoa huduma wako wa AI ikiwa tu utawasha kisoma cha AI katika Mipangilio.
+service_desc|Huonyesha manukuu mawili juu ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo na bilibili. Husoma manukuu ya skrini ndani ya programu hizi pekee. Maandishi unayoandika hayasomwi kamwe. Picha za skrini za kutambua maandishi hubaki kwenye simu yako kwa chaguomsingi na hutumwa kwa mtoa huduma wako wa AI ikiwa tu utawasha kisoma cha AI katika Mipangilio. Instagram, Facebook na X husomwa tu ukiziwasha, na wakati tu video imejaza skrini.
 disclosure_title|Ruhusa ya Ufikivu
-disclosure_body|Subtwin hutumia Huduma ya Ufikivu ya Android ndani ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili pekee kusoma manukuu kwenye skrini na kuonyesha manukuu mawili na usomaji wa sauti juu ya video.\n\nProgramu ya video isipotoa maandishi ya manukuu, Subtwin hunasa eneo la manukuu kwa utambuzi wa maandishi. Utambuzi hufanyika kwenye simu yako kwa chaguomsingi; picha hutumwa kwa mtoa huduma wako wa AI ikiwa tu utachagua kisoma cha AI katika Mipangilio. Maandishi ya manukuu hutumwa kwa huduma ya tafsiri uliyochagua. Maandishi unayoandika kwenye nywila au sehemu za maandishi hayasomwi wala kuhifadhiwa kamwe.\n\nJe, unakubali kufungua mipangilio ya Ufikivu na kuwasha Subtwin?
+disclosure_body|Subtwin hutumia Huduma ya Ufikivu ya Android ndani ya YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo na bilibili pekee kusoma manukuu kwenye skrini na kuonyesha manukuu mawili na usomaji wa sauti juu ya video. Instagram, Facebook na X husomwa tu ukiziwasha, na wakati tu video imejaza skrini.\n\nProgramu ya video isipotoa maandishi ya manukuu, Subtwin hunasa eneo la manukuu kwa utambuzi wa maandishi. Utambuzi hufanyika kwenye simu yako kwa chaguomsingi; picha hutumwa kwa mtoa huduma wako wa AI ikiwa tu utachagua kisoma cha AI katika Mipangilio. Maandishi ya manukuu hutumwa kwa huduma ya tafsiri uliyochagua. Maandishi unayoandika kwenye nywila au sehemu za maandishi hayasomwi wala kuhifadhiwa kamwe.\n\nJe, unakubali kufungua mipangilio ya Ufikivu na kuwasha Subtwin?
 disclosure_agree|Kubali na uendelee
 disclosure_decline|Si sasa
 tab_start|Anza
@@ -13,7 +13,7 @@ status_off|Subtwin imezimwa. Iwashe katika mipangilio ya Ufikivu.
 open_accessibility|Mipangilio ya ufikivu
 open_app_info|Maelezo ya programu
 restricted_hint|Je, ungependa kubadili rangi ya kijivu? Fungua maelezo ya Programu, gusa menyu ya vitone tatu, kisha "Ruhusu mipangilio iliyowekewa vikwazo", na ujaribu tena.
-how_to|Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.
+how_to|Fungua YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo au bilibili na ucheze kitu ukiwa na manukuu. Subtwin huonyesha lugha yako ya kujifunzia na pinyin na lugha yako mwenyewe kwenye video. Gusa neno kwa kadi yake, buruta kidirisha ili kuisogeza, ibane ili kuifanya iwe kubwa au ndogo, gusa chipu ya lugha ili kubadilisha jozi.
 sw_enabled|Subtwin imewashwa
 sw_learn|Onyesha mstari wa lugha ninayojifunza
 sw_mine|Onyesha lugha yangu
@@ -173,8 +173,8 @@ about_source|Msimbo wa chanzo
 about_feedback_title|Maoni
 about_feedback|Je, umepata mdudu au una wazo? Tuandikie, huenda moja kwa moja kwa msanidi programu.
 about_feedback_btn|Tuma maoni
-support_title|Usaidizi Subtwin
-support_body|Subtwin ni bure na hukaa bila malipo. Ikikusaidia kujifunza, kidokezo kidogo huifanya iendelee.
+support_title|Unga mkono Subtwin
+support_body|Subtwin ni bure na itabaki bure, bila matangazo na bila akaunti. Ikiwa inakusaidia kujifunza, unaweza kuunga mkono uundaji wake kwa mchango mdogo.
 about_credits_title|Mikopo
 about_credits|Kamusi ya Kichina: CC-CEDICT (CC BY-SA 4.0). HSK viwango: Kamilisha HSK Msamiati. Utambuzi wa maandishi na mtafsiri wa nje ya mtandao: Google ML Kit, kwenye simu.
 word_add_title|Ongeza neno
@@ -238,3 +238,16 @@ word_reading|Matamshi
 phone_voice_settings|Mipangilio ya sauti ya simu
 ocr_ai_no_model|Kisomaji hiki kinahitaji modeli ya AI. Chagua moja kwenye kichupo cha Tafsiri.
 status_paused|Subtwin imesitishwa
+tab_support|Changia
+support_body_play|Subtwin ni bure na itabaki bure, bila matangazo na bila akaunti. Ikiwa inakusaidia kujifunza, unaweza kuiunga mkono kwa dakika moja: ipe ukadiriaji, au mwambie rafiki anayejifunza lugha. Hivyo ndivyo wengine huipata.
+support_rate|Kadiria kwenye Google Play
+support_share|Shiriki Subtwin
+support_share_text|Ninajifunza lugha kwa Subtwin: manukuu mawili kwa wakati mmoja kwenye YouTube, Netflix na zaidi. Ni bure. %1$s
+ocr_script_mine|Kisomaji cha simu hakiwezi kusoma manukuu ya lugha hii (%1$s). Washa manukuu ya lugha unayojifunza, au chagua kisomaji cha AI hapo juu.
+note_letters|Kisomaji cha simu hakijui herufi hizi (%1$s). Washa manukuu ya lugha nyingine, au chagua kisomaji cha AI kwenye kichupo cha Anza cha Subtwin.
+note_live_yt|Hii ni video ya moja kwa moja. Subtwin haitumii manukuu ya moja kwa moja, ni video ambazo tayari zina manukuu pekee.
+note_live_maybe|Video za moja kwa moja hazitumiki.
+social_title|Programu za kijamii
+social_hint|Zimezimwa hadi uziwashe, kwa sababu programu hizi pia zina ujumbe na maoni. Zikiwashwa, Subtwin husoma skrini ndani yake wakati tu video imejaza skrini: Reels kwenye Instagram, video zilizofunguliwa kwenye skrini nzima katika Facebook na X.
+reload_list|Onyesha upya orodha
+key_shared|Tupu: hutumia ufunguo wako wa %1$s

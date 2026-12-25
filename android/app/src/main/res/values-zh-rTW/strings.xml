@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 上顯示雙語字幕。僅在這些應用程式內讀取螢幕上的字幕，絕不讀取您輸入的任何文字。用於文字辨識的截圖預設留在手機本機，僅在您於設定中開啟 AI 辨識時才會傳送到您選擇的 AI 服務商。</string>
+    <string name="service_desc">在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo 和 bilibili 上顯示雙語字幕。僅在這些應用程式內讀取螢幕上的字幕，絕不讀取您輸入的任何文字。用於文字辨識的截圖預設留在手機本機，僅在您於設定中開啟 AI 辨識時才會傳送到您選擇的 AI 服務商。僅在您開啟後，且影片佔滿螢幕時，才會讀取 Instagram、Facebook 和 X。</string>
     <string name="disclosure_title">無障礙權限說明</string>
-    <string name="disclosure_body">Subtwin 僅在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 應用程式內使用 Android 無障礙服務，用於讀取螢幕上的字幕並在影片上方顯示雙語字幕與語音朗讀。\n\n當影片應用程式不提供字幕文字時，Subtwin 會擷取字幕區域進行文字辨識。預設情況下辨識完全在手機本機執行；僅當您在設定中選擇 AI 辨識時，字幕條圖片才會傳送到您自己的 AI 服務商。字幕文字會傳送到您選擇的翻譯服務以取得譯文。您在密碼欄或輸入欄中輸入的任何內容絕不會被讀取或儲存。\n\n您同意開啟無障礙設定並啟用 Subtwin 嗎？</string>
+    <string name="disclosure_body">Subtwin 僅在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo 和 bilibili 應用程式內使用 Android 無障礙服務，用於讀取螢幕上的字幕並在影片上方顯示雙語字幕與語音朗讀。僅在您開啟後，且影片佔滿螢幕時，才會讀取 Instagram、Facebook 和 X。\n\n當影片應用程式不提供字幕文字時，Subtwin 會擷取字幕區域進行文字辨識。預設情況下辨識完全在手機本機執行；僅當您在設定中選擇 AI 辨識時，字幕條圖片才會傳送到您自己的 AI 服務商。字幕文字會傳送到您選擇的翻譯服務以取得譯文。您在密碼欄或輸入欄中輸入的任何內容絕不會被讀取或儲存。\n\n您同意開啟無障礙設定並啟用 Subtwin 嗎？</string>
     <string name="disclosure_agree">同意並繼續</string>
     <string name="disclosure_decline">暫不</string>
     <string name="tab_start">開始</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">輔助使用設定</string>
     <string name="open_app_info">應用程式訊息</string>
     <string name="restricted_hint">開關變灰了？開啟應用程式訊息，點擊三點選單，然後點擊“允許受限設定”，然後重試。</string>
-    <string name="how_to">開啟 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 或 bilibili 並播放有字幕的內容。 Subtwin 透過影片顯示您學習的語言（附拼音）和您自己的語言。點擊卡片上的單詞，拖曳面板來移動它，捏住它以使其變大或變小，點擊語言晶片來切換配對。</string>
+    <string name="how_to">開啟 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo 或 bilibili 並播放有字幕的內容。 Subtwin 透過影片顯示您學習的語言（附拼音）和您自己的語言。點擊卡片上的單詞，拖曳面板來移動它，捏住它以使其變大或變小，點擊語言晶片來切換配對。</string>
     <string name="sw_enabled">Subtwin開啟</string>
     <string name="sw_learn">顯示我學習語言的那一行</string>
     <string name="sw_mine">顯示我的語言</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">伺服器位址（預設留空）</string>
     <string name="optional">（可選）</string>
     <string name="load_models">載入模型</string>
+    <string name="reload_list">重新整理清單</string>
+    <string name="key_shared">留空則使用您的 %1$s 金鑰</string>
     <string name="no_models">該提供者未列出型號。</string>
     <string name="tap_model">點擊模型即可使用它。</string>
     <string name="google_note">免費，免鑰匙。如果 Google 說「要求太多」（它限制了繁忙的網路），手機翻譯器會暫時接管。</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">沒有找到字幕。在視訊應用程式中開啟字幕（例如 Netflix 中的音訊和字幕）：Subtwin 從螢幕讀取字幕，但無法新增字幕。</string>
     <string name="note_no_subs_yt">沒有找到字幕。在 YouTube 的播放器中點按 CC 將其開啟：Subtwin 從螢幕上讀取它們，但無法新增它們。</string>
     <string name="voice_fallback">%1$s沒有回答(%2$s)。您手機自己的語音現在會朗讀，並在一分鐘後Subtwin再次嘗試%1$s。</string>
+    <string name="note_live_yt">這是直播影片。Subtwin 不支援直播字幕，只支援已有字幕的影片。</string>
+    <string name="note_live_maybe">不支援直播影片。</string>
     <string name="tab_about">關於</string>
     <string name="sw_card_pause">打開單詞卡時暫停視頻</string>
     <string name="sw_shadow_pause">每行後暫停（重複）</string>
     <string name="pause_hint">兩者都使用視訊應用程式的播放和暫停，就像耳機按鈕一樣。按視訊應用程式中的“播放”繼續。</string>
     <string name="apps_title">應用程式</string>
     <string name="apps_hint">為一個應用程式關閉 Subtwin，並為其他應用程式保持開啟。</string>
+    <string name="social_title">社群應用程式</string>
+    <string name="social_hint">這些應用程式裡還有訊息和留言，因此預設關閉，由您決定是否開啟。開啟後，Subtwin 只在影片佔滿螢幕時讀取螢幕：Instagram 的 Reels，以及在 Facebook 和 X 中以全螢幕開啟的影片。</string>
     <string name="style_title">字幕樣式</string>
     <string name="style_default">預設</string>
     <string name="style_cinema">電影院</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">回饋意見</string>
     <string name="about_feedback">發現錯誤或有想法？寫信給我們，它會直接發送給開發商。</string>
     <string name="about_feedback_btn">傳送回饋</string>
-    <string name="support_title">支持Subtwin</string>
-    <string name="support_body">Subtwin 是免費的，並且永遠免費。如果它對你的學習有幫助，一個小技巧可以讓你繼續學習。</string>
+    <string name="tab_support">支持</string>
+    <string name="support_title">支持 Subtwin</string>
+    <string name="support_body">Subtwin 免費，並且會一直免費，沒有廣告，也不需要帳號。如果它對您的學習有幫助，您可以用一筆小額捐款支持它的開發。</string>
+    <string name="support_body_play">Subtwin 免費，並且會一直免費，沒有廣告，也不需要帳號。如果它對您的學習有幫助，只需一分鐘就能支持它：為它評分，或告訴正在學語言的朋友。其他學習者就是這樣發現它的。</string>
+    <string name="support_rate">在 Google Play 上評分</string>
+    <string name="support_share">分享 Subtwin</string>
+    <string name="support_share_text">我在用 Subtwin 學語言：在 YouTube、Netflix 等應用程式上同時顯示兩種字幕，免費。%1$s</string>
     <string name="about_credits_title">製作人員</string>
     <string name="about_credits">漢語字典：CC-CEDICT（CC BY-SA 4.0）。 HSK 級：完成 HSK 詞彙。文字辨識與離線翻譯器：Google ML Kit，在電話上。</string>
     <string name="word_add_title">添加一個詞</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">關閉：只由手機的離線翻譯代替。開啟：該行也會傳送給 Google，免費且不需金鑰。</string>
     <string name="word_reading">發音</string>
     <string name="phone_voice_settings">手機語音設定</string>
+    <string name="ocr_script_mine">手機內建的辨識無法讀取這種語言（%1$s）的字幕。請開啟您所學語言的字幕，或在上方選擇 AI 辨識。</string>
+    <string name="note_letters">手機內建的辨識不認得這些文字（%1$s）。請開啟其他語言的字幕，或在 Subtwin 的「開始」分頁選擇 AI 辨識。</string>
     <string name="ocr_ai_no_model">此辨識方式需要 AI 模型，請在「翻譯」分頁中選擇。</string>
     <string name="status_paused">Subtwin 已暫停</string>
 </resources>

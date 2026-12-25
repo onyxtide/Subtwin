@@ -235,5 +235,8 @@ object Providers {
         ),
     )
 
+    /** The name of a translation or voice service. */
+    fun name(id: String) = TRANSLATE.firstOrNull { it.id == id }?.name ?: SPEECH.firstOrNull { it.id == id }?.name ?: id
+
     fun tts(id: String) = SPEECH.firstOrNull { it.id == id } ?: SPEECH[0]
 }

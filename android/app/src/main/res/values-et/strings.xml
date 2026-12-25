@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Kuvab topeltsubtiitreid rakenduste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili peal. Loeb ekraanisubtiitreid ainult nendes rakendustes. Sinu sisestatud teksti ei loeta kunagi. Tekstituvastuse ekraanipildid jäävad vaikimisi telefoni ja saadetakse valitud tehisaru pakkujale ainult siis, kui lülitad Seadetes sisse AI-lugeja.</string>
+    <string name="service_desc">Kuvab topeltsubtiitreid rakenduste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ja bilibili peal. Loeb ekraanisubtiitreid ainult nendes rakendustes. Sinu sisestatud teksti ei loeta kunagi. Tekstituvastuse ekraanipildid jäävad vaikimisi telefoni ja saadetakse valitud tehisaru pakkujale ainult siis, kui lülitad Seadetes sisse AI-lugeja. Instagrami, Facebooki ja X-i loetakse ainult siis, kui need sisse lülitad, ja ainult siis, kui video täidab ekraani.</string>
     <string name="disclosure_title">Hõlbustusluba</string>
-    <string name="disclosure_body">Subtwin kasutab Androidi hõlbustusteenust ainult rakendustes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili, et lugeda ekraanil olevaid subtiitreid ning kuvada video kohal topeltsubtiitreid ja ettelugemist.\n\nKui videorakendus ei edasta subtiitrite teksti, jäädvustab Subtwin tekstituvastuseks subtiitrite ala. Tuvastus töötab vaikimisi telefonis; pilte saadetakse sinu AI-pakkujale ainult siis, kui valid Seadetes AI-lugeja. Subtiitrite tekst saadetakse tõlkimiseks valitud tõlketeenusele. Paroolidesse või tekstiväljadele sisestatud teksti ei loeta ega salvestata kunagi.\n\nKas nõustud avama hõlbustusseaded ja lülitama Subtwini sisse?</string>
+    <string name="disclosure_body">Subtwin kasutab Androidi hõlbustusteenust ainult rakendustes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ja bilibili, et lugeda ekraanil olevaid subtiitreid ning kuvada video kohal topeltsubtiitreid ja ettelugemist. Instagrami, Facebooki ja X-i loetakse ainult siis, kui need sisse lülitad, ja ainult siis, kui video täidab ekraani.\n\nKui videorakendus ei edasta subtiitrite teksti, jäädvustab Subtwin tekstituvastuseks subtiitrite ala. Tuvastus töötab vaikimisi telefonis; pilte saadetakse sinu AI-pakkujale ainult siis, kui valid Seadetes AI-lugeja. Subtiitrite tekst saadetakse tõlkimiseks valitud tõlketeenusele. Paroolidesse või tekstiväljadele sisestatud teksti ei loeta ega salvestata kunagi.\n\nKas nõustud avama hõlbustusseaded ja lülitama Subtwini sisse?</string>
     <string name="disclosure_agree">Nõustu ja jätka</string>
     <string name="disclosure_decline">Mitte praegu</string>
     <string name="tab_start">Alusta</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Juurdepääsetavuse seaded</string>
     <string name="open_app_info">Rakenduse teave</string>
     <string name="restricted_hint">Kas lüliti on halliks? Avage rakenduse teave, puudutage kolme punktiga menüüd, seejärel valikut „Luba piiratud seaded” ja proovige uuesti.</string>
-    <string name="how_to">Avage YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo või bilibili ja esitage midagi subtiitritega. Subtwin näitab teie õpitavat keelt pinyini abil ja teie emakeelt video kohal. Puudutage selle kaardi sõna, lohistage paneeli selle liigutamiseks, pigistage seda suuremaks või väiksemaks muutmiseks, puudutage paaride vahetamiseks keelekiipi.</string>
+    <string name="how_to">Avage YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo või bilibili ja esitage midagi subtiitritega. Subtwin näitab teie õpitavat keelt pinyini abil ja teie emakeelt video kohal. Puudutage selle kaardi sõna, lohistage paneeli selle liigutamiseks, pigistage seda suuremaks või väiksemaks muutmiseks, puudutage paaride vahetamiseks keelekiipi.</string>
     <string name="sw_enabled">Subtwin sees</string>
     <string name="sw_learn">Näita rida keeles, mida õpin</string>
     <string name="sw_mine">Näita minu keelt</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Serveri aadress (vaikimisi jätke tühjaks)</string>
     <string name="optional">(valikuline)</string>
     <string name="load_models">Mudelite laadimine</string>
+    <string name="reload_list">Värskenda loendit</string>
+    <string name="key_shared">Tühi: kasutab sinu %1$s võtit</string>
     <string name="no_models">Pakkuja ei loetlenud ühtegi mudelit.</string>
     <string name="tap_model">Puudutage mudelit selle kasutamiseks.</string>
     <string name="google_note">Tasuta, võtit pole. Kui Google ütleb \"liiga palju taotlusi\" (see piirab hõivatud võrke), võtab telefonitõlk mõneks ajaks üle.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Subtiitreid ei leitud. Lülitage videorakenduses subtiitrid sisse (nt heli ja subtiitrid rakenduses Netflix): Subtwin loeb neid ekraanilt ega saa neid lisada.</string>
     <string name="note_no_subs_yt">Subtiitreid ei leitud. Nende sisselülitamiseks puudutage kasutaja YouTube pleieris valikut CC: Subtwin loeb neid ekraanilt ega saa neid lisada.</string>
     <string name="voice_fallback">%1$s ei vastanud (%2$s). Teie telefoni enda hääl loeb praegu ja Subtwin proovib minuti pärast uuesti %1$s.</string>
+    <string name="note_live_yt">See on otseülekanne. Subtwin ei toeta otseülekande subtiitreid, ainult videoid, millel on juba subtiitrid.</string>
+    <string name="note_live_maybe">Otseülekandeid ei toetata.</string>
     <string name="tab_about">Umbes</string>
     <string name="sw_card_pause">Peatage video, kui sõnakaart on avatud</string>
     <string name="sw_shadow_pause">Paus pärast iga rida (selle kordamiseks)</string>
     <string name="pause_hint">Mõlemad kasutavad videorakenduse esitust ja pausi, nagu kõrvaklappide nuppe. Jätkamiseks vajutage videorakenduses Esita.</string>
     <string name="apps_title">Rakendused</string>
     <string name="apps_hint">Lülitage Subtwin ühe rakenduse jaoks välja ja hoidke see teiste jaoks sisse lülitatud.</string>
+    <string name="social_title">Sotsiaalmeedia</string>
+    <string name="social_hint">Välja lülitatud, kuni need ise sisse lülitad, sest neis rakendustes on ka sõnumid ja kommentaarid. Pärast seda loeb Subtwin neis ekraani ainult siis, kui video selle täidab: Instagramis Reels, Facebookis ja X-is täisekraanil avatud videod.</string>
     <string name="style_title">Ridade stiil</string>
     <string name="style_default">Vaikimisi</string>
     <string name="style_cinema">Kino</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Tagasiside</string>
     <string name="about_feedback">Kas leidsite vea või teil on idee? Kirjutage meile, see läheb otse arendajale.</string>
     <string name="about_feedback_btn">Saatke tagasisidet</string>
-    <string name="support_title">Tugi Subtwin</string>
-    <string name="support_body">Subtwin on tasuta ja jääb tasuta. Kui see aitab teil õppida, hoiab väike näpunäide seda edasi.</string>
+    <string name="tab_support">Toeta</string>
+    <string name="support_title">Toeta Subtwini</string>
+    <string name="support_body">Subtwin on tasuta ja jääb tasuta, ilma reklaamide ja kontota. Kui see aitab sul õppida, saad toetada selle arendamist väikese annetusega.</string>
+    <string name="support_body_play">Subtwin on tasuta ja jääb tasuta, ilma reklaamide ja kontota. Kui see aitab sul õppida, saad seda toetada ühe minutiga: anna hinnang või räägi sõbrale, kes õpib keelt. Nii leiavad selle ka teised.</string>
+    <string name="support_rate">Hinda Google Plays</string>
+    <string name="support_share">Jaga Subtwini</string>
+    <string name="support_share_text">Õpin keelt Subtwiniga: kaks subtiitrit korraga YouTube\'is, Netflixis ja mujal. See on tasuta. %1$s</string>
     <string name="about_credits_title">Krediidid</string>
     <string name="about_credits">Hiina sõnastik: CC-CEDICT (CC BY-SA 4.0). HSK taset: täielik HSK sõnavara. Tekstituvastus ja võrguühenduseta tõlkija: Google ML Kit, telefonis.</string>
     <string name="word_add_title">Lisage sõna</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Väljas: aitab ainult telefoni võrguühenduseta tõlkija. Sees: rea saab ka Google, tasuta ja ilma võtmeta.</string>
     <string name="word_reading">Hääldus</string>
     <string name="phone_voice_settings">Telefoni hääle seaded</string>
+    <string name="ocr_script_mine">Telefoni lugeja ei oska selles keeles (%1$s) subtiitreid lugeda. Lülita sisse subtiitrid õpitavas keeles või vali ülalt AI-lugeja.</string>
+    <string name="note_letters">Telefoni lugeja ei tunne neid tähti (%1$s). Lülita sisse subtiitrid teises keeles või vali AI-lugeja Subtwini vahekaardil Alusta.</string>
     <string name="ocr_ai_no_model">See lugeja vajab tehisintellekti mudelit. Vali see tõlke vahekaardil.</string>
     <string name="status_paused">Subtwin on peatatud</string>
 </resources>

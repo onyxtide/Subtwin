@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Toont dubbele ondertiteling over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili. Leest alleen ondertiteling op het scherm binnen deze apps. Wat je typt wordt nooit gelezen. Screenshots voor tekstherkenning blijven standaard op je telefoon en worden alleen naar je gekozen AI-provider gestuurd als je de AI-lezer inschakelt in Instellingen.</string>
+    <string name="service_desc">Toont dubbele ondertiteling over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo en bilibili. Leest alleen ondertiteling op het scherm binnen deze apps. Wat je typt wordt nooit gelezen. Screenshots voor tekstherkenning blijven standaard op je telefoon en worden alleen naar je gekozen AI-provider gestuurd als je de AI-lezer inschakelt in Instellingen. Instagram, Facebook en X worden alleen gelezen als je ze aanzet, en alleen terwijl een video het scherm vult.</string>
     <string name="disclosure_title">Toegankelijkheidstoestemming</string>
-    <string name="disclosure_body">Subtwin gebruikt de Android-toegankelijkheidsservice alleen binnen YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo en bilibili om ondertiteling op het scherm te lezen en dubbele ondertiteling en voorlezen over de video te tonen.\n\nWanneer een video-app geen ondertiteltekst beschikbaar stelt, maakt Subtwin een opname van het ondertitelgebied voor tekstherkenning. Herkenning draait standaard op je telefoon; afbeeldingen worden alleen naar je eigen AI-provider gestuurd als je de AI-lezer kiest in Instellingen. Ondertiteltekst wordt naar je gekozen vertaaldienst gestuurd om te vertalen. Tekst die je typt in wachtwoorden of tekstvelden wordt nooit gelezen of opgeslagen.\n\nGa je akkoord om de toegankelijkheidsinstellingen te openen en Subtwin in te schakelen?</string>
+    <string name="disclosure_body">Subtwin gebruikt de Android-toegankelijkheidsservice alleen binnen YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo en bilibili om ondertiteling op het scherm te lezen en dubbele ondertiteling en voorlezen over de video te tonen. Instagram, Facebook en X worden alleen gelezen als je ze aanzet, en alleen terwijl een video het scherm vult.\n\nWanneer een video-app geen ondertiteltekst beschikbaar stelt, maakt Subtwin een opname van het ondertitelgebied voor tekstherkenning. Herkenning draait standaard op je telefoon; afbeeldingen worden alleen naar je eigen AI-provider gestuurd als je de AI-lezer kiest in Instellingen. Ondertiteltekst wordt naar je gekozen vertaaldienst gestuurd om te vertalen. Tekst die je typt in wachtwoorden of tekstvelden wordt nooit gelezen of opgeslagen.\n\nGa je akkoord om de toegankelijkheidsinstellingen te openen en Subtwin in te schakelen?</string>
     <string name="disclosure_agree">Akkoord en doorgaan</string>
     <string name="disclosure_decline">Niet nu</string>
     <string name="tab_start">Begin</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Toegankelijkheidsinstellingen</string>
     <string name="open_app_info">App-info</string>
     <string name="restricted_hint">Schakelaar grijs weergegeven? Open App-info, tik op het menu met drie stippen en vervolgens op \'Beperkte instellingen toestaan\' en probeer het opnieuw.</string>
-    <string name="how_to">Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo of bilibili en speel iets af met ondertiteling. Subtwin laat in de video zien hoe je taal leert met pinyin en je eigen taal. Tik op een woord voor de bijbehorende kaart, sleep het paneel om het te verplaatsen, knijp erin om het groter of kleiner te maken, tik op de taalchip om van paar te wisselen.</string>
+    <string name="how_to">Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo of bilibili en speel iets af met ondertiteling. Subtwin laat in de video zien hoe je taal leert met pinyin en je eigen taal. Tik op een woord voor de bijbehorende kaart, sleep het paneel om het te verplaatsen, knijp erin om het groter of kleiner te maken, tik op de taalchip om van paar te wisselen.</string>
     <string name="sw_enabled">Subtwin ingeschakeld</string>
     <string name="sw_learn">Toon de regel in de taal die ik leer</string>
     <string name="sw_mine">Toon mijn taal</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Serveradres (laat standaard leeg)</string>
     <string name="optional">(optioneel)</string>
     <string name="load_models">Modellen laden</string>
+    <string name="reload_list">Lijst vernieuwen</string>
+    <string name="key_shared">Leeg: gebruikt je sleutel van %1$s</string>
     <string name="no_models">De aanbieder vermeldde geen modellen.</string>
     <string name="tap_model">Tik op een model om het te gebruiken.</string>
     <string name="google_note">Gratis, geen sleutel. Als Google \'te veel verzoeken\' zegt (het beperkt drukke netwerken), neemt de telefoonvertaler het een tijdje over.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Geen ondertitels gevonden. Schakel ondertitels in de video-app in (bijvoorbeeld Audio en ondertitels in Netflix): Subtwin leest ze voor van het scherm en kan ze niet toevoegen.</string>
     <string name="note_no_subs_yt">Geen bijschriften gevonden. Tik op CC in de speler van YouTube om ze in te schakelen: Subtwin leest ze van het scherm en kan ze niet toevoegen.</string>
     <string name="voice_fallback">%1$s heeft niet geantwoord (%2$s). De stem van je telefoon leest voorlopig voor en Subtwin probeert %1$s over een minuut opnieuw.</string>
+    <string name="note_live_yt">Dit is een livevideo. Subtwin ondersteunt geen live-ondertitels, alleen video\'s die al ondertitels hebben.</string>
+    <string name="note_live_maybe">Livevideo\'s worden niet ondersteund.</string>
     <string name="tab_about">Over</string>
     <string name="sw_card_pause">Pauzeer de video terwijl een woordkaart geopend is</string>
     <string name="sw_shadow_pause">Pauzeer na elke regel (om deze te herhalen)</string>
     <string name="pause_hint">Beiden gebruiken de afspeel- en pauzefunctie van de video-app, zoals hoofdtelefoonknoppen. Druk op play in de video-app om verder te gaan.</string>
     <string name="apps_title">Apps</string>
     <string name="apps_hint">Schakel Subtwin uit voor één app en laat deze ingeschakeld voor de andere.</string>
+    <string name="social_title">Sociale apps</string>
+    <string name="social_hint">Uit totdat je ze aanzet, omdat deze apps ook berichten en reacties bevatten. Eenmaal aan leest Subtwin het scherm daar alleen terwijl een video het vult: Reels in Instagram, video\'s op volledig scherm in Facebook en X.</string>
     <string name="style_title">Stijl van de regels</string>
     <string name="style_default">Standaard</string>
     <string name="style_cinema">Bioscoop</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Feedback</string>
     <string name="about_feedback">Bug gevonden of een idee? Schrijf ons, het gaat rechtstreeks naar de ontwikkelaar.</string>
     <string name="about_feedback_btn">Stuur feedback</string>
-    <string name="support_title">Ondersteuning Subtwin</string>
-    <string name="support_body">Subtwin is gratis en blijft gratis. Als het je helpt om te leren, houdt een kleine tip het gaande.</string>
+    <string name="tab_support">Steunen</string>
+    <string name="support_title">Steun Subtwin</string>
+    <string name="support_body">Subtwin is gratis en blijft gratis, zonder advertenties en zonder account. Als het je helpt bij het leren, kun je de ontwikkeling steunen met een kleine donatie.</string>
+    <string name="support_body_play">Subtwin is gratis en blijft gratis, zonder advertenties en zonder account. Als het je helpt bij het leren, kun je het in een minuut steunen: geef een beoordeling of vertel het aan een vriend die een taal leert. Zo vinden anderen het ook.</string>
+    <string name="support_rate">Beoordelen op Google Play</string>
+    <string name="support_share">Subtwin delen</string>
+    <string name="support_share_text">Ik leer een taal met Subtwin: twee ondertitels tegelijk op YouTube, Netflix en meer. Het is gratis. %1$s</string>
     <string name="about_credits_title">Kredieten</string>
     <string name="about_credits">Chinees woordenboek: CC-CEDICT (CC BY-SA 4.0). HSK niveaus: voltooi de woordenschat van HSK. Tekstherkenning en de offline vertaler: Google ML Kit, aan de telefoon.</string>
     <string name="word_add_title">Voeg een woord toe</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Uit: alleen de offline vertaler van de telefoon valt in. Aan: Google krijgt de regel ook, gratis en zonder sleutel.</string>
     <string name="word_reading">Uitspraak</string>
     <string name="phone_voice_settings">Steminstellingen van de telefoon</string>
+    <string name="ocr_script_mine">De lezer van de telefoon kan ondertitels in deze taal (%1$s) niet lezen. Zet ondertitels aan in de taal die je leert, of kies hierboven de AI-lezer.</string>
+    <string name="note_letters">De lezer van de telefoon kent deze letters niet (%1$s). Zet ondertitels aan in een andere taal, of kies de AI-lezer op het tabblad Begin van Subtwin.</string>
     <string name="ocr_ai_no_model">Deze lezer heeft een AI-model nodig. Kies er een op het tabblad Vertaling.</string>
     <string name="status_paused">Subtwin is gepauzeerd</string>
 </resources>

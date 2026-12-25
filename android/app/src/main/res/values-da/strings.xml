@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Viser dobbelte undertekster over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili. Læser kun undertekster på skærmen i disse apps. Tekst, du skriver, læses aldrig. Skærmbilleder til tekstgenkendelse bliver som standard på din telefon og sendes kun til din valgte AI-udbyder, hvis du slår AI-læseren til i Indstillinger.</string>
+    <string name="service_desc">Viser dobbelte undertekster over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo og bilibili. Læser kun undertekster på skærmen i disse apps. Tekst, du skriver, læses aldrig. Skærmbilleder til tekstgenkendelse bliver som standard på din telefon og sendes kun til din valgte AI-udbyder, hvis du slår AI-læseren til i Indstillinger. Instagram, Facebook og X læses kun, hvis du slår dem til, og kun mens en video fylder skærmen.</string>
     <string name="disclosure_title">Tilgængelighedstilladelse</string>
-    <string name="disclosure_body">Subtwin bruger Androids tilgængelighedstjeneste kun i YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo og bilibili til at læse undertekster på skærmen og vise dobbelte undertekster samt oplæsning over videoen.\n\nNår en videoapp ikke viser undertekstteksten, tager Subtwin et billede af undertekstområdet til tekstgenkendelse. Genkendelsen kører som standard på din telefon; billeder sendes kun til din egen AI-udbyder, hvis du vælger AI-læseren i Indstillinger. Underteksttekst sendes til din valgte oversættelsestjeneste for at blive oversat. Tekst i adgangskoder eller tekstfelter læses eller gemmes aldrig.\n\nAccepterer du at åbne tilgængelighedsindstillingerne og slå Subtwin til?</string>
+    <string name="disclosure_body">Subtwin bruger Androids tilgængelighedstjeneste kun i YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo og bilibili til at læse undertekster på skærmen og vise dobbelte undertekster samt oplæsning over videoen. Instagram, Facebook og X læses kun, hvis du slår dem til, og kun mens en video fylder skærmen.\n\nNår en videoapp ikke viser undertekstteksten, tager Subtwin et billede af undertekstområdet til tekstgenkendelse. Genkendelsen kører som standard på din telefon; billeder sendes kun til din egen AI-udbyder, hvis du vælger AI-læseren i Indstillinger. Underteksttekst sendes til din valgte oversættelsestjeneste for at blive oversat. Tekst i adgangskoder eller tekstfelter læses eller gemmes aldrig.\n\nAccepterer du at åbne tilgængelighedsindstillingerne og slå Subtwin til?</string>
     <string name="disclosure_agree">Acceptér og fortsæt</string>
     <string name="disclosure_decline">Ikke nu</string>
     <string name="tab_start">Start</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Indstillinger for tilgængelighed</string>
     <string name="open_app_info">App info</string>
     <string name="restricted_hint">Switch nedtonet? Åbn appinfo, tryk på menuen med tre prikker, derefter på \"Tillad begrænsede indstillinger\", og prøv igen.</string>
-    <string name="how_to">Åbn YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili og afspil noget med undertekster på. Subtwin viser dit læresprog med pinyin og dit eget sprog over videoen. Tryk på et ord for dets kort, træk panelet for at flytte det, klem det for at gøre det større eller mindre, tryk på sprogchippen for at skifte par.</string>
+    <string name="how_to">Åbn YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo eller bilibili og afspil noget med undertekster på. Subtwin viser dit læresprog med pinyin og dit eget sprog over videoen. Tryk på et ord for dets kort, træk panelet for at flytte det, klem det for at gøre det større eller mindre, tryk på sprogchippen for at skifte par.</string>
     <string name="sw_enabled">Subtwin tændt</string>
     <string name="sw_learn">Vis linjen på det sprog, jeg lærer</string>
     <string name="sw_mine">Vis mit sprog</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Serveradresse (lad tom som standard)</string>
     <string name="optional">(valgfrit)</string>
     <string name="load_models">Indlæs modeller</string>
+    <string name="reload_list">Opdater listen</string>
+    <string name="key_shared">Tom: bruger din nøgle til %1$s</string>
     <string name="no_models">Udbyderen angav ingen modeller.</string>
     <string name="tap_model">Tryk på en model for at bruge den.</string>
     <string name="google_note">Gratis, ingen nøgle. Hvis Google siger \"for mange anmodninger\" (det begrænser travle netværk), tager telefonoversætteren over i et stykke tid.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Ingen undertekster fundet. Slå undertekster til i videoappen (f.eks. Lyd og undertekster i Netflix): Subtwin læser dem fra skærmen og kan ikke tilføje dem.</string>
     <string name="note_no_subs_yt">Ingen billedtekster fundet. Tryk på CC i YouTubes afspiller for at tænde dem: Subtwin læser dem fra skærmen og kan ikke tilføje dem.</string>
     <string name="voice_fallback">%1$s svarede ikke (%2$s). Din telefons egen stemme læser indtil videre, og Subtwin prøver %1$s igen om et minut.</string>
+    <string name="note_live_yt">Dette er en livevideo. Subtwin understøtter ikke liveundertekster, kun videoer, der allerede har undertekster.</string>
+    <string name="note_live_maybe">Livevideoer understøttes ikke.</string>
     <string name="tab_about">Om</string>
     <string name="sw_card_pause">Sæt videoen på pause, mens et ordkort er åbent</string>
     <string name="sw_shadow_pause">Pause efter hver linje (for at gentage den)</string>
     <string name="pause_hint">Begge bruger videoappens afspilning og pause, ligesom hovedtelefonknapper. Tryk på afspil i videoappen for at fortsætte.</string>
     <string name="apps_title">Apps</string>
     <string name="apps_hint">Slå Subtwin fra for én app, og behold den tændt for de andre.</string>
+    <string name="social_title">Sociale apps</string>
+    <string name="social_hint">Slået fra, indtil du slår dem til, fordi disse apps også indeholder beskeder og kommentarer. Når de er slået til, læser Subtwin kun skærmen i dem, mens en video fylder den: Reels på Instagram, videoer åbnet i fuld skærm på Facebook og X.</string>
     <string name="style_title">Linje stil</string>
     <string name="style_default">Standard</string>
     <string name="style_cinema">Biograf</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Feedback</string>
     <string name="about_feedback">Har du fundet en fejl eller har du en idé? Skriv til os, det går direkte til udvikleren.</string>
     <string name="about_feedback_btn">Send feedback</string>
-    <string name="support_title">Support Subtwin</string>
-    <string name="support_body">Subtwin er gratis og forbliver gratis. Hvis det hjælper dig med at lære, holder et lille tip det i gang.</string>
+    <string name="tab_support">Støt</string>
+    <string name="support_title">Støt Subtwin</string>
+    <string name="support_body">Subtwin er gratis og bliver ved med at være gratis, uden reklamer og uden konto. Hvis den hjælper dig med at lære, kan du støtte udviklingen med en lille donation.</string>
+    <string name="support_body_play">Subtwin er gratis og bliver ved med at være gratis, uden reklamer og uden konto. Hvis den hjælper dig med at lære, kan du støtte den på et minut: giv en bedømmelse, eller fortæl en ven, der lærer et sprog. Sådan finder andre den.</string>
+    <string name="support_rate">Bedøm på Google Play</string>
+    <string name="support_share">Del Subtwin</string>
+    <string name="support_share_text">Jeg lærer et sprog med Subtwin: to undertekster på én gang på YouTube, Netflix og mere. Det er gratis. %1$s</string>
     <string name="about_credits_title">Credits</string>
     <string name="about_credits">Kinesisk ordbog: CC-CEDICT (CC BY-SA 4.0). HSK niveauer: Fuldfør HSK ordforråd. Tekstgenkendelse og offlineoversætteren: Google ML Kit, på telefonen.</string>
     <string name="word_add_title">Tilføj et ord</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Fra: kun telefonens offlineoversætter træder til. Til: Google får også linjen, gratis og uden nøgle.</string>
     <string name="word_reading">Udtale</string>
     <string name="phone_voice_settings">Telefonens stemmeindstillinger</string>
+    <string name="ocr_script_mine">Telefonens læser kan ikke læse undertekster på dette sprog (%1$s). Slå undertekster til på det sprog, du lærer, eller vælg AI-læseren ovenfor.</string>
+    <string name="note_letters">Telefonens læser kender ikke disse bogstaver (%1$s). Slå undertekster til på et andet sprog, eller vælg AI-læseren på fanen Start i Subtwin.</string>
     <string name="ocr_ai_no_model">Denne læser kræver en AI-model. Vælg en på fanen Oversættelse.</string>
     <string name="status_paused">Subtwin er sat på pause</string>
 </resources>

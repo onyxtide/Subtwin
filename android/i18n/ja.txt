@@ -1,6 +1,6 @@
-service_desc|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili の上に二言語字幕を表示します。これらのアプリ内の画面字幕のみを読み取ります。入力した文字は一切読み取りません。文字認識のスクリーンショットは既定で端末内にとどまり、設定でAIリーダーを有効にした場合のみ選択したAIプロバイダーに送信されます。
+service_desc|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo、bilibili の上に二言語字幕を表示します。これらのアプリ内の画面字幕のみを読み取ります。入力した文字は一切読み取りません。文字認識のスクリーンショットは既定で端末内にとどまり、設定でAIリーダーを有効にした場合のみ選択したAIプロバイダーに送信されます。Instagram、Facebook、X は、オンにした場合のみ、動画が画面いっぱいに表示されている間だけ読み取ります。
 disclosure_title|ユーザー補助の権限
-disclosure_body|Subtwin は、YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili のアプリ内でのみ Android のユーザー補助サービスを使用し、画面上の字幕を読み取って動画の上に二言語字幕と音声読み上げを表示します。\n\n動画アプリが字幕テキストを公開していない場合、Subtwin は文字認識のために字幕領域をキャプチャします。認識は既定で端末上で行われ、設定でAIリーダーを選んだ場合のみ画像がご自身のAIプロバイダーに送信されます。字幕テキストは翻訳のために選択した翻訳サービスへ送信されます。パスワードや入力欄に入力した内容が読み取られたり保存されたりすることはありません。\n\nユーザー補助の設定を開いて Subtwin をオンにすることに同意しますか？
+disclosure_body|Subtwin は、YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo、bilibili のアプリ内でのみ Android のユーザー補助サービスを使用し、画面上の字幕を読み取って動画の上に二言語字幕と音声読み上げを表示します。Instagram、Facebook、X は、オンにした場合のみ、動画が画面いっぱいに表示されている間だけ読み取ります。\n\n動画アプリが字幕テキストを公開していない場合、Subtwin は文字認識のために字幕領域をキャプチャします。認識は既定で端末上で行われ、設定でAIリーダーを選んだ場合のみ画像がご自身のAIプロバイダーに送信されます。字幕テキストは翻訳のために選択した翻訳サービスへ送信されます。パスワードや入力欄に入力した内容が読み取られたり保存されたりすることはありません。\n\nユーザー補助の設定を開いて Subtwin をオンにすることに同意しますか？
 disclosure_agree|同意して続行
 disclosure_decline|今はしない
 tab_start|ホーム
@@ -13,7 +13,7 @@ status_off|Subtwin はオフです。ユーザー補助の設定でオンにし�
 open_accessibility|ユーザー補助の設定
 open_app_info|アプリ情報
 restricted_hint|スイッチがグレーですか？アプリ情報を開き、右上の3点メニューから「制限付き設定を許可」をタップして、もう一度お試しください。
-how_to|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルをドラッグすると移動、ピンチで拡大・縮小、言語ボタンで組み合わせを切り替えます。
+how_to|YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo、bilibili を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルをドラッグすると移動、ピンチで拡大・縮小、言語ボタンで組み合わせを切り替えます。
 sw_enabled|Subtwin オン
 sw_learn|学習中の言語の行を表示
 sw_mine|自分の言語を表示
@@ -173,8 +173,8 @@ about_source|ソースコード
 about_feedback_title|フィードバック
 about_feedback|バグを見つけた、アイデアがある？開発者に直接届きます。
 about_feedback_btn|フィードバックを送る
-support_title|Subtwinを応援
-support_body|Subtwinは無料で、これからも無料です。学習の役に立っているなら、少しのチップが開発を支えます。
+support_title|Subtwin を応援する
+support_body|Subtwin は無料で、これからも無料です。広告もアカウントもありません。学習に役立っていたら、少額の寄付で開発を応援できます。
 about_credits_title|クレジット
 about_credits|中国語辞書：CC-CEDICT（CC BY-SA 4.0）。HSKレベル：Complete HSK Vocabulary。文字認識とオフライン翻訳：Google ML Kit（端末上）。
 word_add_title|単語を追加
@@ -238,3 +238,16 @@ word_reading|発音
 phone_voice_settings|スマホの音声設定
 ocr_ai_no_model|この読み取りにはAIモデルが必要です。翻訳タブで選んでください。
 status_paused|Subtwinは一時停止中です
+tab_support|応援
+support_body_play|Subtwin は無料で、これからも無料です。広告もアカウントもありません。学習に役立っていたら、1分で応援できます。評価を付けるか、言語を学んでいる友だちに教えてください。それが他の学習者に届くきっかけになります。
+support_rate|Google Play で評価する
+support_share|Subtwin を共有
+support_share_text|Subtwin で言語を学んでいます。YouTube や Netflix などで2つの字幕を同時に表示。無料です。%1$s
+ocr_script_mine|端末内の文字認識では、この言語（%1$s）の字幕を読み取れません。学習中の言語の字幕を表示するか、上でAIリーダーを選んでください。
+note_letters|端末内の文字認識はこの文字（%1$s）に対応していません。別の言語の字幕を表示するか、Subtwin の「ホーム」タブでAIリーダーを選んでください。
+note_live_yt|これはライブ配信です。Subtwin はライブ字幕には対応していません。すでに字幕がある動画のみ対応しています。
+note_live_maybe|ライブ配信には対応していません。
+social_title|SNSアプリ
+social_hint|これらのアプリにはメッセージやコメントもあるため、オンにするまで動作しません。オンにすると、動画が画面いっぱいに表示されている間だけ画面を読み取ります。Instagram はリール、Facebook と X は全画面で開いた動画が対象です。
+reload_list|リストを更新
+key_shared|空欄：%1$s のキーを使用

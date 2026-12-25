@@ -342,7 +342,7 @@ class Translator(private val prefs: Prefs) {
         cached(k)?.let { return it }
         if (onStandIn != null && (p.kind == "llm" || p.kind == "deepl")) {
             // Another engine, model or key: it has not failed yet.
-            val ek = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|${prefs.key(p.id).hashCode()}"
+            val ek = "${p.id}|${prefs.model(p.id)}|${prefs.baseUrl(p.id)}|${prefs.keyFor(p.id).hashCode()}"
             synchronized(this) {
                 if (ek != engineKey) {
                     engineKey = ek
@@ -548,7 +548,7 @@ class Translator(private val prefs: Prefs) {
             .containsMatchIn(runCatching { java.net.URI(base(p)).host.orEmpty() }.getOrDefault(""))
 
     private fun headers(p: Providers.Tr): Map<String, String> {
-        val key = prefs.key(p.id)
+        val key = prefs.keyFor(p.id)
         require(key.isNotBlank() || !p.needsKey) { "Add your ${p.name} key in Settings" }
         if (isAnthropic(p)) {
             val h = mutableMapOf("anthropic-version" to "2023-06-01")

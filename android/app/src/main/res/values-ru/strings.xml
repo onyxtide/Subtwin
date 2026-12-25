@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Показывает двойные субтитры поверх YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Читает субтитры с экрана только в этих приложениях. Вводимый вами текст никогда не считывается. Снимки для распознавания текста по умолчанию остаются на телефоне и отправляются вашему ИИ-провайдеру только если включить ИИ-распознавание в Настройках.</string>
+    <string name="service_desc">Показывает двойные субтитры поверх YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo и bilibili. Читает субтитры с экрана только в этих приложениях. Вводимый вами текст никогда не считывается. Снимки для распознавания текста по умолчанию остаются на телефоне и отправляются вашему ИИ-провайдеру только если включить ИИ-распознавание в Настройках. Instagram, Facebook и X читаются, только если вы их включите, и только пока видео занимает весь экран.</string>
     <string name="disclosure_title">Разрешение специальных возможностей</string>
-    <string name="disclosure_body">Subtwin использует службу специальных возможностей Android только внутри YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili, чтобы считывать субтитры с экрана и показывать двойные субтитры и озвучку поверх видео.\n\nКогда видеоприложение не передает текст субтитров, Subtwin делает снимок области субтитров для распознавания текста. По умолчанию распознавание выполняется локально на телефоне; изображения отправляются вашему ИИ-провайдеру только если вы выберете ИИ-распознавание в Настройках. Текст субтитров отправляется выбранному сервису перевода. Текст, который вы вводите в пароли и текстовые поля, никогда не считывается и не сохраняется.\n\nВы согласны открыть настройки специальных возможностей и включить Subtwin?</string>
+    <string name="disclosure_body">Subtwin использует службу специальных возможностей Android только внутри YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo и bilibili, чтобы считывать субтитры с экрана и показывать двойные субтитры и озвучку поверх видео. Instagram, Facebook и X читаются, только если вы их включите, и только пока видео занимает весь экран.\n\nКогда видеоприложение не передает текст субтитров, Subtwin делает снимок области субтитров для распознавания текста. По умолчанию распознавание выполняется локально на телефоне; изображения отправляются вашему ИИ-провайдеру только если вы выберете ИИ-распознавание в Настройках. Текст субтитров отправляется выбранному сервису перевода. Текст, который вы вводите в пароли и текстовые поля, никогда не считывается и не сохраняется.\n\nВы согласны открыть настройки специальных возможностей и включить Subtwin?</string>
     <string name="disclosure_agree">Согласиться и продолжить</string>
     <string name="disclosure_decline">Не сейчас</string>
     <string name="tab_start">Начало</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Специальные возможности</string>
     <string name="open_app_info">О приложении</string>
     <string name="restricted_hint">Переключатель серый? Откройте «О приложении», нажмите меню из трёх точек, затем «Разрешить ограниченные настройки» и попробуйте снова.</string>
-    <string name="how_to">Откройте YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo или bilibili и включите что-нибудь с субтитрами. Subtwin показывает изучаемый язык с пиньинем и ваш язык поверх видео. Нажмите на слово, чтобы открыть карточку, перетащите панель, чтобы переместить её, сведите или разведите пальцы, чтобы уменьшить или увеличить её, нажмите кнопку языка, чтобы сменить пару.</string>
+    <string name="how_to">Откройте YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo или bilibili и включите что-нибудь с субтитрами. Subtwin показывает изучаемый язык с пиньинем и ваш язык поверх видео. Нажмите на слово, чтобы открыть карточку, перетащите панель, чтобы переместить её, сведите или разведите пальцы, чтобы уменьшить или увеличить её, нажмите кнопку языка, чтобы сменить пару.</string>
     <string name="sw_enabled">Subtwin включён</string>
     <string name="sw_learn">Показывать строку изучаемого языка</string>
     <string name="sw_mine">Показывать мой язык</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Адрес сервера (оставьте пустым для стандартного)</string>
     <string name="optional">(необязательно)</string>
     <string name="load_models">Загрузить модели</string>
+    <string name="reload_list">Обновить список</string>
+    <string name="key_shared">Пусто: используется ваш ключ %1$s</string>
     <string name="no_models">Провайдер не вернул ни одной модели.</string>
     <string name="tap_model">Нажмите на модель, чтобы выбрать её.</string>
     <string name="google_note">Бесплатно, без ключа. Если Google отвечает «слишком много запросов» (он ограничивает загруженные сети), на время переводит телефон.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Субтитры не найдены. Включите субтитры в видеоприложении (например, «Аудио и субтитры» в Netflix): Subtwin читает их с экрана и не может их добавить.</string>
     <string name="note_no_subs_yt">Субтитры не найдены. Нажмите CC в плеере YouTube, чтобы включить их: Subtwin читает их с экрана и не может их добавить.</string>
     <string name="voice_fallback">%1$s не ответил (%2$s). Пока читает голос телефона, а Subtwin снова попробует %1$s через минуту.</string>
+    <string name="note_live_yt">Это прямой эфир. Subtwin не поддерживает субтитры в прямом эфире, только видео, у которых уже есть субтитры.</string>
+    <string name="note_live_maybe">Прямые эфиры не поддерживаются.</string>
     <string name="tab_about">О приложении</string>
     <string name="sw_card_pause">Ставить видео на паузу, пока открыта карточка слова</string>
     <string name="sw_shadow_pause">Пауза после каждой строки (чтобы повторить)</string>
     <string name="pause_hint">Оба используют воспроизведение и паузу видеоприложения, как кнопки наушников. Нажмите воспроизведение в видеоприложении, чтобы продолжить.</string>
     <string name="apps_title">Приложения</string>
     <string name="apps_hint">Выключите Subtwin для одного приложения и оставьте для остальных.</string>
+    <string name="social_title">Социальные сети</string>
+    <string name="social_hint">Выключены, пока вы их не включите, потому что в этих приложениях есть и сообщения, и комментарии. После включения Subtwin читает в них экран, только пока видео занимает его целиком: Reels в Instagram, видео на весь экран в Facebook и X.</string>
     <string name="style_title">Стиль строк</string>
     <string name="style_default">По умолчанию</string>
     <string name="style_cinema">Кино</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Отзыв</string>
     <string name="about_feedback">Нашли ошибку или есть идея? Напишите нам, письмо придёт прямо разработчику.</string>
     <string name="about_feedback_btn">Отправить отзыв</string>
+    <string name="tab_support">Поддержать</string>
     <string name="support_title">Поддержать Subtwin</string>
-    <string name="support_body">Subtwin бесплатен и останется бесплатным. Если он помогает вам учиться, небольшой донат поддержит его.</string>
+    <string name="support_body">Subtwin бесплатный и останется бесплатным, без рекламы и без аккаунта. Если он помогает вам учиться, вы можете поддержать его развитие небольшим пожертвованием.</string>
+    <string name="support_body_play">Subtwin бесплатный и останется бесплатным, без рекламы и без аккаунта. Если он помогает вам учиться, поддержать его можно за минуту: поставьте оценку или расскажите другу, который учит язык. Так его находят другие.</string>
+    <string name="support_rate">Оценить в Google Play</string>
+    <string name="support_share">Поделиться Subtwin</string>
+    <string name="support_share_text">Я учу язык с Subtwin: два субтитра сразу на YouTube, Netflix и не только. Это бесплатно. %1$s</string>
     <string name="about_credits_title">Благодарности</string>
     <string name="about_credits">Китайский словарь: CC-CEDICT (CC BY-SA 4.0). Уровни HSK: Complete HSK Vocabulary. Распознавание текста и офлайн-переводчик: Google ML Kit, на телефоне.</string>
     <string name="word_add_title">Добавить слово</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Выключено: помогает только офлайн-переводчик телефона. Включено: строку получает и Google, бесплатно и без ключа.</string>
     <string name="word_reading">Произношение</string>
     <string name="phone_voice_settings">Настройки голоса телефона</string>
+    <string name="ocr_script_mine">Распознавание на телефоне не читает субтитры на этом языке (%1$s). Включите субтитры на изучаемом языке или выберите выше ИИ-распознавание.</string>
+    <string name="note_letters">Распознавание на телефоне не знает этих букв (%1$s). Включите субтитры на другом языке или выберите ИИ-распознавание на вкладке «Начало» в Subtwin.</string>
     <string name="ocr_ai_no_model">Для этого способа чтения нужна модель ИИ. Выберите её на вкладке перевода.</string>
     <string name="status_paused">Subtwin на паузе</string>
 </resources>

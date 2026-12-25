@@ -1,6 +1,6 @@
-service_desc|Menampilkan subtitle ganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili. Hanya membaca subtitle di layar dalam aplikasi tersebut. Teks yang Anda ketik tidak pernah dibaca. Tangkapan layar untuk pengenalan teks tetap di ponsel secara default, dan hanya dikirim ke penyedia AI pilihan Anda jika Anda mengaktifkan pembaca AI di Setelan.
+service_desc|Menampilkan subtitle ganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo, dan bilibili. Hanya membaca subtitle di layar dalam aplikasi tersebut. Teks yang Anda ketik tidak pernah dibaca. Tangkapan layar untuk pengenalan teks tetap di ponsel secara default, dan hanya dikirim ke penyedia AI pilihan Anda jika Anda mengaktifkan pembaca AI di Setelan. Instagram, Facebook, dan X hanya dibaca jika Anda mengaktifkannya, dan hanya saat video memenuhi layar.
 disclosure_title|Izin Aksesibilitas
-disclosure_body|Subtwin hanya menggunakan Layanan Aksesibilitas Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili untuk membaca subtitle di layar serta menampilkan subtitle ganda dan teks bersuara di atas video.\n\nSaat aplikasi video tidak menyediakan teks subtitle, Subtwin mengambil area subtitle untuk pengenalan teks. Pengenalan berjalan di ponsel Anda secara default; gambar hanya dikirim ke penyedia AI Anda sendiri jika Anda memilih pembaca AI di Setelan. Teks subtitle dikirim ke layanan terjemahan pilihan Anda untuk diterjemahkan. Teks yang Anda ketik di kata sandi atau kolom teks tidak pernah dibaca atau disimpan.\n\nApakah Anda setuju membuka setelan Aksesibilitas dan mengaktifkan Subtwin?
+disclosure_body|Subtwin hanya menggunakan Layanan Aksesibilitas Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo, dan bilibili untuk membaca subtitle di layar serta menampilkan subtitle ganda dan teks bersuara di atas video. Instagram, Facebook, dan X hanya dibaca jika Anda mengaktifkannya, dan hanya saat video memenuhi layar.\n\nSaat aplikasi video tidak menyediakan teks subtitle, Subtwin mengambil area subtitle untuk pengenalan teks. Pengenalan berjalan di ponsel Anda secara default; gambar hanya dikirim ke penyedia AI Anda sendiri jika Anda memilih pembaca AI di Setelan. Teks subtitle dikirim ke layanan terjemahan pilihan Anda untuk diterjemahkan. Teks yang Anda ketik di kata sandi atau kolom teks tidak pernah dibaca atau disimpan.\n\nApakah Anda setuju membuka setelan Aksesibilitas dan mengaktifkan Subtwin?
 disclosure_agree|Setuju dan lanjutkan
 disclosure_decline|Nanti saja
 tab_start|Mulai
@@ -13,7 +13,7 @@ status_off|Subtwin tidak aktif. Aktifkan di pengaturan Aksesibilitas.
 open_accessibility|Pengaturan aksesibilitas
 open_app_info|Informasi aplikasi
 restricted_hint|Tombolnya berwarna abu-abu? Buka Info aplikasi, ketuk menu tiga titik, lalu "Izinkan pengaturan terbatas", dan coba lagi.
-how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.
+how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.
 sw_enabled|Subtwin aktif
 sw_learn|Tampilkan baris bahasa yang saya pelajari
 sw_mine|Tunjukkan bahasa saya
@@ -173,8 +173,8 @@ about_source|Kode sumber
 about_feedback_title|Umpan balik
 about_feedback|Menemukan bug atau punya ide? Tulis kepada kami, langsung ke pengembang.
 about_feedback_btn|Kirim masukan
-support_title|Dukungan Subtwin
-support_body|Subtwin gratis dan tetap gratis. Jika itu membantu Anda belajar, tip kecil akan membuat Anda terus belajar.
+support_title|Dukung Subtwin
+support_body|Subtwin gratis dan akan tetap gratis, tanpa iklan dan tanpa akun. Jika membantu Anda belajar, Anda dapat mendukung pengembangannya dengan donasi kecil.
 about_credits_title|Kredit
 about_credits|Kamus bahasa Mandarin: CC-CEDICT (CC BY-SA 4.0). HSK level: Lengkapi HSK Kosakata. Pengenalan teks dan penerjemah offline: Google ML Kit, di telepon.
 word_add_title|Tambahkan sebuah kata
@@ -238,3 +238,16 @@ word_reading|Pelafalan
 phone_voice_settings|Setelan suara ponsel
 ocr_ai_no_model|Pembaca ini memerlukan model AI. Pilih satu di tab Terjemahan.
 status_paused|Subtwin dijeda
+tab_support|Dukung
+support_body_play|Subtwin gratis dan akan tetap gratis, tanpa iklan dan tanpa akun. Jika membantu Anda belajar, Anda dapat mendukungnya dalam satu menit: beri rating, atau beri tahu teman yang sedang belajar bahasa. Begitulah orang lain menemukannya.
+support_rate|Beri rating di Google Play
+support_share|Bagikan Subtwin
+support_share_text|Saya belajar bahasa dengan Subtwin: dua subtitle sekaligus di YouTube, Netflix, dan lainnya. Gratis. %1$s
+ocr_script_mine|Pembaca di ponsel tidak dapat membaca subtitle dalam bahasa ini (%1$s). Aktifkan subtitle dalam bahasa yang Anda pelajari, atau pilih pembaca AI di atas.
+note_letters|Pembaca di ponsel tidak mengenal huruf ini (%1$s). Aktifkan subtitle dalam bahasa lain, atau pilih pembaca AI di tab Mulai Subtwin.
+note_live_yt|Ini video live. Subtwin tidak mendukung subtitle live, hanya video yang sudah memiliki teks.
+note_live_maybe|Video live tidak didukung.
+social_title|Aplikasi sosial
+social_hint|Nonaktif sampai Anda mengaktifkannya, karena aplikasi ini juga berisi pesan dan komentar. Setelah aktif, Subtwin membaca layar di dalamnya hanya saat video memenuhi layar: Reels di Instagram, video yang dibuka layar penuh di Facebook dan X.
+reload_list|Segarkan daftar
+key_shared|Kosong: memakai kunci %1$s Anda

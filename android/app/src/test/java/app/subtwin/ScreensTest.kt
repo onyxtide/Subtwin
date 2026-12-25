@@ -72,11 +72,11 @@ class ScreensTest {
         val c = Robolectric.buildActivity(MainActivity::class.java).setup()
         val a = c.get()
         val root = a.window.decorView
-        for ((i, tab) in listOf(R.string.tab_start, R.string.tab_langs, R.string.tab_translate, R.string.tab_voice, R.string.tab_words, R.string.tab_about).withIndex()) {
+        for ((i, tab) in listOf(R.string.tab_start, R.string.tab_langs, R.string.tab_translate, R.string.tab_voice, R.string.tab_words, R.string.tab_support, R.string.tab_about).withIndex()) {
             click(root, a.getString(tab))
             if (i == 0) for (s in listOf(R.string.style_title, R.string.sec_place, R.string.apps_title, R.string.ocr_title, R.string.diag_title)) click(root, a.getString(s))
             settle()
-            assertTrue("$lang tab $i is empty", page(a).childCount > 3)
+            assertTrue("$lang tab $i is empty", texts(page(a)).count { shown(it) } > 3)
             shoot("$lang-$i", page(a))
         }
         c.pause().stop().destroy()

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Subtwin</string>
-    <string name="service_desc">Shows dual subtitles over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili. Reads on-screen subtitles inside these apps only. Text you type is never read. Screenshots for text recognition stay on your phone by default, and are sent to your chosen AI provider only if you enable the AI reader in Settings.</string>
+    <string name="service_desc">Shows dual subtitles over YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo and bilibili. Reads on-screen subtitles inside these apps only. Instagram, Facebook and X are read only if you turn them on, and only while a video fills the screen. Text you type is never read. Screenshots for text recognition stay on your phone by default, and are sent to your chosen AI provider only if you enable the AI reader in Settings.</string>
     <string name="disclosure_title">Accessibility permission</string>
-    <string name="disclosure_body">Subtwin uses Android\'s Accessibility Service only inside YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili to read on-screen subtitles and display dual subtitles and spoken captions over the video.\n\nWhen a video app does not expose subtitle text, Subtwin captures the subtitle area for text recognition. Recognition runs on your phone by default; images are sent to your own AI provider only if you choose the AI reader in Settings. Subtitle text is sent to your chosen translation service to translate it. Text you type in passwords or text fields is never read or stored.\n\nDo you agree to open Accessibility settings and turn on Subtwin?</string>
+    <string name="disclosure_body">Subtwin uses Android\'s Accessibility Service only inside YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo and bilibili to read on-screen subtitles and display dual subtitles and spoken captions over the video. Instagram, Facebook and X are read only if you turn them on, and only while a video fills the screen.\n\nWhen a video app does not expose subtitle text, Subtwin captures the subtitle area for text recognition. Recognition runs on your phone by default; images are sent to your own AI provider only if you choose the AI reader in Settings. Subtitle text is sent to your chosen translation service to translate it. Text you type in passwords or text fields is never read or stored.\n\nDo you agree to open Accessibility settings and turn on Subtwin?</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">Not now</string>
 
@@ -18,7 +18,7 @@
     <string name="open_accessibility">Accessibility settings</string>
     <string name="open_app_info">App info</string>
     <string name="restricted_hint">Switch greyed out? Open App info, tap the three-dot menu, then \"Allow restricted settings\", and try again.</string>
-    <string name="how_to">Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo or bilibili and play something with subtitles on. Subtwin shows your learning language with pinyin and your own language over the video. Tap a word for its card, drag the panel to move it, pinch it to make it bigger or smaller, tap the language chip to switch pairs.</string>
+    <string name="how_to">Open YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo or bilibili and play something with subtitles on. Subtwin shows your learning language with pinyin and your own language over the video. Tap a word for its card, drag the panel to move it, pinch it to make it bigger or smaller, tap the language chip to switch pairs.</string>
     <string name="sw_enabled">Subtwin on</string>
     <string name="sw_learn">Show the learning-language line</string>
     <string name="sw_mine">Show my language</string>
@@ -92,6 +92,8 @@
     <string name="server_optional">Server address (leave empty for the default)</string>
     <string name="optional">(optional)</string>
     <string name="load_models">Load models</string>
+    <string name="reload_list">Refresh the list</string>
+    <string name="key_shared">Empty: uses your %1$s key</string>
     <string name="no_models">The provider listed no models.</string>
     <string name="tap_model">Tap a model to use it.</string>
     <string name="google_note">Free, no key. If Google says \"too many requests\" (it limits busy networks), the phone translator takes over for a while.</string>
@@ -147,12 +149,16 @@
     <string name="note_no_subs">No subtitles found. Turn subtitles on in the video app (for example Audio &amp; Subtitles in Netflix): Subtwin reads them from the screen and cannot add them.</string>
     <string name="note_no_subs_yt">No captions found. Tap CC in YouTube\'s player to turn them on: Subtwin reads them from the screen and cannot add them.</string>
     <string name="voice_fallback">%1$s did not answer (%2$s). Your phone\'s own voice reads for now, and Subtwin tries %1$s again in a minute.</string>
+    <string name="note_live_yt">This is a live video. Subtwin does not support live subtitles, only videos that already have captions.</string>
+    <string name="note_live_maybe">Live videos are not supported.</string>
     <string name="tab_about">About</string>
     <string name="sw_card_pause">Pause the video while a word card is open</string>
     <string name="sw_shadow_pause">Pause after each line (to repeat it)</string>
     <string name="pause_hint">Both use the video app\'s play and pause, like headphone buttons. Press play in the video app to go on.</string>
     <string name="apps_title">Apps</string>
     <string name="apps_hint">Turn Subtwin off for one app and keep it on for the others.</string>
+    <string name="social_title">Social apps</string>
+    <string name="social_hint">Off until you turn them on, because these apps also hold messages and comments. Once on, Subtwin reads the screen in them only while a video fills it: Reels in Instagram, videos opened in full screen in Facebook and X.</string>
     <string name="style_title">Line style</string>
     <string name="style_default">Default</string>
     <string name="style_cinema">Cinema</string>
@@ -191,8 +197,14 @@
     <string name="about_feedback_title">Feedback</string>
     <string name="about_feedback">Found a bug or have an idea? Write to us, it goes straight to the developer.</string>
     <string name="about_feedback_btn">Send feedback</string>
+    <!-- "Support" as in giving support (not a help desk). -->
+    <string name="tab_support">Support</string>
     <string name="support_title">Support Subtwin</string>
-    <string name="support_body">Subtwin is free and stays free. If it helps you learn, a small tip keeps it going.</string>
+    <string name="support_body">Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support its development with a small donation.</string>
+    <string name="support_body_play">Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support it in a minute: rate it, or tell a friend who is learning a language. That is how other learners find it.</string>
+    <string name="support_rate">Rate on Google Play</string>
+    <string name="support_share">Share Subtwin</string>
+    <string name="support_share_text">I am learning a language with Subtwin: two subtitles at once on YouTube, Netflix and more. It is free. %1$s</string>
     <string name="about_credits_title">Credits</string>
     <string name="about_credits">Chinese dictionary: CC-CEDICT (CC BY-SA 4.0). HSK levels: Complete HSK Vocabulary. Text recognition and the offline translator: Google ML Kit, on the phone.</string>
     <string name="word_add_title">Add a word</string>
@@ -254,6 +266,8 @@
     <string name="stand_in_hint">Off: only the phone\'s offline translator steps in. On: Google gets the line too, free and without a key.</string>
     <string name="word_reading">Pronunciation</string>
     <string name="phone_voice_settings">Phone voice settings</string>
+    <string name="ocr_script_mine">Subtitles in %1$s cannot be read by the phone\'s reader. Turn on subtitles in the language you learn, or pick the AI reader above.</string>
+    <string name="note_letters">The phone\'s reader does not know %1$s letters. Turn on subtitles in another language, or pick the AI reader in Subtwin\'s Start tab.</string>
     <string name="ocr_ai_no_model">This reader needs an AI model. Pick one in the Translation tab.</string>
     <string name="status_paused">Subtwin is paused</string>
     <string name="secs_value" translatable="false">%1$d s</string>

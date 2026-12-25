@@ -70,6 +70,15 @@ object Logic {
         return if (top.second >= 0.5f) top.first else "und"
     }
 
+    /**
+     * Letters read wrongly rather than words: long enough to tell, and in no language the
+     * reader would name. Null when the line is too short to say.
+     */
+    fun nonsense(text: String, cands: List<Pair<String, Float>>): Boolean? {
+        if (text.count { it.isLetter() } < 12) return null
+        return (usable(cands).firstOrNull()?.second ?: 0f) < 0.6f
+    }
+
     /** One line, whatever the translator put between its parts: the panel wraps by itself. */
     fun oneLine(s: String): String = s.replace(Regex("\\s*[\\r\\n]+\\s*"), " ").trim()
 }

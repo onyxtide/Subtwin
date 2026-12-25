@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Prikazuje dvojne podnapise nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo in bilibili. Podnapise na zaslonu bere samo v teh aplikacijah. Besedilo, ki ga vnašate, se nikoli ne bere. Posnetki za prepoznavanje besedila privzeto ostanejo v telefonu in se pošljejo izbranemu ponudniku UI le, če v Nastavitvah vklopite UI-bralnik.</string>
+    <string name="service_desc">Prikazuje dvojne podnapise nad YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo in bilibili. Podnapise na zaslonu bere samo v teh aplikacijah. Besedilo, ki ga vnašate, se nikoli ne bere. Posnetki za prepoznavanje besedila privzeto ostanejo v telefonu in se pošljejo izbranemu ponudniku UI le, če v Nastavitvah vklopite UI-bralnik. Instagram, Facebook in X se berejo samo, če jih vklopite, in samo, ko videoposnetek zapolnjuje zaslon.</string>
     <string name="disclosure_title">Dovoljenje za dostopnost</string>
-    <string name="disclosure_body">Subtwin uporablja storitev dostopnosti Android samo v aplikacijah YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo in bilibili za branje podnapisov na zaslonu ter prikaz dvojnih podnapisov in govorjenih podnapisov nad videom.\n\nKo video aplikacija ne omogoča besedila podnapisov, Subtwin zajame območje podnapisov za prepoznavanje besedila. Prepoznavanje privzeto poteka v telefonu; slike se pošljejo vašemu ponudniku UI le, če v Nastavitvah izberete UI-bralnik. Besedilo podnapisov se pošlje izbrani prevajalski storitvi za prevod. Besedilo, ki ga vnašate v gesla ali besedilna polja, se nikoli ne bere ali shranjuje.\n\nAli se strinjate, da odprete nastavitve dostopnosti in vklopite Subtwin?</string>
+    <string name="disclosure_body">Subtwin uporablja storitev dostopnosti Android samo v aplikacijah YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo in bilibili za branje podnapisov na zaslonu ter prikaz dvojnih podnapisov in govorjenih podnapisov nad videom. Instagram, Facebook in X se berejo samo, če jih vklopite, in samo, ko videoposnetek zapolnjuje zaslon.\n\nKo video aplikacija ne omogoča besedila podnapisov, Subtwin zajame območje podnapisov za prepoznavanje besedila. Prepoznavanje privzeto poteka v telefonu; slike se pošljejo vašemu ponudniku UI le, če v Nastavitvah izberete UI-bralnik. Besedilo podnapisov se pošlje izbrani prevajalski storitvi za prevod. Besedilo, ki ga vnašate v gesla ali besedilna polja, se nikoli ne bere ali shranjuje.\n\nAli se strinjate, da odprete nastavitve dostopnosti in vklopite Subtwin?</string>
     <string name="disclosure_agree">Strinjam se in nadaljuj</string>
     <string name="disclosure_decline">Ne zdaj</string>
     <string name="tab_start">Začetek</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Nastavitve dostopnosti</string>
     <string name="open_app_info">Informacije o aplikaciji</string>
     <string name="restricted_hint">Stikalo zatemnjeno? Odprite informacije o aplikaciji, tapnite meni s tremi pikami, nato »Dovoli omejene nastavitve« in poskusite znova.</string>
-    <string name="how_to">Odprite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ali bilibili in predvajajte nekaj s podnapisi. Subtwin prikazuje vaš jezik učenja s pinjinom in vaš jezik nad videoposnetkom. Tapnite besedo za njeno kartico, povlecite ploščo, da jo premaknete, stisnite jo, da jo povečate ali pomanjšate, tapnite jezikovni čip, da zamenjate pare.</string>
+    <string name="how_to">Odprite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ali bilibili in predvajajte nekaj s podnapisi. Subtwin prikazuje vaš jezik učenja s pinjinom in vaš jezik nad videoposnetkom. Tapnite besedo za njeno kartico, povlecite ploščo, da jo premaknete, stisnite jo, da jo povečate ali pomanjšate, tapnite jezikovni čip, da zamenjate pare.</string>
     <string name="sw_enabled">Subtwin vklopljeno</string>
     <string name="sw_learn">Pokaži vrstico v jeziku, ki se ga učim</string>
     <string name="sw_mine">Pokaži moj jezik</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Naslov strežnika (za privzeto pustite prazno)</string>
     <string name="optional">(neobvezno)</string>
     <string name="load_models">Naloži modele</string>
+    <string name="reload_list">Osveži seznam</string>
+    <string name="key_shared">Prazno: uporabi vaš ključ za %1$s</string>
     <string name="no_models">Ponudnik ni navedel nobenega modela.</string>
     <string name="tap_model">Tapnite model, da ga uporabite.</string>
     <string name="google_note">Brezplačno, brez ključa. Če Google reče \"preveč zahtev\" (omejuje zasedena omrežja), telefonski prevajalnik nekaj časa prevzame.</string>
@@ -135,12 +137,16 @@
     <string name="note_no_subs">Ni podnapisov. V video aplikaciji vklopite podnapise (na primer zvok in podnapisi v Netflix): Subtwin jih bere z zaslona in jih ne more dodati.</string>
     <string name="note_no_subs_yt">Ni napisov. Tapnite CC v predvajalniku YouTube, da jih vklopite: Subtwin jih bere z zaslona in jih ne more dodati.</string>
     <string name="voice_fallback">%1$s ni odgovoril (%2$s). Glas vašega telefona zaenkrat bere in Subtwin poskusi %1$s znova čez minuto.</string>
+    <string name="note_live_yt">To je prenos v živo. Subtwin ne podpira podnapisov v živo, samo videoposnetke, ki podnapise že imajo.</string>
+    <string name="note_live_maybe">Prenosi v živo niso podprti.</string>
     <string name="tab_about">O tem</string>
     <string name="sw_card_pause">Zaustavite videoposnetek, ko je odprta besedna kartica</string>
     <string name="sw_shadow_pause">Premor za vsako vrstico (za ponovitev)</string>
     <string name="pause_hint">Oba uporabljata predvajanje in premor video aplikacije, kot gumbi na slušalkah. Za nadaljevanje pritisnite predvajanje v video aplikaciji.</string>
     <string name="apps_title">Aplikacije</string>
     <string name="apps_hint">Izklopite Subtwin za eno aplikacijo in pustite vključeno za druge.</string>
+    <string name="social_title">Družbena omrežja</string>
+    <string name="social_hint">Izklopljena, dokler jih ne vklopite, ker so v teh aplikacijah tudi sporočila in komentarji. Ko so vklopljena, Subtwin v njih bere zaslon samo, ko ga zapolnjuje videoposnetek: Reels v Instagramu, videoposnetki čez cel zaslon v Facebooku in X.</string>
     <string name="style_title">Slog vrstic</string>
     <string name="style_default">Privzeto</string>
     <string name="style_cinema">kino</string>
@@ -179,8 +185,13 @@
     <string name="about_feedback_title">Povratne informacije</string>
     <string name="about_feedback">Ste našli napako ali imate idejo? Pišite nam, gre naravnost k razvijalcu.</string>
     <string name="about_feedback_btn">Pošlji povratne informacije</string>
-    <string name="support_title">Podpora Subtwin</string>
-    <string name="support_body">Subtwin je brezplačen in ostane brezplačen. Če vam pomaga pri učenju, vam majhen namig pomaga.</string>
+    <string name="tab_support">Podpora</string>
+    <string name="support_title">Podprite Subtwin</string>
+    <string name="support_body">Subtwin je brezplačen in bo ostal brezplačen, brez oglasov in brez računa. Če vam pomaga pri učenju, lahko njegov razvoj podprete z majhno donacijo.</string>
+    <string name="support_body_play">Subtwin je brezplačen in bo ostal brezplačen, brez oglasov in brez računa. Če vam pomaga pri učenju, ga lahko podprete v minuti: ocenite ga ali povejte prijatelju, ki se uči jezika. Tako ga najdejo tudi drugi.</string>
+    <string name="support_rate">Ocenite v Googlu Play</string>
+    <string name="support_share">Delite Subtwin</string>
+    <string name="support_share_text">Učim se jezika s Subtwinom: dva podnapisa hkrati na YouTubu, Netflixu in drugje. Brezplačno. %1$s</string>
     <string name="about_credits_title">Krediti</string>
     <string name="about_credits">Kitajski slovar: CC-CEDICT (CC BY-SA 4.0). HSK ravni: dokončajte HSK besedišče. Prepoznavanje besedila in prevajalnik brez povezave: Google ML Kit, na telefonu.</string>
     <string name="word_add_title">Dodajte besedo</string>
@@ -242,6 +253,8 @@
     <string name="stand_in_hint">Izklopljeno: vskoči le prevajalnik telefona brez povezave. Vklopljeno: vrstico dobi tudi Google, brezplačno in brez ključa.</string>
     <string name="word_reading">Izgovorjava</string>
     <string name="phone_voice_settings">Nastavitve glasu telefona</string>
+    <string name="ocr_script_mine">Bralnik v telefonu ne zna brati podnapisov v tem jeziku (%1$s). Vklopite podnapise v jeziku, ki se ga učite, ali zgoraj izberite bralnik UI.</string>
+    <string name="note_letters">Bralnik v telefonu ne pozna teh črk (%1$s). Vklopite podnapise v drugem jeziku ali izberite bralnik UI na zavihku Začetek v Subtwinu.</string>
     <string name="ocr_ai_no_model">Ta bralnik potrebuje model UI. Izberite ga na zavihku Prevod.</string>
     <string name="status_paused">Subtwin je začasno ustavljen</string>
 </resources>
