@@ -33,6 +33,13 @@
       const m = u.pathname.match(
         /^\/(?:shorts|embed|live)\/(?!videoseries\b|live_stream\b)([A-Za-z0-9_-]{6,})/);
       if (m) return m[1];
+      // A channel's own live address (youtube.com/@name/live) plays the
+      // broadcast in place and names no video; the watch page around the
+      // player does. Without it nobody was told that the stream is live.
+      if (/^\/(?:@[^/]+|(?:c|channel|user)\/[^/]+)\/live\/?$/.test(u.pathname)) {
+        const w = document.querySelector("ytd-watch-flexy[video-id]");
+        return (w && w.getAttribute("video-id")) || "";
+      }
       return u.searchParams.get("v") || "";
     } catch (_e) {
       return "";
@@ -50,7 +57,10 @@
   // channel page's trailer are .html5-video-player too, and mounting there
   // put the button in a preview and had ensureCaptionsOn press its CC (D156).
   function isVideoPage() {
-    try { return /^\/(watch|shorts\/|embed\/|live\/)/.test(location.pathname); }
+    try {
+      return /^\/(watch|shorts\/|embed\/|live\/)/.test(location.pathname) ||
+        /^\/(?:@[^/]+|(?:c|channel|user)\/[^/]+)\/live\/?$/.test(location.pathname);
+    }
     catch (_e) { return false; }
   }
   function getPlayer() {

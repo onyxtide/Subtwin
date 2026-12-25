@@ -18,13 +18,11 @@
 const $ = (id) => document.getElementById(id);
 const P = self.YTDS_PROVIDERS;
 const ICONS = self.YTDS_ICONS;
-// Subtwin has no website yet: links that used to go to the upstream project's
-// site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
-// repository, or are hidden where GitHub has nothing equivalent.
 const REPO_URL = "https://github.com/onyxtide/Subtwin";
 // Subtwin's own site and inbox (live since 2026-12-11).
 const SITE_URL = "https://subtwin.stream";
 const FEEDBACK_URL = "mailto:bugs@subtwin.stream";
+const STORE_URL = "https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd";
 
 // Switched on for local model servers (issue #4): the manifest now declares
 // the two loopback hosts, so http://localhost / http://127.0.0.1 endpoints are
@@ -105,6 +103,11 @@ const CATALOG_STORE = "byoCatalogs";
 // written back whole on every change.
 let siteBy = Object.create(null);
 let catalogs = Object.create(null);
+// Resolves once the stored lists are in memory. The boot reads storage and
+// asks the worker at the same time, and a warm worker answers first: the
+// lookup then ran against an empty store and the list looked lost.
+let catalogsLoaded;
+const catalogsReady = new Promise((r) => { catalogsLoaded = r; });
 
 // The key, the normalisation and the "which stored list belongs to the key and
 // endpoint in force" decision all live in providers.js now: the popup reads
@@ -122,6 +125,7 @@ async function catalogRestore(kind, providerId, apply) {
   const tag = await sendToBackground({ type: "catalogTag",
     kind: kind === "m" ? "byo" : "tts", provider: providerId }).catch(() => null);
   if (!tag || !tag.ok) return false;
+  await catalogsReady;
   const hit = catalogs[catalogKey(kind, providerId, tag.forBase, tag.forKey)];
   if (!hit || !hit.items || !hit.items.length) return false;
   apply(hit.items, hit.names || null);
@@ -134,6 +138,28 @@ function catalogSave(kind, providerId, resp, items, names) {
   // Failure here is not worth a message: the list is on screen either way, and
   // the only loss is having to fetch again next time.
   try { chrome.storage.local.set({ [CATALOG_STORE]: catalogs }); } catch (_e) { /* ignore */ }
+}
+// The model list a provider's key fetched last time, whichever provider is on
+// screen: it used to come back only for the one in use at page load, so every
+// other provider asked to be fetched again on each visit.
+function bringBackModels(p) {
+  if (!p || (fetchedModels[p.id] || []).length) return;
+  catalogRestore("m", p.id, (items) => {
+    fetchedModels[p.id] = items;
+    if (current() && current().id === p.id) renderModelField(current());
+  }).catch(() => { /* the fetch button is still there */ });
+}
+// The same for a voice list. Which language it belongs to, if any, is
+// providers.js's answer (YTDS_CATALOG.voiceKind), because the popup asks too.
+async function voicesRestore(p, lang, apply) {
+  if (!p || p.localVoices || !p.listVoices) return false;
+  const tag = await sendToBackground({ type: "catalogTag", kind: "tts", provider: p.id })
+    .catch(() => null);
+  await catalogsReady;
+  const hit = self.YTDS_CATALOG.pickVoices(catalogs, p, lang, tag);
+  if (!hit) return false;
+  apply(hit.items, hit.names || null);
+  return true;
 }
 // Per-provider model, so switching between two configured providers does not
 // throw away the model chosen for either.
@@ -240,6 +266,7 @@ function listMode() {
       showModelMsg("", null);
       renderList();
       renderDetail();
+      bringBackModels(p);
     }
   };
 }
@@ -1191,7 +1218,9 @@ const SECTIONS = {
   fonts: { el: "secFonts", title: "optNavFonts", intro: "fontsIntro" },
   picture: { el: "secPicture", title: "optNavPicture", intro: "pictureIntro" },
   readaloud: { el: "secReadaloud", title: "optNavReadaloud", intro: "ttsIntro" },
-  about: { el: "secAbout", title: "optNavAbout", intro: "aboutIntro" }
+  sites: { el: "secSites", title: "optNavSites", intro: "sitesIntro" },
+  about: { el: "secAbout", title: "optNavAbout", intro: "aboutIntro" },
+  support: { el: "secSupport", title: "supportTitle", intro: "supportIntro" }
 };
 
 function showSection(name) {
@@ -1230,6 +1259,112 @@ function showSection(name) {
     // replace, not push: the section switch is not somewhere "back" should go.
     history.replaceState(null, "", "#" + sec);
   }
+}
+
+// ---- the sites -----------------------------------------------------------------
+// Two lists. The sites in the manifest are always there; their switch is the
+// same per-site one as the player button (siteOff). The others are optional
+// (sites/more/list.js): their switch is Chrome's own permission for the site,
+// asked for and given back here, and background.js follows it.
+const READY_SITES = [
+  ["youtube", "YouTube"], ["netflix", "Netflix"], ["prime", "Prime Video"], ["disney", "Disney+"],
+  ["crunchyroll", "Crunchyroll"], ["vimeo", "Vimeo"], ["bilibili", "bilibili"]
+];
+const SITE_HOW = { x: "siteHowOwn", facebook: "siteHowOwn", instagram: "siteHowPicture" };
+const SITE_HOW_TEXT = {
+  siteHowPlayer: "Reads the subtitles the player shows. Turn them on in the player first.",
+  siteHowOwn: "Uses the video's own captions. Captions inside the picture can be read too, from the player menu.",
+  siteHowPicture: "Reads captions inside the picture. Turn that on in the player menu."
+};
+function siteRow(id, name, how) {
+  const li = document.createElement("li");
+  const label = document.createElement("label");
+  label.className = "ochk ochk-primary";
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.id = "site-" + id;
+  const text = document.createElement("span");
+  text.textContent = name;
+  text.setAttribute("data-i18n-keep", "");
+  label.append(box, text);
+  li.appendChild(label);
+  if (how) {
+    const p = document.createElement("p");
+    p.className = "ohint";
+    p.id = "site-" + id + "-how";
+    p.textContent = t(how, SITE_HOW_TEXT[how]);
+    box.setAttribute("aria-describedby", p.id);
+    li.appendChild(p);
+  }
+  return { li, box };
+}
+function showSiteMsg(text, kind) {
+  const el = $("sitesMsg");
+  el.textContent = text;
+  el.className = "omsg" + (kind ? " " + kind : "");
+  el.hidden = !text;
+}
+function siteOffSet(id, off, done) {
+  chrome.storage.sync.get({ siteOff: {} }, (got) => {
+    const map = Object.assign({}, got && got.siteOff);
+    if (off) map[id] = true; else delete map[id];
+    chrome.storage.sync.set({ siteOff: map }, () => { void chrome.runtime.lastError; if (done) done(); });
+  });
+}
+const readyBoxes = new Map(), moreBoxes = new Map();
+function paintSites() {
+  chrome.storage.sync.get({ siteOff: {} }, (got) => {
+    const off = (got && got.siteOff) || {};
+    for (const [id, box] of readyBoxes) box.checked = !off[id];
+    for (const s of self.__dsMoreSites.list) {
+      chrome.permissions.contains({ origins: s.origins }, (has) => {
+        void chrome.runtime.lastError;
+        // Switched off from the player button counts as off here too, or this
+        // page would say "on" over a player that shows nothing.
+        moreBoxes.get(s.id).checked = !!has && !off[s.id];
+      });
+    }
+  });
+}
+function initSites() {
+  for (const [id, name] of READY_SITES) {
+    const { li, box } = siteRow(id, name, "");
+    box.addEventListener("change", () => siteOffSet(id, !box.checked));
+    readyBoxes.set(id, box);
+    $("sitesAlways").appendChild(li);
+  }
+  for (const s of self.__dsMoreSites.list) {
+    const { li, box } = siteRow(s.id, s.name, SITE_HOW[s.id] || "siteHowPlayer");
+    box.addEventListener("change", () => {
+      showSiteMsg("", "");
+      if (box.checked) {
+        // First thing in the press: anything waited for ahead of it spends the
+        // press, and Chrome then refuses to ask.
+        chrome.permissions.request({ origins: s.origins }, (granted) => {
+          void chrome.runtime.lastError;
+          if (!granted) {
+            box.checked = false;
+            showSiteMsg(tsub("siteRefused", [s.name], "Chrome did not give access to " + s.name + ", so it stays off."), "err");
+            return;
+          }
+          siteOffSet(s.id, false, paintSites);
+          showSiteMsg(tsub("siteNowOn", [s.name], "Subtwin is on for " + s.name + ". Reload pages that are already open."), "ok");
+        });
+      } else {
+        chrome.permissions.remove({ origins: s.origins }, () => {
+          void chrome.runtime.lastError;
+          siteOffSet(s.id, false, paintSites);
+          showSiteMsg(tsub("siteNowOff", [s.name], "Subtwin is off for " + s.name + "."), "ok");
+        });
+      }
+    });
+    moreBoxes.set(s.id, box);
+    $("sitesMore").appendChild(li);
+  }
+  paintSites();
+  chrome.permissions.onAdded.addListener(paintSites);
+  chrome.permissions.onRemoved.addListener(paintSites);
+  chrome.storage.onChanged.addListener((ch, area) => { if (area === "sync" && ch.siteOff) paintSites(); });
 }
 
 // ---- subtitle fonts ---------------------------------------------------------
@@ -1941,6 +2076,7 @@ function initAbout() {
   $("aboutVer").textContent = ver || "";
   initUiLocale();
   initUiSkin();
+  initSites();
   wireTablistKeys($("plist"), ".pitem");
   nameSkipLinks();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
@@ -1950,7 +2086,9 @@ function initAbout() {
   if (siteA) siteA.hidden = false;
   set("aboutPrivacyLink", SITE_URL + "/privacy");
   set("aboutGithub", REPO_URL);
-  set("aboutChangelog", REPO_URL + "/commits/main");
+  set("aboutChangelog", SITE_URL + "/updated?lang=" + lang);
+  set("supportReview", STORE_URL + "/reviews");
+  set("supportSite", SITE_URL);
   hide("aboutRoadmap");
   set("troubleFeedback", FEEDBACK_URL);
   const diag = $("aboutDiag");
@@ -2084,10 +2222,44 @@ function voiceLabel(v) {
   } catch (_e) { return v; }
 }
 
-// Voices fetched for one language, remembered per provider so switching back
-// and forth does not re-spend the round trip. Lives only for this page's life:
-// the built-in family is the durable answer and what the engine falls back to.
-const fetchedVoices = Object.create(null);   // providerId -> [voice id]
+// Voices fetched with the reader's key, filed under the provider and, for the
+// services whose list belongs to one language, under that language too. Filled
+// from storage by bringBackVoices, so a list fetched once is there on every
+// later visit, in every language it is good for.
+const fetchedVoices = Object.create(null);   // voiceKind + provider -> [voice id]
+const voicesKeyOf = (p, lang) =>
+  self.YTDS_CATALOG.voiceKind(p, lang) + "\u0000" + p.id;
+function fetchedFor(p, lang) {
+  return (p && fetchedVoices[voicesKeyOf(p, lang)]) || [];
+}
+function keepFetched(p, lang, items, names) {
+  for (const k in (names || {})) fetchedVoiceNames[k] = names[k];
+  fetchedVoices[voicesKeyOf(p, lang)] = items;
+}
+// A different key may reach different voices: drop what the old one listed.
+function forgetFetched(p) {
+  for (const k of Object.keys(fetchedVoices)) {
+    if (k.slice(k.indexOf("\u0000") + 1) === p.id) delete fetchedVoices[k];
+  }
+}
+// Put the stored list back for a provider and language, then repaint whoever
+// asked. Only ever adds: with nothing stored, the built-in voices stay.
+function bringBackVoices(p, lang, repaint) {
+  if (!p || p.localVoices || fetchedFor(p, lang).length) return;
+  voicesRestore(p, lang, (items, names) => {
+    keepFetched(p, lang, items, names);
+    repaint();
+  }).catch(() => { /* the fetch button is still there */ });
+}
+// The read-aloud pane's own use of it: whichever provider and language are on
+// screen when the answer lands.
+function bringBackShownVoices() {
+  const p = ttsProvider();
+  bringBackVoices(p, voiceLang(), () => {
+    const now = ttsProvider();
+    if (now && now.id === p.id) paintTtsVoices(now);
+  });
+}
 
 // Two catalogues, never one list. The family a provider ships FOLLOWS the
 // reader across all fifty target languages; what "fetch this language's voices"
@@ -2096,13 +2268,21 @@ const fetchedVoices = Object.create(null);   // providerId -> [voice id]
 // where thirty of the thirty-eight fetched entries were the family list again
 // under longer names. So fetching switches which catalogue is on screen rather
 // than appending to it, and there is a way back.
-let voiceCatalogue = "family";          // "family" | "language"
+// The fetched list is what shows once there is one; asking for the everyday
+// voices is remembered per provider for as long as the page is open.
+const familyAsked = Object.create(null);     // provider id -> true
+function showsFetched(p) {
+  return !p.localVoices && !familyAsked[p.id] && fetchedFor(p, voiceLang()).length > 0;
+}
 
 function ttsVoiceChoices(p) {
-  if (voiceCatalogue === "language" && (fetchedVoices[p.id] || []).length) {
-    return fetchedVoices[p.id].slice();
-  }
-  return (p.voices || []).slice();
+  return (showsFetched(p) ? fetchedFor(p, voiceLang()) : (p.voices || [])).slice();
+}
+
+function fetchVoicesLabel(p) {
+  return P.tts.voicesPerLanguage(p)
+    ? t("ttsFetchVoices", "用你的 Key 拉取这个语言的完整音色清单")
+    : t("ttsFetchVoicesAll", "Fetch every voice your key can use");
 }
 
 // The machine's own voices, for the language being read. Chrome fills this
@@ -2179,7 +2359,7 @@ function paintTtsVoices(p) {
     const dl = $("ttsVoiceList");
     if (dl) {
       dl.textContent = "";
-      for (const v of (fetchedVoices[p.id] || [])) {
+      for (const v of fetchedFor(p, voiceLang())) {
         const o = document.createElement("option");
         o.value = v;
         dl.appendChild(o);
@@ -2279,8 +2459,8 @@ function paintTtsVoices(p) {
   }
   const preview = $("ttsPreview");
   if (preview) preview.disabled = p.localVoices && !choices.length;
-  const inLanguage = !p.localVoices && voiceCatalogue === "language" &&
-    (fetchedVoices[p.id] || []).length > 0;
+  const inLanguage = showsFetched(p);
+  const perLang = P.tts.voicesPerLanguage(p);
   const add = (parent, v) => {
     const o = document.createElement("option");
     o.value = v;
@@ -2336,10 +2516,12 @@ function paintTtsVoices(p) {
   // voiceOwned cannot check them (providers.js says so), so a voice picked on
   // another machine would be listed and selected here without existing, and
   // the engine would quietly speak in the default voice instead.
-  // Only into the family menu. The fetched catalogue is PINNED to the language
-  // it was fetched for, so a name from outside it: the family default among
-  // them: does not belong in that list.
-  if (want && !inLanguage && !p.localVoices && !choices.includes(want) &&
+  // Only into the family menu when the fetched catalogue is PINNED to the
+  // language it was fetched for: a name from outside it, the family default
+  // among them, does not belong in that list. A list that is good for every
+  // language has no such rule, and leaving the voice in use out of it would
+  // show some other voice as the chosen one.
+  if (want && !(inLanguage && perLang) && !p.localVoices && !choices.includes(want) &&
       P.tts.voiceOwned(p, want) &&
       P.tts.voiceAppliesTo(p, want, voiceLang())) {
     add(sel, want);
@@ -2357,11 +2539,19 @@ function paintTtsVoices(p) {
   const row = $("ttsFetchRow");
   if (row) row.hidden = !p.listVoices;
   const back = $("ttsBackToFamily");
-  if (back) back.hidden = !inLanguage;
+  if (back) {
+    back.hidden = !inLanguage;
+    back.textContent = perLang
+      ? t("ttsBackToFamily", "换回常用音色（自动跟随语言）")
+      : t("ttsBackToBuiltin", "Show only the built-in voices");
+  }
   const fetchBtn = $("ttsFetchVoices");
   // Offering "fetch" again while its own result is on screen invites a second
   // round trip for the same answer.
-  if (fetchBtn) fetchBtn.hidden = inLanguage;
+  if (fetchBtn) {
+    fetchBtn.hidden = inLanguage;
+    if (!fetchBtn.disabled) fetchBtn.textContent = fetchVoicesLabel(p);
+  }
   // Nothing to key, nothing to test: the browser is already installed.
   const keyField = $("ttsKey");
   if (keyField) {
@@ -2381,7 +2571,11 @@ function persistTts(p, typedKey) {
       chrome.storage.local.get({ ttsKeys: {} }, (got) => {
         const keys = Object.assign({}, (got && got.ttsKeys) || {});
         keys[p.id] = typedKey;
-        chrome.storage.local.set({ ttsKeys: keys }, resolve);
+        chrome.storage.local.set({ ttsKeys: keys }, () => {
+          forgetFetched(p);
+          bringBackShownVoices();
+          resolve();
+        });
       });
     });
   });
@@ -2729,6 +2923,23 @@ function initReadaloud() {
     chrome.storage.sync.get({ ocrPrefer: false }, (got) => { ocrPref.checked = !!(got && got.ocrPrefer); });
     ocrPref.addEventListener("change", () => { chrome.storage.sync.set({ ocrPrefer: ocrPref.checked }); });
   }
+  // The sites a reader can switch on (sites/more/list.js), but for the ones
+  // whose picture is protected.
+  const ocrRow = $("ocrSites");
+  if (ocrRow) {
+    for (const s of ((globalThis.__dsMoreSites || {}).list || [])) {
+      if (s.drm) continue;
+      const lab = document.createElement("label");
+      lab.className = "ochk";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.dataset.site = s.id;
+      const name = document.createElement("span");
+      name.textContent = s.name;
+      lab.append(box, " ", name);
+      ocrRow.appendChild(lab);
+    }
+  }
   const ocrBoxes = document.querySelectorAll("#ocrSites input[data-site]");
   if (ocrBoxes.length) {
     const paintOcrSites = (map) => ocrBoxes.forEach((b) => { b.checked = !!map[b.dataset.site]; });
@@ -2836,16 +3047,7 @@ function initReadaloud() {
   // (The machine's own voices are excluded on purpose: they come from the OS
   // and are asked for fresh every time, being both free to read and liable to
   // change under us.)
-  if (!cur.localVoices) {
-    catalogRestore("v " + (voiceLang() || ""), cur.id, (items, names) => {
-      const now = P.tts.get(state.ttsProvider) || P.tts.list[0];
-      if (!now || now.id !== cur.id) return;      // moved on while we asked
-      for (const k in (names || {})) fetchedVoiceNames[k] = names[k];
-      fetchedVoices[cur.id] = items;
-      voiceCatalogue = "language";
-      paintTtsVoices(cur);
-    });
-  }
+  bringBackShownVoices();
 
   // The machine's voice table is not ready when this page paints: the first
   // synchronous getVoices() returns an empty array in every Chrome, and the
@@ -2883,13 +3085,13 @@ function initReadaloud() {
     // when it was asked ("switched to this language's 38 voices"). Left
     // standing, it describes voices that are not in the dropdown underneath it.
     showTtsVoiceMsg("", null);
-    // …and neither is the catalogue it switched to: another provider's fetched
-    // list is not this one's.
-    voiceCatalogue = "family";
     paintTtsHead(p);
     renderSiteRow(p, "tts");
     paintTtsKeyField(p);
     paintTtsVoices(p);
+    // …and the list this provider's key fetched before, on this visit or an
+    // earlier one. Only the provider in use at page load used to get it back.
+    bringBackShownVoices();
     paintTtsModel(p);
     // The lock's sentence names the provider it is about only while that is
     // NOT the one on screen, so moving between panels changes what it should
@@ -2925,6 +3127,8 @@ function initReadaloud() {
       chrome.storage.local.set({ ttsKeys: keys }, () => {
         ttsStored[p.id] = false;
         replacing[p.id] = false;
+        forgetFetched(p);
+        paintTtsVoices(p);
         paintTtsKeyField(p);
         paintTtsUse();             // clearing the stored provider's key re-locks
         renderList();              // …and the "in use" badge goes with the key
@@ -3036,7 +3240,10 @@ function initReadaloud() {
       if (!customBase) { showTtsMsg(errText("badBaseUrl"), "err"); return; }
     }
     const btn = $("ttsFetchVoices");
-    const label = t("ttsFetchVoices", "用你的 Key 拉取这个语言的完整音色清单");
+    const label = fetchVoicesLabel(p);
+    // The language is read once, before the round trips: the popup can change
+    // it meanwhile, and the answer belongs to the language that was asked for.
+    const askedLang = voiceLang();
     btn.disabled = true;
     btn.textContent = t("ttsFetching", "拉取中…");
     const done = () => { btn.disabled = false; btn.textContent = label; };
@@ -3075,7 +3282,7 @@ function initReadaloud() {
       if (!ok) { const e = new Error("noPerm"); e.code = "noPerm"; throw e; }
       return Promise.all([keyReady, urlReady]);
     }).then(() =>
-      sendToBackground({ type: "ttsVoices", provider: p.id, targetLang: voiceLang() }))
+      sendToBackground({ type: "ttsVoices", provider: p.id, targetLang: askedLang }))
       .then((resp) => {
         if (!resp || !resp.ok) {
           // Falling back to the built-in family is the honest failure: a voice
@@ -3087,12 +3294,15 @@ function initReadaloud() {
         // Exact-string filtering kept "cmn-CN-Chirp3-HD-Achernar" alongside the
         // "Achernar" already on offer: the same voice twice, thirty times over.
         const extra = P.tts.mergeFetched(p, resp.voices);
-        for (const k in (resp.names || {})) fetchedVoiceNames[k] = resp.names[k];
-        fetchedVoices[p.id] = extra;
-        // Pinned to the LANGUAGE it was fetched for, so that rides in the key
-        // too: a Chinese catalogue must not be handed back for Japanese.
-        catalogSave("v " + (voiceLang() || ""), p.id, resp, extra, resp.names);
-        if (extra.length) voiceCatalogue = "language";
+        // Where a list is pinned to a language, that rides in the key too: a
+        // Chinese catalogue must not be handed back for Japanese.
+        keepFetched(p, askedLang, extra, resp.names);
+        catalogSave(self.YTDS_CATALOG.voiceKind(p, askedLang), p.id, resp, extra, resp.names);
+        delete familyAsked[p.id];
+        // The reader may be looking at another provider by now: its menu and
+        // its message line are not this answer's to write.
+        const shown = ttsProvider();
+        if (!shown || shown.id !== p.id) { done(); return; }
         paintTtsVoices(p);
         // Say what changed and what it costs, not "more". These voices work for
         // the language they were fetched for and no other.
@@ -3104,6 +3314,12 @@ function initReadaloud() {
                 "拉到 " + extra.length + " 个音色，已作为上面输入框的候选。")
             : t("ttsVoicesNone", "这家在这个语言下没有额外音色，内置的那些照样能用。"),
             extra.length ? "ok" : null);
+          done();
+          return;
+        }
+        if (extra.length && !P.tts.voicesPerLanguage(p)) {
+          showTtsVoiceMsg(tsub("ttsVoicesFetchedAll", [String(extra.length)],
+            "Your key offers " + extra.length + " voices. They work in every language and stay in this list."), "ok");
           done();
           return;
         }
@@ -3119,7 +3335,7 @@ function initReadaloud() {
   $("ttsBackToFamily").addEventListener("click", () => {
     const p = ttsProvider();
     if (!p) return;
-    voiceCatalogue = "family";
+    familyAsked[p.id] = true;
     showTtsVoiceMsg("", null);
     paintTtsVoices(p);
   });
@@ -3428,25 +3644,13 @@ function initCrossPageSync() {
         fontsTargetChanged();
       }
       if (voiceLang() !== voiceWas) {
-        // The fetched catalogue is pinned to the language it was fetched FOR
-        // - the message under the menu says so. Keeping it on screen across a
-        // language change made the menu lie: long ids the engine would now
-        // refuse, listed as if choosable. Back to the family, which is the
-        // catalogue that follows the reader; fetching again is one click.
-        if (voiceCatalogue === "language") {
-          voiceCatalogue = "family";
-          for (const k in fetchedVoices) delete fetchedVoices[k];
-          // The message element directly: showTtsVoiceMsg is a local of the
-          // wiring function, not reachable from this listener. Calling it
-          // here threw a ReferenceError that the listener swallowed, the
-          // repaint below never ran, and the voided catalogue stayed on
-          // screen looking exactly as if this branch did not exist. (The local
-          // review notes' "node --check passes ≠ the scope is right", again.)
-          const vm = $("ttsVoiceMsg");
-          if (vm) { vm.textContent = ""; vm.hidden = true; }
-        }
+        // A list pinned to a language is filed under it, so moving language
+        // shows the list fetched for the new one (or the everyday voices when
+        // there is none), and a list good for every language simply stays.
+        // The line under the menu may be about the language just left.
+        showTtsVoiceMsg("", null);
         const shownTts = ttsProvider();
-        if (shownTts) paintTtsVoices(shownTts);
+        if (shownTts) { paintTtsVoices(shownTts); bringBackShownVoices(); }
       }
       if (c.byoProvider) {
         state.byoProvider = String(c.byoProvider.newValue || "");
@@ -3853,18 +4057,13 @@ chrome.storage.sync.get(
       for (const id of Object.keys((loc && loc.byoKeys) || {})) storedKeys[id] = true;
       for (const id of Object.keys((loc && loc.byoOk) || {})) verifiedOk[id] = true;
       catalogs = Object.assign(Object.create(null), (loc && loc[CATALOG_STORE]) || {});
+      catalogsLoaded();
       renderList();
       renderDetail();
       // Then put back what this provider's key last fetched. After the paint,
       // not before it: the field is on screen either way, and a list that has
       // to wait on the worker must not hold up the page it belongs to.
-      const p0 = current();
-      if (p0) {
-        catalogRestore("m", p0.id, (items) => {
-          fetchedModels[p0.id] = items;
-          if (current() && current().id === p0.id) renderModelField(current());
-        });
-      }
+      bringBackModels(current());
     });
     // After the first paint: every control below holds a value to compare with.
     initCrossPageSync();
@@ -4081,6 +4280,11 @@ function hoverPaint() {
   vs.textContent = "";
   const lang = speakLang();
   let voices = prov.localVoices ? localVoicesFor(lang) : (prov.voices || []).slice();
+  // Voices this key fetched for Spoken Captions can say single words too.
+  if (!prov.localVoices) {
+    for (const v of fetchedFor(prov, lang)) if (!voices.includes(v)) voices.push(v);
+    bringBackVoices(prov, lang, hoverPaint);
+  }
   if (!voices.length && prov.localVoices) voices = [""];
   for (const v of voices) {
     const o = document.createElement("option");

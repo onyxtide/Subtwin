@@ -539,6 +539,39 @@ function paintSiteOff(r) {
   };
 }
 
+// ---- a site that can be switched on --------------------------------------------
+// HBO Max, X and the others of sites/more/list.js run nothing until the reader
+// allows it, so on them the popup is where that starts. The address is readable
+// here because opening the popup lends it this one tab (activeTab).
+async function paintSiteOn(tab, r) {
+  const box = $("siteOn");
+  if (!box) return;
+  box.hidden = true;
+  const M = self.__dsMoreSites;
+  const site = !r && tab && tab.url && M ? M.ofUrl(tab.url) : null;
+  if (!site) return;
+  let on = false;
+  try { on = await chrome.permissions.contains({ origins: site.origins }); } catch (_e) { /* asked again below */ }
+  $("siteOnText").textContent = on
+    ? tsub("siteNowOn", [site.name], "Subtwin is on for " + site.name + ". Reload pages that are already open.")
+    : tsub("siteOnAsk", [site.name], "Subtwin can work on " + site.name + " too. Chrome asks you once, then the page reloads.");
+  const go = $("siteOnGo");
+  go.textContent = on ? t("siteOnReloadBtn", "Reload the page")
+    : tsub("siteOnBtn", [site.name], "Turn on for " + site.name);
+  go.onclick = () => {
+    if (on) { chrome.tabs.reload(tab.id, () => { void chrome.runtime.lastError; window.close(); }); return; }
+    // Written first and not waited for: the request below has to be reached
+    // inside the press, and the question can close this popup. The worker
+    // reloads the tab once the answer is yes.
+    try { chrome.storage.session.set({ moreSiteTab: { tab: tab.id, site: site.id, at: Date.now() } }); } catch (_e) { /* no reload then */ }
+    chrome.permissions.request({ origins: site.origins }, (granted) => {
+      void chrome.runtime.lastError;
+      if (granted) window.close();
+    });
+  };
+  box.hidden = false;
+}
+
 // ---- engine status line ----------------------------------------------------
 // One quiet line under the engine select. Priority: rate-limited (amber, any
 // engine) > auto's per-video decision (muted) > hidden. Reads the limit gate
@@ -617,6 +650,7 @@ async function paintEngineStatus() {
   if (r && r.ok) noteTabLang(r.lang);
   paintSumBtn(r);
   paintSiteOff(r);
+  paintSiteOn(tab, r);
 
   const onByo = state.engine === "byo";
   let limited = false;
@@ -671,6 +705,7 @@ async function paintEngineStatus() {
   // `video === false` and not merely falsy: a reply that does not carry the
   // field at all comes from a content script of another version, mid-update,
   // and staying quiet there is what this line used to do everywhere.
+  if (!r && tab.url && self.__dsMoreSites && self.__dsMoreSites.ofUrl(tab.url)) return;   // paintSiteOn says it
   if (!r || !r.ok || r.video === false) {
     el.textContent = t("backendStatusNoVideo",
       "打开一个视频，两行字幕就会出现在上面。已经在视频页上的话，刷新一下这个标签页。");
@@ -705,6 +740,14 @@ async function paintEngineStatus() {
     }
   }
 
+
+  // A broadcast: nothing here is broken, live subtitles are just not something
+  // Subtwin does.
+  if (r.live) {
+    el.textContent = t("liveNotice", "This is a live video. Subtwin doesn't support live subtitles. It works again once the recording is up.");
+    el.hidden = false;
+    return;
+  }
 
   // The caption track itself is missing and the recovery loop is on it. This
   // outranks every note below: nothing about engines or languages is true of
@@ -1194,7 +1237,11 @@ async function paintTtsCard() {
 // key, grouped per provider once there is more than one: choosing a voice is
 // choosing its provider (values are "providerId|voice", never bare: voice
 // names can repeat across providers).
+// Names the service gave voices whose ids say nothing (a cloned voice is
+// twenty opaque characters). Filled from the stored list.
+const fetchedNames = Object.create(null);
 function ttsVoiceLabel(v) {
+  if (fetchedNames[v]) return fetchedNames[v];
   try {
     return self.YTDS_PROVIDERS.tts.voiceLabel(v, (code) => {
       const info = self.YTDS_LANGS && self.YTDS_LANGS.get(code);
@@ -1310,6 +1357,18 @@ function paintTtsVoicePick(usable, current, storedVoice, recents, speaks) {
   b.textContent = voice ? ttsVoiceLabel(voice) : t("popupVoiceNone", "未选音色");
   btn.appendChild(b);
   btn.title = b.textContent;
+  // A fetched voice is known here by its id only until the stored list has
+  // been read; put its name in once it has.
+  if (voice && current && current.listVoices && !fetchedNames[voice] &&
+      !(current.voices || []).includes(voice)) {
+    cachedVoices(current).then((hit) => {
+      const names = (hit && hit.names) || {};
+      for (const k in names) fetchedNames[k] = names[k];
+      if (!fetchedNames[voice] || ttsPick.current !== current || ttsPick.voice !== voice) return;
+      b.textContent = fetchedNames[voice];
+      btn.title = b.textContent;
+    });
+  }
 }
 
 // The settings page can pull the ground out from under this card while it is
@@ -1973,17 +2032,23 @@ function askWorker(msg) {
 // Which stored catalogue belongs to the endpoint and key in force. The worker
 // answers with the endpoint and a one-way fingerprint of the key: this window,
 // like the settings page, never holds a key value.
-async function cachedCatalog(kind, providerId) {
+async function cachedCatalog(kind, providerId, find) {
   const tag = await askWorker({ type: "catalogTag",
     kind: kind === "m" ? "byo" : "tts", provider: providerId });
   const got = await new Promise((resolve) => {
     try { chrome.storage.local.get({ byoCatalogs: {} }, resolve); }
     catch (_e) { resolve(null); }
   });
+  const store = (got && got.byoCatalogs) || {};
   try {
-    return self.YTDS_CATALOG.pick((got && got.byoCatalogs) || {},
-      kind, providerId, tag);
+    return find ? find(store, tag) : self.YTDS_CATALOG.pick(store, kind, providerId, tag);
   } catch (_e) { return null; }
+}
+// The voices fetched with this key: for the language in force where a service
+// lists them per language, for every language where it does not.
+function cachedVoices(p) {
+  return cachedCatalog("v", p.id, (store, tag) =>
+    self.YTDS_CATALOG.pickVoices(store, p, voiceLang(), tag));
 }
 
 async function modelMenuItems(p) {
@@ -2133,7 +2198,7 @@ async function voiceMenuItems(p) {
   // What this key fetched on the settings page. The machine's own voices are
   // never cached: they are asked for fresh, and they belong to this machine.
   if (!p.localVoices) {
-    const hit = await cachedCatalog("v " + (voiceLang() || ""), p.id);
+    const hit = await cachedVoices(p);
     if (hit) {
       (hit.items || []).forEach((v) => {
         add(v);
@@ -3104,9 +3169,6 @@ function showVersion() {
 // ---- update badge + what's new row ---------------------------------------
 // Opening the popup clears the "NEW" badge; the row links to the release
 // notes and stays until opened once (per announced version).
-// Subtwin has no website yet: links that used to go to the upstream project's
-// site (guide, changelog, roadmap, feedback) now go to Subtwin's own GitHub
-// repository, or are hidden where GitHub has nothing equivalent.
 const REPO_URL = "https://github.com/onyxtide/Subtwin";
 // Subtwin's own site and inbox (live since 2026-12-11).
 const SITE_URL = "https://subtwin.stream";
@@ -3124,21 +3186,17 @@ function popupLang() {
 // links carry the UI language (a Chinese user landing on the English page was a
 // real bug once) and everything stays in one place.
 const STORE_URL =
-  "https://chromewebstore.google.com/detail/dual-subtitles-for-youtub/ndifcigakimmibkgeabchfaolhjpcmge";
+  "https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd";
 
 function initFooterLinks() {
-  const lang = popupLang();
   const set = (id, href) => { const el = $(id); if (el) el.href = href; };
   const site = $("lnkSite");
   if (site) { site.href = SITE_URL; site.hidden = false; }
   set("lnkGithub", REPO_URL);
   set("lnkFeedback", FEEDBACK_URL);
-  // Donations live on the settings page's About card (Ko-fi and PayPal).
-  set("lnkSupport", chrome.runtime.getURL("options.html#about"));
-  // STORE_URL is still the upstream listing: until Subtwin has its own, the
-  // "rate us" link would send reviews to another product, so it stays hidden.
-  const review = $("lnkReview");
-  if (review) review.hidden = true;
+  // Donations have a tab of their own on the settings page (Ko-fi and PayPal).
+  set("lnkSupport", chrome.runtime.getURL("options.html#support"));
+  set("lnkReview", STORE_URL + "/reviews");
 }
 
 function initWhatsNew() {
@@ -3153,7 +3211,7 @@ function initWhatsNew() {
       let label = "";
       try { label = self.YTDS_I18N.get("whatsNewRow", [ver]); } catch (_e) { /* ignore */ }
       el.textContent = label || ("See what's new in v" + ver + " →");
-      el.href = REPO_URL + "/commits/main";
+      el.href = SITE_URL + "/updated?ver=" + encodeURIComponent(ver) + "&lang=" + lang + "&src=ext";
       el.hidden = false;
       el.addEventListener("click", () => {
         try { chrome.storage.local.set({ updRowSeen: ver }); } catch (_e) { /* ignore */ }

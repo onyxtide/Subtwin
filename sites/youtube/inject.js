@@ -62,6 +62,13 @@
       const m = u.pathname.match(
         /^\/(?:shorts|embed|live)\/(?!videoseries\b|live_stream\b)([A-Za-z0-9_-]{6,})/);
       if (m) return m[1];
+      // A channel's own live address (youtube.com/@name/live) plays the
+      // broadcast in place and names no video; the watch page around the
+      // player does. Without it nobody was told that the stream is live.
+      if (/^\/(?:@[^/]+|(?:c|channel|user)\/[^/]+)\/live\/?$/.test(u.pathname)) {
+        const w = document.querySelector("ytd-watch-flexy[video-id]");
+        return (w && w.getAttribute("video-id")) || "";
+      }
       return u.searchParams.get("v") || "";
     } catch (_e) {
       return "";
@@ -443,6 +450,7 @@
     // a config round-trip on SPA nav could refetch the previous video's URL and
     // post it stamped with the new videoId.
     if (sourceVid !== currentVideoId) return;
+    if (tellLive()) return;             // what a broadcast sends is the last few seconds
     if (!force && producedForUrl === sourceUrl) return;
     producedForUrl = sourceUrl;
     clearNocuesTimer();
@@ -849,6 +857,42 @@
   }
   setInterval(checkVideoChange, 500);
 
+  // ---- live broadcasts -------------------------------------------------------
+  // A live stream has no finished caption track to work from, so there is
+  // nothing to translate ahead of. The player knows (getVideoData().isLive is
+  // true only while the broadcast runs, a replay answers false), so say it
+  // once and let content.js tell the reader plainly, instead of waiting for a
+  // track that is not coming and calling that a fault. A premiere is a
+  // finished video with a start time: it is treated like any other video.
+  let liveSaid = "";                    // what content.js was last told, and for which config
+  function isLiveNow() {
+    try {
+      const p = activePlayer();
+      const d = p && typeof p.getVideoData === "function" ? p.getVideoData() : null;
+      if (d && d.isPremiere) return false;
+      if (d && d.video_id === currentVideoId) return !!d.isLive;
+      // The same fact from the page's own answer, which is there before the
+      // player has started (and stays as it was when a broadcast ends).
+      const r = p && typeof p.getPlayerResponse === "function" ? p.getPlayerResponse() : null;
+      const v = r && r.videoDetails;
+      return !!(v && v.isLive === true && v.videoId === currentVideoId);
+    } catch (_e) { return false; }
+  }
+  function tellLive() {
+    if (!cfg || !currentVideoId) return false;
+    const live = isLiveNow();
+    const key = currentVideoId + "|" + reqNonce + "|" + live;
+    if (key !== liveSaid) {
+      // "Not live" is worth a message only to take back an earlier "live":
+      // the broadcast ended and the page now plays the recording.
+      const was = liveSaid.indexOf(currentVideoId + "|") === 0 && /\|true$/.test(liveSaid);
+      liveSaid = key;
+      if (live || was) post("live", { live });
+    }
+    return live;
+  }
+  setInterval(tellLive, 1000);
+
   // ---- nocues watchdog -----------------------------------------------------
   // The shorts player is chromeless (no CC button anywhere in its subtree), so
   // content.js cannot click captions on. If a short produced no timedtext
@@ -994,6 +1038,7 @@
       nocuesTimer = null;
       if (vid !== currentVideoId) return;
       if (nonceAtArm !== reqNonce) return;
+      if (tellLive()) return;              // a broadcast: already said so
       if (sourceUrl) return;               // a capture raced the timer: all good
       if (isShortsPage() && nudgedForVid !== vid) {
         nudgedForVid = vid;

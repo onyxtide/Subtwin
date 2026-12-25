@@ -9,7 +9,7 @@
     "message": "Subtitrări duble pentru învățarea limbilor"
   },
   "disclaimer": {
-    "message": "Nu este afiliat cu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili sau Google."
+    "message": "Nu este afiliat cu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook sau Google."
   },
   "enableTitle": {
     "message": "Activează / dezactivează"
@@ -534,7 +534,7 @@
     "message": "Versiune"
   },
   "aboutBlurb": {
-    "message": "Subtwin afișează împreună rândul original și traducerea ta pe YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili, cu pinyin, o listă a cuvintelor pe care le știi și subtitrări vorbite tare, ca să înveți în timp ce te uiți. Cod deschis, gratuit, fără reclame."
+    "message": "Subtwin afișează împreună rândul original și traducerea ta pe YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo și bilibili, cu pinyin, o listă a cuvintelor pe care le știi și subtitrări vorbite tare, ca să înveți în timp ce te uiți. Cod deschis, gratuit, fără reclame."
   },
   "aboutPrivacy": {
     "message": "Extensia nu are un server al nostru și nu colectează statistici. Textul subtitrărilor ajunge doar la serviciile pe care le-ați ales: serviciul de traducere pe care îl selectați și, dacă le activați, furnizorul de vorbire pentru citirea cu voce tare și furnizorul configurat pentru rezumate. Cu propria cheie, cheia este stocată doar pe acest computer."
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "Fiecare răspuns corect mărește așteptarea până la următorul: 1, 2, 4, 8, 16, apoi 32 de zile. Taste: Spațiu arată răspunsul, 1 este „Din nou”, 2 este „Știam”, 3 marchează cuvântul drept cunoscut."
+  },
+  "optNavSites": {
+    "message": "Site-uri"
+  },
+  "sitesIntro": {
+    "message": "Unde funcționează Subtwin. Activează site-urile pe care le folosești."
+  },
+  "sitesAlways": {
+    "message": "Gata de folosit"
+  },
+  "sitesMore": {
+    "message": "Mai multe site-uri"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome îți cere permisiunea o singură dată pentru fiecare site. Subtwin lucrează acolo doar cu videoclipurile și subtitrările lor."
+  },
+  "siteHowPlayer": {
+    "message": "Citește subtitrările afișate de player. Activează-le mai întâi în player."
+  },
+  "siteHowOwn": {
+    "message": "Folosește subtitrările videoclipului. Și cele din imagine pot fi citite, din meniul playerului."
+  },
+  "siteHowPicture": {
+    "message": "Citește subtitrările din imagine. Activează opțiunea în meniul playerului."
+  },
+  "siteRefused": {
+    "message": "Chrome nu a dat acces la $SITE$, așa că rămâne dezactivat.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin este activat pentru $SITE$. Reîncarcă paginile deja deschise.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin este dezactivat pentru $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin poate funcționa și pe $SITE$. Chrome te întreabă o dată, apoi pagina se reîncarcă.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Reîncarcă pagina"
+  },
+  "siteOnBtn": {
+    "message": "Activează pentru $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Acesta este un videoclip în direct. Subtwin nu acceptă subtitrări în direct. Va funcționa din nou când apare înregistrarea."
+  },
+  "menuSrcLive": {
+    "message": "Videoclip în direct: neacceptat"
+  },
+  "supportIntro": {
+    "message": "Fără reclame, fără cont, fără versiune plătită."
+  },
+  "supportKofiBtn": {
+    "message": "Oferă o cafea pe Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Donează prin PayPal"
+  },
+  "supportPay": {
+    "message": "O singură dată, orice sumă. Plata se face pe Ko-fi sau PayPal, niciodată în Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "La ce ajută sprijinul tău"
+  },
+  "supportWhy1": {
+    "message": "Menține Subtwin funcțional. Site-urile de streaming își schimbă playerele fără avertisment, iar fiecare schimbare cere o reparație."
+  },
+  "supportWhy2": {
+    "message": "Aduce ce cer oamenii: mai multe site-uri, mai multe limbi, moduri mai bune de a învăța dintr-o replică."
+  },
+  "supportWhy3": {
+    "message": "Păstrează totul deschis pentru toți. Nu există versiune plătită și nimic nu este blocat."
+  },
+  "supportFreeTitle": {
+    "message": "Poți ajuta și fără bani"
+  },
+  "supportFree": {
+    "message": "O recenzie în Chrome Web Store îi ajută pe alții să găsească Subtwin. La fel și dacă îi spui unui prieten care învață o limbă."
+  },
+  "supportReview": {
+    "message": "Scrie o recenzie"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Arată doar vocile incluse"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Adu toate vocile oferite de cheia ta"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Cheia ta oferă $N$ voci. Funcționează în orice limbă și rămân în această listă.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -9,7 +9,7 @@
     "message": "Подвійні субтитри для вивчення мов"
   },
   "disclaimer": {
-    "message": "Не пов'язано з YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili чи Google."
+    "message": "Не пов'язано з YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook чи Google."
   },
   "enableTitle": {
     "message": "Увімкнути / вимкнути"
@@ -630,7 +630,7 @@
     "message": "Визначена з мовних налаштувань браузера під час встановлення розширення. Якщо вгадали неправильно: зміни її тут. У спливному вікні мову можна змінювати будь-коли."
   },
   "aboutBlurb": {
-    "message": "Subtwin показує оригінальний рядок і ваш переклад разом на YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo і bilibili, з піньїнем, списком знайомих слів і читанням уголос, щоб ви вчилися під час перегляду. Відкритий код, безкоштовно, без реклами."
+    "message": "Subtwin показує оригінальний рядок і ваш переклад разом на YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo і bilibili, з піньїнем, списком знайомих слів і читанням уголос, щоб ви вчилися під час перегляду. Відкритий код, безкоштовно, без реклами."
   },
   "aboutPrivacy": {
     "message": "У розширення немає нашого сервера, статистику не збираємо. Текст субтитрів іде лише до обраних тобою сервісів: служби перекладу та, якщо їх увімкнено, провайдера читання вголос й провайдера короткого змісту. Свій ключ зберігається лише на цьому комп'ютері."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Кожна правильна відповідь збільшує паузу до наступного разу: 1, 2, 4, 8, 16, потім 32 дні. Клавіші: пробіл показує відповідь, 1 означає «Ще раз», 2 означає «Знаю», 3 позначає слово як відоме."
+  },
+  "optNavSites": {
+    "message": "Сайти"
+  },
+  "sitesIntro": {
+    "message": "Де працює Subtwin. Увімкніть сайти, якими користуєтеся."
+  },
+  "sitesAlways": {
+    "message": "Готові до роботи"
+  },
+  "sitesMore": {
+    "message": "Інші сайти"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome один раз запитає дозвіл для кожного сайту. Subtwin працює там лише з відео та їхніми субтитрами."
+  },
+  "siteHowPlayer": {
+    "message": "Читає субтитри, які показує плеєр. Спершу ввімкніть їх у плеєрі."
+  },
+  "siteHowOwn": {
+    "message": "Використовує власні субтитри відео. Субтитри всередині зображення теж можна читати, з меню плеєра."
+  },
+  "siteHowPicture": {
+    "message": "Читає субтитри всередині зображення. Увімкніть це в меню плеєра."
+  },
+  "siteRefused": {
+    "message": "Chrome не надав доступу до $SITE$, тому сайт залишається вимкненим.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin увімкнено для $SITE$. Оновіть уже відкриті сторінки.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin вимкнено для $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin може працювати й на $SITE$. Chrome запитає один раз, а потім сторінка оновиться.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Оновити сторінку"
+  },
+  "siteOnBtn": {
+    "message": "Увімкнути для $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Це прямий ефір. Subtwin не підтримує субтитри наживо. Він знову запрацює, коли з'явиться запис."
+  },
+  "menuSrcLive": {
+    "message": "Прямий ефір: не підтримується"
+  },
+  "supportIntro": {
+    "message": "Без реклами, без облікового запису, без платної версії."
+  },
+  "supportKofiBtn": {
+    "message": "Пригостити кавою на Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Зробити внесок через PayPal"
+  },
+  "supportPay": {
+    "message": "Один раз, будь-яка сума. Оплата проходить на Ko-fi або PayPal, а не всередині Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Що дає ваша підтримка"
+  },
+  "supportWhy1": {
+    "message": "Вона підтримує Subtwin у робочому стані. Стримінгові сайти змінюють плеєри без попередження, і кожна зміна потребує виправлення."
+  },
+  "supportWhy2": {
+    "message": "Вона приносить те, про що просять люди: більше сайтів, більше мов, кращі способи вчитися з одного рядка."
+  },
+  "supportWhy3": {
+    "message": "Вона залишає все відкритим для всіх. Платної версії немає, і нічого не заблоковано."
+  },
+  "supportFreeTitle": {
+    "message": "Можна допомогти й без грошей"
+  },
+  "supportFree": {
+    "message": "Відгук у Chrome Web Store допомагає іншим знайти Subtwin. Як і розповідь другові, який вивчає мову."
+  },
+  "supportReview": {
+    "message": "Написати відгук"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Показати лише вбудовані голоси"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Завантажити всі голоси вашого ключа"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Голосів за вашим ключем: $N$. Вони працюють усіма мовами й залишаються в цьому списку.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

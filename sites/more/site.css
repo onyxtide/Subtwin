@@ -1,0 +1,33 @@
+/* HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook: hide the site's
+   own subtitle layer while the overlay is active. Opacity, not display: the
+   lines are still read from it. The boxes are the ones sites/more/site.js
+   knows by name; data-ytds-native is put on one it (or inject.js) worked out. */
+html.ytds-active[data-ytds-site="hbomax"] [data-testid="caption_renderer_overlay"],
+html.ytds-active[data-ytds-site="hbomax"] [class*="CaptionWindow"],
+html.ytds-active[data-ytds-site="hbomax"] [class*="CueBoxContainer"],
+html.ytds-active[data-ytds-site="cinobo"] .subtitles,
+html.ytds-active[data-ytds-more] .clpp-text-container,
+html.ytds-active[data-ytds-more] .shaka-text-container,
+html.ytds-active[data-ytds-more] .vjs-text-track-display,
+html.ytds-active[data-ytds-more] .jw-captions,
+html.ytds-active[data-ytds-more] .bmpui-ui-subtitle-overlay,
+html.ytds-active[data-ytds-more] .theoplayer-texttracks,
+html.ytds-active[data-ytds-more] .plyr__captions,
+html.ytds-active[data-ytds-more] .playkit-subtitles,
+html.ytds-active[data-ytds-more] [data-ytds-native] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Lines the browser itself draws over the marked video. */
+html.ytds-active[data-ytds-more] video[data-ytds-on]::-webkit-media-text-track-container {
+  opacity: 0 !important;
+}
+html.ytds-active[data-ytds-more] video[data-ytds-on]::cue { opacity: 0 !important; }
+
+html[data-ytds-more] #ytds-overlay { z-index: 2147483000; }
+.ytds-host > .ytds-sum { z-index: 2147483002; }
+.ytds-host > .ytds-toast, .ytds-host > .ytds-menu-bubble { z-index: 2147483003; }
+.ytds-host:hover #ytds-overlay .ytds-handle,
+.ytds-host:hover #ytds-overlay .ytds-resize {
+  opacity: .9;
+}

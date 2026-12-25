@@ -19,3 +19,4 @@ jobs:
       - run: node tools/test-groups.js
       - run: node tools/test-context.js
       - run: node tools/test-practice.js
+      - run: node tools/test-sites.js

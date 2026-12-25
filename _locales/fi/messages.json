@@ -9,7 +9,7 @@
     "message": "Kaksoistekstitykset kielten oppimiseen"
   },
   "disclaimer": {
-    "message": "Ei sidoksissa YouTubeen, Netflixiin, Crunchyrolliin, Prime Videoon, Disney+:aan, Vimeoon, bilibiliin tai Googleen."
+    "message": "Ei sidoksissa YouTubeen, Netflixiin, Crunchyrolliin, Prime Videoon, Disney+:aan, Vimeoon, bilibiliin, HBO Maxiin, MUBIin, Cinoboon, MasterClassiin, X:ään, Instagramiin, Facebookiin tai Googleen."
   },
   "enableTitle": {
     "message": "Ota käyttöön / poista käytöstä"
@@ -534,7 +534,7 @@
     "message": "Versio"
   },
   "aboutBlurb": {
-    "message": "Subtwin näyttää alkuperäisen rivin ja käännöksesi yhdessä YouTubessa, Netflixissä, Crunchyrollissa, Prime Videossa, Disney+:ssa, Vimeossa ja bilibilissä, mukana pinyin, tuntemiesi sanojen luettelo ja ääneenluku, joten opit katsoessasi. Avoin lähdekoodi, ilmainen, ei mainoksia."
+    "message": "Subtwin näyttää alkuperäisen rivin ja käännöksesi yhdessä YouTubessa, Netflixissä, Crunchyrollissa, Prime Videossa, Disney+:ssa, HBO Maxissa, MUBIssa, Cinobossa, MasterClassissa, X:ssä, Instagramissa, Facebookissa, Vimeossa ja bilibilissä, mukana pinyin, tuntemiesi sanojen luettelo ja ääneenluku, joten opit katsoessasi. Avoin lähdekoodi, ilmainen, ei mainoksia."
   },
   "aboutPrivacy": {
     "message": "Laajennuksella ei ole omaa palvelinta, eikä se kerää tilastoja. Tekstitysteksti lähetetään vain valitsemiisi palveluihin: valitsemaasi käännöspalveluun ja, jos otat ne käyttöön, ääneenlukemisen puhepalveluun sekä yhteenvetoja varten asettamaasi palveluun. Omalla avaimella avain tallennetaan vain tälle tietokoneelle."
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "Jokainen oikea vastaus pidentää odotusta seuraavaan kertaan: 1, 2, 4, 8, 16 ja sitten 32 päivää. Näppäimet: välilyönti näyttää vastauksen, 1 on ”Uudelleen”, 2 on ”Osasin”, 3 merkitsee sanan tutuksi."
+  },
+  "optNavSites": {
+    "message": "Sivustot"
+  },
+  "sitesIntro": {
+    "message": "Missä Subtwin toimii. Ota käyttöön sivustot, joita käytät."
+  },
+  "sitesAlways": {
+    "message": "Valmiina käyttöön"
+  },
+  "sitesMore": {
+    "message": "Lisää sivustoja"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome pyytää lupaa kerran sivustoa kohden. Subtwin käsittelee siellä vain videoita ja niiden tekstityksiä."
+  },
+  "siteHowPlayer": {
+    "message": "Lukee soittimen näyttämät tekstitykset. Ota ne ensin käyttöön soittimessa."
+  },
+  "siteHowOwn": {
+    "message": "Käyttää videon omia tekstityksiä. Myös kuvassa olevat tekstitykset voi lukea soittimen valikosta."
+  },
+  "siteHowPicture": {
+    "message": "Lukee kuvassa olevat tekstitykset. Ota se käyttöön soittimen valikosta."
+  },
+  "siteRefused": {
+    "message": "Chrome ei antanut pääsyä sivustolle $SITE$, joten se pysyy pois päältä.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin on päällä sivustolla $SITE$. Lataa jo avoimet sivut uudelleen.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin on pois päältä sivustolla $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin voi toimia myös sivustolla $SITE$. Chrome kysyy kerran, ja sitten sivu latautuu uudelleen.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Lataa sivu uudelleen"
+  },
+  "siteOnBtn": {
+    "message": "Ota käyttöön: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Tämä on suora lähetys. Subtwin ei tue suoria tekstityksiä. Se toimii taas, kun tallenne on julkaistu."
+  },
+  "menuSrcLive": {
+    "message": "Suora lähetys: ei tuettu"
+  },
+  "supportIntro": {
+    "message": "Ei mainoksia, ei tiliä, ei maksullista versiota."
+  },
+  "supportKofiBtn": {
+    "message": "Tarjoa kahvi Ko-fissa"
+  },
+  "supportPaypalBtn": {
+    "message": "Lahjoita PayPalilla"
+  },
+  "supportPay": {
+    "message": "Kerran, mikä tahansa summa. Maksu tapahtuu Ko-fissa tai PayPalissa, ei koskaan Subtwinissa."
+  },
+  "supportWhyTitle": {
+    "message": "Mitä tukesi tekee"
+  },
+  "supportWhy1": {
+    "message": "Se pitää Subtwinin toiminnassa. Suoratoistosivustot muuttavat soittimiaan varoittamatta, ja jokainen muutos vaatii korjauksen."
+  },
+  "supportWhy2": {
+    "message": "Se tuo sitä, mitä ihmiset pyytävät: lisää sivustoja, lisää kieliä ja parempia tapoja oppia yhdestä rivistä."
+  },
+  "supportWhy3": {
+    "message": "Se pitää kaiken avoinna kaikille. Maksullista versiota ei ole, eikä mitään ole lukittu."
+  },
+  "supportFreeTitle": {
+    "message": "Auta ilman rahaa"
+  },
+  "supportFree": {
+    "message": "Arvostelu Chrome Web Storessa auttaa muita löytämään Subtwinin. Samoin se, että kerrot siitä kieltä opiskelevalle ystävälle."
+  },
+  "supportReview": {
+    "message": "Kirjoita arvostelu"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Näytä vain sisäänrakennetut äänet"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Hae kaikki avaimesi äänet"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Avaimesi tarjoaa $N$ ääntä. Ne toimivat kaikilla kielillä ja pysyvät tässä luettelossa.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

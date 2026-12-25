@@ -582,6 +582,7 @@
     applyStateToDom();
     syncCaptions();
     if (!settings.enabled) closeMenu();
+    else if (liveNow() && !fileActive()) sayLive();   // or the press seems to do nothing
     extCall(() => chrome.storage.sync.set(patch));
   }
   function loadSettings() {
@@ -3066,6 +3067,7 @@
     }
     fileSubs.clamped = clamped;
     if (cueTrackId === id) activeCueIdx = -1;    // same track, new timing: redraw
+    if (liveNow()) document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
     onCues({
       cues, tcues: null, aligned: null, trackKind: "manual",
       // isSameLang, not "same base language": Simplified to Traditional is a
@@ -3087,7 +3089,8 @@
     cueList = null;
     activeCueIdx = -1;
     forceBlankLines();
-    if (settings.enabled) sendConfig();          // the site's own track again
+    if (liveNow()) applyStateToDom(false);
+    else if (settings.enabled) sendConfig();     // the site's own track again
   }
 
   // ---- a notice on the player ------------------------------------------------
@@ -3178,8 +3181,7 @@
   }
 
   // ---- where the lines come from (menu header) --------------------------------
-  const SITE_NAMES = { youtube: "YouTube", netflix: "Netflix", crunchyroll: "Crunchyroll",
-    bilibili: "bilibili", vimeo: "Vimeo", prime: "Prime Video", disney: "Disney+" };
+  const SITE_NAME = SITE.name || SITE.id;
   function uiLangTag() {
     const u = settings.uiLocale && settings.uiLocale !== "auto" ? settings.uiLocale : "";
     try { return (u || chrome.i18n.getUILanguage() || "en").replace(/_/g, "-"); } catch (_e) { return "en"; }
@@ -3202,8 +3204,10 @@
     } else if (ocrSupplying()) {
       src = ct("menuSrcOcr", "Source: subtitles read from the picture");
     } else if (cueList && cueList.length && cueTrackId) {
-      src = tsub("menuSrcPlatform", [SITE_NAMES[SITE.id] || SITE.id, langName(trackLang())],
+      src = tsub("menuSrcPlatform", [SITE_NAME, langName(trackLang())],
         "Source: $1$ subtitles ($2$)");
+    } else if (liveNow()) {
+      return { src: ct("menuSrcLive", "Live video: not supported"), lines: "" };
     } else if (nocuesFallback || noSubsSeen) {
       return { src: ct("menuSrcNone", "Source: no subtitles found"), lines: "" };
     } else {
@@ -3981,6 +3985,41 @@
     if (first) { try { first.focus(); } catch (_e) { /* ignore */ } }
   }
 
+  // ---- a live broadcast ------------------------------------------------------
+  // The page side says when the video on screen is being broadcast right now.
+  // There is no finished subtitle track to translate then, and none of the
+  // usual advice (turn the subtitles on, read the picture, load a file) helps,
+  // so Subtwin says so once, steps aside and leaves the site's own captions
+  // visible. When the broadcast ends and the recording plays, it starts again.
+  let liveVid = "";                    // the video id that is live, "" when none
+  const liveTold = new Set();
+  function liveNow() { return !!liveVid && liveVid === currentVideoId; }
+  function onLive(d) {
+    if (d.videoId && d.videoId !== currentVideoId) return;
+    if (!d.live) {
+      if (!liveVid) return;
+      liveVid = "";
+      hideNotice();
+      applyStateToDom();
+      syncCaptions();
+      return;
+    }
+    if (liveNow()) return;
+    liveVid = currentVideoId;
+    applyStateToDom(false);
+    // Captions we pressed on a moment ago, before the player had said "live".
+    restoreCaptionsIfWeEnabled();
+    hideNotice();
+    if (!liveTold.has(liveVid)) {
+      liveTold.add(liveVid);
+      sayLive();
+    }
+    paintSourceInfo();
+  }
+  function sayLive() {
+    showNotice(ct("liveNotice", "This is a live video. Subtwin doesn't support live subtitles. It works again once the recording is up."), false, 12000);
+  }
+
   function updateToggleState() {
     if (!toggleBtn) return;
     const on = !!settings.enabled;
@@ -4041,7 +4080,7 @@
   let weEnabledCC = false;
 
   function ensureCaptionsOn(retries) {
-    if (orphaned || !settings.enabled) return;
+    if (orphaned || !settings.enabled || liveNow()) return;
     // Scope to the ACTIVE player: a shorts page keeps a hidden #movie_player
     // whose CC button must not be clicked (it toggles the wrong player). The
     // chromeless shorts player has no CC button at all: retries simply lapse
@@ -6961,9 +7000,20 @@
     if (settings.ocrLang && settings.ocrLang !== "auto") return settings.ocrLang;
     return L.tessLang(settings.learnLang) || L.tessLang(settings.targetLang) || "eng";
   }
-  function ocrArea() { return DS_OCR.cleanArea((settings.ocrAreas || {})[SITE.id]); }
+  // An upright video (reels, shorts) has its lines higher up, clear of the
+  // buttons and the caption the app lays over the bottom. It keeps an area of
+  // its own: one set on a wide video of the same site would miss them.
+  function ocrUpright() {
+    const v = getVideo();
+    return !!v && v.videoHeight > v.videoWidth * 1.2;
+  }
+  function ocrAreaKey() { return SITE.id + (ocrUpright() ? ":up" : ""); }
+  function ocrAreaDefault() { return ocrUpright() ? DS_OCR.UPRIGHT_AREA : DS_OCR.DEFAULT_AREA; }
+  function ocrArea() {
+    return DS_OCR.cleanArea((settings.ocrAreas || {})[ocrAreaKey()] || ocrAreaDefault());
+  }
 
-  let ocrState = "", ocrLoadTimer = 0;
+  let ocrState = "", ocrLoadTimer = 0, blockedTold = false;
   function ocrNotice(state, info) {
     ocrState = state;
     clearTimeout(ocrLoadTimer);
@@ -6981,6 +7031,8 @@
     } else if (state === "ready") {
       if (noticeEl && noticeEl.dataset.ocr) hideNotice();
     } else if (state === "blocked") {
+      if (SITE.feed && blockedTold) return;      // not on every video of a feed
+      blockedTold = true;
       showNotice(ct("ocrBlocked", "This site does not allow its picture to be read."), false, 15000);
     } else if (state === "black") {
       showNotice(ct("ocrBlack", "This video's picture is protected and cannot be read."), false, 15000);
@@ -7026,26 +7078,46 @@
   // No track and nothing in the site's layer after a while of playing: if
   // the subtitles are part of the picture, say that they can be read. Once
   // per video, and never where the picture is protected.
+  const FEED_OFFERS = 2;
+  let feedOffered = false;
   function armOcrOffer() {
     clearTimeout(ocrOfferTimer);
-    if (!ocrSiteOk() || ocrOnHere()) return;
+    if (!ocrSiteOk() || ocrOnHere() || feedOffered) return;
     const vid = currentVideoId;
     ocrOfferTimer = setTimeout(function check() {
       if (!pollTimer || vid !== currentVideoId || ocrOnHere() || ocrOffered.has(vid) || !settings.enabled) return;
       const v = getVideo();
       if (!v || v.paused || Date.now() - domCaptionAt < 8000 || noticeEl) { ocrOfferTimer = setTimeout(check, 3000); return; }
       ocrOffered.add(vid);
-      showNotice(ct("ocrOffer", "No subtitle track. If the subtitles are in the picture, Subtwin can read them."), {
-        label: ct("ocrOfferBtn", "Read them from the picture"),
-        run: () => {
-          const map = Object.assign({}, settings.ocrSites || {}, { [SITE.id]: true });
-          settings.ocrSites = map;
-          ocrSync();
-          paintMenuRows();
-          extCall(() => chrome.storage.sync.set({ ocrSites: map }));
-        }
-      }, 25000);
+      // In a feed most videos have no subtitles of any kind. Offered on one
+      // video per page, and not again after a couple of visits: the switch
+      // stays in the menu.
+      if (SITE.feed) {
+        feedOffered = true;
+        chrome.storage.local.get({ ocrFeedOffers: {} }, (got) => {
+          const seen = Object.assign({}, got && got.ocrFeedOffers);
+          if (chrome.runtime.lastError || (seen[SITE.id] || 0) >= FEED_OFFERS) return;
+          if (vid !== currentVideoId || !pollTimer) { feedOffered = false; return; }
+          seen[SITE.id] = (seen[SITE.id] || 0) + 1;
+          chrome.storage.local.set({ ocrFeedOffers: seen });
+          offerOcr();
+        });
+        return;
+      }
+      offerOcr();
     }, 6000);
+  }
+  function offerOcr() {
+    showNotice(ct("ocrOffer", "No subtitle track. If the subtitles are in the picture, Subtwin can read them."), {
+      label: ct("ocrOfferBtn", "Read them from the picture"),
+      run: () => {
+        const map = Object.assign({}, settings.ocrSites || {}, { [SITE.id]: true });
+        settings.ocrSites = map;
+        ocrSync();
+        paintMenuRows();
+        extCall(() => chrome.storage.sync.set({ ocrSites: map }));
+      }
+    }, 25000);
   }
 
   // Subtwin works from the site's own subtitles. No track came, and the
@@ -7055,6 +7127,7 @@
   // so the reader does not blame the translation service for an empty line.
   function armSubsNeeded() {
     clearTimeout(subsNeededTimer);
+    if (SITE.feed) return;             // a feed has no such button, or no subtitles
     const vid = currentVideoId;
     subsNeededTimer = setTimeout(function check() {
       if (!pollTimer || vid !== currentVideoId || subsNeededSaid.has(vid) || !settings.enabled) return;
@@ -7062,7 +7135,7 @@
       const v = getVideo();
       if (!v || v.paused || Date.now() - domCaptionAt < 10000) { subsNeededTimer = setTimeout(check, 3000); return; }
       subsNeededSaid.add(vid);
-      showNotice(tsub("subsNeededNotice", [SITE_NAMES[SITE.id] || SITE.id],
+      showNotice(tsub("subsNeededNotice", [SITE_NAME],
         "No subtitles are showing. Subtwin works from the video's own subtitles: turn them on in the $1$ player (the subtitles or CC button). If this video has none, load your own subtitle file."),
       true, 20000);
     }, 6000);
@@ -7176,13 +7249,13 @@
     }
     reset.addEventListener("click", (e) => {
       e.preventDefault();
-      Object.assign(a, DS_OCR.DEFAULT_AREA);
+      Object.assign(a, ocrAreaDefault());
       place();
     });
     done.addEventListener("click", (e) => {
       e.preventDefault();
       const map = Object.assign({}, settings.ocrAreas || {});
-      map[SITE.id] = { t: +a.t.toFixed(3), b: +a.b.toFixed(3), l: +a.l.toFixed(3), r: +a.r.toFixed(3) };
+      map[ocrAreaKey()] = { t: +a.t.toFixed(3), b: +a.b.toFixed(3), l: +a.l.toFixed(3), r: +a.r.toFixed(3) };
       settings.ocrAreas = map;
       if (ocr) ocr.reset();
       extCall(() => chrome.storage.sync.set({ ocrAreas: map }));
@@ -7391,7 +7464,7 @@
         // Switched off for this site with the player button: the popup offers
         // the way back, since its own switch is on and says nothing of it.
         site: SITE.id,
-        siteName: SITE_NAMES[SITE.id] || SITE.id,
+        siteName: SITE_NAME,
         siteOff: !!(settings.siteOff || {})[SITE.id],
         provider: settings.engine === "byo" ? settings.byoProvider : "",
         same: !!(cueList && cueList.length && cueSameLang),
@@ -7409,6 +7482,7 @@
         // (the same value the overlay's lang attribute carries). The popup's
         // font picker uses it to say which fonts cannot draw this line.
         lang: trackLang(),
+        live: liveNow(),
         fellBack: gtxFellBack,
         // "gtx because YouTube's own translation is rate-limited": either
         // this track's own 429, or the cross-video gate steering new videos
@@ -8087,6 +8161,7 @@
     }
     // A file of the reader's own outranks the site's track on this video.
     if ((d.type === "cues" || d.type === "nocues") && fileActive()) return;
+    if (d.type === "live") { onLive(d); return; }
     if (d.type === "cues") onCues(d);
     else if (d.type === "nocues") onNoCues(d);
     else if (d.type === "trackwarn") {
@@ -8191,8 +8266,10 @@
   // key did change, as that path sends its own).
   function applyStateToDom(askCues = true) {
     ensureToggleButton(10);            // keep the control-bar toggle present + in sync
-    document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
-    if (!settings.enabled) {
+    // A file of the reader's own still works over a broadcast.
+    const idle = liveNow() && !fileActive();
+    document.documentElement.classList.toggle("ytds-active", !!settings.enabled && !idle);
+    if (!settings.enabled || idle) {
       teardownAll();
     } else {
       // ensure overlay exists; cue mode will fill it once cues arrive,
@@ -8258,6 +8335,10 @@
     weEnabledCC = false;        // fresh video: re-evaluate caption state
     fileSubs = null;            // a file belongs to the video it was loaded for
     noSubsSeen = false;
+    if (liveVid) {              // the next video gets its overlay back
+      liveVid = "";
+      document.documentElement.classList.toggle("ytds-active", !!settings.enabled);
+    }
     hideNotice();
     teardownAll();
     ensureToggleButton(10);     // control-bar toggle persists across videos
@@ -8336,6 +8417,7 @@
     if (orphaned) return;
     if (!settings.enabled) return;
     if (!videoIdFromLocation()) return;               // not a video page
+    if (liveNow()) return;                            // nothing is missing here
     // "Already working" used to be just "cueList has entries", and a tab
     // restored from the back/forward cache carries the OLD video's cue list
     // back in its frozen heap, so the guard called a blank screen healthy and

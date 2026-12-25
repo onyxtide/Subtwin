@@ -801,3 +801,13 @@ body { font-size: 14px; }
 /* Off for this site (player button): a button, so it needs a button's reset. */
 .whatsnew.siteoff { width: calc(100% - 30px); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
 .whatsnew.siteoff[hidden] { display: none; }
+/* A site that can be switched on here (sites/more/list.js). */
+.whatsnew.siteon { cursor: default; font-size: 13px; display: block; padding: 11px 12px 12px; color: var(--txt); }
+.whatsnew.siteon[hidden] { display: none; }
+.whatsnew.siteon:hover { filter: none; }
+.siteon p { margin: 0 0 10px; font-weight: 500; line-height: 1.45; }
+.siteon-go { font: inherit; font-weight: 600; width: 100%; padding: 9px 14px; border-radius: 8px; cursor: pointer;
+  border: 0; background: var(--accent); color: var(--on-accent); }
+.siteon-go:hover { filter: brightness(1.08); }
+.pxheart { fill: #F2766B; }
+.pxheart-hi { fill: #fff; opacity: .75; }
