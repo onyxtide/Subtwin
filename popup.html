@@ -52,6 +52,11 @@
   <!-- ============== WHAT'S NEW (shown once after an update) ============== -->
   <a class="whatsnew" id="whatsNew" hidden target="_blank" rel="noopener"></a>
   <button type="button" class="whatsnew siteoff" id="siteOff" hidden></button>
+  <!-- On a site the reader can switch on (sites/more/list.js) and has not yet. -->
+  <div class="whatsnew siteon" id="siteOn" hidden>
+    <p id="siteOnText"></p>
+    <button type="button" class="siteon-go" id="siteOnGo"></button>
+  </div>
 
   <!-- ========================= LIVE PREVIEW ========================= -->
   <section class="preview" id="preview" aria-label="实时预览" data-i18n-aria="previewAria">
@@ -524,9 +529,10 @@
       </a>
       <a class="ficon ficon-support" id="lnkSupport" target="_blank" rel="noopener"
          data-i18n-title="supportTitle" data-i18n-aria="supportTitle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+        <!-- The pixel heart of the settings page's Support tab. -->
+        <svg class="pxheart" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M2 1h2v1h1v1h1V2h1V1h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/>
+          <path class="pxheart-hi" d="M2 3h2v1H3v1H2z"/>
         </svg>
         <span data-i18n="ftSupportLabel">Support</span>
       </a>
@@ -569,6 +575,7 @@
   <script src="provider-icons.js"></script>
   <script src="i18n-runtime.js"></script>
   <script src="diag.js"></script>
+  <script src="sites/more/list.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

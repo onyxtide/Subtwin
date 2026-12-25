@@ -9,7 +9,7 @@
     "message": "Manukuu mawili ya kujifunza lugha"
   },
   "disclaimer": {
-    "message": "Haihusiani na YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili wala Google."
+    "message": "Haihusiani na YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook wala Google."
   },
   "enableTitle": {
     "message": "Washa / zima"
@@ -630,7 +630,7 @@
     "message": "Ilikisiwa kutoka mapendeleo ya lugha ya kivinjari chako kiendelezi kilipowekwa. Ibadilishe hapa kama kisia si sahihi: ibukizi inaweza kuibadilisha wakati wowote."
   },
   "aboutBlurb": {
-    "message": "Subtwin huonyesha mstari asilia na tafsiri yako pamoja kwenye YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo na bilibili, pamoja na pinyin, orodha ya maneno unayoyajua na kumanukuu ya kusemwa, ili ujifunze unapotazama. Chanzo huria, bure, bila matangazo."
+    "message": "Subtwin huonyesha mstari asilia na tafsiri yako pamoja kwenye YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo na bilibili, pamoja na pinyin, orodha ya maneno unayoyajua na kumanukuu ya kusemwa, ili ujifunze unapotazama. Chanzo huria, bure, bila matangazo."
   },
   "aboutPrivacy": {
     "message": "Kiendelezi hakina seva yetu wala hakikusanyi takwimu. Maandishi ya manukuu huenda tu kwa huduma ulizochagua: huduma ya tafsiri unayochagua na, ukiziwasha, mtoa huduma wa sauti kwa kumanukuu ya kusemwa na mtoa huduma uliyemweka kwa muhtasari. Ukiwa na ufunguo wako, ufunguo huhifadhiwa kwenye kompyuta hii tu."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Kila jibu sahihi huongeza muda wa kusubiri hadi lijalo: siku 1, 2, 4, 8, 16, kisha 32. Vitufe: Nafasi huonyesha jibu, 1 ni \"Tena\", 2 ni \"Nilijua\", 3 huweka neno kuwa linalojulikana."
+  },
+  "optNavSites": {
+    "message": "Tovuti"
+  },
+  "sitesIntro": {
+    "message": "Mahali Subtwin inafanya kazi. Washa tovuti unazotumia."
+  },
+  "sitesAlways": {
+    "message": "Tayari kutumika"
+  },
+  "sitesMore": {
+    "message": "Tovuti zaidi"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome inaomba ruhusa yako mara moja kwa kila tovuti. Subtwin hufanya kazi na video za hapo na manukuu yake pekee."
+  },
+  "siteHowPlayer": {
+    "message": "Inasoma manukuu ambayo kichezaji kinaonyesha. Yawashe kwanza kwenye kichezaji."
+  },
+  "siteHowOwn": {
+    "message": "Inatumia manukuu ya video yenyewe. Manukuu yaliyo ndani ya picha pia yanaweza kusomwa, kutoka menyu ya kichezaji."
+  },
+  "siteHowPicture": {
+    "message": "Inasoma manukuu yaliyo ndani ya picha. Washa hilo kwenye menyu ya kichezaji."
+  },
+  "siteRefused": {
+    "message": "Chrome haikutoa ruhusa ya $SITE$, kwa hiyo inabaki imezimwa.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin imewashwa kwa $SITE$. Pakia upya kurasa ambazo tayari ziko wazi.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin imezimwa kwa $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin inaweza kufanya kazi kwenye $SITE$ pia. Chrome itakuuliza mara moja, kisha ukurasa utapakiwa upya.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Pakia ukurasa upya"
+  },
+  "siteOnBtn": {
+    "message": "Washa kwa $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Hii ni video ya moja kwa moja. Subtwin haitumii manukuu ya moja kwa moja. Itafanya kazi tena rekodi ikiwekwa."
+  },
+  "menuSrcLive": {
+    "message": "Video ya moja kwa moja: haitumiki"
+  },
+  "supportIntro": {
+    "message": "Hakuna matangazo, hakuna akaunti, hakuna toleo la kulipia."
+  },
+  "supportKofiBtn": {
+    "message": "Nunua kahawa kwenye Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Changia kwa PayPal"
+  },
+  "supportPay": {
+    "message": "Mara moja, kiasi chochote. Malipo hufanyika kwenye Ko-fi au PayPal, kamwe si ndani ya Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Msaada wako unafanya nini"
+  },
+  "supportWhy1": {
+    "message": "Unaifanya Subtwin iendelee kufanya kazi. Tovuti za video hubadilisha vichezaji vyao bila onyo, na kila badiliko linahitaji marekebisho."
+  },
+  "supportWhy2": {
+    "message": "Unaleta wanachoomba watu: tovuti zaidi, lugha zaidi, njia bora za kujifunza kutoka mstari mmoja."
+  },
+  "supportWhy3": {
+    "message": "Unaacha kila kitu wazi kwa kila mtu. Hakuna toleo la kulipia, na hakuna kilichofungwa."
+  },
+  "supportFreeTitle": {
+    "message": "Pesa si lazima"
+  },
+  "supportFree": {
+    "message": "Maoni kwenye Chrome Web Store huwasaidia wanafunzi wengine kupata Subtwin. Kumwambia rafiki anayejifunza lugha pia husaidia."
+  },
+  "supportReview": {
+    "message": "Andika maoni"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Onyesha sauti zilizojumuishwa pekee"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Leta kila sauti ambayo ufunguo wako unaweza kutumia"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Ufunguo wako una sauti $N$. Zinafanya kazi kwa kila lugha na zitabaki kwenye orodha hii.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

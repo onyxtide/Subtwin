@@ -9,7 +9,7 @@
     "message": "Dvojni podnapisi za učenje jezikov"
   },
   "disclaimer": {
-    "message": "Ni povezano z YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ali Google."
+    "message": "Ni povezano z YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook ali Google."
   },
   "enableTitle": {
     "message": "Vklopi / izklopi"
@@ -630,7 +630,7 @@
     "message": "Uganjen iz jezikovnih nastavitev brskalnika ob namestitvi razširitve. Spremeni ga tukaj, če ugibanje ni pravo: v pojavnem oknu ga lahko spremeniš kadarkoli."
   },
   "aboutBlurb": {
-    "message": "Subtwin prikaže izvirno vrstico in vaš prevod skupaj na YouTubu, Netflixu, Crunchyrollu, Prime Videu, Disney+, Vimeu in bilibiliju, s pinjinom, seznamom besed, ki jih poznate, in branjem na glas, da se učite med gledanjem. Odprta koda, brezplačno, brez oglasov."
+    "message": "Subtwin prikaže izvirno vrstico in vaš prevod skupaj na YouTubu, Netflixu, Crunchyrollu, Prime Videu, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeu in bilibiliju, s pinjinom, seznamom besed, ki jih poznate, in branjem na glas, da se učite med gledanjem. Odprta koda, brezplačno, brez oglasov."
   },
   "aboutPrivacy": {
     "message": "Razširitev nima našega strežnika in ne zbira statistik. Besedilo podnapisov gre samo k storitvam, ki si jih izbral: prevajalski storitvi in, če ju vklopiš, ponudniku govora za govorjeni podnapisi in ponudniku za povzetke. Z lastnim ključem se ključ shrani samo na tem računalniku."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Vsak pravilen odgovor podaljša čakanje do naslednjega: 1, 2, 4, 8, 16, nato 32 dni. Tipke: preslednica pokaže odgovor, 1 je »Znova«, 2 je »Vem«, 3 označi besedo kot znano."
+  },
+  "optNavSites": {
+    "message": "Spletna mesta"
+  },
+  "sitesIntro": {
+    "message": "Kje deluje Subtwin. Vklopite spletna mesta, ki jih uporabljate."
+  },
+  "sitesAlways": {
+    "message": "Pripravljeno za uporabo"
+  },
+  "sitesMore": {
+    "message": "Več spletnih mest"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome vas za vsako spletno mesto enkrat prosi za dovoljenje. Subtwin tam dela samo z videoposnetki in njihovimi podnapisi."
+  },
+  "siteHowPlayer": {
+    "message": "Bere podnapise, ki jih kaže predvajalnik. Najprej jih vklopite v predvajalniku."
+  },
+  "siteHowOwn": {
+    "message": "Uporablja podnapise samega videoposnetka. Podnapise v sliki je prav tako mogoče brati, v meniju predvajalnika."
+  },
+  "siteHowPicture": {
+    "message": "Bere podnapise v sliki. To vklopite v meniju predvajalnika."
+  },
+  "siteRefused": {
+    "message": "Chrome ni dal dostopa do $SITE$, zato ostane izklopljeno.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin je vklopljen za $SITE$. Znova naložite strani, ki so že odprte.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin je izklopljen za $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin lahko deluje tudi na $SITE$. Chrome vas vpraša enkrat, nato se stran znova naloži.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Znova naloži stran"
+  },
+  "siteOnBtn": {
+    "message": "Vklopi za $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "To je prenos v živo. Subtwin ne podpira podnapisov v živo. Spet bo deloval, ko bo na voljo posnetek."
+  },
+  "menuSrcLive": {
+    "message": "Prenos v živo: ni podprto"
+  },
+  "supportIntro": {
+    "message": "Brez oglasov, brez računa, brez plačljive različice."
+  },
+  "supportKofiBtn": {
+    "message": "Podarite kavo na Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Donirajte prek PayPala"
+  },
+  "supportPay": {
+    "message": "Enkrat, poljuben znesek. Plačilo poteka na Ko-fi ali PayPalu, nikoli v Subtwinu."
+  },
+  "supportWhyTitle": {
+    "message": "Kaj naredi vaša podpora"
+  },
+  "supportWhy1": {
+    "message": "Ohranja Subtwin v delovanju. Pretočne storitve spreminjajo predvajalnike brez opozorila in vsaka sprememba potrebuje popravek."
+  },
+  "supportWhy2": {
+    "message": "Prinaša to, kar ljudje želijo: več spletnih mest, več jezikov, boljše načine učenja iz ene vrstice."
+  },
+  "supportWhy3": {
+    "message": "Vse ohranja odprto za vse. Plačljive različice ni in nič ni zaklenjeno."
+  },
+  "supportFreeTitle": {
+    "message": "Pomagate lahko tudi brez denarja"
+  },
+  "supportFree": {
+    "message": "Ocena v spletni trgovini Chrome pomaga drugim najti Subtwin. Prav tako, če poveste prijatelju, ki se uči jezika."
+  },
+  "supportReview": {
+    "message": "Napišite oceno"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Pokaži samo vgrajene glasove"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Pridobi vse glasove vašega ključa"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Število glasov, ki jih ponuja vaš ključ: $N$. Delujejo v vseh jezikih in ostanejo na tem seznamu.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

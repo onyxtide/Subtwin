@@ -9,7 +9,7 @@
     "message": "भाषा सीखने के लिए दोहरे सबटाइटल"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili या Google से जुड़ा नहीं।"
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook या Google से जुड़ा नहीं।"
   },
   "enableTitle": {
     "message": "चालू / बंद"
@@ -630,7 +630,7 @@
     "message": "एक्सटेंशन इंस्टॉल होते समय तुम्हारी ब्राउज़र भाषा से अनुमान लगाया गया। गलत हो तो यहाँ बदलो: पॉपअप कभी भी बदल सकता है।"
   },
   "aboutBlurb": {
-    "message": "Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo और bilibili पर मूल पंक्ति और आपका अनुवाद साथ दिखाता है, पिनयिन, जाने-पहचाने शब्दों की सूची और ज़ोर से पढ़ने के साथ, ताकि आप देखते-देखते सीखें। ओपन सोर्स, मुफ़्त, बिना विज्ञापन।"
+    "message": "Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo और bilibili पर मूल पंक्ति और आपका अनुवाद साथ दिखाता है, पिनयिन, जाने-पहचाने शब्दों की सूची और ज़ोर से पढ़ने के साथ, ताकि आप देखते-देखते सीखें। ओपन सोर्स, मुफ़्त, बिना विज्ञापन।"
   },
   "aboutPrivacy": {
     "message": "इस एक्सटेंशन का हमारा कोई सर्वर नहीं और आँकड़े नहीं जमा करता। उपशीर्षक टेक्स्ट सिर्फ़ उन्हीं सेवाओं के पास जाता है जिन्हें तुमने चुना: जो अनुवाद सेवा तुम चुनो, और चालू करो तो ज़ोर से पढ़ने वाला स्पीच प्रदाता और सारांश के लिए सेट प्रदाता। तुम्हारी अपनी कुंजी सिर्फ़ इसी कंप्यूटर पर रखी जाती है।"
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "हर सही उत्तर अगली बार तक का इंतज़ार बढ़ाता है: 1, 2, 4, 8, 16, फिर 32 दिन। कुंजियाँ: स्पेस उत्तर दिखाता है, 1 है “फिर से”, 2 है “आता था”, 3 शब्द को ज्ञात चिह्नित करता है।"
+  },
+  "optNavSites": {
+    "message": "साइटें"
+  },
+  "sitesIntro": {
+    "message": "Subtwin यहाँ काम करता है। जो साइटें आप इस्तेमाल करते हैं, उन्हें चालू करें।"
+  },
+  "sitesAlways": {
+    "message": "इस्तेमाल के लिए तैयार"
+  },
+  "sitesMore": {
+    "message": "और साइटें"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome हर साइट के लिए एक बार अनुमति माँगता है। Subtwin वहाँ सिर्फ़ वीडियो और उनके सबटाइटल के साथ काम करता है।"
+  },
+  "siteHowPlayer": {
+    "message": "प्लेयर में दिख रहे सबटाइटल पढ़ता है। पहले उन्हें प्लेयर में चालू करें।"
+  },
+  "siteHowOwn": {
+    "message": "वीडियो के अपने सबटाइटल इस्तेमाल करता है। तस्वीर के अंदर के सबटाइटल भी प्लेयर के मेन्यू से पढ़े जा सकते हैं।"
+  },
+  "siteHowPicture": {
+    "message": "तस्वीर के अंदर के सबटाइटल पढ़ता है। इसे प्लेयर के मेन्यू में चालू करें।"
+  },
+  "siteRefused": {
+    "message": "Chrome ने $SITE$ की अनुमति नहीं दी, इसलिए यह बंद रहेगा।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin $SITE$ पर चालू है। जो पेज पहले से खुले हैं, उन्हें फिर से लोड करें।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin $SITE$ पर बंद है।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin $SITE$ पर भी काम कर सकता है। Chrome एक बार पूछेगा, फिर पेज दोबारा लोड होगा।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "पेज फिर से लोड करें"
+  },
+  "siteOnBtn": {
+    "message": "$SITE$ पर चालू करें",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "यह लाइव वीडियो है। Subtwin लाइव सबटाइटल का समर्थन नहीं करता। रिकॉर्डिंग आने पर यह फिर काम करेगा।"
+  },
+  "menuSrcLive": {
+    "message": "लाइव वीडियो: समर्थित नहीं"
+  },
+  "supportIntro": {
+    "message": "न विज्ञापन, न खाता, न कोई पेड वर्शन।"
+  },
+  "supportKofiBtn": {
+    "message": "Ko-fi पर एक कॉफ़ी पिलाएँ"
+  },
+  "supportPaypalBtn": {
+    "message": "PayPal से दान करें"
+  },
+  "supportPay": {
+    "message": "एक बार, कोई भी राशि। भुगतान Ko-fi या PayPal पर होता है, Subtwin के अंदर कभी नहीं।"
+  },
+  "supportWhyTitle": {
+    "message": "आपके साथ से क्या होता है"
+  },
+  "supportWhy1": {
+    "message": "Subtwin चलता रहता है। स्ट्रीमिंग साइटें बिना बताए अपने प्लेयर बदल देती हैं, और हर बदलाव के लिए सुधार करना पड़ता है।"
+  },
+  "supportWhy2": {
+    "message": "लोग जो माँगते हैं, वह मिलता है: ज़्यादा साइटें, ज़्यादा भाषाएँ, एक लाइन से सीखने के बेहतर तरीके।"
+  },
+  "supportWhy3": {
+    "message": "सब कुछ सबके लिए खुला रहता है। कोई पेड वर्शन नहीं है और कुछ भी लॉक नहीं है।"
+  },
+  "supportFreeTitle": {
+    "message": "पैसे ज़रूरी नहीं"
+  },
+  "supportFree": {
+    "message": "Chrome वेब स्टोर पर एक समीक्षा दूसरे सीखने वालों को Subtwin ढूँढने में मदद करती है। भाषा सीख रहे किसी दोस्त को बताना भी।"
+  },
+  "supportReview": {
+    "message": "समीक्षा लिखें"
+  },
+  "ttsBackToBuiltin": {
+    "message": "सिर्फ़ पहले से मौजूद आवाज़ें दिखाएँ"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "आपकी key की सभी आवाज़ें लाएँ"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "आपकी key में $N$ आवाज़ें हैं। वे हर भाषा में काम करती हैं और इस सूची में बनी रहती हैं।",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

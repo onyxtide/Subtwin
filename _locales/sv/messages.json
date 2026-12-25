@@ -9,7 +9,7 @@
     "message": "Dubbla undertexter för språkinlärning"
   },
   "disclaimer": {
-    "message": "Inte kopplat till YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili eller Google."
+    "message": "Inte kopplat till YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook eller Google."
   },
   "enableTitle": {
     "message": "Slå på / av"
@@ -630,7 +630,7 @@
     "message": "Gissat från webbläsarens språkinställningar när tillägget installerades. Ändra det här om gissningen är fel: popupen kan ändra det när som helst."
   },
   "aboutBlurb": {
-    "message": "Subtwin visar originalraden och din översättning tillsammans på YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo och bilibili, med pinyin, en lista över ord du kan och uppläsning, så att du lär dig medan du tittar. Öppen källkod, gratis, inga annonser."
+    "message": "Subtwin visar originalraden och din översättning tillsammans på YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo och bilibili, med pinyin, en lista över ord du kan och uppläsning, så att du lär dig medan du tittar. Öppen källkod, gratis, inga annonser."
   },
   "aboutPrivacy": {
     "message": "Tillägget har ingen server hos oss och samlar ingen statistik. Undertexten går bara till tjänster du valt: översättningstjänsten du väljer och, om du slår på dem, röstleverantören för uppläsning och den du ställt in för sammanfattningar. Med en egen nyckel lagras nyckeln bara på den här datorn."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Varje rätt svar gör väntan till nästa gång längre: 1, 2, 4, 8, 16 och sedan 32 dagar. Tangenter: Mellanslag visar svaret, 1 är ”Igen”, 2 är ”Kunde det”, 3 markerar ordet som känt."
+  },
+  "optNavSites": {
+    "message": "Webbplatser"
+  },
+  "sitesIntro": {
+    "message": "Här fungerar Subtwin. Slå på de webbplatser du använder."
+  },
+  "sitesAlways": {
+    "message": "Klara att använda"
+  },
+  "sitesMore": {
+    "message": "Fler webbplatser"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome ber om ditt tillstånd en gång per webbplats. Subtwin arbetar bara med videorna där och deras undertexter."
+  },
+  "siteHowPlayer": {
+    "message": "Läser undertexterna som spelaren visar. Slå på dem i spelaren först."
+  },
+  "siteHowOwn": {
+    "message": "Använder videons egna undertexter. Undertexter i bilden kan också läsas, från spelarens meny."
+  },
+  "siteHowPicture": {
+    "message": "Läser undertexter i bilden. Slå på det i spelarens meny."
+  },
+  "siteRefused": {
+    "message": "Chrome gav inte åtkomst till $SITE$, så det förblir avstängt.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin är på för $SITE$. Ladda om sidor som redan är öppna.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin är av för $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin kan fungera på $SITE$ också. Chrome frågar dig en gång, sedan laddas sidan om.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Ladda om sidan"
+  },
+  "siteOnBtn": {
+    "message": "Slå på för $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Det här är en livevideo. Subtwin stöder inte liveundertexter. Det fungerar igen när inspelningen finns ute."
+  },
+  "menuSrcLive": {
+    "message": "Livevideo: stöds inte"
+  },
+  "supportIntro": {
+    "message": "Ingen reklam, inget konto, ingen betalversion."
+  },
+  "supportKofiBtn": {
+    "message": "Bjud på en kaffe på Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Donera med PayPal"
+  },
+  "supportPay": {
+    "message": "En gång, valfritt belopp. Betalningen sker på Ko-fi eller PayPal, aldrig inne i Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Vad ditt stöd gör"
+  },
+  "supportWhy1": {
+    "message": "Det håller Subtwin igång. Streamingsajter ändrar sina spelare utan förvarning, och varje ändring kräver en rättning."
+  },
+  "supportWhy2": {
+    "message": "Det ger det folk ber om: fler webbplatser, fler språk och bättre sätt att lära av en rad."
+  },
+  "supportWhy3": {
+    "message": "Det håller allt öppet för alla. Det finns ingen betalversion och inget är låst."
+  },
+  "supportFreeTitle": {
+    "message": "Hjälp utan pengar"
+  },
+  "supportFree": {
+    "message": "En recension i Chrome Web Store hjälper andra att hitta Subtwin. Det gör det också att berätta för en vän som lär sig ett språk."
+  },
+  "supportReview": {
+    "message": "Skriv en recension"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Visa bara de inbyggda rösterna"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Hämta alla röster som din nyckel ger"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Din nyckel ger $N$ röster. De fungerar på alla språk och stannar i den här listan.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -23,6 +23,16 @@
   // subtitles on most videos while leaving out corner logos and the
   // watermark many uploads carry in the top right.
   const DEFAULT_AREA = Object.freeze({ t: 0.72, b: 0.98, l: 0.04, r: 0.96 });
+  // The same strip on an upright (phone) video, whose captions sit higher.
+  const UPRIGHT_AREA = Object.freeze({ t: 0.56, b: 0.86, l: 0.04, r: 0.96 });
+  // The smallest line the reader looks for is an eighth of the usual strip,
+  // which is about 3% of the picture's height. A taller strip (an upright
+  // video's, or one the reader dragged open) holds the same line as a smaller
+  // part of it, and a phone video's lines are set smaller to begin with.
+  function lineScale(area, upright) {
+    const tall = Math.max(0.05, area.b - area.t);
+    return Math.max(0.4, Math.min(1, (DEFAULT_AREA.b - DEFAULT_AREA.t) / tall * (upright ? 0.75 : 1)));
+  }
   function cleanArea(a) {
     const n = (x, d) => (typeof x === "number" && isFinite(x) ? Math.min(1, Math.max(0, x)) : d);
     const o = a && typeof a === "object" ? a : {};
@@ -211,7 +221,10 @@
   // below it). Returns the box, a score, and a mask of just the chained
   // shapes (for the change fingerprint), or null.
   // minFrac: the smallest line as a part of the strip's height (0.12).
-  function findText(mask, w, h, dbg, minFrac) {
+  // scale: below 1 when the strip is a taller part of the picture than usual
+  // (lineScale), so that a line counts by its size in the picture.
+  function findText(mask, w, h, dbg, minFrac, scale) {
+    const sc = scale > 0 && scale < 1 ? scale : 1;
     const n = w * h;
     const label = new Int32Array(n);
     const stack = new Int32Array(n);
@@ -245,7 +258,7 @@
       sizeOf.push(ch * 65536 + cw);
       // Letter-sized: a subtitle line is 8% to 60% of the strip's height,
       // and a letter (or a character's part) is at least a third of that.
-      if (ch < Math.max(4, h * 0.05) || ch > h * 0.62 || cw > ch * 4 || area < ch * cw * 0.08) continue;
+      if (ch < Math.max(4, h * 0.05 * sc) || ch > h * 0.62 || cw > ch * 4 || area < ch * cw * 0.08) continue;
       comps.push({ x0, x1, y0, y1, ch, cw, cy: (y0 + y1) / 2, lab: next, area });
     }
     if (dbg) dbg.comps = comps;
@@ -291,7 +304,7 @@
     let best = null;
     // A subtitle line is at least about 3% of the picture's height, which
     // is an eighth of a strip a quarter of the picture high.
-    const seeds = lim.filter((c) => c.ch >= h * (minFrac || 0.12)).sort((a, b) => b.ch - a.ch).slice(0, 80);
+    const seeds = lim.filter((c) => c.ch >= h * (minFrac || 0.12) * sc).sort((a, b) => b.ch - a.ch).slice(0, 80);
     // A line of one or two characters (好, 嗯, 何？) is too short to score as
     // a line. Subtitles are centred, scenery is anywhere: a short chain in
     // the middle of the strip counts at a lower score.
@@ -493,7 +506,7 @@
       if (canvas.height !== h) canvas.height = h;
       ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
       const img = ctx.getImageData(0, 0, w, h);     // throws on a cross-origin picture
-      return { img, w, h };
+      return { img, w, h, scale: lineScale(a, vh > vw * 1.2) };
     }
 
     function meanConf(lines) {
@@ -815,7 +828,7 @@
           m = new Uint8Array(m.length);
           for (let i = 0; i < m.length; i++) m[i] = tm.mask[i] & prev[i];
         }
-        const bx = tm.count ? findText(m, d.w, d.h) : null;
+        const bx = tm.count ? findText(m, d.w, d.h, null, 0, g.scale) : null;
         // White or yellow first: a white line with a thick black border also
         // looks like dark letters with a light edge (mode 2), and read that
         // way it is hollow. Dark lettering is the rare one. A small bonus
@@ -840,7 +853,7 @@
         }
         // Down to a smaller line than usual: this is small lettering, the
         // border made it look taller as dark letters.
-        const bx = tm.count ? findText(m, full.w, full.h, null, 0.085) : null;
+        const bx = tm.count ? findText(m, full.w, full.h, null, 0.085, g.scale) : null;
         const sc = bx ? bx.score * MODE_WEIGHT[0] * (mode === 3 ? 1.15 : 1) : 0;
         if (sc > found.sc) { found = { mask: tm.mask, count: tm.count, box: bx, md: 3, sc }; d3 = full; }
       } else prevMasks[3] = null;
@@ -930,7 +943,7 @@
   }
 
   const api = Object.freeze({
-    DEFAULT_AREA, MASK_MODES, cleanArea, tessLang, langOfTess, textMask, textBox, findText, signature, sigDiff, tidy, acceptLines, create,
+    DEFAULT_AREA, UPRIGHT_AREA, MASK_MODES, cleanArea, lineScale, tessLang, langOfTess, textMask, textBox, findText, signature, sigDiff, tidy, acceptLines, create,
   });
   try {
     Object.defineProperty(globalThis, "DS_OCR", { value: api, writable: false, configurable: false });

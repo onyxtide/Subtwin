@@ -9,7 +9,7 @@
     "message": "Dil öğrenmek için çift altyazı"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili veya Google ile bağlantılı değildir."
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook veya Google ile bağlantılı değildir."
   },
   "enableTitle": {
     "message": "Aç / kapat"
@@ -534,7 +534,7 @@
     "message": "Sürüm"
   },
   "aboutBlurb": {
-    "message": "Subtwin, YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili'de orijinal satırı ve çevirini birlikte gösterir; pinyin, bildiğin kelimelerin listesi ve sesli altyazıma ile izlerken öğrenirsin. Açık kaynak, ücretsiz, reklamsız."
+    "message": "Subtwin, YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo ve bilibili'de orijinal satırı ve çevirini birlikte gösterir; pinyin, bildiğin kelimelerin listesi ve sesli altyazıma ile izlerken öğrenirsin. Açık kaynak, ücretsiz, reklamsız."
   },
   "aboutPrivacy": {
     "message": "Uzantının bize ait bir sunucusu yoktur ve istatistik toplamaz. Altyazı metni yalnızca seçtiğiniz hizmetlere gider: seçtiğiniz çeviri hizmetine ve, bunları açarsanız, sesli altyazıma için konuşma sağlayıcısına ve özetler için ayarladığınız sağlayıcıya. Kendi anahtarınız kullanıldığında anahtar yalnızca bu bilgisayarda saklanır."
@@ -2084,5 +2084,125 @@
   },
   "pracHint": {
     "message": "Her doğru cevap bir sonrakine kadarki süreyi uzatır: 1, 2, 4, 8, 16, sonra 32 gün. Tuşlar: Boşluk cevabı gösterir, 1 \"Tekrar\", 2 \"Bildim\", 3 kelimeyi biliniyor olarak işaretler."
+  },
+  "optNavSites": {
+    "message": "Siteler"
+  },
+  "sitesIntro": {
+    "message": "Subtwin'in çalıştığı yerler. Kullandığın siteleri aç."
+  },
+  "sitesAlways": {
+    "message": "Kullanıma hazır"
+  },
+  "sitesMore": {
+    "message": "Daha fazla site"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome her site için bir kez izin ister. Subtwin orada yalnızca videolarla ve altyazılarıyla çalışır."
+  },
+  "siteHowPlayer": {
+    "message": "Oynatıcının gösterdiği altyazıları okur. Önce onları oynatıcıda aç."
+  },
+  "siteHowOwn": {
+    "message": "Videonun kendi altyazılarını kullanır. Görüntünün içindeki altyazılar da oynatıcı menüsünden okunabilir."
+  },
+  "siteHowPicture": {
+    "message": "Görüntünün içindeki altyazıları okur. Bunu oynatıcı menüsünden aç."
+  },
+  "siteRefused": {
+    "message": "Chrome $SITE$ için erişim vermedi, bu yüzden kapalı kalıyor.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin $SITE$ için açık. Zaten açık olan sayfaları yenile.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin $SITE$ için kapalı.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin $SITE$ üzerinde de çalışabilir. Chrome bir kez sorar, sonra sayfa yenilenir.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Sayfayı yenile"
+  },
+  "siteOnBtn": {
+    "message": "$SITE$ için aç",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Bu bir canlı yayın. Subtwin canlı altyazıları desteklemiyor. Kayıt yayınlanınca yeniden çalışır."
+  },
+  "menuSrcLive": {
+    "message": "Canlı yayın: desteklenmiyor"
+  },
+  "supportIntro": {
+    "message": "Reklam yok, hesap yok, ücretli sürüm yok."
+  },
+  "supportKofiBtn": {
+    "message": "Ko-fi'de bir kahve ısmarla"
+  },
+  "supportPaypalBtn": {
+    "message": "PayPal ile bağış yap"
+  },
+  "supportPay": {
+    "message": "Bir kez, istediğin tutar. Ödeme Ko-fi veya PayPal'da yapılır, asla Subtwin'in içinde değil."
+  },
+  "supportWhyTitle": {
+    "message": "Desteğin ne işe yarar"
+  },
+  "supportWhy1": {
+    "message": "Subtwin'i çalışır tutar. Yayın siteleri oynatıcılarını haber vermeden değiştirir ve her değişiklik bir düzeltme ister."
+  },
+  "supportWhy2": {
+    "message": "İnsanların istediklerini getirir: daha çok site, daha çok dil, bir satırdan öğrenmenin daha iyi yolları."
+  },
+  "supportWhy3": {
+    "message": "Her şeyi herkese açık tutar. Ücretli sürüm yok ve hiçbir şey kilitli değil."
+  },
+  "supportFreeTitle": {
+    "message": "Para vermeden de olur"
+  },
+  "supportFree": {
+    "message": "Chrome Web Mağazası'ndaki bir yorum, başkalarının Subtwin'i bulmasına yardım eder. Dil öğrenen bir arkadaşına söylemek de öyle."
+  },
+  "supportReview": {
+    "message": "Yorum yaz"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Yalnızca hazır sesleri göster"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Anahtarının sunduğu tüm sesleri getir"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Anahtarın $N$ ses sunuyor. Her dilde çalışırlar ve bu listede kalırlar.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }
