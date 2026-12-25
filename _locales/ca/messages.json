@@ -9,7 +9,7 @@
     "message": "Subtítols dobles per aprendre idiomes"
   },
   "disclaimer": {
-    "message": "No està afiliada a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ni a Google."
+    "message": "No està afiliada a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook ni a Google."
   },
   "enableTitle": {
     "message": "Activa / desactiva"
@@ -630,7 +630,7 @@
     "message": "Es va endevinar a partir de les preferències de llengua del teu navegador quan es va instal·lar l'extensió. Canvia-la aquí si l'endevinalla no és correcta: el popup la pot canviar en qualsevol moment."
   },
   "aboutBlurb": {
-    "message": "Subtwin mostra junts la línia original i la teva traducció a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili, amb pinyin, una llista de paraules que ja coneixes i subtítols parlats, perquè aprenguis mentre mires. Codi obert, gratuït i sense anuncis."
+    "message": "Subtwin mostra junts la línia original i la teva traducció a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo i bilibili, amb pinyin, una llista de paraules que ja coneixes i subtítols parlats, perquè aprenguis mentre mires. Codi obert, gratuït i sense anuncis."
   },
   "aboutPrivacy": {
     "message": "L'extensió no té cap servidor nostre i no recull estadístiques. El text dels subtítols només va als serveis que has triat: el servei de traducció que triïs i, si els actives, el proveïdor de veu per a la subtítols parlats i el que has configurat per als resums. Amb la teva clau, la clau es desa només en aquest ordinador."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Cada resposta correcta allarga l'espera fins a la següent: 1, 2, 4, 8, 16 i després 32 dies. Tecles: Espai mostra la resposta, 1 és «Una altra vegada», 2 és «La sabia» i 3 marca la paraula com a coneguda."
+  },
+  "optNavSites": {
+    "message": "Llocs"
+  },
+  "sitesIntro": {
+    "message": "On funciona Subtwin. Activa els llocs que fas servir."
+  },
+  "sitesAlways": {
+    "message": "A punt per fer servir"
+  },
+  "sitesMore": {
+    "message": "Més llocs"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome et demana permís un cop per lloc. Subtwin només treballa amb els vídeos d'allà i els seus subtítols."
+  },
+  "siteHowPlayer": {
+    "message": "Llegeix els subtítols que mostra el reproductor. Activa'ls primer al reproductor."
+  },
+  "siteHowOwn": {
+    "message": "Fa servir els subtítols del mateix vídeo. També pot llegir els que són dins de la imatge, des del menú del reproductor."
+  },
+  "siteHowPicture": {
+    "message": "Llegeix els subtítols dins de la imatge. Activa-ho al menú del reproductor."
+  },
+  "siteRefused": {
+    "message": "Chrome no ha donat accés a $SITE$, així que continua desactivat.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin està activat a $SITE$. Torna a carregar les pàgines que ja estiguin obertes.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin està desactivat a $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin també pot funcionar a $SITE$. Chrome t'ho pregunta un cop i després la pàgina es torna a carregar.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Torna a carregar la pàgina"
+  },
+  "siteOnBtn": {
+    "message": "Activa a $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Aquest vídeo és en directe. Subtwin no admet subtítols en directe. Tornarà a funcionar quan hi hagi l'enregistrament."
+  },
+  "menuSrcLive": {
+    "message": "Vídeo en directe: no compatible"
+  },
+  "supportIntro": {
+    "message": "Sense anuncis, sense compte, sense versió de pagament."
+  },
+  "supportKofiBtn": {
+    "message": "Convida a un cafè a Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Dona amb PayPal"
+  },
+  "supportPay": {
+    "message": "Un sol cop, la quantitat que vulguis. El pagament es fa a Ko-fi o PayPal, mai dins de Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Per a què serveix el teu suport"
+  },
+  "supportWhy1": {
+    "message": "Manté Subtwin en marxa. Les plataformes canvien els reproductors sense avisar, i cada canvi necessita un arranjament."
+  },
+  "supportWhy2": {
+    "message": "Porta el que la gent demana: més llocs, més idiomes i millors maneres d'aprendre d'una línia."
+  },
+  "supportWhy3": {
+    "message": "Ho manté tot obert per a tothom. No hi ha versió de pagament ni res bloquejat."
+  },
+  "supportFreeTitle": {
+    "message": "També pots ajudar sense diners"
+  },
+  "supportFree": {
+    "message": "Una ressenya a Chrome Web Store ajuda altres persones a trobar Subtwin. També explicar-ho a un amic que aprengui un idioma."
+  },
+  "supportReview": {
+    "message": "Escriu una ressenya"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Mostra només les veus incloses"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Carrega totes les veus de la teva clau"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "La teva clau ofereix $N$ veus. Funcionen en tots els idiomes i es queden en aquesta llista.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

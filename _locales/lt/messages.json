@@ -9,7 +9,7 @@
     "message": "Dvigubi subtitrai kalboms mokytis"
   },
   "disclaimer": {
-    "message": "Nesusiję su YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili ar Google."
+    "message": "Nesusiję su YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook ar Google."
   },
   "enableTitle": {
     "message": "Įjungti / išjungti"
@@ -630,7 +630,7 @@
     "message": "Atspėta iš naršyklės kalbos nuostatų, kai plėtinys buvo įdiegtas. Pakeisk čia, jei spėjimas netiko: langelyje gali keisti bet kada."
   },
   "aboutBlurb": {
-    "message": "Subtwin kartu rodo originalią eilutę ir jūsų vertimą „YouTube“, „Netflix“, „Crunchyroll“, „Prime Video“, „Disney+“, „Vimeo“ ir „bilibili“, su pinjinu, žinomų žodžių sąrašu ir skaitymu balsu, kad mokytumėtės žiūrėdami. Atvirasis kodas, nemokama, be reklamų."
+    "message": "Subtwin kartu rodo originalią eilutę ir jūsų vertimą „YouTube“, „Netflix“, „Crunchyroll“, „Prime Video“, „Disney+“, „HBO Max“, „MUBI“, „Cinobo“, „MasterClass“, „X“, „Instagram“, „Facebook“, „Vimeo“ ir „bilibili“, su pinjinu, žinomų žodžių sąrašu ir skaitymu balsu, kad mokytumėtės žiūrėdami. Atvirasis kodas, nemokama, be reklamų."
   },
   "aboutPrivacy": {
     "message": "Plėtinys neturi mūsų serverio ir nerenka statistikos. Subtitrų tekstas eina tik paslaugoms, kurias pasirinkai: vertimo paslaugai ir, jei jas įjungi, skaitymo balsu teikėjui ir santraukų teikėjui, kurį nustatėi. Su savu raktu raktas saugomas tik šiame kompiuteryje."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Kiekvienas teisingas atsakymas pailgina laukimą iki kito karto: 1, 2, 4, 8, 16, tada 32 dienos. Klavišai: tarpas rodo atsakymą, 1 yra „Dar kartą“, 2 yra „Žinojau“, 3 pažymi žodį kaip žinomą."
+  },
+  "optNavSites": {
+    "message": "Svetainės"
+  },
+  "sitesIntro": {
+    "message": "Kur veikia Subtwin. Įjunkite svetaines, kuriomis naudojatės."
+  },
+  "sitesAlways": {
+    "message": "Paruošta naudoti"
+  },
+  "sitesMore": {
+    "message": "Daugiau svetainių"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome paprašys leidimo vieną kartą kiekvienai svetainei. Subtwin ten dirba tik su vaizdo įrašais ir jų subtitrais."
+  },
+  "siteHowPlayer": {
+    "message": "Skaito grotuvo rodomus subtitrus. Pirmiausia įjunkite juos grotuve."
+  },
+  "siteHowOwn": {
+    "message": "Naudoja paties vaizdo įrašo subtitrus. Vaizde esančius subtitrus taip pat galima skaityti iš grotuvo meniu."
+  },
+  "siteHowPicture": {
+    "message": "Skaito vaizde esančius subtitrus. Įjunkite tai grotuvo meniu."
+  },
+  "siteRefused": {
+    "message": "Chrome nesuteikė prieigos prie $SITE$, todėl ji lieka išjungta.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin įjungtas svetainėje $SITE$. Iš naujo įkelkite jau atidarytus puslapius.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin išjungtas svetainėje $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin gali veikti ir svetainėje $SITE$. Chrome paklaus vieną kartą, tada puslapis bus įkeltas iš naujo.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Įkelti puslapį iš naujo"
+  },
+  "siteOnBtn": {
+    "message": "Įjungti: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Tai tiesioginė transliacija. Subtwin nepalaiko tiesioginių subtitrų. Jis vėl veiks, kai bus įkeltas įrašas."
+  },
+  "menuSrcLive": {
+    "message": "Tiesioginė transliacija: nepalaikoma"
+  },
+  "supportIntro": {
+    "message": "Be reklamų, be paskyros, be mokamos versijos."
+  },
+  "supportKofiBtn": {
+    "message": "Pavaišinkite kava per Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Aukoti per PayPal"
+  },
+  "supportPay": {
+    "message": "Vieną kartą, bet kokia suma. Mokėjimas vyksta Ko-fi arba PayPal, niekada pačiame Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Ką duoda jūsų parama"
+  },
+  "supportWhy1": {
+    "message": "Ji palaiko Subtwin veikimą. Transliacijų svetainės keičia grotuvus be įspėjimo, ir kiekvienam pakeitimui reikia pataisymo."
+  },
+  "supportWhy2": {
+    "message": "Ji atneša tai, ko žmonės prašo: daugiau svetainių, daugiau kalbų, geresnių būdų mokytis iš eilutės."
+  },
+  "supportWhy3": {
+    "message": "Ji viską palieka atvira visiems. Mokamos versijos nėra ir niekas neužrakinta."
+  },
+  "supportFreeTitle": {
+    "message": "Galima padėti ir be pinigų"
+  },
+  "supportFree": {
+    "message": "Atsiliepimas Chrome internetinėje parduotuvėje padeda kitiems rasti Subtwin. Padeda ir papasakoti draugui, kuris mokosi kalbos."
+  },
+  "supportReview": {
+    "message": "Parašyti atsiliepimą"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Rodyti tik įtaisytuosius balsus"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Gauti visus jūsų rakto balsus"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Jūsų raktas siūlo balsų: $N$. Jie veikia visomis kalbomis ir lieka šiame sąraše.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

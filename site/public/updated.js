@@ -1,8 +1,8 @@
-// What's new page: the extension opens it as /updated?ver=1.9.0&lang=en|zh.
+// What's new page: the extension opens it as /updated?ver=1.10.0&lang=en|zh.
 // Shows the section for the reader's language; English when unknown.
 (function () {
   "use strict";
-  var TITLES = { en: "What's new in Subtwin 1.9", zh: "Subtwin 1.9 版新功能" };
+  var TITLES = { en: "What's new in Subtwin 1.10", zh: "Subtwin 1.10 版新功能" };
   function pick(lang) {
     lang = lang === "zh" ? "zh" : "en";
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";

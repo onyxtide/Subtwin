@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subtwin: Dual Subtitles for Netflix, YouTube, Crunchyroll and more</title>
-<meta name="description" content="Free extension for learning languages: the original subtitle and your own language together on Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, with pinyin and word cards.">
+<meta name="description" content="Free extension for learning languages: the original subtitle and your own language together on Netflix, YouTube, Prime Video, Disney+, HBO Max, Crunchyroll and more, with pinyin and word cards.">
 <link rel="canonical" href="https://subtwin.stream/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#120e26">
@@ -43,11 +43,11 @@
       "@id": "https://subtwin.stream/#app",
       "name": "Subtwin",
       "url": "https://subtwin.stream/",
-      "description": "Free browser extension that shows dual subtitles, the original line and your own language together, on Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, with pinyin, word cards, vocabulary practice, a searchable transcript, subtitles read from the picture and spoken captions for language learning.",
+      "description": "Free browser extension that shows dual subtitles, the original line and your own language together, on Netflix, YouTube, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo and bilibili, with pinyin, word cards, vocabulary practice, a searchable transcript, subtitles read from the picture and spoken captions for language learning.",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Chrome, Microsoft Edge, Chromium-based browsers",
-      "softwareVersion": "1.9",
+      "softwareVersion": "1.10",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "image": "https://subtwin.stream/og.png",
@@ -60,7 +60,8 @@
       "@id": "https://subtwin.stream/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "Is Subtwin free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin is completely free, with no paid tier, no ads and no account. The built-in translation engines need no API key." } },
-        { "@type": "Question", "name": "Which streaming sites does Subtwin work on?", "acceptedAnswer": { "@type": "Answer", "text": "Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, in Chrome, Microsoft Edge and other Chromium-based browsers. On videos whose subtitles are burned into the picture, as on most of bilibili, Subtwin can read them from the video. You can also load your own SRT or VTT subtitle file." } },
+        { "@type": "Question", "name": "Which streaming sites does Subtwin work on?", "acceptedAnswer": { "@type": "Answer", "text": "Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, and, once you switch them on in Settings, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram and Facebook. It runs in Chrome, Microsoft Edge and other Chromium-based browsers. On videos whose subtitles are burned into the picture, as on most of bilibili, Subtwin can read them from the video. You can also load your own SRT or VTT subtitle file." } },
+        { "@type": "Question", "name": "Does Subtwin work on live videos?", "acceptedAnswer": { "@type": "Answer", "text": "No. Live subtitles are not supported. On a live stream Subtwin says so and waits, and it works as usual once the recording is up." } },
         { "@type": "Question", "name": "Can I learn Chinese with Netflix using Subtwin?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subtwin shows the Chinese line with pinyin above the words you have not learned yet, your own language underneath, and a word card with reading, meaning and character parts when you hover a word." } },
         { "@type": "Question", "name": "Which languages can I learn?", "acceptedAnswer": { "@type": "Answer", "text": "Subtitles can be translated into 86 languages. Readings over words work offline for Chinese, Japanese kana, Korean, Russian, Ukrainian, Greek, Hindi, Bengali, Tamil, Georgian, Armenian and Amharic, and through a free dictionary for Arabic, Hebrew, Thai and Japanese kanji." } },
         { "@type": "Question", "name": "Do I need my own AI or API key?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free translation engines work without a key. If you prefer, you can add your own translation and voice providers, such as DeepSeek, Gemini, DeepL, ElevenLabs, Speechify or Fish Audio, and switch between them at any time." } },
@@ -81,13 +82,13 @@
     <span>Subtwin</span>
   </a>
   <nav>
-    <a href="#new">New in 1.9</a>
+    <a href="#new">New in 1.10</a>
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
     <a class="gh" href="https://github.com/onyxtide/Subtwin" rel="noopener" aria-label="Subtwin on GitHub" title="Subtwin on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
-    <a class="pill" href="#support">Support</a>
+    <a class="pill" href="#support"><svg class="pxheart" viewBox="0 0 11 10" width="13" height="12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 1h2v1h1v1h1V2h1V1h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path fill="#ffd9d3" d="M2 3h2v1H3v1H2z"/></svg>Support</a>
   </nav>
 </header>
 
@@ -96,12 +97,12 @@
 <section class="hero">
   <div class="hero-text">
     <h1><span class="nw">Watch what you love.</span><br><span class="u-coral">Learn</span> the <span class="u-teal">language</span> while you do.</h1>
-    <p class="lede">Subtwin adds dual subtitles to <strong>Netflix</strong>, <strong>YouTube</strong>, <strong>Crunchyroll</strong>, <strong>Prime Video</strong>, <strong>Disney+</strong>, <strong>Vimeo</strong> and <strong>bilibili</strong>: the original line and your own language together. Readings over the words you do not know yet, word cards when you hover, and a voice that reads each line at the speed of the video.</p>
+    <p class="lede">Subtwin adds dual subtitles to <strong>Netflix</strong>, <strong>YouTube</strong>, <strong>Crunchyroll</strong>, <strong>Prime Video</strong>, <strong>Disney+</strong>, <strong>HBO Max</strong> and eight more sites: the original line and your own language together. Readings over the words you do not know yet, word cards when you hover, and a voice that reads each line at the speed of the video.</p>
     <div class="cta">
       <a class="btn primary" href="https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd" rel="noopener">Add to Chrome, it's free</a>
       <a class="gh textlink" href="https://github.com/onyxtide/Subtwin" rel="noopener" aria-label="Subtwin on GitHub" title="Subtwin on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>Source on GitHub</span></a>
     </div>
-    <p class="fine">On the Chrome Web Store, version 1.9. Free and open source. Works in Chrome, Edge and other Chromium browsers.</p>
+    <p class="fine">On the Chrome Web Store, version 1.10. Free and open source. Works in Chrome, Edge and other Chromium browsers.</p>
   </div>
 
   <figure class="demo" aria-label="Example of Subtwin dual subtitles">
@@ -129,6 +130,27 @@
 </section>
 
 <section id="new" class="whatsnew">
+  <div class="sec-head">
+    <h2>New in 1.10</h2>
+    <p>December 2026. Seven more sites, each one off until you want it.</p>
+  </div>
+  <ul class="feats plain">
+    <li><h3>HBO Max, MUBI and Cinobo</h3><p>Turn the subtitles on in the player and Subtwin reads them as text: dual lines, readings and word cards like on Netflix.</p></li>
+    <li><h3>MasterClass</h3><p>The player's own subtitles, with your language underneath.</p></li>
+    <li><h3>X and Facebook</h3><p>The video's own captions, often automatic. Captions that are part of the picture can be read as well.</p></li>
+    <li><h3>Instagram</h3><p>Instagram gives no caption file, so Subtwin reads the captions inside the picture, once you turn that on in the player menu.</p></li>
+    <li><h3>You decide where</h3><p>Switch a site on in Settings, Sites, or in the popup while you are on it. Chrome asks you once per site, and Subtwin never touches a site you did not switch on.</p></li>
+    <li><h3>Upright videos</h3><p>Captions in tall videos sit higher and are smaller. The picture reader now has an area of its own for them and reads small lines there too.</p></li>
+    <li><h3>Live videos say so</h3><p>On a live stream Subtwin now tells you that live subtitles are not supported. It works again once the recording is up.</p></li>
+  </ul>
+  <p class="fine">Facebook was checked on the real site. The others were checked on imitation pages built like their players, so if something is off, write to <a href="mailto:bugs@subtwin.stream">bugs@subtwin.stream</a>.</p>
+  <figure class="shot">
+    <img src="/sites.webp" width="1240" height="1525" loading="lazy" alt="The Sites page in Subtwin's settings: YouTube, Netflix, Prime Video, Disney+, Crunchyroll, Vimeo and bilibili ready to use, and HBO Max, MUBI, Cinobo, MasterClass, X, Instagram and Facebook each with a switch">
+    <figcaption>Settings, Sites: switch on the ones you use.</figcaption>
+  </figure>
+</section>
+
+<section id="new19" class="whatsnew">
   <div class="sec-head">
     <h2>New in 1.9</h2>
     <p>December 2026. The words you save now come back until you know them.</p>
@@ -203,8 +225,8 @@
     </li>
     <li>
       <span class="n">02</span>
-      <h3>Seven sites, one extension <span class="new">New in 1.8</span></h3>
-      <p>Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, and subtitles burned into the picture too. Drag the subtitles anywhere, resize them, or load your own SRT or VTT file when a show has none in your language.</p>
+      <h3>Fourteen sites, one extension <span class="new">New in 1.10</span></h3>
+      <p>Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili from the start. HBO Max, MUBI, Cinobo, MasterClass, X, Instagram and Facebook when you switch them on. Subtitles burned into the picture too. Drag the subtitles anywhere, resize them, or load your own SRT or VTT file when a show has none in your language.</p>
     </li>
     <li>
       <span class="n">03</span>
@@ -251,8 +273,15 @@
 <section id="fixes" class="fixes">
   <div class="sec-head">
     <h2>Latest fixes</h2>
-    <p>What 1.9.0 brings, and below it the fixes in 1.8, 1.7 and 1.6.</p>
+    <p>What 1.10.0 fixes, and below it the fixes in 1.9, 1.8, 1.7 and 1.6.</p>
   </div>
+  <ul class="fixlist">
+    <li><strong>Fetched voices and models stay.</strong> The voices of Grok Voice and other speech services, and the models of translation services, no longer disappear when you change the language pair or the service, or open Settings again.</li>
+    <li><strong>Live channel addresses.</strong> A youtube.com/@channel/live address is recognised as the video it shows.</li>
+    <li><strong>Review link.</strong> "Write a review" in the popup opens Subtwin's own page in the Chrome Web Store.</li>
+  </ul>
+  <details class="earlier">
+    <summary>Fixes in 1.9</summary>
   <ul class="fixlist">
     <li><strong>The line you are watching goes first.</strong> With your own AI model, the line on screen no longer waits behind lines translated ahead, a download or a summary.</li>
     <li><strong>A failed line is asked again.</strong> When the translation service stumbles, the line on screen is tried again while it stays there.</li>
@@ -262,6 +291,7 @@
     <li><strong>A clearer popup.</strong> The preview shows the two languages you picked and stays in view while you style the lines.</li>
     <li><strong>Tidier settings.</strong> Getting started asks for both languages, long word lists open faster, and the keyboard keeps its place in them.</li>
   </ul>
+  </details>
   <details class="earlier">
     <summary>New and fixed in 1.8.6, 1.8.5 and 1.8.4</summary>
   <ul class="fixlist">
@@ -345,7 +375,11 @@
     </details>
     <details>
       <summary>Which streaming sites does it work on?</summary>
-      <p>Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, in Chrome, Microsoft Edge and other Chromium-based browsers. On videos whose subtitles are burned into the picture, as on most of bilibili, Subtwin can read them from the video. You can also load your own SRT or VTT subtitle file.</p>
+      <p>Netflix, YouTube, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, and, once you switch them on in Settings, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram and Facebook. It runs in Chrome, Microsoft Edge and other Chromium-based browsers. On videos whose subtitles are burned into the picture, as on most of bilibili, Subtwin can read them from the video. You can also load your own SRT or VTT subtitle file.</p>
+    </details>
+    <details>
+      <summary>Does it work on live videos?</summary>
+      <p>No. Live subtitles are not supported. On a live stream Subtwin says so and waits, and it works as usual once the recording is up.</p>
     </details>
     <details>
       <summary>Can I learn Chinese with Netflix using Subtwin?</summary>
@@ -377,7 +411,7 @@
   </div>
   <ul class="addresses">
     <li class="a-bug">
-      <a class="addr" href="mailto:bugs@subtwin.stream?subject=Bug%20report&amp;body=Site%20(YouTube%2C%20Netflix%2C%20Crunchyroll%2C%20Prime%20Video%2C%20Disney%2B%2C%20Vimeo%2C%20bilibili)%3A%0ALink%20to%20the%20video%3A%0AWhat%20happened%3A%0AWhat%20you%20expected%3A%0ABrowser%20and%20version%3A%0A"><span class="local">bugs</span><span class="at">@subtwin.stream</span></a>
+      <a class="addr" href="mailto:bugs@subtwin.stream?subject=Bug%20report&amp;body=Site%20(YouTube%2C%20Netflix%2C%20Crunchyroll%2C%20Prime%20Video%2C%20Disney%2B%2C%20Vimeo%2C%20bilibili%2C%20HBO%20Max%2C%20MUBI%2C%20Cinobo%2C%20MasterClass%2C%20X%2C%20Instagram%2C%20Facebook)%3A%0ALink%20to%20the%20video%3A%0AWhat%20happened%3A%0AWhat%20you%20expected%3A%0ABrowser%20and%20version%3A%0A"><span class="local">bugs</span><span class="at">@subtwin.stream</span></a>
       <span class="what">Something broke or looks wrong. A link to the video and a screenshot help a lot.</span>
       <button type="button" class="copy" data-copy="bugs@subtwin.stream">Copy</button>
     </li>
@@ -395,8 +429,13 @@
 </section>
 
 <section id="support" class="support">
-  <h2>Free, and staying that way</h2>
-  <p>No paid tier and no ads. If Subtwin helps you learn, you can <a href="https://ko-fi.com/mariokade" rel="noopener" target="_blank">buy me a coffee on Ko-fi</a> or <a href="https://www.paypal.com/biz/profile/marioathanasiou" rel="noopener" target="_blank">donate with PayPal</a>. Thank you.</p>
+  <h2><svg class="pxheart" viewBox="0 0 11 10" width="44" height="40" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 1h2v1h1v1h1V2h1V1h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1V2h1z"/><path fill="#ffd9d3" d="M2 3h2v1H3v1H2z"/></svg>Support Subtwin</h2>
+  <p>Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support its development with a small donation. Streaming sites change their players without warning, and your support keeps the fixes coming.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://ko-fi.com/mariokade" rel="noopener" target="_blank">Buy a coffee on Ko-fi</a>
+    <a class="btn second" href="https://www.paypal.com/donate/?hosted_button_id=WET87U6YLULZG" rel="noopener" target="_blank">Donate with PayPal</a>
+  </div>
+  <p class="fine">No money needed: <a href="https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd/reviews" rel="noopener" target="_blank">a review in the Chrome Web Store</a> helps other learners find it.</p>
 </section>
 
 </main>
@@ -404,7 +443,7 @@
 <footer>
   <p>© 2026 Subtwin · <a href="https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd" rel="noopener">Chrome Web Store</a> · <a href="/privacy">Privacy</a> · <a href="mailto:hello@subtwin.stream">hello@subtwin.stream</a> · <a class="gh" href="https://github.com/onyxtide/Subtwin" rel="noopener" aria-label="Subtwin on GitHub" title="Subtwin on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></p>
   <p class="fine">Word data: <a href="https://en.wiktionary.org/" rel="noopener">Wiktionary</a> (CC BY-SA 4.0), <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a> by EDRDG (CC BY-SA 4.0, via <a href="https://kanjiapi.dev/" rel="noopener">kanjiapi.dev</a>), <a href="https://tatoeba.org/" rel="noopener">Tatoeba</a> (CC BY 2.0 FR) and <a href="https://github.com/drkameleon/complete-hsk-vocabulary" rel="noopener">Complete HSK Vocabulary</a> (MIT).</p>
-  <p class="fine">Subtwin started as a fork of the MIT-licensed <a href="https://github.com/Gythiro/yt-dual-subs" rel="noopener">Dual Subtitles for YouTube</a> by Gythiro. It is an independent project and is not affiliated with YouTube, Netflix, Crunchyroll, Amazon, Disney, Vimeo, bilibili or Google.</p>
+  <p class="fine">Subtwin started as a fork of the MIT-licensed <a href="https://github.com/Gythiro/yt-dual-subs" rel="noopener">Dual Subtitles for YouTube</a> by Gythiro. It is an independent project and is not affiliated with YouTube, Netflix, Crunchyroll, Amazon, Disney, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Meta or Google.</p>
 </footer>
 
 <script src="/demo.js" defer></script>

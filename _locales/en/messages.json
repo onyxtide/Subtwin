@@ -9,7 +9,7 @@
     "message": "Dual subtitles for language learning"
   },
   "disclaimer": {
-    "message": "Not affiliated with YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili or Google."
+    "message": "Not affiliated with YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook or Google."
   },
   "enableTitle": {
     "message": "Enable / disable"
@@ -630,7 +630,7 @@
     "message": "Guessed from your browser's language preferences when the extension was installed. Change it here if the guess is wrong: the popup can change it any time."
   },
   "aboutBlurb": {
-    "message": "Subtwin shows the original line and your translation together on YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili, with pinyin, a list of words you know and Spoken Captions, so you learn while you watch. Open source, free, no ads."
+    "message": "Subtwin shows the original line and your translation together on YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo and bilibili, with pinyin, a list of words you know and Spoken Captions, so you learn while you watch. Open source, free, no ads."
   },
   "aboutPrivacy": {
     "message": "The extension has no server of ours and collects no statistics. Subtitle text goes only to services you chose: the translation service you pick and, if you turn them on, the speech provider for Spoken Captions and the provider you set up for summaries. With your own key, the key is stored on this computer only."
@@ -2194,5 +2194,138 @@
   },
   "pracHint": {
     "message": "Each right answer makes the wait before the next one longer: 1, 2, 4, 8, 16, then 32 days. Keys: Space shows the answer, 1 is Again, 2 is Got it, 3 marks the word as known."
+  },
+  "optNavSites": {
+    "message": "Sites"
+  },
+  "sitesIntro": {
+    "message": "Where Subtwin works. Switch on the sites you use."
+  },
+  "sitesAlways": {
+    "message": "Ready to use"
+  },
+  "sitesMore": {
+    "message": "More sites"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome asks for your permission once per site. Subtwin works only with the videos there and their subtitles."
+  },
+  "siteHowPlayer": {
+    "message": "Reads the subtitles the player shows. Turn them on in the player first.",
+    "description": "Under HBO Max, MUBI, Cinobo and MasterClass in Settings, Sites"
+  },
+  "siteHowOwn": {
+    "message": "Uses the video's own captions. Captions inside the picture can be read too, from the player menu.",
+    "description": "Under X and Facebook in Settings, Sites"
+  },
+  "siteHowPicture": {
+    "message": "Reads captions inside the picture. Turn that on in the player menu.",
+    "description": "Under Instagram in Settings, Sites"
+  },
+  "siteRefused": {
+    "message": "Chrome did not give access to $SITE$, so it stays off.",
+    "description": "Settings, Sites. $SITE$ = HBO Max, X, Instagram...",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin is on for $SITE$. Reload pages that are already open.",
+    "description": "$SITE$ = HBO Max, X, Instagram...",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin is off for $SITE$.",
+    "description": "$SITE$ = HBO Max, X, Instagram...",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin can work on $SITE$ too. Chrome asks you once, then the page reloads.",
+    "description": "Popup, on a site that is not switched on yet. $SITE$ = its name",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Reload the page"
+  },
+  "siteOnBtn": {
+    "message": "Turn on for $SITE$",
+    "description": "Popup button. $SITE$ = the name of the site",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "This is a live video. Subtwin doesn't support live subtitles. It works again once the recording is up.",
+    "description": "On a live YouTube video (player notice and popup)"
+  },
+  "menuSrcLive": {
+    "message": "Live video: not supported",
+    "description": "Player menu, the line that says where the subtitles come from"
+  },
+  "supportIntro": {
+    "message": "No ads, no account, no paid version."
+  },
+  "supportKofiBtn": {
+    "message": "Buy a coffee on Ko-fi",
+    "description": "Button to ko-fi.com"
+  },
+  "supportPaypalBtn": {
+    "message": "Donate with PayPal",
+    "description": "Button to the PayPal donation page"
+  },
+  "supportPay": {
+    "message": "One time, any amount. The payment happens on Ko-fi or PayPal, never inside Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "What your support does"
+  },
+  "supportWhy1": {
+    "message": "It keeps Subtwin working. Streaming sites change their players without warning, and every change needs a fix."
+  },
+  "supportWhy2": {
+    "message": "It brings what people ask for: more sites, more languages, better ways to learn from a line."
+  },
+  "supportWhy3": {
+    "message": "It keeps everything open to everyone. There is no paid version, and nothing is locked."
+  },
+  "supportFreeTitle": {
+    "message": "No money needed"
+  },
+  "supportFree": {
+    "message": "A review in the Chrome Web Store helps other learners find Subtwin. So does telling a friend who is learning a language."
+  },
+  "supportReview": {
+    "message": "Write a review"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Show only the built-in voices"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Fetch every voice your key can use"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Your key offers $N$ voices. They work in every language and stay in this list.",
+    "description": "$N$ = how many voices",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

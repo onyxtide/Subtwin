@@ -9,7 +9,7 @@
     "message": "Двоструки титлови за учење језика"
   },
   "disclaimer": {
-    "message": "Није повезано са YouTube-ом, Netflix-ом, Crunchyroll-ом, Prime Video-ом, Disney+-ом, Vimeo-ом, bilibili-јем ни Google-ом."
+    "message": "Није повезано са YouTube-ом, Netflix-ом, Crunchyroll-ом, Prime Video-ом, Disney+-ом, Vimeo-ом, bilibili-јем, HBO Max-ом, MUBI-јем, Cinobo-ом, MasterClass-ом, X-ом, Instagram-ом, Facebook-ом ни Google-ом."
   },
   "enableTitle": {
     "message": "Укључи / искључи"
@@ -630,7 +630,7 @@
     "message": "Погођен из језичких подешавања прегледача при инсталацији проширења. Промени овде ако погодак није тачан: у прозорчету га можеш мењати било када."
   },
   "aboutBlurb": {
-    "message": "Subtwin приказује изворни ред и ваш превод заједно на YouTube-у, Netflix-у, Crunchyroll-у, Prime Video-у, Disney+-у, Vimeo-у и bilibili-ју, уз пинјин, списак речи које знате и читање наглас, па учите док гледате. Отворени код, бесплатно, без огласа."
+    "message": "Subtwin приказује изворни ред и ваш превод заједно на YouTube-у, Netflix-у, Crunchyroll-у, Prime Video-у, Disney+-у, HBO Max-у, MUBI-ју, Cinobo-у, MasterClass-у, X-у, Instagram-у, Facebook-у, Vimeo-у и bilibili-ју, уз пинјин, списак речи које знате и читање наглас, па учите док гледате. Отворени код, бесплатно, без огласа."
   },
   "aboutPrivacy": {
     "message": "Проширење нема наш сервер и не прикупља статистику. Текст титлова иде само услугама које изабереш: услузи превода коју одабереш и, ако их укључиш, провајдеру говора за читање наглас и провајдеру ког подесиш за резимее. Са сопственим кључем, кључ се чува само на овом рачунару."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Сваки тачан одговор продужава чекање до следећег пута: 1, 2, 4, 8, 16, затим 32 дана. Тастери: размак приказује одговор, 1 је „Поново“, 2 је „Знам“, 3 означава реч као познату."
+  },
+  "optNavSites": {
+    "message": "Сајтови"
+  },
+  "sitesIntro": {
+    "message": "Где Subtwin ради. Укључи сајтове које користиш."
+  },
+  "sitesAlways": {
+    "message": "Спремно за коришћење"
+  },
+  "sitesMore": {
+    "message": "Још сајтова"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome те за сваки сајт једном пита за дозволу. Subtwin тамо ради само са видео снимцима и њиховим титловима."
+  },
+  "siteHowPlayer": {
+    "message": "Чита титлове које приказује плејер. Прво их укључи у плејеру."
+  },
+  "siteHowOwn": {
+    "message": "Користи титлове самог видеа. И титлови у слици могу да се читају, из менија плејера."
+  },
+  "siteHowPicture": {
+    "message": "Чита титлове у слици. Укључи то у менију плејера."
+  },
+  "siteRefused": {
+    "message": "Chrome није дао приступ за $SITE$, па остаје искључено.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin је укључен за $SITE$. Поново учитај странице које су већ отворене.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin је искључен за $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin може да ради и на $SITE$. Chrome те пита једном, а затим се страница поново учита.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Поново учитај страницу"
+  },
+  "siteOnBtn": {
+    "message": "Укључи за $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Ово је пренос уживо. Subtwin не подржава титлове уживо. Поново ће радити када снимак буде доступан."
+  },
+  "menuSrcLive": {
+    "message": "Пренос уживо: није подржано"
+  },
+  "supportIntro": {
+    "message": "Без реклама, без налога, без плаћене верзије."
+  },
+  "supportKofiBtn": {
+    "message": "Части кафом на Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Донирај преко PayPal-а"
+  },
+  "supportPay": {
+    "message": "Једном, било који износ. Плаћање се обавља на Ko-fi или PayPal-у, никад у самом Subtwin-у."
+  },
+  "supportWhyTitle": {
+    "message": "Шта чини твоја подршка"
+  },
+  "supportWhy1": {
+    "message": "Одржава Subtwin у раду. Стриминг сајтови мењају плејере без упозорења, а свака промена тражи поправку."
+  },
+  "supportWhy2": {
+    "message": "Доноси оно што људи траже: више сајтова, више језика, боље начине да се учи из једног реда."
+  },
+  "supportWhy3": {
+    "message": "Држи све отвореним за свакога. Нема плаћене верзије и ништа није закључано."
+  },
+  "supportFreeTitle": {
+    "message": "Можеш да помогнеш и без новца"
+  },
+  "supportFree": {
+    "message": "Рецензија у Chrome веб-продавници помаже другима да нађу Subtwin. Помаже и ако кажеш пријатељу који учи језик."
+  },
+  "supportReview": {
+    "message": "Напиши рецензију"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Прикажи само уграђене гласове"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Преузми све гласове твог кључа"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Број гласова које нуди твој кључ: $N$. Раде на свим језицима и остају на овој листи.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

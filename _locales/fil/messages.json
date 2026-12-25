@@ -9,7 +9,7 @@
     "message": "Dobleng subtitle para sa pag-aaral ng wika"
   },
   "disclaimer": {
-    "message": "Hindi kaanib ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili o Google."
+    "message": "Hindi kaanib ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook o Google."
   },
   "enableTitle": {
     "message": "I-on / i-off"
@@ -630,7 +630,7 @@
     "message": "Hinulaan mula sa language preferences ng browser mo nang i-install ang extension. Palitan dito kung mali ang hula: puwedeng palitan anumang oras sa popup."
   },
   "aboutBlurb": {
-    "message": "Ipinapakita ng Subtwin nang magkasama ang orihinal na linya at ang iyong salin sa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili, may pinyin, listahan ng mga salitang alam mo at pagbasa nang malakas, para matuto ka habang nanonood. Open source, libre, walang ads."
+    "message": "Ipinapakita ng Subtwin nang magkasama ang orihinal na linya at ang iyong salin sa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo at bilibili, may pinyin, listahan ng mga salitang alam mo at pagbasa nang malakas, para matuto ka habang nanonood. Open source, libre, walang ads."
   },
   "aboutPrivacy": {
     "message": "Walang sariling server ang extension at walang kinokolektang istatistika. Pumupunta lang ang teksto ng subtitle sa mga serbisyong pinili mo: ang serbisyo ng pagsasalin na pinili mo at, kung i-on mo, ang speech provider para sa pagbasa nang malakas at ang provider na naka-set mo para sa mga buod. Sa sarili mong key, sa computer na 'to lang naka-store ang key."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Bawat tamang sagot ay nagpapahaba ng hintay bago ang susunod: 1, 2, 4, 8, 16, at 32 araw. Mga key: ipinapakita ng Space ang sagot, 1 ay \"Ulitin\", 2 ay \"Alam ko\", at minamarkahan ng 3 ang salita bilang alam na."
+  },
+  "optNavSites": {
+    "message": "Mga site"
+  },
+  "sitesIntro": {
+    "message": "Kung saan gumagana ang Subtwin. I-on ang mga site na ginagamit mo."
+  },
+  "sitesAlways": {
+    "message": "Handa nang gamitin"
+  },
+  "sitesMore": {
+    "message": "Iba pang site"
+  },
+  "sitesMoreHint": {
+    "message": "Isang beses humihingi ng pahintulot ang Chrome sa bawat site. Mga video lang doon at ang subtitle nila ang ginagamit ng Subtwin."
+  },
+  "siteHowPlayer": {
+    "message": "Binabasa ang subtitle na ipinapakita ng player. I-on muna ito sa player."
+  },
+  "siteHowOwn": {
+    "message": "Ginagamit ang sariling subtitle ng video. Puwede ring basahin ang subtitle na nasa larawan, mula sa menu ng player."
+  },
+  "siteHowPicture": {
+    "message": "Binabasa ang subtitle na nasa larawan. I-on ito sa menu ng player."
+  },
+  "siteRefused": {
+    "message": "Hindi nagbigay ng access ang Chrome sa $SITE$, kaya nananatili itong naka-off.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Naka-on ang Subtwin para sa $SITE$. I-reload ang mga page na bukas na.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Naka-off ang Subtwin para sa $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Puwede ring gumana ang Subtwin sa $SITE$. Isang beses magtatanong ang Chrome, saka magre-reload ang page.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "I-reload ang page"
+  },
+  "siteOnBtn": {
+    "message": "I-on para sa $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Live na video ito. Hindi sinusuportahan ng Subtwin ang live na subtitle. Gagana ulit ito kapag nai-post na ang recording."
+  },
+  "menuSrcLive": {
+    "message": "Live na video: hindi sinusuportahan"
+  },
+  "supportIntro": {
+    "message": "Walang ads, walang account, walang bayad na bersyon."
+  },
+  "supportKofiBtn": {
+    "message": "Mag-treat ng kape sa Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Mag-donate gamit ang PayPal"
+  },
+  "supportPay": {
+    "message": "Isang beses, kahit magkano. Sa Ko-fi o PayPal ang bayad, hindi kailanman sa loob ng Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Ano ang nagagawa ng suporta mo"
+  },
+  "supportWhy1": {
+    "message": "Pinananatili nitong gumagana ang Subtwin. Nagbabago ang player ng mga streaming site nang walang babala, at bawat pagbabago ay kailangang ayusin."
+  },
+  "supportWhy2": {
+    "message": "Dinadala nito ang hinihiling ng mga tao: mas maraming site, mas maraming wika, mas magandang paraan para matuto sa isang linya."
+  },
+  "supportWhy3": {
+    "message": "Pinananatili nitong bukas ang lahat para sa lahat. Walang bayad na bersyon, at walang naka-lock."
+  },
+  "supportFreeTitle": {
+    "message": "Hindi kailangan ng pera"
+  },
+  "supportFree": {
+    "message": "Nakakatulong ang review sa Chrome Web Store para mahanap ng iba ang Subtwin. Ganoon din ang pagsasabi sa kaibigang nag-aaral ng wika."
+  },
+  "supportReview": {
+    "message": "Magsulat ng review"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Ipakita lang ang mga built-in na boses"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Kunin ang lahat ng boses ng key mo"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "May $N$ boses ang key mo. Gumagana ang mga ito sa bawat wika at mananatili sa listahang ito.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

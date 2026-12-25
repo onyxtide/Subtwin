@@ -9,7 +9,7 @@
     "message": "Subtitel ganda untuk belajar bahasa"
   },
   "disclaimer": {
-    "message": "Tidak terafiliasi dengan YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili atau Google."
+    "message": "Tidak terafiliasi dengan YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook atau Google."
   },
   "enableTitle": {
     "message": "Nyala / mati"
@@ -630,7 +630,7 @@
     "message": "Ditebak dari preferensi bahasa browser kamu saat ekstensi dipasang. Ubah di sini kalau tebakannya salah: popup bisa mengubahnya kapan saja."
   },
   "aboutBlurb": {
-    "message": "Subtwin menampilkan baris asli dan terjemahan Anda bersamaan di YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili, dengan pinyin, daftar kata yang sudah Anda kenal, dan bacakan, sehingga Anda belajar sambil menonton. Sumber terbuka, gratis, tanpa iklan."
+    "message": "Subtwin menampilkan baris asli dan terjemahan Anda bersamaan di YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo, dan bilibili, dengan pinyin, daftar kata yang sudah Anda kenal, dan bacakan, sehingga Anda belajar sambil menonton. Sumber terbuka, gratis, tanpa iklan."
   },
   "aboutPrivacy": {
     "message": "Ekstensi ini tidak punya server kami dan tidak mengumpulkan statistik. Teks subtitle hanya ke layanan yang kamu pilih: layanan terjemahan yang kamu pilih dan, kalau kamu nyalakan, penyedia suara untuk takarir lisan serta penyedia yang kamu setel untuk ringkasan. Dengan kunci kamu, kuncinya hanya disimpan di komputer ini."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Setiap jawaban benar memperpanjang jeda sampai berikutnya: 1, 2, 4, 8, 16, lalu 32 hari. Tombol: Spasi menampilkan jawaban, 1 adalah \"Lagi\", 2 adalah \"Sudah tahu\", 3 menandai kata sebagai sudah dikenal."
+  },
+  "optNavSites": {
+    "message": "Situs"
+  },
+  "sitesIntro": {
+    "message": "Tempat Subtwin bekerja. Aktifkan situs yang Anda gunakan."
+  },
+  "sitesAlways": {
+    "message": "Siap digunakan"
+  },
+  "sitesMore": {
+    "message": "Situs lainnya"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome meminta izin satu kali untuk setiap situs. Di sana Subtwin hanya bekerja dengan video dan subtitle-nya."
+  },
+  "siteHowPlayer": {
+    "message": "Membaca subtitle yang ditampilkan pemutar. Nyalakan dulu di pemutar."
+  },
+  "siteHowOwn": {
+    "message": "Memakai subtitle milik video itu sendiri. Subtitle di dalam gambar juga bisa dibaca, dari menu pemutar."
+  },
+  "siteHowPicture": {
+    "message": "Membaca subtitle di dalam gambar. Nyalakan di menu pemutar."
+  },
+  "siteRefused": {
+    "message": "Chrome tidak memberi akses ke $SITE$, jadi tetap nonaktif.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin aktif untuk $SITE$. Muat ulang halaman yang sudah terbuka.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin nonaktif untuk $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin juga bisa bekerja di $SITE$. Chrome bertanya sekali, lalu halaman dimuat ulang.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Muat ulang halaman"
+  },
+  "siteOnBtn": {
+    "message": "Aktifkan untuk $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Ini video siaran langsung. Subtwin tidak mendukung subtitle siaran langsung. Subtwin bekerja lagi setelah rekamannya tersedia."
+  },
+  "menuSrcLive": {
+    "message": "Siaran langsung: tidak didukung"
+  },
+  "supportIntro": {
+    "message": "Tanpa iklan, tanpa akun, tanpa versi berbayar."
+  },
+  "supportKofiBtn": {
+    "message": "Traktir kopi di Ko-fi"
+  },
+  "supportPaypalBtn": {
+    "message": "Donasi dengan PayPal"
+  },
+  "supportPay": {
+    "message": "Sekali saja, berapa pun. Pembayaran dilakukan di Ko-fi atau PayPal, tidak pernah di dalam Subtwin."
+  },
+  "supportWhyTitle": {
+    "message": "Manfaat dukungan Anda"
+  },
+  "supportWhy1": {
+    "message": "Menjaga Subtwin tetap berfungsi. Situs streaming mengubah pemutarnya tanpa pemberitahuan, dan setiap perubahan perlu perbaikan."
+  },
+  "supportWhy2": {
+    "message": "Menghadirkan yang diminta orang: lebih banyak situs, lebih banyak bahasa, cara yang lebih baik untuk belajar dari satu baris."
+  },
+  "supportWhy3": {
+    "message": "Menjaga semuanya terbuka untuk semua orang. Tidak ada versi berbayar, dan tidak ada yang dikunci."
+  },
+  "supportFreeTitle": {
+    "message": "Tanpa uang pun bisa"
+  },
+  "supportFree": {
+    "message": "Ulasan di Chrome Web Store membantu pelajar lain menemukan Subtwin. Begitu juga memberi tahu teman yang sedang belajar bahasa."
+  },
+  "supportReview": {
+    "message": "Tulis ulasan"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Tampilkan hanya suara bawaan"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "Ambil semua suara dari kunci Anda"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "Kunci Anda menyediakan $N$ suara. Semuanya berfungsi di setiap bahasa dan tetap ada di daftar ini.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

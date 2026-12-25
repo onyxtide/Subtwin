@@ -9,7 +9,7 @@
     "message": "Kettős feliratok nyelvtanuláshoz"
   },
   "disclaimer": {
-    "message": "Nem áll kapcsolatban a YouTube-bal, a Netflixszel, a Crunchyrollal, a Prime Videóval, a Disney+-szal, a Vimeóval, a bilibilivel vagy a Google-lel."
+    "message": "Nem áll kapcsolatban a YouTube-bal, a Netflixszel, a Crunchyrollal, a Prime Videóval, a Disney+-szal, a Vimeóval, a bilibilivel, az HBO Maxszal, a MUBI-val, a Cinobóval, a MasterClasszal, az X-szel, az Instagrammal, a Facebookkal vagy a Google-lel."
   },
   "enableTitle": {
     "message": "Be / ki"
@@ -630,7 +630,7 @@
     "message": "A bővítmény telepítésekor a böngésződ nyelvi beállításaiból tippelte. Itt módosítsd, ha a tipp hibás: a popup bármikor átállíthatja."
   },
   "aboutBlurb": {
-    "message": "A Subtwin együtt mutatja az eredeti sort és a fordításodat a YouTube-on, a Netflixen, a Crunchyrollon, a Prime Videón, a Disney+-on, a Vimeón és a bilibilin, pinjinnel, az ismert szavaid listájával és felolvasott feliratoksal, így nézés közben tanulsz. Nyílt forráskódú, ingyenes, reklámmentes."
+    "message": "A Subtwin együtt mutatja az eredeti sort és a fordításodat a YouTube-on, a Netflixen, a Crunchyrollon, a Prime Videón, a Disney+-on, az HBO Maxon, a MUBI-n, a Cinobón, a MasterClasson, az X-en, az Instagramon, a Facebookon, a Vimeón és a bilibilin, pinjinnel, az ismert szavaid listájával és felolvasott feliratoksal, így nézés közben tanulsz. Nyílt forráskódú, ingyenes, reklámmentes."
   },
   "aboutPrivacy": {
     "message": "A bővítménynek nincs saját szerverünk, és nem gyűjt statisztikát. A felirat szövege csak a választott szolgáltatásokhoz megy: a fordítószolgáltatáshoz, amit kiválasztasz, és ha bekapcsolod őket, a felolvasott feliratok hangszolgáltatójához és az összefoglalóhoz beállított szolgáltatóhoz. Saját kulccsal a kulcs csak ezen a számítógépen tárolódik."
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "Minden helyes válasz megnöveli a következőig tartó várakozást: 1, 2, 4, 8, 16, majd 32 nap. Billentyűk: a szóköz megmutatja a választ, az 1 az „Újra”, a 2 a „Tudtam”, a 3 ismertnek jelöli a szót."
+  },
+  "optNavSites": {
+    "message": "Webhelyek"
+  },
+  "sitesIntro": {
+    "message": "Itt működik a Subtwin. Kapcsold be a webhelyeket, amelyeket használsz."
+  },
+  "sitesAlways": {
+    "message": "Azonnal használható"
+  },
+  "sitesMore": {
+    "message": "További webhelyek"
+  },
+  "sitesMoreHint": {
+    "message": "A Chrome webhelyenként egyszer kér engedélyt. A Subtwin ott csak a videókkal és a felirataikkal dolgozik."
+  },
+  "siteHowPlayer": {
+    "message": "A lejátszó által mutatott feliratot olvassa. Előbb kapcsold be a lejátszóban."
+  },
+  "siteHowOwn": {
+    "message": "A videó saját feliratát használja. A képbe égetett feliratok is olvashatók a lejátszó menüjéből."
+  },
+  "siteHowPicture": {
+    "message": "A képbe égetett feliratokat olvassa. Kapcsold be a lejátszó menüjében."
+  },
+  "siteRefused": {
+    "message": "A Chrome nem adott hozzáférést ehhez: $SITE$, ezért kikapcsolva marad.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "A Subtwin be van kapcsolva itt: $SITE$. Töltsd újra a már nyitott oldalakat.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "A Subtwin ki van kapcsolva itt: $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "A Subtwin itt is működhet: $SITE$. A Chrome egyszer megkérdez, aztán az oldal újratöltődik.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "Oldal újratöltése"
+  },
+  "siteOnBtn": {
+    "message": "Bekapcsolás itt: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "Ez egy élő videó. A Subtwin nem támogatja az élő feliratozást. Újra működik, amint fent van a felvétel."
+  },
+  "menuSrcLive": {
+    "message": "Élő videó: nem támogatott"
+  },
+  "supportIntro": {
+    "message": "Nincs reklám, nincs fiók, nincs fizetős változat."
+  },
+  "supportKofiBtn": {
+    "message": "Hívj meg egy kávéra a Ko-fin"
+  },
+  "supportPaypalBtn": {
+    "message": "Adományozás PayPallal"
+  },
+  "supportPay": {
+    "message": "Egyszeri, tetszőleges összeg. A fizetés a Ko-fin vagy a PayPalon történik, soha nem a Subtwinben."
+  },
+  "supportWhyTitle": {
+    "message": "Mire jó a támogatásod"
+  },
+  "supportWhy1": {
+    "message": "Működésben tartja a Subtwint. A streamingoldalak figyelmeztetés nélkül változtatják a lejátszóikat, és minden változás javítást kér."
+  },
+  "supportWhy2": {
+    "message": "Elhozza, amit az emberek kérnek: több webhelyet, több nyelvet, jobb módokat arra, hogy egy sorból tanulj."
+  },
+  "supportWhy3": {
+    "message": "Mindent nyitva tart mindenkinek. Nincs fizetős változat, és semmi sincs lezárva."
+  },
+  "supportFreeTitle": {
+    "message": "Pénz nélkül is segíthetsz"
+  },
+  "supportFree": {
+    "message": "Egy értékelés a Chrome Web Store-ban segít másoknak rátalálni a Subtwinre. Az is, ha szólsz egy barátodnak, aki nyelvet tanul."
+  },
+  "supportReview": {
+    "message": "Értékelés írása"
+  },
+  "ttsBackToBuiltin": {
+    "message": "Csak a beépített hangok"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "A kulcsodhoz tartozó összes hang lekérése"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "A kulcsod $N$ hangot kínál. Minden nyelven működnek, és ebben a listában maradnak.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

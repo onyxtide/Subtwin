@@ -9,7 +9,7 @@
     "message": "ভাষা শেখার জন্য দ্বৈত সাবটাইটেল"
   },
   "disclaimer": {
-    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili বা Google-এর সাথে যুক্ত না।"
+    "message": "YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook বা Google-এর সাথে যুক্ত না।"
   },
   "enableTitle": {
     "message": "চালু / বন্ধ"
@@ -630,7 +630,7 @@
     "message": "এক্সটেনশন ইনস্টলের সময় ব্রাউজারের ভাষা পছন্দ থেকে অনুমান। অনুমান ভুল হলে এখানে বদলাও: পপআপ থেকে যেকোনো সময় বদলানো যায়।"
   },
   "aboutBlurb": {
-    "message": "Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ও bilibili-এ মূল লাইন ও আপনার অনুবাদ একসাথে দেখায়, সঙ্গে পিনইন, জানা শব্দের তালিকা ও উচ্চস্বরে পড়া, যাতে দেখতে দেখতে শিখতে পারেন। ওপেন সোর্স, বিনামূল্যে, বিজ্ঞাপন নেই।"
+    "message": "Subtwin YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook, Vimeo ও bilibili-এ মূল লাইন ও আপনার অনুবাদ একসাথে দেখায়, সঙ্গে পিনইন, জানা শব্দের তালিকা ও উচ্চস্বরে পড়া, যাতে দেখতে দেখতে শিখতে পারেন। ওপেন সোর্স, বিনামূল্যে, বিজ্ঞাপন নেই।"
   },
   "aboutPrivacy": {
     "message": "এই এক্সটেনশনের আমাদের কোনো সার্ভার নেই, কোনো স্ট্যাটিসটিক্সও নেয় না। সাবটাইটেল টেক্সট শুধু তুমি বেছে নেওয়া সার্ভিসে যায়: যে অনুবাদ সার্ভিস বেছেছো, আর চালু করলে কথ্য ক্যাপশনর স্পিচ পরিষেবাদাতা এবং সারাংশের পরিষেবাদাতা। নিজের কী থাকলে সেটা শুধু এই কম্পিউটারেই থাকে।"
@@ -2088,5 +2088,125 @@
   },
   "pracHint": {
     "message": "প্রতিটি সঠিক উত্তরে পরের বারের অপেক্ষা বাড়ে: 1, 2, 4, 8, 16, তারপর 32 দিন। কী: স্পেস উত্তর দেখায়, 1 হলো “আবার”, 2 হলো “জানতাম”, 3 শব্দটিকে জানা হিসেবে চিহ্নিত করে।"
+  },
+  "optNavSites": {
+    "message": "সাইট"
+  },
+  "sitesIntro": {
+    "message": "Subtwin যেখানে কাজ করে। আপনি যে সাইট ব্যবহার করেন সেগুলো চালু করুন।"
+  },
+  "sitesAlways": {
+    "message": "ব্যবহারের জন্য তৈরি"
+  },
+  "sitesMore": {
+    "message": "আরও সাইট"
+  },
+  "sitesMoreHint": {
+    "message": "Chrome প্রতিটি সাইটের জন্য একবার অনুমতি চায়। Subtwin সেখানে শুধু ভিডিও আর তার সাবটাইটেল নিয়ে কাজ করে।"
+  },
+  "siteHowPlayer": {
+    "message": "প্লেয়ারে দেখানো সাবটাইটেল পড়ে। আগে প্লেয়ারে সাবটাইটেল চালু করুন।"
+  },
+  "siteHowOwn": {
+    "message": "ভিডিওর নিজস্ব সাবটাইটেল ব্যবহার করে। ছবির মধ্যের সাবটাইটেলও প্লেয়ারের মেনু থেকে পড়া যায়।"
+  },
+  "siteHowPicture": {
+    "message": "ছবির মধ্যের সাবটাইটেল পড়ে। প্লেয়ারের মেনুতে এটি চালু করুন।"
+  },
+  "siteRefused": {
+    "message": "Chrome $SITE$-এ প্রবেশের অনুমতি দেয়নি, তাই এটি বন্ধ থাকছে।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "$SITE$-এ Subtwin চালু আছে। আগে থেকে খোলা পেজগুলো আবার লোড করুন।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "$SITE$-এ Subtwin বন্ধ আছে।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin $SITE$-এও কাজ করতে পারে। Chrome একবার জিজ্ঞেস করবে, তারপর পেজ আবার লোড হবে।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "পেজ আবার লোড করুন"
+  },
+  "siteOnBtn": {
+    "message": "$SITE$-এ চালু করুন",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "এটি লাইভ ভিডিও। Subtwin লাইভ সাবটাইটেল সমর্থন করে না। রেকর্ডিং এলে আবার কাজ করবে।"
+  },
+  "menuSrcLive": {
+    "message": "লাইভ ভিডিও: সমর্থিত নয়"
+  },
+  "supportIntro": {
+    "message": "বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, পেইড সংস্করণ নেই।"
+  },
+  "supportKofiBtn": {
+    "message": "Ko-fi-তে এক কাপ কফি খাওয়ান"
+  },
+  "supportPaypalBtn": {
+    "message": "PayPal দিয়ে অনুদান দিন"
+  },
+  "supportPay": {
+    "message": "একবার, যেকোনো পরিমাণ। পেমেন্ট Ko-fi বা PayPal-এ হয়, কখনোই Subtwin-এর ভেতরে নয়।"
+  },
+  "supportWhyTitle": {
+    "message": "আপনার সহায়তা কী করে"
+  },
+  "supportWhy1": {
+    "message": "Subtwin-কে সচল রাখে। স্ট্রিমিং সাইট না জানিয়ে প্লেয়ার বদলায়, আর প্রতিটি বদলের জন্য মেরামত লাগে।"
+  },
+  "supportWhy2": {
+    "message": "মানুষ যা চায় তা নিয়ে আসে: আরও সাইট, আরও ভাষা, একটি লাইন থেকে শেখার আরও ভালো উপায়।"
+  },
+  "supportWhy3": {
+    "message": "সবকিছু সবার জন্য খোলা রাখে। পেইড সংস্করণ নেই, কিছুই লক করা নেই।"
+  },
+  "supportFreeTitle": {
+    "message": "টাকা লাগবে না"
+  },
+  "supportFree": {
+    "message": "Chrome ওয়েব স্টোরে একটি রিভিউ অন্য শিক্ষার্থীদের Subtwin খুঁজে পেতে সাহায্য করে। ভাষা শিখছে এমন বন্ধুকে বলাও তাই।"
+  },
+  "supportReview": {
+    "message": "রিভিউ লিখুন"
+  },
+  "ttsBackToBuiltin": {
+    "message": "শুধু বিল্ট-ইন কণ্ঠ দেখান"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "আপনার কী-র সব কণ্ঠ আনুন"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "আপনার কী-তে $N$টি কণ্ঠ আছে। এগুলো সব ভাষায় কাজ করে এবং এই তালিকায় থেকে যায়।",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

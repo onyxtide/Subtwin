@@ -9,7 +9,7 @@
     "message": "雙語字幕，學外語"
   },
   "disclaimer": {
-    "message": "非 YouTube / Netflix / Crunchyroll / Prime Video / Disney+ / Vimeo / bilibili / Google 官方出品，與其無關聯。"
+    "message": "非 YouTube / Netflix / Crunchyroll / Prime Video / Disney+ / Vimeo / bilibili / HBO Max / MUBI / Cinobo / MasterClass / X / Instagram / Facebook / Google 官方出品，與其無關聯。"
   },
   "enableTitle": {
     "message": "啟用 / 停用"
@@ -630,7 +630,7 @@
     "message": "安裝時按你瀏覽器的語言偏好猜了一個。不對就在這裡換，之後也隨時能在彈窗裡改。"
   },
   "aboutBlurb": {
-    "message": "Subtwin 在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo 和 bilibili 上同時顯示原文和譯文，並提供拼音、已掌握詞彙表和語音字幕，邊看邊學。開源、免費、無廣告。"
+    "message": "Subtwin 在 YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、X、Instagram、Facebook、Vimeo 和 bilibili 上同時顯示原文和譯文，並提供拼音、已掌握詞彙表和語音字幕，邊看邊學。開源、免費、無廣告。"
   },
   "aboutPrivacy": {
     "message": "擴充功能沒有我們的伺服器，也不做任何統計。字幕文字只傳給你選的服務：你選的翻譯服務，以及在你開啟時，語音字幕用的語音服務商和你為總結設定的那一家。用自帶 Key 時，Key 只儲存在這台電腦上。"
@@ -2093,5 +2093,125 @@
   },
   "pracHint": {
     "message": "每答對一次，下次出現的間隔就更長：1、2、4、8、16，最後 32 天。按鍵：空白鍵顯示答案，1 是「再來」，2 是「記得」，3 把這個詞標為認識。"
+  },
+  "optNavSites": {
+    "message": "網站"
+  },
+  "sitesIntro": {
+    "message": "Subtwin 可以用在這些網站。開啟你常用的網站。"
+  },
+  "sitesAlways": {
+    "message": "直接可用"
+  },
+  "sitesMore": {
+    "message": "更多網站"
+  },
+  "sitesMoreHint": {
+    "message": "每個網站 Chrome 只會詢問一次權限。Subtwin 只處理那裡的影片和字幕。"
+  },
+  "siteHowPlayer": {
+    "message": "讀取播放器顯示的字幕。請先在播放器裡開啟字幕。"
+  },
+  "siteHowOwn": {
+    "message": "使用影片自帶的字幕。畫面裡的字幕也能讀取，在播放器選單裡開啟即可。"
+  },
+  "siteHowPicture": {
+    "message": "讀取畫面裡的字幕。請在播放器選單裡開啟。"
+  },
+  "siteRefused": {
+    "message": "Chrome 沒有授予 $SITE$ 的存取權限，因此保持關閉。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOn": {
+    "message": "Subtwin 已在 $SITE$ 上開啟。請重新載入已經開啟的頁面。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNowOff": {
+    "message": "Subtwin 已在 $SITE$ 上關閉。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnAsk": {
+    "message": "Subtwin 也可以用在 $SITE$ 上。Chrome 會詢問一次，然後頁面自動重新載入。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOnReloadBtn": {
+    "message": "重新載入頁面"
+  },
+  "siteOnBtn": {
+    "message": "在 $SITE$ 上開啟",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveNotice": {
+    "message": "這是直播影片。Subtwin 不支援直播字幕。等重播上線後就能繼續使用。"
+  },
+  "menuSrcLive": {
+    "message": "直播影片：不支援"
+  },
+  "supportIntro": {
+    "message": "沒有廣告，不需要帳號，沒有付費版。"
+  },
+  "supportKofiBtn": {
+    "message": "在 Ko-fi 請我喝杯咖啡"
+  },
+  "supportPaypalBtn": {
+    "message": "用 PayPal 捐助"
+  },
+  "supportPay": {
+    "message": "一次性，金額隨意。付款在 Ko-fi 或 PayPal 上完成，不會在 Subtwin 裡進行。"
+  },
+  "supportWhyTitle": {
+    "message": "你的支持用在哪裡"
+  },
+  "supportWhy1": {
+    "message": "讓 Subtwin 一直能用。影音網站隨時會改動播放器，每次改動都需要修正。"
+  },
+  "supportWhy2": {
+    "message": "實現大家的需求：更多網站、更多語言、更好的逐句學習方式。"
+  },
+  "supportWhy3": {
+    "message": "讓所有功能對所有人開放。沒有付費版，也沒有任何限制。"
+  },
+  "supportFreeTitle": {
+    "message": "不花錢也能支持"
+  },
+  "supportFree": {
+    "message": "在 Chrome 線上應用程式商店寫則評論，能讓更多學習者找到 Subtwin。告訴一位正在學外語的朋友也一樣有幫助。"
+  },
+  "supportReview": {
+    "message": "寫評論"
+  },
+  "ttsBackToBuiltin": {
+    "message": "只顯示內建語音"
+  },
+  "ttsFetchVoicesAll": {
+    "message": "取得你的金鑰可用的全部語音"
+  },
+  "ttsVoicesFetchedAll": {
+    "message": "你的金鑰提供 $N$ 個語音。它們適用於所有語言，並會一直保留在清單裡。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -6,16 +6,44 @@
 
 **Learn languages with dual subtitles: the line you are learning and your own language, together on screen.**
 
-YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · Vimeo · bilibili · subtitles read from the picture · word cards in any language · Word Hovering · Spoken Captions · your own AI providers
+YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · HBO Max · MUBI · Cinobo · MasterClass · X · Instagram · Facebook · Vimeo · bilibili · subtitles read from the picture · word cards in any language · Word Hovering · Spoken Captions · your own AI providers
 
 [简体中文](README.zh-CN.md)
 
 </div>
 
 > [!NOTE]
-> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.9.0. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili or Google.
+> Subtwin is on the [Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd). It started as a fork of [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs) by Gythiro (MIT License) and is now an independent project. This repository holds version 1.10.0. It is not affiliated with that extension, nor with YouTube, Netflix, Crunchyroll, Amazon (Prime Video), Disney+, Vimeo, bilibili, HBO Max, MUBI, Cinobo, MasterClass, X, Meta (Instagram, Facebook) or Google.
 
-## 🆕 New in 1.9
+## 🆕 New in 1.10
+
+| | |
+|---|---|
+| 📺 **Seven more sites, when you want them** | **HBO Max**, **MUBI**, **Cinobo**, **MasterClass**, **X**, **Instagram** and **Facebook**. They are off until you switch one on, in Settings, *Sites* or in the popup while you are on that site, and Chrome asks you once per site. A site you never switch on is never touched. |
+| 📱 **Upright videos** | Captions burned into a tall video (Reels, Shorts and the like) sit higher and are smaller. The picture reader now has an area of its own for them and reads small lines there too. |
+| 🔴 **Live videos say so** | On a live stream Subtwin used to say there was no subtitle track. It now says that live subtitles are not supported, and starts working once the recording is up. |
+| 🩷 **A Support tab** | Support has its own page in Settings, with a pixel heart. |
+
+How the new sites work:
+
+| Site | Where the lines come from |
+|---|---|
+| HBO Max, MUBI, Cinobo | The subtitles the player shows, read as text: turn them on in the player first. Their picture is protected, so it cannot be read. |
+| MasterClass | The player's subtitles. |
+| X, Facebook | The video's own captions, often automatic. Captions inside the picture can be read as well. |
+| Instagram | Instagram gives no caption file, so only captions inside the picture, once you turn on *Read subtitles in the picture* in the player menu. |
+
+Facebook was checked on the real site. HBO Max, MUBI, Cinobo, MasterClass and X were checked on imitation pages built like their players, and Instagram's reels need an account we could not test with, so if something is off there, please [tell us](https://github.com/onyxtide/Subtwin/issues).
+
+<img src="docs/screenshot-sites.png" width="560" alt="The Sites page in Subtwin's settings: seven sites that are always ready and seven more, each with a switch and a line about where its subtitles come from">
+
+**Fixed in 1.10.0**
+
+- **Voices and models you fetched stay.** The list of voices for xAI (Grok Voice) and other speech services, and the list of models for translation services, disappeared when you changed the language pair or the service, or opened the settings again. They are now kept until you fetch them again or remove the key.
+- **Live channels.** `youtube.com/@channel/live` addresses are recognised as the video they show.
+- **Review link.** "Write a review" in the popup opens Subtwin's own page in the Chrome Web Store.
+
+## New in 1.9
 
 | | |
 |---|---|
@@ -188,6 +216,7 @@ When you update, Chrome asks for permission to read the four new sites. Netflix,
 
 **Everywhere you watch**
 - **YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo and bilibili**, each with an on/off button in the player and a small menu for quick settings.
+- **HBO Max, MUBI, Cinobo, MasterClass, X, Instagram and Facebook** too, once you switch them on in Settings, *Sites*.
 - **Subtitles burned into the picture** (bilibili and many uploads) are read from the video frame, only in the strip where subtitles sit, and translated like any other line.
 - **Your own subtitle files** (SRT, WebVTT, ASS/SSA) for episodes or dubs that come without subtitles, with a timing shift of ±0.5 s per click.
 - **Move and resize** the subtitle box by dragging it or its edges; it works in fullscreen too.
@@ -205,7 +234,7 @@ To run the code from this repository instead:
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or `git clone` it.
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 1. Click **Load unpacked** and select the folder that has `manifest.json` directly inside it.
-1. Open a video on YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo or bilibili and turn on subtitles.
+1. Open a video on YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo or bilibili and turn on subtitles. For the other sites, open Settings, *Sites* first.
 
 It works in Chrome, Edge and other Chromium browsers, version 111 or later.
 
@@ -213,8 +242,9 @@ It works in Chrome, Edge and other Chromium browsers, version 111 or later.
 
 Netflix does not play in Android browsers, so the phone version is a separate
 native app: it reads the subtitles of the YouTube, Netflix, Crunchyroll, Prime
-Video, Disney+, Vimeo and bilibili apps (YouTube as text, the others with
-on-device OCR) and shows dual
+Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo and bilibili apps, and
+of Instagram, Facebook and X once turned on (YouTube as text, the others with
+on-device OCR), and shows dual
 subtitles with pinyin and offline readings, word cards, recent lines and Spoken
 Captions over the video. Like the extension, it can translate subtitles that are
 in neither of your languages into yours, and tells you when a video shows no
@@ -223,14 +253,16 @@ parts and example sentences on word cards, AI word cards, phrase lookup, the
 extra voices, an AI reader and a hand-set read area for OCR, the six skins and
 the extension's 44 interface languages. 0.10.0 adds a preview of the panel in its
 settings, a quick settings button, lines that stay long enough to read, a play
-button for each recent line, editable words and Grok Voice. Its word lists back up to the same file as the
+button for each recent line, editable words and Grok Voice. 0.11.0 adds HBO Max,
+MUBI, Cinobo, MasterClass, Instagram, Facebook and X, which are untested on a real
+phone so far. Its word lists back up to the same file as the
 extension, so words move between Chrome and the phone. It is in testing; see
 [android/README.md](android/README.md).
 
 ## ⚙️ Using it
 
 - **Toolbar icon**: the popup with languages, translation engine, layout and per-line styling.
-- **Gear icon** in the popup: the full settings page (languages, translation service, Word Hovering, Word Thesaurus, Spoken Captions, fonts, about).
+- **Gear icon** in the popup: the full settings page (languages, sites, translation service, Word Hovering, Word Thesaurus, Spoken Captions, fonts, support, about).
 - **Player button**: turns Subtwin on or off on that site (the other sites keep their own setting). The arrow next to it opens the quick menu (Spoken Captions, load a subtitle file, read the subtitles in the picture and where they are, where the subtitles come from).
 - **Drag** the subtitle box to move it, drag its edges to resize it, and double-click the handle to reset it.
 
@@ -246,6 +278,7 @@ Plain JavaScript and CSS, with no build step.
 |---|---|
 | `sites/<site>/site.js` | Site adapter for YouTube, Netflix and Crunchyroll: finds the player and the subtitle tracks |
 | `sites/generic/` | One adapter for bilibili, Vimeo, Prime Video and Disney+ |
+| `sites/more/` | One adapter for the sites the reader switches on (HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook); `background.js` registers it for the sites Chrome was allowed on |
 | `ocr.js`, `ocr/offscreen.*` | Reads subtitles from the video picture: the strip's text pixels in the page, Tesseract in an offscreen document |
 | `sites/<site>/inject.js` | Page script that reads the site's own subtitle data |
 | `sites/common/duck.js` | Lowers the video volume while a line is read aloud |
@@ -254,13 +287,17 @@ Plain JavaScript and CSS, with no build step.
 | `background.js` | Service worker: translation, voices, dictionary lookups |
 | `pinyin.js`, `translit.js`, `zhdict.js` | Word readings (pinyin and romanization of other scripts) and the word card |
 | `subparse.js` | Opens your own SRT, WebVTT and ASS/SSA files |
-| `tools/test-*.js` | Checks for pinyin, romanization, the subtitle readers and the picture reader (`node tools/test-parsers.js`, `node tools/test-ocr.js`), run in CI |
+| `tools/test-*.js` | Checks for pinyin, romanization, the subtitle readers, the picture reader and the optional sites (`node tools/test-parsers.js`, `node tools/test-ocr.js`, `node tools/test-sites.js`), run in CI |
 | `popup.*`, `options.*` | Popup and settings page |
 | `providers.js` | Translation and voice providers |
 | `_locales/` | Interface text in 44 languages |
 | `tools/build-zhdict.py` | Rebuilds the dictionary shards in `vendor/zhdict/` |
 
 Bug reports and ideas: [open an issue](https://github.com/onyxtide/Subtwin/issues).
+
+## 🩷 Support Subtwin
+
+Subtwin is free and stays free, with no ads and no account. If it helps you learn, you can support its development with a small donation: [Ko-fi](https://ko-fi.com/mariokade) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=WET87U6YLULZG). A [review in the Chrome Web Store](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd/reviews) helps just as much.
 
 ## 🙏 Credits
 
@@ -277,8 +314,8 @@ Bug reports and ideas: [open an issue](https://github.com/onyxtide/Subtwin/issue
 
 ## 📜 License
 
-Subtwin's code is under the [MIT License](LICENSE), which keeps the original copyright notice of Gythiro's project next to ours. The dictionary data in `vendor/zhdict/` keeps its own licenses (CC BY-SA 4.0 and LGPL 3.0+); see [vendor/zhdict/README.md](vendor/zhdict/README.md). Tesseract.js in `vendor/tesseract/` is under the Apache License 2.0.
+Subtwin's own code is under [MITNC-1.0](LICENSE). The parts that come from Gythiro's project stay under its [MIT License](LICENSES/MIT-Gythiro.txt). The dictionary data in `vendor/zhdict/` keeps its own licenses (CC BY-SA 4.0 and LGPL 3.0+); see [vendor/zhdict/README.md](vendor/zhdict/README.md). Tesseract.js in `vendor/tesseract/` is under the Apache License 2.0.
 
 ---
 
-<sub>YouTube is a trademark of Google LLC, Netflix is a trademark of Netflix, Inc., Crunchyroll is a trademark of Crunchyroll, LLC, Prime Video is a trademark of Amazon.com, Inc., Disney+ is a trademark of Disney Enterprises, Inc., Vimeo is a trademark of Vimeo.com, Inc., and bilibili is a trademark of Shanghai Kuanyu Digital Technology Co., Ltd. The names are used only to say which sites Subtwin works with. Subtwin is not affiliated with, endorsed by or sponsored by any of them.</sub>
+<sub>YouTube is a trademark of Google LLC, Netflix is a trademark of Netflix, Inc., Crunchyroll is a trademark of Crunchyroll, LLC, Prime Video is a trademark of Amazon.com, Inc., Disney+ is a trademark of Disney Enterprises, Inc., Vimeo is a trademark of Vimeo.com, Inc., bilibili is a trademark of Shanghai Kuanyu Digital Technology Co., Ltd., and Instagram and Facebook are trademarks of Meta Platforms, Inc. HBO Max, MUBI, Cinobo, MasterClass and X are trademarks of their owners. The names are used only to say which sites Subtwin works with. Subtwin is not affiliated with, endorsed by or sponsored by any of them.</sub>
