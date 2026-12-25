@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Приказује двоструке титлове преко YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili. Чита титлове на екрану само у овим апликацијама. Текст који куцате се никада не чита. Снимци за препознавање текста подразумевано остају на телефону и шаљу се вашем AI провајдеру само ако у Подешавањима укључите AI читач.</string>
+    <string name="service_desc">Приказује двоструке титлове преко YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo и bilibili. Чита титлове на екрану само у овим апликацијама. Текст који куцате се никада не чита. Снимци за препознавање текста подразумевано остају на телефону и шаљу се вашем AI провајдеру само ако у Подешавањима укључите AI читач. Instagram, Facebook и X се читају само ако их укључите и само док видео испуњава екран.</string>
     <string name="disclosure_title">Дозвола за приступачност</string>
-    <string name="disclosure_body">Subtwin користи Android услугу приступачности само у апликацијама YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo и bilibili ради читања титлова на екрану и приказивања двоструких титлова и говорног читања преко видеа.\n\nКада видео апликација не даје текст титлова, Subtwin снима област титлова ради препознавања текста. Препознавање подразумевано ради на вашем телефону; слике се шаљу вашем AI провајдеру само ако у Подешавањима изаберете AI читач. Текст титлова се шаље изабраној услузи превођења. Текст који уносите у лозинке или поља за текст се никада не чита нити чува.\n\nДа ли се слажете да отворите подешавања приступачности и укључите Subtwin?</string>
+    <string name="disclosure_body">Subtwin користи Android услугу приступачности само у апликацијама YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo и bilibili ради читања титлова на екрану и приказивања двоструких титлова и говорног читања преко видеа. Instagram, Facebook и X се читају само ако их укључите и само док видео испуњава екран.\n\nКада видео апликација не даје текст титлова, Subtwin снима област титлова ради препознавања текста. Препознавање подразумевано ради на вашем телефону; слике се шаљу вашем AI провајдеру само ако у Подешавањима изаберете AI читач. Текст титлова се шаље изабраној услузи превођења. Текст који уносите у лозинке или поља за текст се никада не чита нити чува.\n\nДа ли се слажете да отворите подешавања приступачности и укључите Subtwin?</string>
     <string name="disclosure_agree">Слажем се и настави</string>
     <string name="disclosure_decline">Не сада</string>
     <string name="tab_start">Почни</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Подешавања приступачности</string>
     <string name="open_app_info">Информације о апликацији</string>
     <string name="restricted_hint">Прекидач засивљен? Отворите информације о апликацији, додирните мени са три тачке, затим „Дозволи ограничена подешавања“ и покушајте поново.</string>
-    <string name="how_to">Отворите YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo или bilibili и пустите нешто са укљученим титловима. Subtwin приказује ваш језик за учење са пињином и ваш сопствени језик преко видео снимка. Додирните реч за картицу, превуците панел да бисте је померили, уштипните је да бисте је повећали или смањили, додирните језички чип да бисте променили парове.</string>
+    <string name="how_to">Отворите YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo или bilibili и пустите нешто са укљученим титловима. Subtwin приказује ваш језик за учење са пињином и ваш сопствени језик преко видео снимка. Додирните реч за картицу, превуците панел да бисте је померили, уштипните је да бисте је повећали или смањили, додирните језички чип да бисте променили парове.</string>
     <string name="sw_enabled">Subtwin укључено</string>
     <string name="sw_learn">Прикажи ред на језику који учим</string>
     <string name="sw_mine">Покажи мој језик</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Адреса сервера (оставите празно за подразумевану)</string>
     <string name="optional">(опционо)</string>
     <string name="load_models">Учитајте моделе</string>
+    <string name="reload_list">Освежи листу</string>
+    <string name="key_shared">Празно: користи ваш кључ за %1$s</string>
     <string name="no_models">Провајдер није навео ниједан модел.</string>
     <string name="tap_model">Додирните модел да бисте га користили.</string>
     <string name="google_note">Бесплатно, без кључа. Ако Google каже „превише захтева“ (то ограничава заузете мреже), телефонски преводилац преузима неко време.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Преведи на мој језик када титлови нису ни на једном од мојих језика</string>
     <string name="third_hint">На пример, само енглески титлови док учите кинески: кинески на врху и ваш језик испод. Сваки ред се затим преводи два пута, тако да цена (са плаћеним АИ моделом) и кашњење могу порасти. Искључено: језик титлова остаје испод. Панел приказује исти оквир када се то догоди.</string>
     <string name="third_check">Преведи на мој језик (%1$s)</string>
+    <string name="note_third">Титлови нису ни на једном језику вашег пара (%1$s, %2$s), па се сваки ред преводи два пута. Изаберите титлове на једном од та два језика ако постоје.</string>
+    <string name="note_third_paid">Ваш AI провајдер може да вам наплати дупло.</string>
     <string name="note_no_subs">Нема пронађених титлова. Укључите титлове у апликацији за видео (на пример Аудио и титлови у Netflix): Subtwin их чита са екрана и не може да их додаје.</string>
     <string name="note_no_subs_yt">Није пронађен ниједан титл. Додирните ЦЦ у плејеру YouTube ​​да бисте их укључили: Subtwin их чита са екрана и не може да их дода.</string>
     <string name="voice_fallback">%1$s није одговорио (%2$s). Глас вашег телефона за сада чита, а Subtwin поново покушава %1$s за минут.</string>
+    <string name="note_live_yt">Ово је видео уживо. Subtwin не подржава титлове уживо, само видео-снимке који већ имају титлове.</string>
+    <string name="note_live_maybe">Видео уживо није подржан.</string>
     <string name="tab_about">Абоут</string>
     <string name="sw_card_pause">Паузирајте видео док је отворена картица са речима</string>
     <string name="sw_shadow_pause">Паузирајте после сваког реда (да бисте га поновили)</string>
     <string name="pause_hint">Оба користе репродукцију и паузирање видео апликације, попут дугмади на слушалицама. Притисните плаи у видео апликацији да наставите.</string>
     <string name="apps_title">Аппс</string>
     <string name="apps_hint">Искључите Subtwin за једну апликацију и оставите га укљученим за остале.</string>
+    <string name="social_title">Друштвене мреже</string>
+    <string name="social_hint">Искључене су док их не укључите, јер те апликације садрже и поруке и коментаре. Када су укључене, Subtwin у њима чита екран само док га испуњава видео: Reels на Instagram-у, видео отворен преко целог екрана на Facebook-у и X-у.</string>
     <string name="style_title">Стил редова</string>
     <string name="style_default">Подразумевано</string>
     <string name="style_cinema">Биоскоп</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Повратне информације</string>
     <string name="about_feedback">Пронашли сте грешку или имате идеју? Пишите нам, иде директно програмеру.</string>
     <string name="about_feedback_btn">Пошаљите повратне информације</string>
-    <string name="support_title">Подршка Subtwin</string>
-    <string name="support_body">Subtwin је бесплатан и остаје бесплатан. Ако вам помаже да научите, мали савет ће то наставити.</string>
+    <string name="tab_support">Подршка</string>
+    <string name="support_title">Подржите Subtwin</string>
+    <string name="support_body">Subtwin је бесплатан и остаје бесплатан, без реклама и без налога. Ако вам помаже у учењу, можете подржати његов развој малом донацијом.</string>
+    <string name="support_body_play">Subtwin је бесплатан и остаје бесплатан, без реклама и без налога. Ако вам помаже у учењу, можете га подржати за минут: оцените га или реците пријатељу који учи језик. Тако га проналазе и други.</string>
+    <string name="support_rate">Оцените на Google Play-у</string>
+    <string name="support_share">Поделите Subtwin</string>
+    <string name="support_share_text">Учим језик уз Subtwin: два титла одједном на YouTube-у, Netflix-у и другде. Бесплатно је. %1$s</string>
     <string name="about_credits_title">Цредитс</string>
     <string name="about_credits">Кинески речник: CC-CEDICT (ЦЦ БИ-СА 4.0). HSK нивои: Попуните HSK речник. Препознавање текста и офлајн преводилац: Google ML Kit, на телефону.</string>
     <string name="word_add_title">Додајте реч</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Искључено: ускаче само преводилац телефона ван мреже. Укључено: ред добија и Google, бесплатно и без кључа.</string>
     <string name="word_reading">Изговор</string>
     <string name="phone_voice_settings">Подешавања гласа телефона</string>
+    <string name="ocr_script_mine">Читач на телефону не може да чита титлове на овом језику (%1$s). Укључите титлове на језику који учите или горе изаберите AI читач.</string>
+    <string name="note_letters">Читач на телефону не познаје ова слова (%1$s). Укључите титлове на другом језику или изаберите AI читач на картици „Почни“ у Subtwin-у.</string>
     <string name="ocr_ai_no_model">Овом читачу треба AI модел. Изаберите га на картици Превод.</string>
     <string name="status_paused">Subtwin је паузиран</string>
 </resources>

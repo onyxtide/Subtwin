@@ -121,5 +121,13 @@ object Langs {
         else -> b
     }
 
+    /** Languages whose letters ML Kit on the phone cannot read: Greek, Cyrillic, Arabic, Hebrew, Thai and more. */
+    private val NO_LOCAL_OCR = setOf(
+        "el", "ru", "uk", "bg", "sr", "mk", "be", "kk", "ky", "mn", "tg", "ar", "iw", "fa", "ur", "ps",
+        "th", "lo", "km", "my", "hy", "ka", "am", "ti", "bn", "ta", "te", "kn", "ml", "gu", "pa", "si", "or",
+    )
+
+    fun noLocalOcr(code: String): Boolean = base(code) in NO_LOCAL_OCR
+
     fun isZh(code: String?) = code != null && code.lowercase().startsWith("zh")
 }

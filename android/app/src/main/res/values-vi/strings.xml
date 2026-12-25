@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Hiển thị phụ đề song ngữ trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili. Chỉ đọc phụ đề trên màn hình trong các ứng dụng này. Không bao giờ đọc văn bản bạn gõ. Ảnh chụp để nhận dạng văn bản mặc định ở lại trên điện thoại và chỉ được gửi tới nhà cung cấp AI bạn chọn nếu bạn bật trình đọc AI trong Cài đặt.</string>
+    <string name="service_desc">Hiển thị phụ đề song ngữ trên YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo và bilibili. Chỉ đọc phụ đề trên màn hình trong các ứng dụng này. Không bao giờ đọc văn bản bạn gõ. Ảnh chụp để nhận dạng văn bản mặc định ở lại trên điện thoại và chỉ được gửi tới nhà cung cấp AI bạn chọn nếu bạn bật trình đọc AI trong Cài đặt. Instagram, Facebook và X chỉ được đọc nếu bạn bật, và chỉ khi video chiếm toàn màn hình.</string>
     <string name="disclosure_title">Quyền Trợ năng</string>
-    <string name="disclosure_body">Subtwin chỉ sử dụng Dịch vụ Trợ năng của Android bên trong YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo và bilibili để đọc phụ đề trên màn hình và hiển thị phụ đề song ngữ cùng giọng đọc trên video.\n\nKhi ứng dụng video không cung cấp văn bản phụ đề, Subtwin chụp vùng phụ đề để nhận dạng văn bản. Mặc định quá trình nhận dạng chạy trên điện thoại; hình ảnh chỉ được gửi tới nhà cung cấp AI của bạn nếu bạn chọn trình đọc AI trong Cài đặt. Văn bản phụ đề được gửi tới dịch vụ dịch bạn chọn để dịch. Văn bản bạn nhập vào mật khẩu hoặc ô nhập liệu không bao giờ bị đọc hay lưu trữ.\n\nBạn có đồng ý mở cài đặt Trợ năng và bật Subtwin không?</string>
+    <string name="disclosure_body">Subtwin chỉ sử dụng Dịch vụ Trợ năng của Android bên trong YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo và bilibili để đọc phụ đề trên màn hình và hiển thị phụ đề song ngữ cùng giọng đọc trên video. Instagram, Facebook và X chỉ được đọc nếu bạn bật, và chỉ khi video chiếm toàn màn hình.\n\nKhi ứng dụng video không cung cấp văn bản phụ đề, Subtwin chụp vùng phụ đề để nhận dạng văn bản. Mặc định quá trình nhận dạng chạy trên điện thoại; hình ảnh chỉ được gửi tới nhà cung cấp AI của bạn nếu bạn chọn trình đọc AI trong Cài đặt. Văn bản phụ đề được gửi tới dịch vụ dịch bạn chọn để dịch. Văn bản bạn nhập vào mật khẩu hoặc ô nhập liệu không bao giờ bị đọc hay lưu trữ.\n\nBạn có đồng ý mở cài đặt Trợ năng và bật Subtwin không?</string>
     <string name="disclosure_agree">Đồng ý và tiếp tục</string>
     <string name="disclosure_decline">Để sau</string>
     <string name="tab_start">Bắt đầu</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Cài đặt trợ năng</string>
     <string name="open_app_info">Thông tin ứng dụng</string>
     <string name="restricted_hint">Chuyển sang màu xám? Mở Thông tin ứng dụng, nhấn vào menu ba chấm, sau đó nhấn vào \"Cho phép cài đặt bị hạn chế\" và thử lại.</string>
-    <string name="how_to">Mở YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo hoặc bilibili và phát nội dung nào đó có phụ đề. Subtwin hiển thị ngôn ngữ đang học của bạn bằng bính âm và ngôn ngữ của riêng bạn qua video. Nhấn vào một từ cho thẻ của nó, kéo bảng để di chuyển, chụm để phóng to hoặc thu nhỏ, nhấn vào chip ngôn ngữ để chuyển đổi cặp.</string>
+    <string name="how_to">Mở YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo hoặc bilibili và phát nội dung nào đó có phụ đề. Subtwin hiển thị ngôn ngữ đang học của bạn bằng bính âm và ngôn ngữ của riêng bạn qua video. Nhấn vào một từ cho thẻ của nó, kéo bảng để di chuyển, chụm để phóng to hoặc thu nhỏ, nhấn vào chip ngôn ngữ để chuyển đổi cặp.</string>
     <string name="sw_enabled">Subtwin bật</string>
     <string name="sw_learn">Hiện dòng của ngôn ngữ tôi đang học</string>
     <string name="sw_mine">Hiển thị ngôn ngữ của tôi</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Địa chỉ máy chủ (để trống theo mặc định)</string>
     <string name="optional">(tùy chọn)</string>
     <string name="load_models">Tải mô hình</string>
+    <string name="reload_list">Làm mới danh sách</string>
+    <string name="key_shared">Để trống: dùng khóa %1$s của bạn</string>
     <string name="no_models">Nhà cung cấp không liệt kê mô hình nào.</string>
     <string name="tap_model">Nhấn vào một mô hình để sử dụng nó.</string>
     <string name="google_note">Miễn phí, không có chìa khóa. Nếu Google thông báo \"quá nhiều yêu cầu\" (điều này hạn chế mạng bận), trình dịch điện thoại sẽ tiếp quản trong một thời gian.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Dịch sang ngôn ngữ của tôi khi phụ đề không bằng ngôn ngữ của tôi</string>
     <string name="third_hint">Ví dụ chỉ có phụ đề tiếng Anh khi bạn học tiếng Trung: tiếng Trung ở trên và ngôn ngữ của bạn ở dưới. Sau đó, mỗi dòng sẽ được dịch hai lần, do đó chi phí (với mô hình AI trả phí) và độ trễ có thể tăng lên. Tắt: ngôn ngữ riêng của phụ đề vẫn ở bên dưới. Bảng điều khiển hiển thị hộp tương tự khi điều này xảy ra.</string>
     <string name="third_check">Dịch sang ngôn ngữ của tôi (%1$s)</string>
+    <string name="note_third">Phụ đề không thuộc ngôn ngữ nào trong cặp của bạn (%1$s, %2$s), nên mỗi dòng được dịch hai lần. Hãy chọn phụ đề bằng một trong hai ngôn ngữ nếu có.</string>
+    <string name="note_third_paid">Nhà cung cấp AI của bạn có thể tính phí gấp đôi.</string>
     <string name="note_no_subs">Không tìm thấy phụ đề. Bật phụ đề trong ứng dụng video (ví dụ: Âm thanh &amp; Phụ đề trong Netflix): Subtwin đọc chúng từ màn hình và không thể thêm chúng.</string>
     <string name="note_no_subs_yt">Không tìm thấy chú thích. Nhấn CC trong trình phát của YouTube để bật chúng: Subtwin đọc chúng từ màn hình và không thể thêm chúng.</string>
     <string name="voice_fallback">%1$s không trả lời (%2$s). Giọng nói của chính điện thoại của bạn hiện đang đọc và Subtwin sẽ thử lại %1$s sau một phút.</string>
+    <string name="note_live_yt">Đây là video trực tiếp. Subtwin không hỗ trợ phụ đề trực tiếp, chỉ hỗ trợ video đã có sẵn phụ đề.</string>
+    <string name="note_live_maybe">Video trực tiếp không được hỗ trợ.</string>
     <string name="tab_about">Giới thiệu</string>
     <string name="sw_card_pause">Tạm dừng video khi thẻ từ đang mở</string>
     <string name="sw_shadow_pause">Tạm dừng sau mỗi dòng (để lặp lại)</string>
     <string name="pause_hint">Cả hai đều sử dụng tính năng phát và tạm dừng của ứng dụng video, giống như nút tai nghe. Nhấn play trong ứng dụng video để tiếp tục.</string>
     <string name="apps_title">Ứng dụng</string>
     <string name="apps_hint">Tắt Subtwin cho một ứng dụng và bật cho các ứng dụng khác.</string>
+    <string name="social_title">Ứng dụng mạng xã hội</string>
+    <string name="social_hint">Tắt cho đến khi bạn bật, vì các ứng dụng này còn có tin nhắn và bình luận. Khi đã bật, Subtwin chỉ đọc màn hình trong lúc video chiếm toàn màn hình: Reels trên Instagram, video mở toàn màn hình trên Facebook và X.</string>
     <string name="style_title">Kiểu dòng</string>
     <string name="style_default">Mặc định</string>
     <string name="style_cinema">Rạp chiếu phim</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Phản hồi</string>
     <string name="about_feedback">Tìm thấy một lỗi hoặc có một ý tưởng? Viết thư cho chúng tôi, nó sẽ được chuyển thẳng đến nhà phát triển.</string>
     <string name="about_feedback_btn">Gửi phản hồi</string>
-    <string name="support_title">Hỗ trợ Subtwin</string>
-    <string name="support_body">Subtwin miễn phí và luôn miễn phí. Nếu nó giúp bạn học hỏi thì một mẹo nhỏ sẽ giúp bạn tiếp tục học.</string>
+    <string name="tab_support">Ủng hộ</string>
+    <string name="support_title">Ủng hộ Subtwin</string>
+    <string name="support_body">Subtwin miễn phí và sẽ luôn miễn phí, không quảng cáo, không cần tài khoản. Nếu ứng dụng giúp bạn học, bạn có thể ủng hộ việc phát triển bằng một khoản đóng góp nhỏ.</string>
+    <string name="support_body_play">Subtwin miễn phí và sẽ luôn miễn phí, không quảng cáo, không cần tài khoản. Nếu ứng dụng giúp bạn học, bạn có thể ủng hộ trong một phút: hãy đánh giá, hoặc kể cho một người bạn đang học ngoại ngữ. Người khác tìm thấy Subtwin theo cách đó.</string>
+    <string name="support_rate">Đánh giá trên Google Play</string>
+    <string name="support_share">Chia sẻ Subtwin</string>
+    <string name="support_share_text">Tôi đang học ngoại ngữ với Subtwin: hai phụ đề cùng lúc trên YouTube, Netflix và hơn thế nữa. Miễn phí. %1$s</string>
     <string name="about_credits_title">Tín dụng</string>
     <string name="about_credits">Từ điển tiếng Trung: CC-CEDICT (CC BY-SA 4.0). HSK cấp độ: Hoàn thành HSK Từ vựng. Nhận dạng văn bản và trình dịch ngoại tuyến: Google ML Kit, trên điện thoại.</string>
     <string name="word_add_title">Thêm một từ</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Tắt: chỉ trình dịch ngoại tuyến của điện thoại thay thế. Bật: Google cũng nhận dòng đó, miễn phí và không cần khóa.</string>
     <string name="word_reading">Phát âm</string>
     <string name="phone_voice_settings">Cài đặt giọng đọc của điện thoại</string>
+    <string name="ocr_script_mine">Trình đọc của điện thoại không đọc được phụ đề ngôn ngữ này (%1$s). Hãy bật phụ đề bằng ngôn ngữ bạn đang học, hoặc chọn trình đọc AI ở trên.</string>
+    <string name="note_letters">Trình đọc của điện thoại không biết các chữ cái này (%1$s). Hãy bật phụ đề ngôn ngữ khác, hoặc chọn trình đọc AI trong thẻ Bắt đầu của Subtwin.</string>
     <string name="ocr_ai_no_model">Trình đọc này cần một mô hình AI. Hãy chọn trong thẻ Dịch.</string>
     <string name="status_paused">Subtwin đang tạm dừng</string>
 </resources>

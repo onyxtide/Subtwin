@@ -51,6 +51,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     var fallback: Boolean = true
     @Volatile private var cloudRestUntil = 0L
     @Volatile private var cloudRestMs = 60_000L
+    /** The service, voice and key that is resting. */
+    @Volatile private var cloudRestFor = ""
     /** Said once per rest: "<provider> failed, the phone's voice stands in". */
     var fallbackNote: String = "%1\$s did not answer (%2\$s). Your phone's voice reads for now; Subtwin tries %1\$s again in a minute."
 
@@ -199,8 +201,11 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
         val gen = generation
         val rate = speed.coerceIn(0.5f, 2f)
         var p = Providers.tts(providerId)
+        // Another service, voice or key than the one that failed: it has not failed yet.
+        // (A corrected key was not tried for up to ten minutes.)
+        val who = "${p.id}|${prefs.model(p.id)}|${voiceOverride.ifBlank { prefs.voice(p.id) }}|${prefs.account(p.id)}"
         // A cloud voice that failed a moment ago: the phone's voice until its rest is over.
-        if (p.kind != "phone" && fallback && System.currentTimeMillis() < cloudRestUntil) p = Providers.tts("phone")
+        if (p.kind != "phone" && fallback && who == cloudRestFor && System.currentTimeMillis() < cloudRestUntil) p = Providers.tts("phone")
         if (p.kind == "phone") {
             ensurePhone()
             val go = go@{
@@ -256,6 +261,8 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
                     return@runWorker
                 }
                 // Mario: a voice that does not work falls back to the phone's own voices.
+                if (who != cloudRestFor) cloudRestMs = 60_000L
+                cloudRestFor = who
                 cloudRestUntil = System.currentTimeMillis() + cloudRestMs
                 cloudRestMs = (cloudRestMs * 2).coerceAtMost(10 * 60_000L)
                 onError?.invoke(String.format(fallbackNote, p.name, (e.message ?: "error").take(80)))
@@ -271,7 +278,7 @@ class Speaker(private val ctx: Context, private val prefs: Prefs) {
     }
 
     private fun synth(p: Providers.Tts, text: String, lang: String, voiceOverride: String = ""): ByteArray {
-        val key = prefs.key(p.id)
+        val key = prefs.keyFor(p.id)
         if (p.needsKey && key.isBlank()) throw IllegalStateException("add your key in Settings")
         val model = prefs.model(p.id).ifBlank { p.defaultModel }
         val voice = voiceOverride.ifBlank { prefs.voice(p.id) }.ifBlank { p.defaultVoice }

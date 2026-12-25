@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Zeigt doppelte Untertitel über YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo und bilibili an. Liest Bildschirm-Untertitel nur in diesen Apps. Was du tippst, wird niemals gelesen. Screenshots für die Texterkennung bleiben standardmäßig auf deinem Telefon und werden nur dann an deinen gewählten KI-Anbieter gesendet, wenn du den KI-Leser in den Einstellungen aktivierst.</string>
+    <string name="service_desc">Zeigt doppelte Untertitel über YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo und bilibili an. Liest Bildschirm-Untertitel nur in diesen Apps. Was du tippst, wird niemals gelesen. Screenshots für die Texterkennung bleiben standardmäßig auf deinem Telefon und werden nur dann an deinen gewählten KI-Anbieter gesendet, wenn du den KI-Leser in den Einstellungen aktivierst. Instagram, Facebook und X werden nur gelesen, wenn du sie einschaltest, und nur, während ein Video den Bildschirm füllt.</string>
     <string name="disclosure_title">Bedienungshilfen-Berechtigung</string>
-    <string name="disclosure_body">Subtwin verwendet den Android-Bedienungshilfendienst nur in YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo und bilibili, um Untertitel auf dem Bildschirm zu lesen und doppelte Untertitel sowie gesprochene Untertitel über dem Video anzuzeigen.\n\nWenn eine Video-App keinen Untertiteltext bereitstellt, erfasst Subtwin den Untertitelbereich zur Texterkennung. Die Erkennung läuft standardmäßig lokal auf deinem Telefon; Bilder werden nur an deinen eigenen KI-Anbieter gesendet, wenn du in den Einstellungen den KI-Leser wählst. Untertiteltext wird zum Übersetzen an deinen gewählten Übersetzungsdienst gesendet. Text, den du in Passwörter oder Textfelder eingibst, wird niemals gelesen oder gespeichert.\n\nBist du einverstanden, die Bedienungshilfen-Einstellungen zu öffnen und Subtwin einzuschalten?</string>
+    <string name="disclosure_body">Subtwin verwendet den Android-Bedienungshilfendienst nur in YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo und bilibili, um Untertitel auf dem Bildschirm zu lesen und doppelte Untertitel sowie gesprochene Untertitel über dem Video anzuzeigen. Instagram, Facebook und X werden nur gelesen, wenn du sie einschaltest, und nur, während ein Video den Bildschirm füllt.\n\nWenn eine Video-App keinen Untertiteltext bereitstellt, erfasst Subtwin den Untertitelbereich zur Texterkennung. Die Erkennung läuft standardmäßig lokal auf deinem Telefon; Bilder werden nur an deinen eigenen KI-Anbieter gesendet, wenn du in den Einstellungen den KI-Leser wählst. Untertiteltext wird zum Übersetzen an deinen gewählten Übersetzungsdienst gesendet. Text, den du in Passwörter oder Textfelder eingibst, wird niemals gelesen oder gespeichert.\n\nBist du einverstanden, die Bedienungshilfen-Einstellungen zu öffnen und Subtwin einzuschalten?</string>
     <string name="disclosure_agree">Zustimmen und fortfahren</string>
     <string name="disclosure_decline">Nicht jetzt</string>
     <string name="tab_start">Start</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Bedienungshilfen</string>
     <string name="open_app_info">App-Info</string>
     <string name="restricted_hint">Schalter ausgegraut? Öffne die App-Info, tippe auf das Drei-Punkte-Menü, dann auf \"Eingeschränkte Einstellungen zulassen\", und versuche es erneut.</string>
-    <string name="how_to">Öffne YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo oder bilibili und spiele etwas mit Untertiteln ab. Subtwin zeigt deine Lernsprache mit Pinyin und deine eigene Sprache über dem Video. Tippe auf ein Wort für seine Karte, ziehe das Feld zum Verschieben, ziehe es mit zwei Fingern größer oder kleiner, tippe auf die Sprachtaste, um das Paar zu wechseln.</string>
+    <string name="how_to">Öffne YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo oder bilibili und spiele etwas mit Untertiteln ab. Subtwin zeigt deine Lernsprache mit Pinyin und deine eigene Sprache über dem Video. Tippe auf ein Wort für seine Karte, ziehe das Feld zum Verschieben, ziehe es mit zwei Fingern größer oder kleiner, tippe auf die Sprachtaste, um das Paar zu wechseln.</string>
     <string name="sw_enabled">Subtwin an</string>
     <string name="sw_learn">Zeile der Lernsprache zeigen</string>
     <string name="sw_mine">Meine Sprache zeigen</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Serveradresse (leer lassen für den Standard)</string>
     <string name="optional">(optional)</string>
     <string name="load_models">Modelle laden</string>
+    <string name="reload_list">Liste aktualisieren</string>
+    <string name="key_shared">Leer: nutzt deinen Schlüssel von %1$s</string>
     <string name="no_models">Der Anbieter hat keine Modelle aufgelistet.</string>
     <string name="tap_model">Tippe auf ein Modell, um es zu verwenden.</string>
     <string name="google_note">Kostenlos, ohne Schlüssel. Wenn Google \"zu viele Anfragen\" meldet (es begrenzt ausgelastete Netze), übernimmt eine Weile der Übersetzer des Telefons.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">In meine Sprache übersetzen, wenn die Untertitel in keiner meiner Sprachen sind</string>
     <string name="third_hint">Zum Beispiel nur englische Untertitel, während du Chinesisch lernst: Chinesisch oben und deine Sprache unten. Jede Zeile wird dann zweimal übersetzt, also können Kosten (mit einem bezahlten KI-Modell) und Verzögerung steigen. Aus: unten bleibt die Sprache der Untertitel. Das Panel zeigt dann dasselbe Kästchen.</string>
     <string name="third_check">In meine Sprache übersetzen (%1$s)</string>
+    <string name="note_third">Die Untertitel sind in keiner Sprache deines Paares (%1$s, %2$s), daher wird jede Zeile zweimal übersetzt. Wähle Untertitel in einer der beiden, falls es sie gibt.</string>
+    <string name="note_third_paid">Dein KI-Anbieter berechnet dir eventuell das Doppelte.</string>
     <string name="note_no_subs">Keine Untertitel gefunden. Schalte die Untertitel in der Video-App ein (zum Beispiel Audio und Untertitel bei Netflix): Subtwin liest sie vom Bildschirm und kann keine hinzufügen.</string>
     <string name="note_no_subs_yt">Keine Untertitel gefunden. Tippe im YouTube-Player auf CC, um sie einzuschalten: Subtwin liest sie vom Bildschirm und kann keine hinzufügen.</string>
     <string name="voice_fallback">%1$s hat nicht geantwortet (%2$s). Vorerst liest die Stimme deines Handys, und Subtwin versucht %1$s in einer Minute erneut.</string>
+    <string name="note_live_yt">Das ist ein Live-Video. Subtwin unterstützt keine Live-Untertitel, nur Videos, die schon Untertitel haben.</string>
+    <string name="note_live_maybe">Live-Videos werden nicht unterstützt.</string>
     <string name="tab_about">Info</string>
     <string name="sw_card_pause">Video pausieren, solange eine Wortkarte offen ist</string>
     <string name="sw_shadow_pause">Nach jeder Zeile pausieren (zum Nachsprechen)</string>
     <string name="pause_hint">Beides nutzt Wiedergabe und Pause der Video-App, wie die Tasten eines Kopfhörers. Drücke in der Video-App auf Wiedergabe, um weiterzumachen.</string>
     <string name="apps_title">Apps</string>
     <string name="apps_hint">Schalte Subtwin für eine App aus und lass es für die anderen an.</string>
+    <string name="social_title">Soziale Netzwerke</string>
+    <string name="social_hint">Aus, bis du sie einschaltest, denn diese Apps enthalten auch Nachrichten und Kommentare. Danach liest Subtwin den Bildschirm dort nur, während ein Video ihn füllt: Reels bei Instagram, im Vollbild geöffnete Videos bei Facebook und X.</string>
     <string name="style_title">Zeilenstil</string>
     <string name="style_default">Standard</string>
     <string name="style_cinema">Kino</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Feedback</string>
     <string name="about_feedback">Fehler gefunden oder eine Idee? Schreib uns, es geht direkt an den Entwickler.</string>
     <string name="about_feedback_btn">Feedback senden</string>
+    <string name="tab_support">Unterstützen</string>
     <string name="support_title">Subtwin unterstützen</string>
-    <string name="support_body">Subtwin ist kostenlos und bleibt es. Wenn es dir beim Lernen hilft, hält ein kleines Trinkgeld es am Laufen.</string>
+    <string name="support_body">Subtwin ist kostenlos und bleibt kostenlos, ohne Werbung und ohne Konto. Wenn es dir beim Lernen hilft, kannst du die Entwicklung mit einer kleinen Spende unterstützen.</string>
+    <string name="support_body_play">Subtwin ist kostenlos und bleibt kostenlos, ohne Werbung und ohne Konto. Wenn es dir beim Lernen hilft, kannst du es in einer Minute unterstützen: Bewerte es oder erzähl jemandem davon, der eine Sprache lernt. So finden es auch andere.</string>
+    <string name="support_rate">Bei Google Play bewerten</string>
+    <string name="support_share">Subtwin teilen</string>
+    <string name="support_share_text">Ich lerne eine Sprache mit Subtwin: zwei Untertitel gleichzeitig bei YouTube, Netflix und mehr. Kostenlos. %1$s</string>
     <string name="about_credits_title">Danksagung</string>
     <string name="about_credits">Chinesisches Wörterbuch: CC-CEDICT (CC BY-SA 4.0). HSK-Stufen: Complete HSK Vocabulary. Texterkennung und Offline-Übersetzer: Google ML Kit, auf dem Handy.</string>
     <string name="word_add_title">Wort hinzufügen</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Aus: Nur der Offline-Übersetzer des Telefons springt ein. An: Auch Google bekommt die Zeile, kostenlos und ohne Schlüssel.</string>
     <string name="word_reading">Aussprache</string>
     <string name="phone_voice_settings">Stimmen des Telefons einstellen</string>
+    <string name="ocr_script_mine">Untertitel in dieser Sprache (%1$s) kann der Leser des Telefons nicht lesen. Schalte Untertitel in deiner Lernsprache ein oder wähle oben den KI-Leser.</string>
+    <string name="note_letters">Der Leser des Telefons kennt diese Buchstaben nicht (%1$s). Schalte Untertitel in einer anderen Sprache ein oder wähle den KI-Leser im Tab Start von Subtwin.</string>
     <string name="ocr_ai_no_model">Dieser Leser braucht ein KI-Modell. Wähle eines im Reiter Übersetzung.</string>
     <string name="status_paused">Subtwin ist pausiert</string>
 </resources>

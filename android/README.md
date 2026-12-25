@@ -1,7 +1,8 @@
 # Subtwin for Android
 
 Dual subtitles on the phone, over the YouTube, Netflix, Crunchyroll, Prime Video,
-Disney+, Vimeo and bilibili apps.
+Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo and bilibili apps, and, once you
+turn them on, over full-screen videos in Instagram, Facebook and X.
 Android cannot run browser extensions where Netflix plays, so this is a native
 app built around an accessibility service.
 
@@ -12,7 +13,13 @@ app built around an accessibility service.
 | YouTube | The caption text is in the accessibility tree (`subtitle_window_identifier`). |
 | Netflix | The text is drawn, not exposed. Subtwin takes a screenshot of the display (Netflix blacks out only the video, the subtitle stays visible) and reads it with ML Kit OCR on the phone. |
 | Crunchyroll | Same: screenshot of the `exo_subtitles` area and on-device OCR. |
-| Prime Video, Disney+, Vimeo, bilibili | Same OCR, untested so far: the player's subtitle view when the app has one, else the lower part of the screen while the phone is sideways (fullscreen video). Only lines near the middle count, so bilibili's flying comments are skipped. |
+| Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo, bilibili | Same OCR, untested so far: the player's subtitle view when the app has one, else the lower part of the screen while the phone is sideways (fullscreen video). On a tablet, which is sideways in the menus too, something must also be playing sound. Only lines near the middle count, so bilibili's flying comments are skipped. |
+| Instagram, Facebook, X | Off until turned on (Start > Apps); until then Android does not even send Subtwin their events. Same OCR, untested so far, and only while a video fills the screen: Instagram's Reels viewer, X's full-screen player, Facebook's full-screen player or a video sideways. Not while a text field has the cursor, nor over a list of comments or messages that the app names as one (Facebook hides those names). Upright, the middle of the screen is read, where clips put their words. |
+
+The list of apps and the rules for "a video is playing" are in `Apps.kt`, with unit
+tests. When Subtwin finds no player in one of the newer apps, Share diagnostics
+includes the names of that screen's views (never their text), which is what a rule
+for it needs.
 
 OCR runs while the player is on screen, off the main thread, and needs Android 11
 or newer: about twice a second on Android 14 and newer, once a second before
@@ -37,7 +44,7 @@ When the subtitle is already in the language you learn, it shows at once and
 your language follows when the translation arrives. The OCR model follows
 the language you learn: Chinese (also reads Latin script), Japanese, Korean or
 Devanagari (the last three download through Google Play services on first use).
-Screenshots never leave the phone. Text typed into edit or password fields is
+Screenshots leave the phone only with the AI reader (below), which you pick yourself. Text typed into edit or password fields is
 never read.
 
 A grey status line on the panel (Settings > Start > Diagnostics, off by default
@@ -55,7 +62,8 @@ when the app crashed, where. Nothing is sent by itself.
   extension's `translit.js`, checked against it by a unit test). Words it cannot
   read alone (Japanese kanji, Thai...) get Google's reading for the line. Drag it up or down; it remembers the place for
   upright and fullscreen (Reset panel position puts it back). Pinch it to make it
-  bigger or smaller (text size and width together; also in Settings). The background
+  bigger or smaller (text size and width together; also in Settings, where every
+  size slider has a minus and a plus button). Both lines grow together. The background
   opacity is adjustable; below 60% the text gets a shadow. The panel shows only
   while a supported video app is in front: system windows such as the screenshot
   toolbar or the notification shade do not hide it.
@@ -66,11 +74,17 @@ when the app crashed, where. Nothing is sent by itself.
   Chinese): your line is a second translation of them, or, with the switch in
   Languages or the box on the panel off, the subtitle text itself (one
   translation instead of two, cheaper and faster with a paid AI model). The box
-  shows on the panel only when this happens.
+  shows on the panel only when this happens. With both translations on, the panel
+  says once per app and evening that each line is translated twice and that a paid
+  AI provider may charge double.
+- Subtitles in your own language: your line is there at once, and the language you
+  learn comes above it when its translation arrives.
 - No subtitle for 15 seconds while a video plays: the panel says to turn
   subtitles on in the video app (CC in YouTube), since Subtwin reads them from
   the screen and cannot add them. Not while the video is paused, and only after
-  two and a half quiet minutes once subtitles have been read.
+  two and a half quiet minutes once subtitles have been read. For a live YouTube
+  video (its time bar shows the Live label) the panel says after 5 seconds that live
+  subtitles are not supported.
 - A line stays 2 seconds after its subtitle ends (off, 5 seconds or until the
   next line, Start tab), so a short one can still be read. The voice finishes
   the line it is reading.
@@ -132,7 +146,8 @@ when the app crashed, where. Nothing is sent by itself.
   and is asked only when the bright text in the subtitle strip changes, at most
   every 1.5 seconds. Bright scenes (sky, snow) are not taken for text, and the
   picture sent is at most 1024 pixels wide. When the built-in reader cannot read
-  the language you learn, the settings say so. The built-in reader's letters can be set by hand. The read
+  the language you learn or your own, the settings say so, and so does the panel when
+  several lines in a row come out as nonsense. The built-in reader's letters can be set by hand. The read
   area can be set by hand for each app (play a video, Lines, Read area): drag the
   box onto the subtitles and its edges to fit; Automatic goes back.
 - Translation: free Google by default. When Google answers "too many requests",
@@ -142,11 +157,18 @@ when the app crashed, where. Nothing is sent by itself.
   (Translation tab), and never for a model on your own computer. Or your own key for Gemini, Claude,
   OpenAI, Groq, Mistral, DeepL, OpenRouter, Grok, Qwen, DeepSeek, GLM, Kimi,
   Doubao, SiliconFlow, or any OpenAI-compatible server (local AI), with Load
-  models and a China / Global switch where a provider has both. A separate AI
+  models (the list is kept until the key or the server changes, as is ElevenLabs'
+  list of voices) and a China / Global switch where a provider has both. xAI, Gemini
+  and OpenAI need their key only once for translation and voice. A separate AI
   model can be picked for word cards. Keys stay in the app's private storage.
-  OpenAI GPT-5 and GPT-6 are asked for no reasoning (GPT-OSS for low), and a
-  field a server refuses is dropped and remembered for that model, as in the
-  extension.
+  Models that think before they answer are asked to think as little as they can
+  (`Thinking.kt`: reasoning effort or the provider's own switch, for OpenAI, Gemini,
+  Grok, DeepSeek, Kimi, GLM, Qwen, Doubao, SiliconFlow and OpenRouter), and a field a
+  server refuses is stepped down or dropped and remembered for that model.
+  An answer in the wrong language (another script, the line given back, or English
+  or the line's own language according to the phone's language reader) is asked for
+  once more in stronger words; after that the line counts as failed, and the
+  stand-in translator takes it.
   As in extension 1.8.5, the own-key engines (AI models, DeepL) also get the
   up to three lines before, with the translations they got in the same
   language, so pronouns, formality and names stay consistent (nothing after a
@@ -158,8 +180,10 @@ when the app crashed, where. Nothing is sent by itself.
 
 - Start tab: a status card, then sections that open and close. Line style and Size
   and place show a preview of the panel, drawn by the panel's own code.
+- Support tab, with a pixel heart (also in the header): Ko-fi and PayPal in the
+  sideload build, a rating and sharing in the Google Play build.
 - About tab: website, privacy policy, Chrome extension, source, feedback by
-  email, and the PayPal and Ko-fi support links.
+  email.
 
 ## Modules
 
@@ -188,8 +212,8 @@ add `android/keystore.properties` (gitignored) with `storeFile`, `storePassword`
 `keyAlias` and `keyPassword`, or pass `SUBTWIN_KEYSTORE`, `SUBTWIN_STORE_PASS`,
 `SUBTWIN_KEY_ALIAS` and `SUBTWIN_KEY_PASS` via environment variables.
 
-The `play` flavor omits external PayPal/Ko-fi links to comply with Google Play
-Payments Policy; the `sideload` flavor keeps them. Only arm64 phones are built
+The Support tab of the `play` flavor has no PayPal/Ko-fi links, to comply with Google
+Play's Payments Policy; it asks for a rating or a share. The `sideload` flavor has them. Only arm64 phones are built
 for, to keep it small. For an emulator on a PC add `-PtestAbi=x86_64`.
 
 ## Install

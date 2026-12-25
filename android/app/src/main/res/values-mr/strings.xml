@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo आणि bilibili वर दुहेरी उपशीर्षके दाखवते. फक्त या अॅप्समध्ये स्क्रीनवरील उपशीर्षके वाचते. तुम्ही टाइप केलेला मजकूर कधीही वाचला जात नाही. मजकूर ओळखण्यासाठीचे स्क्रीनशॉट डीफॉल्टनुसार तुमच्या फोनवरच राहतात आणि सेटिंग्जमध्ये AI रीडर सुरू केल्यासच निवडलेल्या AI प्रदात्याकडे पाठवले जातात.</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo आणि bilibili वर दुहेरी उपशीर्षके दाखवते. फक्त या अॅप्समध्ये स्क्रीनवरील उपशीर्षके वाचते. तुम्ही टाइप केलेला मजकूर कधीही वाचला जात नाही. मजकूर ओळखण्यासाठीचे स्क्रीनशॉट डीफॉल्टनुसार तुमच्या फोनवरच राहतात आणि सेटिंग्जमध्ये AI रीडर सुरू केल्यासच निवडलेल्या AI प्रदात्याकडे पाठवले जातात. Instagram, Facebook आणि X फक्त तुम्ही सुरू केल्यास आणि व्हिडिओ पूर्ण स्क्रीनवर असतानाच वाचले जातात.</string>
     <string name="disclosure_title">अॅक्सेसिबिलिटी परवानगी</string>
-    <string name="disclosure_body">Subtwin फक्त YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo आणि bilibili मध्ये स्क्रीनवरील उपशीर्षके वाचण्यासाठी आणि व्हिडिओवर दुहेरी उपशीर्षके व आवाज दाखवण्यासाठी Android ची अॅक्सेसिबिलिटी सेवा वापरते.\n\nव्हिडिओ अॅप उपशीर्षक मजकूर देत नसल्यास, Subtwin मजकूर ओळखण्यासाठी उपशीर्षक भागाचा स्क्रीनशॉट घेते. ओळख डीफॉल्टनुसार तुमच्या फोनवर चालते; सेटिंग्जमध्ये AI रीडर निवडल्यासच प्रतिमा तुमच्या AI प्रदात्याकडे पाठवल्या जातात. भाषांतरासाठी उपशीर्षक मजकूर तुमच्या निवडलेल्या भाषांतर सेवेकडे पाठवला जातो. पासवर्ड किंवा मजकूर फील्डमध्ये टाइप केलेला मजकूर कधीही वाचला किंवा जतन केला जात नाही.\n\nअॅक्सेसिबिलिटी सेटिंग्ज उघडून Subtwin सुरू करण्यास तुम्ही सहमत आहात का?</string>
+    <string name="disclosure_body">Subtwin फक्त YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo आणि bilibili मध्ये स्क्रीनवरील उपशीर्षके वाचण्यासाठी आणि व्हिडिओवर दुहेरी उपशीर्षके व आवाज दाखवण्यासाठी Android ची अॅक्सेसिबिलिटी सेवा वापरते. Instagram, Facebook आणि X फक्त तुम्ही सुरू केल्यास आणि व्हिडिओ पूर्ण स्क्रीनवर असतानाच वाचले जातात.\n\nव्हिडिओ अॅप उपशीर्षक मजकूर देत नसल्यास, Subtwin मजकूर ओळखण्यासाठी उपशीर्षक भागाचा स्क्रीनशॉट घेते. ओळख डीफॉल्टनुसार तुमच्या फोनवर चालते; सेटिंग्जमध्ये AI रीडर निवडल्यासच प्रतिमा तुमच्या AI प्रदात्याकडे पाठवल्या जातात. भाषांतरासाठी उपशीर्षक मजकूर तुमच्या निवडलेल्या भाषांतर सेवेकडे पाठवला जातो. पासवर्ड किंवा मजकूर फील्डमध्ये टाइप केलेला मजकूर कधीही वाचला किंवा जतन केला जात नाही.\n\nअॅक्सेसिबिलिटी सेटिंग्ज उघडून Subtwin सुरू करण्यास तुम्ही सहमत आहात का?</string>
     <string name="disclosure_agree">सहमत व्हा आणि पुढे जा</string>
     <string name="disclosure_decline">आता नको</string>
     <string name="tab_start">सुरू करा</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">प्रवेशयोग्यता सेटिंग्ज</string>
     <string name="open_app_info">ॲप माहिती</string>
     <string name="restricted_hint">स्विच धूसर आहे का? ॲप माहिती उघडा, तीन-बिंदू मेनू टॅप करा, नंतर \"प्रतिबंधित सेटिंग्जला अनुमती द्या\" आणि पुन्हा प्रयत्न करा.</string>
-    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo किंवा bilibili उघडा आणि उपशीर्षकांसह काहीतरी प्ले करा. Subtwin व्हिडिओवर पिनयिनसह तुमची शिकण्याची भाषा आणि तुमची स्वतःची भाषा दाखवते. त्याच्या कार्डसाठी शब्द टॅप करा, ते हलवण्यासाठी पॅनेल ड्रॅग करा, ते मोठे किंवा लहान करण्यासाठी पिंच करा, जोड्या स्विच करण्यासाठी भाषा चिप टॅप करा.</string>
+    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo किंवा bilibili उघडा आणि उपशीर्षकांसह काहीतरी प्ले करा. Subtwin व्हिडिओवर पिनयिनसह तुमची शिकण्याची भाषा आणि तुमची स्वतःची भाषा दाखवते. त्याच्या कार्डसाठी शब्द टॅप करा, ते हलवण्यासाठी पॅनेल ड्रॅग करा, ते मोठे किंवा लहान करण्यासाठी पिंच करा, जोड्या स्विच करण्यासाठी भाषा चिप टॅप करा.</string>
     <string name="sw_enabled">Subtwin चालू</string>
     <string name="sw_learn">मी शिकत असलेल्या भाषेची ओळ दाखवा</string>
     <string name="sw_mine">माझी भाषा दाखवा</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">सर्व्हर पत्ता (डिफॉल्टसाठी रिक्त सोडा)</string>
     <string name="optional">(पर्यायी)</string>
     <string name="load_models">मॉडेल लोड करा</string>
+    <string name="reload_list">यादी रिफ्रेश करा</string>
+    <string name="key_shared">रिकामे: तुमची %1$s की वापरली जाते</string>
     <string name="no_models">प्रदात्याने कोणतेही मॉडेल सूचीबद्ध केले नाहीत.</string>
     <string name="tap_model">ते वापरण्यासाठी मॉडेलवर टॅप करा.</string>
     <string name="google_note">मोफत, की नाही. जर Google ने \"अनेक विनंत्या\" म्हटल्या (त्याने व्यस्त नेटवर्क मर्यादित केले), तर फोन अनुवादक थोडा वेळ घेतो.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">जेव्हा उपशीर्षके माझ्या कोणत्याही भाषेत नसतील तेव्हा माझ्या भाषेत भाषांतर करा</string>
     <string name="third_hint">उदाहरणार्थ तुम्ही चीनी शिकत असताना फक्त इंग्रजी उपशीर्षके: वर चीनी आणि खाली तुमची भाषा. प्रत्येक ओळ नंतर दोनदा अनुवादित केली जाते, त्यामुळे किंमत (सशुल्क AI मॉडेलसह) आणि विलंब वाढू शकतो. बंद: उपशीर्षकांची स्वतःची भाषा खाली राहते. जेव्हा हे घडते तेव्हा पॅनेल समान बॉक्स दर्शवते.</string>
     <string name="third_check">माझ्या भाषेत भाषांतर करा (%1$s)</string>
+    <string name="note_third">सबटायटल तुमच्या जोडीतील कोणत्याही भाषेत (%1$s, %2$s) नाहीत, त्यामुळे प्रत्येक ओळ दोनदा भाषांतरित होते. उपलब्ध असल्यास या दोनपैकी एका भाषेतील सबटायटल निवडा.</string>
+    <string name="note_third_paid">तुमचा AI प्रदाता दुप्पट शुल्क आकारू शकतो.</string>
     <string name="note_no_subs">कोणतीही उपशीर्षके आढळली नाहीत. व्हिडिओ ॲपमध्ये उपशीर्षके चालू करा (उदाहरणार्थ ऑडिओ आणि Netflix मधील उपशीर्षके): Subtwin त्यांना स्क्रीनवरून वाचते आणि जोडू शकत नाही.</string>
     <string name="note_no_subs_yt">कोणतेही मथळे आढळले नाहीत. त्यांना चालू करण्यासाठी YouTube च्या प्लेअरमधील CC वर टॅप करा: Subtwin त्यांना स्क्रीनवरून वाचतो आणि जोडू शकत नाही.</string>
     <string name="voice_fallback">%1$s ने उत्तर दिले नाही (%2$s). तुमच्या फोनचा स्वतःचा आवाज सध्या वाचतो आणि एका मिनिटात Subtwin पुन्हा %1$s प्रयत्न करतो.</string>
+    <string name="note_live_yt">हा थेट व्हिडिओ आहे. Subtwin थेट उपशीर्षकांना समर्थन देत नाही, फक्त आधीच कॅप्शन असलेल्या व्हिडिओंना देते.</string>
+    <string name="note_live_maybe">थेट व्हिडिओ समर्थित नाहीत.</string>
     <string name="tab_about">बद्दल</string>
     <string name="sw_card_pause">शब्द कार्ड उघडे असताना व्हिडिओला विराम द्या</string>
     <string name="sw_shadow_pause">प्रत्येक ओळीनंतर विराम द्या (पुनरावृत्ती करण्यासाठी)</string>
     <string name="pause_hint">दोघेही हेडफोन बटणांप्रमाणे व्हिडिओ ॲपचे प्ले आणि पॉज वापरतात. पुढे जाण्यासाठी व्हिडिओ ॲपमध्ये प्ले दाबा.</string>
     <string name="apps_title">ॲप्स</string>
     <string name="apps_hint">एका ॲपसाठी Subtwin बंद करा आणि इतरांसाठी ते चालू ठेवा.</string>
+    <string name="social_title">सोशल अॅप्स</string>
+    <string name="social_hint">या अॅप्समध्ये संदेश आणि टिप्पण्याही असतात, म्हणून तुम्ही सुरू करेपर्यंत ती बंद असतात. सुरू केल्यावर, व्हिडिओ पूर्ण स्क्रीनवर असतानाच Subtwin स्क्रीन वाचते: Instagram मध्ये Reels, Facebook आणि X मध्ये पूर्ण स्क्रीनवर उघडलेले व्हिडिओ.</string>
     <string name="style_title">ओळ शैली</string>
     <string name="style_default">डीफॉल्ट</string>
     <string name="style_cinema">सिनेमा</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">अभिप्राय</string>
     <string name="about_feedback">एक बग सापडला किंवा कल्पना आहे? आम्हाला लिहा, ते थेट विकसकाकडे जाते.</string>
     <string name="about_feedback_btn">अभिप्राय पाठवा</string>
-    <string name="support_title">समर्थन Subtwin</string>
-    <string name="support_body">Subtwin विनामूल्य आहे आणि विनामूल्य राहते. जर ते तुम्हाला शिकण्यास मदत करत असेल तर, एक लहान टीप ते चालू ठेवते.</string>
+    <string name="tab_support">सहकार्य</string>
+    <string name="support_title">Subtwin ला सहकार्य करा</string>
+    <string name="support_body">Subtwin मोफत आहे आणि मोफतच राहील, जाहिराती नाहीत, खाते नाही. हे तुम्हाला शिकण्यास मदत करत असेल, तर एका छोट्या देणगीने तुम्ही त्याच्या विकासाला सहकार्य करू शकता.</string>
+    <string name="support_body_play">Subtwin मोफत आहे आणि मोफतच राहील, जाहिराती नाहीत, खाते नाही. हे तुम्हाला शिकण्यास मदत करत असेल, तर एका मिनिटात सहकार्य करू शकता: रेटिंग द्या किंवा भाषा शिकणाऱ्या मित्राला सांगा. इतरांना ते असेच सापडते.</string>
+    <string name="support_rate">Google Play वर रेटिंग द्या</string>
+    <string name="support_share">Subtwin शेअर करा</string>
+    <string name="support_share_text">मी Subtwin वापरून भाषा शिकत आहे: YouTube, Netflix आणि इतर ठिकाणी एकाच वेळी दोन उपशीर्षके. हे मोफत आहे. %1$s</string>
     <string name="about_credits_title">श्रेय</string>
     <string name="about_credits">चीनी शब्दकोश: CC-CEDICT (CC BY-SA 4.0). HSK स्तर: पूर्ण HSK शब्दसंग्रह. मजकूर ओळख आणि ऑफलाइन अनुवादक: Google ML Kit, फोनवर.</string>
     <string name="word_add_title">एक शब्द जोडा</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">बंद: फक्त फोनचा ऑफलाइन अनुवादक मदत करतो. सुरू: ओळ Google लाही मिळते, मोफत आणि कीशिवाय.</string>
     <string name="word_reading">उच्चार</string>
     <string name="phone_voice_settings">फोनच्या आवाजाची सेटिंग</string>
+    <string name="ocr_script_mine">फोनचा रीडर या भाषेतील (%1$s) उपशीर्षके वाचू शकत नाही. तुम्ही शिकत असलेल्या भाषेतील उपशीर्षके सुरू करा किंवा वर AI रीडर निवडा.</string>
+    <string name="note_letters">फोनचा रीडर ही अक्षरे (%1$s) ओळखत नाही. दुसऱ्या भाषेतील उपशीर्षके सुरू करा किंवा Subtwin च्या सुरू करा टॅबमध्ये AI रीडर निवडा.</string>
     <string name="ocr_ai_no_model">या वाचकाला AI मॉडेल हवे. भाषांतर टॅबमध्ये एक निवडा.</string>
     <string name="status_paused">Subtwin थांबले आहे</string>
 </resources>

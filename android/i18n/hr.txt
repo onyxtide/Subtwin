@@ -1,6 +1,6 @@
-service_desc|Prikazuje dvostruke titlove preko YouTubea, Netflixa, Crunchyrolla, Prime Videa, Disney+, Vimea i bilibilija. Čita titlove na zaslonu samo unutar ovih aplikacija. Tekst koji upisujete nikad se ne čita. Snimke za prepoznavanje teksta prema zadanim postavkama ostaju na telefonu i šalju se odabranom AI davatelju samo ako u Postavkama uključite AI čitač.
+service_desc|Prikazuje dvostruke titlove preko YouTubea, Netflixa, Crunchyrolla, Prime Videa, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimea i bilibilija. Čita titlove na zaslonu samo unutar ovih aplikacija. Tekst koji upisujete nikad se ne čita. Snimke za prepoznavanje teksta prema zadanim postavkama ostaju na telefonu i šalju se odabranom AI davatelju samo ako u Postavkama uključite AI čitač. Instagram, Facebook i X čitaju se samo ako ih uključite i samo dok videozapis ispunjava zaslon.
 disclosure_title|Dopuštenje za pristupačnost
-disclosure_body|Subtwin koristi Androidovu uslugu pristupačnosti samo unutar aplikacija YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili kako bi čitao titlove na zaslonu te prikazivao dvostruke titlove i izgovorene titlove preko videa.\n\nKada video aplikacija ne pruža tekst titlova, Subtwin snima područje titlova radi prepoznavanja teksta. Prepoznavanje se prema zadanim postavkama izvodi na vašem telefonu; slike se šalju vašem AI davatelju samo ako u Postavkama odaberete AI čitač. Tekst titlova šalje se odabranoj usluzi za prevođenje. Tekst koji unosite u lozinke ili tekstualna polja nikad se ne čita niti sprema.\n\nSlažete li se otvoriti postavke pristupačnosti i uključiti Subtwin?
+disclosure_body|Subtwin koristi Androidovu uslugu pristupačnosti samo unutar aplikacija YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo i bilibili kako bi čitao titlove na zaslonu te prikazivao dvostruke titlove i izgovorene titlove preko videa. Instagram, Facebook i X čitaju se samo ako ih uključite i samo dok videozapis ispunjava zaslon.\n\nKada video aplikacija ne pruža tekst titlova, Subtwin snima područje titlova radi prepoznavanja teksta. Prepoznavanje se prema zadanim postavkama izvodi na vašem telefonu; slike se šalju vašem AI davatelju samo ako u Postavkama odaberete AI čitač. Tekst titlova šalje se odabranoj usluzi za prevođenje. Tekst koji unosite u lozinke ili tekstualna polja nikad se ne čita niti sprema.\n\nSlažete li se otvoriti postavke pristupačnosti i uključiti Subtwin?
 disclosure_agree|Prihvati i nastavi
 disclosure_decline|Ne sada
 tab_start|Start
@@ -13,7 +13,7 @@ status_off|Subtwin je isključen. Uključite ga u postavkama pristupačnosti.
 open_accessibility|Postavke pristupačnosti
 open_app_info|Informacije o aplikaciji
 restricted_hint|Prekidač zasivljen? Otvorite Informacije o aplikaciji, dodirnite izbornik s tri točke, zatim "Dopusti ograničene postavke" i pokušajte ponovno.
-how_to|Otvorite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ili bilibili i pustite nešto s uključenim titlovima. Subtwin prikazuje jezik koji učite s pinyinom i svoj jezik preko videozapisa. Dodirnite riječ za njegovu karticu, povucite ploču da je pomaknete, stisnite je da je povećate ili smanjite, dodirnite jezični čip da biste promijenili parove.
+how_to|Otvorite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ili bilibili i pustite nešto s uključenim titlovima. Subtwin prikazuje jezik koji učite s pinyinom i svoj jezik preko videozapisa. Dodirnite riječ za njegovu karticu, povucite ploču da je pomaknete, stisnite je da je povećate ili smanjite, dodirnite jezični čip da biste promijenili parove.
 sw_enabled|Subtwin uključeno
 sw_learn|Prikaži redak na jeziku koji učim
 sw_mine|Pokaži moj jezik
@@ -126,6 +126,8 @@ tts_phone|Vlastiti glasovi vašeg telefona (besplatno)
 sw_third|Prevedi na moj jezik ako titlovi nisu ni na jednom od mojih jezika
 third_hint|Na primjer, samo engleski titlovi dok učite kineski: kineski na vrhu, a vaš jezik ispod. Svaki se redak tada prevodi dvaput, tako da cijena (s plaćenim AI modelom) i kašnjenje mogu porasti. Isključeno: vlastiti jezik titlova ostaje ispod. Ploča prikazuje isti okvir kada se to dogodi.
 third_check|Prevedi na moj jezik (%1$s)
+note_third|Titlovi nisu ni na jednom jeziku vašeg para (%1$s, %2$s), pa se svaki redak prevodi dvaput. Odaberite titlove na jednom od ta dva jezika ako postoje.
+note_third_paid|Vaš pružatelj AI usluge može vam naplatiti dvostruko.
 note_no_subs|Nisu pronađeni titlovi. Uključite titlove u aplikaciji za videozapise (na primjer Audio i titlovi u Netflix): Subtwin ih čita sa zaslona i ne može ih dodati.
 note_no_subs_yt|Nisu pronađeni opisi. Dodirnite CC u playeru korisnika YouTube da ih uključite: Subtwin ih čita sa zaslona i ne može ih dodati.
 voice_fallback|%1$s nije odgovorio (%2$s). Glas vašeg telefona za sada čita, a Subtwin pokušava %1$s ponovno za minutu.
@@ -173,8 +175,8 @@ about_source|Izvorni kod
 about_feedback_title|Povratne informacije
 about_feedback|Pronašli ste grešku ili imate ideju? Pišite nam, ide ravno razvojnom programeru.
 about_feedback_btn|Pošaljite povratne informacije
-support_title|Podrška Subtwin
-support_body|Subtwin je besplatan i ostaje besplatan. Ako vam pomaže u učenju, mali savjet će nastaviti.
+support_title|Podržite Subtwin
+support_body|Subtwin je besplatan i ostaje besplatan, bez oglasa i bez računa. Ako vam pomaže u učenju, možete podržati njegov razvoj malom donacijom.
 about_credits_title|Zasluge
 about_credits|Kineski rječnik: CC-CEDICT (CC BY-SA 4.0). HSK razine: Kompletan HSK vokabular. Prepoznavanje teksta i izvanmrežni prevoditelj: Google ML Kit, na telefonu.
 word_add_title|Dodajte riječ
@@ -238,3 +240,16 @@ word_reading|Izgovor
 phone_voice_settings|Postavke glasa telefona
 ocr_ai_no_model|Ovaj čitač treba AI model. Odaberite ga na kartici Prijevod.
 status_paused|Subtwin je pauziran
+tab_support|Podrška
+support_body_play|Subtwin je besplatan i ostaje besplatan, bez oglasa i bez računa. Ako vam pomaže u učenju, možete ga podržati za minutu: ocijenite ga ili recite prijatelju koji uči jezik. Tako ga pronalaze i drugi.
+support_rate|Ocijenite na Google Playu
+support_share|Podijelite Subtwin
+support_share_text|Učim jezik uz Subtwin: dva titla odjednom na YouTubeu, Netflixu i drugdje. Besplatan je. %1$s
+ocr_script_mine|Čitač na telefonu ne može čitati titlove na ovom jeziku (%1$s). Uključite titlove na jeziku koji učite ili gore odaberite AI čitač.
+note_letters|Čitač na telefonu ne poznaje ova slova (%1$s). Uključite titlove na drugom jeziku ili odaberite AI čitač na kartici Start u Subtwinu.
+note_live_yt|Ovo je videozapis uživo. Subtwin ne podržava titlove uživo, samo videozapise koji već imaju titlove.
+note_live_maybe|Videozapisi uživo nisu podržani.
+social_title|Društvene mreže
+social_hint|Isključene dok ih ne uključite, jer te aplikacije sadrže i poruke i komentare. Kad su uključene, Subtwin u njima čita zaslon samo dok ga ispunjava videozapis: Reels na Instagramu, videozapisi otvoreni preko cijelog zaslona na Facebooku i X-u.
+reload_list|Osvježi popis
+key_shared|Prazno: koristi vaš ključ za %1$s

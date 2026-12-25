@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Mostra subtítols dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili. Llegeix els subtítols de pantalla només dins d\'aquestes aplicacions. Mai llegeix el que escrius. Les captures per al reconeixement de text es queden al telèfon per defecte i només s\'envien al teu proveïdor d\'IA si actives el lector d\'IA a Configuració.</string>
+    <string name="service_desc">Mostra subtítols dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo i bilibili. Llegeix els subtítols de pantalla només dins d\'aquestes aplicacions. Mai llegeix el que escrius. Les captures per al reconeixement de text es queden al telèfon per defecte i només s\'envien al teu proveïdor d\'IA si actives el lector d\'IA a Configuració. Instagram, Facebook i X només es llegeixen si els actives, i només mentre un vídeo omple la pantalla.</string>
     <string name="disclosure_title">Permís d\'accessibilitat</string>
-    <string name="disclosure_body">Subtwin utilitza el servei d\'accessibilitat d\'Android només dins de YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo i bilibili per llegir els subtítols en pantalla i mostrar subtítols dobles i lectura en veu alta sobre el vídeo.\n\nQuan una aplicació de vídeo no exposa el text dels subtítols, Subtwin captura la zona dels subtítols per reconèixer el text. El reconeixement s\'executa al telèfon per defecte; les imatges només s\'envien al teu proveïdor d\'IA si tries el lector d\'IA a Configuració. El text dels subtítols s\'envia al servei de traducció escollit per traduir-lo. El que escrius en contrasenyes o camps de text no es llegeix ni s\'emmagatzema mai.\n\nAcceptes obrir la configuració d\'accessibilitat i activar Subtwin?</string>
+    <string name="disclosure_body">Subtwin utilitza el servei d\'accessibilitat d\'Android només dins de YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo i bilibili per llegir els subtítols en pantalla i mostrar subtítols dobles i lectura en veu alta sobre el vídeo. Instagram, Facebook i X només es llegeixen si els actives, i només mentre un vídeo omple la pantalla.\n\nQuan una aplicació de vídeo no exposa el text dels subtítols, Subtwin captura la zona dels subtítols per reconèixer el text. El reconeixement s\'executa al telèfon per defecte; les imatges només s\'envien al teu proveïdor d\'IA si tries el lector d\'IA a Configuració. El text dels subtítols s\'envia al servei de traducció escollit per traduir-lo. El que escrius en contrasenyes o camps de text no es llegeix ni s\'emmagatzema mai.\n\nAcceptes obrir la configuració d\'accessibilitat i activar Subtwin?</string>
     <string name="disclosure_agree">Accepta i continua</string>
     <string name="disclosure_decline">Ara no</string>
     <string name="tab_start">Comença</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Configuració d\'accessibilitat</string>
     <string name="open_app_info">Informació de l\'aplicació</string>
     <string name="restricted_hint">Canvi en gris? Obriu la informació de l\'aplicació, toqueu el menú de tres punts, després \"Permet la configuració restringida\" i torneu-ho a provar.</string>
-    <string name="how_to">Obriu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili i reproduïu alguna cosa amb subtítols activats. Subtwin mostra el vostre idioma d\'aprenentatge amb pinyin i el vostre propi idioma al vídeo. Toqueu una paraula per a la seva targeta, arrossegueu el tauler per moure-la, pessigueu-la per fer-la més gran o més petita, toqueu el xip d\'idioma per canviar de parelles.</string>
+    <string name="how_to">Obriu YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo o bilibili i reproduïu alguna cosa amb subtítols activats. Subtwin mostra el vostre idioma d\'aprenentatge amb pinyin i el vostre propi idioma al vídeo. Toqueu una paraula per a la seva targeta, arrossegueu el tauler per moure-la, pessigueu-la per fer-la més gran o més petita, toqueu el xip d\'idioma per canviar de parelles.</string>
     <string name="sw_enabled">Subtwin activat</string>
     <string name="sw_learn">Mostra la línia de l\'idioma que aprenc</string>
     <string name="sw_mine">Mostra el meu idioma</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Adreça del servidor (deixeu buit per a la predeterminada)</string>
     <string name="optional">(opcional)</string>
     <string name="load_models">Carregar models</string>
+    <string name="reload_list">Actualitza la llista</string>
+    <string name="key_shared">Buit: fa servir la teva clau de %1$s</string>
     <string name="no_models">El proveïdor no ha enumerat cap model.</string>
     <string name="tap_model">Toqueu un model per utilitzar-lo.</string>
     <string name="google_note">Gratuït, sense clau. Si Google diu \"massa sol·licituds\" (limita les xarxes ocupades), el traductor del telèfon se\'n farà càrrec durant un temps.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Tradueix al meu idioma quan els subtítols no estiguin en cap dels meus idiomes</string>
     <string name="third_hint">Per exemple, només subtítols en anglès mentre apreneu xinès: xinès a la part superior i el vostre idioma a sota. A continuació, cada línia es tradueix dues vegades, de manera que el cost (amb un model d\'IA de pagament) i el retard poden augmentar. Desactivat: l\'idioma dels subtítols es manté a continuació. El tauler mostra el mateix quadre quan això succeeix.</string>
     <string name="third_check">Tradueix al meu idioma (%1$s)</string>
+    <string name="note_third">Els subtítols no són en cap llengua de la teva parella (%1$s, %2$s), així que cada línia es tradueix dues vegades. Tria subtítols en una de les dues si n\'hi ha.</string>
+    <string name="note_third_paid">El teu proveïdor d\'IA et pot cobrar el doble.</string>
     <string name="note_no_subs">No s\'han trobat subtítols. Activa els subtítols a l\'aplicació de vídeo (per exemple, Àudio i subtítols a Netflix): Subtwin els llegeix des de la pantalla i no els pot afegir.</string>
     <string name="note_no_subs_yt">No s\'han trobat subtítols. Toqueu CC al reproductor de YouTube per activar-los: Subtwin els llegeix des de la pantalla i no els pot afegir.</string>
     <string name="voice_fallback">%1$s no ha respost (%2$s). De moment, la veu del teu telèfon es llegeix i Subtwin torna a provar %1$s d\'aquí a un minut.</string>
+    <string name="note_live_yt">Aquest vídeo és en directe. Subtwin no admet subtítols en directe, només vídeos que ja tenen subtítols.</string>
+    <string name="note_live_maybe">Els vídeos en directe no són compatibles.</string>
     <string name="tab_about">Sobre</string>
     <string name="sw_card_pause">Posa el vídeo en pausa mentre hi ha una targeta de Word oberta</string>
     <string name="sw_shadow_pause">Pausa després de cada línia (per repetir-la)</string>
     <string name="pause_hint">Tots dos utilitzen la reproducció i la pausa de l\'aplicació de vídeo, com els botons dels auriculars. Premeu Reproduir a l\'aplicació de vídeo per continuar.</string>
     <string name="apps_title">Aplicacions</string>
     <string name="apps_hint">Desactiveu Subtwin per a una aplicació i manteniu-lo activat per a les altres.</string>
+    <string name="social_title">Xarxes socials</string>
+    <string name="social_hint">Desactivades fins que les activis, perquè aquestes aplicacions també contenen missatges i comentaris. Un cop activades, Subtwin hi llegeix la pantalla només mentre un vídeo l\'omple: els Reels a Instagram, els vídeos oberts a pantalla completa a Facebook i X.</string>
     <string name="style_title">Estil de línia</string>
     <string name="style_default">Per defecte</string>
     <string name="style_cinema">Cinema</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Feedback</string>
     <string name="about_feedback">Heu trobat un error o teniu una idea? Escriu-nos, va directament al desenvolupador.</string>
     <string name="about_feedback_btn">Envieu comentaris</string>
-    <string name="support_title">Suport Subtwin</string>
-    <string name="support_body">Subtwin és gratuït i es manté gratuït. Si t\'ajuda a aprendre, un petit consell el manté.</string>
+    <string name="tab_support">Dona suport</string>
+    <string name="support_title">Dona suport a Subtwin</string>
+    <string name="support_body">Subtwin és gratuït i ho continuarà sent, sense anuncis i sense compte. Si t\'ajuda a aprendre, pots donar suport al seu desenvolupament amb una petita donació.</string>
+    <string name="support_body_play">Subtwin és gratuït i ho continuarà sent, sense anuncis i sense compte. Si t\'ajuda a aprendre, pots donar-li suport en un minut: valora\'l o parla\'n a un amic que aprengui un idioma. Així el troben altres persones.</string>
+    <string name="support_rate">Valora a Google Play</string>
+    <string name="support_share">Comparteix Subtwin</string>
+    <string name="support_share_text">Estic aprenent un idioma amb Subtwin: dos subtítols alhora a YouTube, Netflix i més. És gratuït. %1$s</string>
     <string name="about_credits_title">Crèdits</string>
     <string name="about_credits">Diccionari xinès: CC-CEDICT (CC BY-SA 4.0). HSK nivells: completa el vocabulari HSK. Reconeixement de text i traductor fora de línia: Google ML Kit, al telèfon.</string>
     <string name="word_add_title">Afegeix una paraula</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Desactivat: només hi ajuda el traductor sense connexió del telèfon. Activat: Google també rep la línia, gratis i sense clau.</string>
     <string name="word_reading">Pronúncia</string>
     <string name="phone_voice_settings">Configuració de veu del telèfon</string>
+    <string name="ocr_script_mine">El lector del telèfon no pot llegir subtítols en aquest idioma (%1$s). Activa els subtítols en l\'idioma que aprens o tria el lector d\'IA a dalt.</string>
+    <string name="note_letters">El lector del telèfon no coneix aquestes lletres (%1$s). Activa els subtítols en un altre idioma o tria el lector d\'IA a la pestanya Comença de Subtwin.</string>
     <string name="ocr_ai_no_model">Aquest lector necessita un model d\'IA. Tria\'n un a la pestanya Traducció.</string>
     <string name="status_paused">Subtwin està en pausa</string>
 </resources>

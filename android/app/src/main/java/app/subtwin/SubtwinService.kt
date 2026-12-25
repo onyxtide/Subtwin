@@ -56,14 +56,14 @@ import kotlin.math.abs
 
 /**
  * Subtwin for Android. Reads the subtitle the video app is showing (YouTube gives
- * it as text; Netflix and Crunchyroll draw it, so it is read with on-device OCR),
+ * it as text; the other apps draw it, so it is read from the picture),
  * then shows the learning-language line with pinyin and your-language line in a
  * panel over the video, speaks it if Spoken Captions is on, and opens a word card
  * when you tap a word.
  *
- * Privacy: only these three apps are watched (see subtwin_service.xml), text you
- * type (edit and password fields) is never read, and screenshots never leave the
- * phone: OCR runs on the device.
+ * Privacy: only the apps in [Apps] are watched (the social ones only once you turn them
+ * on), text you type (edit and password fields) is never read, and screenshots stay on
+ * the phone unless you pick the AI reader in Settings.
  */
 class SubtwinService : AccessibilityService() {
 
@@ -74,23 +74,16 @@ class SubtwinService : AccessibilityService() {
             "は", "が", "を", "に", "で", "と", "も", "の", "へ", "や", "か", "ね", "よ", "な",
             "から", "まで", "より", "だけ", "しか", "ほど", "など", "って", "でも", "には", "では", "とは", "です", "だ",
         )
-        const val YT = "com.google.android.youtube"
-        const val NF = "com.netflix.mediaclient"
-        const val CR = "com.crunchyroll.crunchyroid"
-        /** Video apps Subtwin works in. YouTube gives captions as text; all others are read by OCR. */
-        val NAMES = linkedMapOf(
-            YT to "YouTube", NF to "Netflix", CR to "Crunchyroll",
-            "com.amazon.avod.thirdpartyclient" to "Prime Video", "com.disney.disneyplus" to "Disney+",
-            "com.vimeo.android.videoapp" to "Vimeo", "tv.danmaku.bili" to "bilibili",
-            "tv.danmaku.bilibilihd" to "bilibili", "com.bstar.intl" to "bilibili",
-        )
-        val APPS: Set<String> = NAMES.keys
-        val BILI = setOf("tv.danmaku.bili", "tv.danmaku.bilibilihd", "com.bstar.intl")
+        private const val YT = Apps.YT
+        private const val NF = Apps.NF
+        private const val CR = Apps.CR
 
         @Volatile
         var instance: SubtwinService? = null
 
         private const val NOTE_GAP = 5 * 60_000L
+        /** The note about lines translated twice: once per app and language in an evening. */
+        private const val TWICE_GAP = 6 * 3_600_000L
         private val TIME = Regex("^[\\d:./ -]+$")
         // Netflix: "Speed (1.5x)" / "Ταχύτητα (1x)" on the speed button.
         private val NF_SPEED = Regex("\\((\\d+(?:[.,]\\d+)?)\\s?[x×]\\)")
@@ -105,6 +98,8 @@ class SubtwinService : AccessibilityService() {
         private const val NO_SUBS_MS = 15_000L
         /** The same once subtitles have been read: a quiet scene can last. */
         private const val QUIET_MS = 150_000L
+        /** A live YouTube video without captions: said sooner, there is nothing to wait for. */
+        private const val LIVE_MS = 5_000L
         private val PLAYER_IDS = setOf(
             "playerTappableContainerTestTag", "exo_subtitles", "subtitles_renderer", "exo_content_frame",
             "playback_button", "seek_bar", "video_controls_container",
@@ -183,6 +178,10 @@ class SubtwinService : AccessibilityService() {
         val texts: Set<String>,
         val labelRects: List<Rect>,
         val ytLines: List<kotlin.Pair<Rect, String>>,
+        /** Instagram's Reels viewer fills the screen. */
+        val reel: Boolean,
+        /** A text field has the cursor, or comments or messages are open. */
+        val personal: Boolean,
     )
 
     // views
@@ -297,11 +296,13 @@ class SubtwinService : AccessibilityService() {
         speaker = Speaker(this, prefs)
         speaker.onError = { msg -> main.post { showNote(msg) } }
         speaker.fallbackNote = getString(R.string.voice_fallback)
+        translator.readLang = { Logic.sure(it, guesses(it)) }
         translator.onStandIn = { name, why -> main.post { noteOnce("engine", getString(R.string.engine_fallback, name, why)) } }
         Words.init(this)
         work.execute { Hsk.init(this) }
         work.execute { ZhDict.load(this); ZhChars.load(this) }
         createOverlay()
+        safely("apps") { listenToApps() }
         SubtwinTile.sync(this)
         dlog("service on, Android ${Build.VERSION.SDK_INT}")
     }
@@ -352,6 +353,7 @@ class SubtwinService : AccessibilityService() {
         main.post {
             if (!::prefs.isInitialized) return@post
             SubtwinTile.sync(this)
+            safely("apps") { listenToApps() }
             placeOverlay()
             val o = overlay ?: return@post
             o.pairLabel = pairLabel()
@@ -394,7 +396,7 @@ class SubtwinService : AccessibilityService() {
 
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
         val pkg = e.packageName?.toString()
-        if (pkg != null && pkg in APPS && e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+        if (pkg != null && watched(pkg) && e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             // Only screens count: menus and dialogs over the player send their own class names.
             val cls = e.className?.toString() ?: ""
             if (cls.endsWith("Activity") && lastClass[pkg] != cls) {
@@ -410,7 +412,18 @@ class SubtwinService : AccessibilityService() {
         }
     }
 
-    private fun short(pkg: String?) = NAMES[pkg] ?: "-"
+    private fun short(pkg: String?) = Apps.NAMES[pkg] ?: "-"
+
+    private fun watched(pkg: String) = Apps.watched(pkg, prefs.socialOn)
+
+    /** Asks Android for the events of the watched apps only: the social ones once they are on. */
+    private fun listenToApps() {
+        val want = Apps.VIDEO.keys + Apps.SOCIAL.keys.filter { it in prefs.socialOn }
+        val info = serviceInfo ?: return
+        if (info.packageNames?.toSet() == want) return
+        info.packageNames = want.toTypedArray()
+        serviceInfo = info
+    }
 
     /**
      * The app in front: the top app window that covers most of the screen. System
@@ -438,7 +451,7 @@ class SubtwinService : AccessibilityService() {
             root.recycle()
             return null
         }
-        if (pkg in APPS) return pkg to root
+        if (watched(pkg)) return pkg to root
         @Suppress("DEPRECATION")
         root.recycle()
         otherAppInFront = true
@@ -501,6 +514,12 @@ class SubtwinService : AccessibilityService() {
         diagOcr = ""
         lostAt = 0L
         playerSince = 0L
+        ytLive = false
+        liveNoted = false
+        hintsSeen.clear()
+        soundAt = 0L
+        socialPlaying = false
+        garbled = 0
         if (noSubsShown) {
             noSubsShown = false
             overlay?.note = ""
@@ -573,6 +592,16 @@ class SubtwinService : AccessibilityService() {
         var player: Rect? = null
         var controls = false
         var seen = false
+        var reel = false
+        var personal = false
+        var live = false
+        var length = false
+        val hints = LinkedHashSet<String>()
+        val social = pkg in Apps.SOCIAL
+        // A feed, a chat or a comment is not looked at: the texts of a social app count only
+        // over a playing video, where they are what the picture's text is compared with.
+        val readText = !social || socialPlaying
+        val sideways = landscape
         val screenArea = screenBounds().let { it.width().toLong() * it.height() }
         // A feed or a menu (no player seen lately) is walked less deep: the walk runs on
         // the main thread, one binder call per node.
@@ -588,8 +617,21 @@ class SubtwinService : AccessibilityService() {
                     "playerTappableContainerTestTag" -> player = Rect().also { n.getBoundsInScreen(it) }
                 }
                 if ((pkg == NF && id in NETFLIX_CONTROLS) || (pkg == CR && id in CR_CONTROLS)) controls = true
+                if (pkg == YT) {
+                    if (Apps.isLiveLabel(id, sideways)) live = true else if (Apps.isLengthLabel(id)) length = true
+                } else if (pkg != NF && pkg != CR) {
+                    if (social) {
+                        if (id in Apps.IG_VIEWER && !reel) {
+                            val r = Rect().also { n.getBoundsInScreen(it) }
+                            // In the feed the same view is smaller than the screen.
+                            reel = r.width().toLong() * r.height() > screenArea * 7 / 10
+                        }
+                        if ((n.isEditable && n.isFocused) || Apps.PRIVATE_LIST.containsMatchIn(id)) personal = true
+                    }
+                    if (hints.size < 12 && id.isNotEmpty() && Apps.HINT_ID.containsMatchIn(id)) hints.add(id)
+                }
             }
-            if (!n.isEditable && !n.isPassword) {
+            if (readText && !n.isEditable && !n.isPassword) {
                 val t = (n.text ?: n.contentDescription)?.toString()?.trim().orEmpty()
                 if (t.isNotEmpty() && visible) {
                     val r = Rect()
@@ -618,8 +660,21 @@ class SubtwinService : AccessibilityService() {
             if (Build.VERSION.SDK_INT < 33) root.recycle()
         }
         if (seen) playerSeenAt[pkg] = SystemClock.uptimeMillis()
-        return Scan(pkg, sub?.takeIf { it.width() > 0 && it.height() > 0 }, player?.takeIf { it.width() > 0 }, controls, texts, labels, ytLines)
+        if (live) ytLive = true else if (length) ytLive = false
+        // Names of views only, never their text: they show how a new app's player can be recognised.
+        val fresh = hints.filter { hintsSeen.size < 60 && hintsSeen.add(it) }
+        if (fresh.isNotEmpty()) dlog("views ${short(pkg)}: ${fresh.joinToString(" ")}")
+        return Scan(pkg, sub?.takeIf { it.width() > 0 && it.height() > 0 }, player?.takeIf { it.width() > 0 }, controls, texts, labels, ytLines, reel, personal)
     }
+
+    /** The YouTube video in front is a live one (its time bar said so). */
+    private var ytLive = false
+    private var liveNoted = false
+    private val hintsSeen = HashSet<String>()
+    /** A video fills the screen of the social app in front, as of the last look. */
+    private var socialPlaying = false
+    /** When something last played sound, for [Apps.playing]. */
+    private var soundAt = 0L
 
     /** The video's speed, for Spoken Captions: Netflix's speed button, or a checked item in a speed menu. */
     private fun readSpeed(pkg: String, n: AccessibilityNodeInfo, t: String) {
@@ -719,13 +774,8 @@ class SubtwinService : AccessibilityService() {
         areaOf(sc.pkg)?.let { return it }
         val r = if (sc.subRect != null) Rect(sc.subRect) else {
             val base = sc.playerRect ?: Rect(0, 0, w, h)
-            val part = when (sc.pkg) {
-                NF -> 0.40
-                CR -> 0.50
-                // Other apps: only the lower part, away from bilibili's flying comments.
-                else -> 0.55
-            }
-            Rect(base.left, base.top + (base.height() * part).toInt(), base.right, base.bottom)
+            val (from, to) = Apps.strip(sc.pkg, landscape)
+            Rect(base.left, base.top + (base.height() * from).toInt(), base.right, base.top + (base.height() * to).toInt())
         }
         if (!landscape && r.top < statusBar()) r.top = statusBar()
         return r
@@ -820,15 +870,36 @@ class SubtwinService : AccessibilityService() {
         if (!(getSystemService(POWER_SERVICE) as PowerManager).isInteractive) return
         val sc = scanNow() ?: return
         if (sc.pkg == YT) return
-        val seen = playerSeenAt[sc.pkg] ?: 0L
-        val inPlayer = SystemClock.uptimeMillis() - seen < 5000 ||
-            (sc.pkg == NF && lastClass[NF]?.contains("PlayerActivity") == true) ||
-            // Apps whose player Subtwin does not know: a video plays fullscreen, sideways.
-            (sc.pkg != NF && sc.pkg != CR && landscape)
+        val now = SystemClock.uptimeMillis()
+        // Our own voice is not the video.
+        if (audioMgr.isMusicActive && !speaker.speaking) soundAt = now
+        val inPlayer = Apps.playing(
+            Apps.Look(
+                sc.pkg, lastClass[sc.pkg].orEmpty(), player = now - (playerSeenAt[sc.pkg] ?: 0L) < 5000, sideways = landscape,
+                tablet = resources.configuration.smallestScreenWidthDp >= 600, sound = soundAt != 0L && now - soundAt < 8000,
+                reel = sc.reel, personal = sc.personal,
+            )
+        )
         idle = !inPlayer
+        // The first look at a video in a social app was without its texts (see scanNow): the next one has them.
+        val firstLook = inPlayer && sc.pkg in Apps.SOCIAL && !socialPlaying
+        socialPlaying = inPlayer
         diagApp = short(sc.pkg)
-        diagPlayer = if (inPlayer) "player yes" + (if (sc.controls) ", controls shown" else "") else "player not found"
+        diagPlayer = when {
+            inPlayer -> "player yes" + (if (sc.controls) ", controls shown" else "")
+            sc.personal -> "not reading: comments, messages or a text field"
+            else -> "player not found"
+        }
+        if (firstLook) {
+            updateDiag()
+            return
+        }
         if (!inPlayer) {
+            // Back in the app's menus, or comments opened: the last line stayed over them for good.
+            if (current.isNotEmpty()) {
+                main.removeCallbacks(clearRunnable)
+                clearLine()
+            }
             checkNoSubs(false)
             updateDiag()
             return
@@ -839,7 +910,8 @@ class SubtwinService : AccessibilityService() {
             updateDiag()
             return
         }
-        checkNoSubs(true)
+        // Most clips in a social app have no subtitles at all: no hint to turn them on.
+        checkNoSubs(sc.pkg !in Apps.SOCIAL)
         val full = ocrRegion(sc)
         val key = sc.pkg + if (landscape) "L" else "P"
         val thin = narrowed(full, key)
@@ -855,7 +927,9 @@ class SubtwinService : AccessibilityService() {
         // trusted as it is (two speakers, left-aligned lines).
         val centreTol = when {
             areaOf(sc.pkg) != null -> 0f
-            sc.pkg in BILI -> 0.32f
+            sc.pkg in Apps.BILI -> 0.32f
+            // Upright clips: names and descriptions hug the left side, buttons the right.
+            sc.pkg in Apps.SOCIAL && !landscape -> 0.24f
             else -> 0.42f
         }
         val known = sc.texts
@@ -1338,12 +1412,29 @@ class SubtwinService : AccessibilityService() {
             return
         }
         if (playerSince == 0L) playerSince = now
-        if (noSubsShown || ownWindowOpen()) return
+        if (ownWindowOpen()) return
+        val live = fg == YT && ytLive
+        // Said already, unless the time bar has shown since then that the video is live.
+        if (noSubsShown && !(live && !liveNoted)) return
+        val wait = if (lastCaptionAt != 0L) QUIET_MS else if (live) LIVE_MS else NO_SUBS_MS
         // Subtitles were read a while ago: they are on, and the film is having a quiet scene.
-        if (now - maxOf(playerSince, lastCaptionAt) < if (lastCaptionAt == 0L) NO_SUBS_MS else QUIET_MS) return
+        if (now - maxOf(playerSince, lastCaptionAt) < wait) return
         noSubsShown = true
-        dlog("no subtitles: hint shown")
-        showNote(getString(if (fg == YT) R.string.note_no_subs_yt else R.string.note_no_subs), 15_000)
+        liveNoted = live
+        dlog(if (live) "live video: said so" else "no subtitles: hint shown")
+        showNote(
+            when {
+                live -> getString(R.string.note_live_yt)
+                fg == YT -> getString(R.string.note_no_subs_yt) + " " + getString(R.string.note_live_maybe)
+                else -> getString(R.string.note_no_subs)
+            }, 15_000
+        )
+    }
+
+    private fun guesses(text: String): List<kotlin.Pair<String, Float>> = try {
+        Tasks.await(langId.identifyPossibleLanguages(text), 3, TimeUnit.SECONDS).map { it.languageTag to it.confidence }
+    } catch (_: Exception) {
+        emptyList()
     }
 
     /** Language of a line: kana means Japanese, hangul Korean, Han alone Chinese, else ML Kit. */
@@ -1357,11 +1448,13 @@ class SubtwinService : AccessibilityService() {
                 else -> {}
             }
         }
-        val cands = try {
-            Tasks.await(langId.identifyPossibleLanguages(text), 3, TimeUnit.SECONDS).map { it.languageTag to it.confidence }
-        } catch (_: Exception) {
-            emptyList()
+        if (!han) Logic.byLetters(text)?.let {
+            garbled = 0
+            track(it)
+            return it
         }
+        val cands = guesses(text)
+        if (!han) watchLetters(text, cands)
         // Kanji-only Japanese lines are rare; trust ML Kit only when it says Japanese.
         if (han) return if (cands.maxByOrNull { it.second }?.takeIf { it.second >= 0.5f }?.first == "ja") "ja" else "zh"
         val p = prefs.pair
@@ -1369,6 +1462,31 @@ class SubtwinService : AccessibilityService() {
         // taken for Portuguese, and the panel did not change to the Spanish pair.
         val likely = listOf(p.learn, p.mine) + prefs.pairs.map { it.learn }
         return Logic.pickLang(text, cands, track(Logic.sure(text, cands)), likely)
+    }
+
+    /** Lines in a row that are in no language the reader can name, see [watchLetters]. */
+    @Volatile private var garbled = 0
+
+    /**
+     * Greek or Russian subtitles through the phone's own reader come out as Latin nonsense
+     * ("A0étnoes tov mio onuavtikó ópko"), and the panel then showed a translation of that.
+     * Several such lines in a row, while one of your languages has letters that reader does
+     * not know: say what helps.
+     */
+    private fun watchLetters(text: String, cands: List<kotlin.Pair<String, Float>>) {
+        if (fg == YT || prefs.ocrEngine == "ai") return
+        val pair = prefs.pair
+        val lang = listOf(pair.mine, pair.learn).firstOrNull { Langs.noLocalOcr(it) } ?: return
+        when (Logic.nonsense(text, cands)) {
+            true -> garbled++
+            false -> garbled = 0
+            null -> return
+        }
+        if (garbled < 4) return
+        garbled = 0
+        main.post {
+            if (fg != null) noteOnce("letters", getString(R.string.note_letters, Langs.get(lang)?.native ?: lang))
+        }
     }
 
     /** Follows the video's language: two clear lines in a row in another one change it. */
@@ -1462,7 +1580,17 @@ class SubtwinService : AccessibilityService() {
                 lastLine = early
                 render(early)
             }
+        } else if (needLearn && prefs.showLearn && prefs.showMine && Langs.same(lang, pair.mine)) {
+            // The other way round: the subtitle is in your own language. It is there at
+            // once, with room above it for the language you learn.
+            val early = Rendered(src, "\u2026", src, pair.learn)
+            main.post {
+                if (gen != generation || fg == null) return@post
+                lastLine = early
+                render(early)
+            }
         }
+        val twice = twiceNote(if (needLearn && needMine) third else "", pair)
         val learnTr = get(learnF)
         val mineTr = get(mineF)
         if (gen != generation) return
@@ -1500,6 +1628,13 @@ class SubtwinService : AccessibilityService() {
             history.addFirst(r)
             while (history.size > 40) history.removeLast()
             render(r, note)
+            if (twice != null && note.isEmpty()) {
+                if (noteOnce("twice|$fg|$third|$pair", twice, TWICE_GAP)) twiceShown = twice
+            } else if (third.isEmpty() && twiceShown.isNotEmpty()) {
+                // Subtitles in a language of the pair were picked: the note has done its work.
+                if (overlay?.note == twiceShown) endNote()
+                twiceShown = ""
+            }
             // The subtitle has already gone: the translation still gets its time to be read.
             if (goneAt != 0L && prefs.holdMs > 0) {
                 main.removeCallbacks(clearRunnable)
@@ -1534,6 +1669,28 @@ class SubtwinService : AccessibilityService() {
             out.add(Ctx(r.source, t))
         }
         return out.reversed()
+    }
+
+    private var twiceShown = ""
+    private var twiceLang = ""
+    private var twiceCount = 0
+
+    /**
+     * Subtitles in neither language of the pair ([third], "" when they are not) need two
+     * translations a line, and an AI provider charges for both. After two such lines in a
+     * row this is what the panel says, else null.
+     */
+    @Synchronized
+    private fun twiceNote(third: String, pair: Prefs.Pair): String? {
+        twiceCount = if (third.isNotEmpty() && third == twiceLang) twiceCount + 1 else if (third.isEmpty()) 0 else 1
+        twiceLang = third
+        if (twiceCount < 2) return null
+        val ui = resources.configuration.locales[0]
+        fun name(code: String) = Locale.forLanguageTag(code).getDisplayLanguage(ui).ifEmpty { Langs.get(code)?.native ?: code }
+        val p = Providers.tr(prefs.trProvider)
+        val paid = p.kind == "deepl" || (p.kind == "llm" && p.id !in Translator.LOCAL_AI)
+        return getString(R.string.note_third, name(pair.learn), name(pair.mine)) +
+            if (paid) " " + getString(R.string.note_third_paid) else ""
     }
 
     /**
@@ -1690,12 +1847,14 @@ class SubtwinService : AccessibilityService() {
         }
     }
 
-    /** The same news at most every five minutes, not on every line. */
-    private fun noteOnce(key: String, msg: String) {
+    /** The same news at most every five minutes (or [gap]), not on every line. */
+    private fun noteOnce(key: String, msg: String, gap: Long = NOTE_GAP): Boolean {
+        if (overlay == null) return false
         val now = SystemClock.uptimeMillis()
-        if (now - (notedAt[key] ?: -NOTE_GAP) < NOTE_GAP) return
+        if (now - (notedAt[key] ?: -gap) < gap) return false
         notedAt[key] = now
         showNote(msg)
+        return true
     }
 
     private fun showNote(msg: String, ms: Long = 0) {

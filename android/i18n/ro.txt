@@ -1,6 +1,6 @@
-service_desc|Afișează subtitrări duble peste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili. Citește subtitrările de pe ecran doar în aceste aplicații. Textul tastat nu este citit niciodată. Capturile pentru recunoașterea textului rămân implicit pe telefon și sunt trimise furnizorului AI ales doar dacă activezi cititorul AI în Setări.
+service_desc|Afișează subtitrări duble peste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo și bilibili. Citește subtitrările de pe ecran doar în aceste aplicații. Textul tastat nu este citit niciodată. Capturile pentru recunoașterea textului rămân implicit pe telefon și sunt trimise furnizorului AI ales doar dacă activezi cititorul AI în Setări. Instagram, Facebook și X sunt citite doar dacă le activezi și doar cât timp un videoclip umple ecranul.
 disclosure_title|Permisiune de accesibilitate
-disclosure_body|Subtwin folosește Serviciul de accesibilitate Android doar în YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo și bilibili pentru a citi subtitrările de pe ecran și a afișa subtitrări duble și citire vocală peste videoclip.\n\nCând o aplicație video nu expune textul subtitrărilor, Subtwin capturează zona subtitrărilor pentru recunoașterea textului. Recunoașterea rulează implicit pe telefon; imaginile sunt trimise furnizorului tău AI doar dacă alegi cititorul AI în Setări. Textul subtitrărilor este trimis serviciului de traducere ales pentru traducere. Textul tastat în parole sau câmpuri de text nu este citit sau stocat niciodată.\n\nEști de acord să deschizi setările de accesibilitate și să activezi Subtwin?
+disclosure_body|Subtwin folosește Serviciul de accesibilitate Android doar în YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo și bilibili pentru a citi subtitrările de pe ecran și a afișa subtitrări duble și citire vocală peste videoclip. Instagram, Facebook și X sunt citite doar dacă le activezi și doar cât timp un videoclip umple ecranul.\n\nCând o aplicație video nu expune textul subtitrărilor, Subtwin capturează zona subtitrărilor pentru recunoașterea textului. Recunoașterea rulează implicit pe telefon; imaginile sunt trimise furnizorului tău AI doar dacă alegi cititorul AI în Setări. Textul subtitrărilor este trimis serviciului de traducere ales pentru traducere. Textul tastat în parole sau câmpuri de text nu este citit sau stocat niciodată.\n\nEști de acord să deschizi setările de accesibilitate și să activezi Subtwin?
 disclosure_agree|De acord și continuă
 disclosure_decline|Nu acum
 tab_start|Începeți
@@ -13,7 +13,7 @@ status_off|Subtwin este dezactivat. Activați-l în Setările de accesibilitate.
 open_accessibility|Setări de accesibilitate
 open_app_info|Informații despre aplicație
 restricted_hint|Comutatorul este dezactivat? Deschideți informații despre aplicație, atingeți meniul cu trei puncte, apoi „Permiteți setări restricționate” și încercați din nou.
-how_to|Deschideți YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo sau bilibili și redați ceva cu subtitrări activate. Subtwin arată limba dvs. de învățat cu pinyin și propria dvs. limbă peste videoclip. Atingeți un cuvânt pentru cardul său, trageți panoul pentru a-l muta, prindeți-l pentru a-l mări sau mai mic, atingeți cipul de limbă pentru a schimba perechile.
+how_to|Deschideți YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo sau bilibili și redați ceva cu subtitrări activate. Subtwin arată limba dvs. de învățat cu pinyin și propria dvs. limbă peste videoclip. Atingeți un cuvânt pentru cardul său, trageți panoul pentru a-l muta, prindeți-l pentru a-l mări sau mai mic, atingeți cipul de limbă pentru a schimba perechile.
 sw_enabled|Subtwin activat
 sw_learn|Arată rândul în limba pe care o învăț
 sw_mine|Arată limba mea
@@ -126,6 +126,8 @@ tts_phone|Vocile proprii ale telefonului dvs. (gratuit)
 sw_third|Traduceți în limba mea când subtitrările nu sunt în nici una dintre limbile mele
 third_hint|De exemplu, numai subtitrări în engleză în timp ce înveți chineză: chineză în partea de sus și limba ta mai jos. Fiecare linie este apoi tradusă de două ori, astfel încât costul (cu un model AI plătit) și întârzierea pot crește. Dezactivat: limba proprie a subtitrarilor rămâne mai jos. Panoul arată aceeași casetă atunci când se întâmplă acest lucru.
 third_check|Traduceți în limba mea (%1$s)
+note_third|Subtitrările nu sunt în niciuna dintre limbile perechii tale (%1$s, %2$s), așa că fiecare rând este tradus de două ori. Alege subtitrări în una dintre cele două, dacă există.
+note_third_paid|Furnizorul tău de AI te poate taxa dublu.
 note_no_subs|Nu s-au găsit subtitrări. Activați subtitrările în aplicația video (de exemplu Audio și subtitrări în Netflix): Subtwin le citește de pe ecran și nu le poate adăuga.
 note_no_subs_yt|Nu s-au găsit subtitrări. Atinge CC în playerul lui YouTube pentru a le activa: Subtwin le citește de pe ecran și nu le poate adăuga.
 voice_fallback|%1$s nu a răspuns (%2$s). Vocea proprie a telefonului dvs. citește pentru moment și Subtwin încearcă din nou %1$s într-un minut.
@@ -173,8 +175,8 @@ about_source|Cod sursă
 about_feedback_title|Feedback
 about_feedback|Ați găsit o eroare sau aveți o idee? Scrieți-ne, merge direct la dezvoltator.
 about_feedback_btn|Trimite feedback
-support_title|Asistență Subtwin
-support_body|Subtwin este gratuit și rămâne gratuit. Dacă te ajută să înveți, un mic pont îl menține.
+support_title|Susține Subtwin
+support_body|Subtwin este gratuit și rămâne gratuit, fără reclame și fără cont. Dacă te ajută să înveți, îi poți susține dezvoltarea cu o mică donație.
 about_credits_title|Credite
 about_credits|Dicţionar chineză: CC-CEDICT (CC BY-SA 4.0). HSK niveluri: completați vocabularul HSK. Recunoașterea textului și traducătorul offline: Google ML Kit, pe telefon.
 word_add_title|Adaugă un cuvânt
@@ -238,3 +240,16 @@ word_reading|Pronunție
 phone_voice_settings|Setările vocii telefonului
 ocr_ai_no_model|Acest cititor are nevoie de un model AI. Alege unul în fila Traducere.
 status_paused|Subtwin este în pauză
+tab_support|Susține
+support_body_play|Subtwin este gratuit și rămâne gratuit, fără reclame și fără cont. Dacă te ajută să înveți, îl poți susține într-un minut: evaluează-l sau spune-i unui prieten care învață o limbă. Așa îl găsesc și alții.
+support_rate|Evaluează pe Google Play
+support_share|Distribuie Subtwin
+support_share_text|Învăț o limbă cu Subtwin: două subtitrări deodată pe YouTube, Netflix și altele. Este gratuit. %1$s
+ocr_script_mine|Cititorul telefonului nu poate citi subtitrări în această limbă (%1$s). Activează subtitrările în limba pe care o înveți sau alege mai sus cititorul AI.
+note_letters|Cititorul telefonului nu cunoaște aceste litere (%1$s). Activează subtitrările în altă limbă sau alege cititorul AI în fila Începeți din Subtwin.
+note_live_yt|Acesta este un videoclip în direct. Subtwin nu acceptă subtitrări în direct, doar videoclipuri care au deja subtitrări.
+note_live_maybe|Videoclipurile în direct nu sunt acceptate.
+social_title|Rețele sociale
+social_hint|Dezactivate până le activezi, pentru că aceste aplicații conțin și mesaje și comentarii. După activare, Subtwin citește ecranul în ele doar cât timp un videoclip îl umple: Reels pe Instagram, videoclipuri deschise pe tot ecranul pe Facebook și X.
+reload_list|Actualizează lista
+key_shared|Gol: folosește cheia ta %1$s
