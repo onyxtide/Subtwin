@@ -82,6 +82,8 @@ class SubtwinService : AccessibilityService() {
         var instance: SubtwinService? = null
 
         private const val NOTE_GAP = 5 * 60_000L
+        /** The note about lines translated twice: once per app and language in an evening. */
+        private const val TWICE_GAP = 6 * 3_600_000L
         private val TIME = Regex("^[\\d:./ -]+$")
         // Netflix: "Speed (1.5x)" / "Ταχύτητα (1x)" on the speed button.
         private val NF_SPEED = Regex("\\((\\d+(?:[.,]\\d+)?)\\s?[x×]\\)")
@@ -294,6 +296,7 @@ class SubtwinService : AccessibilityService() {
         speaker = Speaker(this, prefs)
         speaker.onError = { msg -> main.post { showNote(msg) } }
         speaker.fallbackNote = getString(R.string.voice_fallback)
+        translator.readLang = { Logic.sure(it, guesses(it)) }
         translator.onStandIn = { name, why -> main.post { noteOnce("engine", getString(R.string.engine_fallback, name, why)) } }
         Words.init(this)
         work.execute { Hsk.init(this) }
@@ -1428,6 +1431,12 @@ class SubtwinService : AccessibilityService() {
         )
     }
 
+    private fun guesses(text: String): List<kotlin.Pair<String, Float>> = try {
+        Tasks.await(langId.identifyPossibleLanguages(text), 3, TimeUnit.SECONDS).map { it.languageTag to it.confidence }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
     /** Language of a line: kana means Japanese, hangul Korean, Han alone Chinese, else ML Kit. */
     private fun detect(text: String): String {
         var han = false
@@ -1439,11 +1448,12 @@ class SubtwinService : AccessibilityService() {
                 else -> {}
             }
         }
-        val cands = try {
-            Tasks.await(langId.identifyPossibleLanguages(text), 3, TimeUnit.SECONDS).map { it.languageTag to it.confidence }
-        } catch (_: Exception) {
-            emptyList()
+        if (!han) Logic.byLetters(text)?.let {
+            garbled = 0
+            track(it)
+            return it
         }
+        val cands = guesses(text)
         if (!han) watchLetters(text, cands)
         // Kanji-only Japanese lines are rare; trust ML Kit only when it says Japanese.
         if (han) return if (cands.maxByOrNull { it.second }?.takeIf { it.second >= 0.5f }?.first == "ja") "ja" else "zh"
@@ -1570,7 +1580,17 @@ class SubtwinService : AccessibilityService() {
                 lastLine = early
                 render(early)
             }
+        } else if (needLearn && prefs.showLearn && prefs.showMine && Langs.same(lang, pair.mine)) {
+            // The other way round: the subtitle is in your own language. It is there at
+            // once, with room above it for the language you learn.
+            val early = Rendered(src, "\u2026", src, pair.learn)
+            main.post {
+                if (gen != generation || fg == null) return@post
+                lastLine = early
+                render(early)
+            }
         }
+        val twice = twiceNote(if (needLearn && needMine) third else "", pair)
         val learnTr = get(learnF)
         val mineTr = get(mineF)
         if (gen != generation) return
@@ -1608,6 +1628,13 @@ class SubtwinService : AccessibilityService() {
             history.addFirst(r)
             while (history.size > 40) history.removeLast()
             render(r, note)
+            if (twice != null && note.isEmpty()) {
+                if (noteOnce("twice|$fg|$third|$pair", twice, TWICE_GAP)) twiceShown = twice
+            } else if (third.isEmpty() && twiceShown.isNotEmpty()) {
+                // Subtitles in a language of the pair were picked: the note has done its work.
+                if (overlay?.note == twiceShown) endNote()
+                twiceShown = ""
+            }
             // The subtitle has already gone: the translation still gets its time to be read.
             if (goneAt != 0L && prefs.holdMs > 0) {
                 main.removeCallbacks(clearRunnable)
@@ -1642,6 +1669,28 @@ class SubtwinService : AccessibilityService() {
             out.add(Ctx(r.source, t))
         }
         return out.reversed()
+    }
+
+    private var twiceShown = ""
+    private var twiceLang = ""
+    private var twiceCount = 0
+
+    /**
+     * Subtitles in neither language of the pair ([third], "" when they are not) need two
+     * translations a line, and an AI provider charges for both. After two such lines in a
+     * row this is what the panel says, else null.
+     */
+    @Synchronized
+    private fun twiceNote(third: String, pair: Prefs.Pair): String? {
+        twiceCount = if (third.isNotEmpty() && third == twiceLang) twiceCount + 1 else if (third.isEmpty()) 0 else 1
+        twiceLang = third
+        if (twiceCount < 2) return null
+        val ui = resources.configuration.locales[0]
+        fun name(code: String) = Locale.forLanguageTag(code).getDisplayLanguage(ui).ifEmpty { Langs.get(code)?.native ?: code }
+        val p = Providers.tr(prefs.trProvider)
+        val paid = p.kind == "deepl" || (p.kind == "llm" && p.id !in Translator.LOCAL_AI)
+        return getString(R.string.note_third, name(pair.learn), name(pair.mine)) +
+            if (paid) " " + getString(R.string.note_third_paid) else ""
     }
 
     /**
@@ -1798,12 +1847,14 @@ class SubtwinService : AccessibilityService() {
         }
     }
 
-    /** The same news at most every five minutes, not on every line. */
-    private fun noteOnce(key: String, msg: String) {
+    /** The same news at most every five minutes (or [gap]), not on every line. */
+    private fun noteOnce(key: String, msg: String, gap: Long = NOTE_GAP): Boolean {
+        if (overlay == null) return false
         val now = SystemClock.uptimeMillis()
-        if (now - (notedAt[key] ?: -NOTE_GAP) < NOTE_GAP) return
+        if (now - (notedAt[key] ?: -gap) < gap) return false
         notedAt[key] = now
         showNote(msg)
+        return true
     }
 
     private fun showNote(msg: String, ms: Long = 0) {

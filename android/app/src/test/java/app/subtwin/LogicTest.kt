@@ -71,4 +71,18 @@ class LogicTest {
         assertEquals(Sample.line("no"), Sample.line("nb"))
         assertTrue(Sample.line("zh-TW") != Sample.line("zh-CN"))
     }
+
+    @Test
+    fun lettersThatNameTheirLanguage() {
+        assertEquals("el", Logic.byLetters("Ναι."))
+        assertEquals("el", Logic.byLetters("Ο John έφυγε."))
+        assertEquals("th", Logic.byLetters("ไปไหน"))
+        assertNull(Logic.byLetters("Hello, Νίκο!"))
+        assertNull(Logic.byLetters("Привет"))
+        assertNull(Logic.byLetters("..."))
+        // Every code it can answer with is one of ours.
+        for (t in listOf("ລາວ", "ខ្មែរ", "မြန်မာ", "ქართული", "Հայերեն", "தமிழ்", "తెలుగు", "ಕನ್ನಡ", "മലയാളം", "ગુજરાતી", "ਪੰਜਾਬੀ", "සිංහල")) {
+            assertEquals(Logic.byLetters(t), Langs.get(Logic.byLetters(t)!!)?.code)
+        }
+    }
 }

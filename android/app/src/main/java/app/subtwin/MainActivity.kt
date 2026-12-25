@@ -415,22 +415,61 @@ class MainActivity : Activity() {
     /** A slider with its name and value, from [min] to [max] in steps of [step]. */
     private fun slider(name: String, min: Int, max: Int, step: Int, value: Int, label: (Int) -> String, set: (Int) -> Unit) {
         val head = para("$name: ${label(value)}", ink, 15f)
-        body.addView(styled(SeekBar(this)).apply {
+        val bar = styled(SeekBar(this))
+        fun use(p: Int) {
+            val v = min + p * step
+            set(v)
+            head.text = "$name: ${label(v)}"
+            changed()
+        }
+        // One step at a time: hard to hit with a finger on the slider itself.
+        fun stepButton(sign: String, by: Int) = TextView(this).apply {
+            text = sign
+            textSize = 22f
+            gravity = Gravity.CENTER
+            setTextColor(teal)
+            contentDescription = "$name $sign"
+            background = RippleDrawable(ColorStateList.valueOf(line), null, android.graphics.drawable.ColorDrawable(Color.WHITE))
+            setOnClickListener {
+                val p = (bar.progress + by).coerceIn(0, bar.max)
+                if (p != bar.progress) {
+                    val at = IntArray(2)
+                    getLocationOnScreen(at)
+                    val y = at[1]
+                    bar.progress = p
+                    use(p)
+                    // The preview above grows with the text and pushed the button away from under
+                    // the finger, so the page moves along with it.
+                    viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
+                        override fun onPreDraw(): Boolean {
+                            viewTreeObserver.removeOnPreDrawListener(this)
+                            getLocationOnScreen(at)
+                            if (at[1] != y) scroller.scrollBy(0, at[1] - y)
+                            return true
+                        }
+                    })
+                }
+            }
+        }
+        bar.apply {
             this.max = (max - min) / step
             progress = (value - min) / step
             contentDescription = name
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
-                    if (!user) return
-                    val v = min + p * step
-                    set(v)
-                    head.text = "$name: ${label(v)}"
-                    changed()
+                    if (user) use(p)
                 }
                 override fun onStartTrackingTouch(s: SeekBar?) {}
                 override fun onStopTrackingTouch(s: SeekBar?) {}
             })
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)))
+        }
+        body.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(stepButton("\u2212", -1), LinearLayout.LayoutParams(dp(48), dp(48)))
+            addView(bar, LinearLayout.LayoutParams(0, dp(48), 1f))
+            addView(stepButton("+", 1), LinearLayout.LayoutParams(dp(48), dp(48)))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)))
     }
 
     /** A field that opens a searchable list of all languages: 85 are too many for a plain menu. */

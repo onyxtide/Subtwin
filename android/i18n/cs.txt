@@ -126,6 +126,8 @@ tts_phone|Vlastní hlasy vašeho telefonu (zdarma)
 sw_third|Přeložit do mého jazyka, když titulky nejsou v žádném z mých jazyků
 third_hint|Například pouze anglické titulky, když se učíte čínsky: čínština nahoře a váš jazyk níže. Každý řádek je poté přeložen dvakrát, takže náklady (s placeným modelem umělé inteligence) a zpoždění se mohou zvýšit. Vypnuto: Vlastní jazyk titulků zůstane níže. Když k tomu dojde, na panelu se zobrazí stejné pole.
 third_check|Přeložit do mého jazyka (%1$s)
+note_third|Titulky nejsou v žádném jazyce vašeho páru (%1$s, %2$s), takže se každý řádek překládá dvakrát. Pokud jsou k dispozici, vyberte titulky v jednom z nich.
+note_third_paid|Váš poskytovatel AI vám může účtovat dvojnásobek.
 note_no_subs|Nebyly nalezeny žádné titulky. Zapnout titulky v aplikaci pro video (například Zvuk a titulky v Netflix): Subtwin je čte z obrazovky a nemůže je přidat.
 note_no_subs_yt|Nebyly nalezeny žádné titulky. Klepnutím na CC v přehrávači uživatele YouTube je zapnete: Subtwin je přečte z obrazovky a nemůže je přidat.
 voice_fallback|%1$s neodpověděl (%2$s). Hlas vašeho telefonu zatím čte a Subtwin se za minutu pokusí znovu %1$s.

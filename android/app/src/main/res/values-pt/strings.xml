@@ -134,6 +134,8 @@
     <string name="sw_third">Traduzir para o meu idioma quando as legendas não estão em nenhum dos meus idiomas</string>
     <string name="third_hint">Por exemplo, só legendas em inglês enquanto você aprende chinês: chinês em cima e o seu idioma embaixo. Cada linha é então traduzida duas vezes, então o custo (com um modelo de IA pago) e o atraso podem aumentar. Desligado: embaixo fica o idioma das legendas. O painel mostra a mesma caixa quando isso acontece.</string>
     <string name="third_check">Traduzir para o meu idioma (%1$s)</string>
+    <string name="note_third">As legendas não estão em nenhum idioma do seu par (%1$s, %2$s), então cada linha é traduzida duas vezes. Escolha legendas em um dos dois, se houver.</string>
+    <string name="note_third_paid">Seu provedor de IA pode cobrar o dobro.</string>
     <string name="note_no_subs">Nenhuma legenda encontrada. Ative as legendas no app de vídeo (por exemplo Áudio e legendas na Netflix): o Subtwin as lê da tela e não pode adicioná-las.</string>
     <string name="note_no_subs_yt">Nenhuma legenda encontrada. Toque em CC no player do YouTube para ativá-las: o Subtwin as lê da tela e não pode adicioná-las.</string>
     <string name="voice_fallback">%1$s não respondeu (%2$s). Por enquanto a voz do seu telefone lê, e o Subtwin tenta %1$s de novo em um minuto.</string>

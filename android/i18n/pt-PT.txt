@@ -126,6 +126,8 @@ tts_phone|As próprias vozes do seu telefone (gratuito)
 sw_third|Traduzir para o meu idioma quando as legendas não estão em nenhum dos meus idiomas
 third_hint|Por exemplo, apenas legendas em inglês enquanto aprende chinês: chinês na parte superior e o seu idioma abaixo. Cada linha é então traduzida duas vezes, pelo que o custo (com um modelo de IA pago) e o atraso podem aumentar. Desligado: o idioma das legendas fica por baixo. O painel mostra a mesma caixa quando isso acontece.
 third_check|Traduzir para o meu idioma (%1$s)
+note_third|As legendas não estão em nenhum idioma do seu par (%1$s, %2$s), por isso cada linha é traduzida duas vezes. Escolha legendas num dos dois, se existirem.
+note_third_paid|O seu fornecedor de IA pode cobrar o dobro.
 note_no_subs|Nenhuma legenda encontrada. Ativar legendas na aplicação de vídeo (por exemplo, Áudio e legendas em Netflix): Subtwin lê-as no ecrã e não as pode adicionar.
 note_no_subs_yt|Nenhuma legenda encontrada. Toque em CC no leitor de YouTube para os ativar: Subtwin lê-os no ecrã e não pode adicioná-los.
 voice_fallback|%1$s não respondeu (%2$s). A voz do seu telefone lê por enquanto e Subtwin tenta %1$s novamente num minuto.

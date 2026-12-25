@@ -126,6 +126,8 @@ tts_phone|Vlastiti glasovi vašeg telefona (besplatno)
 sw_third|Prevedi na moj jezik ako titlovi nisu ni na jednom od mojih jezika
 third_hint|Na primjer, samo engleski titlovi dok učite kineski: kineski na vrhu, a vaš jezik ispod. Svaki se redak tada prevodi dvaput, tako da cijena (s plaćenim AI modelom) i kašnjenje mogu porasti. Isključeno: vlastiti jezik titlova ostaje ispod. Ploča prikazuje isti okvir kada se to dogodi.
 third_check|Prevedi na moj jezik (%1$s)
+note_third|Titlovi nisu ni na jednom jeziku vašeg para (%1$s, %2$s), pa se svaki redak prevodi dvaput. Odaberite titlove na jednom od ta dva jezika ako postoje.
+note_third_paid|Vaš pružatelj AI usluge može vam naplatiti dvostruko.
 note_no_subs|Nisu pronađeni titlovi. Uključite titlove u aplikaciji za videozapise (na primjer Audio i titlovi u Netflix): Subtwin ih čita sa zaslona i ne može ih dodati.
 note_no_subs_yt|Nisu pronađeni opisi. Dodirnite CC u playeru korisnika YouTube da ih uključite: Subtwin ih čita sa zaslona i ne može ih dodati.
 voice_fallback|%1$s nije odgovorio (%2$s). Glas vašeg telefona za sada čita, a Subtwin pokušava %1$s ponovno za minutu.

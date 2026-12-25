@@ -134,6 +134,8 @@
     <string name="sw_third">Fordítsa le az én nyelvemre, ha a feliratok egyik nyelvemen sem szerepelnek</string>
     <string name="third_hint">Például csak angol feliratok, amíg kínaiul tanulsz: felül a kínai, alatta pedig az Ön nyelve. Ezután minden sort kétszer fordít le, így a költségek (fizetett mesterséges intelligencia modell esetén) és a késedelem növekedhet. Ki: a feliratok saját nyelve lent marad. A panel ugyanezt a mezőt mutatja, amikor ez megtörténik.</string>
     <string name="third_check">Fordítás az én nyelvemre (%1$s)</string>
+    <string name="note_third">A felirat a nyelvpárod egyik nyelvén sincs (%1$s, %2$s), ezért minden sort kétszer kell lefordítani. Ha van, válassz feliratot a kettő egyikén.</string>
+    <string name="note_third_paid">Az AI-szolgáltatód a dupláját számíthatja fel.</string>
     <string name="note_no_subs">Nem található felirat. Feliratok bekapcsolása a videóalkalmazásban (például hang és felirat a(z) Netflix alkalmazásban): Subtwin beolvassa őket a képernyőről, és nem tudja hozzáadni őket.</string>
     <string name="note_no_subs_yt">Nem található felirat. Érintse meg a CC elemet YouTube lejátszójában a bekapcsoláshoz: Subtwin beolvassa őket a képernyőről, és nem tudja hozzáadni őket.</string>
     <string name="voice_fallback">%1$s nem válaszolt (%2$s). Telefonjának saját hangja egyelőre olvas, és Subtwin egy perc múlva újra megpróbálja a következőt: %1$s.</string>

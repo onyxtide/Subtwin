@@ -134,6 +134,8 @@
     <string name="sw_third">Oversæt til mit sprog, når underteksterne er på ingen af mine sprog</string>
     <string name="third_hint">For eksempel kun engelske undertekster, mens du lærer kinesisk: Kinesisk øverst og dit sprog nedenfor. Hver linje oversættes derefter to gange, så omkostningerne (med en betalt AI-model) og forsinkelsen kan stige. Fra: underteksternes eget sprog forbliver nedenfor. Panelet viser den samme boks, når dette sker.</string>
     <string name="third_check">Oversæt til mit sprog (%1$s)</string>
+    <string name="note_third">Underteksterne er ikke på nogen af sprogene i dit par (%1$s, %2$s), så hver linje oversættes to gange. Vælg undertekster på et af de to, hvis de findes.</string>
+    <string name="note_third_paid">Din AI-udbyder kan opkræve det dobbelte.</string>
     <string name="note_no_subs">Ingen undertekster fundet. Slå undertekster til i videoappen (f.eks. Lyd og undertekster i Netflix): Subtwin læser dem fra skærmen og kan ikke tilføje dem.</string>
     <string name="note_no_subs_yt">Ingen billedtekster fundet. Tryk på CC i YouTubes afspiller for at tænde dem: Subtwin læser dem fra skærmen og kan ikke tilføje dem.</string>
     <string name="voice_fallback">%1$s svarede ikke (%2$s). Din telefons egen stemme læser indtil videre, og Subtwin prøver %1$s igen om et minut.</string>

@@ -146,6 +146,8 @@
     <string name="sw_third">Translate into my language when the subtitles are in neither of my languages</string>
     <string name="third_hint">For example only English subtitles while you learn Chinese: Chinese on top and your language below. Each line is then translated twice, so cost (with a paid AI model) and delay may rise. Off: the subtitles\' own language stays below. The panel shows the same box when this happens.</string>
     <string name="third_check">Translate into my language (%1$s)</string>
+    <string name="note_third">The subtitles are in neither language of your pair (%1$s, %2$s), so each line is translated twice. Choose subtitles in one of the two if there are any.</string>
+    <string name="note_third_paid">Your AI provider may charge you double.</string>
     <string name="note_no_subs">No subtitles found. Turn subtitles on in the video app (for example Audio &amp; Subtitles in Netflix): Subtwin reads them from the screen and cannot add them.</string>
     <string name="note_no_subs_yt">No captions found. Tap CC in YouTube\'s player to turn them on: Subtwin reads them from the screen and cannot add them.</string>
     <string name="voice_fallback">%1$s did not answer (%2$s). Your phone\'s own voice reads for now, and Subtwin tries %1$s again in a minute.</string>

@@ -134,6 +134,8 @@
     <string name="sw_third">Išversti į mano kalbą, kai subtitrai nėra nė viena iš mano kalbų</string>
     <string name="third_hint">Pavyzdžiui, tik anglų kalbos subtitrai, kol mokotės kinų: kinų kalba viršuje ir jūsų kalba žemiau. Tada kiekviena eilutė išverčiama du kartus, todėl kaina (su mokamu AI modeliu) ir delsimas gali padidėti. Išjungta: subtitrų kalba lieka žemiau. Kai tai atsitiks, skydelyje rodomas tas pats langelis.</string>
     <string name="third_check">Išversti į mano kalbą (%1$s)</string>
+    <string name="note_third">Subtitrai nėra nė viena iš jūsų poros kalbų (%1$s, %2$s), todėl kiekviena eilutė verčiama du kartus. Jei yra, pasirinkite subtitrus viena iš šių dviejų kalbų.</string>
+    <string name="note_third_paid">Jūsų DI teikėjas gali apmokestinti dvigubai.</string>
     <string name="note_no_subs">Subtitrų nerasta. Įjunkite subtitrus vaizdo įrašų programoje (pvz., garsas ir subtitrai Netflix): Subtwin nuskaito juos iš ekrano ir negali jų pridėti.</string>
     <string name="note_no_subs_yt">Antraštės nerasta. Palieskite CC YouTube grotuve, kad juos įjungtumėte: Subtwin nuskaito juos iš ekrano ir negali jų pridėti.</string>
     <string name="voice_fallback">%1$s neatsakė (%2$s). Kol kas skaitomas jūsų telefono balsas, o Subtwin po minutės vėl bando %1$s.</string>

@@ -126,6 +126,8 @@ tts_phone|Jūsu tālruņa balsis (bezmaksas)
 sw_third|Tulkot manā valodā, ja subtitri nav nevienā no manām valodām
 third_hint|Piemēram, tikai angļu subtitri, kamēr jūs mācāties ķīniešu valodu: ķīniešu valoda augšpusē un jūsu valoda zemāk. Pēc tam katra rindiņa tiek tulkota divreiz, tāpēc izmaksas (ar maksas AI modeli) un kavēšanās var palielināties. Izslēgts: subtitru valoda paliek zemāk. Kad tas notiek, panelī tiek rādīts tas pats lodziņš.
 third_check|Tulkot manā valodā (%1$s)
+note_third|Subtitri nav nevienā no jūsu pāra valodām (%1$s, %2$s), tāpēc katra rinda tiek tulkota divreiz. Ja ir pieejami, izvēlieties subtitrus vienā no abām.
+note_third_paid|Jūsu MI pakalpojuma sniedzējs var iekasēt dubultu maksu.
 note_no_subs|Subtitri nav atrasti. Ieslēdziet subtitrus video lietotnē (piemēram, audio un subtitrus lietotnē Netflix): Subtwin nolasa tos no ekrāna un nevar pievienot.
 note_no_subs_yt|Nav atrasts neviens paraksts. Pieskarieties CC lietotāja YouTube atskaņotājā, lai tos ieslēgtu: Subtwin nolasa tos no ekrāna un nevar pievienot.
 voice_fallback|%1$s neatbildēja (%2$s). Jūsu tālruņa balss pagaidām skan, un Subtwin pēc minūtes mēģina vēlreiz %1$s.

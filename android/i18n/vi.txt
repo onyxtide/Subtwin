@@ -126,6 +126,8 @@ tts_phone|Giọng nói của chính điện thoại của bạn (miễn phí)
 sw_third|Dịch sang ngôn ngữ của tôi khi phụ đề không bằng ngôn ngữ của tôi
 third_hint|Ví dụ chỉ có phụ đề tiếng Anh khi bạn học tiếng Trung: tiếng Trung ở trên và ngôn ngữ của bạn ở dưới. Sau đó, mỗi dòng sẽ được dịch hai lần, do đó chi phí (với mô hình AI trả phí) và độ trễ có thể tăng lên. Tắt: ngôn ngữ riêng của phụ đề vẫn ở bên dưới. Bảng điều khiển hiển thị hộp tương tự khi điều này xảy ra.
 third_check|Dịch sang ngôn ngữ của tôi (%1$s)
+note_third|Phụ đề không thuộc ngôn ngữ nào trong cặp của bạn (%1$s, %2$s), nên mỗi dòng được dịch hai lần. Hãy chọn phụ đề bằng một trong hai ngôn ngữ nếu có.
+note_third_paid|Nhà cung cấp AI của bạn có thể tính phí gấp đôi.
 note_no_subs|Không tìm thấy phụ đề. Bật phụ đề trong ứng dụng video (ví dụ: Âm thanh & Phụ đề trong Netflix): Subtwin đọc chúng từ màn hình và không thể thêm chúng.
 note_no_subs_yt|Không tìm thấy chú thích. Nhấn CC trong trình phát của YouTube để bật chúng: Subtwin đọc chúng từ màn hình và không thể thêm chúng.
 voice_fallback|%1$s không trả lời (%2$s). Giọng nói của chính điện thoại của bạn hiện đang đọc và Subtwin sẽ thử lại %1$s sau một phút.

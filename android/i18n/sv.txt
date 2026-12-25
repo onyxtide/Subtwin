@@ -126,6 +126,8 @@ tts_phone|Din telefons egna röster (gratis)
 sw_third|Översätt till mitt språk när undertexterna inte finns på något av mina språk
 third_hint|Till exempel endast engelska undertexter medan du lär dig kinesiska: kinesiska på toppen och ditt språk nedan. Varje rad översätts sedan två gånger, så kostnaden (med en betald AI-modell) och fördröjningen kan öka. Av: undertexternas eget språk stannar under. Panelen visar samma ruta när detta händer.
 third_check|Översätt till mitt språk (%1$s)
+note_third|Undertexterna är inte på något av språken i ditt par (%1$s, %2$s), så varje rad översätts två gånger. Välj undertexter på ett av de två om det finns.
+note_third_paid|Din AI-leverantör kan ta dubbelt betalt.
 note_no_subs|Inga undertexter hittades. Aktivera undertexter i videoappen (till exempel Ljud och undertexter i Netflix): Subtwin läser dem från skärmen och kan inte lägga till dem.
 note_no_subs_yt|Inga bildtexter hittades. Tryck på CC i YouTubes spelare för att slå på dem: Subtwin läser dem från skärmen och kan inte lägga till dem.
 voice_fallback|%1$s svarade inte (%2$s). Din telefons egen röst läser för närvarande och Subtwin försöker %1$s igen om en minut.

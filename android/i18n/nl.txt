@@ -126,6 +126,8 @@ tts_phone|De eigen stemmen van je telefoon (gratis)
 sw_third|Vertaal naar mijn taal als de ondertitels in geen van mijn talen zijn
 third_hint|Bijvoorbeeld alleen Engelse ondertiteling terwijl je Chinees leert: Chinees bovenaan en jouw taal hieronder. Elke regel wordt vervolgens twee keer vertaald, waardoor de kosten (met een betaald AI-model) en vertraging kunnen oplopen. Uit: de eigen taal van de ondertitels blijft hieronder. Wanneer dit gebeurt, wordt op het paneel hetzelfde vakje weergegeven.
 third_check|Vertalen in mijn taal (%1$s)
+note_third|De ondertitels zijn in geen van de talen van je paar (%1$s, %2$s), dus elke regel wordt twee keer vertaald. Kies ondertitels in een van de twee als die er zijn.
+note_third_paid|Je AI-aanbieder kan het dubbele in rekening brengen.
 note_no_subs|Geen ondertitels gevonden. Schakel ondertitels in de video-app in (bijvoorbeeld Audio en ondertitels in Netflix): Subtwin leest ze voor van het scherm en kan ze niet toevoegen.
 note_no_subs_yt|Geen bijschriften gevonden. Tik op CC in de speler van YouTube om ze in te schakelen: Subtwin leest ze van het scherm en kan ze niet toevoegen.
 voice_fallback|%1$s heeft niet geantwoord (%2$s). De stem van je telefoon leest voorlopig voor en Subtwin probeert %1$s over een minuut opnieuw.

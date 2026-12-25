@@ -126,6 +126,8 @@ tts_phone|Lastni glasovi vašega telefona (brezplačno)
 sw_third|Prevedi v moj jezik, če podnapisi niso v nobenem od mojih jezikov
 third_hint|Na primer samo angleški podnapisi, medtem ko se učite kitajščino: kitajščina na vrhu in vaš jezik spodaj. Vsaka vrstica se nato dvakrat prevede, zato se lahko stroški (pri plačanem modelu AI) in zamuda povečajo. Izklopljeno: lastni jezik podnapisov ostane spodaj. Ko se to zgodi, plošča prikaže isto polje.
 third_check|Prevedi v moj jezik (%1$s)
+note_third|Podnapisi niso v nobenem jeziku vašega para (%1$s, %2$s), zato se vsaka vrstica prevede dvakrat. Če so na voljo, izberite podnapise v enem od obeh.
+note_third_paid|Vaš ponudnik UI vam lahko zaračuna dvojno.
 note_no_subs|Ni podnapisov. V video aplikaciji vklopite podnapise (na primer zvok in podnapisi v Netflix): Subtwin jih bere z zaslona in jih ne more dodati.
 note_no_subs_yt|Ni napisov. Tapnite CC v predvajalniku YouTube, da jih vklopite: Subtwin jih bere z zaslona in jih ne more dodati.
 voice_fallback|%1$s ni odgovoril (%2$s). Glas vašega telefona zaenkrat bere in Subtwin poskusi %1$s znova čez minuto.

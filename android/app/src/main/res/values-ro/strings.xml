@@ -134,6 +134,8 @@
     <string name="sw_third">Traduceți în limba mea când subtitrările nu sunt în nici una dintre limbile mele</string>
     <string name="third_hint">De exemplu, numai subtitrări în engleză în timp ce înveți chineză: chineză în partea de sus și limba ta mai jos. Fiecare linie este apoi tradusă de două ori, astfel încât costul (cu un model AI plătit) și întârzierea pot crește. Dezactivat: limba proprie a subtitrarilor rămâne mai jos. Panoul arată aceeași casetă atunci când se întâmplă acest lucru.</string>
     <string name="third_check">Traduceți în limba mea (%1$s)</string>
+    <string name="note_third">Subtitrările nu sunt în niciuna dintre limbile perechii tale (%1$s, %2$s), așa că fiecare rând este tradus de două ori. Alege subtitrări în una dintre cele două, dacă există.</string>
+    <string name="note_third_paid">Furnizorul tău de AI te poate taxa dublu.</string>
     <string name="note_no_subs">Nu s-au găsit subtitrări. Activați subtitrările în aplicația video (de exemplu Audio și subtitrări în Netflix): Subtwin le citește de pe ecran și nu le poate adăuga.</string>
     <string name="note_no_subs_yt">Nu s-au găsit subtitrări. Atinge CC în playerul lui YouTube pentru a le activa: Subtwin le citește de pe ecran și nu le poate adăuga.</string>
     <string name="voice_fallback">%1$s nu a răspuns (%2$s). Vocea proprie a telefonului dvs. citește pentru moment și Subtwin încearcă din nou %1$s într-un minut.</string>

@@ -134,6 +134,8 @@
     <string name="sw_third">Przetłumacz na mój język, jeśli napisy nie są w żadnym z moich języków</string>
     <string name="third_hint">Na przykład tylko angielskie napisy podczas nauki chińskiego: chiński na górze i Twój język poniżej. Każda linia jest następnie tłumaczona dwukrotnie, więc koszt (w przypadku płatnego modelu AI) i opóźnienie mogą wzrosnąć. Wyłączone: język napisów pozostaje poniżej. Gdy tak się stanie, na panelu pojawi się to samo pole.</string>
     <string name="third_check">Przetłumacz na mój język (%1$s)</string>
+    <string name="note_third">Napisy nie są w żadnym języku z Twojej pary (%1$s, %2$s), więc każda linijka jest tłumaczona dwa razy. Jeśli są dostępne, wybierz napisy w jednym z nich.</string>
+    <string name="note_third_paid">Twój dostawca AI może naliczyć podwójną opłatę.</string>
     <string name="note_no_subs">Nie znaleziono napisów. Włącz napisy w aplikacji wideo (na przykład Dźwięk i napisy w Netflix): Subtwin odczytuje je z ekranu i nie może ich dodać.</string>
     <string name="note_no_subs_yt">Nie znaleziono napisów. Kliknij CC w odtwarzaczu YouTube, aby je włączyć: Subtwin odczytuje je z ekranu i nie może ich dodać.</string>
     <string name="voice_fallback">%1$s nie odpowiedział (%2$s). Na razie Twój telefon odczytuje głos, a za minutę Subtwin próbuje %1$s ponownie.</string>

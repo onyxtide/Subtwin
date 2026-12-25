@@ -126,6 +126,8 @@ tts_phone|Teie telefoni hääled (tasuta)
 sw_third|Tõlgi minu keelde, kui subtiitrid pole kummaski minu keeles
 third_hint|Näiteks hiina keele õppimise ajal ainult ingliskeelsed subtiitrid: hiina peal ja teie keel allpool. Seejärel tõlgitakse iga rida kaks korda, nii et kulu (tasulise AI mudeli korral) ja viivitus võivad suureneda. Väljas: subtiitrite keel jääb allapoole. Kui see juhtub, kuvatakse paneelil sama kast.
 third_check|Tõlgi minu keelde (%1$s)
+note_third|Subtiitrid ei ole kummaski sinu keelepaari keeles (%1$s, %2$s), seega tõlgitakse iga rida kaks korda. Kui võimalik, vali subtiitrid ühes neist kahest.
+note_third_paid|Sinu tehisintellekti pakkuja võib võtta topelttasu.
 note_no_subs|Subtiitreid ei leitud. Lülitage videorakenduses subtiitrid sisse (nt heli ja subtiitrid rakenduses Netflix): Subtwin loeb neid ekraanilt ega saa neid lisada.
 note_no_subs_yt|Subtiitreid ei leitud. Nende sisselülitamiseks puudutage kasutaja YouTube pleieris valikut CC: Subtwin loeb neid ekraanilt ega saa neid lisada.
 voice_fallback|%1$s ei vastanud (%2$s). Teie telefoni enda hääl loeb praegu ja Subtwin proovib minuti pärast uuesti %1$s.

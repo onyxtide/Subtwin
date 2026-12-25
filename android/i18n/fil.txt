@@ -126,6 +126,8 @@ tts_phone|Mga sariling boses ng iyong telepono (libre)
 sw_third|Isalin sa aking wika kapag ang mga subtitle ay wala sa aking mga wika
 third_hint|Halimbawa mga English subtitle lang habang nag-aaral ka ng Chinese: Chinese sa itaas at ang iyong wika sa ibaba. Ang bawat linya ay isasalin nang dalawang beses, kaya maaaring tumaas ang gastos (na may bayad na modelo ng AI) at pagkaantala. Naka-off: nananatili sa ibaba ang sariling wika ng mga subtitle. Ipinapakita ng panel ang parehong kahon kapag nangyari ito.
 third_check|Isalin sa aking wika (%1$s)
+note_third|Wala sa alinmang wika ng pares mo (%1$s, %2$s) ang mga subtitle, kaya dalawang beses isinasalin ang bawat linya. Pumili ng subtitle sa isa sa dalawa kung mayroon.
+note_third_paid|Maaaring doble ang singilin ng AI provider mo.
 note_no_subs|Walang nakitang mga subtitle. I-on ang mga subtitle sa video app (halimbawa Audio at Mga Subtitle sa Netflix): Binabasa ng Subtwin ang mga ito mula sa screen at hindi maidagdag ang mga ito.
 note_no_subs_yt|Walang nakitang mga caption. I-tap ang CC sa player ni YouTube upang i-on ang mga ito: Subtwin basahin ang mga ito mula sa screen at hindi maidagdag ang mga ito.
 voice_fallback|Hindi sumagot si %1$s (%2$s). Ang sariling boses ng iyong telepono ay nagbabasa sa ngayon, at sinubukan ni Subtwin ang %1$s muli sa isang minuto.
