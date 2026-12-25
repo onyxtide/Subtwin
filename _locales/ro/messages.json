@@ -1606,11 +1606,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Aceste subtitrări sunt în $S$, nici în $L$, nici în $N$. Fiecare linie este tradusă de două ori (în $L$ și în $N$), astfel încât modelul dvs. AI primește de două ori mai mult decât solicitările, iar linia inferioară poate întârzia. Sfat: alegeți $L$ subtitrări în player dacă există.",
+    "message": "Subtitrările nu sunt în niciuna dintre limbile perechii tale ($L$, $N$), așa că fiecare rând este tradus de două ori. Alege subtitrări în una dintre cele două, dacă există. Furnizorul tău de AI te poate taxa dublu.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1620,11 +1617,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Aceste subtitrări sunt în $S$, nici în $L$, nici în $N$. Fiecare linie este tradusă de două ori (în $L$ și în $N$), astfel încât linia inferioară poate întârzia puțin. Sfat: alegeți $L$ subtitrări în player dacă există.",
+    "message": "Subtitrările nu sunt în niciuna dintre limbile perechii tale ($L$, $N$), așa că fiecare rând este tradus de două ori. Alege subtitrări în una dintre cele două, dacă există.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

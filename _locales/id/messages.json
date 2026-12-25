@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Subtitel ini ada dalam bahasa $S$, bukan $L$ maupun $N$. Setiap baris diterjemahkan dua kali (ke dalam $L$ dan ke dalam $N$), sehingga model AI Anda menerima permintaan dua kali lipat dan baris di bawahnya mungkin tertinggal. Tip: pilih $L$ subtitle di pemutar jika ada.",
+    "message": "Subtitle tidak dalam salah satu bahasa pasangan Anda ($L$, $N$), jadi setiap baris diterjemahkan dua kali. Pilih subtitle dalam salah satunya jika ada. Penyedia AI Anda mungkin mengenakan biaya dua kali lipat.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Subtitel ini ada dalam bahasa $S$, bukan $L$ maupun $N$. Setiap baris diterjemahkan dua kali (ke dalam $L$ dan ke dalam $N$), sehingga baris terbawah mungkin sedikit tertinggal. Tip: pilih $L$ subtitle di pemutar jika ada.",
+    "message": "Subtitle tidak dalam salah satu bahasa pasangan Anda ($L$, $N$), jadi setiap baris diterjemahkan dua kali. Pilih subtitle dalam salah satunya jika ada.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

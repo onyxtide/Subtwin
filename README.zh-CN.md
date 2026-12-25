@@ -13,7 +13,7 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · HBO Max · MUBI �
 </div>
 
 > [!NOTE]
-> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.10.0 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、HBO Max、MUBI、Cinobo、MasterClass、X、Meta（Instagram、Facebook）、Google 均无关联。
+> Subtwin 已上架 [Chrome 网上应用店](https://chromewebstore.google.com/detail/subtwin-dual-subtitles-fo/pbgldknkmfeajmkpiciobbjaokcieamd)。它最初 fork 自 Gythiro 的 [Dual Subtitles for YouTube](https://github.com/Gythiro/yt-dual-subs)（MIT 许可证），现在是一个独立项目。本仓库为 1.10.1 版。与该扩展以及 YouTube、Netflix、Crunchyroll、Amazon（Prime Video）、Disney+、Vimeo、哔哩哔哩、HBO Max、MUBI、Cinobo、MasterClass、X、Meta（Instagram、Facebook）、Google 均无关联。
 
 ## 🆕 1.10 版新功能
 
@@ -31,7 +31,15 @@ YouTube · Netflix · Crunchyroll · Prime Video · Disney+ · HBO Max · MUBI �
 | X、Facebook | 视频自带的字幕（多为自动生成）；也可以识别画面里的字幕。 |
 | Instagram | Instagram 不提供字幕文件，只能识别画面里的字幕，需要在播放器菜单里开启。 |
 
-Facebook 已在真实网站上测试。HBO Max、MUBI、Cinobo、MasterClass 和 X 是在仿照其播放器制作的页面上测试的，Instagram 的 Reels 需要登录，我们没能在真实网站上测试。如果遇到问题，请[告诉我们](https://github.com/onyxtide/Subtwin/issues)。
+Facebook 和 HBO Max 已在真实网站上试用。MUBI、Cinobo、MasterClass 和 X 是在仿照其播放器制作的页面上测试的，Instagram 的 Reels 需要登录，我们没能在真实网站上测试。如果遇到问题，请[告诉我们](https://github.com/onyxtide/Subtwin/issues)。
+
+**1.10.1 版修复**
+
+- **HBO Max 上无论选哪种字幕，都显示你的两种语言**：在直接读取播放器字幕的网站（HBO Max、MUBI、Cinobo）上，Subtwin 以前不知道字幕是什么语言。选母语字幕时只有一行，选其他语言时显示的是那种语言，而不是你在学的语言。现在它会从字幕本身判断语言，始终显示你的语言组合。
+- **清楚说明重复翻译**：字幕不是你语言组合中的任何一种时，每一行要翻译两次。提示现在会直接说明这一点，建议尽量选其中一种语言的字幕，并提醒 AI 服务商可能会收取双倍费用。换成合适的字幕后，提示会自动消失。
+- **− 和 + 同时放大两行**：弹出窗口里也有了和播放器菜单一样的两个按钮，两行一起变化；如果学习语言那一行原来更小，会先跟上来。
+- **小模型不再偏离你的语言组合**：Gemini Flash Lite 之类的模型有时会用英语或另一种语言回答。现在目标语言放在提示的最后，文字不对的回答会再问一次，之前译错的行也不会再作为示例发给模型。
+- **等待更短**：Subtwin 现在会让各家模型在回答前尽量少思考，有些模型默认会想很久。在直接读取播放器字幕的网站上，每一行会更早发出；需要两种语言时会同时请求。
 
 **1.10.0 版修复**
 
@@ -39,7 +47,8 @@ Facebook 已在真实网站上测试。HBO Max、MUBI、Cinobo、MasterClass 和
 - **频道直播地址**：`youtube.com/@频道/live` 这类地址现在能识别出正在播放的视频。
 - **评价链接**：弹出窗口里的评价链接现在打开 Subtwin 自己的商店页面。
 
-## 1.9 版新功能
+<details>
+<summary>1.9 版新功能</summary>
 
 - 🃏 **练习生词**：词库的「待学习」列表里有一个「练习」按钮，一次考一个词，可以用单词、词义或发音出题，然后显示完整的生词卡和你遇到它时的那句话。每答对一次，下次出现的间隔就更长（1、2、4、8、16，最后 32 天）；答错的词会在同一轮里再次出现。支持键盘操作，数据只保存在你的电脑上。
 - 🔠 **在播放器里调字幕大小**：播放器菜单里有 − 和 + 两个按钮。弹出窗口新增一个开关，可以让字幕随播放器大小变化：全屏时更大，小窗口时更小。
@@ -59,7 +68,10 @@ Facebook 已在真实网站上测试。HBO Max、MUBI、Cinobo、MasterClass 和
 - **弹出窗口**：预览显示你选的两种语言，调整样式时预览和顶栏一直可见；手动选择翻译引擎时也会提示「没有找到字幕轨」。
 - **设置**：「新手入门」会询问两种语言，「译文语言列表」页也从它们开始。很长的生词列表打开更快，键盘焦点不会丢失。把另一个列表里的词加进来时，会保留词义和例句。连按两次星标不会再留下多余的生词卡。
 
-## 1.8 版新功能
+</details>
+
+<details>
+<summary>1.8 版新功能</summary>
 
 - 🖼️ **画面里的字幕**：很多视频（包括哔哩哔哩的大部分视频）的字幕是压在画面上的，没有字幕轨。Subtwin 现在可以从视频画面中识别这些字幕（OCR），并像其他字幕一样显示拼音和你的翻译。它只读取视频里字幕所在的那一条区域，从不读取页面的其他部分；这条区域可以在播放器菜单里拖动调整。内置识别在你的电脑上运行，每种语言的模型只下载一次（约 2 MB）；背景复杂时，也可以改用你自己的 AI 模型来识别。
 - 📺 **新增四个网站**：**哔哩哔哩** 和 **Vimeo**（使用它们的字幕轨，没有字幕轨时识别画面），**Prime Video** 和 **Disney+**（以文本形式读取它们自己的字幕）。每个网站都有播放器按钮、快捷菜单和生词卡。
@@ -110,6 +122,8 @@ Facebook 已在真实网站上测试。HBO Max、MUBI、Cinobo、MasterClass 和
 - **画面字幕下面的第二行**：看过带英文自动字幕的视频后，从画面识别的中文会被「翻译」成中文，第二行一直是空的。现在按识别语言选择翻译目标，翻译返回前显示「…」，也不再多等半秒才开始翻译。
 - **亮背景不再闪烁**：文字后面出现一帧亮画面时，字幕不会被清空；还在识别中的字幕如果已经从画面上消失，也不会再显示出来。
 - **YouTube 语速快时一次只显示一句**：使用 YouTube 自带的自动字幕翻译时，学习语言那一行可能在一小段原文上方堆出三句话。现在遇到译文句号、三段字幕或约 16 个词就断开。字幕朗读仍按整句朗读。
+
+</details>
 
 <details>
 <summary>1.7 版新功能</summary>

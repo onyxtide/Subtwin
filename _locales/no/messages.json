@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Disse undertekstene er i $S$, verken $L$ eller $N$. Hver linje oversettes to ganger (til $L$ og til $N$), slik at AI-modellen din får dobbelt så mange forespørsler og den nedre linjen kan ligge etter. Tips: velg $L$ undertekster i spilleren hvis det er noen.",
+    "message": "Undertekstene er ikke på noen av språkene i paret ditt ($L$, $N$), så hver linje oversettes to ganger. Velg undertekster på ett av de to hvis de finnes. AI-leverandøren din kan ta dobbel betaling.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Disse undertekstene er i $S$, verken $L$ eller $N$. Hver linje oversettes to ganger (til $L$ og til $N$), så den nedre linjen kan ligge litt etter. Tips: velg $L$ undertekster i spilleren hvis det er noen.",
+    "message": "Undertekstene er ikke på noen av språkene i paret ditt ($L$, $N$), så hver linje oversettes to ganger. Velg undertekster på ett av de to hvis de finnes.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

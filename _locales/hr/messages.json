@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Ovi su titlovi na $S$, a ne na $L$ ni na $N$. Svaki se redak dvaput prevodi (u $L$ i u $N$), tako da vaš AI model dobiva dvostruko više zahtjeva i donji redak može kasniti. Savjet: odaberite $L$ titlova u playeru ako ih ima.",
+    "message": "Titlovi nisu ni na jednom jeziku vašeg para ($L$, $N$), pa se svaki redak prevodi dvaput. Odaberite titlove na jednom od ta dva jezika ako postoje. Vaš pružatelj AI usluge može vam naplatiti dvostruko.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Ovi su titlovi na $S$, a ne na $L$ ni na $N$. Svaki redak se dvaput prevodi (u $L$ i u $N$), tako da donji redak može malo zaostajati. Savjet: odaberite $L$ titlova u playeru ako ih ima.",
+    "message": "Titlovi nisu ni na jednom jeziku vašeg para ($L$, $N$), pa se svaki redak prevodi dvaput. Odaberite titlove na jednom od ta dva jezika ako postoje.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },

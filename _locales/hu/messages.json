@@ -1610,11 +1610,8 @@
     }
   },
   "thirdLangNoticePaid": {
-    "message": "Ezek a feliratok $S$ nyelven vannak, sem $L$, sem $N$ nyelven. Minden sor kétszer van lefordítva ($L$ és $N$ nyelvre), így az AI-modell kétszer annyi kérést kap, és az alsó sor késhet. Tipp: válasszon $L$ feliratot a lejátszóban, ha van ilyen.",
+    "message": "A felirat a nyelvpárod egyik nyelvén sincs ($L$, $N$), ezért minden sort kétszer kell lefordítani. Ha van, válassz feliratot a kettő egyikén. Az AI-szolgáltatód a dupláját számíthatja fel.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
@@ -1624,11 +1621,8 @@
     }
   },
   "thirdLangNoticeFree": {
-    "message": "Ezek a feliratok $S$ nyelven vannak, sem $L$, sem $N$ nyelven. Minden sor kétszer van lefordítva ($L$ és $N$ nyelvre), így az alsó sor egy kicsit késhet. Tipp: válasszon $L$ feliratot a lejátszóban, ha van ilyen.",
+    "message": "A felirat a nyelvpárod egyik nyelvén sincs ($L$, $N$), ezért minden sort kétszer kell lefordítani. Ha van, válassz feliratot a kettő egyikén.",
     "placeholders": {
-      "s": {
-        "content": "$1"
-      },
       "l": {
         "content": "$2"
       },
