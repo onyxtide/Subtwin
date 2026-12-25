@@ -1,6 +1,6 @@
-service_desc|Kuvab topeltsubtiitreid rakenduste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili peal. Loeb ekraanisubtiitreid ainult nendes rakendustes. Sinu sisestatud teksti ei loeta kunagi. Tekstituvastuse ekraanipildid jäävad vaikimisi telefoni ja saadetakse valitud tehisaru pakkujale ainult siis, kui lülitad Seadetes sisse AI-lugeja.
+service_desc|Kuvab topeltsubtiitreid rakenduste YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ja bilibili peal. Loeb ekraanisubtiitreid ainult nendes rakendustes. Sinu sisestatud teksti ei loeta kunagi. Tekstituvastuse ekraanipildid jäävad vaikimisi telefoni ja saadetakse valitud tehisaru pakkujale ainult siis, kui lülitad Seadetes sisse AI-lugeja. Instagrami, Facebooki ja X-i loetakse ainult siis, kui need sisse lülitad, ja ainult siis, kui video täidab ekraani.
 disclosure_title|Hõlbustusluba
-disclosure_body|Subtwin kasutab Androidi hõlbustusteenust ainult rakendustes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ja bilibili, et lugeda ekraanil olevaid subtiitreid ning kuvada video kohal topeltsubtiitreid ja ettelugemist.\n\nKui videorakendus ei edasta subtiitrite teksti, jäädvustab Subtwin tekstituvastuseks subtiitrite ala. Tuvastus töötab vaikimisi telefonis; pilte saadetakse sinu AI-pakkujale ainult siis, kui valid Seadetes AI-lugeja. Subtiitrite tekst saadetakse tõlkimiseks valitud tõlketeenusele. Paroolidesse või tekstiväljadele sisestatud teksti ei loeta ega salvestata kunagi.\n\nKas nõustud avama hõlbustusseaded ja lülitama Subtwini sisse?
+disclosure_body|Subtwin kasutab Androidi hõlbustusteenust ainult rakendustes YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ja bilibili, et lugeda ekraanil olevaid subtiitreid ning kuvada video kohal topeltsubtiitreid ja ettelugemist. Instagrami, Facebooki ja X-i loetakse ainult siis, kui need sisse lülitad, ja ainult siis, kui video täidab ekraani.\n\nKui videorakendus ei edasta subtiitrite teksti, jäädvustab Subtwin tekstituvastuseks subtiitrite ala. Tuvastus töötab vaikimisi telefonis; pilte saadetakse sinu AI-pakkujale ainult siis, kui valid Seadetes AI-lugeja. Subtiitrite tekst saadetakse tõlkimiseks valitud tõlketeenusele. Paroolidesse või tekstiväljadele sisestatud teksti ei loeta ega salvestata kunagi.\n\nKas nõustud avama hõlbustusseaded ja lülitama Subtwini sisse?
 disclosure_agree|Nõustu ja jätka
 disclosure_decline|Mitte praegu
 tab_start|Alusta
@@ -13,7 +13,7 @@ status_off|Subtwin on välja lülitatud. Lülitage see juurdepääsetavuse seade
 open_accessibility|Juurdepääsetavuse seaded
 open_app_info|Rakenduse teave
 restricted_hint|Kas lüliti on halliks? Avage rakenduse teave, puudutage kolme punktiga menüüd, seejärel valikut „Luba piiratud seaded” ja proovige uuesti.
-how_to|Avage YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo või bilibili ja esitage midagi subtiitritega. Subtwin näitab teie õpitavat keelt pinyini abil ja teie emakeelt video kohal. Puudutage selle kaardi sõna, lohistage paneeli selle liigutamiseks, pigistage seda suuremaks või väiksemaks muutmiseks, puudutage paaride vahetamiseks keelekiipi.
+how_to|Avage YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo või bilibili ja esitage midagi subtiitritega. Subtwin näitab teie õpitavat keelt pinyini abil ja teie emakeelt video kohal. Puudutage selle kaardi sõna, lohistage paneeli selle liigutamiseks, pigistage seda suuremaks või väiksemaks muutmiseks, puudutage paaride vahetamiseks keelekiipi.
 sw_enabled|Subtwin sees
 sw_learn|Näita rida keeles, mida õpin
 sw_mine|Näita minu keelt
@@ -126,6 +126,8 @@ tts_phone|Teie telefoni hääled (tasuta)
 sw_third|Tõlgi minu keelde, kui subtiitrid pole kummaski minu keeles
 third_hint|Näiteks hiina keele õppimise ajal ainult ingliskeelsed subtiitrid: hiina peal ja teie keel allpool. Seejärel tõlgitakse iga rida kaks korda, nii et kulu (tasulise AI mudeli korral) ja viivitus võivad suureneda. Väljas: subtiitrite keel jääb allapoole. Kui see juhtub, kuvatakse paneelil sama kast.
 third_check|Tõlgi minu keelde (%1$s)
+note_third|Subtiitrid ei ole kummaski sinu keelepaari keeles (%1$s, %2$s), seega tõlgitakse iga rida kaks korda. Kui võimalik, vali subtiitrid ühes neist kahest.
+note_third_paid|Sinu tehisintellekti pakkuja võib võtta topelttasu.
 note_no_subs|Subtiitreid ei leitud. Lülitage videorakenduses subtiitrid sisse (nt heli ja subtiitrid rakenduses Netflix): Subtwin loeb neid ekraanilt ega saa neid lisada.
 note_no_subs_yt|Subtiitreid ei leitud. Nende sisselülitamiseks puudutage kasutaja YouTube pleieris valikut CC: Subtwin loeb neid ekraanilt ega saa neid lisada.
 voice_fallback|%1$s ei vastanud (%2$s). Teie telefoni enda hääl loeb praegu ja Subtwin proovib minuti pärast uuesti %1$s.
@@ -173,8 +175,8 @@ about_source|Lähtekood
 about_feedback_title|Tagasiside
 about_feedback|Kas leidsite vea või teil on idee? Kirjutage meile, see läheb otse arendajale.
 about_feedback_btn|Saatke tagasisidet
-support_title|Tugi Subtwin
-support_body|Subtwin on tasuta ja jääb tasuta. Kui see aitab teil õppida, hoiab väike näpunäide seda edasi.
+support_title|Toeta Subtwini
+support_body|Subtwin on tasuta ja jääb tasuta, ilma reklaamide ja kontota. Kui see aitab sul õppida, saad toetada selle arendamist väikese annetusega.
 about_credits_title|Krediidid
 about_credits|Hiina sõnastik: CC-CEDICT (CC BY-SA 4.0). HSK taset: täielik HSK sõnavara. Tekstituvastus ja võrguühenduseta tõlkija: Google ML Kit, telefonis.
 word_add_title|Lisage sõna
@@ -238,3 +240,16 @@ word_reading|Hääldus
 phone_voice_settings|Telefoni hääle seaded
 ocr_ai_no_model|See lugeja vajab tehisintellekti mudelit. Vali see tõlke vahekaardil.
 status_paused|Subtwin on peatatud
+tab_support|Toeta
+support_body_play|Subtwin on tasuta ja jääb tasuta, ilma reklaamide ja kontota. Kui see aitab sul õppida, saad seda toetada ühe minutiga: anna hinnang või räägi sõbrale, kes õpib keelt. Nii leiavad selle ka teised.
+support_rate|Hinda Google Plays
+support_share|Jaga Subtwini
+support_share_text|Õpin keelt Subtwiniga: kaks subtiitrit korraga YouTube'is, Netflixis ja mujal. See on tasuta. %1$s
+ocr_script_mine|Telefoni lugeja ei oska selles keeles (%1$s) subtiitreid lugeda. Lülita sisse subtiitrid õpitavas keeles või vali ülalt AI-lugeja.
+note_letters|Telefoni lugeja ei tunne neid tähti (%1$s). Lülita sisse subtiitrid teises keeles või vali AI-lugeja Subtwini vahekaardil Alusta.
+note_live_yt|See on otseülekanne. Subtwin ei toeta otseülekande subtiitreid, ainult videoid, millel on juba subtiitrid.
+note_live_maybe|Otseülekandeid ei toetata.
+social_title|Sotsiaalmeedia
+social_hint|Välja lülitatud, kuni need ise sisse lülitad, sest neis rakendustes on ka sõnumid ja kommentaarid. Pärast seda loeb Subtwin neis ekraani ainult siis, kui video selle täidab: Instagramis Reels, Facebookis ja X-is täisekraanil avatud videod.
+reload_list|Värskenda loendit
+key_shared|Tühi: kasutab sinu %1$s võtit

@@ -1,6 +1,6 @@
-service_desc|Memaparkan sari kata berganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili. Hanya membaca sari kata skrin di dalam aplikasi ini. Teks yang anda taip tidak pernah dibaca. Tangkapan skrin untuk pengecaman teks kekal pada telefon secara lalai, dan hanya dihantar kepada penyedia AI pilihan anda jika anda menghidupkan pembaca AI dalam Tetapan.
+service_desc|Memaparkan sari kata berganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo dan bilibili. Hanya membaca sari kata skrin di dalam aplikasi ini. Teks yang anda taip tidak pernah dibaca. Tangkapan skrin untuk pengecaman teks kekal pada telefon secara lalai, dan hanya dihantar kepada penyedia AI pilihan anda jika anda menghidupkan pembaca AI dalam Tetapan. Instagram, Facebook dan X dibaca hanya jika anda menghidupkannya, dan hanya semasa video memenuhi skrin.
 disclosure_title|Kebenaran Kebolehcapaian
-disclosure_body|Subtwin hanya menggunakan Perkhidmatan Kebolehcapaian Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo dan bilibili untuk membaca sari kata skrin serta memaparkan sari kata berganda dan kapsyen bersuara di atas video.\n\nApabila aplikasi video tidak mendedahkan teks sari kata, Subtwin merakam kawasan sari kata untuk pengecaman teks. Pengecaman berjalan pada telefon anda secara lalai; imej hanya dihantar kepada penyedia AI anda sendiri jika anda memilih pembaca AI dalam Tetapan. Teks sari kata dihantar kepada perkhidmatan terjemahan pilihan anda untuk diterjemah. Teks yang anda taip dalam kata laluan atau medan teks tidak pernah dibaca atau disimpan.\n\nAdakah anda bersetuju untuk membuka tetapan Kebolehcapaian dan menghidupkan Subtwin?
+disclosure_body|Subtwin hanya menggunakan Perkhidmatan Kebolehcapaian Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo dan bilibili untuk membaca sari kata skrin serta memaparkan sari kata berganda dan kapsyen bersuara di atas video. Instagram, Facebook dan X dibaca hanya jika anda menghidupkannya, dan hanya semasa video memenuhi skrin.\n\nApabila aplikasi video tidak mendedahkan teks sari kata, Subtwin merakam kawasan sari kata untuk pengecaman teks. Pengecaman berjalan pada telefon anda secara lalai; imej hanya dihantar kepada penyedia AI anda sendiri jika anda memilih pembaca AI dalam Tetapan. Teks sari kata dihantar kepada perkhidmatan terjemahan pilihan anda untuk diterjemah. Teks yang anda taip dalam kata laluan atau medan teks tidak pernah dibaca atau disimpan.\n\nAdakah anda bersetuju untuk membuka tetapan Kebolehcapaian dan menghidupkan Subtwin?
 disclosure_agree|Setuju dan teruskan
 disclosure_decline|Bukan sekarang
 tab_start|Mulakan
@@ -13,7 +13,7 @@ status_off|Subtwin dimatikan. Hidupkannya dalam tetapan Kebolehaksesan.
 open_accessibility|Tetapan kebolehaksesan
 open_app_info|Maklumat apl
 restricted_hint|Tukar dikelabukan? Buka Maklumat apl, ketik menu tiga titik, kemudian "Benarkan tetapan terhad", dan cuba lagi.
-how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan mainkan sesuatu dengan sari kata. Subtwin menunjukkan bahasa pembelajaran anda dengan pinyin dan bahasa anda sendiri melalui video. Ketik perkataan untuk kadnya, seret panel untuk mengalihkannya, cubit untuk menjadikannya lebih besar atau lebih kecil, ketik cip bahasa untuk menukar pasangan.
+how_to|Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo atau bilibili dan mainkan sesuatu dengan sari kata. Subtwin menunjukkan bahasa pembelajaran anda dengan pinyin dan bahasa anda sendiri melalui video. Ketik perkataan untuk kadnya, seret panel untuk mengalihkannya, cubit untuk menjadikannya lebih besar atau lebih kecil, ketik cip bahasa untuk menukar pasangan.
 sw_enabled|Subtwin hidup
 sw_learn|Tunjukkan baris bahasa yang saya pelajari
 sw_mine|Tunjukkan bahasa saya
@@ -126,6 +126,8 @@ tts_phone|Suara telefon anda sendiri (percuma)
 sw_third|Terjemah ke dalam bahasa saya apabila sari kata bukan dalam bahasa saya
 third_hint|Contohnya hanya sari kata Inggeris semasa anda belajar bahasa Cina: Bahasa Cina di atas dan bahasa anda di bawah. Setiap baris kemudian diterjemahkan dua kali, jadi kos (dengan model AI berbayar) dan kelewatan mungkin meningkat. Mati: bahasa sari kata sendiri kekal di bawah. Panel menunjukkan kotak yang sama apabila ini berlaku.
 third_check|Terjemah ke dalam bahasa saya (%1$s)
+note_third|Sari kata bukan dalam mana-mana bahasa pasangan anda (%1$s, %2$s), jadi setiap baris diterjemahkan dua kali. Pilih sari kata dalam salah satu daripadanya jika ada.
+note_third_paid|Penyedia AI anda mungkin mengenakan caj dua kali ganda.
 note_no_subs|Tiada sari kata ditemui. Hidupkan sari kata dalam apl video (contohnya Audio & Sari kata dalam Netflix): Subtwin membacanya dari skrin dan tidak boleh menambahkannya.
 note_no_subs_yt|Tiada kapsyen ditemui. Ketik CC dalam pemain YouTube untuk menghidupkannya: Subtwin membacanya dari skrin dan tidak boleh menambahkannya.
 voice_fallback|%1$s tidak menjawab (%2$s). Suara telefon anda sendiri dibaca buat masa ini dan Subtwin mencuba %1$s sekali lagi dalam satu minit.
@@ -174,7 +176,7 @@ about_feedback_title|Maklum balas
 about_feedback|Menemui pepijat atau mempunyai idea? Tulis kepada kami, ia terus kepada pemaju.
 about_feedback_btn|Hantar maklum balas
 support_title|Sokong Subtwin
-support_body|Subtwin adalah percuma dan kekal percuma. Jika ia membantu anda belajar, petua kecil akan meneruskannya.
+support_body|Subtwin percuma dan akan kekal percuma, tanpa iklan dan tanpa akaun. Jika ia membantu anda belajar, anda boleh menyokong pembangunannya dengan derma kecil.
 about_credits_title|Kredit
 about_credits|Kamus Cina: CC-CEDICT (CC BY-SA 4.0). HSK peringkat: Lengkapkan HSK Perbendaharaan Kata. Pengecaman teks dan penterjemah luar talian: Google ML Kit, pada telefon.
 word_add_title|Tambah satu perkataan
@@ -238,3 +240,16 @@ word_reading|Sebutan
 phone_voice_settings|Tetapan suara telefon
 ocr_ai_no_model|Pembaca ini memerlukan model AI. Pilih satu dalam tab Terjemahan.
 status_paused|Subtwin dijeda
+tab_support|Sokong
+support_body_play|Subtwin percuma dan akan kekal percuma, tanpa iklan dan tanpa akaun. Jika ia membantu anda belajar, anda boleh menyokongnya dalam seminit: beri penilaian, atau beritahu rakan yang sedang belajar bahasa. Begitulah orang lain menemuinya.
+support_rate|Nilai di Google Play
+support_share|Kongsi Subtwin
+support_share_text|Saya belajar bahasa dengan Subtwin: dua sari kata serentak di YouTube, Netflix dan lain-lain. Percuma. %1$s
+ocr_script_mine|Pembaca telefon tidak dapat membaca sari kata dalam bahasa ini (%1$s). Hidupkan sari kata dalam bahasa yang anda pelajari, atau pilih pembaca AI di atas.
+note_letters|Pembaca telefon tidak mengenali huruf ini (%1$s). Hidupkan sari kata dalam bahasa lain, atau pilih pembaca AI di tab Mulakan Subtwin.
+note_live_yt|Ini video langsung. Subtwin tidak menyokong sari kata langsung, hanya video yang sudah mempunyai sari kata.
+note_live_maybe|Video langsung tidak disokong.
+social_title|Aplikasi sosial
+social_hint|Dimatikan sehingga anda menghidupkannya, kerana aplikasi ini juga mengandungi mesej dan komen. Setelah dihidupkan, Subtwin membaca skrin di dalamnya hanya semasa video memenuhi skrin: Reels di Instagram, video yang dibuka pada skrin penuh di Facebook dan X.
+reload_list|Muat semula senarai
+key_shared|Kosong: menggunakan kunci %1$s anda

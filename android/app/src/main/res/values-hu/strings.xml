@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Kettős feliratot jelenít meg a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo és bilibili felett. Csak ezekben az alkalmazásokban olvassa a képernyőn lévő feliratokat. A beírt szöveget soha nem olvassa. A szövegfelismeréshez készült képernyőképek alapértelmezés szerint a telefonodon maradnak, és csak akkor kerülnek a választott AI-szolgáltatóhoz, ha a Beállításokban bekapcsolod az AI-olvasót.</string>
+    <string name="service_desc">Kettős feliratot jelenít meg a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo és bilibili felett. Csak ezekben az alkalmazásokban olvassa a képernyőn lévő feliratokat. A beírt szöveget soha nem olvassa. A szövegfelismeréshez készült képernyőképek alapértelmezés szerint a telefonodon maradnak, és csak akkor kerülnek a választott AI-szolgáltatóhoz, ha a Beállításokban bekapcsolod az AI-olvasót. Az Instagramot, a Facebookot és az X-et csak akkor olvassa, ha bekapcsolod őket, és csak amíg egy videó kitölti a képernyőt.</string>
     <string name="disclosure_title">Kisegítő lehetőségek engedélye</string>
-    <string name="disclosure_body">A Subtwin kizárólag a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo és bilibili alkalmazásokban használja az Android kisegítő szolgáltatását a képernyőn lévő feliratok olvasásához, valamint a kettős feliratok és felolvasás megjelenítéséhez a videó felett.\n\nHa egy videóalkalmazás nem adja át a felirat szövegét, a Subtwin rögzíti a felirat területét szövegfelismeréshez. A felismerés alapértelmezés szerint a telefonodon fut; képek csak akkor kerülnek a saját AI-szolgáltatódhoz, ha a Beállításokban az AI-olvasót választod. A felirat szövege fordítás céljából a választott fordítószolgáltatáshoz kerül. A jelszavakba vagy szövegmezőkbe írt szöveget soha nem olvassa és nem tárolja.\n\nElfogadod, hogy megnyissuk a Kisegítő lehetőségek beállításait és bekapcsold a Subtwint?</string>
+    <string name="disclosure_body">A Subtwin kizárólag a YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo és bilibili alkalmazásokban használja az Android kisegítő szolgáltatását a képernyőn lévő feliratok olvasásához, valamint a kettős feliratok és felolvasás megjelenítéséhez a videó felett. Az Instagramot, a Facebookot és az X-et csak akkor olvassa, ha bekapcsolod őket, és csak amíg egy videó kitölti a képernyőt.\n\nHa egy videóalkalmazás nem adja át a felirat szövegét, a Subtwin rögzíti a felirat területét szövegfelismeréshez. A felismerés alapértelmezés szerint a telefonodon fut; képek csak akkor kerülnek a saját AI-szolgáltatódhoz, ha a Beállításokban az AI-olvasót választod. A felirat szövege fordítás céljából a választott fordítószolgáltatáshoz kerül. A jelszavakba vagy szövegmezőkbe írt szöveget soha nem olvassa és nem tárolja.\n\nElfogadod, hogy megnyissuk a Kisegítő lehetőségek beállításait és bekapcsold a Subtwint?</string>
     <string name="disclosure_agree">Elfogadás és folytatás</string>
     <string name="disclosure_decline">Most nem</string>
     <string name="tab_start">Indítsa el</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Kisegítő lehetőségek beállításai</string>
     <string name="open_app_info">Alkalmazásinformációk</string>
     <string name="restricted_hint">Kiszürkült a kapcsoló? Nyissa meg az Alkalmazásinformációkat, koppintson a hárompontos menüre, majd a „Korlátozott beállítások engedélyezése” elemre, és próbálja újra.</string>
-    <string name="how_to">Nyissa meg a következőt: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vagy bilibili, és játsszon le valamit felirattal. A Subtwin megmutatja a pinyinnel tanult nyelvet és a saját nyelvedet a videón. Koppintson egy szóra a kártyájához, húzza a panelt a mozgatásához, csípje össze a nagyításhoz vagy kicsinyítéshez, koppintson a nyelvi chipre a párok váltásához.</string>
+    <string name="how_to">Nyissa meg a következőt: YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo vagy bilibili, és játsszon le valamit felirattal. A Subtwin megmutatja a pinyinnel tanult nyelvet és a saját nyelvedet a videón. Koppintson egy szóra a kártyájához, húzza a panelt a mozgatásához, csípje össze a nagyításhoz vagy kicsinyítéshez, koppintson a nyelvi chipre a párok váltásához.</string>
     <string name="sw_enabled">Subtwin bekapcsolva</string>
     <string name="sw_learn">A tanult nyelv sorának mutatása</string>
     <string name="sw_mine">Mutasd a nyelvemet</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Szerver címe (alapértelmezés esetén hagyja üresen)</string>
     <string name="optional">(nem kötelező)</string>
     <string name="load_models">Modellek betöltése</string>
+    <string name="reload_list">Lista frissítése</string>
+    <string name="key_shared">Üres: a(z) %1$s kulcsodat használja</string>
     <string name="no_models">A szolgáltató nem sorolt ​​fel modelleket.</string>
     <string name="tap_model">Koppintson egy modellre a használatához.</string>
     <string name="google_note">Ingyenes, kulcs nélkül. Ha a Google azt mondja, hogy \"túl sok kérés\" (ez korlátozza a forgalmas hálózatokat), a telefon fordítója átveszi egy ideig.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Fordítsa le az én nyelvemre, ha a feliratok egyik nyelvemen sem szerepelnek</string>
     <string name="third_hint">Például csak angol feliratok, amíg kínaiul tanulsz: felül a kínai, alatta pedig az Ön nyelve. Ezután minden sort kétszer fordít le, így a költségek (fizetett mesterséges intelligencia modell esetén) és a késedelem növekedhet. Ki: a feliratok saját nyelve lent marad. A panel ugyanezt a mezőt mutatja, amikor ez megtörténik.</string>
     <string name="third_check">Fordítás az én nyelvemre (%1$s)</string>
+    <string name="note_third">A felirat a nyelvpárod egyik nyelvén sincs (%1$s, %2$s), ezért minden sort kétszer kell lefordítani. Ha van, válassz feliratot a kettő egyikén.</string>
+    <string name="note_third_paid">Az AI-szolgáltatód a dupláját számíthatja fel.</string>
     <string name="note_no_subs">Nem található felirat. Feliratok bekapcsolása a videóalkalmazásban (például hang és felirat a(z) Netflix alkalmazásban): Subtwin beolvassa őket a képernyőről, és nem tudja hozzáadni őket.</string>
     <string name="note_no_subs_yt">Nem található felirat. Érintse meg a CC elemet YouTube lejátszójában a bekapcsoláshoz: Subtwin beolvassa őket a képernyőről, és nem tudja hozzáadni őket.</string>
     <string name="voice_fallback">%1$s nem válaszolt (%2$s). Telefonjának saját hangja egyelőre olvas, és Subtwin egy perc múlva újra megpróbálja a következőt: %1$s.</string>
+    <string name="note_live_yt">Ez élő közvetítés. A Subtwin nem támogatja az élő feliratokat, csak azokat a videókat, amelyeknek már van felirata.</string>
+    <string name="note_live_maybe">Az élő videók nem támogatottak.</string>
     <string name="tab_about">Körülbelül</string>
     <string name="sw_card_pause">A videó szüneteltetése, amíg egy szókártya nyitva van</string>
     <string name="sw_shadow_pause">Szünet minden sor után (az ismétléshez)</string>
     <string name="pause_hint">Mindkettő a videoalkalmazás lejátszását és szüneteltetését használja, például a fejhallgató gombjait. A folytatáshoz nyomja meg a lejátszást a videóalkalmazásban.</string>
     <string name="apps_title">Alkalmazások elemre</string>
     <string name="apps_hint">Kapcsolja ki a(z) Subtwin funkciót az egyik alkalmazásnál, és tartsa bekapcsolva a többinél.</string>
+    <string name="social_title">Közösségi appok</string>
+    <string name="social_hint">Ki vannak kapcsolva, amíg be nem kapcsolod őket, mert ezekben az appokban üzenetek és hozzászólások is vannak. Bekapcsolás után a Subtwin csak akkor olvassa bennük a képernyőt, amikor egy videó kitölti: Reels az Instagramon, teljes képernyőn megnyitott videók a Facebookon és az X-en.</string>
     <string name="style_title">Sorok stílusa</string>
     <string name="style_default">Alapértelmezett</string>
     <string name="style_cinema">Mozi</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Visszajelzés</string>
     <string name="about_feedback">Hibát talált, vagy van ötlete? Írjon nekünk, egyenesen a fejlesztőhöz kerül.</string>
     <string name="about_feedback_btn">Visszajelzés küldése</string>
-    <string name="support_title">Támogatás: Subtwin</string>
-    <string name="support_body">A(z) Subtwin ingyenes és továbbra is ingyenes. Ha ez segít a tanulásban, egy kis tipp megőrzi.</string>
+    <string name="tab_support">Támogatás</string>
+    <string name="support_title">Támogasd a Subtwint</string>
+    <string name="support_body">A Subtwin ingyenes, és az is marad, reklámok és fiók nélkül. Ha segít a tanulásban, egy kis adománnyal támogathatod a fejlesztését.</string>
+    <string name="support_body_play">A Subtwin ingyenes, és az is marad, reklámok és fiók nélkül. Ha segít a tanulásban, egy perc alatt támogathatod: értékeld, vagy mesélj róla egy nyelvet tanuló barátodnak. Mások is így találnak rá.</string>
+    <string name="support_rate">Értékelés a Google Playen</string>
+    <string name="support_share">Subtwin megosztása</string>
+    <string name="support_share_text">Nyelvet tanulok a Subtwinnel: két felirat egyszerre a YouTube-on, a Netflixen és máshol. Ingyenes. %1$s</string>
     <string name="about_credits_title">Kredit</string>
     <string name="about_credits">Kínai szótár: CC-CEDICT (CC BY-SA 4.0). HSK szint: Teljes HSK szókincs. Szövegfelismerés és offline fordító: Google ML Kit, a telefonon.</string>
     <string name="word_add_title">Adjon hozzá egy szót</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Ki: csak a telefon offline fordítója ugrik be. Be: a sort a Google is megkapja, ingyen és kulcs nélkül.</string>
     <string name="word_reading">Kiejtés</string>
     <string name="phone_voice_settings">A telefon hangbeállításai</string>
+    <string name="ocr_script_mine">A telefon olvasója nem tudja elolvasni az ilyen nyelvű (%1$s) feliratokat. Kapcsold be a feliratot a tanult nyelven, vagy válaszd fent az AI-olvasót.</string>
+    <string name="note_letters">A telefon olvasója nem ismeri ezeket a betűket (%1$s). Kapcsolj be feliratot egy másik nyelven, vagy válaszd az AI-olvasót a Subtwin Indítsa el lapján.</string>
     <string name="ocr_ai_no_model">Ehhez az olvasóhoz MI-modell kell. Válassz egyet a Fordítás lapon.</string>
     <string name="status_paused">A Subtwin szünetel</string>
 </resources>

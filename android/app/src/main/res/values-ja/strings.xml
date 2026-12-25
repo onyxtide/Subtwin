@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili の上に二言語字幕を表示します。これらのアプリ内の画面字幕のみを読み取ります。入力した文字は一切読み取りません。文字認識のスクリーンショットは既定で端末内にとどまり、設定でAIリーダーを有効にした場合のみ選択したAIプロバイダーに送信されます。</string>
+    <string name="service_desc">YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo、bilibili の上に二言語字幕を表示します。これらのアプリ内の画面字幕のみを読み取ります。入力した文字は一切読み取りません。文字認識のスクリーンショットは既定で端末内にとどまり、設定でAIリーダーを有効にした場合のみ選択したAIプロバイダーに送信されます。Instagram、Facebook、X は、オンにした場合のみ、動画が画面いっぱいに表示されている間だけ読み取ります。</string>
     <string name="disclosure_title">ユーザー補助の権限</string>
-    <string name="disclosure_body">Subtwin は、YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili のアプリ内でのみ Android のユーザー補助サービスを使用し、画面上の字幕を読み取って動画の上に二言語字幕と音声読み上げを表示します。\n\n動画アプリが字幕テキストを公開していない場合、Subtwin は文字認識のために字幕領域をキャプチャします。認識は既定で端末上で行われ、設定でAIリーダーを選んだ場合のみ画像がご自身のAIプロバイダーに送信されます。字幕テキストは翻訳のために選択した翻訳サービスへ送信されます。パスワードや入力欄に入力した内容が読み取られたり保存されたりすることはありません。\n\nユーザー補助の設定を開いて Subtwin をオンにすることに同意しますか？</string>
+    <string name="disclosure_body">Subtwin は、YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo、bilibili のアプリ内でのみ Android のユーザー補助サービスを使用し、画面上の字幕を読み取って動画の上に二言語字幕と音声読み上げを表示します。Instagram、Facebook、X は、オンにした場合のみ、動画が画面いっぱいに表示されている間だけ読み取ります。\n\n動画アプリが字幕テキストを公開していない場合、Subtwin は文字認識のために字幕領域をキャプチャします。認識は既定で端末上で行われ、設定でAIリーダーを選んだ場合のみ画像がご自身のAIプロバイダーに送信されます。字幕テキストは翻訳のために選択した翻訳サービスへ送信されます。パスワードや入力欄に入力した内容が読み取られたり保存されたりすることはありません。\n\nユーザー補助の設定を開いて Subtwin をオンにすることに同意しますか？</string>
     <string name="disclosure_agree">同意して続行</string>
     <string name="disclosure_decline">今はしない</string>
     <string name="tab_start">ホーム</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">ユーザー補助の設定</string>
     <string name="open_app_info">アプリ情報</string>
     <string name="restricted_hint">スイッチがグレーですか？アプリ情報を開き、右上の3点メニューから「制限付き設定を許可」をタップして、もう一度お試しください。</string>
-    <string name="how_to">YouTube、Netflix、Crunchyroll、Prime Video、Disney+、Vimeo、bilibili を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルをドラッグすると移動、ピンチで拡大・縮小、言語ボタンで組み合わせを切り替えます。</string>
+    <string name="how_to">YouTube、Netflix、Crunchyroll、Prime Video、Disney+、HBO Max、MUBI、Cinobo、MasterClass、Vimeo、bilibili を開き、字幕付きで再生してください。Subtwin は学習中の言語をピンインなどの読み付きで、自分の言語と一緒に動画の上に表示します。単語をタップするとカード、パネルをドラッグすると移動、ピンチで拡大・縮小、言語ボタンで組み合わせを切り替えます。</string>
     <string name="sw_enabled">Subtwin オン</string>
     <string name="sw_learn">学習中の言語の行を表示</string>
     <string name="sw_mine">自分の言語を表示</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">サーバーアドレス（空欄で既定）</string>
     <string name="optional">（任意）</string>
     <string name="load_models">モデルを読み込む</string>
+    <string name="reload_list">リストを更新</string>
+    <string name="key_shared">空欄：%1$s のキーを使用</string>
     <string name="no_models">このサービスはモデルを返しませんでした。</string>
     <string name="tap_model">使うモデルをタップしてください。</string>
     <string name="google_note">無料、キー不要。Google が「リクエストが多すぎます」と返したとき（混雑したネットワークは制限されます）、しばらく端末の翻訳が代わりに使われます。</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">字幕が自分のどの言語でもないとき、自分の言語に翻訳する</string>
     <string name="third_hint">たとえば中国語を学んでいて英語字幕しかないとき：上に中国語、下に自分の言語。各行を2回翻訳するので、費用（有料のAIモデルの場合）と遅れが増えることがあります。オフ：下には字幕の言語がそのまま残ります。このときパネルにも同じチェックボックスが出ます。</string>
     <string name="third_check">自分の言語に翻訳（%1$s）</string>
+    <string name="note_third">字幕がペアのどちらの言語（%1$s、%2$s）でもないため、各行が2回翻訳されます。どちらかの言語の字幕があれば、それを選んでください。</string>
+    <string name="note_third_paid">AIプロバイダーの料金が2倍になることがあります。</string>
     <string name="note_no_subs">字幕が見つかりません。動画アプリで字幕をオンにしてください（例：Netflixの「音声と字幕」）。Subtwinは画面から字幕を読むので、字幕を追加することはできません。</string>
     <string name="note_no_subs_yt">字幕が見つかりません。YouTubeのプレーヤーでCCをタップしてオンにしてください。Subtwinは画面から字幕を読むので、字幕を追加することはできません。</string>
     <string name="voice_fallback">%1$s が応答しませんでした（%2$s）。しばらくはスマホの音声で読み上げ、1分後にもう一度 %1$s を試します。</string>
+    <string name="note_live_yt">これはライブ配信です。Subtwin はライブ字幕には対応していません。すでに字幕がある動画のみ対応しています。</string>
+    <string name="note_live_maybe">ライブ配信には対応していません。</string>
     <string name="tab_about">情報</string>
     <string name="sw_card_pause">単語カードを開いている間は動画を一時停止</string>
     <string name="sw_shadow_pause">各行のあとで一時停止（繰り返し練習用）</string>
     <string name="pause_hint">どちらも動画アプリの再生と一時停止を使います（イヤホンのボタンと同じ）。続けるには動画アプリで再生を押してください。</string>
     <string name="apps_title">アプリ</string>
     <string name="apps_hint">アプリごとにSubtwinをオフにできます。</string>
+    <string name="social_title">SNSアプリ</string>
+    <string name="social_hint">これらのアプリにはメッセージやコメントもあるため、オンにするまで動作しません。オンにすると、動画が画面いっぱいに表示されている間だけ画面を読み取ります。Instagram はリール、Facebook と X は全画面で開いた動画が対象です。</string>
     <string name="style_title">行のスタイル</string>
     <string name="style_default">標準</string>
     <string name="style_cinema">シネマ</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">フィードバック</string>
     <string name="about_feedback">バグを見つけた、アイデアがある？開発者に直接届きます。</string>
     <string name="about_feedback_btn">フィードバックを送る</string>
-    <string name="support_title">Subtwinを応援</string>
-    <string name="support_body">Subtwinは無料で、これからも無料です。学習の役に立っているなら、少しのチップが開発を支えます。</string>
+    <string name="tab_support">応援</string>
+    <string name="support_title">Subtwin を応援する</string>
+    <string name="support_body">Subtwin は無料で、これからも無料です。広告もアカウントもありません。学習に役立っていたら、少額の寄付で開発を応援できます。</string>
+    <string name="support_body_play">Subtwin は無料で、これからも無料です。広告もアカウントもありません。学習に役立っていたら、1分で応援できます。評価を付けるか、言語を学んでいる友だちに教えてください。それが他の学習者に届くきっかけになります。</string>
+    <string name="support_rate">Google Play で評価する</string>
+    <string name="support_share">Subtwin を共有</string>
+    <string name="support_share_text">Subtwin で言語を学んでいます。YouTube や Netflix などで2つの字幕を同時に表示。無料です。%1$s</string>
     <string name="about_credits_title">クレジット</string>
     <string name="about_credits">中国語辞書：CC-CEDICT（CC BY-SA 4.0）。HSKレベル：Complete HSK Vocabulary。文字認識とオフライン翻訳：Google ML Kit（端末上）。</string>
     <string name="word_add_title">単語を追加</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">オフ：スマホのオフライン翻訳だけが代わりをします。オン：Googleにも行が送られます（無料、キー不要）。</string>
     <string name="word_reading">発音</string>
     <string name="phone_voice_settings">スマホの音声設定</string>
+    <string name="ocr_script_mine">端末内の文字認識では、この言語（%1$s）の字幕を読み取れません。学習中の言語の字幕を表示するか、上でAIリーダーを選んでください。</string>
+    <string name="note_letters">端末内の文字認識はこの文字（%1$s）に対応していません。別の言語の字幕を表示するか、Subtwin の「ホーム」タブでAIリーダーを選んでください。</string>
     <string name="ocr_ai_no_model">この読み取りにはAIモデルが必要です。翻訳タブで選んでください。</string>
     <string name="status_paused">Subtwinは一時停止中です</string>
 </resources>

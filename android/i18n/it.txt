@@ -1,6 +1,6 @@
-service_desc|Mostra doppi sottotitoli su YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili. Legge i sottotitoli sullo schermo solo in queste app. Ciò che digiti non viene mai letto. Gli screenshot per il riconoscimento del testo restano sul telefono per impostazione predefinita e vengono inviati al tuo provider IA solo se attivi il lettore IA nelle Impostazioni.
+service_desc|Mostra doppi sottotitoli su YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo e bilibili. Legge i sottotitoli sullo schermo solo in queste app. Ciò che digiti non viene mai letto. Gli screenshot per il riconoscimento del testo restano sul telefono per impostazione predefinita e vengono inviati al tuo provider IA solo se attivi il lettore IA nelle Impostazioni. Instagram, Facebook e X vengono letti solo se li attivi, e solo mentre un video riempie lo schermo.
 disclosure_title|Autorizzazione di accessibilità
-disclosure_body|Subtwin utilizza il Servizio di accessibilità di Android solo in YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo e bilibili per leggere i sottotitoli sullo schermo e mostrare doppi sottotitoli e lettura vocale sul video.\n\nQuando un'app video non espone il testo dei sottotitoli, Subtwin acquisisce l'area dei sottotitoli per il riconoscimento del testo. Il riconoscimento avviene sul telefono per impostazione predefinita; le immagini vengono inviate al tuo provider IA solo se scegli il lettore IA nelle Impostazioni. Il testo dei sottotitoli viene inviato al servizio di traduzione scelto per tradurlo. Ciò che digiti in password o campi di testo non viene mai letto né salvato.\n\nAccetti di aprire le impostazioni di accessibilità e attivare Subtwin?
+disclosure_body|Subtwin utilizza il Servizio di accessibilità di Android solo in YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo e bilibili per leggere i sottotitoli sullo schermo e mostrare doppi sottotitoli e lettura vocale sul video. Instagram, Facebook e X vengono letti solo se li attivi, e solo mentre un video riempie lo schermo.\n\nQuando un'app video non espone il testo dei sottotitoli, Subtwin acquisisce l'area dei sottotitoli per il riconoscimento del testo. Il riconoscimento avviene sul telefono per impostazione predefinita; le immagini vengono inviate al tuo provider IA solo se scegli il lettore IA nelle Impostazioni. Il testo dei sottotitoli viene inviato al servizio di traduzione scelto per tradurlo. Ciò che digiti in password o campi di testo non viene mai letto né salvato.\n\nAccetti di aprire le impostazioni di accessibilità e attivare Subtwin?
 disclosure_agree|Accetta e continua
 disclosure_decline|Non ora
 tab_start|Inizio
@@ -13,7 +13,7 @@ status_off|Subtwin è spento. Attivalo nelle impostazioni di Accessibilità.
 open_accessibility|Impostazioni di accessibilità
 open_app_info|Info app
 restricted_hint|Interruttore grigio? Apri Info app, tocca il menu con i tre puntini, poi "Consenti impostazioni con limitazioni", e riprova.
-how_to|Apri YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili e riproduci qualcosa con i sottotitoli. Subtwin mostra la lingua che impari con il pinyin e la tua lingua sopra il video. Tocca una parola per la sua scheda, trascina il pannello per spostarlo, pizzicalo per ingrandirlo o rimpicciolirlo, tocca il pulsante della lingua per cambiare coppia.
+how_to|Apri YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo o bilibili e riproduci qualcosa con i sottotitoli. Subtwin mostra la lingua che impari con il pinyin e la tua lingua sopra il video. Tocca una parola per la sua scheda, trascina il pannello per spostarlo, pizzicalo per ingrandirlo o rimpicciolirlo, tocca il pulsante della lingua per cambiare coppia.
 sw_enabled|Subtwin attivo
 sw_learn|Mostra la riga della lingua che imparo
 sw_mine|Mostra la mia lingua
@@ -126,6 +126,8 @@ tts_phone|Le voci del tuo telefono (gratis)
 sw_third|Traduci nella mia lingua quando i sottotitoli non sono in nessuna delle mie lingue
 third_hint|Per esempio solo sottotitoli in inglese mentre impari il cinese: cinese sopra e la tua lingua sotto. Ogni riga viene allora tradotta due volte, quindi il costo (con un modello di IA a pagamento) e il ritardo possono aumentare. Disattivato: sotto resta la lingua dei sottotitoli. Il pannello mostra la stessa casella quando succede.
 third_check|Traduci nella mia lingua (%1$s)
+note_third|I sottotitoli non sono in nessuna lingua della tua coppia (%1$s, %2$s), quindi ogni riga viene tradotta due volte. Scegli sottotitoli in una delle due, se ci sono.
+note_third_paid|Il tuo fornitore di IA potrebbe addebitarti il doppio.
 note_no_subs|Nessun sottotitolo trovato. Attiva i sottotitoli nell'app video (per esempio Audio e sottotitoli su Netflix): Subtwin li legge dallo schermo e non può aggiungerli.
 note_no_subs_yt|Nessun sottotitolo trovato. Tocca CC nel player di YouTube per attivarli: Subtwin li legge dallo schermo e non può aggiungerli.
 voice_fallback|%1$s non ha risposto (%2$s). Per ora legge la voce del telefono, e Subtwin riprova %1$s tra un minuto.
@@ -174,7 +176,7 @@ about_feedback_title|Feedback
 about_feedback|Hai trovato un bug o hai un'idea? Scrivici, arriva direttamente allo sviluppatore.
 about_feedback_btn|Invia feedback
 support_title|Sostieni Subtwin
-support_body|Subtwin è gratuito e lo resterà. Se ti aiuta a imparare, una piccola mancia lo tiene in vita.
+support_body|Subtwin è gratuito e resterà gratuito, senza pubblicità e senza account. Se ti aiuta a imparare, puoi sostenerne lo sviluppo con una piccola donazione.
 about_credits_title|Riconoscimenti
 about_credits|Dizionario cinese: CC-CEDICT (CC BY-SA 4.0). Livelli HSK: Complete HSK Vocabulary. Riconoscimento del testo e traduttore offline: Google ML Kit, sul telefono.
 word_add_title|Aggiungi una parola
@@ -238,3 +240,16 @@ word_reading|Pronuncia
 phone_voice_settings|Impostazioni voce del telefono
 ocr_ai_no_model|Questo lettore ha bisogno di un modello di IA. Scegline uno nella scheda Traduzione.
 status_paused|Subtwin è in pausa
+tab_support|Sostieni
+support_body_play|Subtwin è gratuito e resterà gratuito, senza pubblicità e senza account. Se ti aiuta a imparare, puoi sostenerlo in un minuto: valutalo o parlane a un amico che studia una lingua. È così che altri lo scoprono.
+support_rate|Valuta su Google Play
+support_share|Condividi Subtwin
+support_share_text|Sto imparando una lingua con Subtwin: due sottotitoli insieme su YouTube, Netflix e altro. È gratuito. %1$s
+ocr_script_mine|Il lettore del telefono non può leggere i sottotitoli in questa lingua (%1$s). Attiva i sottotitoli nella lingua che impari o scegli qui sopra il lettore IA.
+note_letters|Il lettore del telefono non conosce queste lettere (%1$s). Attiva i sottotitoli in un'altra lingua o scegli il lettore IA nella scheda Inizio di Subtwin.
+note_live_yt|Questo è un video in diretta. Subtwin non supporta i sottotitoli in diretta, solo i video che hanno già i sottotitoli.
+note_live_maybe|I video in diretta non sono supportati.
+social_title|Social
+social_hint|Disattivati finché non li attivi, perché queste app contengono anche messaggi e commenti. Una volta attivati, Subtwin legge lo schermo solo mentre un video lo riempie: i Reel su Instagram, i video aperti a schermo intero su Facebook e X.
+reload_list|Aggiorna l'elenco
+key_shared|Vuoto: usa la tua chiave %1$s

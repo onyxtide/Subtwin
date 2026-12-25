@@ -1,6 +1,6 @@
-service_desc|Visar dubbla undertexter över YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo och bilibili. Läser bara skärmundertexter i dessa appar. Text du skriver läses aldrig. Skärmdumpar för textigenkänning stannar som standard på din telefon och skickas bara till din valda AI-leverantör om du aktiverar AI-läsaren i Inställningar.
+service_desc|Visar dubbla undertexter över YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo och bilibili. Läser bara skärmundertexter i dessa appar. Text du skriver läses aldrig. Skärmdumpar för textigenkänning stannar som standard på din telefon och skickas bara till din valda AI-leverantör om du aktiverar AI-läsaren i Inställningar. Instagram, Facebook och X läses bara om du slår på dem, och bara medan en video fyller skärmen.
 disclosure_title|Tillgänglighetsbehörighet
-disclosure_body|Subtwin använder Androids tillgänglighetstjänst enbart i YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo och bilibili för att läsa undertexter på skärmen och visa dubbla undertexter samt uppläsning över videon.\n\nNär en videoapp inte tillhandahåller undertexttexten fångar Subtwin undertextområdet för textigenkänning. Igenkänningen körs som standard på din telefon; bilder skickas bara till din egen AI-leverantör om du väljer AI-läsaren i Inställningar. Undertexttext skickas till din valda översättningstjänst för översättning. Text du skriver i lösenord eller textfält läses eller lagras aldrig.\n\nGodkänner du att öppna tillgänglighetsinställningarna och slå på Subtwin?
+disclosure_body|Subtwin använder Androids tillgänglighetstjänst enbart i YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo och bilibili för att läsa undertexter på skärmen och visa dubbla undertexter samt uppläsning över videon. Instagram, Facebook och X läses bara om du slår på dem, och bara medan en video fyller skärmen.\n\nNär en videoapp inte tillhandahåller undertexttexten fångar Subtwin undertextområdet för textigenkänning. Igenkänningen körs som standard på din telefon; bilder skickas bara till din egen AI-leverantör om du väljer AI-läsaren i Inställningar. Undertexttext skickas till din valda översättningstjänst för översättning. Text du skriver i lösenord eller textfält läses eller lagras aldrig.\n\nGodkänner du att öppna tillgänglighetsinställningarna och slå på Subtwin?
 disclosure_agree|Godkänn och fortsätt
 disclosure_decline|Inte nu
 tab_start|Starta
@@ -13,7 +13,7 @@ status_off|Subtwin är avstängd. Aktivera den i tillgänglighetsinställningarn
 open_accessibility|Tillgänglighetsinställningar
 open_app_info|App info
 restricted_hint|Bytaren är grå? Öppna appinformation, tryck på menyn med tre punkter och sedan på "Tillåt begränsade inställningar" och försök igen.
-how_to|Öppna YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo eller bilibili och spela upp något med undertexter på. Subtwin visar ditt lärande språk med pinyin och ditt eget språk över videon. Tryck på ett ord för dess kort, dra panelen för att flytta det, nyp det för att göra det större eller mindre, tryck på språkchippet för att byta par.
+how_to|Öppna YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo eller bilibili och spela upp något med undertexter på. Subtwin visar ditt lärande språk med pinyin och ditt eget språk över videon. Tryck på ett ord för dess kort, dra panelen för att flytta det, nyp det för att göra det större eller mindre, tryck på språkchippet för att byta par.
 sw_enabled|Subtwin på
 sw_learn|Visa raden på språket jag lär mig
 sw_mine|Visa mitt språk
@@ -126,6 +126,8 @@ tts_phone|Din telefons egna röster (gratis)
 sw_third|Översätt till mitt språk när undertexterna inte finns på något av mina språk
 third_hint|Till exempel endast engelska undertexter medan du lär dig kinesiska: kinesiska på toppen och ditt språk nedan. Varje rad översätts sedan två gånger, så kostnaden (med en betald AI-modell) och fördröjningen kan öka. Av: undertexternas eget språk stannar under. Panelen visar samma ruta när detta händer.
 third_check|Översätt till mitt språk (%1$s)
+note_third|Undertexterna är inte på något av språken i ditt par (%1$s, %2$s), så varje rad översätts två gånger. Välj undertexter på ett av de två om det finns.
+note_third_paid|Din AI-leverantör kan ta dubbelt betalt.
 note_no_subs|Inga undertexter hittades. Aktivera undertexter i videoappen (till exempel Ljud och undertexter i Netflix): Subtwin läser dem från skärmen och kan inte lägga till dem.
 note_no_subs_yt|Inga bildtexter hittades. Tryck på CC i YouTubes spelare för att slå på dem: Subtwin läser dem från skärmen och kan inte lägga till dem.
 voice_fallback|%1$s svarade inte (%2$s). Din telefons egen röst läser för närvarande och Subtwin försöker %1$s igen om en minut.
@@ -173,8 +175,8 @@ about_source|Källkod
 about_feedback_title|Feedback
 about_feedback|Hittade en bugg eller har du en idé? Skriv till oss, det går direkt till utvecklaren.
 about_feedback_btn|Skicka feedback
-support_title|Support Subtwin
-support_body|Subtwin är gratis och förblir gratis. Om det hjälper dig att lära dig, håller ett litet tips det igång.
+support_title|Stöd Subtwin
+support_body|Subtwin är gratis och förblir gratis, utan reklam och utan konto. Om den hjälper dig att lära dig kan du stödja utvecklingen med en liten donation.
 about_credits_title|Krediter
 about_credits|Kinesisk ordbok: CC-CEDICT (CC BY-SA 4.0). HSK nivåer: Slutför HSK ordförråd. Textigenkänning och offlineöversättaren: Google ML Kit, i telefonen.
 word_add_title|Lägg till ett ord
@@ -238,3 +240,16 @@ word_reading|Uttal
 phone_voice_settings|Telefonens röstinställningar
 ocr_ai_no_model|Den här läsaren behöver en AI-modell. Välj en på fliken Översättning.
 status_paused|Subtwin är pausat
+tab_support|Stöd
+support_body_play|Subtwin är gratis och förblir gratis, utan reklam och utan konto. Om den hjälper dig att lära dig kan du stödja den på en minut: ge ett betyg eller berätta för en vän som lär sig ett språk. Så hittar andra den.
+support_rate|Betygsätt på Google Play
+support_share|Dela Subtwin
+support_share_text|Jag lär mig ett språk med Subtwin: två undertexter samtidigt på YouTube, Netflix och mer. Det är gratis. %1$s
+ocr_script_mine|Telefonens läsare kan inte läsa undertexter på det här språket (%1$s). Slå på undertexter på språket du lär dig eller välj AI-läsaren ovan.
+note_letters|Telefonens läsare känner inte till de här bokstäverna (%1$s). Slå på undertexter på ett annat språk eller välj AI-läsaren på fliken Starta i Subtwin.
+note_live_yt|Det här är en livevideo. Subtwin stöder inte liveundertexter, bara videor som redan har undertexter.
+note_live_maybe|Livevideor stöds inte.
+social_title|Sociala appar
+social_hint|Av tills du slår på dem, eftersom de här apparna också innehåller meddelanden och kommentarer. När de är på läser Subtwin skärmen i dem bara medan en video fyller den: Reels i Instagram, videor öppnade i helskärm i Facebook och X.
+reload_list|Uppdatera listan
+key_shared|Tomt: använder din nyckel för %1$s

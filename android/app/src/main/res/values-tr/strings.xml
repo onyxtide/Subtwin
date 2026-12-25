@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili üzerinde çift altyazı gösterir. Yalnızca bu uygulamalardaki ekran altyazılarını okur. Yazdığınız metinler asla okunmaz. Metin tanıma ekran görüntüleri varsayılan olarak telefonunuzda kalır ve yalnızca Ayarlar\'da yapay zeka okuyucuyu açarsanız seçtiğiniz yapay zeka sağlayıcısına gönderilir.</string>
+    <string name="service_desc">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ve bilibili üzerinde çift altyazı gösterir. Yalnızca bu uygulamalardaki ekran altyazılarını okur. Yazdığınız metinler asla okunmaz. Metin tanıma ekran görüntüleri varsayılan olarak telefonunuzda kalır ve yalnızca Ayarlar\'da yapay zeka okuyucuyu açarsanız seçtiğiniz yapay zeka sağlayıcısına gönderilir. Instagram, Facebook ve X yalnızca siz açarsanız ve yalnızca bir video ekranı doldururken okunur.</string>
     <string name="disclosure_title">Erişilebilirlik izni</string>
-    <string name="disclosure_body">Subtwin, Android Erişilebilirlik Hizmetini yalnızca YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ve bilibili içinde ekrandaki altyazıları okumak ve video üzerinde çift altyazı ile sesli altyazı göstermek için kullanır.\n\nBir video uygulaması altyazı metnini paylaşmadığında Subtwin, metin tanıma için altyazı alanını yakalar. Tanıma varsayılan olarak telefonunuzda çalışır; görüntüler yalnızca Ayarlar\'da yapay zeka okuyucuyu seçerseniz kendi yapay zeka sağlayıcınıza gönderilir. Altyazı metni çevrilmek üzere seçtiğiniz çeviri hizmetine gönderilir. Şifre veya metin alanlarına yazdığınız hiçbir şey okunmaz veya saklanmaz.\n\nErişilebilirlik ayarlarını açıp Subtwin\'i etkinleştirmeyi kabul ediyor musunuz?</string>
+    <string name="disclosure_body">Subtwin, Android Erişilebilirlik Hizmetini yalnızca YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ve bilibili içinde ekrandaki altyazıları okumak ve video üzerinde çift altyazı ile sesli altyazı göstermek için kullanır. Instagram, Facebook ve X yalnızca siz açarsanız ve yalnızca bir video ekranı doldururken okunur.\n\nBir video uygulaması altyazı metnini paylaşmadığında Subtwin, metin tanıma için altyazı alanını yakalar. Tanıma varsayılan olarak telefonunuzda çalışır; görüntüler yalnızca Ayarlar\'da yapay zeka okuyucuyu seçerseniz kendi yapay zeka sağlayıcınıza gönderilir. Altyazı metni çevrilmek üzere seçtiğiniz çeviri hizmetine gönderilir. Şifre veya metin alanlarına yazdığınız hiçbir şey okunmaz veya saklanmaz.\n\nErişilebilirlik ayarlarını açıp Subtwin\'i etkinleştirmeyi kabul ediyor musunuz?</string>
     <string name="disclosure_agree">Kabul et ve devam et</string>
     <string name="disclosure_decline">Şimdi değil</string>
     <string name="tab_start">Başlangıç</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Erişilebilirlik ayarları</string>
     <string name="open_app_info">Uygulama bilgileri</string>
     <string name="restricted_hint">Düğme gri mi? Uygulama bilgilerini açın, üç nokta menüsüne dokunun, sonra \"Kısıtlı ayarlara izin ver\"e dokunup tekrar deneyin.</string>
-    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo veya bilibili\'yi açın ve altyazılı bir şey oynatın. Subtwin öğrendiğiniz dili pinyin ile ve kendi dilinizi videonun üzerinde gösterir. Kartı için bir kelimeye dokunun, taşımak için paneli sürükleyin, büyütmek veya küçültmek için iki parmakla sıkıştırın, çifti değiştirmek için dil düğmesine dokunun.</string>
+    <string name="how_to">YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo veya bilibili\'yi açın ve altyazılı bir şey oynatın. Subtwin öğrendiğiniz dili pinyin ile ve kendi dilinizi videonun üzerinde gösterir. Kartı için bir kelimeye dokunun, taşımak için paneli sürükleyin, büyütmek veya küçültmek için iki parmakla sıkıştırın, çifti değiştirmek için dil düğmesine dokunun.</string>
     <string name="sw_enabled">Subtwin açık</string>
     <string name="sw_learn">Öğrendiğim dilin satırını göster</string>
     <string name="sw_mine">Kendi dilimi göster</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Sunucu adresi (varsayılan için boş bırakın)</string>
     <string name="optional">(isteğe bağlı)</string>
     <string name="load_models">Modelleri yükle</string>
+    <string name="reload_list">Listeyi yenile</string>
+    <string name="key_shared">Boş: %1$s anahtarınız kullanılır</string>
     <string name="no_models">Sağlayıcı hiç model listelemedi.</string>
     <string name="tap_model">Kullanmak için bir modele dokunun.</string>
     <string name="google_note">Ücretsiz, anahtarsız. Google \"çok fazla istek\" derse (yoğun ağları sınırlar), bir süre telefonun çevirmeni devreye girer.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Altyazılar dillerimin hiçbirinde değilse benim dilime çevir</string>
     <string name="third_hint">Örneğin Çince öğrenirken yalnızca İngilizce altyazı varsa: üstte Çince, altta senin dilin. Bu durumda her satır iki kez çevrilir, bu yüzden maliyet (ücretli bir yapay zekâ modeliyle) ve gecikme artabilir. Kapalı: altta altyazının kendi dili kalır. Bu olduğunda panelde de aynı kutu görünür.</string>
     <string name="third_check">Benim dilime çevir (%1$s)</string>
+    <string name="note_third">Altyazılar dil çiftinizdeki dillerden (%1$s, %2$s) hiçbirinde değil, bu yüzden her satır iki kez çevriliyor. Varsa bu ikisinden birindeki altyazıları seçin.</string>
+    <string name="note_third_paid">Yapay zeka sağlayıcınız iki kat ücret alabilir.</string>
     <string name="note_no_subs">Altyazı bulunamadı. Video uygulamasında altyazıları aç (örneğin Netflix\'te Ses ve Altyazılar): Subtwin onları ekrandan okur, kendisi ekleyemez.</string>
     <string name="note_no_subs_yt">Altyazı bulunamadı. Açmak için YouTube oynatıcısında CC\'ye dokun: Subtwin onları ekrandan okur, kendisi ekleyemez.</string>
     <string name="voice_fallback">%1$s yanıt vermedi (%2$s). Şimdilik telefonunun sesi okuyor; Subtwin bir dakika sonra %1$s\'i yeniden dener.</string>
+    <string name="note_live_yt">Bu bir canlı yayın. Subtwin canlı altyazıları desteklemez, yalnızca altyazısı olan videoları destekler.</string>
+    <string name="note_live_maybe">Canlı yayınlar desteklenmez.</string>
     <string name="tab_about">Hakkında</string>
     <string name="sw_card_pause">Bir kelime kartı açıkken videoyu duraklat</string>
     <string name="sw_shadow_pause">Her satırdan sonra duraklat (tekrar etmek için)</string>
     <string name="pause_hint">İkisi de video uygulamasının oynat ve duraklat düğmesini kullanır, kulaklık tuşları gibi. Devam etmek için video uygulamasında oynata bas.</string>
     <string name="apps_title">Uygulamalar</string>
     <string name="apps_hint">Subtwin\'i bir uygulama için kapat, diğerlerinde açık kalsın.</string>
+    <string name="social_title">Sosyal uygulamalar</string>
+    <string name="social_hint">Bu uygulamalarda mesajlar ve yorumlar da olduğu için siz açana kadar kapalıdır. Açıldığında Subtwin ekranı yalnızca bir video onu doldururken okur: Instagram\'da Reels, Facebook ve X\'te tam ekran açılan videolar.</string>
     <string name="style_title">Satır stili</string>
     <string name="style_default">Varsayılan</string>
     <string name="style_cinema">Sinema</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Geri bildirim</string>
     <string name="about_feedback">Hata mı buldun, fikrin mi var? Bize yaz, doğrudan geliştiriciye ulaşır.</string>
     <string name="about_feedback_btn">Geri bildirim gönder</string>
-    <string name="support_title">Subtwin\'i destekle</string>
-    <string name="support_body">Subtwin ücretsiz ve ücretsiz kalacak. Öğrenmene yardım ediyorsa küçük bir bahşiş onu yaşatır.</string>
+    <string name="tab_support">Destek ol</string>
+    <string name="support_title">Subtwin\'e destek ol</string>
+    <string name="support_body">Subtwin ücretsizdir ve ücretsiz kalacaktır; reklam yok, hesap yok. Öğrenmenize yardımcı oluyorsa, küçük bir bağışla geliştirilmesine destek olabilirsiniz.</string>
+    <string name="support_body_play">Subtwin ücretsizdir ve ücretsiz kalacaktır; reklam yok, hesap yok. Öğrenmenize yardımcı oluyorsa, bir dakikada destek olabilirsiniz: puan verin ya da dil öğrenen bir arkadaşınıza anlatın. Diğer öğrenenler onu böyle buluyor.</string>
+    <string name="support_rate">Google Play\'de puan ver</string>
+    <string name="support_share">Subtwin\'i paylaş</string>
+    <string name="support_share_text">Subtwin ile dil öğreniyorum: YouTube, Netflix ve daha fazlasında aynı anda iki altyazı. Ücretsiz. %1$s</string>
     <string name="about_credits_title">Teşekkürler</string>
     <string name="about_credits">Çince sözlük: CC-CEDICT (CC BY-SA 4.0). HSK seviyeleri: Complete HSK Vocabulary. Metin tanıma ve çevrimdışı çevirmen: Google ML Kit, telefonda.</string>
     <string name="word_add_title">Kelime ekle</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Kapalı: yalnızca telefonun çevrimdışı çevirmeni devreye girer. Açık: satır Google\'a da gider, ücretsiz ve anahtarsız.</string>
     <string name="word_reading">Telaffuz</string>
     <string name="phone_voice_settings">Telefonun ses ayarları</string>
+    <string name="ocr_script_mine">Telefonun okuyucusu bu dildeki (%1$s) altyazıları okuyamaz. Öğrendiğiniz dilde altyazı açın veya yukarıdan yapay zeka okuyucuyu seçin.</string>
+    <string name="note_letters">Telefonun okuyucusu bu harfleri (%1$s) tanımıyor. Başka bir dilde altyazı açın veya Subtwin\'in Başlangıç sekmesinde yapay zeka okuyucuyu seçin.</string>
     <string name="ocr_ai_no_model">Bu okuyucu bir yapay zekâ modeli ister. Çeviri sekmesinden birini seç.</string>
     <string name="status_paused">Subtwin duraklatıldı</string>
 </resources>

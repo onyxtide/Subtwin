@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Menampilkan subtitle ganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili. Hanya membaca subtitle di layar dalam aplikasi tersebut. Teks yang Anda ketik tidak pernah dibaca. Tangkapan layar untuk pengenalan teks tetap di ponsel secara default, dan hanya dikirim ke penyedia AI pilihan Anda jika Anda mengaktifkan pembaca AI di Setelan.</string>
+    <string name="service_desc">Menampilkan subtitle ganda di atas YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo, dan bilibili. Hanya membaca subtitle di layar dalam aplikasi tersebut. Teks yang Anda ketik tidak pernah dibaca. Tangkapan layar untuk pengenalan teks tetap di ponsel secara default, dan hanya dikirim ke penyedia AI pilihan Anda jika Anda mengaktifkan pembaca AI di Setelan. Instagram, Facebook, dan X hanya dibaca jika Anda mengaktifkannya, dan hanya saat video memenuhi layar.</string>
     <string name="disclosure_title">Izin Aksesibilitas</string>
-    <string name="disclosure_body">Subtwin hanya menggunakan Layanan Aksesibilitas Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo, dan bilibili untuk membaca subtitle di layar serta menampilkan subtitle ganda dan teks bersuara di atas video.\n\nSaat aplikasi video tidak menyediakan teks subtitle, Subtwin mengambil area subtitle untuk pengenalan teks. Pengenalan berjalan di ponsel Anda secara default; gambar hanya dikirim ke penyedia AI Anda sendiri jika Anda memilih pembaca AI di Setelan. Teks subtitle dikirim ke layanan terjemahan pilihan Anda untuk diterjemahkan. Teks yang Anda ketik di kata sandi atau kolom teks tidak pernah dibaca atau disimpan.\n\nApakah Anda setuju membuka setelan Aksesibilitas dan mengaktifkan Subtwin?</string>
+    <string name="disclosure_body">Subtwin hanya menggunakan Layanan Aksesibilitas Android di dalam YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo, dan bilibili untuk membaca subtitle di layar serta menampilkan subtitle ganda dan teks bersuara di atas video. Instagram, Facebook, dan X hanya dibaca jika Anda mengaktifkannya, dan hanya saat video memenuhi layar.\n\nSaat aplikasi video tidak menyediakan teks subtitle, Subtwin mengambil area subtitle untuk pengenalan teks. Pengenalan berjalan di ponsel Anda secara default; gambar hanya dikirim ke penyedia AI Anda sendiri jika Anda memilih pembaca AI di Setelan. Teks subtitle dikirim ke layanan terjemahan pilihan Anda untuk diterjemahkan. Teks yang Anda ketik di kata sandi atau kolom teks tidak pernah dibaca atau disimpan.\n\nApakah Anda setuju membuka setelan Aksesibilitas dan mengaktifkan Subtwin?</string>
     <string name="disclosure_agree">Setuju dan lanjutkan</string>
     <string name="disclosure_decline">Nanti saja</string>
     <string name="tab_start">Mulai</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Pengaturan aksesibilitas</string>
     <string name="open_app_info">Informasi aplikasi</string>
     <string name="restricted_hint">Tombolnya berwarna abu-abu? Buka Info aplikasi, ketuk menu tiga titik, lalu \"Izinkan pengaturan terbatas\", dan coba lagi.</string>
-    <string name="how_to">Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.</string>
+    <string name="how_to">Buka YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo atau bilibili dan putar sesuatu yang memiliki subtitle aktif. Subtwin menunjukkan bahasa pembelajaran Anda dengan pinyin dan bahasa Anda sendiri melalui video. Ketuk kata untuk kartunya, seret panel untuk memindahkannya, cubit untuk memperbesar atau memperkecil, ketuk chip bahasa untuk berganti pasangan.</string>
     <string name="sw_enabled">Subtwin aktif</string>
     <string name="sw_learn">Tampilkan baris bahasa yang saya pelajari</string>
     <string name="sw_mine">Tunjukkan bahasa saya</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Alamat server (biarkan kosong untuk default)</string>
     <string name="optional">(opsional)</string>
     <string name="load_models">Memuat model</string>
+    <string name="reload_list">Segarkan daftar</string>
+    <string name="key_shared">Kosong: memakai kunci %1$s Anda</string>
     <string name="no_models">Penyedia tidak mencantumkan model.</string>
     <string name="tap_model">Ketuk model untuk menggunakannya.</string>
     <string name="google_note">Gratis, tanpa kunci. Jika Google mengatakan \"terlalu banyak permintaan\" (ini membatasi jaringan sibuk), penerjemah telepon akan mengambil alih untuk sementara waktu.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Terjemahkan ke dalam bahasa saya jika subtitle tidak ada dalam bahasa saya</string>
     <string name="third_hint">Misalnya hanya teks bahasa Inggris saat Anda belajar bahasa Mandarin: Bahasa Mandarin di atas dan bahasa Anda di bawah. Setiap baris kemudian diterjemahkan dua kali, sehingga biaya (dengan model AI berbayar) dan penundaan mungkin meningkat. Mati: bahasa subtitle tetap di bawah. Panel menampilkan kotak yang sama ketika hal ini terjadi.</string>
     <string name="third_check">Terjemahkan ke dalam bahasa saya (%1$s)</string>
+    <string name="note_third">Subtitle tidak dalam salah satu bahasa pasangan Anda (%1$s, %2$s), jadi setiap baris diterjemahkan dua kali. Pilih subtitle dalam salah satunya jika ada.</string>
+    <string name="note_third_paid">Penyedia AI Anda mungkin mengenakan biaya dua kali lipat.</string>
     <string name="note_no_subs">Tidak ada subtitle yang ditemukan. Mengaktifkan subtitel di aplikasi video (misalnya Audio &amp; Subtitel di Netflix): Subtwin membacanya dari layar dan tidak dapat menambahkannya.</string>
     <string name="note_no_subs_yt">Tidak ada keterangan yang ditemukan. Ketuk CC di pemutar YouTube untuk menyalakannya: Subtwin membacanya dari layar dan tidak dapat menambahkannya.</string>
     <string name="voice_fallback">%1$s tidak menjawab (%2$s). Saat ini, suara ponsel Anda berbunyi, dan Subtwin mencoba %1$s lagi dalam satu menit.</string>
+    <string name="note_live_yt">Ini video live. Subtwin tidak mendukung subtitle live, hanya video yang sudah memiliki teks.</string>
+    <string name="note_live_maybe">Video live tidak didukung.</string>
     <string name="tab_about">Tentang</string>
     <string name="sw_card_pause">Jeda video saat kartu kata terbuka</string>
     <string name="sw_shadow_pause">Jeda setelah setiap baris (untuk mengulanginya)</string>
     <string name="pause_hint">Keduanya menggunakan fitur putar dan jeda pada aplikasi video, seperti tombol headphone. Tekan putar di aplikasi video untuk melanjutkan.</string>
     <string name="apps_title">Aplikasi</string>
     <string name="apps_hint">Nonaktifkan Subtwin untuk satu aplikasi dan tetap aktifkan untuk aplikasi lainnya.</string>
+    <string name="social_title">Aplikasi sosial</string>
+    <string name="social_hint">Nonaktif sampai Anda mengaktifkannya, karena aplikasi ini juga berisi pesan dan komentar. Setelah aktif, Subtwin membaca layar di dalamnya hanya saat video memenuhi layar: Reels di Instagram, video yang dibuka layar penuh di Facebook dan X.</string>
     <string name="style_title">Gaya baris</string>
     <string name="style_default">Bawaan</string>
     <string name="style_cinema">Bioskop</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Umpan balik</string>
     <string name="about_feedback">Menemukan bug atau punya ide? Tulis kepada kami, langsung ke pengembang.</string>
     <string name="about_feedback_btn">Kirim masukan</string>
-    <string name="support_title">Dukungan Subtwin</string>
-    <string name="support_body">Subtwin gratis dan tetap gratis. Jika itu membantu Anda belajar, tip kecil akan membuat Anda terus belajar.</string>
+    <string name="tab_support">Dukung</string>
+    <string name="support_title">Dukung Subtwin</string>
+    <string name="support_body">Subtwin gratis dan akan tetap gratis, tanpa iklan dan tanpa akun. Jika membantu Anda belajar, Anda dapat mendukung pengembangannya dengan donasi kecil.</string>
+    <string name="support_body_play">Subtwin gratis dan akan tetap gratis, tanpa iklan dan tanpa akun. Jika membantu Anda belajar, Anda dapat mendukungnya dalam satu menit: beri rating, atau beri tahu teman yang sedang belajar bahasa. Begitulah orang lain menemukannya.</string>
+    <string name="support_rate">Beri rating di Google Play</string>
+    <string name="support_share">Bagikan Subtwin</string>
+    <string name="support_share_text">Saya belajar bahasa dengan Subtwin: dua subtitle sekaligus di YouTube, Netflix, dan lainnya. Gratis. %1$s</string>
     <string name="about_credits_title">Kredit</string>
     <string name="about_credits">Kamus bahasa Mandarin: CC-CEDICT (CC BY-SA 4.0). HSK level: Lengkapi HSK Kosakata. Pengenalan teks dan penerjemah offline: Google ML Kit, di telepon.</string>
     <string name="word_add_title">Tambahkan sebuah kata</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Mati: hanya penerjemah offline ponsel yang menggantikan. Nyala: Google juga menerima baris itu, gratis dan tanpa kunci.</string>
     <string name="word_reading">Pelafalan</string>
     <string name="phone_voice_settings">Setelan suara ponsel</string>
+    <string name="ocr_script_mine">Pembaca di ponsel tidak dapat membaca subtitle dalam bahasa ini (%1$s). Aktifkan subtitle dalam bahasa yang Anda pelajari, atau pilih pembaca AI di atas.</string>
+    <string name="note_letters">Pembaca di ponsel tidak mengenal huruf ini (%1$s). Aktifkan subtitle dalam bahasa lain, atau pilih pembaca AI di tab Mulai Subtwin.</string>
     <string name="ocr_ai_no_model">Pembaca ini memerlukan model AI. Pilih satu di tab Terjemahan.</string>
     <string name="status_paused">Subtwin dijeda</string>
 </resources>

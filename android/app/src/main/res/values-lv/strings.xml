@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Rāda dubultus subtitrus virs YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili. Lasa ekrāna subtitrus tikai šajās lietotnēs. Jūsu rakstītais teksts nekad netiek lasīts. Ekrānuzņēmumi teksta atpazīšanai pēc noklusējuma paliek tālrunī un tiek nosūtīti izvēlētajam AI pakalpojumu sniedzējam tikai tad, ja Iestatījumos ieslēdzat AI lasītāju.</string>
+    <string name="service_desc">Rāda dubultus subtitrus virs YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo un bilibili. Lasa ekrāna subtitrus tikai šajās lietotnēs. Jūsu rakstītais teksts nekad netiek lasīts. Ekrānuzņēmumi teksta atpazīšanai pēc noklusējuma paliek tālrunī un tiek nosūtīti izvēlētajam AI pakalpojumu sniedzējam tikai tad, ja Iestatījumos ieslēdzat AI lasītāju. Instagram, Facebook un X tiek lasīti tikai tad, ja tos ieslēdzat, un tikai tad, kad video aizpilda ekrānu.</string>
     <string name="disclosure_title">Pieejamības atļauja</string>
-    <string name="disclosure_body">Subtwin izmanto Android pieejamības pakalpojumu tikai lietotnēs YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo un bilibili, lai lasītu ekrāna subtitrus un rādītu dubultus subtitrus un balss lasīšanu virs video.\n\nKad video lietotne nesniedz subtitru tekstu, Subtwin uzņem subtitru apgabalu teksta atpazīšanai. Atpazīšana pēc noklusējuma notiek jūsu tālrunī; attēli tiek sūtīti jūsu AI pakalpojumu sniedzējam tikai tad, ja Iestatījumos izvēlaties AI lasītāju. Subtitru teksts tiek sūtīts izvēlētajam tulkošanas pakalpojumam. Parolēs vai teksta laukos ievadītais teksts nekad netiek lasīts vai saglabāts.\n\nVai piekrītat atvērt pieejamības iestatījumus un ieslēgt Subtwin?</string>
+    <string name="disclosure_body">Subtwin izmanto Android pieejamības pakalpojumu tikai lietotnēs YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo un bilibili, lai lasītu ekrāna subtitrus un rādītu dubultus subtitrus un balss lasīšanu virs video. Instagram, Facebook un X tiek lasīti tikai tad, ja tos ieslēdzat, un tikai tad, kad video aizpilda ekrānu.\n\nKad video lietotne nesniedz subtitru tekstu, Subtwin uzņem subtitru apgabalu teksta atpazīšanai. Atpazīšana pēc noklusējuma notiek jūsu tālrunī; attēli tiek sūtīti jūsu AI pakalpojumu sniedzējam tikai tad, ja Iestatījumos izvēlaties AI lasītāju. Subtitru teksts tiek sūtīts izvēlētajam tulkošanas pakalpojumam. Parolēs vai teksta laukos ievadītais teksts nekad netiek lasīts vai saglabāts.\n\nVai piekrītat atvērt pieejamības iestatījumus un ieslēgt Subtwin?</string>
     <string name="disclosure_agree">Piekrist un turpināt</string>
     <string name="disclosure_decline">Ne tagad</string>
     <string name="tab_start">Sākt</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Pieejamības iestatījumi</string>
     <string name="open_app_info">Lietotnes informācija</string>
     <string name="restricted_hint">Vai slēdzis ir pelēks? Atveriet lietotnes informāciju, pieskarieties trīs punktu izvēlnei, pēc tam “Atļaut ierobežotos iestatījumus” un mēģiniet vēlreiz.</string>
-    <string name="how_to">Atveriet YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo vai bilibili un atskaņojiet kaut ko ar ieslēgtiem subtitriem. Subtwin parāda jūsu valodu, ko mācāties ar piņjinu, un jūsu valodu virs videoklipa. Pieskarieties vārdam tās kartītei, velciet paneli, lai to pārvietotu, saspiediet to, lai to palielinātu vai samazinātu, pieskarieties valodas mikroshēmai, lai pārslēgtu pārus.</string>
+    <string name="how_to">Atveriet YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo vai bilibili un atskaņojiet kaut ko ar ieslēgtiem subtitriem. Subtwin parāda jūsu valodu, ko mācāties ar piņjinu, un jūsu valodu virs videoklipa. Pieskarieties vārdam tās kartītei, velciet paneli, lai to pārvietotu, saspiediet to, lai to palielinātu vai samazinātu, pieskarieties valodas mikroshēmai, lai pārslēgtu pārus.</string>
     <string name="sw_enabled">Subtwin ieslēgts</string>
     <string name="sw_learn">Rādīt rindu valodā, kuru mācos</string>
     <string name="sw_mine">Parādiet manu valodu</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Servera adrese (noklusējuma vietā atstājiet tukšu)</string>
     <string name="optional">(pēc izvēles)</string>
     <string name="load_models">Ielādēt modeļus</string>
+    <string name="reload_list">Atsvaidzināt sarakstu</string>
+    <string name="key_shared">Tukšs: izmanto jūsu %1$s atslēgu</string>
     <string name="no_models">Pakalpojumu sniedzējs nenorādīja modeļus.</string>
     <string name="tap_model">Pieskarieties modelim, lai to izmantotu.</string>
     <string name="google_note">Bezmaksas, bez atslēgas. Ja Google saka \"pārāk daudz pieprasījumu\" (tas ierobežo aizņemtus tīklus), tālruņa tulkotājs kādu laiku pārņem darbu.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Tulkot manā valodā, ja subtitri nav nevienā no manām valodām</string>
     <string name="third_hint">Piemēram, tikai angļu subtitri, kamēr jūs mācāties ķīniešu valodu: ķīniešu valoda augšpusē un jūsu valoda zemāk. Pēc tam katra rindiņa tiek tulkota divreiz, tāpēc izmaksas (ar maksas AI modeli) un kavēšanās var palielināties. Izslēgts: subtitru valoda paliek zemāk. Kad tas notiek, panelī tiek rādīts tas pats lodziņš.</string>
     <string name="third_check">Tulkot manā valodā (%1$s)</string>
+    <string name="note_third">Subtitri nav nevienā no jūsu pāra valodām (%1$s, %2$s), tāpēc katra rinda tiek tulkota divreiz. Ja ir pieejami, izvēlieties subtitrus vienā no abām.</string>
+    <string name="note_third_paid">Jūsu MI pakalpojuma sniedzējs var iekasēt dubultu maksu.</string>
     <string name="note_no_subs">Subtitri nav atrasti. Ieslēdziet subtitrus video lietotnē (piemēram, audio un subtitrus lietotnē Netflix): Subtwin nolasa tos no ekrāna un nevar pievienot.</string>
     <string name="note_no_subs_yt">Nav atrasts neviens paraksts. Pieskarieties CC lietotāja YouTube atskaņotājā, lai tos ieslēgtu: Subtwin nolasa tos no ekrāna un nevar pievienot.</string>
     <string name="voice_fallback">%1$s neatbildēja (%2$s). Jūsu tālruņa balss pagaidām skan, un Subtwin pēc minūtes mēģina vēlreiz %1$s.</string>
+    <string name="note_live_yt">Šī ir tiešraide. Subtwin neatbalsta tiešraides subtitrus, tikai videoklipus, kuriem jau ir subtitri.</string>
+    <string name="note_live_maybe">Tiešraides netiek atbalstītas.</string>
     <string name="tab_about">Par</string>
     <string name="sw_card_pause">Apturiet video, kamēr ir atvērta vārda kartīte</string>
     <string name="sw_shadow_pause">Pauze pēc katras rindas (lai to atkārtotu)</string>
     <string name="pause_hint">Abi izmanto video lietotnes atskaņošanu un pauzi, piemēram, austiņu pogas. Lai turpinātu, video lietotnē nospiediet atskaņošanu.</string>
     <string name="apps_title">Lietotnes</string>
     <string name="apps_hint">Izslēdziet Subtwin vienai lietotnei un atstājiet to ieslēgtu pārējām.</string>
+    <string name="social_title">Sociālie tīkli</string>
+    <string name="social_hint">Izslēgti, līdz tos ieslēdzat, jo šajās lietotnēs ir arī ziņojumi un komentāri. Pēc ieslēgšanas Subtwin tajās lasa ekrānu tikai tad, kad to aizpilda video: Reels lietotnē Instagram, pilnekrānā atvērti video lietotnēs Facebook un X.</string>
     <string name="style_title">Rindu stils</string>
     <string name="style_default">Noklusējums</string>
     <string name="style_cinema">Kino</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Atsauksmes</string>
     <string name="about_feedback">Atradāt kļūdu vai jums ir ideja? Rakstiet mums, tas nonāk tieši izstrādātājam.</string>
     <string name="about_feedback_btn">Sūtiet atsauksmes</string>
-    <string name="support_title">Atbalsts Subtwin</string>
-    <string name="support_body">Subtwin ir bezmaksas un paliek bez maksas. Ja tas palīdz mācīties, neliels padoms to turpina.</string>
+    <string name="tab_support">Atbalstīt</string>
+    <string name="support_title">Atbalstiet Subtwin</string>
+    <string name="support_body">Subtwin ir bez maksas un paliks bez maksas, bez reklāmām un bez konta. Ja tā palīdz jums mācīties, varat atbalstīt tās izstrādi ar nelielu ziedojumu.</string>
+    <string name="support_body_play">Subtwin ir bez maksas un paliks bez maksas, bez reklāmām un bez konta. Ja tā palīdz jums mācīties, varat to atbalstīt vienā minūtē: novērtējiet to vai pastāstiet draugam, kurš mācās valodu. Tā to atrod citi.</string>
+    <string name="support_rate">Novērtēt Google Play</string>
+    <string name="support_share">Kopīgot Subtwin</string>
+    <string name="support_share_text">Es mācos valodu ar Subtwin: divi subtitri vienlaikus YouTube, Netflix un citur. Bez maksas. %1$s</string>
     <string name="about_credits_title">Kredīti</string>
     <string name="about_credits">Ķīniešu vārdnīca: CC-CEDICT (CC BY-SA 4.0). HSK līmeņi: pilnīgs HSK vārdu krājums. Teksta atpazīšana un bezsaistes tulkotājs: Google ML Kit, tālrunī.</string>
     <string name="word_add_title">Pievienojiet vārdu</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Izslēgts: palīdz tikai tālruņa bezsaistes tulkotājs. Ieslēgts: rindu saņem arī Google, bez maksas un bez atslēgas.</string>
     <string name="word_reading">Izruna</string>
     <string name="phone_voice_settings">Tālruņa balss iestatījumi</string>
+    <string name="ocr_script_mine">Tālruņa lasītājs nevar izlasīt subtitrus šajā valodā (%1$s). Ieslēdziet subtitrus valodā, kuru mācāties, vai augstāk izvēlieties AI lasītāju.</string>
+    <string name="note_letters">Tālruņa lasītājs nepazīst šos burtus (%1$s). Ieslēdziet subtitrus citā valodā vai izvēlieties AI lasītāju Subtwin cilnē “Sākt”.</string>
     <string name="ocr_ai_no_model">Šim lasītājam vajag MI modeli. Izvēlieties to tulkošanas cilnē.</string>
     <string name="status_paused">Subtwin ir apturēts</string>
 </resources>

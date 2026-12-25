@@ -1,6 +1,6 @@
-service_desc|Näyttää kaksikieliset tekstitykset YouTube-, Netflix-, Crunchyroll-, Prime Video-, Disney+-, Vimeo- ja bilibili-sovellusten päällä. Lukee ruudun tekstityksiä vain näissä sovelluksissa. Kirjoittamaasi tekstiä ei lueta koskaan. Tekstintunnistuksen kuvakaappaukset pysyvät oletuksena puhelimessasi ja lähetetään valitsemallesi tekoälypalvelulle vain, jos otat AI-lukijan käyttöön Asetuksissa.
+service_desc|Näyttää kaksikieliset tekstitykset YouTube-, Netflix-, Crunchyroll-, Prime Video-, Disney+-, HBO Max-, MUBI-, Cinobo-, MasterClass-, Vimeo- ja bilibili-sovellusten päällä. Lukee ruudun tekstityksiä vain näissä sovelluksissa. Kirjoittamaasi tekstiä ei lueta koskaan. Tekstintunnistuksen kuvakaappaukset pysyvät oletuksena puhelimessasi ja lähetetään valitsemallesi tekoälypalvelulle vain, jos otat AI-lukijan käyttöön Asetuksissa. Instagramia, Facebookia ja X:ää luetaan vain, jos otat ne käyttöön, ja vain kun video täyttää näytön.
 disclosure_title|Esteettömyyslupa
-disclosure_body|Subtwin käyttää Androidin esteettömyyspalvelua vain YouTube-, Netflix-, Crunchyroll-, Prime Video-, Disney+-, Vimeo- ja bilibili-sovelluksissa lukeakseen ruudulla näkyvät tekstitykset ja näyttääkseen kaksikieliset tekstitykset sekä puhetekstitykset videon päällä.\n\nKun videosovellus ei tarjoa tekstitystekstiä, Subtwin kaappaa tekstitysalueen tekstintunnistusta varten. Tunnistus toimii oletuksena puhelimessasi; kuvia lähetetään omalle tekoälypalvelullesi vain, jos valitset AI-lukijan Asetuksissa. Tekstitysteksti lähetetään valitsemaasi käännöspalveluun käännettäväksi. Salasanoihin tai tekstikenttiin kirjoittamaasi tekstiä ei lueta eikä tallenneta koskaan.\n\nHyväksytkö esteettömyysasetusten avaamisen ja Subtwinin käyttöönoton?
+disclosure_body|Subtwin käyttää Androidin esteettömyyspalvelua vain YouTube-, Netflix-, Crunchyroll-, Prime Video-, Disney+-, HBO Max-, MUBI-, Cinobo-, MasterClass-, Vimeo- ja bilibili-sovelluksissa lukeakseen ruudulla näkyvät tekstitykset ja näyttääkseen kaksikieliset tekstitykset sekä puhetekstitykset videon päällä. Instagramia, Facebookia ja X:ää luetaan vain, jos otat ne käyttöön, ja vain kun video täyttää näytön.\n\nKun videosovellus ei tarjoa tekstitystekstiä, Subtwin kaappaa tekstitysalueen tekstintunnistusta varten. Tunnistus toimii oletuksena puhelimessasi; kuvia lähetetään omalle tekoälypalvelullesi vain, jos valitset AI-lukijan Asetuksissa. Tekstitysteksti lähetetään valitsemaasi käännöspalveluun käännettäväksi. Salasanoihin tai tekstikenttiin kirjoittamaasi tekstiä ei lueta eikä tallenneta koskaan.\n\nHyväksytkö esteettömyysasetusten avaamisen ja Subtwinin käyttöönoton?
 disclosure_agree|Hyväksy ja jatka
 disclosure_decline|Ei nyt
 tab_start|Aloita
@@ -13,7 +13,7 @@ status_off|Subtwin on pois päältä. Ota se käyttöön esteettömyysasetuksist
 open_accessibility|Esteettömyysasetukset
 open_app_info|Sovelluksen tiedot
 restricted_hint|Vaihto harmaaksi? Avaa Sovellustiedot, napauta kolmen pisteen valikkoa, sitten "Salli rajoitetut asetukset" ja yritä uudelleen.
-how_to|Avaa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo tai bilibili ja toista jotain tekstityksellä. Subtwin näyttää opiskelukielesi pinyinillä ja omalla kielelläsi videon päällä. Napauta sen kortin sanaa, siirrä sitä vetämällä paneelia, suurenna tai pienennä sitä nipistämällä ja vaihda pareja napauttamalla kielisirua.
+how_to|Avaa YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo tai bilibili ja toista jotain tekstityksellä. Subtwin näyttää opiskelukielesi pinyinillä ja omalla kielelläsi videon päällä. Napauta sen kortin sanaa, siirrä sitä vetämällä paneelia, suurenna tai pienennä sitä nipistämällä ja vaihda pareja napauttamalla kielisirua.
 sw_enabled|Subtwin päällä
 sw_learn|Näytä opiskelemani kielen rivi
 sw_mine|Näytä kieleni
@@ -126,6 +126,8 @@ tts_phone|Puhelimesi omat äänet (ilmainen)
 sw_third|Käännä minun kielelleni, kun tekstitykset eivät ole kummallakaan kielelläni
 third_hint|Esimerkiksi vain englanninkieliset tekstitykset, kun opit kiinaa: kiina päällä ja kielesi alla. Jokainen rivi käännetään sitten kahdesti, joten kustannukset (maksullisella tekoälymallilla) ja viive voivat nousta. Pois päältä: tekstitysten oma kieli jää alle. Paneeli näyttää saman ruudun, kun tämä tapahtuu.
 third_check|Käännä omalle kielelleni (%1$s)
+note_third|Tekstitys ei ole kummallakaan kieliparisi kielellä (%1$s, %2$s), joten jokainen rivi käännetään kahdesti. Valitse tekstitys jommallakummalla kielellä, jos sellainen on.
+note_third_paid|Tekoälypalvelusi voi veloittaa kaksinkertaisesti.
 note_no_subs|Tekstityksiä ei löytynyt. Ota tekstitykset käyttöön videosovelluksessa (esimerkiksi Ääni ja tekstitykset kohteessa Netflix): Subtwin lukee ne näytöltä eikä voi lisätä niitä.
 note_no_subs_yt|Tekstityksiä ei löytynyt. Napauta CC käyttäjän YouTube soittimessa ottaaksesi ne käyttöön: Subtwin lukee ne näytöltä eikä voi lisätä niitä.
 voice_fallback|%1$s ei vastannut (%2$s). Puhelimesi oma ääni lukee toistaiseksi, ja Subtwin yrittää %1$s uudelleen minuutin kuluttua.
@@ -173,8 +175,8 @@ about_source|Lähdekoodi
 about_feedback_title|Palaute
 about_feedback|Löysitkö bugin tai onko sinulla ideaa? Kirjoita meille, se menee suoraan kehittäjälle.
 about_feedback_btn|Lähetä palautetta
-support_title|Tuki Subtwin
-support_body|Subtwin on ilmainen ja pysyy maksuttomana. Jos se auttaa sinua oppimaan, pieni vinkki pitää sen hengissä.
+support_title|Tue Subtwinia
+support_body|Subtwin on ilmainen ja pysyy ilmaisena, ilman mainoksia ja ilman tiliä. Jos se auttaa sinua oppimaan, voit tukea sen kehitystä pienellä lahjoituksella.
 about_credits_title|Krediitit
 about_credits|Kiinan sanakirja: CC-CEDICT (CC BY-SA 4.0). HSK tasoa: Täydellinen HSK sanasto. Tekstintunnistus ja offline-kääntäjä: Google ML Kit, puhelimessa.
 word_add_title|Lisää sana
@@ -238,3 +240,16 @@ word_reading|Ääntäminen
 phone_voice_settings|Puhelimen ääniasetukset
 ocr_ai_no_model|Tämä lukija tarvitsee tekoälymallin. Valitse malli Käännös-välilehdellä.
 status_paused|Subtwin on tauolla
+tab_support|Tue
+support_body_play|Subtwin on ilmainen ja pysyy ilmaisena, ilman mainoksia ja ilman tiliä. Jos se auttaa sinua oppimaan, voit tukea sitä minuutissa: anna arvio tai kerro kieltä opiskelevalle ystävälle. Niin muutkin löytävät sen.
+support_rate|Arvioi Google Playssa
+support_share|Jaa Subtwin
+support_share_text|Opiskelen kieltä Subtwinilla: kaksi tekstitystä yhtä aikaa YouTubessa, Netflixissä ja muualla. Se on ilmainen. %1$s
+ocr_script_mine|Puhelimen lukija ei osaa lukea tämän kielen (%1$s) tekstityksiä. Ota käyttöön tekstitys opiskelemallasi kielellä tai valitse yltä AI-lukija.
+note_letters|Puhelimen lukija ei tunne näitä kirjaimia (%1$s). Ota käyttöön tekstitys toisella kielellä tai valitse AI-lukija Subtwinin Aloita-välilehdeltä.
+note_live_yt|Tämä on suora lähetys. Subtwin ei tue suorien lähetysten tekstityksiä, vain videoita, joissa on jo tekstitys.
+note_live_maybe|Suoria lähetyksiä ei tueta.
+social_title|Someapit
+social_hint|Pois päältä, kunnes otat ne käyttöön, koska näissä sovelluksissa on myös viestejä ja kommentteja. Sen jälkeen Subtwin lukee niissä näyttöä vain, kun video täyttää sen: Reelsit Instagramissa, koko näytöllä avatut videot Facebookissa ja X:ssä.
+reload_list|Päivitä luettelo
+key_shared|Tyhjä: käyttää avaintasi %1$s

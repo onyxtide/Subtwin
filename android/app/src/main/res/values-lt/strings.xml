@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Rodo dvigubus subtitrus virš YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ir bilibili. Skaito ekrano subtitrus tik šiose programėlėse. Jūsų vedamas tekstas niekada neskaitomas. Teksto atpažinimo ekrano kopijos pagal numatytuosius nustatymus lieka telefone ir siunčiamos pasirinktam DI tiekėjui tik jei Nustatymuose įjungiate DI skaitytuvą.</string>
+    <string name="service_desc">Rodo dvigubus subtitrus virš YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ir bilibili. Skaito ekrano subtitrus tik šiose programėlėse. Jūsų vedamas tekstas niekada neskaitomas. Teksto atpažinimo ekrano kopijos pagal numatytuosius nustatymus lieka telefone ir siunčiamos pasirinktam DI tiekėjui tik jei Nustatymuose įjungiate DI skaitytuvą. Instagram, Facebook ir X skaitomi tik jei juos įjungiate ir tik kai vaizdo įrašas užpildo ekraną.</string>
     <string name="disclosure_title">Prieinamumo leidimas</string>
-    <string name="disclosure_body">Subtwin naudoja Android prieinamumo paslaugą tik programėlėse YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo ir bilibili, kad skaitytų ekrano subtitrus ir rodytų dvigubus subtitrus bei įgarsinimą virš vaizdo įrašo.\n\nKai vaizdo programėlė nepateikia subtitrų teksto, Subtwin užfiksuoja subtitrų sritį teksto atpažinimui. Atpažinimas pagal numatytuosius nustatymus vyksta jūsų telefone; vaizdai siunčiami jūsų DI tiekėjui tik jei Nustatymuose pasirenkate DI skaitytuvą. Subtitrų tekstas siunčiamas pasirinktai vertimo paslaugai išversti. Slaptažodžiuose ar teksto laukuose vedamas tekstas niekada neskaitomas ir nesaugomas.\n\nAr sutinkate atidaryti prieinamumo nustatymus ir įjungti Subtwin?</string>
+    <string name="disclosure_body">Subtwin naudoja Android prieinamumo paslaugą tik programėlėse YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo ir bilibili, kad skaitytų ekrano subtitrus ir rodytų dvigubus subtitrus bei įgarsinimą virš vaizdo įrašo. Instagram, Facebook ir X skaitomi tik jei juos įjungiate ir tik kai vaizdo įrašas užpildo ekraną.\n\nKai vaizdo programėlė nepateikia subtitrų teksto, Subtwin užfiksuoja subtitrų sritį teksto atpažinimui. Atpažinimas pagal numatytuosius nustatymus vyksta jūsų telefone; vaizdai siunčiami jūsų DI tiekėjui tik jei Nustatymuose pasirenkate DI skaitytuvą. Subtitrų tekstas siunčiamas pasirinktai vertimo paslaugai išversti. Slaptažodžiuose ar teksto laukuose vedamas tekstas niekada neskaitomas ir nesaugomas.\n\nAr sutinkate atidaryti prieinamumo nustatymus ir įjungti Subtwin?</string>
     <string name="disclosure_agree">Sutikti ir tęsti</string>
     <string name="disclosure_decline">Ne dabar</string>
     <string name="tab_start">Pradėti</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Pritaikymo neįgaliesiems nustatymai</string>
     <string name="open_app_info">Programos informacija</string>
     <string name="restricted_hint">Perjungimas pilkas? Atidarykite programos informaciją, bakstelėkite trijų taškų meniu, tada „Leisti ribotus nustatymus“ ir bandykite dar kartą.</string>
-    <string name="how_to">Atidarykite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo arba bilibili ir paleiskite ką nors su subtitrais. Subtwin vaizdo įraše rodo jūsų mokymosi kalbą naudojant pinyin ir jūsų kalbą. Palieskite kortelės žodį, vilkite skydelį, kad jį perkeltumėte, suimkite, kad padidintumėte ar sumažintumėte, palieskite kalbos lustą, kad pakeistumėte poras.</string>
+    <string name="how_to">Atidarykite YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo arba bilibili ir paleiskite ką nors su subtitrais. Subtwin vaizdo įraše rodo jūsų mokymosi kalbą naudojant pinyin ir jūsų kalbą. Palieskite kortelės žodį, vilkite skydelį, kad jį perkeltumėte, suimkite, kad padidintumėte ar sumažintumėte, palieskite kalbos lustą, kad pakeistumėte poras.</string>
     <string name="sw_enabled">Subtwin įjungta</string>
     <string name="sw_learn">Rodyti eilutę kalba, kurios mokausi</string>
     <string name="sw_mine">Parodyk mano kalbą</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Serverio adresas (numatytiesiems palikite tuščią)</string>
     <string name="optional">(neprivaloma)</string>
     <string name="load_models">Apkrovos modeliai</string>
+    <string name="reload_list">Atnaujinti sąrašą</string>
+    <string name="key_shared">Tuščia: naudojamas jūsų %1$s raktas</string>
     <string name="no_models">Teikėjas nenurodė modelių.</string>
     <string name="tap_model">Bakstelėkite modelį, kad jį naudotumėte.</string>
     <string name="google_note">Laisvas, be rakto. Jei Google sako „per daug užklausų“ (tai riboja užimtus tinklus), telefoninis vertėjas kurį laiką perima viršų.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Išversti į mano kalbą, kai subtitrai nėra nė viena iš mano kalbų</string>
     <string name="third_hint">Pavyzdžiui, tik anglų kalbos subtitrai, kol mokotės kinų: kinų kalba viršuje ir jūsų kalba žemiau. Tada kiekviena eilutė išverčiama du kartus, todėl kaina (su mokamu AI modeliu) ir delsimas gali padidėti. Išjungta: subtitrų kalba lieka žemiau. Kai tai atsitiks, skydelyje rodomas tas pats langelis.</string>
     <string name="third_check">Išversti į mano kalbą (%1$s)</string>
+    <string name="note_third">Subtitrai nėra nė viena iš jūsų poros kalbų (%1$s, %2$s), todėl kiekviena eilutė verčiama du kartus. Jei yra, pasirinkite subtitrus viena iš šių dviejų kalbų.</string>
+    <string name="note_third_paid">Jūsų DI teikėjas gali apmokestinti dvigubai.</string>
     <string name="note_no_subs">Subtitrų nerasta. Įjunkite subtitrus vaizdo įrašų programoje (pvz., garsas ir subtitrai Netflix): Subtwin nuskaito juos iš ekrano ir negali jų pridėti.</string>
     <string name="note_no_subs_yt">Antraštės nerasta. Palieskite CC YouTube grotuve, kad juos įjungtumėte: Subtwin nuskaito juos iš ekrano ir negali jų pridėti.</string>
     <string name="voice_fallback">%1$s neatsakė (%2$s). Kol kas skaitomas jūsų telefono balsas, o Subtwin po minutės vėl bando %1$s.</string>
+    <string name="note_live_yt">Tai tiesioginė transliacija. Subtwin nepalaiko tiesioginių subtitrų, tik vaizdo įrašus, kurie jau turi subtitrus.</string>
+    <string name="note_live_maybe">Tiesioginės transliacijos nepalaikomos.</string>
     <string name="tab_about">Apie</string>
     <string name="sw_card_pause">Pristabdykite vaizdo įrašą, kol atidaryta žodžio kortelė</string>
     <string name="sw_shadow_pause">Pauzė po kiekvienos eilutės (norėdami ją pakartoti)</string>
     <string name="pause_hint">Abi naudoja vaizdo įrašų programos paleidimą ir pristabdymą, pavyzdžiui, ausinių mygtukus. Norėdami tęsti, vaizdo įrašų programoje paspauskite paleisti.</string>
     <string name="apps_title">Programėlės</string>
     <string name="apps_hint">Išjunkite Subtwin vienoje programoje ir palikite ją įjungtą kitoms.</string>
+    <string name="social_title">Socialiniai tinklai</string>
+    <string name="social_hint">Išjungti, kol jų neįjungiate, nes šiose programėlėse yra ir žinučių bei komentarų. Įjungus, Subtwin skaito ekraną tik tada, kai jį užpildo vaizdo įrašas: „Reels“ Instagram, per visą ekraną atidaryti vaizdo įrašai Facebook ir X.</string>
     <string name="style_title">Eilučių stilius</string>
     <string name="style_default">Numatytoji</string>
     <string name="style_cinema">Kinas</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Atsiliepimai</string>
     <string name="about_feedback">Radote klaidą ar turite idėją? Rašykite mums, tai ateis tiesiai kūrėjui.</string>
     <string name="about_feedback_btn">Siųsti atsiliepimą</string>
-    <string name="support_title">Palaikymas Subtwin</string>
-    <string name="support_body">Subtwin yra nemokama ir lieka nemokama. Jei tai padeda mokytis, nedidelis patarimas padės tai tęsti.</string>
+    <string name="tab_support">Paremti</string>
+    <string name="support_title">Paremkite Subtwin</string>
+    <string name="support_body">Subtwin yra nemokama ir liks nemokama, be reklamų ir be paskyros. Jei ji padeda jums mokytis, galite paremti jos kūrimą nedidele auka.</string>
+    <string name="support_body_play">Subtwin yra nemokama ir liks nemokama, be reklamų ir be paskyros. Jei ji padeda jums mokytis, galite ją paremti per minutę: įvertinkite arba papasakokite draugui, kuris mokosi kalbos. Taip ją atranda kiti.</string>
+    <string name="support_rate">Įvertinti „Google Play“</string>
+    <string name="support_share">Bendrinti Subtwin</string>
+    <string name="support_share_text">Mokausi kalbos su Subtwin: du subtitrai vienu metu YouTube, Netflix ir kitur. Nemokama. %1$s</string>
     <string name="about_credits_title">Kreditai</string>
     <string name="about_credits">Kinų kalbos žodynas: CC-CEDICT (CC BY-SA 4.0). HSK lygiai: visas HSK žodynas. Teksto atpažinimas ir vertėjas neprisijungus: Google ML Kit, telefone.</string>
     <string name="word_add_title">Pridėkite žodį</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Išjungta: padeda tik telefono vertėjas neprisijungus. Įjungta: eilutę gauna ir „Google“, nemokamai ir be rakto.</string>
     <string name="word_reading">Tarimas</string>
     <string name="phone_voice_settings">Telefono balso nustatymai</string>
+    <string name="ocr_script_mine">Telefono skaitytuvas negali perskaityti subtitrų šia kalba (%1$s). Įjunkite subtitrus kalba, kurios mokotės, arba aukščiau pasirinkite DI skaitytuvą.</string>
+    <string name="note_letters">Telefono skaitytuvas nepažįsta šių raidžių (%1$s). Įjunkite subtitrus kita kalba arba pasirinkite DI skaitytuvą Subtwin skirtuke „Pradėti“.</string>
     <string name="ocr_ai_no_model">Šiam skaitytuvui reikia DI modelio. Pasirinkite jį vertimo skirtuke.</string>
     <string name="status_paused">„Subtwin“ pristabdyta</string>
 </resources>

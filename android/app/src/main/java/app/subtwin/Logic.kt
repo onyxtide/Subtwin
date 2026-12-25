@@ -37,6 +37,27 @@ object Logic {
         return letters.any { Character.UnicodeScript.of(it.code) == want }
     }
 
+    /** Writings that only one of our languages uses. */
+    private val OWN_SCRIPT = mapOf(
+        Character.UnicodeScript.GREEK to "el", Character.UnicodeScript.THAI to "th", Character.UnicodeScript.LAO to "lo",
+        Character.UnicodeScript.KHMER to "km", Character.UnicodeScript.MYANMAR to "my", Character.UnicodeScript.GEORGIAN to "ka",
+        Character.UnicodeScript.ARMENIAN to "hy", Character.UnicodeScript.TAMIL to "ta", Character.UnicodeScript.TELUGU to "te",
+        Character.UnicodeScript.KANNADA to "kn", Character.UnicodeScript.MALAYALAM to "ml", Character.UnicodeScript.GUJARATI to "gu",
+        Character.UnicodeScript.GURMUKHI to "pa", Character.UnicodeScript.SINHALA to "si",
+    )
+
+    /**
+     * The language a line's letters give away, when most of them are in a writing of
+     * one language only. "Ναι." is Greek however little a language reader makes of three
+     * letters; a line it could not name was also translated from Greek into Greek.
+     */
+    fun byLetters(text: String): String? {
+        val letters = text.filter { it.isLetter() }
+        if (letters.isEmpty()) return null
+        val (script, n) = letters.groupingBy { Character.UnicodeScript.of(it.code) }.eachCount().maxByOrNull { it.value } ?: return null
+        return if (n * 2 > letters.length) OWN_SCRIPT[script] else null
+    }
+
     /** A guess of the language reader is trusted on its own from here. */
     private const val SURE_LETTERS = 20
     private const val SURE = 0.8f
@@ -68,6 +89,38 @@ object Logic {
         val top = list.firstOrNull() ?: return "und"
         for (p in likely) if (list.any { Langs.same(it.first, p) && it.second >= 0.15f }) return p
         return if (top.second >= 0.5f) top.first else "und"
+    }
+
+    /**
+     * Letters read wrongly rather than words: long enough to tell, and in no language the
+     * reader would name. Null when the line is too short to say.
+     */
+    fun nonsense(text: String, cands: List<Pair<String, Float>>): Boolean? {
+        if (text.count { it.isLetter() } < 12) return null
+        return (usable(cands).firstOrNull()?.second ?: 0f) < 0.6f
+    }
+
+    /**
+     * The translator answered [src] in another language than [to]: no letter of its
+     * script in the answer, or the line itself given back. Names stay as they are in any
+     * language, and two letters ("OK") say nothing. [read] is what the language reader
+     * says of the answer, when it is sure: it tells apart two languages of one script.
+     */
+    fun wrongLanguage(out: String, src: String, from: String?, to: String, read: String? = null): Boolean {
+        val letters = out.filter { it.isLetter() }
+        if (letters.length < 3) return false
+        val words = out.split(Regex("\\s+")).mapNotNull { w -> w.firstOrNull { it.isLetter() } }
+        if (!scriptFits(out, to)) {
+            val latin = letters.all { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+            val name = latin && words.size <= 3 && words.all { it.isUpperCase() } &&
+                (words.size == 1 || letters.any { it.isLowerCase() })
+            return !name
+        }
+        if (from == null || Langs.same(from, to)) return false
+        if (words.size >= 4 && out.trim().equals(src.trim(), ignoreCase = true)) return true
+        // Only the line's own language and English, the two a model falls back to: a reader
+        // that takes Norwegian for Danish must not cost a second request.
+        return read != null && !Langs.same(read, to) && (Langs.same(read, from) || Langs.same(read, "en"))
     }
 
     /** One line, whatever the translator put between its parts: the panel wraps by itself. */

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Nagpapakita ng dalawahang subtitle sa ibabaw ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili. Binabasa lang nito ang subtitle sa screen sa loob ng mga app na ito. Hindi kailanman binabasa ang tina-type mo. Ang mga screenshot para sa pagkilala ng teksto ay nananatili sa telepono mo bilang default, at ipinapadala lang sa pinili mong AI provider kung bubuksan mo ang AI reader sa Mga Setting.</string>
+    <string name="service_desc">Nagpapakita ng dalawahang subtitle sa ibabaw ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo at bilibili. Binabasa lang nito ang subtitle sa screen sa loob ng mga app na ito. Hindi kailanman binabasa ang tina-type mo. Ang mga screenshot para sa pagkilala ng teksto ay nananatili sa telepono mo bilang default, at ipinapadala lang sa pinili mong AI provider kung bubuksan mo ang AI reader sa Mga Setting. Binabasa lang ang Instagram, Facebook at X kung i-o-on mo ang mga ito, at habang pinupuno lang ng video ang screen.</string>
     <string name="disclosure_title">Pahintulot sa Accessibility</string>
-    <string name="disclosure_body">Ginagamit lang ng Subtwin ang Accessibility Service ng Android sa loob ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo at bilibili upang basahin ang mga subtitle sa screen at ipakita ang dalawahang subtitle at binibigkas na caption sa ibabaw ng video.\n\nKapag hindi nagbibigay ng teksto ng subtitle ang video app, kinukunan ng Subtwin ang bahagi ng subtitle para makilala ang teksto. Gumagana ang pagkilala sa telepono mo bilang default; ipinapadala lang ang mga larawan sa sarili mong AI provider kung pipiliin mo ang AI reader sa Mga Setting. Ipinapadala ang teksto ng subtitle sa pinili mong serbisyo ng pagsasalin upang isalin ito. Ang tina-type mo sa mga password o text field ay hindi kailanman binabasa o sine-save.\n\nSumasang-ayon ka bang buksan ang mga setting ng Accessibility at i-on ang Subtwin?</string>
+    <string name="disclosure_body">Ginagamit lang ng Subtwin ang Accessibility Service ng Android sa loob ng YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo at bilibili upang basahin ang mga subtitle sa screen at ipakita ang dalawahang subtitle at binibigkas na caption sa ibabaw ng video. Binabasa lang ang Instagram, Facebook at X kung i-o-on mo ang mga ito, at habang pinupuno lang ng video ang screen.\n\nKapag hindi nagbibigay ng teksto ng subtitle ang video app, kinukunan ng Subtwin ang bahagi ng subtitle para makilala ang teksto. Gumagana ang pagkilala sa telepono mo bilang default; ipinapadala lang ang mga larawan sa sarili mong AI provider kung pipiliin mo ang AI reader sa Mga Setting. Ipinapadala ang teksto ng subtitle sa pinili mong serbisyo ng pagsasalin upang isalin ito. Ang tina-type mo sa mga password o text field ay hindi kailanman binabasa o sine-save.\n\nSumasang-ayon ka bang buksan ang mga setting ng Accessibility at i-on ang Subtwin?</string>
     <string name="disclosure_agree">Sumang-ayon at magpatuloy</string>
     <string name="disclosure_decline">Hindi muna</string>
     <string name="tab_start">Magsimula</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Mga setting ng accessibility</string>
     <string name="open_app_info">Impormasyon ng app</string>
     <string name="restricted_hint">Naka-grey out? Buksan ang Impormasyon ng App, i-tap ang tatlong tuldok na menu, pagkatapos ay \"Pahintulutan ang mga pinaghihigpitang setting,\" at subukang muli.</string>
-    <string name="how_to">Buksan ang YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili at maglaro ng isang bagay na may mga subtitle. Ipinapakita ng Subtwin ang iyong pag-aaral ng wika gamit ang pinyin at sarili mong wika sa video. I-tap ang isang salita para sa card nito, i-drag ang panel para ilipat ito, kurutin ito para palakihin o maliit ito, i-tap ang language chip para lumipat ng pares.</string>
+    <string name="how_to">Buksan ang YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo o bilibili at maglaro ng isang bagay na may mga subtitle. Ipinapakita ng Subtwin ang iyong pag-aaral ng wika gamit ang pinyin at sarili mong wika sa video. I-tap ang isang salita para sa card nito, i-drag ang panel para ilipat ito, kurutin ito para palakihin o maliit ito, i-tap ang language chip para lumipat ng pares.</string>
     <string name="sw_enabled">Subtwin sa</string>
     <string name="sw_learn">Ipakita ang linya sa wikang pinag-aaralan ko</string>
     <string name="sw_mine">Ipakita ang aking wika</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Address ng server (iwang walang laman para sa default)</string>
     <string name="optional">(opsyonal)</string>
     <string name="load_models">Mag-load ng mga modelo</string>
+    <string name="reload_list">I-refresh ang listahan</string>
+    <string name="key_shared">Walang laman: ginagamit ang iyong %1$s key</string>
     <string name="no_models">Walang nakalistang modelo ang provider.</string>
     <string name="tap_model">Mag-tap ng modelo para magamit ito.</string>
     <string name="google_note">Libre, walang susi. Kung sinabi ni Google na \"masyadong maraming kahilingan\" (nililimitahan nito ang mga abalang network), ang tagasalin ng telepono ang papalit nang ilang sandali.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Isalin sa aking wika kapag ang mga subtitle ay wala sa aking mga wika</string>
     <string name="third_hint">Halimbawa mga English subtitle lang habang nag-aaral ka ng Chinese: Chinese sa itaas at ang iyong wika sa ibaba. Ang bawat linya ay isasalin nang dalawang beses, kaya maaaring tumaas ang gastos (na may bayad na modelo ng AI) at pagkaantala. Naka-off: nananatili sa ibaba ang sariling wika ng mga subtitle. Ipinapakita ng panel ang parehong kahon kapag nangyari ito.</string>
     <string name="third_check">Isalin sa aking wika (%1$s)</string>
+    <string name="note_third">Wala sa alinmang wika ng pares mo (%1$s, %2$s) ang mga subtitle, kaya dalawang beses isinasalin ang bawat linya. Pumili ng subtitle sa isa sa dalawa kung mayroon.</string>
+    <string name="note_third_paid">Maaaring doble ang singilin ng AI provider mo.</string>
     <string name="note_no_subs">Walang nakitang mga subtitle. I-on ang mga subtitle sa video app (halimbawa Audio at Mga Subtitle sa Netflix): Binabasa ng Subtwin ang mga ito mula sa screen at hindi maidagdag ang mga ito.</string>
     <string name="note_no_subs_yt">Walang nakitang mga caption. I-tap ang CC sa player ni YouTube upang i-on ang mga ito: Subtwin basahin ang mga ito mula sa screen at hindi maidagdag ang mga ito.</string>
     <string name="voice_fallback">Hindi sumagot si %1$s (%2$s). Ang sariling boses ng iyong telepono ay nagbabasa sa ngayon, at sinubukan ni Subtwin ang %1$s muli sa isang minuto.</string>
+    <string name="note_live_yt">Live na video ito. Hindi sinusuportahan ng Subtwin ang mga live na subtitle, mga video lang na mayroon nang caption.</string>
+    <string name="note_live_maybe">Hindi sinusuportahan ang mga live na video.</string>
     <string name="tab_about">Tungkol sa</string>
     <string name="sw_card_pause">I-pause ang video habang nakabukas ang isang word card</string>
     <string name="sw_shadow_pause">I-pause pagkatapos ng bawat linya (upang ulitin ito)</string>
     <string name="pause_hint">Parehong ginagamit ang pag-play at pag-pause ng video app, tulad ng mga headphone button. Pindutin ang play sa video app para magpatuloy.</string>
     <string name="apps_title">Mga app</string>
     <string name="apps_hint">I-off ang Subtwin para sa isang app at panatilihin itong naka-on para sa iba.</string>
+    <string name="social_title">Mga social app</string>
+    <string name="social_hint">Naka-off hanggang i-on mo, dahil may mga mensahe at komento rin ang mga app na ito. Kapag naka-on, binabasa lang ng Subtwin ang screen habang pinupuno ito ng video: Reels sa Instagram, mga video na binuksan nang full screen sa Facebook at X.</string>
     <string name="style_title">Estilo ng linya</string>
     <string name="style_default">Default</string>
     <string name="style_cinema">Sinehan</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Feedback</string>
     <string name="about_feedback">Nakahanap ng bug o may ideya? Sumulat sa amin, dumiretso ito sa developer.</string>
     <string name="about_feedback_btn">Magpadala ng feedback</string>
+    <string name="tab_support">Suporta</string>
     <string name="support_title">Suportahan ang Subtwin</string>
-    <string name="support_body">Ang Subtwin ay libre at nananatiling libre. Kung makakatulong ito sa iyong matuto, ang isang maliit na tip ay nagpapanatili nito.</string>
+    <string name="support_body">Libre ang Subtwin at mananatiling libre, walang ad at walang account. Kung nakakatulong ito sa pag-aaral mo, maaari mong suportahan ang pag-develop nito sa pamamagitan ng maliit na donasyon.</string>
+    <string name="support_body_play">Libre ang Subtwin at mananatiling libre, walang ad at walang account. Kung nakakatulong ito sa pag-aaral mo, masusuportahan mo ito sa loob ng isang minuto: i-rate ito, o sabihin sa kaibigang nag-aaral ng wika. Ganoon ito natutuklasan ng iba.</string>
+    <string name="support_rate">I-rate sa Google Play</string>
+    <string name="support_share">Ibahagi ang Subtwin</string>
+    <string name="support_share_text">Nag-aaral ako ng wika gamit ang Subtwin: dalawang subtitle nang sabay sa YouTube, Netflix at iba pa. Libre ito. %1$s</string>
     <string name="about_credits_title">Mga kredito</string>
     <string name="about_credits">Chinese na diksyunaryo: CC-CEDICT (CC BY-SA 4.0). HSK na antas: Kumpletuhin ang HSK Bokabularyo. Pagkilala sa teksto at ang offline na tagasalin: Google ML Kit, sa telepono.</string>
     <string name="word_add_title">Magdagdag ng salita</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Naka-off: ang offline na tagasalin lang ng telepono ang papalit. Naka-on: matatanggap din ng Google ang linya, libre at walang key.</string>
     <string name="word_reading">Pagbigkas</string>
     <string name="phone_voice_settings">Mga setting ng boses ng telepono</string>
+    <string name="ocr_script_mine">Hindi mababasa ng reader ng telepono ang mga subtitle sa wikang ito (%1$s). I-on ang mga subtitle sa wikang pinag-aaralan mo, o piliin ang AI reader sa itaas.</string>
+    <string name="note_letters">Hindi kilala ng reader ng telepono ang mga titik na ito (%1$s). I-on ang mga subtitle sa ibang wika, o piliin ang AI reader sa tab na Magsimula ng Subtwin.</string>
     <string name="ocr_ai_no_model">Kailangan ng AI model ang reader na ito. Pumili ng isa sa tab ng Pagsasalin.</string>
     <string name="status_paused">Naka-pause ang Subtwin</string>
 </resources>

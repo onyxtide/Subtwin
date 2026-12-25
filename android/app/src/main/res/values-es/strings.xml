@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_desc">Muestra subtítulos dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo y bilibili. Lee los subtítulos en pantalla solo dentro de estas aplicaciones. Nunca lee lo que escribes. Las capturas para reconocimiento de texto permanecen en tu teléfono por defecto y se envían a tu proveedor de IA solo si activas el lector de IA en Ajustes.</string>
+    <string name="service_desc">Muestra subtítulos dobles sobre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo y bilibili. Lee los subtítulos en pantalla solo dentro de estas aplicaciones. Nunca lee lo que escribes. Las capturas para reconocimiento de texto permanecen en tu teléfono por defecto y se envían a tu proveedor de IA solo si activas el lector de IA en Ajustes. Instagram, Facebook y X se leen solo si los activas, y solo mientras un vídeo llena la pantalla.</string>
     <string name="disclosure_title">Permiso de Accesibilidad</string>
-    <string name="disclosure_body">Subtwin usa el Servicio de Accesibilidad de Android solo dentro de YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo y bilibili para leer los subtítulos en pantalla y mostrar subtítulos dobles y lectura en voz alta sobre el vídeo.\n\nCuando una aplicación de vídeo no expone el texto de los subtítulos, Subtwin captura el área de subtítulos para reconocer el texto. El reconocimiento se ejecuta en tu teléfono por defecto; las imágenes se envían a tu propio proveedor de IA solo si eliges el lector de IA en Ajustes. El texto de los subtítulos se envía al servicio de traducción que elijas para traducirlo. Nunca se lee ni almacena lo que escribes en contraseñas o campos de texto.\n\n¿Aceptas abrir los ajustes de Accesibilidad y activar Subtwin?</string>
+    <string name="disclosure_body">Subtwin usa el Servicio de Accesibilidad de Android solo dentro de YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo y bilibili para leer los subtítulos en pantalla y mostrar subtítulos dobles y lectura en voz alta sobre el vídeo. Instagram, Facebook y X se leen solo si los activas, y solo mientras un vídeo llena la pantalla.\n\nCuando una aplicación de vídeo no expone el texto de los subtítulos, Subtwin captura el área de subtítulos para reconocer el texto. El reconocimiento se ejecuta en tu teléfono por defecto; las imágenes se envían a tu propio proveedor de IA solo si eliges el lector de IA en Ajustes. El texto de los subtítulos se envía al servicio de traducción que elijas para traducirlo. Nunca se lee ni almacena lo que escribes en contraseñas o campos de texto.\n\n¿Aceptas abrir los ajustes de Accesibilidad y activar Subtwin?</string>
     <string name="disclosure_agree">Aceptar y continuar</string>
     <string name="disclosure_decline">Ahora no</string>
     <string name="tab_start">Inicio</string>
@@ -15,7 +15,7 @@
     <string name="open_accessibility">Ajustes de accesibilidad</string>
     <string name="open_app_info">Información de la app</string>
     <string name="restricted_hint">¿El interruptor está gris? Abre Información de la app, toca el menú de tres puntos, luego \"Permitir ajustes restringidos\" y vuelve a intentarlo.</string>
-    <string name="how_to">Abre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, Vimeo o bilibili y reproduce algo con subtítulos. Subtwin muestra el idioma que aprendes con pinyin y tu propio idioma sobre el vídeo. Toca una palabra para ver su tarjeta, arrastra el panel para moverlo, pellízcalo para agrandarlo o achicarlo, toca el botón de idioma para cambiar de par.</string>
+    <string name="how_to">Abre YouTube, Netflix, Crunchyroll, Prime Video, Disney+, HBO Max, MUBI, Cinobo, MasterClass, Vimeo o bilibili y reproduce algo con subtítulos. Subtwin muestra el idioma que aprendes con pinyin y tu propio idioma sobre el vídeo. Toca una palabra para ver su tarjeta, arrastra el panel para moverlo, pellízcalo para agrandarlo o achicarlo, toca el botón de idioma para cambiar de par.</string>
     <string name="sw_enabled">Subtwin activado</string>
     <string name="sw_learn">Mostrar la línea del idioma que aprendo</string>
     <string name="sw_mine">Mostrar mi idioma</string>
@@ -81,6 +81,8 @@
     <string name="server_optional">Dirección del servidor (déjala vacía para la predeterminada)</string>
     <string name="optional">(opcional)</string>
     <string name="load_models">Cargar modelos</string>
+    <string name="reload_list">Actualizar la lista</string>
+    <string name="key_shared">Vacío: usa tu clave de %1$s</string>
     <string name="no_models">El proveedor no listó ningún modelo.</string>
     <string name="tap_model">Toca un modelo para usarlo.</string>
     <string name="google_note">Gratis, sin clave. Si Google dice \"demasiadas solicitudes\" (limita las redes con mucho tráfico), el traductor del teléfono lo sustituye un rato.</string>
@@ -132,15 +134,21 @@
     <string name="sw_third">Traducir a mi idioma cuando los subtítulos no están en ninguno de mis idiomas</string>
     <string name="third_hint">Por ejemplo, solo subtítulos en inglés mientras aprendes chino: chino arriba y tu idioma abajo. Cada línea se traduce entonces dos veces, así que el coste (con un modelo de IA de pago) y el retraso pueden aumentar. Desactivado: abajo queda el idioma de los subtítulos. El panel muestra la misma casilla cuando pasa esto.</string>
     <string name="third_check">Traducir a mi idioma (%1$s)</string>
+    <string name="note_third">Los subtítulos no están en ningún idioma de tu par (%1$s, %2$s), así que cada línea se traduce dos veces. Elige subtítulos en uno de los dos si los hay.</string>
+    <string name="note_third_paid">Tu proveedor de IA puede cobrarte el doble.</string>
     <string name="note_no_subs">No se encontraron subtítulos. Activa los subtítulos en la app de vídeo (por ejemplo, Audio y subtítulos en Netflix): Subtwin los lee de la pantalla y no puede añadirlos.</string>
     <string name="note_no_subs_yt">No se encontraron subtítulos. Toca CC en el reproductor de YouTube para activarlos: Subtwin los lee de la pantalla y no puede añadirlos.</string>
     <string name="voice_fallback">%1$s no respondió (%2$s). Por ahora lee la voz de tu teléfono, y Subtwin vuelve a probar %1$s en un minuto.</string>
+    <string name="note_live_yt">Este vídeo es en directo. Subtwin no admite subtítulos en directo, solo vídeos que ya tienen subtítulos.</string>
+    <string name="note_live_maybe">Los vídeos en directo no son compatibles.</string>
     <string name="tab_about">Acerca de</string>
     <string name="sw_card_pause">Pausar el vídeo mientras hay una ficha de palabra abierta</string>
     <string name="sw_shadow_pause">Pausar tras cada línea (para repetirla)</string>
     <string name="pause_hint">Ambos usan reproducir y pausar de la app de vídeo, como los botones de los auriculares. Pulsa reproducir en la app de vídeo para seguir.</string>
     <string name="apps_title">Apps</string>
     <string name="apps_hint">Desactiva Subtwin en una app y déjalo activo en las demás.</string>
+    <string name="social_title">Redes sociales</string>
+    <string name="social_hint">Desactivadas hasta que las actives, porque estas aplicaciones también contienen mensajes y comentarios. Una vez activadas, Subtwin lee la pantalla en ellas solo mientras un vídeo la llena: Reels en Instagram, vídeos abiertos a pantalla completa en Facebook y X.</string>
     <string name="style_title">Estilo de línea</string>
     <string name="style_default">Predeterminado</string>
     <string name="style_cinema">Cine</string>
@@ -179,8 +187,13 @@
     <string name="about_feedback_title">Comentarios</string>
     <string name="about_feedback">¿Has encontrado un error o tienes una idea? Escríbenos, llega directamente al desarrollador.</string>
     <string name="about_feedback_btn">Enviar comentarios</string>
-    <string name="support_title">Apoya Subtwin</string>
-    <string name="support_body">Subtwin es gratis y seguirá siéndolo. Si te ayuda a aprender, una pequeña propina lo mantiene vivo.</string>
+    <string name="tab_support">Apoyar</string>
+    <string name="support_title">Apoya a Subtwin</string>
+    <string name="support_body">Subtwin es gratis y seguirá siendo gratis, sin anuncios y sin cuenta. Si te ayuda a aprender, puedes apoyar su desarrollo con una pequeña donación.</string>
+    <string name="support_body_play">Subtwin es gratis y seguirá siendo gratis, sin anuncios y sin cuenta. Si te ayuda a aprender, puedes apoyarlo en un minuto: valóralo o cuéntaselo a un amigo que esté aprendiendo un idioma. Así lo encuentran otros estudiantes.</string>
+    <string name="support_rate">Valorar en Google Play</string>
+    <string name="support_share">Compartir Subtwin</string>
+    <string name="support_share_text">Estoy aprendiendo un idioma con Subtwin: dos subtítulos a la vez en YouTube, Netflix y más. Es gratis. %1$s</string>
     <string name="about_credits_title">Créditos</string>
     <string name="about_credits">Diccionario chino: CC-CEDICT (CC BY-SA 4.0). Niveles HSK: Complete HSK Vocabulary. Reconocimiento de texto y traductor sin conexión: Google ML Kit, en el teléfono.</string>
     <string name="word_add_title">Añadir una palabra</string>
@@ -242,6 +255,8 @@
     <string name="stand_in_hint">Desactivado: solo ayuda el traductor sin conexión del teléfono. Activado: Google también recibe la línea, gratis y sin clave.</string>
     <string name="word_reading">Pronunciación</string>
     <string name="phone_voice_settings">Ajustes de voz del teléfono</string>
+    <string name="ocr_script_mine">El lector del teléfono no puede leer subtítulos en este idioma (%1$s). Activa los subtítulos en el idioma que aprendes o elige arriba el lector de IA.</string>
+    <string name="note_letters">El lector del teléfono no conoce estas letras (%1$s). Activa los subtítulos en otro idioma o elige el lector de IA en la pestaña Inicio de Subtwin.</string>
     <string name="ocr_ai_no_model">Este lector necesita un modelo de IA. Elige uno en la pestaña Traducción.</string>
     <string name="status_paused">Subtwin está en pausa</string>
 </resources>
