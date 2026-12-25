@@ -134,6 +134,8 @@
     <string name="sw_third">Traducir a mi idioma cuando los subtítulos no están en ninguno de mis idiomas</string>
     <string name="third_hint">Por ejemplo, solo subtítulos en inglés mientras aprendes chino: chino arriba y tu idioma abajo. Cada línea se traduce entonces dos veces, así que el coste (con un modelo de IA de pago) y el retraso pueden aumentar. Desactivado: abajo queda el idioma de los subtítulos. El panel muestra la misma casilla cuando pasa esto.</string>
     <string name="third_check">Traducir a mi idioma (%1$s)</string>
+    <string name="note_third">Los subtítulos no están en ningún idioma de tu par (%1$s, %2$s), así que cada línea se traduce dos veces. Elige subtítulos en uno de los dos si los hay.</string>
+    <string name="note_third_paid">Tu proveedor de IA puede cobrarte el doble.</string>
     <string name="note_no_subs">No se encontraron subtítulos. Activa los subtítulos en la app de vídeo (por ejemplo, Audio y subtítulos en Netflix): Subtwin los lee de la pantalla y no puede añadirlos.</string>
     <string name="note_no_subs_yt">No se encontraron subtítulos. Toca CC en el reproductor de YouTube para activarlos: Subtwin los lee de la pantalla y no puede añadirlos.</string>
     <string name="voice_fallback">%1$s no respondió (%2$s). Por ahora lee la voz de tu teléfono, y Subtwin vuelve a probar %1$s en un minuto.</string>

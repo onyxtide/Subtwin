@@ -126,6 +126,8 @@ tts_phone|Les veus del teu telèfon (gratis)
 sw_third|Tradueix al meu idioma quan els subtítols no estiguin en cap dels meus idiomes
 third_hint|Per exemple, només subtítols en anglès mentre apreneu xinès: xinès a la part superior i el vostre idioma a sota. A continuació, cada línia es tradueix dues vegades, de manera que el cost (amb un model d'IA de pagament) i el retard poden augmentar. Desactivat: l'idioma dels subtítols es manté a continuació. El tauler mostra el mateix quadre quan això succeeix.
 third_check|Tradueix al meu idioma (%1$s)
+note_third|Els subtítols no són en cap llengua de la teva parella (%1$s, %2$s), així que cada línia es tradueix dues vegades. Tria subtítols en una de les dues si n'hi ha.
+note_third_paid|El teu proveïdor d'IA et pot cobrar el doble.
 note_no_subs|No s'han trobat subtítols. Activa els subtítols a l'aplicació de vídeo (per exemple, Àudio i subtítols a Netflix): Subtwin els llegeix des de la pantalla i no els pot afegir.
 note_no_subs_yt|No s'han trobat subtítols. Toqueu CC al reproductor de YouTube per activar-los: Subtwin els llegeix des de la pantalla i no els pot afegir.
 voice_fallback|%1$s no ha respost (%2$s). De moment, la veu del teu telèfon es llegeix i Subtwin torna a provar %1$s d'aquí a un minut.

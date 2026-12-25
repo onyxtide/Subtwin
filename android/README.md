@@ -62,7 +62,8 @@ when the app crashed, where. Nothing is sent by itself.
   extension's `translit.js`, checked against it by a unit test). Words it cannot
   read alone (Japanese kanji, Thai...) get Google's reading for the line. Drag it up or down; it remembers the place for
   upright and fullscreen (Reset panel position puts it back). Pinch it to make it
-  bigger or smaller (text size and width together; also in Settings). The background
+  bigger or smaller (text size and width together; also in Settings, where every
+  size slider has a minus and a plus button). Both lines grow together. The background
   opacity is adjustable; below 60% the text gets a shadow. The panel shows only
   while a supported video app is in front: system windows such as the screenshot
   toolbar or the notification shade do not hide it.
@@ -73,7 +74,11 @@ when the app crashed, where. Nothing is sent by itself.
   Chinese): your line is a second translation of them, or, with the switch in
   Languages or the box on the panel off, the subtitle text itself (one
   translation instead of two, cheaper and faster with a paid AI model). The box
-  shows on the panel only when this happens.
+  shows on the panel only when this happens. With both translations on, the panel
+  says once per app and evening that each line is translated twice and that a paid
+  AI provider may charge double.
+- Subtitles in your own language: your line is there at once, and the language you
+  learn comes above it when its translation arrives.
 - No subtitle for 15 seconds while a video plays: the panel says to turn
   subtitles on in the video app (CC in YouTube), since Subtwin reads them from
   the screen and cannot add them. Not while the video is paused, and only after
@@ -156,9 +161,14 @@ when the app crashed, where. Nothing is sent by itself.
   list of voices) and a China / Global switch where a provider has both. xAI, Gemini
   and OpenAI need their key only once for translation and voice. A separate AI
   model can be picked for word cards. Keys stay in the app's private storage.
-  OpenAI GPT-5 and GPT-6 are asked for no reasoning (GPT-OSS for low), and a
-  field a server refuses is dropped and remembered for that model, as in the
-  extension.
+  Models that think before they answer are asked to think as little as they can
+  (`Thinking.kt`: reasoning effort or the provider's own switch, for OpenAI, Gemini,
+  Grok, DeepSeek, Kimi, GLM, Qwen, Doubao, SiliconFlow and OpenRouter), and a field a
+  server refuses is stepped down or dropped and remembered for that model.
+  An answer in the wrong language (another script, the line given back, or English
+  or the line's own language according to the phone's language reader) is asked for
+  once more in stronger words; after that the line counts as failed, and the
+  stand-in translator takes it.
   As in extension 1.8.5, the own-key engines (AI models, DeepL) also get the
   up to three lines before, with the translations they got in the same
   language, so pronouns, formality and names stay consistent (nothing after a

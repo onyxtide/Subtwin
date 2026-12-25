@@ -126,6 +126,8 @@ tts_phone|Puhelimesi omat äänet (ilmainen)
 sw_third|Käännä minun kielelleni, kun tekstitykset eivät ole kummallakaan kielelläni
 third_hint|Esimerkiksi vain englanninkieliset tekstitykset, kun opit kiinaa: kiina päällä ja kielesi alla. Jokainen rivi käännetään sitten kahdesti, joten kustannukset (maksullisella tekoälymallilla) ja viive voivat nousta. Pois päältä: tekstitysten oma kieli jää alle. Paneeli näyttää saman ruudun, kun tämä tapahtuu.
 third_check|Käännä omalle kielelleni (%1$s)
+note_third|Tekstitys ei ole kummallakaan kieliparisi kielellä (%1$s, %2$s), joten jokainen rivi käännetään kahdesti. Valitse tekstitys jommallakummalla kielellä, jos sellainen on.
+note_third_paid|Tekoälypalvelusi voi veloittaa kaksinkertaisesti.
 note_no_subs|Tekstityksiä ei löytynyt. Ota tekstitykset käyttöön videosovelluksessa (esimerkiksi Ääni ja tekstitykset kohteessa Netflix): Subtwin lukee ne näytöltä eikä voi lisätä niitä.
 note_no_subs_yt|Tekstityksiä ei löytynyt. Napauta CC käyttäjän YouTube soittimessa ottaaksesi ne käyttöön: Subtwin lukee ne näytöltä eikä voi lisätä niitä.
 voice_fallback|%1$s ei vastannut (%2$s). Puhelimesi oma ääni lukee toistaiseksi, ja Subtwin yrittää %1$s uudelleen minuutin kuluttua.

@@ -126,6 +126,8 @@ tts_phone|Suara telefon anda sendiri (percuma)
 sw_third|Terjemah ke dalam bahasa saya apabila sari kata bukan dalam bahasa saya
 third_hint|Contohnya hanya sari kata Inggeris semasa anda belajar bahasa Cina: Bahasa Cina di atas dan bahasa anda di bawah. Setiap baris kemudian diterjemahkan dua kali, jadi kos (dengan model AI berbayar) dan kelewatan mungkin meningkat. Mati: bahasa sari kata sendiri kekal di bawah. Panel menunjukkan kotak yang sama apabila ini berlaku.
 third_check|Terjemah ke dalam bahasa saya (%1$s)
+note_third|Sari kata bukan dalam mana-mana bahasa pasangan anda (%1$s, %2$s), jadi setiap baris diterjemahkan dua kali. Pilih sari kata dalam salah satu daripadanya jika ada.
+note_third_paid|Penyedia AI anda mungkin mengenakan caj dua kali ganda.
 note_no_subs|Tiada sari kata ditemui. Hidupkan sari kata dalam apl video (contohnya Audio & Sari kata dalam Netflix): Subtwin membacanya dari skrin dan tidak boleh menambahkannya.
 note_no_subs_yt|Tiada kapsyen ditemui. Ketik CC dalam pemain YouTube untuk menghidupkannya: Subtwin membacanya dari skrin dan tidak boleh menambahkannya.
 voice_fallback|%1$s tidak menjawab (%2$s). Suara telefon anda sendiri dibaca buat masa ini dan Subtwin mencuba %1$s sekali lagi dalam satu minit.

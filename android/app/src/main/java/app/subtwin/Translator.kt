@@ -372,7 +372,7 @@ class Translator(private val prefs: Prefs) {
     }
 
     private fun engine(p: Providers.Tr, text: String, to: String, from: String?, ctx: List<Ctx>): String = when (p.kind) {
-        "llm" -> llmTranslate(p, text, to, cleanContext(ctx, text)).ifBlank { throw IllegalStateException("${p.name}: empty answer") }
+        "llm" -> llmLine(p, text, to, from, cleanContext(ctx, text)).ifBlank { throw IllegalStateException("${p.name}: empty answer") }
         "deepl" -> deepl(p, text, to, cleanContext(ctx, text))
         "device" -> OnDevice.translate(text, from ?: throw IllegalStateException("language not recognised"), to)
         else -> googleOrPhone(text, to, from)
@@ -577,39 +577,33 @@ class Translator(private val prefs: Prefs) {
         RegexOption.IGNORE_CASE,
     )
 
-    /** Request fields a server refused for one model: no temperature, or another effort ("" = none sent). */
-    private data class ParamFix(val noTemp: Boolean = false, val effort: String? = null)
+    /**
+     * What a server refused for one model: no temperature, another effort ("" = none
+     * sent), no switch for thinking.
+     */
+    private data class ParamFix(val noTemp: Boolean = false, val effort: String? = null, val noSwitch: Boolean = false)
     private val paramFix = java.util.concurrent.ConcurrentHashMap<String, ParamFix>()
 
-    /**
-     * OpenAI's reasoning models think before every answer unless told not to: seconds
-     * per line, and the answer can run out of tokens while still thinking. GPT-5.1 and
-     * later (GPT-6 too) take "none", the first GPT-5 models "minimal". GPT-OSS (Groq
-     * and others) takes "low". Anything else gets no field; [fixFor] corrects a guess.
-     */
-    private fun defaultEffort(base: String, model: String): String {
-        val id = model.substringAfterLast('/')
-        if (base.contains("api.openai.com")) {
-            if (Regex("^gpt-(5\\.\\d|6)").containsMatchIn(id)) return "none"
-            if (Regex("^gpt-5(-|$)").containsMatchIn(id)) return "minimal"
-            // o1 / o3 / o4-mini think by default and can spend the whole token budget on it.
-            if (Regex("^o[1-9]").containsMatchIn(id)) return "low"
-            return ""
-        }
-        return if (model.contains("gpt-oss", ignoreCase = true)) "low" else ""
-    }
-
     private fun chatBody(
-        base: String, model: String, system: String, user: String, maxTokens: Int, fix: ParamFix, p: Providers.Tr,
-        image: String? = null,
+        base: String, model: String, system: String, user: String, maxTokens: Int, fix: ParamFix, image: String? = null,
     ): JSONObject {
         val body = JSONObject().put("model", model)
-        val effort = fix.effort ?: defaultEffort(base, model)
-        if (effort.isNotEmpty()) body.put("reasoning_effort", effort)
+        val quick = Thinking.quick(base, model)
+        val effort = fix.effort ?: quick.effort
+        if (effort.isNotEmpty()) {
+            if (base.contains("openrouter.ai")) body.put("reasoning", JSONObject().put("effort", effort))
+            else body.put("reasoning_effort", effort)
+        }
+        when (quick.switch.takeIf { !fix.noSwitch }) {
+            "thinking" -> body.put("thinking", JSONObject().put("type", "disabled"))
+            "enable_thinking" -> body.put("enable_thinking", false)
+        }
         // OpenAI's reasoning models (any route: OpenAI, OpenRouter, custom) take only
         // the newer token field.
         val reasoning = Regex("^(gpt-5|gpt-6|o[1-9])").containsMatchIn(model.substringAfterLast('/'))
-        body.put(if (reasoning) "max_completion_tokens" else "max_tokens", maxTokens)
+        // Thinking counts against this ceiling: 400 could be spent before the first word of the answer.
+        val room = if (quick.thinks || (effort.isNotEmpty() && effort != "none")) maxOf(maxTokens, 2000) else maxTokens
+        body.put(if (reasoning) "max_completion_tokens" else "max_tokens", room)
         if (!fix.noTemp && !(reasoning && effort != "none")) body.put("temperature", 0.2)
         body.put(
             "messages", JSONArray()
@@ -618,8 +612,6 @@ class Translator(private val prefs: Prefs) {
                     .put(JSONObject().put("type", "text").put("text", user))
                     .put(JSONObject().put("type", "image_url").put("image_url", JSONObject().put("url", "data:image/jpeg;base64,$image")))))
         )
-        // DashScope "flash" models think by default, which triples latency.
-        if (p.id == "qwen") body.put("enable_thinking", false)
         return body
     }
 
@@ -628,8 +620,10 @@ class Translator(private val prefs: Prefs) {
         if (Regex("temperature", RegexOption.IGNORE_CASE).containsMatchIn(detail) && body.has("temperature")) {
             return fix.copy(noTemp = true)
         }
-        if (Regex("reasoning[_ ]?effort", RegexOption.IGNORE_CASE).containsMatchIn(detail) && body.has("reasoning_effort")) {
-            return fix.copy(effort = if (body.str("reasoning_effort") == "none") "minimal" else "")
+        if (Regex("reasoning|thinking|effort", RegexOption.IGNORE_CASE).containsMatchIn(detail)) {
+            val sent = body.str("reasoning_effort").ifEmpty { body.optJSONObject("reasoning")?.str("effort").orEmpty() }
+            if (sent.isNotEmpty()) return fix.copy(effort = Thinking.next(sent))
+            if (body.has("thinking") || body.has("enable_thinking")) return fix.copy(noSwitch = true)
         }
         return null
     }
@@ -650,14 +644,14 @@ class Translator(private val prefs: Prefs) {
         // it, and the answer is kept for this model: one extra round trip once, not one
         // per line (as the extension's llmParamFix).
         var res: JSONObject? = null
-        for (attempt in 0..2) {
+        for (attempt in 0..4) {
             val fix = paramFix[fixKey] ?: ParamFix()
-            val body = chatBody(b, model, system, user, maxTokens, fix, p, image)
+            val body = chatBody(b, model, system, user, maxTokens, fix, image)
             try {
                 res = Net.json("$b/chat/completions", body, headers(p))
                 break
             } catch (e: Net.HttpError) {
-                val next = if (e.code == 400 && attempt < 2) fixFor(e.body, body, fix) else null
+                val next = if ((e.code == 400 || e.code == 422) && attempt < 4) fixFor(e.body, body, fix) else null
                 if (next == null) throw e
                 paramFix[fixKey] = next
             }
@@ -699,16 +693,54 @@ class Translator(private val prefs: Prefs) {
         }
     }
 
-    private fun llmTranslate(p: Providers.Tr, text: String, to: String, ctx: List<Ctx>): String = llmCall(
-        p,
-        "You translate subtitles for a language learner. Translate the user's line into ${Langs.en(to)}. " +
-            "Keep it natural and short, keep names as they are. Output only the translation, no notes. " +
-            "Never use em dashes.\n" + SOURCE_RULES + contextBlock(ctx, Langs.en(to)),
-        text,
-        // Quotation marks that belong to the line stay (quoted speech); ones the model
-        // put around its answer go.
-        keepQuotes = text.trim().let { it.startsWith('"') && it.endsWith('"') },
-    )
+    /** What the phone's language reader is sure an answer is written in; set by the panel. */
+    var readLang: ((String) -> String?)? = null
+    /** Models ("id|model|to") that needed the stricter words once: they get them from the start. */
+    private val strictFor = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * A small model now and then answers in a language of its own choice: the line comes
+     * back as it was, or in your language when the one you learn was asked for, and the
+     * panel then showed one line, or a pair nobody chose. Such an answer is asked for once
+     * more, in stronger words; after that it counts as failed (see [translate]).
+     */
+    private fun llmLine(p: Providers.Tr, text: String, to: String, from: String?, ctx: List<Ctx>): String {
+        val key = "${p.id}|${prefs.model(p.id)}|$to"
+        val first = llmTranslate(p, text, to, from, ctx, strict = key in strictFor)
+        if (!Logic.wrongLanguage(first, text, from, to, readLang?.invoke(first))) return first
+        SubtwinService.dlog("${p.name}: answer not in $to, asked again")
+        val second = try {
+            llmTranslate(p, text, to, from, emptyList(), strict = true)
+        } catch (e: Exception) {
+            if (Net.current.get()?.cancelled == true || e is InterruptedException) throw e
+            ""
+        }
+        if (second.isNotBlank() && !Logic.wrongLanguage(second, text, from, to)) {
+            strictFor.add(key)
+            return second
+        }
+        // Only the language reader doubted it: better than no line.
+        if (!Logic.wrongLanguage(first, text, from, to)) return first
+        throw IllegalStateException("${p.name} (${prefs.model(p.id)}) did not answer in ${Langs.en(to)}")
+    }
+
+    private fun llmTranslate(p: Providers.Tr, text: String, to: String, from: String?, ctx: List<Ctx>, strict: Boolean): String {
+        val lang = Langs.en(to)
+        return llmCall(
+            p,
+            "You translate subtitles for a language learner. Translate the user's line into $lang. " +
+                (if (from != null) "The line is most likely in ${Langs.en(from)}. " else "") +
+                "Write $lang and no other language. " +
+                "Keep it natural and short, keep names as they are. Output only the translation, no notes. " +
+                "Never use em dashes.\n" + SOURCE_RULES + contextBlock(ctx, lang) +
+                (if (strict) "\nIMPORTANT: earlier answers were not in $lang. Every word except names must be in $lang, whatever language the line is in." else ""),
+            // Said again next to the line: small models hold on to what they read last.
+            "Translate into $lang:\n$text",
+            // Quotation marks that belong to the line stay (quoted speech); ones the model
+            // put around its answer go.
+            keepQuotes = text.trim().let { it.startsWith('"') && it.endsWith('"') },
+        )
+    }
 
     private fun deepl(p: Providers.Tr, text: String, to: String, ctx: List<Ctx> = emptyList()): String {
         val key = prefs.key(p.id)

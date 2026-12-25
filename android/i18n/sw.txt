@@ -126,6 +126,8 @@ tts_phone|Sauti za simu yako mwenyewe (bila malipo)
 sw_third|Tafsiri katika lugha yangu wakati manukuu hayapo katika mojawapo ya lugha zangu
 third_hint|Kwa mfano manukuu ya Kiingereza pekee huku unajifunza Kichina: Kichina juu na lugha yako hapa chini. Kisha kila mstari hutafsiriwa mara mbili, hivyo gharama (na mfano wa kulipwa wa AI) na kuchelewa kunaweza kuongezeka. Imezimwa: lugha ya manukuu yenyewe inasalia hapa chini. Paneli inaonyesha kisanduku sawa wakati hii inafanyika.
 third_check|Tafsiri kwa lugha yangu (%1$s)
+note_third|Manukuu hayako katika lugha yoyote ya jozi yako (%1$s, %2$s), kwa hivyo kila mstari unatafsiriwa mara mbili. Chagua manukuu katika moja ya hizo mbili kama yapo.
+note_third_paid|Mtoa huduma wako wa AI anaweza kukutoza mara mbili.
 note_no_subs|Hakuna manukuu yaliyopatikana. Washa manukuu katika programu ya video (kwa mfano Sauti na Manukuu katika Netflix): Subtwin huyasoma kutoka kwenye skrini na hawezi kuyaongeza.
 note_no_subs_yt|Hakuna manukuu yaliyopatikana. Gusa CC katika kichezaji cha YouTube ili kukiwasha: Subtwin anazisoma kutoka kwenye skrini na hawezi kuziongeza.
 voice_fallback|%1$s hakujibu (%2$s). Sauti ya simu yako yenyewe inasomeka kwa sasa, na Subtwin inajaribu %1$s tena baada ya dakika moja.

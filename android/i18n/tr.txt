@@ -126,6 +126,8 @@ tts_phone|Telefonunun kendi sesleri (ücretsiz)
 sw_third|Altyazılar dillerimin hiçbirinde değilse benim dilime çevir
 third_hint|Örneğin Çince öğrenirken yalnızca İngilizce altyazı varsa: üstte Çince, altta senin dilin. Bu durumda her satır iki kez çevrilir, bu yüzden maliyet (ücretli bir yapay zekâ modeliyle) ve gecikme artabilir. Kapalı: altta altyazının kendi dili kalır. Bu olduğunda panelde de aynı kutu görünür.
 third_check|Benim dilime çevir (%1$s)
+note_third|Altyazılar dil çiftinizdeki dillerden (%1$s, %2$s) hiçbirinde değil, bu yüzden her satır iki kez çevriliyor. Varsa bu ikisinden birindeki altyazıları seçin.
+note_third_paid|Yapay zeka sağlayıcınız iki kat ücret alabilir.
 note_no_subs|Altyazı bulunamadı. Video uygulamasında altyazıları aç (örneğin Netflix'te Ses ve Altyazılar): Subtwin onları ekrandan okur, kendisi ekleyemez.
 note_no_subs_yt|Altyazı bulunamadı. Açmak için YouTube oynatıcısında CC'ye dokun: Subtwin onları ekrandan okur, kendisi ekleyemez.
 voice_fallback|%1$s yanıt vermedi (%2$s). Şimdilik telefonunun sesi okuyor; Subtwin bir dakika sonra %1$s'i yeniden dener.

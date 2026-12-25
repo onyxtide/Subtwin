@@ -175,4 +175,32 @@ class SettingsTest {
         assertTrue(sent.getStringExtra(android.content.Intent.EXTRA_TEXT)!!.endsWith(link))
         c.pause().stop().destroy()
     }
+
+    /** Both lines grow together, a tap at a time. */
+    @Test
+    fun plusAndMinusGrowBothLines() {
+        prefs().textSize = 20
+        val c = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val a = c.get()
+        tap(a, a.getString(R.string.tab_start))
+        tap(a, a.getString(R.string.sec_place))
+        val panel = views(page(a)).filterIsInstance<OverlayView>().last()
+        fun size(paint: String): Float {
+            panel.measure(View.MeasureSpec.makeMeasureSpec(1000, View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+            return (OverlayView::class.java.getDeclaredField(paint).apply { isAccessible = true }.get(panel) as android.graphics.Paint).textSize
+        }
+        fun press(sign: String) {
+            views(page(a)).first { it.contentDescription == "${a.getString(R.string.text_size)} $sign" }.performClick()
+            idle()
+        }
+        val learn = size("learnP")
+        val mine = size("mineP")
+        repeat(5) { press("+") }
+        assertEquals(25, prefs().textSize)
+        assertEquals(1.25f, size("learnP") / learn, 0.01f)
+        assertEquals(1.25f, size("mineP") / mine, 0.01f)
+        repeat(20) { press("\u2212") }
+        assertEquals(12, prefs().textSize)
+        c.pause().stop().destroy()
+    }
 }

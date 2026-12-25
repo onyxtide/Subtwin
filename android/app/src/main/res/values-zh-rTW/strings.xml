@@ -134,6 +134,8 @@
     <string name="sw_third">當字幕不是我的語言時，翻譯成我的語言</string>
     <string name="third_hint">例如，當您學習中文時，只有英文字幕：中文在上面，您的語言在下面。每行都會翻譯兩次，因此成本（使用付費人工智慧模型）和延遲可能會增加。關閉：字幕本身的語言保留在下方。發生這種情況時，面板會顯示相同的框框。</string>
     <string name="third_check">翻譯成我的語言 (%1$s)</string>
+    <string name="note_third">字幕不是您語言組合中的任何一種語言（%1$s、%2$s），因此每行會翻譯兩次。如果有這兩種語言之一的字幕，請選擇它。</string>
+    <string name="note_third_paid">您的 AI 服務商可能會收取雙倍費用。</string>
     <string name="note_no_subs">沒有找到字幕。在視訊應用程式中開啟字幕（例如 Netflix 中的音訊和字幕）：Subtwin 從螢幕讀取字幕，但無法新增字幕。</string>
     <string name="note_no_subs_yt">沒有找到字幕。在 YouTube 的播放器中點按 CC 將其開啟：Subtwin 從螢幕上讀取它們，但無法新增它們。</string>
     <string name="voice_fallback">%1$s沒有回答(%2$s)。您手機自己的語音現在會朗讀，並在一分鐘後Subtwin再次嘗試%1$s。</string>

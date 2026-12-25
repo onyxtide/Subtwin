@@ -134,6 +134,8 @@
     <string name="sw_third">Terjemahkan ke dalam bahasa saya jika subtitle tidak ada dalam bahasa saya</string>
     <string name="third_hint">Misalnya hanya teks bahasa Inggris saat Anda belajar bahasa Mandarin: Bahasa Mandarin di atas dan bahasa Anda di bawah. Setiap baris kemudian diterjemahkan dua kali, sehingga biaya (dengan model AI berbayar) dan penundaan mungkin meningkat. Mati: bahasa subtitle tetap di bawah. Panel menampilkan kotak yang sama ketika hal ini terjadi.</string>
     <string name="third_check">Terjemahkan ke dalam bahasa saya (%1$s)</string>
+    <string name="note_third">Subtitle tidak dalam salah satu bahasa pasangan Anda (%1$s, %2$s), jadi setiap baris diterjemahkan dua kali. Pilih subtitle dalam salah satunya jika ada.</string>
+    <string name="note_third_paid">Penyedia AI Anda mungkin mengenakan biaya dua kali lipat.</string>
     <string name="note_no_subs">Tidak ada subtitle yang ditemukan. Mengaktifkan subtitel di aplikasi video (misalnya Audio &amp; Subtitel di Netflix): Subtwin membacanya dari layar dan tidak dapat menambahkannya.</string>
     <string name="note_no_subs_yt">Tidak ada keterangan yang ditemukan. Ketuk CC di pemutar YouTube untuk menyalakannya: Subtwin membacanya dari layar dan tidak dapat menambahkannya.</string>
     <string name="voice_fallback">%1$s tidak menjawab (%2$s). Saat ini, suara ponsel Anda berbunyi, dan Subtwin mencoba %1$s lagi dalam satu menit.</string>
