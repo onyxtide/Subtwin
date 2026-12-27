@@ -1268,10 +1268,11 @@ function showSection(name) {
 // asked for and given back here, and background.js follows it.
 const READY_SITES = [
   ["youtube", "YouTube"], ["netflix", "Netflix"], ["prime", "Prime Video"], ["disney", "Disney+"],
-  ["crunchyroll", "Crunchyroll"], ["vimeo", "Vimeo"], ["bilibili", "bilibili"]
+  ["hbomax", "HBO Max"], ["crunchyroll", "Crunchyroll"], ["vimeo", "Vimeo"], ["bilibili", "bilibili"]
 ];
-const SITE_HOW = { x: "siteHowOwn", facebook: "siteHowOwn", instagram: "siteHowPicture" };
+const SITE_HOW = { prime: "siteHowPrime", x: "siteHowOwn", facebook: "siteHowOwn", instagram: "siteHowPicture" };
 const SITE_HOW_TEXT = {
+  siteHowPrime: "Hides Prime Video's own captions while Subtwin is active. If double subtitles still appear on a title, set subtitle text and background opacity to 0% in Prime Video's subtitle settings.",
   siteHowPlayer: "Reads the subtitles the player shows. Turn them on in the player first.",
   siteHowOwn: "Uses the video's own captions. Captions inside the picture can be read too, from the player menu.",
   siteHowPicture: "Reads captions inside the picture. Turn that on in the player menu."
@@ -1328,7 +1329,7 @@ function paintSites() {
 }
 function initSites() {
   for (const [id, name] of READY_SITES) {
-    const { li, box } = siteRow(id, name, "");
+    const { li, box } = siteRow(id, name, SITE_HOW[id] || "");
     box.addEventListener("change", () => siteOffSet(id, !box.checked));
     readyBoxes.set(id, box);
     $("sitesAlways").appendChild(li);

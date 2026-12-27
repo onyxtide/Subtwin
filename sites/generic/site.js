@@ -1,5 +1,5 @@
 // sites/generic/site.js: one adapter for the sites that need no player
-// scripting of their own: bilibili, Vimeo, Prime Video and Disney+. Same
+// scripting of their own: bilibili, Vimeo, Prime Video, Disney+ and HBO Max. Same
 // contract as sites/youtube/site.js (globalThis.DS_SITE). The per-site
 // differences (which pages play a video, where the site draws its own
 // subtitles, the title) are the table below; the page-side half is
@@ -11,6 +11,7 @@
 //   Vimeo     the clip's text tracks (inject.js), else its caption layer
 //   Prime     the player's own subtitle layer, read as it shows each line
 //   Disney+   the player's own subtitle layer, read as it shows each line
+//   HBO Max   the player's own subtitle layer, read as it shows each line
 // The site's class names are not a public API and change: every lookup has
 // a fallback that needs only the <video> element.
 (() => {
@@ -55,7 +56,9 @@
         if (!playing) return "";
         return m ? m[1] : (location.pathname || "player");
       },
-      captions: [".atvwebplayersdk-captions-text", ".atvwebplayersdk-captions-overlay span"],
+      captions: [".atvwebplayersdk-captions-text", ".atvwebplayersdk-captions-overlay span",
+        ".atvwebplayersdk-captions-overlay", "[class*='atvwebplayersdk-captions-text']",
+        "[class*='timedText']", "[class*='TimedText']"],
       title: [".atvwebplayersdk-title-text", "h1[data-automation-id='title']", "h1"],
       titleTail: /^(?:Prime Video|Amazon\.[a-z.]+)\s*:\s*|\s*[|:-]\s*Prime Video$/,
     },
@@ -69,6 +72,22 @@
         "[class*='subtitle-renderer-cue']", ".TimedTextOverlay"],
       title: [".title-field", "[data-testid='title']", "h1"],
       titleTail: /\s*[|-]\s*Disney\+$/,
+    },
+    {
+      id: "hbomax", name: "HBO Max", drm: true, match: /(^|\.)(hbomax|max)\.com$/,
+      videoId() {
+        const m = /\/(?:video\/)?watch\/([\w/-]+)/.exec(location.pathname);
+        if (m) return m[1].replace(/\/+$/, "");
+        const hasPlayingVideo = deepAll("video", true).some((v) => {
+          const r = v.getBoundingClientRect();
+          return r.width > 120 && r.height > 60;
+        });
+        return hasPlayingVideo ? (location.pathname.replace(/\/+$/, "") || "player") : "";
+      },
+      captions: ['[data-testid="caption_renderer_overlay"]', '[class*="CaptionWindow"]',
+        '[class*="CueBoxContainer"]', ".shaka-text-container"],
+      title: ['[data-testid="player-ux-asset-title"]', '[data-testid="title"]', "h1"],
+      titleTail: /\s*[|•-]\s*(?:HBO\s*)?Max$/i,
     },
   ];
   const S = SITES.find((s) => s.match.test(host));
@@ -105,6 +124,54 @@
     return out;
   }
 
+  const DEEP_SHADOW = S.id === "disney" || S.id === "hbomax" || S.id === "prime";
+  const HIDE_NATIVE_CSS = ":host-context(html.ytds-active) [data-ytds-native] { " +
+    "opacity: 0 !important; color: transparent !important; background: transparent !important; " +
+    "text-shadow: none !important; pointer-events: none !important; }";
+  const styledRoots = new WeakSet();
+  function ensureShadowHideStyle(root) {
+    if (!root || !(root instanceof ShadowRoot) || styledRoots.has(root)) return;
+    styledRoots.add(root);
+    try {
+      const st = document.createElement("style");
+      st.setAttribute("data-ytds-hide", "");
+      st.textContent = HIDE_NATIVE_CSS;
+      root.appendChild(st);
+    } catch (_e) { /* ignore */ }
+  }
+  function markNativeCaption(el) {
+    if (!el || (S.id !== "prime" && S.id !== "disney" && S.id !== "hbomax")) return;
+    if (!document.documentElement.classList.contains("ytds-active")) return;
+    const mark = (node) => {
+      if (!node || node.id === "ytds-overlay" || (node.closest && node.closest("#ytds-overlay"))) return;
+      if (node.querySelector && node.querySelector("video, #ytds-overlay")) return;
+      if (!node.hasAttribute("data-ytds-native")) node.setAttribute("data-ytds-native", "");
+      const root = node.getRootNode && node.getRootNode();
+      if (root instanceof ShadowRoot) ensureShadowHideStyle(root);
+    };
+    mark(el);
+    let cur = el.parentElement;
+    for (let up = 0; cur && up < 3 && cur !== document.body && cur !== document.documentElement; up++, cur = cur.parentElement) {
+      const tag = (typeof cur.className === "string" ? cur.className : "") + " " +
+        (cur.id || "") + " " + (cur.getAttribute && (cur.getAttribute("data-testid") || "") || "");
+      if (/caption|subtitle|timedtext/i.test(tag)) mark(cur);
+    }
+  }
+  function nativeStillVisible() {
+    if (S.id !== "prime" || !document.documentElement.classList.contains("ytds-active")) return false;
+    const els = deepAll("[data-ytds-native]", DEEP_SHADOW);
+    for (const el of els) {
+      if (!el.isConnected || el.id === "ytds-overlay" || (el.closest && el.closest("#ytds-overlay"))) continue;
+      if (!(el.textContent || "").trim()) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height <= 4 || r.width <= 4) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none") continue;
+      if (parseFloat(cs.opacity) > 0.05) return true;
+    }
+    return false;
+  }
+
   function videoId() { try { return S.videoId() || ""; } catch (_e) { return ""; } }
   function isVideoPage() { return !!videoId(); }
   // The video being watched: the largest one with a picture (Prime keeps a
@@ -112,7 +179,7 @@
   function getVideo() {
     if (!isVideoPage()) return null;
     let best = null, area = 0;
-    for (const v of deepAll("video", S.id === "disney")) {
+    for (const v of deepAll("video", DEEP_SHADOW)) {
       const r = v.getBoundingClientRect();
       const a = r.width * r.height;
       if (a > area && r.width > 80 && r.height > 45) { best = v; area = a; }
@@ -143,27 +210,54 @@
     }
     return best;
   }
-  function textNoRuby(el) {
-    if (!el.querySelector || !el.querySelector("rt, rp")) return el.textContent || "";
-    const c = el.cloneNode(true);
-    c.querySelectorAll("rt, rp").forEach((n) => n.remove());
-    return c.textContent || "";
+  function boxText(el) {
+    let out = "";
+    const walk = (n) => {
+      if (n.nodeType === 3) { out += n.data; return; }
+      if (n.nodeType !== 1 || /^(RT|RP|SCRIPT|STYLE)$/.test(n.tagName) || n.id === "ytds-overlay") return;
+      if (n.tagName === "BR") { out += "\n"; return; }
+      const cs = getComputedStyle(n);
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+      const own = cs.display !== "inline" && cs.display !== "contents";
+      if (own) out += "\n";
+      for (const c of n.childNodes) walk(c);
+      if (own) out += "\n";
+    };
+    walk(el);
+    const T = globalThis.__dsSubText;
+    return T && T.cleanLine ? T.cleanLine(out) : out.replace(/\s+/g, " ").trim();
+  }
+  function fromTracks(v) {
+    const T = globalThis.__dsSubText;
+    if (!v || !T) return "";
+    const parts = [];
+    for (const tr of Array.from(v.textTracks || [])) {
+      if (tr.mode !== "showing" || !/^(subtitles|captions|)$/.test(tr.kind || "")) continue;
+      for (const c of Array.from(tr.activeCues || [])) {
+        const t = T.cleanLine(T.decode(T.stripCueMarkup(c.text)));
+        if (t && parts.indexOf(t) < 0) parts.push(t);
+      }
+    }
+    return parts.join(" ");
   }
   // The site's own subtitle layer (hidden by site.css while we are active,
   // still readable). One selector wins: the first that shows any text.
   function readNativeCaption() {
     for (const sel of S.captions) {
-      const els = deepAll(sel, S.id === "disney");
+      const els = deepAll(sel, DEEP_SHADOW);
       if (!els.length) continue;
       const parts = [];
       for (const el of els) {
         if (el.id === "ytds-overlay" || (el.closest && el.closest("#ytds-overlay"))) continue;
-        const t = textNoRuby(el).replace(/\s+/g, " ").trim();
-        if (t && parts[parts.length - 1] !== t) parts.push(t);
+        const t = boxText(el);
+        if (!t) continue;
+        markNativeCaption(el);
+        if (parts[parts.length - 1] !== t) parts.push(t);
       }
       if (parts.length) return parts.join(" ").trim();
     }
-    return "";
+    const v = getVideo();
+    return v ? fromTracks(v) : "";
   }
   function trackLang(trackId) {
     const i = String(trackId || "").lastIndexOf("|");
@@ -222,6 +316,7 @@
     controlsBar: () => null,
     toggleButtonHost,
     ccButton: () => null,
+    nativeStillVisible,
     trackLang,
     videoTitle,
     canonicalHref: () => location.origin + location.pathname + (S.id === "bilibili" && /[?&]p=\d/.test(location.search)

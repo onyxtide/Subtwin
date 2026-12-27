@@ -15,8 +15,6 @@
   "use strict";
   if (globalThis.__dsMoreSites) return;
   const list = [
-    { id: "hbomax", name: "HBO Max", url: "https://play.hbomax.com/", drm: true,
-      origins: ["https://*.hbomax.com/*"] },
     { id: "mubi", name: "MUBI", url: "https://mubi.com/", drm: true,
       origins: ["https://mubi.com/*"] },
     { id: "cinobo", name: "Cinobo", url: "https://cinobo.com/", drm: true,

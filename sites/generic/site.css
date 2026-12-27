@@ -1,15 +1,40 @@
-/* bilibili, Vimeo, Prime Video, Disney+: hide the site's own subtitle layer
-   while the overlay is active. Opacity, not display: the fallback still
+/* bilibili, Vimeo, Prime Video, Disney+, HBO Max: hide the site's own subtitle
+   layer while the overlay is active. Opacity, not display: the fallback still
    reads its text from the DOM. */
 html.ytds-active[data-ytds-site="bilibili"] .bpx-player-subtitle-wrap,
 html.ytds-active[data-ytds-site="bilibili"] .bili-subtitle-x-subtitle-panel,
 html.ytds-active[data-ytds-site="vimeo"] .vp-captions,
 html.ytds-active[data-ytds-site="prime"] .atvwebplayersdk-captions-overlay,
+html.ytds-active[data-ytds-site="prime"] .atvwebplayersdk-captions-text,
+html.ytds-active[data-ytds-site="prime"] [class*="atvwebplayersdk-captions"],
+html.ytds-active[data-ytds-site="prime"] [class*="timedText"],
+html.ytds-active[data-ytds-site="prime"] [class*="TimedText"],
 html.ytds-active[data-ytds-site="disney"] .hive-subtitle-renderer-wrapper,
 html.ytds-active[data-ytds-site="disney"] .dss-subtitle-renderer-wrapper,
-html.ytds-active[data-ytds-site="disney"] .TimedTextOverlay {
+html.ytds-active[data-ytds-site="disney"] .TimedTextOverlay,
+html.ytds-active[data-ytds-site="hbomax"] [data-testid="caption_renderer_overlay"],
+html.ytds-active[data-ytds-site="hbomax"] [class*="CaptionWindow"],
+html.ytds-active[data-ytds-site="hbomax"] [class*="CueBoxContainer"],
+html.ytds-active[data-ytds-site="hbomax"] .shaka-text-container,
+html.ytds-active[data-ytds-site] [data-ytds-native] {
   opacity: 0 !important;
+  color: transparent !important;
+  background: transparent !important;
+  text-shadow: none !important;
   pointer-events: none !important;
+}
+html.ytds-active[data-ytds-site="prime"] video::-webkit-media-text-track-container,
+html.ytds-active[data-ytds-site="hbomax"] video::-webkit-media-text-track-container,
+html.ytds-active[data-ytds-site="disney"] video::-webkit-media-text-track-container {
+  opacity: 0 !important;
+}
+html.ytds-active[data-ytds-site="prime"] video::cue,
+html.ytds-active[data-ytds-site="hbomax"] video::cue,
+html.ytds-active[data-ytds-site="disney"] video::cue {
+  opacity: 0 !important;
+  color: transparent !important;
+  background: transparent !important;
+  text-shadow: none !important;
 }
 /* The overlay mounts beside the players' own control and click layers, so
    it sits above them; only the grips and words take the pointer. */

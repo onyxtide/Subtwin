@@ -15,7 +15,7 @@
 //      Facebook  the page's data lists an SRT file per language, the spoken
 //                one and Meta's own machine translations of it
 //      any site  a <track src> on the video element
-//    HBO Max, MUBI, Cinobo and MasterClass send theirs in pieces inside a
+//    MUBI, Cinobo and MasterClass send theirs in pieces inside a
 //    protected stream, so there (and wherever nothing turns up) "nocues" is
 //    posted and content.js reads the player's own subtitle layer as each line
 //    shows. Instagram has no subtitles to give: only the picture is left.
@@ -154,8 +154,7 @@
       const a = art && art.querySelector('a[href*="/reel/"], a[href*="/p/"]');
       id = (at(location.pathname) || at(a ? a.getAttribute("href") : "") || "v") + "." + n;
     } else {
-      const m = S.id === "hbomax" ? /\/(?:video\/)?watch\/([\w/-]+)/.exec(location.pathname)
-        : S.id === "mubi" ? /\/films\/([^/]+)\/(?:player|trailer)/.exec(location.pathname) : null;
+      const m = S.id === "mubi" ? /\/films\/([^/]+)\/(?:player|trailer)/.exec(location.pathname) : null;
       // Cinobo opens its player over whatever page it was on, and MasterClass
       // goes on to the next lesson in the same player: there the element says.
       return m ? m[1].replace(/\/+$/, "") : (location.pathname.replace(/\/+$/, "") || "/") + "~" + n;

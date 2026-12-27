@@ -335,7 +335,7 @@
   let cueEpoch = 0;          // bumped each (re)start/teardown; invalidates in-flight gtx
   const transCache = new Map(); // key `${videoId} ${idx}` (per-cue) or `${videoId} g${gIdx}` (group)
   const transInflight = new Set(); // in-flight gtx dedupe: cue idx (number) or "g"+gIdx (string)
-  const PREFETCH_AHEAD = 12;    // warm this many upcoming cues' gtx translations
+  const PREFETCH_AHEAD = 16;    // warm this many upcoming cues' gtx translations
   const ZERO_DUR_FLOOR_MS = 1000; // min visible window for a trailing zero-dur cue
   const ZERO_DUR_MAX_MS = 7000;   // longest a zero-dur cue holds before a gap
 
@@ -422,7 +422,7 @@
   const CTX_LINES = 3, CTX_GAP_MS = 20000;
   const MAX_GROUP_WORDS = 32;   // sentence cap (space-separated word count)
   const MAX_GROUP_CHARS = 280;  // second cap: CJK sources (no spaces) + URL safety
-  const PREFETCH_GROUPS = 4;    // ~28s lookahead at the measured ~7s/group
+  const PREFETCH_GROUPS = 8;    // deeper lookahead so translations land ahead of cues
   const GTX_FALLBACK_FAILS = 3; // network failures before auto falls back to tlang
   const PENDING_ELLIPSIS_MS = 400; // show "…" if the active group is still in flight
   const SENT_END_RE = /[.!?…。！？\u037e؟।]["'""''」』》】)）\]»]?\s*$/;
@@ -435,10 +435,18 @@
   // fallback (rendered-scrape) mode
   let pollTimer = null;
   let debounceTimer = null;
+  let fallbackObserver = null;
+  let fallbackObserved = null;
+  let fallbackRaf = 0;
   let lastSource = "";
   let lastTransSource = "";
   let lastReqToken = 0;
   const DEBOUNCE_MS = 450;
+  const PAIR_SYNC_MS = 320;
+  let pairSyncTimer = 0;
+  let pairHoldOrig = null;
+  let primeVisHits = 0;
+  let primeDoubleSaid = false;
 
   // subtitles read from the picture (ocr.js); see the OCR section below
   let ocr = null;               // the running reader, made on first use
@@ -1905,9 +1913,37 @@
     if (!sent) settle(null);
   }
 
+  function clearPairHold() {
+    if (pairSyncTimer) { clearTimeout(pairSyncTimer); pairSyncTimer = 0; }
+    pairHoldOrig = null;
+  }
+  function flushPairHold(showEllipsis) {
+    if (pairSyncTimer) { clearTimeout(pairSyncTimer); pairSyncTimer = 0; }
+    if (pairHoldOrig === null) return;
+    const held = pairHoldOrig;
+    pairHoldOrig = null;
+    setOriginal(held);
+    if (showEllipsis) setTranslation("…", "");
+  }
+  function armPairHold(origText) {
+    clearPairHold();
+    pairHoldOrig = origText;
+    pairSyncTimer = setTimeout(() => flushPairHold(true), PAIR_SYNC_MS);
+  }
+  function hasCachedTrans(idx) {
+    if (transCache.has(cueVideoId + " " + idx)) return true;
+    const g = (cueToGroup && cueToGroup[idx] != null) ? cueToGroup[idx] : -1;
+    return g >= 0 && transCache.has(groupKey(g));
+  }
+
   function setTranslation(text, forSource) {
     if (!ensureOverlay()) return;
     const next = text || "";
+    if (pairHoldOrig !== null && next && next !== "…") {
+      const held = pairHoldOrig;
+      clearPairHold();
+      setOriginal(held);
+    }
     transEl.classList.toggle("ytds-wait", next === "…");
     if (arguments.length > 1) lastTransSource = forSource || "";
     if (selectionInside(transEl)) { pendingTrans = next; return; }
@@ -4209,6 +4245,7 @@
 
   function stopCueLoop() {
     if (cueTimer) { clearInterval(cueTimer); cueTimer = null; }
+    clearPairHold();
     activeCueIdx = -1;
   }
 
@@ -6247,7 +6284,8 @@
     const idx = activeCueIdxAt(t);
 
     if (idx < 0) {
-      if (activeCueIdx !== -1) {
+      if (activeCueIdx !== -1 || pairHoldOrig !== null) {
+        clearPairHold();
         activeCueIdx = -1;
         activeGroupIdx = -1;              // no cue ⟹ no group (explicit invariant)
         setOriginal("");
@@ -6269,8 +6307,18 @@
     // On auto-captions both lines show the span (the translation line shows
     // its sentence), so the two always say the same thing at the same time.
     const dspan = displaySpanAt(idx);
-    setOriginal(dspan ? dspan.text : cue.text);
-    renderTranslationForCue(idx, cue);
+    const origToShow = dspan ? dspan.text : cue.text;
+    const holdPair = cueAligned == null && !cueSameLang && !hasCachedTrans(idx);
+    if (holdPair) {
+      // Request translation first, then hold orig briefly so both lines appear
+      // together when the reply arrives within PAIR_SYNC_MS.
+      renderTranslationForCue(idx, cue);
+      armPairHold(origToShow);
+    } else {
+      clearPairHold();
+      setOriginal(origToShow);
+      renderTranslationForCue(idx, cue);
+    }
     // The reader's own line (third language) first: one request for a dozen
     // lines, so it delays the learning line's look-ahead by one turn only.
     prefetchNative(idx);
@@ -6958,6 +7006,13 @@
       cueToDisplaySpan = shown.cueToGroup;
     } else { speechSpans = null; cueToSpan = null; displaySpans = null; cueToDisplaySpan = null; }
     startCueLoop();
+    {
+      const vNow = getVideo();
+      const tNow = vNow ? vNow.currentTime * 1000 : 0;
+      const startAt = Math.max(0, activeCueIdxAt(tNow));
+      prefetchNative(startAt);
+      prefetchFrom(startAt);
+    }
     if (txEl) txBuild();               // the open transcript follows the new lines
   }
 
@@ -6989,14 +7044,17 @@
   // YouTube's automatic captions grow word by word; every other player draws
   // its line whole, and waiting there only made the translation late. The line
   // is read once more before it goes, in case it was caught half drawn.
-  const SETTLE_WHOLE_MS = 120;
+  const SETTLE_WHOLE_MS = 35;
   function settleMs() { return SITE.id === "youtube" ? DEBOUNCE_MS : SETTLE_WHOLE_MS; }
   function scheduleTranslate(text, delay, targetLang, again) {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       if (text !== lastSource) return;        // caption already moved on
       if (again && readNativeCaption() !== text) { fallbackTick(); return; }
-      if (text === lastTransSource) return;   // identical text already shown
+      if (text === lastTransSource) {
+        if (pairHoldOrig === text) flushPairHold(false);
+        return;   // identical text already shown
+      }
       const token = ++lastReqToken;
       const tl = targetLang || transLang();
       // A slow answer: the last line's translation does not stand under this
@@ -7021,6 +7079,7 @@
           } else {
             // No answer: neither a "…" left for good nor the line before's
             // translation standing under this one.
+            if (pairHoldOrig === text) flushPairHold(false);
             setTranslation("", "");
           }
         }
@@ -7422,20 +7481,60 @@
     place();
   }
 
+  function ensureFallbackObserver() {
+    const p = getPlayer();
+    if (!p || p === fallbackObserved || typeof MutationObserver !== "function") return;
+    if (fallbackObserver) { try { fallbackObserver.disconnect(); } catch (_e) { /* ignore */ } }
+    fallbackObserved = p;
+    fallbackObserver = new MutationObserver((muts) => {
+      if (fallbackRaf || !pollTimer || orphaned) return;
+      const relevant = muts.some((m) => {
+        const t = m.target;
+        return !(t && t.closest && t.closest("#ytds-overlay"));
+      });
+      if (!relevant) return;
+      fallbackRaf = requestAnimationFrame(() => {
+        fallbackRaf = 0;
+        if (pollTimer && !orphaned) fallbackTick();
+      });
+    });
+    try { fallbackObserver.observe(p, { childList: true, subtree: true, characterData: true }); }
+    catch (_e) { fallbackObserver = null; fallbackObserved = null; }
+  }
+  function stopFallbackObserver() {
+    if (fallbackRaf) { cancelAnimationFrame(fallbackRaf); fallbackRaf = 0; }
+    if (fallbackObserver) { try { fallbackObserver.disconnect(); } catch (_e) { /* ignore */ } fallbackObserver = null; }
+    fallbackObserved = null;
+  }
+
   function fallbackTick() {
     if (!settings.enabled) return;
+    ensureFallbackObserver();
     // The site's own subtitle layer first; the picture when it is empty, or
     // always when the reader asked for the picture even with a track.
     let text = ocrForced() ? "" : readNativeCaption();
     let fromOcr = false;
     if (text) domCaptionAt = Date.now();
     else if (ocr && ocr.running) { text = ocr.text(); fromOcr = true; }
+    if (SITE.id === "prime" && text && !fromOcr && !primeDoubleSaid && SITE.nativeStillVisible) {
+      if (SITE.nativeStillVisible()) {
+        if (++primeVisHits >= 2) {
+          primeDoubleSaid = true;
+          showNotice(ct("primeDoubleNotice",
+            "Prime Video's own subtitles are still visible behind Subtwin on this title. Open Prime Video's subtitle settings and set text/background opacity to transparent (0%) to avoid double subtitles."),
+          false, 15000);
+        }
+      } else {
+        primeVisHits = 0;
+      }
+    }
     fallbackPace(!!text);
     if (text === lastSource) return;
     lastSource = text;
 
     if (!text) {
       if (debounceTimer) clearTimeout(debounceTimer);
+      clearPairHold();
       setOriginal("");
       setTranslation("", "");
       return;
@@ -7448,8 +7547,9 @@
   }
   function showScraped(text, fromOcr) {
     applySeenLang(fromOcr);
-    setOriginal(text);
     if (fromOcr) {
+      clearPairHold();
+      setOriginal(text);
       // A line read from the picture has already settled (ocr.js reads only a
       // strip that held still), so the typing debounce below is pure delay
       // there. And the old translation must not sit under the new line.
@@ -7457,7 +7557,14 @@
       // must go out even if the same text was translated a moment ago.
       setTranslation("…", "");
       scheduleTranslate(text, 0, ocrTransLang());
+    } else if (!thirdLangMode()) {
+      // Briefly hold the scraped line so both lines appear together when the
+      // translation arrives within PAIR_SYNC_MS.
+      armPairHold(text);
+      scheduleTranslate(text, settleMs(), "", true);
     } else {
+      clearPairHold();
+      setOriginal(text);
       scheduleTranslate(text, settleMs(), "", true);
     }
   }
@@ -7486,9 +7593,9 @@
   // turning CC on mid-video is exactly that moment). Backing off rather than
   // stopping is deliberate: stopping needs something to restart it, and the
   // thing that would have to notice is this loop.
-  const FALLBACK_FAST_MS = 200;
+  const FALLBACK_FAST_MS = 100;
   const FALLBACK_SLOW_MS = 1000;
-  const FALLBACK_EMPTY_BEFORE_SLOW = 75;      // 15s of nothing at the fast rate
+  const FALLBACK_EMPTY_BEFORE_SLOW = 150;     // 15s of nothing at the fast rate
   let fallbackEmptyRun = 0;
   let fallbackEveryMs = FALLBACK_FAST_MS;
   function fallbackPace(hasText) {
@@ -7515,6 +7622,7 @@
     fallbackEmptyRun = 0;
     fallbackEveryMs = FALLBACK_FAST_MS;
     pollTimer = setInterval(fallbackTick, fallbackEveryMs);
+    ensureFallbackObserver();
     ocrSync();
     armSubsNeeded();
     armOcrOffer();
@@ -7522,6 +7630,9 @@
 
   function stopFallback() {
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    stopFallbackObserver();
+    clearPairHold();
+    primeVisHits = 0;
     ocrSync();
     clearTimeout(ocrOfferTimer);
     clearTimeout(subsNeededTimer);
@@ -8417,6 +8528,7 @@
     cueTransLang = "";
     resetSeenLang();
     clearPendingTimer();
+    clearPairHold();
     nocuesFallback = false;
     transInflight.clear();
     cueEpoch++;                       // invalidate any in-flight gtx callbacks
@@ -8496,6 +8608,7 @@
     cueTlangStatus = 0;         // the status describes the departed track
     refreshTlangGate();         // has the rate-limit window expired? ask, don't knock
     weEnabledCC = false;        // fresh video: re-evaluate caption state
+    primeVisHits = 0;
     fileSubs = null;            // a file belongs to the video it was loaded for
     noSubsSeen = false;
     if (liveVid) {              // the next video gets its overlay back

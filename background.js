@@ -414,22 +414,24 @@ function makeLane(opts) {
   };
 }
 
-// gtx: one text per request, 1.2s spacing, the tuned 3.4 numbers. A line whose
-// subtitles are in neither language of the pair is two requests, and where the
-// lines are read off the screen nothing can be fetched ahead: 1.2s apart, the
-// second one landed as the line went away. So one line's worth may be borrowed.
+// gtx: key-free Google endpoint. Prefetch batches up to 6 single-line cues
+// into one request; urgent lines get their own slot and never wait behind
+// prefetch or coalescing. Two-target mode lets third-language subtitles fetch
+// both languages in parallel.
 const gtxLane = makeLane({
   id: "gtx",
-  minIntervalMs: 1200,
-  borrowMs: 2400,
+  minIntervalMs: 700,
+  borrowMs: 1400,
   backoffBaseMs: 2000,
   backoffMaxMs: 60000,
   backoffShedMs: 8000,             // deep backoff: refuse prefetch outright
-  coalesceMs: 0,
-  maxBatch: 1,
-  maxBatchChars: Infinity,
+  coalesceMs: 100,
+  maxBatch: 6,
+  maxBatchChars: 900,
   persistKey: "ytdsGtxGate",
-  send: (texts, targetLang) => gtxFetch(texts[0], targetLang).then((out) => [out])
+  urgentSlot: true,
+  twoTargets: true,
+  send: gtxSendBatch
 });
 
 // byo: the user pays per call, so batch. A short coalescing window lets the
@@ -441,7 +443,7 @@ const byoLane = makeLane({
   backoffBaseMs: 3000,
   backoffMaxMs: 60000,
   backoffShedMs: 10000,
-  coalesceMs: 300,
+  coalesceMs: 120,
   maxBatch: 8,
   maxBatchChars: 1800,
   persistKey: "ytdsByoGate",
@@ -923,6 +925,29 @@ async function gtxFetch(text, targetLang, attempt) {
     return gtxFetch(text, targetLang, 1);
   }
   return out;
+}
+
+// Batch multiple single-line gtx requests into one newline-joined call. If
+// any item already contains newlines (e.g. content.js nativeBatchSend), send
+// those individually so internal line structure is preserved. If Google merges
+// or drops a line in the reply, recursively halve down to single lines.
+async function gtxSendBatch(texts, targetLang) {
+  if (texts.length === 1) return [await gtxFetch(texts[0], targetLang)];
+  if (texts.some((t) => /[\r\n]/.test(String(t || "")))) {
+    const out = [];
+    for (const t of texts) out.push(await gtxFetch(t, targetLang));
+    return out;
+  }
+  const clean = texts.map((t) => String(t || "").trim());
+  const joined = await gtxFetch(clean.join("\n"), targetLang);
+  const parts = String(joined || "").split(/\n/).map((s) => s.trim());
+  const mismatch = parts.length !== texts.length ||
+    parts.some((p, i) => !p && clean[i].length > 0);
+  if (!mismatch) return parts;
+  const mid = Math.ceil(texts.length / 2);
+  const left = await gtxSendBatch(texts.slice(0, mid), targetLang);
+  const right = await gtxSendBatch(texts.slice(mid), targetLang);
+  return left.concat(right);
 }
 
 // ---------------------------------------------------------------------------

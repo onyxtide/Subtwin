@@ -1,5 +1,5 @@
 // sites/generic/inject.js: MAIN world, document_start. The page-side half of
-// sites/generic/site.js (bilibili, Vimeo, Prime Video, Disney+). Loaded after
+// sites/generic/site.js (bilibili, Vimeo, Prime Video, Disney+, HBO Max). Loaded after
 // sites/common/subtext.js and sites/common/duck.js.
 //
 // Where a site hands its subtitle file to its own player, this reads it from
@@ -10,7 +10,7 @@
 //             file { body: [{ from, to, content }] } in seconds.
 //   Vimeo     the player config (…/video/<id>/config, or window.playerConfig)
 //             lists request.text_tracks: { lang, url (WebVTT), kind }.
-// Prime Video and Disney+ fetch theirs in ways that change often (and Disney+
+// Prime Video, Disney+ and HBO Max fetch theirs in ways that change often (and Disney+
 // from a worker): there, and wherever no file turns up, "nocues" is posted
 // and content.js reads the player's own subtitle layer line by line, or the
 // picture when the reader turned that on.
@@ -25,6 +25,7 @@
   const SITE = /(^|\.)bilibili\.com$/.test(host) ? "bilibili"
     : /(^|\.)vimeo\.com$/.test(host) ? "vimeo"
     : /(^|\.)disneyplus\.com$/.test(host) ? "disney"
+    : /(^|\.)(hbomax|max)\.com$/.test(host) ? "hbomax"
     : "prime";
   const T = window.__dsSubText;
 
@@ -46,6 +47,10 @@
     if (SITE === "disney") {
       const m = /\/(?:video|play)\/([0-9A-Za-z-]+)/.exec(p);
       return m ? m[1] : "";
+    }
+    if (SITE === "hbomax") {
+      const m = /\/(?:video\/)?watch\/([\w/-]+)/.exec(p);
+      return m ? m[1].replace(/\/+$/, "") : (p.replace(/\/+$/, "") || "player");
     }
     const m = /\/(?:detail|dp|gp\/video\/detail)\/([0-9A-Za-z.]{6,})/.exec(p);
     return m ? m[1] : (p || "player");
@@ -161,7 +166,7 @@
     clearNocuesTimer();
     const vid = videoIdFromLocation(), nonce = reqNonce;
     if (!vid) return;
-    const wait = SITE === "prime" || SITE === "disney" ? 1500 : 7000;
+    const wait = SITE === "prime" || SITE === "disney" || SITE === "hbomax" ? 1500 : 7000;
     nocuesTimer = setTimeout(() => {
       nocuesTimer = 0;
       if (!shown || shown.videoId !== vid) postNocues(vid, nonce);
@@ -254,7 +259,7 @@
   // Disney+ keeps its <video> inside a custom element's open shadow root.
   function allVideos() {
     const out = Array.from(document.querySelectorAll("video"));
-    if (SITE !== "disney") return out;
+    if (SITE !== "disney" && SITE !== "hbomax" && SITE !== "prime") return out;
     const walk = (root, depth) => {
       if (depth > 4) return;
       for (const el of root.querySelectorAll("*")) {

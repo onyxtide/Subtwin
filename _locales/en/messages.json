@@ -2021,7 +2021,7 @@
     "message": "Read the picture on"
   },
   "ocrSitesHint": {
-    "message": "Only for videos without a subtitle track. Never on Netflix, Prime Video or Disney+: their subtitles are text and their picture is protected."
+    "message": "Only for videos without a subtitle track. Never on Netflix, Prime Video, Disney+ or HBO Max: their subtitles are text and their picture is protected."
   },
   "ocrPreferLabel": {
     "message": "Read the picture even when there is a subtitle track"
@@ -2321,5 +2321,13 @@
         "content": "$1"
       }
     }
+  },
+  "siteHowPrime": {
+    "message": "Hides Prime Video's own captions while Subtwin is active. If double subtitles still appear on a title, set subtitle text and background opacity to 0% in Prime Video's subtitle settings.",
+    "description": "Hint under Prime Video in Settings > Sites explaining the 0% opacity tip if double subtitles appear."
+  },
+  "primeDoubleNotice": {
+    "message": "Prime Video's own subtitles are still visible behind Subtwin on this title. Open Prime Video's subtitle settings and set text/background opacity to transparent (0%) to avoid double subtitles.",
+    "description": "Player notice shown once when Prime Video's native subtitles remain visible behind Subtwin."
   }
 }

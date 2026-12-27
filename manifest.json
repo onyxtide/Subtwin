@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extName__",
   "short_name": "Subtwin",
-  "version": "1.10.1",
+  "version": "1.10.2",
   "description": "__MSG_extDesc__",
   "minimum_chrome_version": "111",
   "permissions": [
@@ -48,7 +48,6 @@
     "http://127.0.0.1/*",
     "http://[::1]/*",
     "https://*.tts.speech.azure.cn/*",
-    "https://*.hbomax.com/*",
     "https://mubi.com/*",
     "https://*.cinobo.com/*",
     "https://www.masterclass.com/*",
@@ -189,7 +188,9 @@
         "https://www.amazon.nl/gp/video/*",
         "https://www.amazon.se/gp/video/*",
         "https://www.amazon.pl/gp/video/*",
-        "https://www.disneyplus.com/*"
+        "https://www.disneyplus.com/*",
+        "https://*.hbomax.com/*",
+        "https://*.max.com/*"
       ],
       "js": [
         "sites/common/subtext.js",
@@ -221,7 +222,9 @@
         "https://www.amazon.nl/gp/video/*",
         "https://www.amazon.se/gp/video/*",
         "https://www.amazon.pl/gp/video/*",
-        "https://www.disneyplus.com/*"
+        "https://www.disneyplus.com/*",
+        "https://*.hbomax.com/*",
+        "https://*.max.com/*"
       ],
       "js": [
         "fonts.js",

@@ -25,8 +25,9 @@ const run = (ctx, f) => vm.runInContext(read(f), ctx, { filename: f });
 const L = world(); run(L, "sites/more/list.js");
 const more = L.__dsMoreSites, man = JSON.parse(read("manifest.json"));
 const id = (u) => (more.ofUrl(u) || {}).id || "";
-eq("play.hbomax.com", id("https://play.hbomax.com/video/watch/a/b"), "hbomax");
-eq("hbomax.com itself", id("https://hbomax.com/"), "hbomax");
+eq("hbomax moved out of optional list", id("https://play.hbomax.com/video/watch/a/b"), "");
+eq("cinobo subdomain", id("https://play.cinobo.com/"), "cinobo");
+eq("cinobo.com itself", id("https://cinobo.com/"), "cinobo");
 eq("not a lookalike", id("https://nothbomax.com/"), "");
 eq("not a prefix trick", id("https://x.com.example.org/"), "");
 eq("https only", id("http://x.com/a/status/1"), "");
@@ -35,6 +36,10 @@ eq("facebook on web.", id("https://web.facebook.com/reel/1"), "facebook");
 eq("messenger is not in it", id("https://www.messenger.com/"), "");
 eq("masterclass", id("https://www.masterclass.com/classes/a"), "masterclass");
 eq("junk", id("not an address"), "");
+const genericCs = man.content_scripts.filter((cs) => (cs.js || []).some((j) => j.startsWith("sites/generic/")));
+eq("hbomax in generic content scripts", genericCs.length === 2 && genericCs.every((cs) =>
+  cs.matches.includes("https://*.hbomax.com/*") && cs.matches.includes("https://*.max.com/*")), true);
+eq("hbomax not in optional_host_permissions", man.optional_host_permissions.includes("https://*.hbomax.com/*"), false);
 for (const s of more.list) {
   for (const o of s.origins) {
     eq(o + " is optional in the manifest", man.optional_host_permissions.includes(o), true);
@@ -163,10 +168,35 @@ const said = (r) => r.posts.filter((p) => p.type === "cues" || p.type === "nocue
 
   r = await page("www.instagram.com", { path: "/reel/AbCdEf12345/", answers: {} });
   eq("Instagram: named after the reel", r.vid, "AbCdEf12345.1");
-  r = await page("play.hbomax.com", { path: "/video/watch/aa-bb/cc-dd", answers: {} });
-  eq("HBO Max: named after the address", [r.vid, said(r)[0]], ["aa-bb/cc-dd", "nocues"]);
   r = await page("mubi.com", { path: "/en/gr/films/some-film/player", answers: {} });
   eq("MUBI: named after the film", r.vid, "some-film");
+
+  // HBO Max now lives in sites/generic/inject.js
+  for (const hboHost of ["play.hbomax.com", "play.max.com"]) {
+    const posts = [], listeners = [];
+    const u = new URL("https://" + hboHost + "/video/watch/aa-bb/cc-dd");
+    const c = world({
+      location: { href: u.href, hostname: u.hostname, origin: u.origin, pathname: u.pathname, search: u.search },
+      innerWidth: 1280, innerHeight: 720, performance,
+      document: { hidden: false, fullscreenElement: null, querySelector: () => null, createElement: () => ({ style: {} }),
+        querySelectorAll: () => [] },
+      addEventListener: (t, fn) => { if (t === "message") listeners.push(fn); },
+      postMessage: (d) => { posts.push(d); },
+      fetch: async () => ({ ok: false, status: 404, text: async () => "", clone() { return this; } }),
+      XMLHttpRequest: class { open() {} addEventListener() {} },
+    });
+    const timers = [];
+    c.setInterval = (fn, ms) => { const t = setInterval(fn, Math.min(ms, 20)); timers.push(t); return t; };
+    c.setTimeout = (fn, ms) => setTimeout(fn, Math.min(ms || 0, 50));
+    for (const f of ["sites/common/subtext.js", "sites/common/duck.js", "sites/generic/inject.js"]) run(c, f);
+    const win = vm.runInContext("window", c);
+    for (const fn of listeners) fn({ source: win, origin: u.origin, data: { source: "ytds-content", type: "config", nonce: 7, targetLang: "es", learnLang: "" } });
+    await new Promise((res) => setTimeout(res, 150));
+    timers.forEach(clearInterval);
+    const last = posts.filter((p) => p.type === "nocues").pop();
+    eq("HBO Max (" + hboHost + "): named after address and posts nocues",
+      last ? [last.videoId, last.type] : null, ["aa-bb/cc-dd", "nocues"]);
+  }
 
   console.log(checks + " checks, " + fails + " failed");
   process.exit(fails ? 1 : 0);

@@ -1,6 +1,6 @@
 // sites/more/site.js: the adapter (globalThis.DS_SITE, the same contract as
 // sites/youtube/site.js) for the sites a reader switches on for themselves:
-// HBO Max, MUBI, Cinobo, MasterClass, X, Instagram and Facebook. Loaded after
+// MUBI, Cinobo, MasterClass, X, Instagram and Facebook. Loaded after
 // sites/more/list.js. The page-side half, sites/more/inject.js, decides which
 // video is being watched and marks it; this side only reads the mark.
 //
@@ -19,14 +19,13 @@
   // The caption boxes of the players in use on these sites, outermost first.
   // site.css hides the same ones.
   const BOXES = {
-    hbomax: ['[data-testid="caption_renderer_overlay"]', '[class*="CaptionWindow"]', '[class*="CueBoxContainer"]'],
     mubi: [".clpp-text-container"],
     cinobo: [".subtitles"],
   }[S.id] || [];
   const COMMON = S.feed ? [] : [".shaka-text-container", ".vjs-text-track-display", ".clpp-text-container",
     ".jw-captions", ".bmpui-ui-subtitle-overlay", ".theoplayer-texttracks", ".plyr__captions", ".playkit-subtitles"];
   const TITLE_TAIL = {
-    hbomax: /\s*[|•-]\s*(?:HBO\s*)?Max$/i, mubi: /\s*[|-]\s*MUBI$/i, cinobo: /\s*[|-]\s*Cinobo$/i,
+    mubi: /\s*[|-]\s*MUBI$/i, cinobo: /\s*[|-]\s*Cinobo$/i,
     masterclass: /\s*[|-]\s*MasterClass$/i, x: /\s*\/\s*X$/, instagram: /\s*[|•]\s*Instagram.*$/, facebook: /\s*\|\s*Facebook$/,
   }[S.id];
 

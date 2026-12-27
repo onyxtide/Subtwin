@@ -2207,5 +2207,11 @@
         "content": "$1"
       }
     }
+  },
+  "siteHowPrime": {
+    "message": "Hides Prime Video's own captions while Subtwin is active. If double subtitles still appear on a title, set subtitle text and background opacity to 0% in Prime Video's subtitle settings."
+  },
+  "primeDoubleNotice": {
+    "message": "Prime Video's own subtitles are still visible behind Subtwin on this title. Open Prime Video's subtitle settings and set text/background opacity to transparent (0%) to avoid double subtitles."
   }
 }

@@ -1,10 +1,7 @@
-/* HBO Max, MUBI, Cinobo, MasterClass, X, Instagram, Facebook: hide the site's
+/* MUBI, Cinobo, MasterClass, X, Instagram, Facebook: hide the site's
    own subtitle layer while the overlay is active. Opacity, not display: the
    lines are still read from it. The boxes are the ones sites/more/site.js
    knows by name; data-ytds-native is put on one it (or inject.js) worked out. */
-html.ytds-active[data-ytds-site="hbomax"] [data-testid="caption_renderer_overlay"],
-html.ytds-active[data-ytds-site="hbomax"] [class*="CaptionWindow"],
-html.ytds-active[data-ytds-site="hbomax"] [class*="CueBoxContainer"],
 html.ytds-active[data-ytds-site="cinobo"] .subtitles,
 html.ytds-active[data-ytds-more] .clpp-text-container,
 html.ytds-active[data-ytds-more] .shaka-text-container,
